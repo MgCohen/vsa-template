@@ -1,0 +1,13 @@
+<Project>
+  <!-- Spike (not for merge): the session scope app. It builds in source mode, as tests/Fixtures/Notes does. -->
+  <Import Project="$(MSBuildThisFileDirectory)../../Directory.Build.props" />
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <UmpireFrameworkSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireFrameworkSourceDir>
+    <UmpireCheck>false</UmpireCheck>
+    <NoWarn>$(NoWarn);UMP010101;UMP010104;UMP010105;CA1812;CA2000;IDE1006;IDE0005;CA1707;CA1515;CA2007;CA1861;CA1001;CA2213</NoWarn>
+    <UmpireBlock>$(MSBuildThisFileDirectory)</UmpireBlock>
+    <ArtifactsPath>$(UmpireBlock)artifacts~</ArtifactsPath>
+  </PropertyGroup>
+  <Import Project="$(UmpireFrameworkSourceDir)tools/bundle/SourceMode/Umpire.SourceMode.props" />
+</Project>

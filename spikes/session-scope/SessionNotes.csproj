@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Umpire.Web" Version="$(UmpireVersion)" />
+    <PackageReference Include="Umpire.Engine" Version="$(UmpireVersion)" PrivateAssets="all" />
+  </ItemGroup>
+  <PropertyGroup>
+    <RootNamespace>SessionNotes</RootNamespace>
+  </PropertyGroup>
+</Project>

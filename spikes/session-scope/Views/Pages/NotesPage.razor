@@ -1,0 +1,45 @@
+@page "/"
+@inherits SessionView
+@inject NotebookPresenter Notebook
+@inject SessionTally Tally
+
+<h1>Notes</h1>
+<p>Session <span id="session">@Session.Kind</span>, tally <span id="tally">@Tally.Count</span>, trace <span id="trace">@string.Join(",", Notebook.Trace)</span>, subscribed <span id="subscribed">@Notebook.Subscribed</span></p>
+<form @onsubmit="Add">
+    <input id="title" @bind="title" />
+    <button id="add" type="submit">Add</button>
+</form>
+@if (Notebook.Error is { } error) {
+    <p id="error">@error</p>
+}
+<ul id="notes">
+    @foreach (var note in Notebook.Notes) {
+        <li>@note.Title</li>
+    }
+</ul>
+
+@code {
+    string title = "";
+
+    protected override void OnInitialized() {
+        base.OnInitialized();
+        Notebook.Changed += Render;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender) {
+        if (firstRender) {
+            await Notebook.LoadAsync();
+        }
+    }
+
+    async Task Add() {
+        var typed = title;
+        title = "";
+        await Notebook.CreateAsync(typed);
+    }
+
+    protected override void Dispose(bool disposing) {
+        base.Dispose(disposing);
+        Notebook.Changed -= Render;
+    }
+}
