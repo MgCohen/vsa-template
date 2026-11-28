@@ -653,7 +653,7 @@ The hook gives `--project`. It gives `--block` only if the MSBuild property `Ump
 
 ### Find the definition
 
-The app class names its kernel and its host, and the definition names its kernel. No runtime type names a definition. The engine makes only the definition. It reads the app class, the kernel and the definitions from the metadata, and it makes no app type.
+The app class names its kernel, and the definition names its kernel. No runtime type names a definition. The engine makes only the definition. It reads the app class, the kernel and the definitions from the metadata, and it makes no app type.
 
 | Step | Definition of an app block | Example |
 |---|---|---|
@@ -669,7 +669,7 @@ The app class names its kernel and its host, and the definition names its kernel
 - The definitions below a nested project belong to that project. A project that references it gets them in its output too.
 - The folder name `Definition` ignores the case.
 - Each definition with its source in the app block must be the used definition, a base of it, or the definition of an inner block. Else the engine gives `UMP030511`. The definition of an inner pack that names another kernel than the app is not ignored, also if it is a base of the kernel of the app: the pack check uses it. Definitions in a `Tests/` folder, in `umpire.check.ignored_folders` and in DLLs that are not app DLLs do not count.
-- The SDK finds the definition projects below the folder of the project. For a pack kernel outside that folder, put a reference to its definition project in the project file: `<ProjectReference Include="..." ReferenceOutputAssembly="false" Private="false" OutputItemType="_UmpireDefinition" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />`. Without it, the app gets the definition of a base kernel.
+- The build files of the package `Umpire` find the definition projects below the folder of the project. For a pack kernel outside that folder, put a reference to its definition project in the project file: `<ProjectReference Include="..." ReferenceOutputAssembly="false" Private="false" OutputItemType="_UmpireDefinition" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />`. Without it, the app gets the definition of a base kernel.
 - If another check entry is in the folder of an app with a definition, the definition wins.
 - An app class and the key `umpire.architecture` in one folder: the app class makes the folder an app block. If `Definition/` has a definition, it wins, and the key gives `UMP030304`. Else the key names the definition, with no warning. The analyzer entry reads the kernel of the app class in both cases.
 - The analyzer entry also reads each `Kernel` subclass of the compilation as an entry. A kernel of another pack in a project with no app turns the rules of this pack off.
@@ -768,6 +768,12 @@ static readonly Lazy<CompileHost> Running = new(Start, LazyThreadSafetyMode.Exec
 public static CompileJobReport Send(CompileJobRequest request, CancellationToken cancellation) {
     var result = Running.Value.SendAsync(request, cancellation).GetAwaiter().GetResult();
     return result.IsSuccess ? result.Value : throw new InvalidOperationException(...);
+}
+
+static CompileHost Start() {
+    var host = new CompileHost();
+    new EngineApp().Run(host);
+    return host;
 }
 ```
 

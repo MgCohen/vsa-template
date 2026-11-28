@@ -358,7 +358,7 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 | `ICommandSender` | None | `Mock<ICommandSender>()` |
 | Other services | None | `Mock<T>()` |
 
-`Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "has no operation". `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<ICommandSender>()` in `Configure`.
+`Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "does not expose" the request. `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<ICommandSender>()` in `Configure`.
 
 Add or replace services before the app starts. After the start, the test services are read-only, and a change fails.
 

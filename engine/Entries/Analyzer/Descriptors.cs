@@ -8,9 +8,10 @@ using Operations.Infrastructure;
 static class Descriptors {
     const string Category = "Umpire";
     const string Format = "{0}";
-    const string LoadTitle = "The Umpire analyzers cannot load a library";
-    const string LoadMessage = "The Umpire analyzers cannot load a library: {0} The analyzer DLL embeds Umpire.Config. Use a "
-        + "compiler on .NET 8 or later. The Umpire rules do not run until the library loads.";
+    const string LoadTitle = "The Umpire analyzer cannot load a library";
+    const string LoadMessage = "The Umpire analyzer cannot load a library: {0} The analyzer loads each library from the folder "
+        + "analyzers/dotnet/cs/ of Umpire.Engine. Restore the packages, and give each Umpire package the same version. "
+        + "The Umpire rules do not run until the library loads.";
     const string RunTitle = "An operation of the engine could not run";
 
     static readonly Lazy<Known> Codes = new(Read, LazyThreadSafetyMode.ExecutionAndPublication);

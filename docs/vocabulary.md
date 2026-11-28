@@ -4,13 +4,11 @@ Each term has one meaning in the code, the docs and the messages. Umpire is the 
 
 To make a first app and fix a first rule error, see [getting-started.md](getting-started.md).
 
-A code name with the mark "(D6)" comes with the sender rename of the D6 work package. The old name is in the same row.
-
 ## Product and packs
 
 | Term | Meaning | Code names |
 |---|---|---|
-| Umpire | The product: framework, rule engine, tool and SDK | `Umpire.Kernels`, `umpire` tool |
+| Umpire | The product: framework, rule engine and tool | `Umpire.Kernels`, `umpire` tool |
 | Framework | The Umpire code in `framework/`: the core and the components. Not a .NET assembly, and not an external part | `framework/Kernel/`, `framework/Components/` |
 | Pack | One architecture with its definition, bases and rules | `packs/Vsa/`, `VsaArchitecture`, `VsaKernel` |
 | Pack variant | A pack whose architecture inherits the architecture of another pack and adds parts and rules | `App/Packs/Ecs/`, `EcsArchitecture : VsaArchitecture` |
@@ -24,7 +22,7 @@ A code name with the mark "(D6)" comes with the sender rename of the D6 work pac
 | App | A block that runs. Its app class is the check entry and the lifecycle: `Run(host)` gives an `AppInstance`, and the instance stops the run | `App`, `App<TKernel>`, `IApp`, `NotesApp`, `EngineApp`; the root record `App` |
 | Host | The platform of an app. The host class builds the services and disposes them. It does not run or wait | `AppHost`, `WebHost`, `ConsoleHost`; the layer record `Host` |
 | Kernel | The install point of an architecture. `Core` installs the core services, then the kernel of the pack installs the layers | `Kernel`, `Core`, `VsaKernel` |
-| Operation | The message of a host: a name and string values. The kernel converts it to its own message | `Operation`, `IOperationConverter` |
+| Operation (host) | The message of a host: a name and string values. The kernel converts it to its own message. It is not an engine operation | `Operation` (Umpire.Kernels), `IOperationConverter`, `OperationSends` |
 | Stop request | A call from app code that stops the app with an exit code | `AppStop.Request` |
 | Registration | One entry in the `IServiceCollection` of an app | `AddScoped`, `AutoRegistration`, `AddPipeline`, the `Add<Name>(services, types)` extensions |
 | Service implementation | A pair of a service type and its implementation type that `AppTypes` finds. It is not registered yet | `ServiceImplementation`, `AppTypes.Implementations` |
@@ -64,9 +62,9 @@ Each block kind has a record on the base `Block`. `Umpire.Architecture.Blocks` h
 | Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Contracts`, `Handlers`, `Presenters`, `Views`, `Infrastructure`, `Composition`. The core concepts `Host` and `Hosts` |
 | Module | A module of the app: a feature module or a plugin module. The record `Module` is the concept. The module class is at the top of the module folder, and it binds to the module part | The record `Umpire.Kernels.Blocks.Module`, the classes `Umpire.Kernels.Module` and `Plugin` |
 | Module kind | A group of modules with one shape. Each module kind record inherits `Module` | `Feature`, `Plugin`, the `EcsFeature` of a pack variant |
-| External part | A part that is an opaque DLL, not a folder | `External`, `IsExternalPartType` |
+| External part | A part that is an opaque DLL, not a folder | `External`, `Part.IsExternal` |
 | Module class | The one class at the top of a module folder that inherits `Umpire.Kernels.Module`. It binds to the module part | `HasTypes<Umpire.Kernels.Module>().Exactly(1)` |
-| System assembly | A .NET assembly that the engine does not load from the app: `System.*`, `Microsoft.*`, `netstandard`, `mscorlib` | `IsSystemAssembly` |
+| System assembly | A .NET assembly that the engine does not load from the app: `System.*`, `Microsoft.*`, `netstandard`, `mscorlib` | `BinDll.IsSystem` |
 | Rule | Who may use whom | `rules.For<A>().Uses<B>()` |
 | Model rule | One check of the check model that gives the findings of some codes (`RuleCodes`) | `ReferenceCheck` |
 | Queries | The answers of the rules on plain facts (`engine/App/Plugins/Facts/Domain/Shared/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `Counts`, `Matches` |
@@ -86,10 +84,12 @@ Each block kind has a record on the base `Block`. `Umpire.Architecture.Blocks` h
 
 ## Engine terms
 
+An engine operation and the `Operation` of a host are two different ideas with the same word. The engine operation is a step of a job. The host `Operation` is a message.
+
 | Term | Meaning | Code names |
 |---|---|---|
 | Job | One call of the engine: one request with its request handler, one input and one report. The build job runs after each build, and the check job also builds | `BuildJobRequest`, `CheckJobRequest`, `JobReport` |
-| Operation | A unit of work inside a job: one feature module of the engine with one command | `JobOperation<TResult>` |
+| Operation (engine) | A unit of work inside a job: one feature module of the engine with one command. It is not the `Operation` of a host | `JobOperation<TResult>` |
 | Finding | One result line: code, severity, message, file and line | `Finding` |
 | Rule ID | `UMP` and six digits: area (2), group (2), case (2). Area `01` analyzers, `02` rule findings, `03` engine run | `UMP030401` |
 

@@ -81,7 +81,7 @@ Hello/
 ├─ Hello.slnx              the root project and App/Tests/
 ├─ appsettings.json        the settings of the web host
 ├─ Properties/             launchSettings.json: the start settings
-├─ App/                    the App root: Program.cs and HelloApp.cs, the app class with the host and the definition
+├─ App/                    the App root: Program.cs (the entry, with the web host) and HelloApp.cs (the app class, which names its kernel)
 │  ├─ Features/  Plugins/   the feature modules and the plugin modules (empty)
 │  └─ Tests/                App.Tests.csproj: the unit tests and HelloArchitectureTests.cs
 ├─ Views/                  the Views root: the Blazor views

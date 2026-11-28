@@ -22,7 +22,7 @@ The reasons for the limits:
 
 - Unity 6 ships some `Microsoft.Extensions` DLLs at version 8.0, in `Editor/Data/BCLExtensions`. A higher version is a compile error in Unity (`CS1705`).
 - Roslyn 4.10 is the compiler of Unity 6. A newer compiler also runs an analyzer for 4.10. An analyzer that references a newer Roslyn does not run in Unity (`CS9057`).
-- The compiler of Unity 6 runs on .NET 8 and owns `System.Collections.Immutable` 8.0. An analyzer that references 9.0 does not load (`CS8032`), and a copy of 9.0 in the analyzer folder breaks the analyzer API. So the kernel analyzer DLL embeds its config reader and loads it in a private load context (see "The config reader in the compiler" in `docs/architecture-rules.md`).
+- The compiler of Unity 6 runs on .NET 8 and owns `System.Collections.Immutable` 8.0. An analyzer that references 9.0 does not load (`CS8032`), and a copy of 9.0 in the analyzer folder breaks the analyzer API. So the analyzer entry of the engine uses SCI 8.0, and it takes the copy of the compiler (see "The analyzer entry in the compiler" in `docs/architecture-rules.md`).
 - The framework has no C# language limit. Unity does not compile the framework source: it gets the DLLs. The compiler refuses each feature that needs runtime support that `netstandard2.0` does not have, for example default interface methods. Unity compiles only the code in `Assets/`, with C# 9, and `vsa-unity` owns the rules for that code.
 
 ## Extension points
@@ -42,7 +42,7 @@ The reasons for the limits:
 
 ## Vendored DLLs
 
-Unity cannot restore NuGet packages. Each release has the archive `umpire-<version>.zip` on its GitHub release, with the `netstandard2.0` runtime, the two analyzer DLLs and the engine (see "Release archive" in `docs/consumers.md`). vsa-unity copies the DLLs from it into its package. The Umpire part is `Umpire.dll` (the core) and `Umpire.Vsa.dll` (the VSA kernel); the other DLLs are their third-party dependencies.
+Unity cannot restore NuGet packages. Each release has the archive `umpire-<version>.zip` on its GitHub release, with the `netstandard2.0` runtime, the analyzer entry of the engine with each DLL that it loads, and the engine (see "Release archive" in `docs/consumers.md`). vsa-unity copies the DLLs from it into its package. The Umpire part is `Umpire.dll` (the core) and `Umpire.Vsa.dll` (the VSA kernel); the other DLLs are their third-party dependencies.
 
 ## Unity app build
 
@@ -76,7 +76,7 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 | Kernel (`App`, `AppHost`, `Module`) | `Umpire.Kernels` | Yes |
 | The `.umpireconfig` reader | `Umpire.Config` (its own TOML reader, no package dependency) | Yes. `Get<T>` binds the settings with reflection on the public properties |
 | Composition | `Umpire.Vsa.Composition` | Yes, without presenters. `VsaKernel` and `Plugin` are here |
-| Contracts, requests | `Umpire.Vsa.Contracts.Requests` | Yes. The operation members (`Group`, `Name`, `Effect`) are not on `netstandard2.0` |
+| Contracts, requests | `Umpire.Vsa.Contracts.Requests` | Yes. `IRequest` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A request can declare them as static members, and the converter reads them by reflection |
 | Handlers, requests | `Umpire.Vsa.Handlers.Requests` | Yes |
 | Presenters | `Umpire.Vsa.Presenters` | Yes |
 | Architecture definition | `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |

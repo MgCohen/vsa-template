@@ -138,7 +138,7 @@ A host is the platform. It keeps its arguments, builds the services and starts t
 | `AppHost` | Umpire.Kernels | A `ServiceProvider` with the host arguments. Exposes no operation |
 | `LocalHost` | Umpire.Kernels | Local method calls: `host.Send(request)`. Does no host work |
 | `ConsoleHost` | Umpire.Hosts.Console | The host arguments bind the request. Runs one request, then `AppStop.Request(exitCode)` |
-| `WebHost` | Umpire.Hosts.Web | ASP.NET Core: one HTTP route for each operation, and the views |
+| `WebHost` | Umpire.Hosts.Web | ASP.NET Core: one catch-all HTTP route (`/api/{**name}`) for the operations, and the views |
 | `UnityHost` | `vsa-unity` | A Unity app. Its `Configure` adds the Unity `ILoggerFactory` and the main thread `Dispatch` |
 
 | `AppHost` member | Kind | Default |
@@ -224,14 +224,14 @@ A module defines its requests, commands, events, handlers and presenters one tim
 | Definition | Presenters, `PresenterScope`, `LiveScopes` | Yes | Yes | Yes | Yes |
 | Transport | Method call: `host.Send(request)` | No | Yes | No | No |
 | Transport | Command line: one request | No | No | Yes | No |
-| Transport | HTTP API: one route for each request | No | No | No | Yes |
+| Transport | HTTP API: one catch-all route, and the path `/api/{group}/{name}` selects the request | No | No | No | Yes |
 | Transport | Views (`ViewsRoot`): Razor components | No | No | No | Yes |
 
 ```
-Presenter → IRequestSender.SendAsync(request) → RequestHandler<,>             every host
+Presenter → IRequestSender.SendAsync(request) → hub → RequestHandler<,>             every host
 API client → HTTP /api/{group}/{name} → Operation → RequestConverter → hub → RequestHandler<,>          web host
-Command line → {group} {name} --arg value → Operation → RequestHandler<,>      console host
-Caller → host.Send(request) → Operation → RequestHandler<,>                     local host
+Command line → {group} {name} --arg value → Operation → RequestConverter → hub → RequestHandler<,>   console host
+Caller → host.Send(request) → hub → RequestHandler<,>                           local host
 ```
 
 A request is the message that comes from outside the app. A command is the message between features, so a host does not expose commands. The VSA kernel registers one `RequestConverter`: it maps the name of each operation to a request type, and it binds the values with a binder that it builds one time at start. The hosts read only `Operation` and the converter, so they know no VSA type.
@@ -274,7 +274,7 @@ A request declares `Group`, `Name` and `Effect` as public static properties, by 
 - The scan skips each assembly that references `nunit.framework`: a test assembly is not part of the app.
 - To select other modules, give a module provider in `AppHost.ModuleProvider` (`IModuleProvider`). The default is `ScannedModules` (the scan). `FixedModules(params Module[])` is a list by hand. It refuses a module type or a module name that it has two times. A custom provider calls `scan.In(assemblies)` to scan only some assemblies, for example a host that runs several apps in one process. `scan.In` does not skip an assembly that references `nunit.framework`: the provider selects its assemblies itself.
 - A provider gets only the module scan (`ModuleScan`), not the `AppTypes` instance. Reason: the type scans of `AppTypes` read the assemblies of the modules, so a provider that read them would ask for its own modules again.
-- `Build` makes one `AppTypes` instance: `new AppTypes(ModuleProvider, app.GetType().Assembly)`. The instance keeps the types of each assembly and the assemblies that reference each assembly, so it reads each assembly one time. The assemblies of the modules and the assembly of the app class are the scope of each other type scan (handlers, presenters, views, `[AutoRegister]`), so `Registered()` and `ConcreteTypesOf` read the same assemblies. The architecture check says where a type can be. A host can override `TypesOf(app)` to give another scope, for example a test host that scans only its modules. A second `Start` makes a new instance, so it also finds the assemblies that loaded later.
+- `Build` makes one `AppTypes` instance: `new AppTypes(ModuleProvider, app.GetType().Assembly)`. The instance keeps the types of each assembly and the assemblies that reference each assembly, so it reads each assembly one time. The assemblies of the modules and the assembly of the app class are the scope of each other type scan (handlers, presenters, views, `[AutoRegister]`), so `Registered()` and `ConcreteTypesOf` read the same assemblies. The architecture check says where a type can be. A host can override `TypesOf(app)` to give another scope, for example a test host that scans only its modules. A new `Run` with a new host makes a new instance, so it also finds the assemblies that loaded later.
 - `LoadedTypes.Of(assembly)` (Umpire.Kernels, namespace `Umpire.Utility`) is the one load-safe read of the types of an assembly. The kernel, the unit test base and the rule engine use it.
 
 | Member | Gives |
@@ -459,13 +459,13 @@ The checks read the registered types. They do not find types.
 
 | Step | Source |
 |---|---|
-| Bind the request | The JSON body (`POST`, `PUT`, `PATCH`), then the route values, then the query |
-| Run the handler | `Operation.Invoke`, with the services of the scope of the HTTP request |
+| Read the values | The JSON body (`POST`, `PUT`, `PATCH`), then the query. A body value wins over a query value with the same key |
+| Run the handler | `OperationSends.SendAsync`, with the services of the scope of the HTTP request |
 | Success | 200 with the response as JSON |
 | Error of the handler | A problem response: 404 if the code ends with `.not_found`, else 400 |
 | Value that does not bind | A problem response, 400, title `request.not_valid` |
 
-`Invoke` sends each request with the registered `IRequestSender`. If a module replaces `IRequestSender`, for example with a remote sender, the HTTP API uses that replacement too. A remote sender that calls the same app makes a loop.
+`OperationSends.SendAsync` converts the operation with the registered `IOperationConverter`, then sends the message through `IMessageHub`. Each hub step runs for each HTTP request.
 
 If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteractiveServerComponents()` and maps `MapRazorComponents<TRoot>()` (#204). `Umpire.Vsa.Views` has only the presenter components (`PresenterWatcher`, `PresenterComponent<T>`).
 
@@ -504,8 +504,9 @@ packs/Vsa/
 
 ```mermaid
 flowchart BT
-    Kernel["Umpire.Kernels"] --> Definition["Umpire.Architecture"]
+    Kernel["Umpire.Kernels"] --> Markers["Umpire.Markers"]
     Kernel --> Contracts["Umpire.Messages.Contracts"]
+    Kernel --> Config["Umpire.Config"]
     Web["Umpire.Hosts.Web"] --> Kernel
     Console["Umpire.Hosts.Console"] --> Kernel
     Composition["Umpire.Vsa.Composition"] --> Kernel
@@ -513,6 +514,8 @@ flowchart BT
     VsaDefinition["Umpire.Vsa"] --> Composition
     VsaDefinition --> KernelDefinition["Umpire.Kernels.Definition"]
     KernelDefinition --> Kernel
+    KernelDefinition --> Definition["Umpire.Architecture"]
+    VsaDefinition --> Definition
 ```
 
 - The kernel knows no layer. `VsaKernel.Configure` calls each layer registration by a direct call, in a fixed order.
@@ -571,7 +574,7 @@ module.Install(services, settings)                 public, from AppHost.Compose
 → Configure(services, settings)
 ```
 
-The host gives the providers in `AppHost.Settings(types)`. The default is `[new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory))]`: the table with the module name in the `.umpireconfig` file of the output folder, for example `[Notebook]`. `In` reads only that folder, not the folders above it. The name of a module is the last part of its namespace. The SDK copies `.umpireconfig` to the output folder. With no file or no base folder, `In` gives `UmpireConfig.Empty`, and the next provider answers. The table name and the property names match with no case. A value of the wrong type stops the start with the table name, the file, the key and the expected type. A host adds a provider in front: `[new MyProvider(), .. base.Settings(types)]`. `ModuleSettings.Get<TSettings>(module)` reads the settings with no registration.
+The host gives the providers in `AppHost.Settings(types)`. The default is `[new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory))]`: the table with the module name in the `.umpireconfig` file of the output folder, for example `[Notebook]`. `In` reads only that folder, not the folders above it. The name of a module is the last part of its namespace. The build files of the package `Umpire` copy `.umpireconfig` to the output folder. With no file or no base folder, `In` gives `UmpireConfig.Empty`, and the next provider answers. The table name and the property names match with no case. A value of the wrong type stops the start with the table name, the file, the key and the expected type. A host adds a provider in front: `[new MyProvider(), .. base.Settings(types)]`. `ModuleSettings.Get<TSettings>(module)` reads the settings with no registration.
 
 ```toml
 [Notebook]
