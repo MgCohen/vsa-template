@@ -25,27 +25,23 @@ public sealed class PackArchitectureTests {
 
     [Test]
     public void A_pack_with_no_architecture_fails_the_count() {
-        var resolved = new ResolvedArchitecture(new PackArchitecture());
-
-        var counts = resolved.Counts(resolved.Place([Fact("Kernel/SampleHost.cs", "SampleHost")], PackFolder));
+        var counts = ModelRules.Counts(new PackArchitecture(), PackFolder, Fact("Kernel/SampleHost.cs", "SampleHost"));
 
         Assert.That(counts, Has.Count.EqualTo(1));
     }
 
     [Test]
     public void A_pack_with_code_only_in_its_kernel_fails_the_count() {
-        var resolved = new ResolvedArchitecture(new PackArchitecture(new Umpire.Vsa.Definition.VsaArchitecture()));
+        var definition = new PackArchitecture(new Umpire.Vsa.Definition.VsaArchitecture());
 
-        var counts = resolved.Counts(resolved.Place([Fact("Kernel/Domain/Entity.cs", "Entity")], PackFolder));
+        var counts = ModelRules.Counts(definition, PackFolder, Fact("Kernel/Domain/Entity.cs", "Entity"));
 
-        Assert.That(counts.Select(c => c.Message), Has.Some.Contains("types of Architecture"));
+        Assert.That(counts.Select(c => c.Text), Has.Some.Contains("types of Architecture"));
     }
 
     [Test]
     public void A_pack_with_its_architecture_passes_the_count() {
-        var resolved = new ResolvedArchitecture(new PackArchitecture());
-
-        Assert.That(resolved.Counts(resolved.Place([Definition()], PackFolder)), Is.Empty);
+        Assert.That(ModelRules.Counts(new PackArchitecture(), PackFolder, Definition()), Is.Empty);
     }
 
     [Test]

@@ -16,9 +16,9 @@ public sealed class CountTests {
         var results = definition.Counts(ItemA, TagB);
 
         Assert.That(results, Has.Count.EqualTo(1));
-        Assert.That(results[0].Problem, Is.EqualTo(CountProblem.TooFew));
-        Assert.That(results[0].At.Type, Is.EqualTo(TagB));
-        Assert.That(results[0].Message, Does.StartWith("Box Boxes/b has 0 Item types: the rule \"Box has Item at least 1\" needs at least 1."));
+        Assert.That(results[0].File, Is.EqualTo("Boxes/b/TagB.cs"));
+        Assert.That(results[0].Severity, Is.EqualTo(Umpire.CheckModel.Severity.Error));
+        Assert.That(results[0].Text, Does.StartWith("Box Boxes/b has 0 Item types: the rule \"Box has Item at least 1\" needs at least 1."));
     }
 
     [Test]
@@ -27,8 +27,7 @@ public sealed class CountTests {
 
         var results = definition.Counts(ItemA, SecondItemA);
 
-        Assert.That(results.Select(r => r.Problem), Is.EqualTo(new[] { CountProblem.TooMany }));
-        Assert.That(results[0].Found.Select(b => b.Type.Name), Is.EquivalentTo(new[] { "ItemA", "SecondItemA" }));
+        Assert.That(results.Single().Text, Does.Contain("has 2 Item types (ItemA, SecondItemA)").And.Contain("needs at most 1"));
     }
 
     [TestCase(null, 2)]
@@ -39,7 +38,7 @@ public sealed class CountTests {
 
         var results = definition.Counts(ItemA, SmallA);
 
-        Assert.That(results.Single().Found, Has.Count.EqualTo(counted));
+        Assert.That(results.Single().Text, Does.Contain($"has {counted} Item types"));
     }
 
     [Test]
@@ -56,8 +55,7 @@ public sealed class CountTests {
 
         var results = definition.Counts(ItemA, SmallA);
 
-        Assert.That(results.Single().Problem, Is.EqualTo(CountProblem.ManyKinds));
-        Assert.That(results.Single().Message, Does.Contain("ItemA (Item), SmallA (Item.Small)"));
+        Assert.That(results.Single().Text, Does.Contain("of 2 kinds").And.Contain("ItemA (Item), SmallA (Item.Small)"));
     }
 
     [Test]
@@ -67,7 +65,7 @@ public sealed class CountTests {
 
         Assert.Multiple(() => {
             Assert.That(definition.Counts(ItemA, taker), Is.Empty);
-            Assert.That(definition.Counts(ItemA).Single().Message, Does.StartWith("ItemA in Item (Boxes/a) has 0 Tag types that take it"));
+            Assert.That(definition.Counts(ItemA).Single().Text, Does.StartWith("ItemA in Item (Boxes/a) has 0 Tag types that take it"));
         });
     }
 
@@ -92,24 +90,25 @@ public sealed class CountTests {
 
         var results = definition.Counts(ItemA, TagB);
 
-        Assert.That(results.Single().Message, Does.StartWith("Box Boxes/b has 0 Item types with base ICounted"));
+        Assert.That(results.Single().Text, Does.StartWith("Box Boxes/b has 0 Item types with base ICounted"));
     }
 
     [Test]
     public void Required_in_Configure_of_the_concept_needs_one_type_in_each_instance() {
         var definition = new CountArchitecture(parts: box => box.Add<NeededByConcept>().And<Tag>().InParentFolder());
 
-        Assert.That(definition.Counts(TagB).Single().Rule, Is.EqualTo("NeededByConcept requires INeeded in each Box"));
+        Assert.That(definition.Counts(TagB).Single().Text, Does.Contain("the rule \"NeededByConcept requires INeeded in each Box\""));
     }
 
     [Test]
     public void Required_in_Configure_of_the_architecture_needs_each_base_in_each_instance() {
         var definition = new CountArchitecture(parts: box => box.Add<Item>().And<Tag>().InParentFolder(), required: true);
 
-        Assert.That(definition.Counts(ItemA, TagB).Select(r => r.Subject + ": " + r.Rule), Is.EquivalentTo(new[] {
-            "Box Boxes/a: Tag requires ITagged in each Box",
-            "Box Boxes/b: Item requires ICounted in each Box",
-        }));
+        var texts = definition.Counts(ItemA, TagB).Select(r => r.Text).ToList();
+
+        Assert.That(texts, Has.Count.EqualTo(2));
+        Assert.That(texts, Has.One.StartsWith("Box Boxes/a has").And.Contains("the rule \"Tag requires ITagged in each Box\""));
+        Assert.That(texts, Has.One.StartsWith("Box Boxes/b has").And.Contains("the rule \"Item requires ICounted in each Box\""));
     }
 
     [Test]
@@ -117,7 +116,8 @@ public sealed class CountTests {
         var definition = new CountArchitecture(
             parts: box => box.Add<Item>().OfType<ICounted>(required: false).And<Tag>().InParentFolder(), required: true);
 
-        Assert.That(definition.Counts(ItemA, TagB).Select(r => r.Rule), Is.EqualTo(new[] { "Tag requires ITagged in each Box" }));
+        Assert.That(definition.Counts(ItemA, TagB).Select(r => r.Text),
+            Has.Exactly(1).Items.And.All.Contains("the rule \"Tag requires ITagged in each Box\""));
     }
 
     [Test]

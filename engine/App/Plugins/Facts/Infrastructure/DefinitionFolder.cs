@@ -35,7 +35,7 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
     public static bool IsSkippedSource(string block, string source, IReadOnlyList<string> ignoredFolders) {
         var relative = RelativePath.Of(block, source);
         return ReadOptions.IsIgnored(relative, ignoredFolders)
-            || (!relative.StartsWith("..", StringComparison.Ordinal)
+            || (!RelativePath.IsOutside(relative)
                 && relative.Split(Path.DirectorySeparatorChar).Contains(Tests, StringComparer.OrdinalIgnoreCase));
     }
 

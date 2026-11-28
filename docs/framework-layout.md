@@ -1,6 +1,6 @@
 # Repository layout: architecture, framework, packs, engine and tools
 
-Umpire has five groups of code, and each group has one top folder. The definition API references only the markers and the kernel, for the shared helpers in `Umpire.Utility` (its build gets the polyfill of the package `Umpire` and the rule values of the kernel analyzers, as each framework project does), and the kernel and the components know no layer, so a second architecture uses them with no VSA package. Apps use VSA. The framework uses layers of projects.
+Umpire has five groups of code, and each group has one top folder. The definition API references only the markers (its build gets the polyfill of the package `Umpire`, the style switches of the repository and the analyzer entry of the engine, as each framework project does), and the kernel and the components know no layer, so a second architecture uses them with no VSA package. Apps use VSA. The framework uses layers of projects.
 
 To make a first app and fix a first rule error, see [getting-started.md](getting-started.md).
 
@@ -53,7 +53,7 @@ The VSA kernel uses internal members of the kernel and of the messages, as the r
 
 The package `Umpire` depends on `Umpire.Engine`, which holds the analyzer entry of the engine and each DLL that it loads in `analyzers/dotnet/cs/`. The entry is the only Umpire analyzer. The VSA rules select their pack by namespace (`VsaRule.PackNamespace`, `PackSelection` in the analyzer entry): with no code entry, a reference to the assembly `Umpire.Vsa` selects VSA.
 
-`BundleSourceTests` makes sure that each bundle compiles the same files as its source projects. `_UmpireUseBundle=true` (private) makes the source mode (`tools/bundle/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The SDK package builds its rule engine so, because the engine loads the definition of an app and its `Architecture` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Architecture` and `Concept` use `protected` members and internal call methods.
+`BundleSourceTests` makes sure that each bundle compiles the same files as its source projects. `_UmpireUseBundle=true` (private) makes the source mode (`tools/bundle/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The package `Umpire.Engine` builds its rule engine so, because the engine loads the definition of an app and its `Architecture` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Architecture` and `Concept` use `protected` members and internal call methods.
 
 ## Kinds of block
 

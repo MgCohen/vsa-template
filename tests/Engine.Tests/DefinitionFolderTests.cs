@@ -34,6 +34,13 @@ public sealed class DefinitionFolderTests {
         Assert.That(DefinitionFolder.Below(block, ["Draft"]), Is.Empty);
     }
 
+    [TestCase("Tests/Stub.cs", true)]
+    [TestCase("..gen/Tests/Stub.cs", true)]
+    [TestCase("..gen/Stub.cs", false)]
+    public void A_source_in_a_tests_folder_of_the_block_is_skipped(string file, bool skipped) {
+        Assert.That(DefinitionFolder.IsSkippedSource(block, Path.Combine(block, file), []), Is.EqualTo(skipped));
+    }
+
     [Test]
     public void A_test_project_has_no_definition() {
         Write("Shop.Tests/Shop.Tests.csproj");

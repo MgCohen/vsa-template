@@ -40,7 +40,7 @@ sealed record AddKind(
         Templates.Pack,
         Folder: "App/Packs",
         BaseNames: ["Vsa"],
-        NextStep: name => $"Change the app class to App<{name}Kernel, WebHost>, then add parts and rules to "
+        NextStep: name => $"Change the app class to App<{name}Kernel>, then add parts and rules to "
             + $"{name}Architecture. If the kernel gets its own PackageReference items, add "
             + $"<ProjectReference Include=\"App/Packs/{name}/Kernel/{name}.Kernel.csproj\" /> to the root project. "
             + "See docs/pack-variants.md.");

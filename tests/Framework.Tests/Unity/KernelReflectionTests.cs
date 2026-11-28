@@ -1,26 +1,45 @@
 namespace Framework.Tests.Unity;
 
 public sealed class KernelReflectionTests {
-    [TestCase("Microsoft.Extensions.Configuration.Binder")]
-    [TestCase("System.ComponentModel.Annotations")]
-    [TestCase("System.ComponentModel.DataAnnotations")]
-    public void The_kernel_does_not_reference_a_reflection_binder(string assembly) =>
-        Assert.That(BuiltAssembly.OfPortable("Umpire.Kernels").References.Select(reference => reference.Name),
-            Has.No.Member(assembly));
+    static readonly string[] ReflectionBinders = [
+        "Microsoft.Extensions.Configuration.Binder",
+        "System.ComponentModel.Annotations",
+        "System.ComponentModel.DataAnnotations",
+    ];
 
-    [TestCase("Umpire.Kernels", "Microsoft.Extensions.Configuration")]
-    [TestCase("Umpire.Kernels", "Microsoft.Extensions.Configuration.Abstractions")]
-    [TestCase("Umpire.Kernels", "Microsoft.Extensions.Configuration.CommandLine")]
-    [TestCase("Umpire.Kernels", "Microsoft.Extensions.Logging")]
-    [TestCase("Umpire.Kernels", "Microsoft.Extensions.Options")]
-    [TestCase("Umpire.Kernels", "Microsoft.Extensions.Primitives")]
-    [TestCase("Umpire", "Microsoft.Extensions.Configuration")]
-    [TestCase("Umpire", "Microsoft.Extensions.Configuration.Abstractions")]
-    [TestCase("Umpire", "Microsoft.Extensions.Configuration.CommandLine")]
-    [TestCase("Umpire", "Microsoft.Extensions.Logging")]
-    [TestCase("Umpire", "Microsoft.Extensions.Options")]
-    [TestCase("Umpire", "Microsoft.Extensions.Primitives")]
-    public void The_core_runtime_does_not_reference_a_configuration_or_logging_library(string project, string library) =>
-        Assert.That(BuiltAssembly.OfPortable(project).References.Select(reference => reference.Name),
-            Has.No.Member(library));
+    static readonly string[] CoreRuntimeProjects = ["Umpire.Kernels", "Umpire"];
+
+    static readonly string[] ConfigurationAndLoggingLibraries = [
+        "Microsoft.Extensions.Configuration",
+        "Microsoft.Extensions.Configuration.Abstractions",
+        "Microsoft.Extensions.Configuration.CommandLine",
+        "Microsoft.Extensions.Logging",
+        "Microsoft.Extensions.Options",
+        "Microsoft.Extensions.Primitives",
+    ];
+
+    [Test]
+    public void The_kernel_does_not_reference_a_reflection_binder() {
+        var references = ReferenceNames("Umpire.Kernels");
+
+        Assert.Multiple(() => {
+            foreach (var binder in ReflectionBinders) {
+                Assert.That(references, Has.No.Member(binder), $"Umpire.Kernels references {binder}");
+            }
+        });
+    }
+
+    [Test]
+    public void The_core_runtime_does_not_reference_a_configuration_or_logging_library() =>
+        Assert.Multiple(() => {
+            foreach (var project in CoreRuntimeProjects) {
+                var references = ReferenceNames(project);
+                foreach (var library in ConfigurationAndLoggingLibraries) {
+                    Assert.That(references, Has.No.Member(library), $"{project} references {library}");
+                }
+            }
+        });
+
+    static List<string> ReferenceNames(string project) =>
+        BuiltAssembly.OfPortable(project).References.Select(reference => reference.Name).ToList();
 }

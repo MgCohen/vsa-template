@@ -1,6 +1,6 @@
 # Architecture engine
 
-The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedArchitecture(definition)` compiles the definition one time: the block, the options of each part, the use rules, the counts and the matches. If the definition has an error, the constructor throws. The queries of the engine (`engine/App/Plugins/Facts/Domain/Shared/Queries/`) give the answers on plain facts: the part of each type (`PartOf`), the decision for each use (`ResolvedArchitecture.DecisionFor`), and the counts and the matches (`ResolvedArchitecture.Counts`, `Matches`). The engine app (`engine/`) writes the definition as data, reads the snapshots of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
+The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedArchitecture(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries of the engine (`engine/App/Plugins/Facts/Domain/Shared/Queries/`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedArchitecture.DecisionFor`). The counts, the matches and the block places are model rules only (`CountCheck`, `MatchCheck` and `BlockPlaceCheck` in `engine/App/Features/Model/Domain/Rules/`). The engine app (`engine/`) writes the definition as data, reads the snapshots of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
 
 ```mermaid
 flowchart LR
@@ -653,7 +653,7 @@ The hook gives `--project`. It gives `--block` only if the MSBuild property `Ump
 
 ### Find the definition
 
-The app class names its kernel and its host, and the definition names its kernel. No runtime type names a definition. The engine makes only the definition. It reads the app class, the kernel and the definitions from the metadata, and it makes no app type.
+The app class names its kernel, and the definition names its kernel. No runtime type names a definition. The engine makes only the definition. It reads the app class, the kernel and the definitions from the metadata, and it makes no app type.
 
 | Step | Definition of an app block | Example |
 |---|---|---|
@@ -669,7 +669,7 @@ The app class names its kernel and its host, and the definition names its kernel
 - The definitions below a nested project belong to that project. A project that references it gets them in its output too.
 - The folder name `Definition` ignores the case.
 - Each definition with its source in the app block must be the used definition, a base of it, or the definition of an inner block. Else the engine gives `UMP030511`. The definition of an inner pack that names another kernel than the app is not ignored, also if it is a base of the kernel of the app: the pack check uses it. Definitions in a `Tests/` folder, in `umpire.check.ignored_folders` and in DLLs that are not app DLLs do not count.
-- The SDK finds the definition projects below the folder of the project. For a pack kernel outside that folder, put a reference to its definition project in the project file: `<ProjectReference Include="..." ReferenceOutputAssembly="false" Private="false" OutputItemType="_UmpireDefinition" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />`. Without it, the app gets the definition of a base kernel.
+- The build files of the package `Umpire` find the definition projects below the folder of the project. For a pack kernel outside that folder, put a reference to its definition project in the project file: `<ProjectReference Include="..." ReferenceOutputAssembly="false" Private="false" OutputItemType="_UmpireDefinition" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />`. Without it, the app gets the definition of a base kernel.
 - If another check entry is in the folder of an app with a definition, the definition wins.
 - An app class and the key `umpire.architecture` in one folder: the app class makes the folder an app block. If `Definition/` has a definition, it wins, and the key gives `UMP030304`. Else the key names the definition, with no warning. The analyzer entry reads the kernel of the app class in both cases.
 - The analyzer entry also reads each `Kernel` subclass of the compilation as an entry. A kernel of another pack in a project with no app turns the rules of this pack off.
@@ -769,6 +769,12 @@ public static CompileJobReport Send(CompileJobRequest request, CancellationToken
     var result = Running.Value.SendAsync(request, cancellation).GetAwaiter().GetResult();
     return result.IsSuccess ? result.Value : throw new InvalidOperationException(...);
 }
+
+static CompileHost Start() {
+    var host = new CompileHost();
+    new EngineApp().Run(host);
+    return host;
+}
 ```
 
 | Part | Path | Does |
@@ -819,7 +825,7 @@ The console report (`ConsoleReport`) sorts the findings: the findings with no fi
 
 ## Tests of the engine
 
-`tests/Architecture.Tests` uses the fixture apps in `tests/Fixtures/Architecture/` (`GoodApp`, `BadApp`, and the marker DLL `Kit`) with a small test definition. The test harness (`FixtureApps`, `CheckedApp`) reads the DLLs of the test bin with the DLL reader of the Facts plugin, writes a state folder and runs `ModelCheck`: it is the path of a reference folder. `BadApp` has one known problem for each rule ID. `VsaApp` is in the VSA layout and uses `VsaArchitecture`: it has one case for each VSA check, and `VsaAppTests` lists each finding that it expects. `CountTests` and `MatchTests` check the counts, the matches and `Required` on plain type facts, with no DLL.
+`tests/Architecture.Tests` uses the fixture apps in `tests/Fixtures/Architecture/` (`GoodApp`, `BadApp`, and the marker DLL `Kit`) with a small test definition. The test harness (`FixtureApps`, `CheckedApp`) reads the DLLs of the test bin with the DLL reader of the Facts plugin, writes a state folder and runs `ModelCheck`: it is the path of a reference folder. `BadApp` has one known problem for each rule ID. `VsaApp` is in the VSA layout and uses `VsaArchitecture`: it has one case for each VSA check, and `VsaAppTests` lists each finding that it expects. `CountTests`, `MatchTests` and `BlockPlaceTests` check the counts, the matches, `Required` and the block places with the model rules (`CountCheck`, `MatchCheck`, `BlockPlaceCheck`): the helper `ModelRules` writes a snapshot of plain type facts to a temporary state folder, with no DLL.
 
 ## Tests of a definition
 

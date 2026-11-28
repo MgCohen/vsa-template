@@ -3,6 +3,7 @@ using Tests.Shared;
 
 namespace Rules.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class BundleSourceTests {
     static readonly string[] RuntimeProjects = [
         "architecture/Markers/Umpire.Markers.csproj",

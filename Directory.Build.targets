@@ -32,6 +32,15 @@
     <Analyzer Include="$(UmpireLibraryAnalyzer)System.Reflection.MetadataLoadContext.dll" Condition="Exists('$(UmpireLibraryAnalyzer)System.Reflection.MetadataLoadContext.dll')" />
   </ItemGroup>
 
+  <!-- Each NUnit test project of this repository can write a TRX file with the time of each test (the option report-trx, see docs/testing.md).
+       The templates have no central package versions, so they give the version. A consumer test project does not get this package. -->
+  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' == 'true'">
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' != 'true'">
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.4.1" />
+  </ItemGroup>
+
   <!-- The pack takes the documentation file from bin/. The file is not there, so the pack does not take it. -->
   <Target Name="_UmpireKeepDocumentationFileInObj" AfterTargets="DocumentationProjectOutputGroup"
           Condition="'$(CopyDocumentationFileToOutputDirectory)' == 'false'">

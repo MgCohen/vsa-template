@@ -123,7 +123,7 @@ The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors
 
 ## Check job with the model
 
-`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <state folder>] [--mode Error|Warn]` checks all types with no compile (the CheckModel operation, group `08`). The job does not read `--bin`. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. `umpire.check.mode` is in `block.json`, and `--mode` wins over it. If `block.json` cannot be read, the mode comes from `.umpireconfig`, and the default is `Warn`: each error is a warning.
+`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <state folder>] [--mode Error|Warn]` checks all types with no compile (the CheckModel operation, group `08`). The job reads `--bin` only to find the state folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. `umpire.check.mode` is in `block.json`, and `--mode` wins over it. If `block.json` cannot be read, the mode comes from `.umpireconfig`, and the default is `Warn`: each error is a warning.
 
 | Exit code | Meaning |
 |---|---|

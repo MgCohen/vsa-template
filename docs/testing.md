@@ -1,0 +1,86 @@
+# Testing
+
+This guide tells you how to choose the kind of a new test, how to keep the test sets fast, and how to find a slow test. The commands, the test projects and the `tests/Shared` helpers are in `AGENTS.md`, section "Tests".
+
+## The two test sets
+
+| Set | When | Commands | Budget on 4 cores |
+|---|---|---|---|
+| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity" --ignore-exit-code 8` | 1 min for the tests |
+| Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
+
+Run each set one time: the inner loop after each change, the full set one time before a merge. One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
+
+The budget is a guideline, not a failing check. If a PR makes a set go over its budget, the PR text says why. If a workaround makes the build or the tests slower (for example a compiler server that is off), open an issue with its cost.
+
+## Choose the kind of a test
+
+Use the first kind in this list that can show the behavior.
+
+1. **In process.** The test calls the code directly: a query of the engine, a model rule, a host on a `LocalHost`, the analyzer entry through the Roslyn analyzer test library. Most tests are of this kind. Each one takes less than 0.1 s.
+2. **A referenced fixture.** The test project has a `ProjectReference` to a small module in `tests/Fixtures/`, and the test reads its types or its built DLL. The fixture builds with the solution, so the test itself runs in process.
+3. **A built fixture in the repository.** The test runs the engine or the compiler on a fixture folder in `tests/Fixtures/` that the solution builds (for example the Parity tests). Mark the class `[Category("Parity")]` or `[Category("Package")]`.
+4. **A workspace.** The test copies a fixture to a temporary folder with `Workspace.Create(folder)` and builds it from the packages of the local feed. Use it only for a behavior that only a real consumer build shows: the build files of a package, the check after the build, the severity of a finding in the build output. Mark the class `[Category("Package")]`.
+5. **A package test.** The test reads the packed files of the local feed (`LocalFeed.Path`) with no build. Mark the class `[Category("Package")]`.
+
+A new workspace or a new pack needs a reason. Prefer one workspace for a class: build it one time in `[OneTimeSetUp]`, and give each test a fresh copy of the built folder (`BuiltCopy` in `tests/Rules.Tests/`). Do not make a workspace for each test case.
+
+## The categories
+
+| Category | Put it on | The inner loop |
+|---|---|---|
+| `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
+| `Parity` | The parity tests of the check model (`tests/Engine.Tests/Model/Parity/`) | Skips it |
+
+Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.
+
+## Run slow classes at the same time
+
+NUnit runs the classes of one test project one after the other, unless a class says otherwise. The test projects run at the same time. So the slowest project sets the time of the full set.
+
+- A class with its own workspace and no shared state can run at the same time as other such classes: `[Parallelizable(ParallelScope.Self)]` (for example `DefinitionBuildTests` and `SeverityBuildTests`, which share the base `ShopBuildTests` but each have their own workspace).
+- A class whose test cases share no state can run its cases at the same time: `[Parallelizable(ParallelScope.Children)]` (for example `ParityTests`: each case has its own temporary state folders).
+- A class that changes a global state (the compiler server, an environment variable, a file of the repository) stays `[NonParallelizable]` (for example `SharedCompilerTests`).
+- Two tests that change or read the same fixture folder take `FixtureLock.Take(fixture)`. The lock works across test processes and across the threads of one process.
+
+## FixtureLock
+
+`FixtureLock.Take(fixture)` is a lock file in `artifacts~/fixture-locks/`. Take it:
+
+- in a test that changes a file of a fixture in `tests/Fixtures/`, and
+- in a test that reads the files of a fixture while another test process can change them (for example the parity test and the copy of Notes).
+
+Hold the lock only for the time that the test uses the files.
+
+## Find a slow test
+
+1. Run a set with a TRX report:
+
+   ```bash
+   dotnet test --solution Umpire.slnx --no-build --report-trx --results-directory artifacts~/test-results
+   ```
+
+   Each NUnit test project of this repository has the TRX extension (`Microsoft.Testing.Extensions.TrxReport`, in the root `Directory.Build.targets`). A consumer test project does not get it.
+2. List the slowest test projects, classes and tests:
+
+   ```bash
+   dotnet run tools/testtimes/testtimes.cs -- artifacts~/test-results 20
+   ```
+
+   The first table gives the wall time of each test project. The longest project sets the time of the full set. The other two tables give the sum of the test times of each class and the time of each test.
+3. Look first at the classes that build. A build takes 1 to 40 s, and a code test takes less than 0.1 s. To make a set faster, change the build tests, not the code tests.
+
+## Times on 2026-11-28
+
+Measured on a 4-core machine with a warm feed and the shared compiler on. The full set has 2,168 tests (11 skipped).
+
+| Value | Before the test cleanup | After the test cleanup |
+|---|---|---|
+| Full set, wall time | 4 min 27 s | 3 min 34 s and 3 min 35 s (two runs) |
+| Full set, new feed | | 4 min 20 s |
+| Engine.Tests | 239 s (ParityTests 198 s, one case at a time) | 166 s (the Parity cases at the same time) |
+| Rules.Tests | 223 s (DefinitionBuildTests 135 s) | 153 s (the build classes at the same time) |
+| ParityTests alone | 2 min 48 s wall, 2 min 57 s CPU | 1 min 26 s wall, 2 min 17 s CPU |
+| Inner loop | | 53 s for 1,954 tests |
+
+The full set is limited by the CPU: three test projects (Engine.Tests, Rules.Tests and Cli.Tests) now take about the same time. More parallel classes did not make it faster (a test with the Cli cases at the same time took 3 min 54 s). To make it faster again, remove builds.

@@ -199,7 +199,7 @@ protected override void Rules(RuleBook rules) {
 
 Then do these steps:
 
-1. Change the app class to `App<<Name>Kernel, WebHost>`.
+1. Change the app class to `App<<Name>Kernel>`.
 2. Add the concept records to `Definition/`.
 3. Add the parts and the rules to `<Name>Architecture`.
 4. Put the bases of the new module kind in `Kernel/`.

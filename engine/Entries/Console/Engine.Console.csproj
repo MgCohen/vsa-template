@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The console entry of the rule engine: new EngineApp<EngineConsoleHost>().Run(args). It closes the host, reads the job
+  <!-- The console entry of the rule engine: new EngineApp().Run(new EngineConsoleHost(args)). The host reads the job
        word and writes the report as build lines. The assembly name is umpire-engine, so the package Umpire.Engine and the
        hook find tools/net8.0/umpire-engine.dll. It is the executable of the engine block, so the hook runs the engine
        check after its build (UmpireEngine). -->

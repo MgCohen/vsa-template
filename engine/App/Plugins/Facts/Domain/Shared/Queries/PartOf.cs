@@ -20,7 +20,7 @@ sealed class PartOf {
         dllPlaces = [.. folderParts.Where(p => (p.IsBlockPlace || p.IsKernelRoot) && !p.IsGroup && p.Concept is Blocks.Block && p.Children.Count > 0)];
         aliases = [.. resolved.Config.FolderAliases, .. folderAliases];
         this.blockFolder = blockFolder;
-        this.innerBlocks = [.. innerBlocks.Select(folder => Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar) + Path.DirectorySeparatorChar)];
+        this.innerBlocks = [.. innerBlocks.Select(Path.GetFullPath)];
     }
 
     public static Bindings Bind(
@@ -131,7 +131,7 @@ sealed class PartOf {
         return part == resolved.Root ? null : part;
     }
 
-    bool InInnerBlock(string file) => innerBlocks.Any(folder => file.StartsWith(folder, StringComparison.OrdinalIgnoreCase));
+    bool InInnerBlock(string file) => innerBlocks.Any(folder => RelativePath.IsUnder(folder, file));
 
     FolderMatch? BlockPlace(IReadOnlyList<string> paths) => paths
         .Select(FoldersOf)
@@ -142,7 +142,7 @@ sealed class PartOf {
         .FirstOrDefault();
 
     List<string> PathsInBlock(string relative) {
-        if (relative.StartsWith("..", StringComparison.Ordinal) || Path.IsPathRooted(relative)) {
+        if (RelativePath.IsOutside(relative)) {
             return [];
         }
         return aliases.Count == 0 ? [relative] : AliasedPaths(relative);

@@ -23,10 +23,9 @@ Make one base check system. VSA details come later.
 
 ## State of the code
 
-- Streams A (check model), B (link reversed) and C (VSA rule lines) are in `main` (#375).
-- Exit codes, the warning default and `UMP030513` are in `main` (#377). This repository stays strict (root `Directory.Build.props`, `engine/.umpireconfig`).
-- The check model is in `check/` (`docs/check-model.md`). The build still uses the engine in `engine/`. The topology review merges both into one engine (`next-work.md`, phase 3).
-- Last published preview: `0.2.0-preview.24`. It does not have #375 and #377. The consumers are not updated.
+- Phases 0 to 5 of `next-work.md` and the host model of the sibling session are in `main`. The unification pass reviews them together.
+- The check model is in the engine (`engine/App/Features/Model/`, `docs/check-model.md`). The build uses it.
+- Last published preview: `0.2.0-preview.24`. The consumers are not updated.
 - #78 is a paused draft. Do not touch it.
 
 ## Decisions
@@ -61,7 +60,7 @@ definition + one snapshot for each project -> app model (not saved) -> jobs -> o
 **First version.** Findings are warnings by default and do not block a build, also with `TreatWarningsAsErrors`. The command has at least three exit codes: all good, the run ended and has findings, something broke. A definition source that no build loads gives a warning.
 
 **D1 to D3 (link reversed)**
-- The runtime is `App<VsaKernel, WebHost>` with no definition. The definition is `Architecture<VsaKernel>` in its own check-time DLL.
+- The runtime is `App<VsaKernel, WebHost>` with no definition (now `App<VsaKernel>`: the entry gives the host to `Run`, see "App and host split"). The definition is `Architecture<VsaKernel>` in its own check-time DLL.
 - The runtime pack class is removed. A pack is only a concept: a block kind and folders (#198).
 - `Architecture<TKernel>` is a work form. Examine it later.
 - To find the architecture: the app, its kernel, then the architecture that matches the kernel closest. If two have the same kernel, the one in the `Definition/` of the app wins (technical choice).
@@ -73,9 +72,8 @@ definition + one snapshot for each project -> app model (not saved) -> jobs -> o
 
 ## Queue
 
-1. `next-work.md`, phase 0: the spike. The Visual Studio test needs the computer of the user.
-2. `next-work.md`, phases 1 to 6.
-3. K5 (#344) with P11, K6, #359, #360, #362.
+1. `next-work.md`, "Next": the unification pass, V37 (tests), phase 6 (release).
+2. K5 (#344) with P11, K6, #359, #360, #362.
 
 ## Working rules of the user
 
