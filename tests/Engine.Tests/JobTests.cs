@@ -69,19 +69,17 @@ public sealed class JobTests {
     [TestCase(ReportMode.Error, 1)]
     [TestCase(ReportMode.Warn, 0)]
     public async Task The_console_entry_converts_the_report_of_a_job_into_the_exit_code(ReportMode mode, int exitCode) {
-        var host = new EngineConsoleHost { ModuleProvider = new FixedModules(RunEngineTests.EngineModules()) };
+        string[] args = ["jobs", "build", "--project", root, "--bin", root, "--mode", mode.ToString()];
+        var host = new EngineConsoleHost(args) { ModuleProvider = new FixedModules(RunEngineTests.EngineModules()) };
         try {
-            string[] args = ["jobs", "build", "--project", root, "--bin", root, "--mode", mode.ToString()];
-            var services = host.Build(args, new EngineApp<EngineConsoleHost>());
-            var operation = services.GetServices<Operation>().Single(o => o.Group == "jobs" && o.Name == "build");
+            var services = host.Build(new EngineApp());
             using var scope = services.CreateScope();
 
-            var request = new BuildJobRequest(root, root, Mode: mode);
-
-            var result = await operation.Invoke(scope.ServiceProvider, request, default);
+            var result = await scope.ServiceProvider.SendAsync(
+                new Operation("jobs/build", new Dictionary<string, string?> { ["project"] = root, ["bin"] = root, ["mode"] = mode.ToString() }));
 
             Assert.That(result.Value, Is.InstanceOf<BuildJobReport>());
-            Assert.That(result.ExitCode, Is.EqualTo(exitCode));
+            Assert.That(ConsoleReport.Of((JobReport)result.Value!).ExitCode, Is.EqualTo(exitCode));
             Assert.That(ConsoleReport.Of((JobReport)result.Value!).Lines, Has.One.Contains("UMP030303"));
         } finally {
             host.Dispose();
@@ -126,13 +124,13 @@ public sealed class JobTests {
 
     [Test]
     public void The_console_entry_names_the_two_jobs() {
-        var host = new EngineConsoleHost { ModuleProvider = new FixedModules(RunEngineTests.EngineModules()) };
+        var host = new EngineConsoleHost(["jobs", "check"]) { ModuleProvider = new FixedModules(RunEngineTests.EngineModules()) };
         try {
-            var services = host.Build(["jobs", "check"], new EngineApp<EngineConsoleHost>());
+            var services = host.Build(new EngineApp());
 
-            var words = services.GetServices<Operation>().Select(o => $"{o.Group} {o.Name}");
+            var names = services.GetRequiredService<IOperationConverter>().Names;
 
-            Assert.That(words, Is.EquivalentTo(new[] { "jobs build", "jobs check" }));
+            Assert.That(names, Is.EquivalentTo(new[] { "jobs/build", "jobs/check" }));
         } finally {
             host.Dispose();
         }

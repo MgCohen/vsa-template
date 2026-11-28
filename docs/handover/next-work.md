@@ -4,7 +4,7 @@ This plan replaces brief D. It follows the decisions in `open-questions.md`, sec
 
 Base: `main`. Small PRs, one reviewer subagent for each diff. The user decides each merge of a PR about rules, analyzers or the public API.
 
-## State on 2026-11-27 (short)
+## State on 2026-11-28 (short)
 
 | Phase | State |
 |---|---|
@@ -15,13 +15,14 @@ Base: `main`. Small PRs, one reviewer subagent for each diff. The user decides e
 | 3 Engine | Done: `EngineApp<THost>`, jobs and operations, engine library on `netstandard2.0`, the check model and all analyzers inside the engine |
 | 4 Switch | Part 1 done (#406): the build checks on the model path from the snapshots of the compile, and no PDB is read for type facts. Part 2 done (#412): the engine reads reference folder DLLs into the model with `MetadataLoadContext`; ArchUnitNET, `TypeFactSource` and the Rules operation are gone |
 | 5 Consumers of the engine | Done (#407): the `umpire` tool is an app on `ConsoleHost`, `umpire check` runs the engine of the app, `VsaUnitTest` sends requests through `LocalHost`. The definition test base keeps the engine queries |
-| 6 Release | Not started: needs the computer of the user |
+| Host model (sibling session) | Done: #408 (decisions), #414 (hub steps), #415 (`Operation` is the message of a host, one converter), #416 (`AppInstance Run(AppHost)`), #420 (the bus in the kernel). One app has one host in each process (2026-11-28); `Run(params AppHost[])` waits in #409 |
+| Engine fixes | Done: #417 (in-block types of `Umpire.*` assemblies are checked), #419 (the analyzer entry passes the check, no file I/O in the engine domain) |
+| Notifications between processes | Research done (#421, `docs/research/`). Plan page https://claude.ai/artifact/8fizoRmT8LnidQYmGDkN6U. 7 questions wait for the user |
+| 6 Release | Not started: needs the computer of the user. The consumer repos and the vsa-unity package need updates before the next release |
 
 Answers of 2026-11-27 (see `open-questions.md`): reference folders C (read with `MetadataLoadContext`, ArchUnitNET goes), the tool B (a VSA app in `tooling/`), exit code C (the tool gives the exit code of its child).
 
-Open questions from #412:
-1. A project DLL in `deps.json` with no snapshot gives `UMP030802`, and the engine does not read it. A: keep it (now). B: read the DLL facts as a fallback, with a warning. Opinion: A.
-2. Base type chains in Unity. A: vsa-unity adds the Unity DLL folder to `umpire.check.references`. B: the engine finds the Unity DLLs. Opinion: A.
+The questions of #412 have answers: a project DLL with no snapshot keeps `UMP030802` (A); Unity base types are parked for vsa-unity.
 
 Done (#413): the `umpire` tool is a VSA app in `tooling/` and a checked block; after a signal, `umpire test` and `umpire check` give the exit code of the child. Its Q2 (exit code 130 for a partial `umpire test`) is accepted as a technical choice.
 
@@ -73,8 +74,9 @@ Follow-up: the default interface methods are removed in draft PR #382 (accepted 
 | Done: the portable layer and the bundles target `netstandard2.0` (PR #392) | P2, entry design |
 | If an app class still has a generic parameter after the app and host split, fix `AppClass.KernelsOf`: refuse only an open kernel | Spike, assumption 4 |
 | The analyzer entry gets a fixed module list and its own `.umpireconfig` path | Spike finding |
-| Split the app, the composition and the host: `App` is the lifecycle with one start method and gets the host as a value, `Composition` only installs (core, kernel, modules, the self-install of the host), `AppHost` is only the transport | App and host split |
-| One operation flow for all transports. Each transport only converts its input (arguments, a request, a payload) and its output. `IRequest` is a basic type | App and host split |
+| Done: the app and the host split (PR #416). `App<TKernel>` has one start method, `AppInstance Run(AppHost host)`: the entry makes the host with its arguments. `AppInstance` holds the run: `Completion`, `State`, `Stop`, `DisposeAsync`. More than one host at a time and the platform facts stay open in #409 | App and host split, Reversed host model |
+| Done: the core `Operation` DTO and one operation converter of the architecture (PR #415). Each host converts its input to it, and a missing converter is a warning | Operations and the hub, Operation converter |
+| Done: the hub steps (PR #414). Done: the message bus is in the kernel (`framework/Kernel/Messages/`, the part `KernelParts.Messages`, namespace `Umpire.Messages.Handlers`), and a hub step in a feature module gives `UMP020301` (this PR) | Operations and the hub |
 | Done: `LocalHost` and `Send`, through the `Operation` path, with a typed `Send` in the VSA kernel (PR #393). The engine accepts an app class with an open host | Entry design |
 | Done: `LoadedTypes` and `ClosedBase` in `framework/Kernel/Utility/`, namespace `Umpire.Utility` (PR #387). Still to move: the file writer and the version check, with phase 2 | Q1, P8 |
 | Done: our own TOML reader, no Tomlyn (PR #388) | K4 Q4 |
