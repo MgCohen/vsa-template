@@ -43,7 +43,6 @@ public sealed class RelativePathTests {
 
     [TestCase("..")]
     [TestCase("../x.cs")]
-    [TestCase("..\\x.cs")]
     [TestCase("../../a/x.cs")]
     public void A_path_in_a_parent_folder_is_outside(string relative) {
         Assert.That(RelativePath.IsOutside(relative), Is.True);

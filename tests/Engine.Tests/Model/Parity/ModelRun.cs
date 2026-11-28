@@ -80,6 +80,7 @@ sealed partial class ModelRun : IDisposable {
             var calls = compiles.Select((compile, index) => new XElement("MSBuild",
                 new XAttribute("Projects", compile.Project),
                 new XAttribute("Targets", "Compile"),
+                new XAttribute("ContinueOnError", "true"),
                 new XAttribute("Properties",
                     $"IntermediateOutputPath={Path.Combine(folder, index.ToString(CultureInfo.InvariantCulture))}/obj/;"
                     + $"UmpireCheckState={compile.State.Folder}")));

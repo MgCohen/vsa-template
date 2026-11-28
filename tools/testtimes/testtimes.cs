@@ -50,7 +50,9 @@ TestResult.Run ReadRun(string file) {
             Duration((string?)result.Attribute("duration"))))
         .ToList();
     var times = root.Element(ns + "Times");
-    var wall = times is null ? TimeSpan.Zero : Time(times, "finish") - Time(times, "start");
+    var wall = times?.Attribute("start") is null || times.Attribute("finish") is null
+        ? TimeSpan.Zero
+        : Time(times, "finish") - Time(times, "start");
     var name = Path.GetFileNameWithoutExtension(file);
     return new TestResult.Run(name.Contains('_') ? name[..name.IndexOf('_')] : name, wall, results);
 }

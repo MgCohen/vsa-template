@@ -39,8 +39,7 @@ public static class RelativePath {
     public static bool IsOutside(string relative) =>
         Path.IsPathRooted(relative)
         || relative == ".."
-        || relative.StartsWith("../", StringComparison.Ordinal)
-        || relative.StartsWith("..\\", StringComparison.Ordinal);
+        || Separators.Any(separator => relative.StartsWith(".." + separator, StringComparison.Ordinal));
 
     public static bool IsUnder(string folder, string path) => !IsOutside(Of(folder, path));
 
