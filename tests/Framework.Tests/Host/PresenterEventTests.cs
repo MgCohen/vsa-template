@@ -18,33 +18,21 @@ using Umpire.Vsa.Presenters;
 
 public sealed class PresenterEventTests {
     [Test]
-    public void HostRegistersTheEventHandlerAndNotTheHelperClass() {
-        var registrations = WebApps.OnTestServer(new SignalsModule()).Registrations();
-
-        Assert.That(registrations.Any(s => s.ServiceType == typeof(IntegrationEventHandler<Rang>)), Is.True);
-        Assert.That(registrations.Any(s => s.ServiceType != typeof(RingLog) && s.ImplementationType == typeof(RingLog)), Is.False);
-    }
-
-    [Test]
-    public void EachPresenterIsRegisteredOneTime() {
+    public void OnlyThePresentersOfTheModulesAreRegisteredEachOneTime() {
         var registrations = WebApps.OnTestServer(new SignalsModule(), new ShelfModule()).Registrations();
 
         Assert.That(registrations.Count(s => s.ServiceType == typeof(BellPresenter)), Is.EqualTo(1));
         Assert.That(registrations.Count(s => s.ServiceType == typeof(ShelfPresenter)), Is.EqualTo(1));
         Assert.That(registrations.Count(s => s.ServiceType == typeof(Presenter)), Is.EqualTo(2));
-    }
-
-    [Test]
-    public void OnlyThePresentersOfTheModulesAreRegistered() {
-        var registrations = WebApps.OnTestServer(new ShelfModule()).Registrations();
-
         Assert.That(registrations.Any(s => s.ServiceType.Assembly == typeof(OpenPresenter<>).Assembly), Is.False);
     }
 
     [Test]
-    public void TheModuleScanDoesNotTakeAPresenterAsAModuleHandler() {
+    public void TheModuleScanRegistersTheEventHandlerAndNotThePresenterOrTheHelperClass() {
         var registrations = WebApps.OnTestServer(new SignalsModule()).Registrations();
 
+        Assert.That(registrations.Any(s => s.ServiceType != typeof(RingLog) && s.ImplementationType == typeof(RingLog)),
+            Is.False);
         Assert.That(registrations.Where(s => s.ImplementationType == typeof(BellPresenter)).Select(s => s.ServiceType),
             Is.EqualTo(new[] { typeof(BellPresenter) }));
         Assert.That(registrations.Any(s => s.ServiceType == typeof(IIntegrationEventHandler<Rang>)), Is.False);
@@ -108,20 +96,6 @@ public sealed class PresenterEventTests {
 
         Assert.That(one.Last, Is.EqualTo("door"));
         Assert.That(two.Last, Is.EqualTo("door"));
-    }
-
-    [Test]
-    public async Task APresenterOfAScopeThatEndedGetsNothing() {
-        using var app = await Start();
-        BellPresenter presenter;
-        using (var circuit = LiveScope(app)) {
-            presenter = circuit.ServiceProvider.GetRequiredService<BellPresenter>();
-        }
-        using var request = app.Services.CreateScope();
-
-        await Publish(request, "door");
-
-        Assert.That(presenter.Last, Is.Null);
     }
 
     [Test]

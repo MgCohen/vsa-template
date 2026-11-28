@@ -39,15 +39,9 @@ public sealed class CountArchitecture(Action<RuleBook>? rules = null, Action<Par
     public const string BlockFolder = "C:/count-app/App";
     public const string OutsideFolder = "C:/count-app/Other";
 
-    public IReadOnlyList<CountResult> Counts(params TypeFacts[] types) {
-        var resolved = new ResolvedArchitecture(this);
-        return resolved.Counts(resolved.Place(types, BlockFolder));
-    }
+    public IReadOnlyList<ModelRules.RuleFinding> Counts(params TypeFacts[] types) => ModelRules.Counts(this, BlockFolder, types);
 
-    public IReadOnlyList<MatchResult> Matches(params TypeFacts[] types) {
-        var resolved = new ResolvedArchitecture(this);
-        return resolved.Matches(resolved.Place(types, BlockFolder));
-    }
+    public IReadOnlyList<ModelRules.RuleFinding> Matches(params TypeFacts[] types) => ModelRules.Matches(this, BlockFolder, types);
 
     public IReadOnlyList<ContentResult> Names(params TypeFacts[] types) {
         var resolved = new ResolvedArchitecture(this);

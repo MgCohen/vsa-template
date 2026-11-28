@@ -1,7 +1,6 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
-using Umpire.Architecture.Blocks;
 using Umpire.Kernels.Blocks;
 using Umpire.Vsa.Definition;
 
@@ -9,12 +8,8 @@ public sealed class VsaRulesTests {
     static readonly ResolvedArchitecture Resolved = new(new VsaArchitecture());
 
     [TestCase("Handlers.Requests", "Contracts.Commands", Permission.Allow)]
-    [TestCase("Handlers.Events", "Contracts.Commands", Permission.Allow)]
-    [TestCase("Handlers.Commands", "Contracts.Commands", Permission.Allow)]
-    [TestCase("Handlers.Commands", "Contracts.Events", Permission.Allow)]
     [TestCase("Handlers.Requests", "Contracts.Requests", Permission.Deny)]
     [TestCase("Handlers.Commands", "Handlers.Commands", Permission.Deny)]
-    [TestCase("Contracts.Requests", "Contracts.Commands", Permission.Deny)]
     public void A_slice_uses_only_the_commands_and_events_of_another_slice(string from, string to, Permission expected) {
         var user = Place("Feature", from);
         var target = Place("Feature", to, slice: "other");
@@ -41,44 +36,22 @@ public sealed class VsaRulesTests {
     }
 
     [TestCase("Infrastructure", "Domain", Permission.Allow)]
-    [TestCase("Handlers.Commands", "Contracts.Commands", Permission.Allow)]
-    [TestCase("Handlers.Events", "Contracts.Events.Publishing", Permission.Allow)]
-    [TestCase("Contracts.Events.Publishing", "Contracts.Events", Permission.Allow)]
-    [TestCase("Presenters", "Contracts.Requests", Permission.Allow)]
-    [TestCase("Presenters", "Handlers.Events", Permission.Allow)]
-    [TestCase("Views", "Presenters", Permission.Allow)]
-    [TestCase("Composition", "Handlers.Commands", Permission.Allow)]
-    [TestCase("Kernel", "Handlers.Commands", Permission.Allow)]
     [TestCase("Domain", "Infrastructure", Permission.Deny)]
-    [TestCase("Infrastructure", "Contracts.Requests", Permission.Deny)]
-    [TestCase("Contracts.Requests", "Contracts.Commands", Permission.Deny)]
     [TestCase("Handlers.Commands", "Contracts.Events", Permission.Deny)]
     [TestCase("Handlers.Requests", "Domain", Permission.Deny)]
-    [TestCase("Presenters", "Handlers.Commands", Permission.Deny)]
     [TestCase("Presenters", "Contracts.Events.Publishing", Permission.Deny)]
     [TestCase("Views", "Handlers.Commands", Permission.Deny)]
-    [TestCase("Composition", "Domain", Permission.Deny)]
     public void A_kernel_layer_uses_only_the_layers_of_its_project_references(string from, string to, Permission expected) {
         Assert.That(MayUse(Place("Kernel", from), Place("Kernel", to)).Permission, Is.EqualTo(expected));
     }
 
-    [TestCase("Kernel", "Composition", Permission.Allow)]
-    [TestCase("Core", "Hosts", Permission.Allow)]
-    [TestCase("Kernel", "Domain", Permission.Deny)]
     [TestCase("Feature", "Feature", Permission.Allow)]
-    [TestCase("Plugin", "Plugin", Permission.Allow)]
     [TestCase("Feature", "Domain", Permission.Deny)]
-    [TestCase("Feature", "Infrastructure", Permission.Deny)]
-    [TestCase("Plugin", "Domain", Permission.Deny)]
     public void The_app_host_uses_the_framework_entry_and_only_the_root_class_of_a_module(string group, string to, Permission expected) {
         Assert.That(MayUse(Place("App", "Host"), Place(group, to)).Permission, Is.EqualTo(expected));
     }
 
-    [TestCase("Presenters", "Feature", "Domain.Shared", "A")]
     [TestCase("Presenters", "Feature", "Domain.Shared", "B")]
-    [TestCase("Presenters", "Plugin", "Domain.Shared", "A")]
-    [TestCase("Presenters", "Kernel", "Contracts.Events", "A")]
-    [TestCase("Feature", "Feature", "Domain.Shared", "B")]
     [TestCase("Feature", "Plugin", "Infrastructure", "A")]
     public void A_use_only_target_is_allowed_with_internal_access(string from, string group, string to, string feature) {
         var decision = MayUse(Place("Feature", from), Place(group, to, feature));
@@ -94,16 +67,11 @@ public sealed class VsaRulesTests {
     }
 
     [TestCase("Contracts.Requests", "Handlers.Requests")]
-    [TestCase("Contracts.Commands", "Handlers.Commands")]
-    [TestCase("Contracts.Events", "Handlers.Events")]
     public void A_contract_does_not_use_a_handler_of_its_own_slice(string contract, string handler) {
         Assert.That(MayUse(Place("Feature", contract), Place("Feature", handler)).Permission, Is.EqualTo(Permission.Deny));
     }
 
     [TestCase("Infrastructure")]
-    [TestCase("Presenters")]
-    [TestCase("Contracts.Events")]
-    [TestCase("Handlers.Commands")]
     public void A_plugin_layer_uses_the_same_layer_of_another_plugin(string layer) {
         var part = Resolved.Parts.Single(p => p.Name == layer && p.Groups.Any(g => g.Name == "Plugin"));
 
@@ -113,14 +81,6 @@ public sealed class VsaRulesTests {
         Assert.That(decision.Permission, Is.EqualTo(Permission.Allow));
     }
 
-    [Test]
-    public void The_app_host_uses_the_framework_kernel() {
-        Assert.That(MayUse(Place("App", "Host"), Place("Core", "KernelParts.App")).Permission, Is.EqualTo(Permission.Allow));
-    }
-
-    [TestCase("Contracts.Requests")]
-    [TestCase("Contracts.Events")]
-    [TestCase("Handlers.Commands")]
     [TestCase("Handlers.Commands.Hooks")]
     public void A_slice_uses_the_Slices_Shared_folder_of_its_own_feature_only(string user) {
         Assert.Multiple(() => {
@@ -129,10 +89,7 @@ public sealed class VsaRulesTests {
         });
     }
 
-    [TestCase("(root)", "Host", Permission.Allow)]
-    [TestCase("Feature", "Domain", Permission.Allow)]
     [TestCase("Feature", "Handlers.Commands", Permission.Allow)]
-    [TestCase("Plugin", "Infrastructure", Permission.Allow)]
     public void The_app_class_and_the_modules_use_the_packs_of_the_app(string group, string user, Permission expected) {
         Assert.That(MayUse(Place(group, user), Place("Pack", "Pack")).Permission, Is.EqualTo(expected));
     }

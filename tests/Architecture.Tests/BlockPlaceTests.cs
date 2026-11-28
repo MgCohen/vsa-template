@@ -1,7 +1,7 @@
 namespace EngineCore.Tests;
 
-using Facts.Infrastructure;
 using Umpire.Architecture;
+using Model = Umpire.CheckModel;
 
 public record Tool : Concept {
     public override string Folder => "Tools";
@@ -70,68 +70,60 @@ public sealed class BlockPlaceTests {
 
     [Test]
     public void An_outer_part_that_covers_an_inner_block_is_a_problem() {
-        var covered = Resolved().CoveredBlocks(block, Inner("Boxes/a"));
+        Directory.CreateDirectory(Path.Combine(block, "Boxes", "a"));
+        var covered = Covered("Boxes/a");
 
-        Assert.That(covered.Select(c => c.Part.Name), Is.EqualTo(new[] { "Box" }));
-        Assert.That(covered.Single().Folder, Is.EqualTo(Path.Combine(block, "Boxes", "a")));
+        Assert.That(covered.Select(PartOf), Is.EqualTo(new[] { "Box" }));
+        Assert.That(covered.Single().File, Is.EqualTo("Boxes/a"));
+        Assert.That(covered.Single().Severity, Is.EqualTo(Model.Severity.Error));
     }
 
     [Test]
     public void An_outer_part_that_contains_an_inner_block_is_a_problem() {
-        var covered = Resolved().CoveredBlocks(block, Inner("Boxes/a/Deep/Store"));
-
-        Assert.That(covered.Select(c => c.Part.Name), Is.EqualTo(new[] { "Box" }));
+        Assert.That(Covered("Boxes/a/Deep/Store").Select(PartOf), Is.EqualTo(new[] { "Box" }));
     }
 
     [Test]
     public void A_block_above_the_part_folders_names_the_nearest_part_below_it() {
-        var covered = Resolved().CoveredBlocks(block, Inner("Boxes"));
-
-        Assert.That(covered.Select(c => c.Part.Name), Is.EqualTo(new[] { "Box" }));
+        Assert.That(Covered("Boxes").Select(PartOf), Is.EqualTo(new[] { "Box" }));
     }
 
     [Test]
     public void A_block_in_a_part_folder_names_that_part_and_not_a_part_below_it() {
-        var covered = Resolved().CoveredBlocks(block, Inner("Boxes/a"));
-
-        Assert.That(covered.Select(c => c.Part.Name), Is.EqualTo(new[] { "Box" }));
+        Assert.That(Covered("Boxes/a").Select(PartOf), Is.EqualTo(new[] { "Box" }));
     }
 
     [Test]
     public void A_block_in_an_inner_block_is_the_problem_of_that_block() {
-        Assert.That(Resolved().CoveredBlocks(block, Inner("Tools", "Tools/Boxes/a")), Is.Empty);
+        Assert.That(Covered("Tools", "Tools/Boxes/a"), Is.Empty);
     }
 
     [Test]
     public void A_block_out_of_each_part_folder_is_not_covered() {
-        Assert.That(Resolved().CoveredBlocks(block, Inner("Other/Store")), Is.Empty);
+        Assert.That(Covered("Other/Store"), Is.Empty);
     }
 
     [Test]
     public void A_block_at_its_place_is_not_covered() {
         Directory.CreateDirectory(Path.Combine(block, "Packs", "Alpha"));
 
-        Assert.That(Resolved().CoveredBlocks(block, Inner("Tools", "Packs/Alpha")), Is.Empty);
+        Assert.That(Covered("Tools", "Packs/Alpha"), Is.Empty);
     }
 
     [Test]
     public void A_place_with_no_block_is_a_problem() {
         Directory.CreateDirectory(Path.Combine(block, "Tools"));
-        var empty = Empty(Resolved(), []);
-
-        Assert.That(empty.Select(e => e.Folder), Is.EqualTo(new[] { Path.Combine(block, "Tools") }));
+        Assert.That(Empty(new PlaceArchitecture(), []), Is.EqualTo(new[] { "Tools" }));
     }
 
     [Test]
     public void A_place_with_no_folder_and_no_body_is_a_problem() {
-        var empty = Empty(Resolved(), []);
-
-        Assert.That(empty.Select(e => e.Folder), Is.EqualTo(new[] { Path.Combine(block, "Tools") }));
+        Assert.That(Empty(new PlaceArchitecture(), []), Is.EqualTo(new[] { "Tools" }));
     }
 
     [Test]
     public void A_place_of_a_block_with_a_body_and_no_folder_is_the_DLL_form_and_no_problem() {
-        Assert.That(Empty(new ResolvedArchitecture(new BodyPlaceArchitecture()), []), Is.Empty);
+        Assert.That(Empty(new BodyPlaceArchitecture(), []), Is.Empty);
     }
 
     [Test]
@@ -140,9 +132,7 @@ public sealed class BlockPlaceTests {
             Directory.CreateDirectory(Path.Combine(block, "Packs", folder));
         }
 
-        var empty = Empty(Resolved(), Inner("Tools", "Packs/Alpha"));
-
-        Assert.That(empty.Select(e => e.Folder), Is.EqualTo(new[] { Path.Combine(block, "Packs", "Beta") }));
+        Assert.That(Empty(new PlaceArchitecture(), Inner("Tools", "Packs/Alpha")), Is.EqualTo(new[] { "Packs/Beta" }));
     }
 
     [Test]
@@ -159,8 +149,13 @@ public sealed class BlockPlaceTests {
     TypeFacts Fact(string folder, string name) =>
         new($"App.{name}", name, "App", new Source(Path.Combine(block, folder, name + ".cs"), 1), [], [], [], []);
 
-    IReadOnlyList<BlockPlace> Empty(ResolvedArchitecture resolved, IReadOnlyList<string> inner) =>
-        resolved.EmptyPlaces(block, inner, new BlockFolderSource().Read(new BlockFolderQuery(block, resolved.BlockPlaceFolders())));
+    static string PartOf(ModelRules.RuleFinding finding) => finding.Text.Split(' ')[0];
+
+    IReadOnlyList<ModelRules.RuleFinding> Covered(params string[] inner) =>
+        [.. ModelRules.BlockPlaces(new PlaceArchitecture(), block, Inner(inner)).Where(f => f.Code == Model.RuleCodes.CoveredBlock)];
+
+    IReadOnlyList<string?> Empty(Architecture definition, IReadOnlyList<string> inner) =>
+        [.. ModelRules.BlockPlaces(definition, block, inner).Where(f => f.Code == Model.RuleCodes.EmptyBlockPlace).Select(f => f.File)];
 
     IReadOnlyList<string> Inner(params string[] folders) => [.. folders.Select(f => Path.Combine(block, f))];
 

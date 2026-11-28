@@ -3,18 +3,27 @@ namespace Framework.Tests.Unity;
 public sealed class PortableTargetTests {
     const string Netstandard20 = ".NETStandard,Version=v2.0";
 
-    [TestCaseSource(typeof(PortableProjects), nameof(PortableProjects.Names))]
-    public void A_portable_project_has_a_netstandard2_0_library(string project) {
-        var assembly = BuiltAssembly.OfPortable(project);
+    [Test]
+    public void Each_portable_project_has_a_netstandard2_0_library() =>
+        Assert.Multiple(() => {
+            foreach (var project in PortableProjects.Names) {
+                Assert.That(BuiltAssembly.OfPortable(project).TargetFramework, Is.EqualTo(Netstandard20), project);
+            }
+        });
 
-        Assert.That(assembly.TargetFramework, Is.EqualTo(Netstandard20));
+    [Test]
+    public void Each_portable_project_has_no_other_library() {
+        var frameworks = EvaluatedFrameworks();
+
+        Assert.Multiple(() => {
+            foreach (var project in PortableProjects.Names) {
+                Assert.That(frameworks.GetValueOrDefault(project), Is.EqualTo("netstandard2.0"),
+                    $"{project}: a portable project has one build, netstandard2.0, so an app, the engine and the "
+                    + "compiler see one shape of each type. "
+                    + "If the project is missing, add it to the PortableProject items of Framework.Tests.csproj.");
+            }
+        });
     }
-
-    [TestCaseSource(typeof(PortableProjects), nameof(PortableProjects.Names))]
-    public void A_portable_project_has_no_other_library(string project) =>
-        Assert.That(EvaluatedFrameworks().GetValueOrDefault(project), Is.EqualTo("netstandard2.0"),
-            "A portable project has one build, netstandard2.0, so an app, the engine and the compiler see one shape of each type. "
-            + "If the project is missing, add it to the PortableProject items of Framework.Tests.csproj.");
 
     [Test]
     public void Each_project_with_a_netstandard2_0_library_is_in_the_portable_list() {

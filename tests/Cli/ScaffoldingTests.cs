@@ -15,28 +15,56 @@ public sealed class ScaffoldingTests {
     [TestCase("OrderHistory2")]
     public void ValidNamesPass(string name) => Assert.That(Names.Check(name, "module"), Is.EqualTo(name));
 
-    [TestCase("billing")]
-    [TestCase("Order-History")]
-    [TestCase("2Orders")]
-    [TestCase("")]
-    [TestCase("App")]
-    [TestCase("UmpireThings")]
-    [TestCase("Features")]
-    [TestCase("Home")]
-    [TestCase("Pages")]
-    [TestCase("Views")]
-    [TestCase("System")]
-    [TestCase("Microsoft")]
-    [TestCase("MySampleModule")]
-    [TestCase("SampleActionLog")]
-    [TestCase("SampleApp")]
-    [TestCase("SampleChangeLog")]
-    [TestCase("SamplePluginBase")]
-    [TestCase("Plugins")]
-    [TestCase("Pack")]
-    [TestCase("Packs")]
-    [TestCase("SamplePackX")]
-    public void InvalidModuleNamesFail(string name) => Assert.Throws<UmpireException>(() => Names.Check(name, "module"));
+    [Test]
+    public void ModuleNamesThatAreNotPascalCaseIdentifiersFail() {
+        Assert.Multiple(() => {
+            foreach (var name in new[] { "billing", "Order-History", "2Orders", "" }) {
+                Assert.That(() => Names.Check(name, "module"),
+                    Throws.TypeOf<UmpireException>().With.Message.Contain($"'{name}' is not valid. Use a PascalCase"),
+                    $"The name '{name}'.");
+            }
+        });
+    }
+
+    [Test]
+    public void ModuleNamesThatStartWithUmpireFail() =>
+        Assert.That(() => Names.Check("UmpireThings", "module"),
+            Throws.TypeOf<UmpireException>().With.Message.Contain("'UmpireThings' is reserved"));
+
+    [Test]
+    public void ModuleNamesThatBreakTheBuildFail() {
+        var reserved = new[] {
+            "App", "Features", "Home", "Pages", "Views", "System", "Microsoft", "Plugins", "Pack", "Packs",
+        };
+
+        Assert.Multiple(() => {
+            foreach (var name in reserved) {
+                Assert.That(() => Names.Check(name, "module"),
+                    Throws.TypeOf<UmpireException>().With.Message.Contain($"'{name}' is reserved"),
+                    $"The name '{name}'.");
+            }
+        });
+    }
+
+    [Test]
+    public void ModuleNamesThatContainATemplateNameFail() {
+        var names = new NameWithSample[] {
+            new("MySampleModule", Templates.Module),
+            new("SampleActionLog", Templates.Request),
+            new("SampleApp", Templates.App),
+            new("SampleChangeLog", Templates.Command),
+            new("SamplePluginBase", Templates.Plugin),
+            new("SamplePackX", Templates.Pack),
+        };
+
+        Assert.Multiple(() => {
+            foreach (var name in names) {
+                Assert.That(() => Names.Check(name.Name, "module"),
+                    Throws.TypeOf<UmpireException>().With.Message.Contain($"contains the template name {name.Sample}."),
+                    $"The name '{name.Name}'.");
+            }
+        });
+    }
 
     [Test]
     public void SourceModePropertyThatStaysIsAToolError() =>
@@ -47,11 +75,16 @@ public sealed class ScaffoldingTests {
     public void RequestNamesCannotEndWithRequest() =>
         Assert.That(() => Names.Check("CreateInvoiceRequest", "request", AddKind.Request.Suffixes), Throws.TypeOf<UmpireException>().With.Message.Contain("CreateInvoice"));
 
-    [TestCase("ChangeLimitCommand")]
-    [TestCase("ChangeLimitResult")]
-    [TestCase("ChangeLimitHandler")]
-    public void CommandNamesCannotEndWithASuffix(string name) =>
-        Assert.That(() => Names.Check(name, "command", AddKind.Command.Suffixes), Throws.TypeOf<UmpireException>().With.Message.Contain("ChangeLimit"));
+    [Test]
+    public void CommandNamesCannotEndWithASuffix() {
+        Assert.Multiple(() => {
+            foreach (var name in new[] { "ChangeLimitCommand", "ChangeLimitResult", "ChangeLimitHandler" }) {
+                Assert.That(() => Names.Check(name, "command", AddKind.Command.Suffixes),
+                    Throws.TypeOf<UmpireException>().With.Message.Contain("ChangeLimit"),
+                    $"The name '{name}'.");
+            }
+        });
+    }
 
     [TestCase("Billing", "billing")]
     [TestCase("CreateInvoice", "create-invoice")]
@@ -155,15 +188,31 @@ public sealed class ScaffoldingTests {
     }
 
     [Test]
-    public void NewAppWritesTheToolVersionToEachUmpirePackage() {
+    public void NewAppHasOneWebRootProjectAndTheToolVersionOfEachUmpirePackage() {
         var files = NewApp("Hello");
+        var templates = Templates.Files(
+            TemplateGroup.App, new Dictionary<string, string> { [Templates.App] = "Hello" }, Version);
+        var root = templates.Single(f => f.Path == "Hello.csproj").Content;
+        var projects = templates.Where(f => f.Path.EndsWith(".csproj"))
+            .Select(f => f.Path).Order(StringComparer.Ordinal);
 
-        Assert.That(files.Single(f => f.Path == "Hello.csproj").Content, Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk.Web\">")
-            .And.Contain($"<PackageReference Include=\"Umpire.Web\" Version=\"{Version}\" />"));
-        Assert.That(files.Single(f => f.Path == "App/Tests/App.Tests.csproj").Content, Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk\">")
-            .And.Contain($"<PackageReference Include=\"Umpire.Testing\" Version=\"{Version}\" />"));
-        Assert.That(files.Single(f => f.Path == "Hello.slnx").Content, Does.Contain("<Project Path=\"Hello.csproj\" />"));
-        Assert.That(files.Select(f => f.Content), Has.None.Contains(Templates.VersionToken));
+        Assert.Multiple(() => {
+            Assert.That(projects, Is.EqualTo(["App/Tests/App.Tests.csproj", "Hello.csproj"]));
+            Assert.That(root, Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n")
+                .And.Contain("<TargetFramework>net10.0</TargetFramework>")
+                .And.Contain($"Version=\"{Version}\"")
+                .And.Not.Contain("Umpire.Sdk"));
+            Assert.That(templates.Select(f => f.Content), Has.None.Contains("$(Umpire"));
+            Assert.That(files.Single(f => f.Path == "Hello.csproj").Content,
+                Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk.Web\">")
+                    .And.Contain($"<PackageReference Include=\"Umpire.Web\" Version=\"{Version}\" />"));
+            Assert.That(files.Single(f => f.Path == "App/Tests/App.Tests.csproj").Content,
+                Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk\">")
+                    .And.Contain($"<PackageReference Include=\"Umpire.Testing\" Version=\"{Version}\" />"));
+            Assert.That(files.Single(f => f.Path == "Hello.slnx").Content,
+                Does.Contain("<Project Path=\"Hello.csproj\" />"));
+            Assert.That(files.Select(f => f.Content), Has.None.Contains(Templates.VersionToken));
+        });
     }
 
     [Test]
@@ -176,16 +225,6 @@ public sealed class ScaffoldingTests {
             Does.Contain($"<PackageReference Include=\"NUnit\" Version=\"{ToolVersion.NUnit}\" />")
                 .And.Contain($"<PackageReference Include=\"NUnit3TestAdapter\" Version=\"{ToolVersion.NUnitAdapter}\" />")
                 .And.Contain("<EnableNUnitRunner>true</EnableNUnitRunner>"));
-    }
-
-    [Test]
-    public void NewAppHasOneRootProjectWithTheWebSdkAndTheWebPackage() {
-        var files = Templates.Files(TemplateGroup.App, new Dictionary<string, string> { [Templates.App] = "Hello" }, Version);
-        var projects = files.Where(f => f.Path.EndsWith(".csproj")).Select(f => f.Path).Order(StringComparer.Ordinal);
-
-        Assert.That(projects, Is.EqualTo(["App/Tests/App.Tests.csproj", "Hello.csproj"]));
-        Assert.That(files.Single(f => f.Path == "Hello.csproj").Content,
-            Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n").And.Contain("<TargetFramework>net10.0</TargetFramework>"));
     }
 
     [Test]
@@ -231,15 +270,6 @@ public sealed class ScaffoldingTests {
 
         Assert.That(test, Does.Contain("using Shop.Features.Billing.Slices.GetStatus;"));
         Assert.That(test, Does.Contain("new GetStatusResponse(\"Billing\", \"Ready\")"));
-    }
-
-    [Test]
-    public void AppProjectsUsePackagesWithTheToolVersion() {
-        var files = Templates.Files(TemplateGroup.App, new Dictionary<string, string> { [Templates.App] = "Hello" }, Version);
-
-        var root = files.Single(f => f.Path == "Hello.csproj").Content;
-        Assert.That(root, Does.Contain($"Version=\"{Version}\"").And.Not.Contain("Umpire.Sdk"));
-        Assert.That(files.Select(f => f.Content), Has.None.Contains("$(Umpire"));
     }
 
     [Test]
@@ -323,4 +353,6 @@ public sealed class ScaffoldingTests {
     }
 
     static IReadOnlyList<TextFile> NewApp(string name, params string[] sources) => NewAppHandler.Files(name, sources, Version);
+
+    sealed record NameWithSample(string Name, string Sample);
 }

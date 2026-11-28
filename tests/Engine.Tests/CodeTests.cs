@@ -48,20 +48,22 @@ public sealed class CodeTests {
         Assert.That(groups, Is.Unique.And.None.EqualTo(OperationCode.RunGroup));
     }
 
-    [TestCase(nameof(LoadAppCodes.NoAppAssembly), "UMP030501")]
-    [TestCase(nameof(LoadAppCodes.NoAppClass), "UMP030502")]
-    [TestCase(nameof(LoadAppCodes.ManyAppClasses), "UMP030503")]
-    [TestCase(nameof(LoadAppCodes.NoPackedConstructor), "UMP030505")]
-    [TestCase(nameof(LoadAppCodes.ManyKernels), "UMP030506")]
-    [TestCase(nameof(LoadAppCodes.OtherKernel), "UMP030507")]
-    [TestCase(nameof(LoadAppCodes.ManyDefinitions), "UMP030508")]
-    [TestCase(nameof(LoadAppCodes.NoDefinition), "UMP030509")]
-    [TestCase(nameof(LoadAppCodes.MissingAssembly), "UMP030510")]
-    [TestCase(nameof(LoadAppCodes.IgnoredDefinition), "UMP030511")]
-    [TestCase(nameof(LoadAppCodes.EmptyDefinitionFolder), "UMP030512")]
-    [TestCase(nameof(LoadAppCodes.UnloadedDefinition), "UMP030513")]
-    public void A_LoadApp_code_is_in_group_05(string name, string code) {
-        Assert.That(typeof(LoadAppCodes).GetField(name)!.GetValue(null), Is.EqualTo(code));
+    [Test]
+    public void The_LoadApp_codes_are_in_group_05() {
+        Assert.Multiple(() => {
+            Assert.That(LoadAppCodes.NoAppAssembly, Is.EqualTo("UMP030501"));
+            Assert.That(LoadAppCodes.NoAppClass, Is.EqualTo("UMP030502"));
+            Assert.That(LoadAppCodes.ManyAppClasses, Is.EqualTo("UMP030503"));
+            Assert.That(LoadAppCodes.NoPackedConstructor, Is.EqualTo("UMP030505"));
+            Assert.That(LoadAppCodes.ManyKernels, Is.EqualTo("UMP030506"));
+            Assert.That(LoadAppCodes.OtherKernel, Is.EqualTo("UMP030507"));
+            Assert.That(LoadAppCodes.ManyDefinitions, Is.EqualTo("UMP030508"));
+            Assert.That(LoadAppCodes.NoDefinition, Is.EqualTo("UMP030509"));
+            Assert.That(LoadAppCodes.MissingAssembly, Is.EqualTo("UMP030510"));
+            Assert.That(LoadAppCodes.IgnoredDefinition, Is.EqualTo("UMP030511"));
+            Assert.That(LoadAppCodes.EmptyDefinitionFolder, Is.EqualTo("UMP030512"));
+            Assert.That(LoadAppCodes.UnloadedDefinition, Is.EqualTo("UMP030513"));
+        });
     }
 
     [Test]

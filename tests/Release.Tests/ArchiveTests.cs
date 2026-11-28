@@ -12,6 +12,29 @@ public sealed class ArchiveTests {
     const string Net8Root = "UMPIRE_NET8_DOTNET_ROOT";
     const string Notices = "THIRD-PARTY-NOTICES.txt";
 
+    static readonly string[] FixedPaths = [
+        "manifest.json",
+        Notices,
+        "runtime/netstandard2.0/Umpire.dll",
+        "runtime/netstandard2.0/Umpire.Vsa.dll",
+        "definition/netstandard2.0/Umpire.Definition.dll",
+        "definition/netstandard2.0/Umpire.Vsa.Definition.dll",
+        "analyzers/dotnet/cs/Umpire.Engine.Analyzer.dll",
+        "analyzers/dotnet/cs/Umpire.Engine.dll",
+        "engine/net8.0/umpire-engine.dll",
+        "engine/net8.0/umpire-engine.runtimeconfig.json",
+    ];
+
+    static readonly string[] UnwantedLibraries = [
+        "Microsoft.Extensions.Configuration.dll",
+        "Microsoft.Extensions.Configuration.Abstractions.dll",
+        "Microsoft.Extensions.Configuration.CommandLine.dll",
+        "Microsoft.Extensions.Primitives.dll",
+        "Microsoft.Extensions.Logging.dll",
+        "Microsoft.Extensions.Options.dll",
+        "System.ComponentModel.Annotations.dll",
+    ];
+
     string folder = null!;
     string tree = null!;
     JsonNode manifest = null!;
@@ -32,18 +55,14 @@ public sealed class ArchiveTests {
     [OneTimeTearDown]
     public void Delete() => TempFolder.Delete(folder);
 
-    [TestCase("manifest.json")]
-    [TestCase(Notices)]
-    [TestCase("runtime/netstandard2.0/Umpire.dll")]
-    [TestCase("runtime/netstandard2.0/Umpire.Vsa.dll")]
-    [TestCase("definition/netstandard2.0/Umpire.Definition.dll")]
-    [TestCase("definition/netstandard2.0/Umpire.Vsa.Definition.dll")]
-    [TestCase("analyzers/dotnet/cs/Umpire.Engine.Analyzer.dll")]
-    [TestCase("analyzers/dotnet/cs/Umpire.Engine.dll")]
-    [TestCase("engine/net8.0/umpire-engine.dll")]
-    [TestCase("engine/net8.0/umpire-engine.runtimeconfig.json")]
-    public void The_archive_has_the_file_at_its_fixed_path(string path) =>
-        Assert.That(File.Exists(Path.Combine(tree, path)), Is.True, path);
+    [Test]
+    public void The_archive_has_each_file_at_its_fixed_path() {
+        Assert.Multiple(() => {
+            foreach (var path in FixedPaths) {
+                Assert.That(File.Exists(Path.Combine(tree, path)), Is.True, path);
+            }
+        });
+    }
 
     [Test]
     public void The_archive_has_only_the_manifest_the_notices_and_the_four_parts() {
@@ -66,15 +85,16 @@ public sealed class ArchiveTests {
             .And.Not.Contain("Tomlyn.dll").And.Not.Contain("System.IO.Pipelines.dll"));
     }
 
-    [TestCase("Microsoft.Extensions.Configuration.dll")]
-    [TestCase("Microsoft.Extensions.Configuration.Abstractions.dll")]
-    [TestCase("Microsoft.Extensions.Configuration.CommandLine.dll")]
-    [TestCase("Microsoft.Extensions.Primitives.dll")]
-    [TestCase("Microsoft.Extensions.Logging.dll")]
-    [TestCase("Microsoft.Extensions.Options.dll")]
-    [TestCase("System.ComponentModel.Annotations.dll")]
-    public void The_runtime_has_no_configuration_or_logging_library(string library) =>
-        Assert.That(Runtime().Select(FileName), Does.Not.Contain(library));
+    [Test]
+    public void The_runtime_has_no_configuration_or_logging_library() {
+        var runtime = Runtime().Select(FileName).ToList();
+
+        Assert.Multiple(() => {
+            foreach (var library in UnwantedLibraries) {
+                Assert.That(runtime, Does.Not.Contain(library), library);
+            }
+        });
+    }
 
     [Test]
     public void The_runtime_has_the_logging_abstractions() =>

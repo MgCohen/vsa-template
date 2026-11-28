@@ -69,7 +69,7 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - The DLL facts follow the IL: a `nameof`, a constant or an enum value is not a use. K3 says that they are a use. Open.
 - If a reference DLL does not resolve, a type keeps only the name of its direct base. vsa-unity can add the folder of the Unity DLLs to `umpire.check.references`.
 - The hash of a file comes from the PDB, only for SHA-256. Not tested with a Unity PDB.
-- `Path.GetFullPath` in `BlockPath`, `BinDll`, `PartOf` and `BlockPlaces` uses the current folder of the process for a relative path.
+- `Path.GetFullPath` in `BlockPath`, `BinDll`, and `PartOf` uses the current folder of the process for a relative path.
 
 **Packages (#391 to #400)**
 - In package mode, the check gets the pack definition from the engine folder (`tools/net8.0/`), not from a NuGet restore.
@@ -94,14 +94,12 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 ## Later
 
 - Use one `TypeName` record in the engine (`Facts.Domain.Shared` and `Umpire.CheckModel` have one each).
-- Make `ResolvedArchitecture.EmptyPlaces` internal in `Umpire.Testing`, or give the test base a folder reader.
 - K5 (#344), with P11 (the scope of a rule).
 - The typed channel of `LocalHost` (`IMessage<TResponse>`). `LocalRequests` gives a typed `Send` for VSA now.
 - Own checks of an app (option C, maybe B).
 - #380: a handler returns `Task<T>`.
 - A check at start that each handler has a call, and a call that names its own handler base (#382 review).
 - The Visual Studio test of the spike (needs the computer of the user).
-- The engine core has two copies of the count, match and block place rules: the queries (`CountCheck`, `MatchCheck`, `BlockPlaces` in `Facts/Domain/Shared/Queries/`, and the members `Counts`, `Matches`, `CoveredBlocks` and `EmptyPlaces` of `ResolvedArchitecture`) and the model rules (`Model/Domain/Rules/`). The build uses only the model rules. 34 tests of `tests/Architecture.Tests` (`CountTests`, `MatchTests`, part of `BlockPlaceTests` and `PackArchitectureTests`) check the query copy. Move these cases to the model rules, then delete the query copy (the test audit of 2026-11-27, change 1).
 - The test audit of 2026-11-27 (change 4): about 275 tests repeat one check with many inputs or repeat another test. A merge makes the set smaller, not faster.
 - vsa-unity, before a Unity release: the pipeline closes each handler call at run time with `MakeGenericType` (#382). A call with a struct type argument can fail on an IL2CPP player. Test a player with an `ICommand<int>` command.
 - vsa-unity, at the next consumer update: `UmpireConfig` binds module settings with reflection (#388). Under IL2CPP stripping, a removed setter is skipped with no error.

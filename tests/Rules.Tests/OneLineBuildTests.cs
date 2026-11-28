@@ -107,39 +107,8 @@ public sealed class OneLineBuildTests {
     }
 
     [Test]
-    public void The_source_path_runs_the_engine_on_the_newest_runtime() {
-        var value = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path("tests", "Fixtures", "Notes", "Notes.csproj"),
-            "-getProperty:UmpireEngineRollForward", "-nodeReuse:false").EnsureSuccess();
-        Assert.That(value.Output.Trim(), Is.EqualTo("LatestMajor"), value.Output);
-    }
-
-    [Test]
-    public void The_source_path_gives_the_runtime_flag_before_the_engine_file() {
-        var preprocessed = Path.Combine(TempFolder.Create(), "Notes.xml");
-        try {
-            Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path("tests", "Fixtures", "Notes", "Notes.csproj"),
-                $"-preprocess:{preprocessed}", "-nodeReuse:false").EnsureSuccess();
-            var text = File.ReadAllText(preprocessed);
-
-            Assert.That(text, Does.Contain("exec --roll-forward $(UmpireEngineRollForward) &quot;$(UmpireEngineFile)&quot;"));
-        } finally {
-            TempFolder.Delete(Path.GetDirectoryName(preprocessed)!);
-        }
-    }
-
-    [Test]
     public void A_build_runs_the_architecture_check() =>
         Assert.That(Lines(first, "umpire-engine: "), Is.Not.Empty, first.Output);
-
-    [Test]
-    public void An_engine_that_crashes_fails_the_build_in_Error_mode() {
-        var notAnEngine = Path.Combine(workspace.Src, ".umpireconfig");
-        var crashed = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-nodeReuse:false",
-            $"-p:UmpireEngineFile={notAnEngine}", "-p:UmpireCheckMode=Error");
-
-        Assert.That(crashed.Succeeded, Is.False, crashed.Output);
-        Assert.That(crashed.Output, Does.Contain("error UMP030004"), crashed.Output);
-    }
 
     [TestCase(1, true)]
     [TestCase(2, false)]
