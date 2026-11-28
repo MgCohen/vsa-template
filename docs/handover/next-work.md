@@ -11,7 +11,7 @@ Base: `main`. Small PRs, one reviewer subagent for each diff. The user decides e
 | 0 Spike | Done. The Visual Studio test waits for the computer of the user |
 | 1 Runtime base | Done: `netstandard2.0`, `LocalHost` and `Send`, own TOML reader, no default interface methods, `Utility/` and `Paths/` |
 | 2 Packages | Done: `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition`, `Umpire.Engine`; no SDK; lowest targets |
-| Test speed | Done: two test sets, one shared feed. Full set about 4 min, inner loop about 35 s plus the build |
+| Test speed | Done: two test sets, one shared feed. Full set about 3.6 min (warm feed), inner loop 35 to 55 s plus the build. See `docs/testing.md` |
 | 3 Engine | Done: `EngineApp : App<VsaKernel>`, jobs and operations, the engine core on `netstandard2.0`, the check model and all analyzers in the engine (#401, #403, #404, #405) |
 | 4 Switch | Done: the build checks on the model path (#406). The engine reads reference folder DLLs with `MetadataLoadContext`. ArchUnitNET, `TypeFactSource` and the Rules operation are gone (#412) |
 | 5 Consumers of the engine | Done: `VsaUnitTest` on a `LocalHost` (#407). The `umpire` tool is a VSA app and a checked block in `tooling/` (#413). In-block types of `Umpire.*` are checked (#417). The analyzer entry passes the check, and the engine domain does no file I/O (#419) |

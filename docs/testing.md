@@ -70,10 +70,15 @@ Hold the lock only for the time that the test uses the files.
 
 ## Times on 2026-11-28
 
-Measured on a 4-core machine with a warm feed, with the shared compiler on.
+Measured on a 4-core machine with a warm feed and the shared compiler on. The full set has 2,168 tests (11 skipped).
 
 | Value | Before the test cleanup | After the test cleanup |
 |---|---|---|
-| Full set, wall time | 4 min 27 s | see the PR of the test cleanup |
-| Slowest test project | Engine.Tests, 239 s (ParityTests 198 s) | |
-| Second slowest | Rules.Tests, 223 s (DefinitionBuildTests 135 s) | |
+| Full set, wall time | 4 min 27 s | 3 min 34 s and 3 min 35 s (two runs) |
+| Full set, new feed | | 4 min 20 s |
+| Engine.Tests | 239 s (ParityTests 198 s, one case at a time) | 166 s (the Parity cases at the same time) |
+| Rules.Tests | 223 s (DefinitionBuildTests 135 s) | 153 s (the build classes at the same time) |
+| ParityTests alone | 2 min 48 s wall, 2 min 57 s CPU | 1 min 26 s wall, 2 min 17 s CPU |
+| Inner loop | | 53 s for 1,954 tests |
+
+The full set is limited by the CPU: three test projects (Engine.Tests, Rules.Tests and Cli.Tests) now take about the same time. More parallel classes did not make it faster (a test with the Cli cases at the same time took 3 min 54 s). To make it faster again, remove builds.
