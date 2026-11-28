@@ -154,12 +154,19 @@ public sealed class AppTests {
         Assert.That(new WebApp().Kernel, Is.TypeOf<VsaKernel>());
     }
 
-    [TestCase("ArchUnitNET")]
-    [TestCase("Mono.Cecil")]
-    [TestCase("nunit.framework")]
-    [TestCase("Microsoft.Extensions.Hosting")]
-    public void The_runtime_of_an_app_does_not_reference_the_test_tools_or_the_generic_host(string tool) {
-        Assert.That(RuntimeReferences(typeof(VsaArchitecture).Assembly), Has.None.StartsWith(tool));
+    [TestCase(typeof(App), "Mono.Cecil")]
+    [TestCase(typeof(App), "nunit.framework")]
+    [TestCase(typeof(App), "Microsoft.Extensions.Hosting")]
+    [TestCase(typeof(VsaKernel), "Mono.Cecil")]
+    [TestCase(typeof(VsaKernel), "nunit.framework")]
+    [TestCase(typeof(VsaKernel), "Microsoft.Extensions.Hosting")]
+    [TestCase(typeof(WebHost), "Mono.Cecil")]
+    [TestCase(typeof(WebHost), "nunit.framework")]
+    [TestCase(typeof(VsaArchitecture), "Mono.Cecil")]
+    [TestCase(typeof(VsaArchitecture), "nunit.framework")]
+    [TestCase(typeof(VsaArchitecture), "Microsoft.Extensions.Hosting")]
+    public void The_runtime_of_an_app_does_not_reference_the_test_tools_or_the_generic_host(Type runtime, string tool) {
+        Assert.That(RuntimeReferences(runtime.Assembly), Has.None.StartsWith(tool));
     }
 
     [TestCase(typeof(App))]

@@ -11,12 +11,13 @@ Base: `main`. Small PRs, one reviewer subagent for each diff. The user decides e
 | 0 Spike | Done. The Visual Studio test waits for the computer of the user |
 | 1 Runtime base | Done: `netstandard2.0`, `LocalHost` and `Send`, own TOML reader, no default interface methods, `Utility/` and `Paths/` |
 | 2 Packages | Done: `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition`, `Umpire.Engine`; no SDK; lowest targets |
-| Test speed | Done: two test sets, one shared feed. Full set about 4 min, inner loop about 35 s plus the build |
+| Test speed | Done: two test sets, one shared feed. Full set about 3.6 min (warm feed), inner loop 35 to 55 s plus the build. See `docs/testing.md` |
 | 3 Engine | Done: `EngineApp : App<VsaKernel>`, jobs and operations, the engine core on `netstandard2.0`, the check model and all analyzers in the engine (#401, #403, #404, #405) |
 | 4 Switch | Done: the build checks on the model path (#406). The engine reads reference folder DLLs with `MetadataLoadContext`. ArchUnitNET, `TypeFactSource` and the Rules operation are gone (#412) |
 | 5 Consumers of the engine | Done: `VsaUnitTest` on a `LocalHost` (#407). The `umpire` tool is a VSA app and a checked block in `tooling/` (#413). In-block types of `Umpire.*` are checked (#417). The analyzer entry passes the check, and the engine domain does no file I/O (#419) |
 | Host model (sibling session) | Done: #408 (decisions), #414 (hub steps), #415 (`Operation` and one converter of the kernel), #416 (`AppInstance Run(AppHost)`), #420 (the bus in the kernel). One app has one host in each process (2026-11-28) |
-| Unification pass | Now: one review of the two streams together (branch `claude/unify-review`). Then V37: the cleanup and review of the tests |
+| Unification pass | Done: one review of the two streams together (#422) |
+| Test cleanup (V37) | Done (branch `claude/test-cleanup`): the path bugs of the #386 review, the guide `docs/testing.md`, the TRX times and `tools/testtimes/`, the slow classes run at the same time, the Parity compiles in one MSBuild process for each pass |
 | Notifications between processes | Research done (#421, `docs/research/`). Plan page https://claude.ai/artifact/8fizoRmT8LnidQYmGDkN6U. 7 questions wait for the user |
 | 6 Release | Not started: needs the computer of the user. The consumer repos and the vsa-unity package need updates before the next release |
 
@@ -30,10 +31,8 @@ Base: `main`. Small PRs, one reviewer subagent for each diff. The user decides e
 
 ## Next
 
-1. The unification pass (this PR): one way to start, to send and to stop; docs that match the code.
-2. V37: the cleanup and review of the tests (with the path bugs of the #386 review, see "Later").
-3. Phase 6: a preview release, then the consumer updates on the computer of the user.
-4. K5 (#344) with P11, then K6.
+1. Phase 6: a preview release, then the consumer updates on the computer of the user.
+2. K5 (#344) with P11, then K6.
 
 ## End review
 
@@ -79,7 +78,7 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - A pack kernel with its own packages needs a manual `ProjectReference` in the root project.
 - The target `_UmpireRestoreAddedReferences` runs a restore inside the build, an unusual pattern for IDEs.
 - The source mode is selected by a regular expression on the text of the project file.
-- `init` does nothing if `Directory.Build.props` exists. The fixtures `Built/NoPack` and `Built/PackGraph` seem unused.
+- `init` does nothing if `Directory.Build.props` exists.
 - `Umpire.dll` gives its internals to `Umpire.Vsa`. The list may not be complete.
 - `Umpire.Web` is `net9.0` (`MapStaticAssets`). Support for .NET 8 and 9 ended on 2026-11-10, so "lowest supported" may now mean `net10.0`.
 - vsa-unity must change its archive paths to `runtime/netstandard2.0/` and `definition/netstandard2.0/`.
@@ -88,6 +87,8 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - Solved (#413): the tool is a VSA app and a checked block. Its tests run `UmpireTool` in the test process on a `LocalHost`.
 - `CommandOption.Required` only changes the usage text. Each handler checks its required options.
 - The handlers still throw `UmpireException`. `ToolHandler<,>` and `ToolConverter` change it into an `Error`.
+- Test cleanup: `PartOf.InInnerBlock` and `BlockPath.IsUnder` now compare paths with the case rule of the platform (`RelativePath.Comparison`), as `RelativePath.Of` does. On Linux, a folder with another case is not in the inner block. The folder names of the parts still match with no case.
+- Test cleanup: the Parity cases and the slow classes of Rules.Tests run at the same time. A failed Parity case shows the build output of all projects of one pass.
 - `VsaUnitTest` composes the full app with `ScannedModules` for each test. A request runs in the scope of `LocalHost`, so a test reads only singletons after `Handle`. `UnitTestApp<TKernel>` has an open kernel, so the engine does not count it as a check entry.
 
 ## Later
@@ -100,8 +101,8 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - #380: a handler returns `Task<T>`.
 - A check at start that each handler has a call, and a call that names its own handler base (#382 review).
 - The Visual Studio test of the spike (needs the computer of the user).
-- V37: a full cleanup and review of the tests. It includes the path bugs that the #386 review found (a file on another drive counts as in the block, case in `InInnerBlock` and `RelativePath`, a folder name that starts with `..`, `OpenGenerics.NameOf` for a type nested in a generic type).
-- CheckModel `Parity` (about 2:40) is the longest test project after Rules.Tests.
+- The engine core has two copies of the count, match and block place rules: the queries (`CountCheck`, `MatchCheck`, `BlockPlaces` in `Facts/Domain/Shared/Queries/`, and the members `Counts`, `Matches`, `CoveredBlocks` and `EmptyPlaces` of `ResolvedArchitecture`) and the model rules (`Model/Domain/Rules/`). The build uses only the model rules. 34 tests of `tests/Architecture.Tests` (`CountTests`, `MatchTests`, part of `BlockPlaceTests` and `PackArchitectureTests`) check the query copy. Move these cases to the model rules, then delete the query copy (the test audit of 2026-11-27, change 1).
+- The test audit of 2026-11-27 (change 4): about 275 tests repeat one check with many inputs or repeat another test. A merge makes the set smaller, not faster.
 - vsa-unity, before a Unity release: the pipeline closes each handler call at run time with `MakeGenericType` (#382). A call with a struct type argument can fail on an IL2CPP player. Test a player with an `ICommand<int>` command.
 - vsa-unity, at the next consumer update: `UmpireConfig` binds module settings with reflection (#388). Under IL2CPP stripping, a removed setter is skipped with no error.
 

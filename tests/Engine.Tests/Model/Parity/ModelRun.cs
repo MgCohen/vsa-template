@@ -2,7 +2,9 @@ using Tests.Shared;
 
 namespace CheckModel.Tests;
 
+using System.Globalization;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
 using Umpire.CheckModel.Export;
@@ -28,12 +30,14 @@ sealed partial class ModelRun : IDisposable {
                 state.SaveLibrary(library);
             }
         }
+        var compiles = InBuildOrder(engine.App)
+            .Select(dll => new ProjectCompile(
+                DllRun.ProjectOf(engine.Block, dll.Name), dll.Name, otherProjects.Contains(dll.Name) ? others[0] : State))
+            .ToList();
         for (var pass = engine.App.Count > 1 ? 0 : 1; pass < 2; pass++) {
-            foreach (var dll in InBuildOrder(engine.App)) {
-                var output = Compile(DllRun.ProjectOf(engine.Block, dll.Name), dll.Name, otherProjects.Contains(dll.Name) ? others[0] : State);
-                if (pass == 1) {
-                    Read(output);
-                }
+            var output = Compile(compiles);
+            if (pass == 1) {
+                Read(output);
             }
         }
     }
@@ -70,16 +74,28 @@ sealed partial class ModelRun : IDisposable {
         return state;
     }
 
-    string Compile(string project, string name, Data.StateFolder state) {
-        var output = TempFolder.Create();
-        var result = Dotnet.Run(Path.GetDirectoryName(project)!, null,
-            "build", project, "-t:Compile", "--no-restore", "-nologo", "-p:BuildProjectReferences=false", "-p:UmpireCheck=false",
-            $"-p:IntermediateOutputPath={output}/obj/", "-p:ProduceReferenceAssembly=false",
-            $"-p:CustomAfterMicrosoftCommonTargets={Repo.Path("tests", "Engine.Tests", "Model", "Parity", "Inject.targets")}",
-            $"-p:UmpireCheckState={state.Folder}");
-        TempFolder.Delete(output);
-        Assert.That(state.SnapshotFile(name), Does.Exist, result.Output);
-        return result.Output;
+    static string Compile(IReadOnlyList<ProjectCompile> compiles) {
+        var folder = TempFolder.Create();
+        try {
+            var calls = compiles.Select((compile, index) => new XElement("MSBuild",
+                new XAttribute("Projects", compile.Project),
+                new XAttribute("Targets", "Compile"),
+                new XAttribute("ContinueOnError", "true"),
+                new XAttribute("Properties",
+                    $"IntermediateOutputPath={Path.Combine(folder, index.ToString(CultureInfo.InvariantCulture))}/obj/;"
+                    + $"UmpireCheckState={compile.State.Folder}")));
+            var traversal = Path.Combine(folder, "compile.proj");
+            new XDocument(new XElement("Project", new XElement("Target", new XAttribute("Name", "Build"), calls))).Save(traversal);
+            var result = Dotnet.Run(Repo.Root, null,
+                "msbuild", traversal, "-nologo", "-p:BuildProjectReferences=false", "-p:UmpireCheck=false", "-p:ProduceReferenceAssembly=false",
+                $"-p:CustomAfterMicrosoftCommonTargets={Repo.Path("tests", "Engine.Tests", "Model", "Parity", "Inject.targets")}");
+            foreach (var compile in compiles) {
+                Assert.That(compile.State.SnapshotFile(compile.Name), Does.Exist, result.Output);
+            }
+            return result.Output;
+        } finally {
+            TempFolder.Delete(folder);
+        }
     }
 
     void Read(string output) {
@@ -90,4 +106,6 @@ sealed partial class ModelRun : IDisposable {
             m.Groups["severity"].Value == "error" ? Data.Severity.Error : Data.Severity.Warning,
             m.Groups["text"].Value, m.Groups["file"].Value, int.Parse(m.Groups["line"].Value), int.Parse(m.Groups["column"].Value))).Distinct());
     }
+
+    sealed record ProjectCompile(string Project, string Name, Data.StateFolder State);
 }

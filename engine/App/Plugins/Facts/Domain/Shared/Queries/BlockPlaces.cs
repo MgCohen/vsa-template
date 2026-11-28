@@ -52,7 +52,7 @@ static class BlockPlaces {
 
     static IEnumerable<string> Relative(string blockFolder, IReadOnlyList<string> innerBlocks) =>
         innerBlocks.Select(folder => RelativePath.Of(blockFolder, folder).Replace('\\', '/').TrimEnd('/'))
-            .Where(folder => folder != "." && !folder.StartsWith("..", StringComparison.Ordinal) && !Path.IsPathRooted(folder));
+            .Where(folder => folder != "." && !RelativePath.IsOutside(folder));
 
     static string Full(string blockFolder, string folder) => Path.GetFullPath(Path.Combine(blockFolder, folder));
 }
