@@ -40,4 +40,47 @@ public sealed class RelativePathTests {
         var other = root.StartsWith("Z", StringComparison.OrdinalIgnoreCase) ? @"Y:\x\y.cs" : @"Z:\x\y.cs";
         Assert.That(RelativePath.Of(from, other), Is.EqualTo(Path.GetRelativePath(from, other)));
     }
+
+    [TestCase("..")]
+    [TestCase("../x.cs")]
+    [TestCase("..\\x.cs")]
+    [TestCase("../../a/x.cs")]
+    public void A_path_in_a_parent_folder_is_outside(string relative) {
+        Assert.That(RelativePath.IsOutside(relative), Is.True);
+    }
+
+    [TestCase(".")]
+    [TestCase("x.cs")]
+    [TestCase("..cache/x.cs")]
+    [TestCase("...x/y.cs")]
+    [TestCase("a/../b.cs")]
+    public void A_path_in_the_folder_is_not_outside(string relative) {
+        Assert.That(RelativePath.IsOutside(relative), Is.False);
+    }
+
+    [Test]
+    public void A_rooted_path_is_outside() {
+        var root = Path.GetPathRoot(Path.GetFullPath(TestContext.CurrentContext.WorkDirectory))!;
+        var rooted = Path.Combine(root, "x", "y.cs");
+
+        Assert.That(RelativePath.IsOutside(rooted), Is.True);
+    }
+
+    [Test]
+    public void A_folder_whose_name_starts_with_two_dots_is_under_its_parent() {
+        var root = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.WorkDirectory, "Root"));
+
+        Assert.That(RelativePath.IsUnder(root, Path.Combine(root, "..cache", "x.cs")), Is.True);
+        Assert.That(RelativePath.IsUnder(root, Path.Combine(root, "..", "x.cs")), Is.False);
+    }
+
+    [Test]
+    public void A_folder_with_another_case_is_under_it_only_on_a_platform_that_ignores_case() {
+        var root = Path.GetFullPath(Path.Combine(TestContext.CurrentContext.WorkDirectory, "Root"));
+        var ignoresCase = RelativePath.Comparison == StringComparison.OrdinalIgnoreCase;
+
+        var file = Path.Combine(root, "lib", "x.cs");
+
+        Assert.That(RelativePath.IsUnder(Path.Combine(root, "Lib"), file), Is.EqualTo(ignoresCase));
+    }
 }

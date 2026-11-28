@@ -2,7 +2,7 @@ using Tests.Shared;
 
 namespace Rules.Tests;
 
-[NonParallelizable]
+[Parallelizable(ParallelScope.Self)]
 [Category("Package")]
 public sealed class OneLineBuildTests {
     Workspace workspace = null!;

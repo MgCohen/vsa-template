@@ -3,7 +3,7 @@ using Tests.Shared;
 
 namespace Rules.Tests;
 
-[NonParallelizable]
+[Parallelizable(ParallelScope.Self)]
 [Category("Package")]
 public sealed class FormattingBuildTests {
     static readonly string[] styleFiles = ["Directory.Build.props", "tools/bundle/SourceMode/Umpire.SourceMode.props"];

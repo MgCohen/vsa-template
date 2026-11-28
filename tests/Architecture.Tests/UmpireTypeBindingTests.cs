@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
+using Umpire.Utility;
 using Umpire.Vsa.Definition;
 
 public sealed class UmpireTypeBindingTests {
@@ -55,6 +56,16 @@ public sealed class UmpireTypeBindingTests {
         var shared = Bind(Fact("Shared.Messages.Contracts.OrderPlaced", "Shared", "C:/work/Shared/Messages/Contracts/OrderPlaced.cs"));
 
         Assert.That(shared, Is.Null);
+    }
+
+    [Test]
+    public void A_folder_with_another_case_is_in_an_inner_block_only_on_a_platform_that_ignores_case() {
+        var note = Fact("App.Features.Notes.Domain.Note", "App", $"{AppFolder}/App/Features/notes/Domain/Note.cs");
+        var ignoresCase = RelativePath.Comparison == StringComparison.OrdinalIgnoreCase;
+
+        var bound = Resolved.Place([note], AppFolder, [$"{AppFolder}/App/Features/Notes"]).Of(note.FullName);
+
+        Assert.That(bound?.Part.Name, Is.EqualTo(ignoresCase ? null : nameof(Domain)));
     }
 
     static Binding? Bind(TypeFacts type) => Resolved.Place([type], AppFolder).Of(type.FullName);

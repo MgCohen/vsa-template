@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Utility;
+
 public static class BlockPath {
     static readonly char[] Separators = ['/', '\\'];
     static readonly string[] OutputFolders = ["bin", "obj"];
@@ -14,7 +16,7 @@ public static class BlockPath {
         : Full(file).Replace('\\', '/');
 
     public static bool IsUnder(string folder, string file) =>
-        Full(file).StartsWith(Prefix(folder), StringComparison.OrdinalIgnoreCase);
+        Full(file).StartsWith(Prefix(folder), RelativePath.Comparison);
 
     public static string In(string folder, string path) => Path.IsPathRooted(path) ? Full(path) : Full(Path.Combine(folder, path));
 

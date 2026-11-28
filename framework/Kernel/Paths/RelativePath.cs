@@ -10,7 +10,7 @@ public static class RelativePath {
         OSPlatform.Create("WATCHOS"), OSPlatform.Create("MACCATALYST"),
     ];
 
-    static StringComparison Comparison { get; } = CaseInsensitivePlatforms.Any(RuntimeInformation.IsOSPlatform)
+    public static StringComparison Comparison { get; } = CaseInsensitivePlatforms.Any(RuntimeInformation.IsOSPlatform)
         ? StringComparison.OrdinalIgnoreCase
         : StringComparison.Ordinal;
 
@@ -35,6 +35,14 @@ public static class RelativePath {
         }
         return common < toSegments.Length && EndsInSeparator(to) ? relative + Path.DirectorySeparatorChar : relative;
     }
+
+    public static bool IsOutside(string relative) =>
+        Path.IsPathRooted(relative)
+        || relative == ".."
+        || relative.StartsWith("../", StringComparison.Ordinal)
+        || relative.StartsWith("..\\", StringComparison.Ordinal);
+
+    public static bool IsUnder(string folder, string path) => !IsOutside(Of(folder, path));
 
     static bool EndsInSeparator(string path) => path.Length > 0 && Separators.Contains(path[path.Length - 1]);
 }

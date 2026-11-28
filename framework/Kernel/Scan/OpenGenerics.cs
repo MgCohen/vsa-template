@@ -1,5 +1,6 @@
 namespace Umpire.Kernels;
 
+using System.Globalization;
 using Umpire.Utility;
 
 public static class OpenGenerics {
@@ -70,11 +71,24 @@ public static class OpenGenerics {
         }
     }
 
-    public static string NameOf(Type definition) =>
-        definition.IsGenericType
-            ? definition.FullName!.Substring(0, definition.FullName!.IndexOf('`')).Replace('+', '.')
-              + $"<{string.Join(", ", definition.GetGenericArguments().Select(a => a.Name))}>"
-            : definition.FullName ?? definition.Name;
+    public static string NameOf(Type definition) {
+        if (!definition.IsGenericType) {
+            return definition.FullName ?? definition.Name;
+        }
+        var arguments = definition.GetGenericArguments();
+        var names = new List<string>();
+        var used = 0;
+        foreach (var type in OuterFirst(definition)) {
+            var tick = type.Name.IndexOf('`');
+            var own = tick < 0 ? 0 : ArityOf(type.Name.Substring(tick + 1));
+            var bare = tick < 0 ? type.Name : type.Name.Substring(0, tick);
+            var parameters = arguments.Skip(used).Take(own).Select(a => a.Name);
+            names.Add(own == 0 ? bare : $"{bare}<{string.Join(", ", parameters)}>");
+            used += own;
+        }
+        var space = string.IsNullOrEmpty(definition.Namespace) ? "" : definition.Namespace + ".";
+        return space + string.Join(".", names);
+    }
 
     internal static IEnumerable<Type> CloseOver(Type definition, IReadOnlyList<Type> candidates) {
         IEnumerable<Type[]> choices = [[]];
@@ -83,6 +97,16 @@ public static class OpenGenerics {
             choices = [.. choices.SelectMany(chosen => fits.Select(fit => (Type[])[.. chosen, fit]))];
         }
         return choices.Select(arguments => Close(definition, arguments)).OfType<Type>();
+    }
+
+    static int ArityOf(string text) => int.Parse(text, NumberStyles.None, CultureInfo.InvariantCulture);
+
+    static IEnumerable<Type> OuterFirst(Type type) {
+        var chain = new List<Type>();
+        for (var current = type; current is not null; current = current.DeclaringType) {
+            chain.Insert(0, current);
+        }
+        return chain;
     }
 
     static void AddParameters(Type type, HashSet<Type> used) {

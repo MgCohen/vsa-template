@@ -6,7 +6,7 @@ using Umpire.Architecture;
 using Umpire.Vsa.Definition;
 using Data = Umpire.CheckModel;
 
-[NonParallelizable]
+[Parallelizable(ParallelScope.Children)]
 [Category("Parity")]
 public sealed class ParityTests {
     static readonly string configuration =
