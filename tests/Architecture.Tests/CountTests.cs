@@ -17,6 +17,7 @@ public sealed class CountTests {
 
         Assert.That(results, Has.Count.EqualTo(1));
         Assert.That(results[0].File, Is.EqualTo("Boxes/b/TagB.cs"));
+        Assert.That(results[0].Severity, Is.EqualTo(Umpire.CheckModel.Severity.Error));
         Assert.That(results[0].Text, Does.StartWith("Box Boxes/b has 0 Item types: the rule \"Box has Item at least 1\" needs at least 1."));
     }
 
@@ -103,11 +104,11 @@ public sealed class CountTests {
     public void Required_in_Configure_of_the_architecture_needs_each_base_in_each_instance() {
         var definition = new CountArchitecture(parts: box => box.Add<Item>().And<Tag>().InParentFolder(), required: true);
 
-        Assert.That(definition.Counts(ItemA, TagB).Select(r => r.Text[..r.Text.IndexOf(" has ", StringComparison.Ordinal)] + ": " + RuleOf(r)),
-            Is.EquivalentTo(new[] {
-                "Box Boxes/a: Tag requires ITagged in each Box",
-                "Box Boxes/b: Item requires ICounted in each Box",
-            }));
+        var texts = definition.Counts(ItemA, TagB).Select(r => r.Text).ToList();
+
+        Assert.That(texts, Has.Count.EqualTo(2));
+        Assert.That(texts, Has.One.StartsWith("Box Boxes/a has").And.Contains("the rule \"Tag requires ITagged in each Box\""));
+        Assert.That(texts, Has.One.StartsWith("Box Boxes/b has").And.Contains("the rule \"Item requires ICounted in each Box\""));
     }
 
     [Test]
@@ -115,7 +116,8 @@ public sealed class CountTests {
         var definition = new CountArchitecture(
             parts: box => box.Add<Item>().OfType<ICounted>(required: false).And<Tag>().InParentFolder(), required: true);
 
-        Assert.That(definition.Counts(ItemA, TagB).Select(RuleOf), Is.EqualTo(new[] { "Tag requires ITagged in each Box" }));
+        Assert.That(definition.Counts(ItemA, TagB).Select(r => r.Text),
+            Has.Exactly(1).Items.And.All.Contains("the rule \"Tag requires ITagged in each Box\""));
     }
 
     [Test]
@@ -139,10 +141,5 @@ public sealed class CountTests {
 
         Assert.That(() => definition.Counts(ItemA),
             Throws.InvalidOperationException.With.Message.Contains("the subject matches no part of the app"));
-    }
-
-    static string RuleOf(ModelRules.RuleFinding finding) {
-        var start = finding.Text.IndexOf("the rule \"", StringComparison.Ordinal) + "the rule \"".Length;
-        return finding.Text[start..finding.Text.IndexOf('"', start)];
     }
 }

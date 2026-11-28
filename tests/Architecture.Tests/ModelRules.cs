@@ -15,7 +15,7 @@ public static class ModelRules {
     public static IReadOnlyList<RuleFinding> Matches(Architecture definition, string block, params TypeFacts[] types) =>
         Run(definition, block, types, [], (app, report) => {
             foreach (var type in app.Types) {
-                if (app.PlacementOf(type) is { } placement) {
+                if (app.PlacementOf(type) is { IsExternal: false } placement) {
                     Model.MatchCheck.Run(app, type, placement, report);
                 }
             }
@@ -29,21 +29,24 @@ public static class ModelRules {
         Architecture definition, string block, IReadOnlyList<TypeFacts> types, IReadOnlyList<string> innerBlocks,
         Action<Model.AppModel, Model.Report> check) {
         var exported = DefinitionExport.Of(new ResolvedArchitecture(definition));
-        var stateFolder = Directory.CreateTempSubdirectory("umpire-rules-").FullName;
+        var root = Directory.CreateTempSubdirectory("umpire-rules-").FullName;
         try {
-            var state = Model.StateFolder.At(stateFolder);
-            var settings = Model.BlockSettings.Of(Path.GetFullPath(block), Project) with {
+            var actual = Directory.Exists(block) ? block : Directory.CreateDirectory(Path.Combine(root, "block")).FullName;
+            var state = Model.StateFolder.At(Path.Combine(root, "state"));
+            var settings = Model.BlockSettings.Of(actual, Project) with {
                 Mode = Model.CheckMode.Error,
-                InnerBlocks = [.. innerBlocks.Select(inner => RelativePath.Of(block, inner).Replace('\\', '/'))],
+                DefinitionSources = [new Model.FileMark("NoSuchSource.cs", "", 0)],
+                InnerBlocks = [.. innerBlocks.Select(inner => Relative(block, inner))],
             };
             state.Save(settings);
             state.Save(Model.Snapshot.Of(Project, types.Select(type => FileOf(block, type))));
             var app = Model.AppModels.Load(exported, state);
             var report = new Model.Report();
             check(app, report);
-            return [.. report.Findings.Select(f => new RuleFinding(f.Code, f.Text, f.File is null ? null : Relative(block, f.File)))];
+            return [.. report.Findings.Select(f =>
+                new RuleFinding(f.Code, f.Severity, f.Text, f.File is null ? null : Relative(actual, f.File)))];
         } finally {
-            Directory.Delete(stateFolder, recursive: true);
+            Directory.Delete(root, recursive: true);
         }
     }
 
@@ -63,5 +66,5 @@ public static class ModelRules {
 
     static string Relative(string block, string file) => RelativePath.Of(block, file).Replace('\\', '/');
 
-    public sealed record RuleFinding(string Code, string Text, string? File);
+    public sealed record RuleFinding(string Code, Model.Severity Severity, string Text, string? File);
 }

@@ -183,6 +183,39 @@ public sealed class OpenClosingTests {
     }
 
     [Test]
+    public async Task An_open_command_handler_of_a_nested_message_handles_the_auto_close_type() {
+        using var host = TillApp().Build();
+        await using var scope = host.Services.CreateAsyncScope();
+
+        var put = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
+            .SendAsync(new PutCommand<Score>(3), default);
+
+        Assert.That(put.Value, Is.EqualTo(3));
+    }
+
+    [Test]
+    public async Task An_open_validator_of_a_nested_message_checks_the_auto_close_type() {
+        using var host = TillApp().Build();
+        await using var scope = host.Services.CreateAsyncScope();
+
+        var put = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
+            .SendAsync(new PutCommand<Score>(-1), default);
+
+        Assert.That(put.Error, Is.EqualTo(TillErrors.Negative));
+    }
+
+    [Test]
+    public async Task The_dispatch_closes_an_open_command_handler_for_a_struct_with_no_attribute() {
+        using var host = TillApp().Build();
+        await using var scope = host.Services.CreateAsyncScope();
+
+        var put = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
+            .SendAsync(new PutCommand<Coin>(5), default);
+
+        Assert.That(put.Value, Is.EqualTo(5));
+    }
+
+    [Test]
     public async Task An_open_event_handler_of_a_nested_event_gets_the_event_of_the_auto_close_type() {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();

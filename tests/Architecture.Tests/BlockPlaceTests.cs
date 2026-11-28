@@ -70,10 +70,12 @@ public sealed class BlockPlaceTests {
 
     [Test]
     public void An_outer_part_that_covers_an_inner_block_is_a_problem() {
+        Directory.CreateDirectory(Path.Combine(block, "Boxes", "a"));
         var covered = Covered("Boxes/a");
 
         Assert.That(covered.Select(PartOf), Is.EqualTo(new[] { "Box" }));
         Assert.That(covered.Single().File, Is.EqualTo("Boxes/a"));
+        Assert.That(covered.Single().Severity, Is.EqualTo(Model.Severity.Error));
     }
 
     [Test]
@@ -147,7 +149,7 @@ public sealed class BlockPlaceTests {
     TypeFacts Fact(string folder, string name) =>
         new($"App.{name}", name, "App", new Source(Path.Combine(block, folder, name + ".cs"), 1), [], [], [], []);
 
-    static string PartOf(ModelRules.RuleFinding finding) => finding.Text[..finding.Text.IndexOf(' ', StringComparison.Ordinal)];
+    static string PartOf(ModelRules.RuleFinding finding) => finding.Text.Split(' ')[0];
 
     IReadOnlyList<ModelRules.RuleFinding> Covered(params string[] inner) =>
         [.. ModelRules.BlockPlaces(new PlaceArchitecture(), block, Inner(inner)).Where(f => f.Code == Model.RuleCodes.CoveredBlock)];

@@ -23,6 +23,7 @@ public sealed class MatchTests {
         var result = TagsTakeItemsInTheirBox.Matches(ItemB, tag).Single();
 
         Assert.That(result.File, Is.EqualTo("Boxes/a/TagA.cs"));
+        Assert.That(result.Severity, Is.EqualTo(Umpire.CheckModel.Severity.Error));
         Assert.That(result.Text, Does.StartWith("TagA in Tag (Boxes/a) takes ItemB in Item (Boxes/b): "
             + "the rule \"Tag takes Item in same Box\" needs both in one Box."));
     }

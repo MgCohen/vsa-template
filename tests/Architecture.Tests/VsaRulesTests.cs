@@ -38,6 +38,9 @@ public sealed class VsaRulesTests {
     [TestCase("Infrastructure", "Domain", Permission.Allow)]
     [TestCase("Domain", "Infrastructure", Permission.Deny)]
     [TestCase("Handlers.Commands", "Contracts.Events", Permission.Deny)]
+    [TestCase("Handlers.Requests", "Domain", Permission.Deny)]
+    [TestCase("Presenters", "Contracts.Events.Publishing", Permission.Deny)]
+    [TestCase("Views", "Handlers.Commands", Permission.Deny)]
     public void A_kernel_layer_uses_only_the_layers_of_its_project_references(string from, string to, Permission expected) {
         Assert.That(MayUse(Place("Kernel", from), Place("Kernel", to)).Permission, Is.EqualTo(expected));
     }
