@@ -8,6 +8,7 @@ Status: spike, not for merge. Date: 2026-11-28.
 |---|---|---|
 | A: same session | Works. Blazor needs no kernel change. The VSA event pipeline needs one change (see K1) | Playwright `e2e/two-tabs.js` (3 checks), test `PathA_the_event_reaches_the_handlers_of_the_same_scope` |
 | B: other session | Works with changes: a session hub, a queue for each session, and one render after each delivery | Playwright `e2e/two-tabs.js` (7 checks, 3 tabs, burst of 10), 5 tests in `App/Tests/SessionScopeTests.cs` |
+| Baseline (no Umpire) | Both paths work, 10 of 10 checks on the first run, 185 lines | `Baseline/e2e/two-tabs.js`. See "Baseline against Umpire" |
 
 Recommendation: **adopt with changes**. See "Recommendation".
 
@@ -222,6 +223,61 @@ In the unit, the presenter is a new instance, not the presenter of the session. 
 
 New parts: `Session`, `SessionSlot`, `SessionHub`, `OperationOut<>`, a dispatcher binding, a `CircuitHandler`. The spike plugin has about 310 lines with the unit scope and the test helpers, and the removed parts have about 125 lines plus the pipeline glue. So the code is not smaller. The rules are simpler, and each thread question has one answer.
 
+## Baseline against Umpire
+
+`Baseline/` is a plain Blazor server app: `Microsoft.NET.Sdk.Web`, no Umpire package, no source mode. Its own `Directory.Build.props`, `Directory.Build.targets` and `Directory.Packages.props` stop the import of the repository files. It has 185 lines of C# and Razor:
+
+| File | Job |
+|---|---|
+| `Baseline/App/BaselineApp.cs` | The app class: composes the services and runs the web host |
+| `Baseline/App/Bus.cs` | The bus: `Send` gives a response, `Publish` calls each `IEventHandler<T>` of the same scope |
+| `Baseline/App/Ping.cs` | `Ping`, `PingResponse`, `Ponged`, and `PingHandler` (it publishes `Ponged`) |
+| `Baseline/App/PingPresenter.cs` | The presenter (scoped, `IEventHandler<Ponged>`), `Foo<T>` and its scoped tally |
+| `Baseline/App/OperationOut.cs` | The host subscriptions: the scope and the `InvokeAsync` of each circuit, and `OutHandler<T>` |
+| `Baseline/Components/Pages/PingPage.razor` | The page: Ping, the list of pongs, the subscription in `OnAfterRender(firstRender)` |
+
+Run it:
+
+```bash
+cd spikes/session-scope/Baseline && dotnet build
+ASPNETCORE_ENVIRONMENT=Development ASPNETCORE_URLS=http://127.0.0.1:5098 dotnet artifacts~/bin/Baseline/debug/Baseline.dll &
+node e2e/two-tabs.js        # the same 10 checks as the Umpire version, port 5098
+```
+
+Result: 10 of 10 checks pass on the first run. The Umpire version needed three fixes after its first run (the handler discovery, the render, the order).
+
+### Path A
+
+| Need | Baseline | Umpire version | Umpire part that causes the difference |
+|---|---|---|---|
+| The request runs in the circuit scope | Yes: `Bus` is scoped, the page gets it from the circuit scope | Yes: `IRequestSender` from the circuit scope. No change | None |
+| A plain class gets the event in the same scope | Yes: `GetServices<IEventHandler<T>>()` of the scope | Only after K1: a second broadcast pipeline and an `[AutoRegister]` marker | 1. The event pipeline takes only the classes of `IntegrationEventHandler<>`: `packs/Vsa/Kernel/Handlers/Events/EventHandlerServiceCollectionExtensions.cs:11`. 2. The presenter pipeline takes only `Presenter`: `packs/Vsa/Kernel/Presenters/PresenterServiceCollectionExtensions.cs:14`. 3. `HandlersOf` finds only `[AutoRegister]` types, with no warning: `framework/Kernel/Messages/Pipeline/Pipeline.cs:86`, `framework/Kernel/Scan/AppTypes.cs:44` and `:51`, `framework/Kernel/Scan/MarkedTypes.cs:16` |
+| An open `Foo<T>` handles the event | Yes: `AddScoped(typeof(IEventHandler<>), typeof(Foo<>))` | Yes, after the marker. The pipeline closes it | Same as above |
+| Order: event, then response | Yes | Yes | None |
+
+### Path B
+
+| Need | Baseline | Umpire version | Umpire part that causes the difference |
+|---|---|---|---|
+| A subscription with the scope and `InvokeAsync` of the circuit | `OperationOut.Subscribe(scope, InvokeAsync, StateHasChanged)` from the page | `Session` + `SessionSlot` (K2), `SessionView` (K4), `SessionCircuitHandler` | Not Umpire: Blazor has no DI service for the dispatcher in both versions. The extra `Session` type is for the hosts with one scope for each operation: `framework/Kernel/Hosts/LocalHost.cs:38` and `:49`, `framework/Kernel/Hosts/Console/ConsoleHost.cs:80`. Blazor alone does not need it |
+| Deliver to the other scope without a new operation out | `Bus.Publish(e, withOut: false)` skips `OutHandler<T>` | A second pipeline built for each delivery (K3) | `Pipeline.RunAsync` is internal (`framework/Kernel/Messages/Pipeline/Pipeline.cs:38`), so a plugin cannot run a pipeline on a scope of its choice. It must `Build` a new pipeline (`PipelineBuilder.cs:103`). Also a broadcast runs the next pipelines only if the first is accepted (`framework/Kernel/Messages/Pipeline/Pipelines.cs:56`) |
+| One render after the full delivery | Yes: `delivered` callback after `Publish` | Added after a failure (`Session.Delivered`) | The presenter model renders after each handler: `AfterHandled<Presenter>` in `packs/Vsa/Kernel/Presenters/PresenterPipelineBuilderExtensions.cs:9`, then `InvokeAsync(StateHasChanged)` in `packs/Vsa/Kernel/Views/PresenterWatcher.cs:32`. The spike copied that model first |
+| Order of a burst | Kept: the hub calls `InvokeAsync` in the order of the publish, and Blazor runs the posts in order | A queue for each session (`Session.EnqueueAsync`) | Not Umpire. The Umpire version also serves sessions with no Blazor dispatcher (`LocalHost` tests), where a fire-and-forget task loses the order. In Blazor only, the baseline form is enough |
+| Unit scope (K5) | Not built | `SessionSlot.Join` and a forward | Not Umpire: Microsoft DI has no child scope |
+| Module handlers only in the origin | Not modeled | Yes: the event pipeline runs one time in the origin | Umpire gives this for free (the separate event pipeline) |
+
+### Summary
+
+| | Baseline | Umpire version |
+|---|---|---|
+| Lines (the session parts) | 185 (the full app) | 275 (the plugin only) + the feature |
+| Fixes after the first run | 0 | 3 |
+| Framework parts that work against the idea | — | The handler selection by base class and `[AutoRegister]` (K1), the internal `Pipeline.RunAsync` (K3), the render after each handler (presenter pipeline) |
+| Framework parts that are neutral | — | The senders: they already use the scope of the caller. The hub (`IMessageHub`) also |
+| Parts that only matter outside Blazor | — | The scope for each host operation (`LocalHost`, `ConsoleHost`): the reason for `Session` and the queue |
+
+Conclusion: the idea is simple in plain .NET. The cost in Umpire comes from three places: the pipeline selects handlers by a base class with `[AutoRegister]`, a plugin cannot run a pipeline in a scope, and the presenter model renders after each handler. `LiveScopes` and `LiveScopesRunner` do not block the idea. The spike did not use them, and they can be removed. The senders need no change.
+
 ## Recommendation
 
 **Adopt with changes.** Path A is the current Blazor behavior with a correct handler selection. Path B removes the cross-circuit thread problem and the "busy or idle" order. Before adoption, do these:
@@ -230,6 +286,7 @@ New parts: `Session`, `SessionSlot`, `SessionHub`, `OperationOut<>`, a dispatche
 2. Add `LocalHost.OpenSession()` for Unity and for tests.
 3. Add a limit to the queue of each session.
 4. Add a start warning when a pipeline has no handler.
+5. Give the kernel one call that runs the session pipeline in a given scope, so the hub does not build a pipeline for each delivery (`Pipeline.RunAsync` is internal today).
 
 ## Open questions
 

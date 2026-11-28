@@ -1,0 +1,31 @@
+@page "/"
+@implements IDisposable
+@inject PingPresenter Presenter
+@inject FooTally Tally
+@inject OperationOut Out
+@inject IServiceProvider Scope
+
+<p>live <span id="live">@(subscription is not null)</span>, tally <span id="tally">@Tally.Count</span>, trace <span id="trace">@string.Join(",", Presenter.Trace)</span></p>
+<input id="title" @bind="text" />
+<button id="add" @onclick="PingAsync">Ping</button>
+<ul id="notes">@foreach (var p in Presenter.Pongs) { <li>@p</li> }</ul>
+
+@code {
+    string text = "";
+    IDisposable? subscription;
+
+    protected override void OnAfterRender(bool firstRender) {
+        if (firstRender) {
+            subscription = Out.Subscribe(Scope, work => InvokeAsync(work), StateHasChanged);
+            StateHasChanged();
+        }
+    }
+
+    async Task PingAsync() {
+        var typed = text;
+        text = "";
+        await Presenter.PingAsync(typed);
+    }
+
+    public void Dispose() => subscription?.Dispose();
+}
