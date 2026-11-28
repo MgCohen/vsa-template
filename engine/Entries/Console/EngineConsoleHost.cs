@@ -27,8 +27,7 @@ public sealed class EngineConsoleHost : ConsoleHost {
 
     public override void Start(IServiceProvider services, AppStop stop) {
         if (mismatch is { } mode) {
-            var exitCode = ConsoleReport.Write(mode, [HookMismatch.Finding]);
-            Task.Run(() => stop.Request(exitCode));
+            stop.Request(ConsoleReport.Write(mode, [HookMismatch.Finding]));
             return;
         }
         base.Start(services, stop);
