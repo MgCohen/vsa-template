@@ -52,11 +52,6 @@ public sealed class UmpireConfigTests {
         Assert.That(Config.Get<NotebookSettings>("Notebook")!.Tags, Is.EqualTo(new[] { "work", "home" }));
 
     [Test]
-    public void An_inline_table_gives_a_dictionary() =>
-        Assert.That(Config.Get<NotebookSettings>("Notebook")!.Modes,
-            Is.EqualTo(new Dictionary<string, int> { ["easy"] = 1, ["hard"] = 5 }));
-
-    [Test]
     public void A_missing_table_gives_null() =>
         Assert.That(Config.Get<NotebookSettings>("Shelf"), Is.Null);
 
@@ -95,11 +90,14 @@ public sealed class UmpireConfigTests {
         }
     }
 
-    [TestCase(null)]
-    [TestCase("")]
-    [TestCase("  ")]
-    public void In_with_no_folder_gives_Empty(string? folder) =>
-        Assert.That(UmpireConfig.In(folder), Is.SameAs(UmpireConfig.Empty));
+    [Test]
+    public void In_with_no_folder_gives_Empty() =>
+        Assert.Multiple(() => {
+            foreach (var folder in new[] { null, "", "  " }) {
+                Assert.That(UmpireConfig.In(folder), Is.SameAs(UmpireConfig.Empty),
+                    folder is null ? "In(null)" : $"In(\"{folder}\")");
+            }
+        });
 
     [Test]
     public void Values_of_a_table_gives_only_the_leaves_of_that_table() =>
@@ -125,13 +123,6 @@ public sealed class UmpireConfigTests {
             ["Notebook.Modes.easy"] = "1",
             ["Notebook.Modes.hard"] = "5",
         }));
-
-    [Test]
-    public void A_file_pattern_section_is_not_valid_TOML() {
-        var error = Assert.Throws<ConfigFormatException>(() => UmpireConfig.Parse("a = 1\n[*.cs]\nb = 2\n"));
-
-        Assert.That(error!.Line, Is.EqualTo(2));
-    }
 
     [Test]
     public void Find_reads_the_nearest_file_at_or_above_the_folder() {

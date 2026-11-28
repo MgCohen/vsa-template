@@ -9,6 +9,46 @@ public sealed class FormattingBuildTests {
     static readonly string[] styleFiles = ["Directory.Build.props", "tools/bundle/SourceMode/Umpire.SourceMode.props"];
     static readonly string[] styleSwitches =
         ["AnalysisLevel", "EnforceCodeStyleInBuild", "GenerateDocumentationFile", "NoWarn"];
+    static readonly RuleInFile[] warnings = [
+        new("UMP010101", "LongLine.cs"),
+        new("UMP010102", "LongMethod.cs"),
+        new("UMP010103", "LongFile.cs"),
+        new("UMP010104", "TwoTypes.cs"),
+        new("UMP010105", "MemberOrder.cs"),
+        new("IDE0055", "BuiltInRules.cs"),
+        new("IDE2000", "BuiltInRules.cs"),
+        new("IDE0011", "BuiltInRules.cs"),
+        new("IDE0005", "QualityRules.cs"),
+        new("IDE0051", "QualityRules.cs"),
+        new("IDE0052", "QualityRules.cs"),
+        new("IDE0059", "QualityRules.cs"),
+        new("IDE0060", "QualityRules.cs"),
+        new("IDE0004", "QualityRules.cs"),
+        new("CA2000", "QualityRules.cs"),
+        new("CA1849", "QualityRules.cs"),
+        new("CA1052", "QualityRules.cs"),
+        new("CA1012", "QualityRules.cs"),
+        new("CA1812", "QualityRules.cs"),
+        new("IDE0036", "StyleRules.cs"),
+        new("IDE0054", "StyleRules.cs"),
+        new("IDE1005", "StyleRules.cs"),
+        new("IDE0083", "StyleRules.cs"),
+        new("IDE2002", "StyleRules.cs"),
+        new("IDE1006", "StyleRules.cs"),
+        new("IDE0021", "StyleRules.cs"),
+        new("IDE0023", "StyleRules.cs"),
+        new("IDE0024", "StyleRules.cs"),
+        new("IDE0025", "StyleRules.cs"),
+        new("IDE0026", "StyleRules.cs"),
+        new("IDE0027", "StyleRules.cs"),
+        new("IDE0061", "StyleRules.cs"),
+        new("IDE0051", "UnusedCode.cs"),
+        new("IDE0052", "UnusedCode.cs"),
+        new("IDE0060", "UnusedCode.cs"),
+        new("CA1812", "UnusedCode.cs"),
+    ];
+    static readonly string[] relaxedRules = ["IDE0040", "IDE0008", "IDE0022"];
+    static readonly string[] freeForms = ["IDE0065", "IDE0161"];
     Workspace workspace = null!;
     DotnetResult build = null!;
 
@@ -24,53 +64,25 @@ public sealed class FormattingBuildTests {
     [Test]
     public void Build_passes() => Assert.That(build.Succeeded, Is.True, build.Output);
 
-    [TestCase("UMP010101", "LongLine.cs")]
-    [TestCase("UMP010102", "LongMethod.cs")]
-    [TestCase("UMP010103", "LongFile.cs")]
-    [TestCase("UMP010104", "TwoTypes.cs")]
-    [TestCase("UMP010105", "MemberOrder.cs")]
-    [TestCase("IDE0055", "BuiltInRules.cs")]
-    [TestCase("IDE2000", "BuiltInRules.cs")]
-    [TestCase("IDE0011", "BuiltInRules.cs")]
-    [TestCase("IDE0005", "QualityRules.cs")]
-    [TestCase("IDE0051", "QualityRules.cs")]
-    [TestCase("IDE0052", "QualityRules.cs")]
-    [TestCase("IDE0059", "QualityRules.cs")]
-    [TestCase("IDE0060", "QualityRules.cs")]
-    [TestCase("IDE0004", "QualityRules.cs")]
-    [TestCase("CA2000", "QualityRules.cs")]
-    [TestCase("CA1849", "QualityRules.cs")]
-    [TestCase("CA1052", "QualityRules.cs")]
-    [TestCase("CA1012", "QualityRules.cs")]
-    [TestCase("CA1812", "QualityRules.cs")]
-    [TestCase("IDE0036", "StyleRules.cs")]
-    [TestCase("IDE0054", "StyleRules.cs")]
-    [TestCase("IDE1005", "StyleRules.cs")]
-    [TestCase("IDE0083", "StyleRules.cs")]
-    [TestCase("IDE2002", "StyleRules.cs")]
-    [TestCase("IDE1006", "StyleRules.cs")]
-    [TestCase("IDE0021", "StyleRules.cs")]
-    [TestCase("IDE0023", "StyleRules.cs")]
-    [TestCase("IDE0024", "StyleRules.cs")]
-    [TestCase("IDE0025", "StyleRules.cs")]
-    [TestCase("IDE0026", "StyleRules.cs")]
-    [TestCase("IDE0027", "StyleRules.cs")]
-    [TestCase("IDE0061", "StyleRules.cs")]
-    public void Rule_gives_a_warning(string rule, string file) =>
-        Assert.That(Lines($"warning {rule}").Where(line => line.Contains(file, StringComparison.Ordinal)), Is.Not.Empty, build.Output);
+    [Test]
+    public void Each_rule_gives_a_warning_in_its_file() {
+        Assert.Multiple(() => {
+            foreach (var expected in warnings) {
+                var lines = Lines($"warning {expected.Rule}")
+                    .Where(line => line.Contains(expected.File, StringComparison.Ordinal));
+                Assert.That(lines, Is.Not.Empty, $"No warning {expected.Rule} in {expected.File}.");
+            }
+        });
+    }
 
-    [TestCase("IDE0040")]
-    [TestCase("IDE0008")]
-    [TestCase("IDE0022")]
-    public void Rule_relaxed_until_0_1_0_gives_no_warning(string rule) =>
-        Assert.That(Lines($"warning {rule}"), Is.Empty, build.Output);
-
-    [TestCase("IDE0051")]
-    [TestCase("IDE0052")]
-    [TestCase("IDE0060")]
-    [TestCase("CA1812")]
-    public void Unused_code_gives_the_warning(string rule) =>
-        Assert.That(Lines($"warning {rule}").Where(line => line.Contains("UnusedCode.cs", StringComparison.Ordinal)), Is.Not.Empty, build.Output);
+    [Test]
+    public void Each_rule_relaxed_until_0_1_0_gives_no_warning() {
+        Assert.Multiple(() => {
+            foreach (var rule in relaxedRules) {
+                Assert.That(Lines($"warning {rule}"), Is.Empty, $"The relaxed rule {rule} gives a warning.");
+            }
+        });
+    }
 
     [Test]
     public void Rules_give_no_errors() => Assert.That(Lines(": error "), Is.Empty);
@@ -80,12 +92,13 @@ public sealed class FormattingBuildTests {
         Assert.That(Lines(": warning ").Where(line => line.Contains("Migrations", StringComparison.Ordinal)), Is.Empty);
 
     [Test]
-    public void A_using_outside_the_namespace_gives_no_warning() =>
-        Assert.That(Lines("IDE0065"), Is.Empty, build.Output);
-
-    [Test]
-    public void Both_namespace_forms_give_no_warning() =>
-        Assert.That(Lines("IDE0161"), Is.Empty, build.Output);
+    public void A_using_outside_the_namespace_and_both_namespace_forms_give_no_warning() {
+        Assert.Multiple(() => {
+            foreach (var rule in freeForms) {
+                Assert.That(Lines(rule), Is.Empty, $"The free form rule {rule} gives a message.");
+            }
+        });
+    }
 
     [Test]
     public void Test_project_may_have_underscores_in_names()
@@ -121,4 +134,6 @@ public sealed class FormattingBuildTests {
 
     IEnumerable<string> Lines(string text) =>
         build.Output.Split('\n').Where(line => line.Contains(text, StringComparison.Ordinal));
+
+    sealed record RuleInFile(string Rule, string File);
 }
