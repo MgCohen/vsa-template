@@ -3,8 +3,6 @@ namespace Umpire.Architecture;
 public sealed class ResolvedArchitecture {
     readonly IReadOnlyList<Part> externalParts;
     readonly IReadOnlyDictionary<Part, PartOptions> partOptions;
-    readonly IReadOnlyList<CountStatement> counts;
-    readonly IReadOnlyList<MatchStatement> matches;
     readonly IReadOnlyList<TraitStatement> traits;
     readonly IReadOnlyList<PlaceStatement> places;
 
@@ -18,8 +16,6 @@ public sealed class ResolvedArchitecture {
         Parts = compiled.Parts;
         UseRules = compiled.UseRules;
         partOptions = compiled.OptionsByPart;
-        counts = compiled.Counts;
-        matches = compiled.Matches;
         traits = compiled.Traits;
         places = compiled.Places;
         externalParts = [.. Parts.Where(p => p.IsExternal)];
@@ -55,14 +51,6 @@ public sealed class ResolvedArchitecture {
         IReadOnlyList<FolderAlias> folderAliases) =>
         PartOf.Bind(this, types, blockFolder, innerBlocks, folderAliases);
 
-    public IReadOnlyList<BlockPlace> CoveredBlocks(string blockFolder, IReadOnlyList<string> innerBlocks) =>
-        BlockPlaces.Covered(this, blockFolder, innerBlocks);
-
-    public IReadOnlyList<string> BlockPlaceFolders() => BlockPlaces.Patterns(this);
-
-    public IReadOnlyList<BlockPlace> EmptyPlaces(string blockFolder, IReadOnlyList<string> innerBlocks, BlockFolders folders) =>
-        BlockPlaces.Empty(this, blockFolder, innerBlocks, folders);
-
     public Decision DecisionFor(Binding from, Binding to) => DecisionFor(from.Part, from.Values, to.Part, to.Values);
 
     public Decision DecisionFor(Part from, IReadOnlyDictionary<string, string> fromValues, Part to, IReadOnlyDictionary<string, string> toValues) =>
@@ -70,12 +58,6 @@ public sealed class ResolvedArchitecture {
 
     public PartRule? ActingRule(Part from, IReadOnlyDictionary<string, string> fromValues, Part to, IReadOnlyDictionary<string, string> toValues) =>
         UseRules.LastOrDefault(rule => rule.From == from && rule.To == to && rule.Condition.Holds(fromValues, toValues));
-
-    public IReadOnlyList<CountResult> Counts(Bindings bindings) =>
-        [.. counts.SelectMany(statement => CountCheck.Failures(statement, bindings))];
-
-    public IReadOnlyList<MatchResult> Matches(Bindings bindings) =>
-        [.. matches.SelectMany(statement => MatchCheck.Failures(statement, bindings))];
 
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Performance", "CA1822", Justification = "Each answer of the rules is a member of the resolved definition.")]
     public IReadOnlyList<ContentResult> Names(Bindings bindings) => ContentCheck.Names(bindings);

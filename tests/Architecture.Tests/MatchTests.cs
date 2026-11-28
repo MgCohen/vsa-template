@@ -22,9 +22,8 @@ public sealed class MatchTests {
 
         var result = TagsTakeItemsInTheirBox.Matches(ItemB, tag).Single();
 
-        Assert.That(result.Subject.Type, Is.EqualTo(tag));
-        Assert.That(result.Taken!.Type, Is.EqualTo(ItemB));
-        Assert.That(result.Message, Does.StartWith("TagA in Tag (Boxes/a) takes ItemB in Item (Boxes/b): "
+        Assert.That(result.File, Is.EqualTo("Boxes/a/TagA.cs"));
+        Assert.That(result.Text, Does.StartWith("TagA in Tag (Boxes/a) takes ItemB in Item (Boxes/b): "
             + "the rule \"Tag takes Item in same Box\" needs both in one Box."));
     }
 
@@ -41,8 +40,8 @@ public sealed class MatchTests {
 
         var result = TagsTakeItemsInTheirBox.Matches(ItemA, tag).Single();
 
-        Assert.That(result.Taken, Is.Null);
-        Assert.That(result.Message, Does.Contain("takes no Item type"));
+        Assert.That(result.File, Is.EqualTo("Boxes/a/TagA.cs"));
+        Assert.That(result.Text, Does.Contain("takes no Item type"));
     }
 
     [Test]

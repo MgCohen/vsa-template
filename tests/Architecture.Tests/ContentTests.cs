@@ -281,7 +281,7 @@ public sealed class ContentTests {
 
         var results = definition.Counts(Item("One") with { IsStatic = true }, Item("Two") with { IsStatic = true });
 
-        Assert.That(results.Single().Problem, Is.EqualTo(CountProblem.TooMany));
+        Assert.That(results.Single().Text, Does.Contain("needs at most 1"));
     }
 
     static CountArchitecture Named(Func<PartGroup, PartGroup> name) =>
