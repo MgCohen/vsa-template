@@ -9,6 +9,8 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 | Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity" --ignore-exit-code 8` | 1 min for the tests |
 | Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
 
+Run each set one time: the inner loop after each change, the full set one time before a merge. One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
+
 The budget is a guideline, not a failing check. If a PR makes a set go over its budget, the PR text says why. If a workaround makes the build or the tests slower (for example a compiler server that is off), open an issue with its cost.
 
 ## Choose the kind of a test
