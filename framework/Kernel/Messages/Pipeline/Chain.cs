@@ -17,8 +17,15 @@ sealed class Chain {
         List<Pipeline> order = [.. on
             .OrderByDescending(p => on.Count(o => MessageTypes.IsNarrower(p.Message, o.Message)))
             .ThenBy(p => p.Message.FullName, StringComparer.Ordinal), fallback];
-        var before = order.Select(p => p == fallback ? Roots(order, fallback) : Below(order, p, fallback)).ToList();
+        var before = order.Select(p => p == fallback ? Roots(order, fallback)
+            : EarlierOfSameType(order, p) is { } earlier ? [earlier] : Below(order, p, fallback)).ToList();
         return new Chain(order, before);
+    }
+
+    static int? EarlierOfSameType(List<Pipeline> order, Pipeline pipeline) {
+        var place = order.IndexOf(pipeline);
+        var index = place == 0 ? -1 : order.FindLastIndex(place - 1, p => p.Message == pipeline.Message);
+        return index < 0 ? null : index;
     }
 
     static int[] Below(List<Pipeline> order, Pipeline above, Pipeline fallback) =>

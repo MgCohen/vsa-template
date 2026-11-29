@@ -245,7 +245,7 @@ public sealed class PipelineTests {
         var error = Assert.Throws<InvalidOperationException>(
             () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))));
 
-        Assert.That(error!.Message, Does.StartWith("Two pipelines are registered for Arena.Slices.Duel.ArenaCommand`1."));
+        Assert.That(error!.Message, Does.StartWith("Two pipelines are registered for Arena.Slices.Duel.ArenaCommand`1 with the same handlers."));
     }
 
     static TestBuild FinisherApp() => new TestApp(new ArenaModule())

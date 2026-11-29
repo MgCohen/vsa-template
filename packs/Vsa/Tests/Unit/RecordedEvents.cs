@@ -19,7 +19,9 @@ public sealed class RecordedEvents {
 
     internal void Add(IntegrationEvent published) {
         lock (this.published) {
-            this.published.Add(published);
+            if (!this.published.Exists(recorded => ReferenceEquals(recorded, published))) {
+                this.published.Add(published);
+            }
         }
     }
 }

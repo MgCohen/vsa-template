@@ -86,6 +86,18 @@ public sealed class Pipelines {
                 }
             }
         }
+        foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
+            foreach (var message in MessageTypes.OfHandler(handler)) {
+                var shared = OwnersOf(new RouteHandler(message, handler))
+                    .GroupBy(p => p.Message)
+                    .FirstOrDefault(g => g.Count() > 1);
+                if (shared is not null) {
+                    errors.Add(
+                        $"{handler.FullName} is a handler of two pipelines of {shared.Key.Name}, so it runs two times "
+                        + $"for each {message.Name}. Exclude it from one pipeline with Except.");
+                }
+            }
+        }
         var exact = appTypes.Closed
             .Where(h => MessageScan.InModule(types, h))
             .SelectMany(h => MessageTypes.OfHandler(h).Select(m => new RouteHandler(m, h)))

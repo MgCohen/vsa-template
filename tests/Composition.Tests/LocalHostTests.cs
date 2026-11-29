@@ -103,6 +103,23 @@ public sealed class LocalHostTests {
     }
 
     [Test]
+    public void Two_sends_share_one_scope() {
+        var first = app.Host.Send(new ScopeRequest()).Value.Scope;
+        var second = app.Host.Send(new ScopeRequest()).Value.Scope;
+
+        Assert.That(second, Is.SameAs(first));
+    }
+
+    [Test]
+    public void A_new_run_gets_a_new_scope() {
+        var first = app.Host.Send(new ScopeRequest()).Value.Scope;
+        app.Stop();
+        app.Start();
+
+        Assert.That(app.Host.Send(new ScopeRequest()).Value.Scope, Is.Not.SameAs(first));
+    }
+
+    [Test]
     public void Send_exists_only_on_a_LocalHost() {
         var hosts = new[] { typeof(LocalHostApps), typeof(LocalRequests) }
             .SelectMany(type => type.GetMethods())
@@ -127,7 +144,16 @@ public sealed class LocalHostTests {
 
     public sealed record SlowResponse : IResponse;
 
-    public sealed class SlowHandler : RequestHandler<SlowRequest, SlowResponse> {
+    public sealed record ScopeRequest : IRequest<ScopeResponse>;
+
+    public sealed record ScopeResponse(IServiceProvider Scope) : IResponse;
+
+    public sealed class ScopeHandler : RequestHandler<ScopeRequest, ScopeResponse> {
+        public override Task<Result<ScopeResponse>> HandleAsync(IEnvelope<ScopeRequest> envelope) =>
+            Task.FromResult<Result<ScopeResponse>>(new ScopeResponse(envelope.Services));
+    }
+
+    public sealed class SlowHandler :RequestHandler<SlowRequest, SlowResponse> {
         public static readonly ManualResetEventSlim Entered = new();
         public static readonly ManualResetEventSlim Release = new();
 

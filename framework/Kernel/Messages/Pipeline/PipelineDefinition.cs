@@ -16,11 +16,17 @@ sealed record PipelineDefinition(
     IReadOnlyList<AfterHandledCall> AfterHandled) : IDispatchClose {
     public bool SingleHandler { get; init; }
     public bool EndsRun { get; init; }
+    public IReadOnlyList<Type> ExceptBases { get; init; } = [];
 
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
     internal bool Takes(Type handler) =>
-        HandlerBases.Count == 0 || HandlerBases.Any(b => MessageTypes.DerivesFrom(handler, b));
+        (HandlerBases.Count == 0 || HandlerBases.Any(b => MessageTypes.DerivesFrom(handler, b)))
+        && !ExceptBases.Any(b => MessageTypes.DerivesFrom(handler, b));
+
+    internal bool Overlaps(PipelineDefinition other) =>
+        other.Message == Message
+        && (HandlerBases.Count == 0 || other.HandlerBases.Count == 0 || HandlerBases.Intersect(other.HandlerBases).Any());
 
     internal PipelineDefinition With(IEnumerable<AddedStep> added) {
         List<AddedStep> all = [.. added];
