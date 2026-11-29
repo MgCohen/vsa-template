@@ -103,6 +103,48 @@ public sealed class LocalHostTests {
     }
 
     [Test]
+    public void Two_sends_share_one_scope() {
+        var first = app.Host.Send(new ScopeRequest()).Value.Scope;
+        var second = app.Host.Send(new ScopeRequest()).Value.Scope;
+
+        Assert.That(second, Is.SameAs(first));
+    }
+
+    [Test]
+    public void A_new_run_gets_a_new_scope() {
+        var first = app.Host.Send(new ScopeRequest()).Value.Scope;
+        app.Stop();
+        app.Start();
+
+        Assert.That(app.Host.Send(new ScopeRequest()).Value.Scope, Is.Not.SameAs(first));
+    }
+
+    [Test]
+    public void Stop_cancels_a_send_that_waits_for_the_context_of_the_scope() {
+        app.Stop();
+        var context = new QueuedContext();
+        SynchronizationContext.SetSynchronizationContext(context);
+        try {
+            app.Start();
+        } finally {
+            SynchronizationContext.SetSynchronizationContext(null);
+        }
+        var send = Task.Run(() => app.Host.SendAsync(new PingRequest("Ann")));
+        Assert.That(context.Posted.Wait(TimeSpan.FromSeconds(5)), Is.True);
+
+        var stop = new Thread(() => {
+            SynchronizationContext.SetSynchronizationContext(context);
+            app.Stop();
+        });
+        stop.Start();
+
+        Assert.That(stop.Join(TimeSpan.FromSeconds(5)), Is.True);
+        Assert.That(((IAsyncResult)send).AsyncWaitHandle.WaitOne(TimeSpan.FromSeconds(5)), Is.True);
+        Assert.That(send.IsCanceled, Is.True);
+        context.RunPosted();
+    }
+
+    [Test]
     public void Send_exists_only_on_a_LocalHost() {
         var hosts = new[] { typeof(LocalHostApps), typeof(LocalRequests) }
             .SelectMany(type => type.GetMethods())
@@ -114,6 +156,23 @@ public sealed class LocalHostTests {
     }
 
     public sealed class PingModule : Module;
+
+    sealed class QueuedContext : SynchronizationContext {
+        readonly System.Collections.Concurrent.ConcurrentQueue<Action> posts = new();
+
+        public ManualResetEventSlim Posted { get; } = new();
+
+        public override void Post(SendOrPostCallback d, object? state) {
+            posts.Enqueue(() => d(state));
+            Posted.Set();
+        }
+
+        public void RunPosted() {
+            while (posts.TryDequeue(out var post)) {
+                post();
+            }
+        }
+    }
 
     public sealed record PingResponse(string Text) : IResponse;
 
@@ -127,7 +186,16 @@ public sealed class LocalHostTests {
 
     public sealed record SlowResponse : IResponse;
 
-    public sealed class SlowHandler : RequestHandler<SlowRequest, SlowResponse> {
+    public sealed record ScopeRequest : IRequest<ScopeResponse>;
+
+    public sealed record ScopeResponse(IServiceProvider Scope) : IResponse;
+
+    public sealed class ScopeHandler : RequestHandler<ScopeRequest, ScopeResponse> {
+        public override Task<Result<ScopeResponse>> HandleAsync(IEnvelope<ScopeRequest> envelope) =>
+            Task.FromResult<Result<ScopeResponse>>(new ScopeResponse(envelope.Services));
+    }
+
+    public sealed class SlowHandler :RequestHandler<SlowRequest, SlowResponse> {
         public static readonly ManualResetEventSlim Entered = new();
         public static readonly ManualResetEventSlim Release = new();
 

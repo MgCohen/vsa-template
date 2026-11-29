@@ -13,15 +13,21 @@ The bottom-up path works at the presenter level. It does not need a view: a view
 
 ## Flow
 
-A presenter is a plain event handler on the bus (`docs/handler-pipeline.md`). It has no pipeline of its own.
+A presenter is an event handler on the bus (`docs/handler-pipeline.md`). `IntegrationEvent` has two pipelines: the event pipeline and the presenter pipeline. The presenter pipeline runs across scopes (`AcrossScopes()`).
 
 ```text
-view ──▶ presenter method ──▶ IBus.Publish(request)          in the scope of the view (the circuit)
-                               └─ request handler ──▶ IBus.Publish(event)
-                                   └─ the IntegrationEvent pipeline, in the same scope:
-                                        each IntegrationEventHandler<TEvent> of the modules
-                                        each presenter of the event, then Changed of that presenter
+Tab A (scope A, joined)                          Tab B (scope B, joined)
+view ──▶ presenter method ──▶ IBus.Publish(request)
+          └─ request handler ──▶ IBus.Publish(event)
+               ├─ event pipeline        scope A only, one time:
+               │    the event hooks, each IntegrationEventHandler<TEvent>
+               └─ presenter pipeline    AcrossScopes, if the event pipeline continued:
+                    ├─ scope A ──▶ each presenter of the event, then Changed
+                    └─ router ──▶ scope B, no wait
+                                   └─ the context of scope B (the circuit of tab B)
+                                        └─ each presenter of the event, then Changed
 PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
+/api request (short scope, not joined) ──▶ gets nothing from the router
 ```
 
 ## Parts
@@ -30,25 +36,39 @@ PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
 |---|---|---|
 | `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa.Handlers.Events` | The one handler shape for an event: `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. The event pipeline takes each class that implements it |
 | `Presenter` | `Umpire.Vsa.Presenters` | The base of each presenter. It has `[AutoRegister]`, so each presenter is scoped. Its constructor takes `IBus` |
-| `AddPresenters` | `Umpire.Vsa.Presenters` | Raises `Changed` after each handled event of a presenter (`AddAfterHandled<Presenter>`). A presenter with a lifetime other than `Scoped` stops the start |
+| `AddPresenters` | `Umpire.Vsa.Presenters` | Adds the presenter pipeline: `HandlersOf(typeof(Presenter))` with `AcrossScopes()`. Raises `Changed` after each handled event of a presenter in each pipeline (`AddAfterHandled<Presenter>`). A presenter with a lifetime other than `Scoped` stops the start |
+| `AddEventHandlers(typeof(Presenter))` | `Umpire.Vsa.Handlers.Events` | Adds the event pipeline with the event hooks. `VsaKernel` gives `Presenter` as the excluded base (`Except`) |
 | `PresenterWatcher` | `Umpire.Vsa.Views` | The base of a component that shows one or more presenters. `Watch(a, b)` listens to `Changed` of each presenter and renders |
 | `PresenterComponent<T>` | `Umpire.Vsa.Views` | A `PresenterWatcher` for one presenter, given as the `Presenter` parameter |
 
 ## Scopes
 
-A presenter gets the events that are published in its own scope. In a Blazor app the scope is the circuit, so a presenter gets the events of the requests of its own page. A presenter of another circuit gets nothing: the forward of an event to the other scopes is layer 2, for later.
+A scope is one DI scope that a host opens for one client, with its own bus and context (`docs/vocabulary.md`). A long scope joins the router, so its presenters also get the events of the other scopes. A short scope does not join: its presenters get only the events of its own publishes.
 
-| App | Scope of a presenter | Context of the scope |
-|---|---|---|
-| Blazor | One for each circuit | The circuit: a publish from another thread runs on it |
-| Unity | One for each page, or one for the app | The main thread (vsa-unity) |
-| Test | The scope that the test makes | None, unless the test sets one |
+| Host | Scope | Joins the router | Context of the scope |
+|---|---|---|---|
+| `WebHost`, Blazor | One for each circuit, from open to close | Yes, when the circuit opens (`CircuitContext`) | The circuit |
+| `WebHost`, `/api` | One for each request | No | None |
+| `LocalHost` | One from `Run` to the stop | Yes, at `Start` | The `SynchronizationContext` of `Start`: the main thread in Unity |
+| `ConsoleHost` | One for the operation | No | None |
+| `CompileHost` | One for each send | No | None |
+| Test | The scope that the test makes | If the test calls `JoinRouter()` | None, unless the test sets one |
+
+The router obeys these rules:
+
+- It runs only the pipelines with `AcrossScopes()`. In VSA that is the presenter pipeline, so each module event handler runs one time, in the scope of the publish.
+- It skips the scope of the publish, because that scope ran the pipeline itself.
+- It runs the pipeline in each other joined scope on the context of that scope, through the bus of that scope.
+- The publish does not wait for the other scopes. An error or a throw in another scope does not change the result of the publish. The router writes it to the log as a warning.
+- A scope leaves the router when it is disposed, or when the `IDisposable` of `JoinRouter()` is disposed.
+- The router reaches the scopes of its own process only. It has no queue limit: a slow scope makes only its own presenters late.
 
 ## Rules
 
 - A presenter constructor takes only services that each scope has. The type scan subscribes each presenter app-wide, so a scope with no client (an `/api` call, a console run) also makes the presenters of the events that it publishes, and drops them at its end. That cost is accepted for now (MgCohen/vsa-template#436).
 - A presenter constructor does not publish.
-- The handlers of one event have no order. The module handlers of the event and the presenters run in one pipeline, nearest message type first.
+- The module handlers of an event run first, in the event pipeline. The presenters run after them, in the presenter pipeline. The handlers in one pipeline have no order.
+- A rejection or an `EndRun` in the event pipeline (a validator, a before step or a `BeforeEventHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
 - `Changed` is raised after each handler that completes, also with an error result. It is not raised after a handler that throws, so a view does not render a state that a throw left half changed.
 - If a presenter handler throws or returns an error, the next handler runs, and the error is the result of the publish.
 - The event comes before the response: the handler publishes the event inside the run of the request (`InlineRunner`), so the presenter has the change when `Run` ends. Make `HandleAsync` safe for a change that the presenter already applied, for example replace by ID.

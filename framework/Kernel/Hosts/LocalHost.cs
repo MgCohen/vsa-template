@@ -7,18 +7,22 @@ using Umpire.Messages.Handlers;
 public class LocalHost : AppHost {
     readonly object gate = new();
     readonly ManualResetEventSlim noSends = new(initialState: true);
-    IServiceProvider? services;
+    IServiceScope? scope;
     IOperationConverter? converter;
     int sends;
 
     public override void Dispose() {
+        IServiceScope? ended;
         lock (gate) {
-            services = null;
+            ended = scope;
+            scope = null;
             converter = null;
         }
+        ended?.ServiceProvider.GetService<Bus>()?.CancelPosts();
         if (!HostWork.IsCurrent) {
             noSends.Wait();
         }
+        ended?.Dispose();
         base.Dispose();
     }
 
@@ -29,8 +33,7 @@ public class LocalHost : AppHost {
         var provider = Begin(message.GetType());
         try {
             HostWork.MarkCurrentFlow();
-            using var scope = provider.CreateScope();
-            return await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(message, ct).ConfigureAwait(false);
+            return await provider.GetRequiredService<Bus>().PublishObject(message, ct).ConfigureAwait(false);
         } finally {
             End();
         }
@@ -40,23 +43,27 @@ public class LocalHost : AppHost {
         var provider = Begin(null);
         try {
             HostWork.MarkCurrentFlow();
-            using var scope = provider.CreateScope();
-            return await scope.ServiceProvider.SendAsync(operation, ct).ConfigureAwait(false);
+            return await provider.SendAsync(operation, ct).ConfigureAwait(false);
         } finally {
             End();
         }
     }
 
     protected override void Start(IServiceProvider services, AppStop stop) {
+        var started = services.CreateScope();
+        if (started.ServiceProvider.GetService<ScopeContext>() is { } scopeContext) {
+            scopeContext.Context = SynchronizationContext.Current;
+        }
+        started.ServiceProvider.JoinRouter();
         lock (gate) {
             converter = services.GetService<IOperationConverter>();
-            this.services = services;
+            scope = started;
         }
     }
 
     IServiceProvider Begin(Type? message) {
         lock (gate) {
-            var provider = services ?? throw LocalHostApps.NotRunning(GetType().Name);
+            var provider = scope?.ServiceProvider ?? throw LocalHostApps.NotRunning(GetType().Name);
             if (message is not null && converter?.Accepts(message) != true) {
                 throw new InvalidOperationException(
                     $"{GetType().Name} does not expose {message.FullName}. A host exposes only requests: "

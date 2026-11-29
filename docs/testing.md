@@ -31,6 +31,7 @@ A new workspace or a new pack needs a reason. Prefer one workspace for a class: 
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
 | `Parity` | The parity tests of the check model (`tests/Engine.Tests/Model/Parity/`) | Skips it |
+| `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.
 
@@ -51,6 +52,33 @@ NUnit runs the classes of one test project one after the other, unless a class s
 - in a test that reads the files of a fixture while another test process can change them (for example the parity test and the copy of Notes).
 
 Hold the lock only for the time that the test uses the files.
+
+## Browser tests
+
+`tests/Browser.Tests/` drives a real Chromium with Playwright (`Microsoft.Playwright`) on `tests/Fixtures/Notes`. The test project builds Notes first, and the tests run its output folder as a real web server.
+
+| Helper | Use |
+|---|---|
+| `NotesServer.StartAsync()` | Starts `Notes.dll` on a free port of `127.0.0.1` (`ASPNETCORE_ENVIRONMENT=Development`), waits for an HTTP 200 on `/`, and gives `Url`. `DisposeAsync()` stops the process tree by its PID |
+| `NotesBrowser.StartAsync(server)` | Starts one headless Chromium for the server |
+| `browser.OpenPageAsync()` | Opens `/` in a new browser context (one tab with its own Blazor circuit) and waits until the circuit renders. Call it two times for two tabs |
+| `NotesPage` | The selectors of the page: `TitleInput` (label `Title`), `AddButton` (button `Add`), `Notes` (each list item), `Note(title)`, and `CreateNoteAsync(title)` |
+
+A test class takes `FixtureLock.Take("Notes")`, because other tests change the files of Notes.
+
+Each version of Playwright uses one browser revision: `Microsoft.Playwright` 1.65.1 uses Chromium revision 1255. If that revision is not in `%LOCALAPPDATA%\ms-playwright\` (Linux: `~/.cache/ms-playwright/`), the test fails with "Executable doesn't exist". To install the browser on a new machine, build the test project, then run:
+
+```powershell
+pwsh artifacts~/bin/Browser.Tests/debug/playwright.ps1 install chromium
+```
+
+After a change of the Playwright version in `Directory.Packages.props`, install the browser again.
+
+Run only the browser tests:
+
+```bash
+dotnet test --project tests/Browser.Tests --no-build
+```
 
 ## Find a slow test
 

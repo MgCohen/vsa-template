@@ -6,6 +6,7 @@ public class PipelineBuilder {
     readonly Type message;
     readonly List<Type> handlerBases = [];
     readonly List<Type> handlers = [];
+    readonly List<Type> exceptBases = [];
     readonly List<Type> hookBases = [];
     readonly List<Type> validatorBases = [];
     readonly List<PipelineStep> beforeSteps = [];
@@ -15,6 +16,7 @@ public class PipelineBuilder {
     Type runner = typeof(InlineRunner);
     bool singleHandler;
     bool endsRun;
+    bool acrossScopes;
 
     public PipelineBuilder(Type message) {
         this.message = message ?? throw new ArgumentNullException(nameof(message));
@@ -30,11 +32,21 @@ public class PipelineBuilder {
         return this;
     }
 
+    public PipelineBuilder AcrossScopes() {
+        acrossScopes = true;
+        return this;
+    }
+
     public PipelineBuilder Handlers<THandlerBase>() where THandlerBase : class =>
         HandlersOf(typeof(THandlerBase));
 
     public PipelineBuilder HandlersOf(Type handlerBase) {
         handlerBases.Add(handlerBase ?? throw new ArgumentNullException(nameof(handlerBase)));
+        return this;
+    }
+
+    public PipelineBuilder Except(Type handlerBase) {
+        exceptBases.Add(handlerBase ?? throw new ArgumentNullException(nameof(handlerBase)));
         return this;
     }
 
@@ -128,6 +140,9 @@ public class PipelineBuilder {
             [.. beforeSteps], [.. afterSteps], [.. calls], [.. afterHandled]) {
             SingleHandler = singleHandler,
             EndsRun = endsRun,
+            AcrossScopes = acrossScopes,
+            DefaultValidators = validatorBases.Count == 0,
+            ExceptBases = [.. exceptBases],
         };
 
     static bool IsValidatorBase(Type? type) =>

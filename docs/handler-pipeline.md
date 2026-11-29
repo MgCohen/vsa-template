@@ -69,7 +69,7 @@ Tick : IEvent, with no pipeline of its kind     default only
 | Once | Each pipeline runs at most one time in a publish. A base that two branches reach runs one time |
 | Ends the run | A pipeline with `.EndsRun()`, a rejection and a fault stop only their own branch. A wider pipeline runs if at least one branch that reaches it went on |
 | Default | The core adds the default pipeline on `IMessage<>`. It takes the handlers that no other pipeline takes, runs them, and ends the run. With no handler, it does not run |
-| One pipeline for each type | A second `AddPipeline` for the same type fails at start |
+| Two pipelines on one type | A type can have more than one pipeline if their handler bases differ, for example the event pipeline and the presenter pipeline on `IntegrationEvent`. They run in the order of `AddPipeline`, and each one runs only if the one before it went on. The steps of `AddPipelineStep` and the default validators run only in the first pipeline of the type, so they run one time for each publish. A second `AddPipeline` for the same type fails if one of the two has no handler base or both share a handler base. A handler that two pipelines of one type take stops the start: exclude it from one with `.Except(typeof(TBase))` |
 | The result | The first error of the run (a rejection, or an error result of a handler). Else the value of the first pipeline with one handler that ran a handler. Else `Unit`. A message with a value that no pipeline with one handler ran gives the error `message.no_value` |
 
 ### Which pipeline takes a handler
@@ -166,9 +166,10 @@ Each pipeline runs the validators of its validator bases. With no `ValidatorsOf`
 
 | Pipeline | Validator base |
 |---|---|
-| Commands, events, requests, a module pipeline | `Validator<>` |
-| Presenters | `PresenterValidator<>` (Umpire.Vsa.Presenters) |
+| Commands, events, requests, presenters, a module pipeline | `Validator<>` |
 | A module pipeline with `.ValidatorsOf(typeof(MyCheck<>))` | `MyCheck<>` only |
+
+If a type has two pipelines, the default validators (`Validator<>`) run only in the first one. A later pipeline of that type runs validators only if it names its validator bases with `ValidatorsOf`.
 
 A validator base is an open generic type with one type parameter, the message, and it implements `IValidation`. Give it `[AutoRegister]`, so the scan finds its validators.
 
@@ -358,6 +359,8 @@ public sealed class ArenaModule : Module {
 | `new PipelineBuilder(typeof(IRequest<>))` | The same for an open generic base, for example each request. A type that is not a message (`IMessage<T>` or an open generic type that derives from it) stops the start in `AddPipeline` |
 | `.SingleHandler()` | One handler: the nearest one. Default: zero or more |
 | `.EndsRun()` | The run does not go on to the wider pipelines. Default: it goes on |
+| `.Except(typeof(TBase))` | The pipeline does not take a handler that derives from `TBase`. Default: it takes each handler of its handler bases |
+| `.AcrossScopes()` | After the run in the scope of the publish, the router runs this pipeline in each other joined scope, on the context of that scope, with no wait (`docs/presenter-events.md`, "Scopes"). Default: off. Only the VSA presenter pipeline sets it. An event needs no mark: it goes to the other scopes if a pipeline with the setting has a handler for it |
 | `.Handlers<TBase>()`, `.HandlersOf(typeof(TBase<,>))` | The filter: only the handlers that derive from the base or implement the interface |
 | `.Handlers(typeof(A), typeof(B))` | Subscribes these handlers app-wide. On a pipeline that `Build` makes, only these handlers run |
 | `.HooksOf(typeof(A<>), typeof(B<,>))` | Each hook of the modules that derives from these bases. A step base is not a hook base. With no `HooksOf`, no hook runs |
@@ -376,7 +379,8 @@ Each kind adds its default pipeline with `AddPipeline`, as a module does:
 | Default (core) | `IMessage<>` | Zero or more, ends the run | None | None |
 | Requests (VSA) | `IRequest<>` | `.SingleHandler().EndsRun()` | `RequestHandler<,>` | None |
 | Commands (VSA) | `ICommand<>` | `.SingleHandler().EndsRun()` | `CommandHandler<,>` | `BeforeCommandHook<>`, `AfterCommandHook<,>` |
-| Events (VSA) | `IntegrationEvent` | Zero or more, goes on | `IIntegrationEventHandler<>` | `BeforeEventHook<>`, `AfterEventHook<>` |
+| Events (VSA) | `IntegrationEvent` | Zero or more, goes on | `IIntegrationEventHandler<>`, except `Presenter` | `BeforeEventHook<>`, `AfterEventHook<>` |
+| Presenters (VSA) | `IntegrationEvent` | Zero or more, goes on, `.AcrossScopes()`. Runs after the events pipeline, if it went on | `Presenter` | None |
 
 A module pipeline on a narrower type runs before the default of its kind, for example `ArenaCommand<>` before `ICommand<>`. Give it `.EndsRun()` if the wider pipeline must not run after it.
 

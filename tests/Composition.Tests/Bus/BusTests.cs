@@ -55,6 +55,67 @@ public sealed class BusTests {
     }
 
     [Test]
+    public async Task Two_pipelines_of_one_type_split_by_handler_base_each_run_their_own_handler() {
+        using var services = Services(
+            new PipelineBuilder<Tick>().CallsTestHandlers().BeforeStep<StepA>()
+                .HandlersOf(typeof(ITestHandler<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
+            new PipelineBuilder<Tick>().CallsTestHandlers().BeforeStep<StepB>()
+                .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)));
+
+        var result = await Publish(services, new Tick());
+
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(Lines(services), Is.EqualTo(new[] { "A", "tick", "B", "view" }));
+    }
+
+    [Test]
+    public async Task A_step_of_each_pipeline_runs_one_time_for_two_pipelines_of_one_type() {
+        using var services = Services([
+            new PipelineBuilder<Tick>().CallsTestHandlers()
+                .HandlersOf(typeof(ITestHandler<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
+            new PipelineBuilder<Tick>().CallsTestHandlers()
+                .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)),
+        ], s => s.AddPipelineStep<StepC>());
+
+        await Publish(services, new Tick());
+
+        Assert.That(Lines(services), Is.EqualTo(new[] { "C", "tick", "view" }));
+    }
+
+    [Test]
+    public async Task A_rejection_in_the_first_pipeline_of_a_type_stops_the_second() {
+        using var services = Services(
+            new PipelineBuilder<Tick>().CallsTestHandlers().BeforeStep<RejectStep>()
+                .HandlersOf(typeof(ITestHandler<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
+            new PipelineBuilder<Tick>().CallsTestHandlers()
+                .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)));
+
+        var result = await Publish(services, new Tick());
+
+        Assert.That(result.Error?.Code, Is.EqualTo("test.rejected"));
+        Assert.That(Lines(services), Is.EqualTo(new[] { "reject" }));
+    }
+
+    [Test]
+    public void A_second_pipeline_of_one_type_with_the_same_handler_base_fails() {
+        var services = new ServiceCollection()
+            .AddPipeline(new PipelineBuilder<Tick>().CallsTestHandlers().HandlersOf(typeof(ITestHandler<>)));
+
+        var error = Assert.Throws<InvalidOperationException>(() => services
+            .AddPipeline(new PipelineBuilder<Tick>().CallsTestHandlers().HandlersOf(typeof(ITestHandler<>))));
+
+        Assert.That(error!.Message, Does.Contain("with the same handlers"));
+    }
+
+    [Test]
+    public void A_handler_that_two_pipelines_of_one_type_take_stops_the_start() {
+        var start = () => new TestApp(new Doubled.DoubledModule()).Build();
+
+        Assert.That(start, Throws.InvalidOperationException.With.Message.Contains(
+            "Composition.Tests.Bus.Doubled.DoubledHandler is a handler of two pipelines of DoubledEvent"));
+    }
+
+    [Test]
     public async Task The_default_pipeline_runs_a_handler_that_no_other_pipeline_takes() {
         using var services = Services(A().Handlers(typeof(OfTick)));
 
@@ -360,6 +421,13 @@ public sealed class BusTests {
     public sealed class OfTick(BusLog log) : ITestHandler<Tick> {
         public Task<IMessageResult> RunAsync(IEnvelope<Tick> envelope) {
             log.Lines.Add("tick");
+            return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
+        }
+    }
+
+    public sealed class ViewOfTick(BusLog log) : ITestHandler<Tick> {
+        public Task<IMessageResult> RunAsync(IEnvelope<Tick> envelope) {
+            log.Lines.Add("view");
             return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
         }
     }

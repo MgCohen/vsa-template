@@ -4,7 +4,6 @@ using Facts.Domain.Shared.Compile;
 using Jobs.Slices.CompileJob;
 using Operations.Domain.Shared;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
 
 static class CompileApp {
     static readonly Lazy<CompileHost> Running = new(Start, LazyThreadSafetyMode.ExecutionAndPublication);

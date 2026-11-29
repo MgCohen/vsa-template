@@ -3,6 +3,8 @@ namespace Umpire.Messages.Handlers;
 using System.Collections.Concurrent;
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 
@@ -31,7 +33,7 @@ public sealed class Pipelines {
         this.root = root;
         this.hubSteps = new HubSteps(hubSteps);
         List<AddedStep> added = [.. addedSteps];
-        List<PipelineDefinition> all = [.. definitions.Select(d => d.With(added))];
+        List<PipelineDefinition> all = [.. PipelineDefinition.SharedStagesOnFirst(definitions, added)];
         List<AfterHandledCall> after = [.. afterHandled];
         pipelines = [.. all.Select(d => new Pipeline(d, root, after))];
         fallback = new Pipeline(
@@ -41,7 +43,11 @@ public sealed class Pipelines {
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
         scanned = [.. (types is null ? [] : MessageScan.Handlers(types)).Concat(listed).Distinct()];
         appTypes = new HandlerSource(scanned);
+        Router = new ScopeRouter(
+            root.GetService<ILoggerFactory>()?.CreateLogger("Umpire.Messages.ScopeRouter") ?? NullLogger.Instance);
     }
+
+    internal ScopeRouter Router { get; }
 
     internal bool IsRoot(IServiceProvider services) => ReferenceEquals(services, root);
 
@@ -85,6 +91,18 @@ public sealed class Pipelines {
                         $"{handler.FullName} handles {message.Name}, which returns {response.Name}, and no pipeline "
                         + $"with one handler runs {message.Name}, so a publish cannot get its value. "
                         + "Add a pipeline with SingleHandler() for its message kind.");
+                }
+            }
+        }
+        foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
+            foreach (var message in MessageTypes.OfHandler(handler)) {
+                var shared = OwnersOf(new RouteHandler(message, handler))
+                    .GroupBy(p => p.Message)
+                    .FirstOrDefault(g => g.Count() > 1);
+                if (shared is not null) {
+                    errors.Add(
+                        $"{handler.FullName} is a handler of two pipelines of {shared.Key.Name}, so it runs two times "
+                        + $"for each {message.Name}. Exclude it from one pipeline with Except.");
                 }
             }
         }
@@ -155,6 +173,11 @@ public sealed class Pipelines {
                 continue;
             }
             var envelope = await pipeline.RunAsync(message, bus.Services, ct, own, ran, handlers.CloseFailures);
+            if (pipeline.Definition.AcrossScopes) {
+                var across = pipeline;
+                Router.Route(new ScopeRun(across, message,
+                    target => RoutedOf(type).With(target.Subscriptions, this, type).Of(across), handlers.CloseFailures), bus);
+            }
             envelopes[i] = envelope;
             continued[i] = envelope.State == EnvelopeState.Accepted && !envelope.EndedRun && !pipeline.Definition.EndsRun;
         }

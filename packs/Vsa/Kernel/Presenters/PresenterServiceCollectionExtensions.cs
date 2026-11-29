@@ -3,11 +3,15 @@ namespace Umpire.Vsa.Presenters;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
+using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Handlers.Events;
 
 public static class PresenterServiceCollectionExtensions {
     public static IServiceCollection AddPresenters(this IServiceCollection services, AppTypes types) {
         EnsureEachPresenterIsScoped(types.Implementations(typeof(Presenter)));
-        return services.AddAfterHandled<Presenter>(presenter => presenter.RaiseChanged());
+        return services
+            .AddPipeline(new PipelineBuilder<IntegrationEvent>().HandlersOf(typeof(Presenter)).CallsEventHandlers().AcrossScopes())
+            .AddAfterHandled<Presenter>(presenter => presenter.RaiseChanged());
     }
 
     static void EnsureEachPresenterIsScoped(IEnumerable<ServiceImplementation> presenters) {

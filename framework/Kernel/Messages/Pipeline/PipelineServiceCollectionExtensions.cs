@@ -16,10 +16,11 @@ public static class PipelineServiceCollectionExtensions {
                 + "A pipeline type implements IMessage<TResponse>, or it is an open generic message type, for example IRequest<>.",
                 nameof(builder));
         }
-        if (services.Any(d => d.ImplementationInstance is PipelineDefinition other && other.Message == definition.Message)) {
+        if (services.Any(d => d.ImplementationInstance is PipelineDefinition other && other.Overlaps(definition))) {
             throw new InvalidOperationException(
-                $"Two pipelines are registered for {definition.Message.FullName}. A message type has one pipeline. "
-                + "Give the second pipeline a narrower message type.");
+                $"Two pipelines are registered for {definition.Message.FullName} with the same handlers. "
+                + "A message type has one pipeline for each handler base. "
+                + "Give the second pipeline a narrower message type, or other handler bases.");
         }
         services.AddSingleton(definition);
         services.AddBus();
