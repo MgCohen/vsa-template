@@ -23,6 +23,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Host | The platform of an app. The host class builds the services and disposes them. It does not run or wait | `AppHost`, `WebHost`, `ConsoleHost`; the layer record `Host` |
 | Kernel | The install point of an architecture. `Core` installs the core services, then the kernel of the pack installs the layers | `Kernel`, `Core`, `VsaKernel` |
 | Operation (host) | The message of a host: a name and string values. The kernel converts it to its own message. It is not an engine operation | `Operation` (Umpire.Kernels), `IOperationConverter`, `OperationSends` |
+| Scope | One DI scope that a host opens for one client, with its own bus and thread. A long scope joins the router and gets the events of other scopes. A short scope does not | `IServiceScope`, `ScopeContext`, `JoinRouter()`; long: a Blazor circuit, a `LocalHost` run; short: an `/api` request, a console run |
 | Stop request | A call from app code that stops the app with an exit code | `AppStop.Request` |
 | Registration | One entry in the `IServiceCollection` of an app | `AddScoped`, `AutoRegistration`, `AddPipeline`, the `Add<Name>(services, types)` extensions |
 | Service implementation | A pair of a service type and its implementation type that `AppTypes` finds. It is not registered yet | `ServiceImplementation`, `AppTypes.Implementations` |

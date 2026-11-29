@@ -16,6 +16,7 @@ sealed record PipelineDefinition(
     IReadOnlyList<AfterHandledCall> AfterHandled) : IDispatchClose {
     public bool SingleHandler { get; init; }
     public bool EndsRun { get; init; }
+    public bool AcrossScopes { get; init; }
     public IReadOnlyList<Type> ExceptBases { get; init; } = [];
 
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<>), .. ValidatorBases, .. HookBases];

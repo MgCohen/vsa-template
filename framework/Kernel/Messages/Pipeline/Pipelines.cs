@@ -3,6 +3,8 @@ namespace Umpire.Messages.Handlers;
 using System.Collections.Concurrent;
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 
@@ -39,7 +41,11 @@ public sealed class Pipelines {
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
         scanned = [.. (types is null ? [] : MessageScan.Handlers(types)).Concat(listed).Distinct()];
         appTypes = new HandlerSource(scanned);
+        Router = new ScopeRouter(
+            root.GetService<ILoggerFactory>()?.CreateLogger("Umpire.Messages.ScopeRouter") ?? NullLogger.Instance);
     }
+
+    internal ScopeRouter Router { get; }
 
     internal bool IsRoot(IServiceProvider services) => ReferenceEquals(services, root);
 
@@ -165,6 +171,11 @@ public sealed class Pipelines {
                 continue;
             }
             var envelope = await pipeline.RunAsync(message, bus.Services, ct, own, ran, handlers.CloseFailures);
+            if (pipeline.Definition.AcrossScopes) {
+                var across = pipeline;
+                Router.Route(new ScopeRun(across, message,
+                    target => RoutedOf(type).With(target.Subscriptions, this, type).Of(across), handlers.CloseFailures), bus);
+            }
             envelopes[i] = envelope;
             continued[i] = envelope.State == EnvelopeState.Accepted && !envelope.EndedRun && !pipeline.Definition.EndsRun;
         }

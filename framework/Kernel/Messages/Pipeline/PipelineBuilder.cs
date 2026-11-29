@@ -16,6 +16,7 @@ public class PipelineBuilder {
     Type runner = typeof(InlineRunner);
     bool singleHandler;
     bool endsRun;
+    bool acrossScopes;
 
     public PipelineBuilder(Type message) {
         this.message = message ?? throw new ArgumentNullException(nameof(message));
@@ -28,6 +29,11 @@ public class PipelineBuilder {
 
     public PipelineBuilder EndsRun() {
         endsRun = true;
+        return this;
+    }
+
+    public PipelineBuilder AcrossScopes() {
+        acrossScopes = true;
         return this;
     }
 
@@ -134,6 +140,7 @@ public class PipelineBuilder {
             [.. beforeSteps], [.. afterSteps], [.. calls], [.. afterHandled]) {
             SingleHandler = singleHandler,
             EndsRun = endsRun,
+            AcrossScopes = acrossScopes,
             ExceptBases = [.. exceptBases],
         };
 

@@ -53,6 +53,7 @@ public class LocalHost : AppHost {
         if (started.ServiceProvider.GetService<ScopeContext>() is { } context) {
             context.Context = SynchronizationContext.Current;
         }
+        started.ServiceProvider.JoinRouter();
         lock (gate) {
             converter = services.GetService<IOperationConverter>();
             scope = started;

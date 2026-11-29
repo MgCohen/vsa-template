@@ -36,9 +36,22 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         Add(new Subscription((handler ?? throw new ArgumentNullException(nameof(handler))).GetType(), handler));
 
     public void Dispose() {
+        hub.Router.Leave(this);
         lock (gate) {
             subscriptions = [];
         }
+    }
+
+    internal IDisposable Join() => hub.Router.Join(this);
+
+    internal Task<TResult> InOwnContext<TResult>(Func<Task<TResult>> run) {
+        var target = context.Context;
+        if (target is null) {
+            return Task.Run(run);
+        }
+        var done = new TaskCompletionSource<TResult>(TaskCreationOptions.RunContinuationsAsynchronously);
+        target.Post(_ => RunPosted(run, done), null);
+        return done.Task;
     }
 
     IDisposable Add(Subscription subscription) {

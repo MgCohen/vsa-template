@@ -10,7 +10,7 @@ public static class PresenterServiceCollectionExtensions {
     public static IServiceCollection AddPresenters(this IServiceCollection services, AppTypes types) {
         EnsureEachPresenterIsScoped(types.Implementations(typeof(Presenter)));
         return services
-            .AddPipeline(new PipelineBuilder<IntegrationEvent>().HandlersOf(typeof(Presenter)).CallsEventHandlers())
+            .AddPipeline(new PipelineBuilder<IntegrationEvent>().HandlersOf(typeof(Presenter)).CallsEventHandlers().AcrossScopes())
             .AddAfterHandled<Presenter>(presenter => presenter.RaiseChanged());
     }
 

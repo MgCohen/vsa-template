@@ -13,6 +13,7 @@ using Signals.Presenters;
 using Signals.Slices.Ring;
 using Umpire.Markers;
 using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
 using Umpire.Vsa.Contracts.Events;
 using Umpire.Vsa.Handlers.Events;
 using Umpire.Vsa.Presenters;
@@ -94,6 +95,42 @@ public sealed class PresenterEventTests {
         await Publish(first, "door");
 
         Assert.That(one.Last, Is.EqualTo("door"));
+        Assert.That(two.Last, Is.Null);
+    }
+
+    [Test]
+    public async Task TheEventReachesThePresenterOfEachJoinedScopeAndItsHandlerRunsOneTime() {
+        using var app = await Start();
+        using var first = app.Services.CreateScope();
+        using var second = app.Services.CreateScope();
+        first.ServiceProvider.JoinRouter();
+        second.ServiceProvider.JoinRouter();
+        var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
+        var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        two.Changed += () => reached.TrySetResult();
+
+        await Publish(first, "door");
+
+        await reached.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.That(first.ServiceProvider.GetRequiredService<BellPresenter>().Last, Is.EqualTo("door"));
+        Assert.That(two.Last, Is.EqualTo("door"));
+        Assert.That(app.Services.GetRequiredService<RingLog>().Bells, Is.EqualTo(new[] { "door" }));
+    }
+
+    [Test]
+    public async Task AnEventThatAHookRejectsReachesNoOtherJoinedScope() {
+        using var app = await Start();
+        using var first = app.Services.CreateScope();
+        using var second = app.Services.CreateScope();
+        first.ServiceProvider.JoinRouter();
+        second.ServiceProvider.JoinRouter();
+        var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
+        var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        two.Changed += () => reached.TrySetResult();
+
+        await Publish(first, "silent");
+
+        Assert.That(await Task.WhenAny(reached.Task, Task.Delay(200)), Is.Not.SameAs(reached.Task));
         Assert.That(two.Last, Is.Null);
     }
 
