@@ -19,14 +19,43 @@ static class MessageTypes {
                 + "A handler implements IHandler<TMessage>, directly or through a handler base.");
     }
 
+    internal static bool Reaches(Type from, Type to) {
+        if (from == to) {
+            return true;
+        }
+        if (!to.IsGenericTypeDefinition) {
+            return !from.ContainsGenericParameters && to.IsAssignableFrom(from);
+        }
+        return Lineage(from).Any(t => t.IsGenericType && t.GetGenericTypeDefinition() == to);
+    }
+
+    internal static bool IsMessage(Type type) => Reaches(type, typeof(IMessage<>));
+
+    internal static Type? ResponseOf(Type message) {
+        var responses = Lineage(message)
+            .Where(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(IMessage<>))
+            .Select(t => t.GetGenericArguments()[0])
+            .Distinct()
+            .ToList();
+        return responses.Count switch {
+            1 => responses[0],
+            0 => null,
+            _ => throw new InvalidOperationException(
+                $"{message.FullName} is a message with {responses.Count} responses: "
+                + string.Join(", ", responses.Select(r => r.Name)) + ". A message implements IMessage<TResponse> one time."),
+        };
+    }
+
     internal static Type OfStep(Type step, Type typedStepBase) => ArgumentOf(step, typedStepBase) ?? typeof(object);
 
     internal static bool DerivesFrom(Type type, Type baseType) =>
-        baseType.IsAssignableFrom(type) || ClosedBase.OfSelfOrBase(type, baseType) is not null;
+        baseType.IsAssignableFrom(type)
+        || ClosedBase.OfSelfOrBase(type, baseType) is not null
+        || (baseType.IsInterface && ClosedBase.InterfaceOf(type, baseType) is not null);
 
     internal static bool Applies(Type part, Type message) => part.IsAssignableFrom(message);
 
-    internal static bool IsNarrower(Type message, Type than) => message != than && than.IsAssignableFrom(message);
+    internal static bool IsNarrower(Type message, Type than) => message != than && Reaches(message, than);
 
     internal static List<T> Narrowest<T>(IReadOnlyList<T> items, Func<T, Type> messageOf) =>
         [.. items.Where(item => !items.Any(other => IsNarrower(messageOf(other), messageOf(item))))];
@@ -63,6 +92,15 @@ static class MessageTypes {
                 $"{OpenGenerics.NameOf(open)} cannot close from a message: its message type does not use "
                 + "each of its type parameters. Put each type parameter in the message type, "
                 + "or list a closed handler.");
+        }
+    }
+
+    static IEnumerable<Type> Lineage(Type type) {
+        for (var current = type; current is not null; current = current.BaseType) {
+            yield return current;
+        }
+        foreach (var contract in type.GetInterfaces()) {
+            yield return contract;
         }
     }
 

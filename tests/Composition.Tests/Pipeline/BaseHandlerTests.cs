@@ -59,7 +59,7 @@ public sealed class BaseHandlerTests {
 
     [Test]
     public async Task The_message_closes_an_open_handler_with_its_result_type() {
-        var pipeline = new PipelineBuilder<JsCall>().CallsTestHandlers().Handlers(typeof(JsHandler<>)).Build(services);
+        var pipeline = new PipelineBuilder<JsCall>().SingleHandler().CallsTestHandlers().Handlers(typeof(JsHandler<>)).Build(services);
 
         var wait = await pipeline.SendAsync<Waited>(new Wait("panel"));
         var frames = await pipeline.SendAsync<int>(new Frames(3));
@@ -111,7 +111,7 @@ public sealed class BaseHandlerTests {
             .AddSingleton<Calls>()
             .AddSingleton(new AppTypes(new FixedModules(new CheckModule())))
             .BuildServiceProvider();
-        var pipeline = new PipelineBuilder<Check>().CallsTestHandlers()
+        var pipeline = new PipelineBuilder<Check>().SingleHandler().CallsTestHandlers()
             .Handlers(typeof(CheckHandler))
             .HooksOf(typeof(AfterCommandHook<,>))
             .Build(typed);
@@ -148,7 +148,7 @@ public sealed class BaseHandlerTests {
 
     [Test]
     public async Task The_message_closes_an_open_handler_of_a_nested_pattern() {
-        var pipeline = new PipelineBuilder<Call>().CallsTestHandlers().Handlers(typeof(ListCallHandler<>)).Build(services);
+        var pipeline = new PipelineBuilder<Call>().SingleHandler().CallsTestHandlers().Handlers(typeof(ListCallHandler<>)).Build(services);
 
         var result = await pipeline.SendAsync<string>(new Call<List<int>>());
 
@@ -157,7 +157,7 @@ public sealed class BaseHandlerTests {
 
     [Test]
     public void A_command_with_two_shapes_of_an_open_pattern_stops_the_send_and_names_both() {
-        var pipeline = new PipelineBuilder<Call>().CallsTestHandlers().Handlers(typeof(WrapHandler<>)).Build(services);
+        var pipeline = new PipelineBuilder<Call>().SingleHandler().CallsTestHandlers().Handlers(typeof(WrapHandler<>)).Build(services);
 
         var error = Assert.ThrowsAsync<InvalidOperationException>(
             () => pipeline.SendAsync<string>(new DoubleWrap()));
@@ -179,13 +179,13 @@ public sealed class BaseHandlerTests {
     [Test]
     public void An_open_handler_with_a_parameter_outside_its_message_stops_the_build() {
         var error = Assert.Throws<InvalidOperationException>(
-            () => new PipelineBuilder<Call>().CallsTestHandlers().Handlers(typeof(ExtraHandler<,>)).Build(services));
+            () => new PipelineBuilder<Call>().SingleHandler().CallsTestHandlers().Handlers(typeof(ExtraHandler<,>)).Build(services));
 
         Assert.That(error!.Message, Does.Contain("ExtraHandler<T, TExtra>").And.Contain("type parameters"));
     }
 
     Pipeline Commands(params Type[] handlers) =>
-        new PipelineBuilder<Shape>().CallsTestHandlers().Handlers(handlers).Build(services);
+        new PipelineBuilder<Shape>().SingleHandler().CallsTestHandlers().Handlers(handlers).Build(services);
 
     public sealed class Calls {
         public List<string> Lines { get; } = [];

@@ -19,7 +19,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 
 | Term | Meaning | Code names |
 |---|---|---|
-| App | A block that runs. Its app class is the check entry and the lifecycle: `Run(host)` gives an `AppInstance`, and the instance stops the run | `App`, `App<TKernel>`, `IApp`, `NotesApp`, `EngineApp`; the root record `App` |
+| App | A block that runs. Its app class is the check entry and the lifecycle of one run: `AppBuilder<TApp>.WithHost(host).Run()` gives the running app, and `app.Stop()` stops it | `App`, `App<TKernel>`, `AppBuilder<TApp>`, `IApp`, `NotesApp`, `EngineApp`; the root record `App` |
 | Host | The platform of an app. The host class builds the services and disposes them. It does not run or wait | `AppHost`, `WebHost`, `ConsoleHost`; the layer record `Host` |
 | Kernel | The install point of an architecture. `Core` installs the core services, then the kernel of the pack installs the layers | `Kernel`, `Core`, `VsaKernel` |
 | Operation (host) | The message of a host: a name and string values. The kernel converts it to its own message. It is not an engine operation | `Operation` (Umpire.Kernels), `IOperationConverter`, `OperationSends` |
@@ -77,8 +77,8 @@ Each block kind has a record on the base `Block`. `Umpire.Architecture.Blocks` h
 |---|---|---|
 | Kind | Always "kind of X": one of a fixed set of shapes of X. Write the noun: block kind, module kind, message kind | `Add<Kind>Handlers`, the block kind records, `Feature`, `Plugin` |
 | Message kind | Request, command or event | `IRequest`, `ICommand<T>`, `IntegrationEvent` |
-| Send | Give a command or a request to its one handler | `ICommandSender.SendAsync`, `IRequestSender.SendAsync` |
-| Publish | Give an event to each of its handlers | `IIntegrationEventPublisher.PublishAsync` |
+| Bus | The one way in for each message: publish and subscribe, one for each scope | `IBus` |
+| Publish | Give a message to the chain of pipelines of its type. A pipeline with one handler gives the value | `IBus.Publish` |
 | Pipeline step | A Before or After stage of one pipeline, for each message of that pipeline | `BeforeStep`, `AfterStep`, `BeforeStep<T>`, `AfterStep<T>` |
 | Hook | A Before or After hook of one message kind. It is in its own slice | `BeforeCommandHook<T>`, `AfterEventHook<T>`; the parts `Handlers.Commands.Hooks`, `Handlers.Events.Hooks` |
 

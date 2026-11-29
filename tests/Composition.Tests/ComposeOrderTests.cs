@@ -22,7 +22,7 @@ public sealed class ComposeOrderTests {
 
         var types = services.ToList().FindIndex(service => service.ServiceType == typeof(AppTypes));
         var stop = services.ToList().FindIndex(service => service.ServiceType == typeof(AppStop));
-        var requests = services.ToList().FindIndex(service => service.ServiceType.Name == "IRequestSender");
+        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(IOperationConverter));
 
         Assert.That(types, Is.LessThan(requests));
         Assert.That(stop, Is.LessThan(requests));
@@ -31,11 +31,10 @@ public sealed class ComposeOrderTests {
     [Test]
     public void A_pack_variant_kernel_installs_the_layers_of_its_parent_first() {
         var services = new ServiceCollection();
-        using var host = new TestHost();
-        host.Compose(services, HostArguments.Empty,
-            new VariantKernel(), new AppTypes(new FixedModules(), typeof(ComposeOrderTests).Assembly));
+        var types = new AppTypes(new FixedModules(), typeof(ComposeOrderTests).Assembly);
+        new Composer(new VariantKernel(), types, HostArguments.Empty, []).Compose(services);
 
-        var requests = services.ToList().FindIndex(service => service.ServiceType.Name == "IRequestSender");
+        var requests = services.ToList().FindIndex(service => service.ServiceType == typeof(IOperationConverter));
         var variant = services.ToList().FindIndex(s => s.ImplementationInstance is Step { Name: "variant" });
 
         Assert.That(requests, Is.LessThan(variant));

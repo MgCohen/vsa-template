@@ -17,15 +17,15 @@ public sealed class EngineConsoleHost : ConsoleHost {
     public EngineConsoleHost(string[] args) : base(args) {
     }
 
-    public override IServiceProvider Build(App app) {
+    protected override IServiceCollection CreateServices() {
         if (HookMismatch.HasNoJobWord(Args)) {
             mismatch = HookMismatch.Mode(HostArguments.Read(Args));
             Args = [.. JobWords];
         }
-        return base.Build(app);
+        return base.CreateServices();
     }
 
-    public override void Start(IServiceProvider services, AppStop stop) {
+    protected override void Start(IServiceProvider services, AppStop stop) {
         if (mismatch is { } mode) {
             stop.Request(ConsoleReport.Write(mode, [HookMismatch.Finding]));
             return;
@@ -37,7 +37,16 @@ public sealed class EngineConsoleHost : ConsoleHost {
         base.Configure(services, types);
         services.AddSingleton<IFactSource<DefinitionQuery, IDefinitionLoader>, DefinitionSource>();
         services.Replace(ServiceDescriptor.Singleton<IOperationConverter>(
-            RequestConverter.Of(types, request => typeof(JobRequest).IsAssignableFrom(request))));
+            RequestConverter.Of(types, IsJobRequest)));
+    }
+
+    static bool IsJobRequest(Type request) {
+        for (var type = request; type is not null; type = type.BaseType) {
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(JobRequest<>)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     protected override int ExitCodeOf(IMessageResult result) =>

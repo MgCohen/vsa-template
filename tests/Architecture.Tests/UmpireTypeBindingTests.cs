@@ -45,8 +45,8 @@ public sealed class UmpireTypeBindingTests {
     [Test]
     public void An_Umpire_type_in_a_kernel_body_binds_to_its_layer() {
         var sender = Bind(Fact(
-            "Umpire.Vsa.Contracts.Requests.IRequestSender", "Umpire.Vsa.Contracts.Requests",
-            "C:/repo/packs/Vsa/Kernel/Contracts/Requests/IRequestSender.cs"));
+            "Umpire.Vsa.Contracts.Requests.IResponse", "Umpire.Vsa.Contracts.Requests",
+            "C:/repo/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs"));
 
         Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Contracts.Requests", "Contracts", "Kernel", "(root)" }));
     }

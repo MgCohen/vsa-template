@@ -3,13 +3,17 @@ namespace Umpire.Messages.Handlers;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
 
-static class PipelineRun {
-    internal static async Task ExecuteAsync(MessageRoute route, Envelope envelope) {
+sealed class PipelineRun(
+    Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, HashSet<object> ran,
+    IReadOnlyList<string> closeFailures) {
+    internal const string NoHandlerCode = "message.no_handler";
+
+    internal async Task ExecuteAsync(Envelope envelope) {
         CurrentEnvelope.Value = envelope;
         envelope.State = EnvelopeState.Running;
         var fault = new FirstFault(envelope);
         try {
-            await UntilHandledAsync(route, envelope);
+            await UntilHandledAsync(envelope);
         } catch (Exception e) {
             fault.Add(e);
         }
@@ -21,7 +25,7 @@ static class PipelineRun {
         fault.ThrowIfAny();
     }
 
-    static async Task UntilHandledAsync(MessageRoute route, Envelope envelope) {
+    async Task UntilHandledAsync(Envelope envelope) {
         envelope.Stage = EnvelopeStage.BeforeSteps;
         if (!await BeforeAsync(Instances<IBeforeCall>(route.BeforeValidationSteps, envelope), envelope)) {
             return;
@@ -30,6 +34,9 @@ static class PipelineRun {
         foreach (var validator in Instances<IValidation>(route.Validators, envelope)) {
             if (validator.Validate(envelope) is { } error) {
                 envelope.Reject(error);
+                return;
+            }
+            if (envelope.EndedRun) {
                 return;
             }
         }
@@ -42,13 +49,13 @@ static class PipelineRun {
             return;
         }
         envelope.Stage = EnvelopeStage.Handle;
-        envelope.Accept(await HandleAsync(route, envelope));
+        envelope.Accept(await HandleAsync(envelope));
     }
 
     static async Task<bool> BeforeAsync(IEnumerable<IBeforeCall> calls, Envelope envelope) {
         foreach (var call in calls) {
             var message = await call.CallAsync(envelope);
-            if (envelope.State == EnvelopeState.Rejected) {
+            if (envelope.State == EnvelopeState.Rejected || envelope.EndedRun) {
                 return false;
             }
             envelope.Replace(message);
@@ -56,25 +63,18 @@ static class PipelineRun {
         return true;
     }
 
-    static async Task<IMessageResult> HandleAsync(MessageRoute route, Envelope envelope) {
-        if (!route.Many) {
-            if (route.Handlers.Count == 0 && route.CloseFailures.Count > 0) {
-                throw new InvalidOperationException(
-                    $"{route.Message.FullName} has no handler in its pipeline. "
-                    + string.Join(" ", route.CloseFailures)
-                    + " Change the message, or change the constraints of the open handler.");
+    async Task<IMessageResult> HandleAsync(Envelope envelope) {
+        if (pipeline.Single) {
+            if (handlers.Count == 0) {
+                return (Result<Unit>)new Error(NoHandlerCode, NoHandlerText(envelope));
             }
-            if (route.Handlers.Count == 0) {
-                throw new InvalidOperationException(
-                    $"{route.Message.FullName} has no handler in its pipeline. Add one handler for it: a class that "
-                    + $"implements IHandler<{route.Message.Name}>, directly or through a handler base.");
-            }
-            var handler = route.Handlers[0];
-            return await route.CallAsync(handler, Resolve<IHandler>(handler.Handler, envelope), envelope);
+            var handler = handlers[0];
+            ran.Add(handler.Key);
+            return await pipeline.CallAsync(handler, Resolve(handler, envelope), envelope);
         }
         IMessageResult result = (Result<Unit>)Unit.Value;
-        foreach (var handler in route.Handlers) {
-            var handled = await OneOfManyAsync(route, handler, envelope);
+        foreach (var handler in handlers.Where(h => ran.Add(h.Key))) {
+            var handled = await OneOfManyAsync(handler, envelope);
             if (!handled.IsSuccess && result.IsSuccess) {
                 result = handled;
             }
@@ -82,9 +82,19 @@ static class PipelineRun {
         return result;
     }
 
-    static async Task<IMessageResult> OneOfManyAsync(MessageRoute route, RouteHandler handler, Envelope envelope) {
+    string NoHandlerText(Envelope envelope) {
+        var message = envelope.Message.GetType();
+        return closeFailures.Count > 0
+            ? $"{message.FullName} has no handler in the pipeline of {pipeline.Message.Name}. "
+                + string.Join(" ", closeFailures)
+                + " Change the message, or change the constraints of the open handler."
+            : $"{message.FullName} has no handler in the pipeline of {pipeline.Message.Name}. Add one handler for it: "
+                + $"a class that implements IHandler<{message.Name}>, directly or through a handler base.";
+    }
+
+    async Task<IMessageResult> OneOfManyAsync(RouteHandler handler, Envelope envelope) {
         try {
-            return await route.CallAsync(handler, Resolve<IHandler>(handler.Handler, envelope), envelope);
+            return await pipeline.CallAsync(handler, Resolve(handler, envelope), envelope);
         } catch (Exception e)
             when (e is not OperationCanceledException || !envelope.Cancellation.IsCancellationRequested) {
             envelope.AddHandlerException(e);
@@ -101,6 +111,9 @@ static class PipelineRun {
             }
         }
     }
+
+    static object Resolve(RouteHandler handler, Envelope envelope) =>
+        handler.Instance ?? Resolve<IHandler>(handler.Handler, envelope);
 
     static List<T> Instances<T>(IReadOnlyList<Type> types, Envelope envelope) =>
         [.. types.Select(type => Resolve<T>(type, envelope))];

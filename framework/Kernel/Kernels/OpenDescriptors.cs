@@ -3,6 +3,7 @@ namespace Umpire.Kernels;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
+using Umpire.Messages.Handlers;
 
 sealed class OpenDescriptors {
     readonly IServiceCollection services;
@@ -113,7 +114,7 @@ sealed class OpenDescriptors {
     void CloseOverDeclaredMessages() {
         foreach (var definition in types.OpenRegistered()) {
             foreach (var shape in DispatchShapesOf(definition, dispatch).Distinct()) {
-                foreach (var message in types.Declared().Where(shape.Message.IsAssignableFrom)) {
+                foreach (var message in types.Declared().Where(m => MessageTypes.Reaches(m, shape.Message))) {
                     foreach (var closed in OpenGenerics.ForMessage(definition, shape.Pattern, message)
                         .Where(closed => !IsRegistered(closed))) {
                         AutoRegistration.AddClosed(services, closed);

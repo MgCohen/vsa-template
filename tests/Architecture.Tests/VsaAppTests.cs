@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Umpire.Vsa.Definition;
+using Umpire.Messages.Contracts;
 
 public sealed class VsaAppTests {
     const string Notebook = "VsaApp/App/Features/Notebook/";
@@ -28,13 +29,7 @@ public sealed class VsaAppTests {
         Shop + "Domain/Shared/Price.cs(16): error UMP020303",
         Shop + "Domain/Shared/Slot.cs(3): error UMP020303",
         Shop + "Infrastructure/AuditHubStep.cs(8): error UMP020301",
-        Shop + "Presenters/LazyPresenter.cs(8): error UMP020101",
         Shop + "Presenters/PipelinePresenter.cs(7): error UMP020101",
-        Shop + "Presenters/PublishPresenter.cs(9): error UMP020101",
-        Shop + "Slices/LogSale/LazySellHandler.cs(8): error UMP020101",
-        Shop + "Slices/LogSale/ResellHandler.cs(10): error UMP020101",
-        Shop + "Slices/LogSale/ResellHandler.cs(10): error UMP020101",
-        Shop + "Slices/LogSale/ResellHandler.cs(10): error UMP020101",
         Shop + "Slices/Sell/SellRequest.cs(7): error UMP020303",
         Shop + "Slices/Sell/SellResponse.cs(1): error UMP020303",
         "VsaApp/App/Features/Twin/TwinExtraModule.cs(1): error UMP020301",
@@ -69,11 +64,6 @@ public sealed class VsaAppTests {
     [TestCase("VsaApp/App/Features/Rogue/RoguePlugin.cs", "UMP020101", "the rule \"Feature(Self) denies Composition\" denies it")]
     [TestCase("VsaApp/App/Plugins/Stray/StrayModule.cs", "UMP020301", "Plugin App/Plugins/Stray has 0 types of Plugin")]
     [TestCase("VsaApp/App/Plugins/Tools/Infrastructure/NoteReader.cs", "UMP020101", "the rule \"Plugin denies Feature\" denies it")]
-    [TestCase(Shop + "Slices/LogSale/LazySellHandler.cs", "UMP020101", "uses IRequestSender in Contracts.Requests (Umpire.Vsa.Contracts.Requests.dll): the rule \"Handlers.Events denies Contracts.Requests\"")]
-    [TestCase(Shop + "Slices/LogSale/ResellHandler.cs", "UMP020101", "uses IRequestSender in Contracts.Requests")]
-    [TestCase(Shop + "Slices/LogSale/ResellHandler.cs", "UMP020101", "uses SellRequest in Contracts.Requests")]
-    [TestCase(Shop + "Presenters/PublishPresenter.cs", "UMP020101", "the rule \"Presenters denies Contracts.Events.Publishing Under<Kernel>\" denies it")]
-    [TestCase(Shop + "Presenters/LazyPresenter.cs", "UMP020101", "uses IIntegrationEventPublisher in Contracts.Events.Publishing")]
     [TestCase(Shop + "Presenters/PipelinePresenter.cs", "UMP020101", "uses Pipelines in KernelParts.Messages")]
     [TestCase(Shop + "Infrastructure/AuditHubStep.cs", "UMP020301", "has 1 types of HubStep (AuditHubStep)")]
     [TestCase(Shop + "Infrastructure/AuditHubStep.cs", "UMP020301", "Remove AuditHubStep, or move each one to a part where the rule does not apply.")]

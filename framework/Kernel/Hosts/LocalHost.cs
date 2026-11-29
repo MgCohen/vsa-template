@@ -2,6 +2,7 @@ namespace Umpire.Kernels;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
 
 public class LocalHost : AppHost {
     readonly object gate = new();
@@ -9,13 +10,6 @@ public class LocalHost : AppHost {
     IServiceProvider? services;
     IOperationConverter? converter;
     int sends;
-
-    public override void Start(IServiceProvider services, AppStop stop) {
-        lock (gate) {
-            converter = services.GetService<IOperationConverter>();
-            this.services = services;
-        }
-    }
 
     public override void Dispose() {
         lock (gate) {
@@ -36,7 +30,7 @@ public class LocalHost : AppHost {
         try {
             HostWork.MarkCurrentFlow();
             using var scope = provider.CreateScope();
-            return await scope.ServiceProvider.GetRequiredService<IMessageHub>().SendAsync(message, ct).ConfigureAwait(false);
+            return await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(message, ct).ConfigureAwait(false);
         } finally {
             End();
         }
@@ -50,6 +44,13 @@ public class LocalHost : AppHost {
             return await scope.ServiceProvider.SendAsync(operation, ct).ConfigureAwait(false);
         } finally {
             End();
+        }
+    }
+
+    protected override void Start(IServiceProvider services, AppStop stop) {
+        lock (gate) {
+            converter = services.GetService<IOperationConverter>();
+            this.services = services;
         }
     }
 

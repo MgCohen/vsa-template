@@ -21,17 +21,18 @@ using Relay;
 using Relay.Slices.Pass;
 using Unbound;
 using Unclosed;
+using Umpire.Messages.Contracts;
 
 public sealed class OpenClosingTests {
     [Test]
     public async Task An_open_command_handler_handles_each_key_that_meets_its_constraints() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var sender = scope.ServiceProvider.GetRequiredService<ICommandSender>();
+        var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var heat = await sender.SendAsync(new ChangeMeterCommand<Heat>(2), default);
-        var charge = await sender.SendAsync(new ChangeMeterCommand<Charge>(-1), default);
-        var pressure = await sender.SendAsync(new ChangeMeterCommand<Pressure>(3), default);
+        var heat = await sender.Publish(new ChangeMeterCommand<Heat>(2), default);
+        var charge = await sender.Publish(new ChangeMeterCommand<Charge>(-1), default);
+        var pressure = await sender.Publish(new ChangeMeterCommand<Pressure>(3), default);
 
         Assert.That(heat.Value, Is.EqualTo("Heat 2"));
         Assert.That(charge.Value, Is.EqualTo("Charge -1"));
@@ -42,9 +43,9 @@ public sealed class OpenClosingTests {
     public async Task An_assembly_attribute_gives_a_type_argument_that_cannot_have_the_attribute() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var sender = scope.ServiceProvider.GetRequiredService<ICommandSender>();
+        var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var count = await sender.SendAsync(new ChangeMeterCommand<int>(4), default);
+        var count = await sender.Publish(new ChangeMeterCommand<int>(4), default);
 
         Assert.That(count.Value, Is.EqualTo("Int32 4"));
     }
@@ -53,10 +54,10 @@ public sealed class OpenClosingTests {
     public async Task The_message_closes_the_open_handler_and_validator_for_a_type_with_no_key_marker() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var sender = scope.ServiceProvider.GetRequiredService<ICommandSender>();
+        var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var weight = await sender.SendAsync(new ChangeMeterCommand<Weight>(1), default);
-        var none = await sender.SendAsync(new ChangeMeterCommand<Weight>(0), default);
+        var weight = await sender.Publish(new ChangeMeterCommand<Weight>(1), default);
+        var none = await sender.Publish(new ChangeMeterCommand<Weight>(0), default);
 
         Assert.That(weight.Value, Is.EqualTo("Weight 1"));
         Assert.That(none.Error, Is.EqualTo(MeterErrors.NoChange));
@@ -66,10 +67,10 @@ public sealed class OpenClosingTests {
     public async Task An_open_validator_checks_each_key_that_meets_its_constraints() {
         using var host = MetersApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var sender = scope.ServiceProvider.GetRequiredService<ICommandSender>();
+        var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var heat = await sender.SendAsync(new ChangeMeterCommand<Heat>(0), default);
-        var pressure = await sender.SendAsync(new ChangeMeterCommand<Pressure>(0), default);
+        var heat = await sender.Publish(new ChangeMeterCommand<Heat>(0), default);
+        var pressure = await sender.Publish(new ChangeMeterCommand<Pressure>(0), default);
 
         Assert.That(heat.Error, Is.EqualTo(MeterErrors.NoChange));
         Assert.That(pressure.Error, Is.EqualTo(MeterErrors.NoChange));
@@ -187,8 +188,8 @@ public sealed class OpenClosingTests {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        var put = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
-            .SendAsync(new PutCommand<Score>(3), default);
+        var put = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new PutCommand<Score>(3), default);
 
         Assert.That(put.Value, Is.EqualTo(3));
     }
@@ -198,8 +199,8 @@ public sealed class OpenClosingTests {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        var put = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
-            .SendAsync(new PutCommand<Score>(-1), default);
+        var put = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new PutCommand<Score>(-1), default);
 
         Assert.That(put.Error, Is.EqualTo(TillErrors.Negative));
     }
@@ -209,8 +210,8 @@ public sealed class OpenClosingTests {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        var put = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
-            .SendAsync(new PutCommand<Coin>(5), default);
+        var put = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new PutCommand<Coin>(5), default);
 
         Assert.That(put.Value, Is.EqualTo(5));
     }
@@ -220,8 +221,8 @@ public sealed class OpenClosingTests {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>()
-            .PublishAsync(new ChangedEvent<Score>(2), default);
+        await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new ChangedEvent<Score>(2), default);
 
         Assert.That(scope.ServiceProvider.GetRequiredService<TillLog>().Lines, Is.EqualTo(new[] { "changed:Score:2" }));
     }
@@ -299,8 +300,8 @@ public sealed class OpenClosingTests {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        var swap = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
-            .SendAsync(new SwapCommand<Coin, Gem>(), default);
+        var swap = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new SwapCommand<Coin, Gem>(), default);
 
         Assert.That(swap.Value, Is.EqualTo("Coin->Gem"));
     }
@@ -310,8 +311,8 @@ public sealed class OpenClosingTests {
         using var host = new TestApp(new RelayModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        var relay = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
-            .SendAsync(new RelayCommand<int>(4), default);
+        var relay = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new RelayCommand<int>(4), default);
 
         Assert.That(relay.Value, Is.EqualTo("Int32 4"));
     }
@@ -323,8 +324,8 @@ public sealed class OpenClosingTests {
         var open = typeof(RelayModule).Assembly.GetTypes().Single(t => t.Name == "RelayHandler`1");
 
         var handler = scope.ServiceProvider.GetService(open.MakeGenericType(typeof(string)));
-        var relay = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
-            .SendAsync(new NameRelay("Ada"), default);
+        var relay = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new NameRelay("Ada"), default);
 
         Assert.That(handler, Is.Not.Null);
         Assert.That(relay.Value, Is.EqualTo("String Ada"));
@@ -334,11 +335,11 @@ public sealed class OpenClosingTests {
     public async Task A_failed_dispatch_close_names_the_handler_the_message_and_the_constraint() {
         using var host = TillApp().Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var sender = scope.ServiceProvider.GetRequiredService<ICommandSender>();
+        var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var send = async () => await sender.SendAsync(new PickCommand<int>(), default);
+        var result = await sender.Publish(new PickCommand<int>(), default);
 
-        Assert.That(send, Throws.InvalidOperationException.With.Message.Contains(
+        Assert.That(result.Error?.Message, Does.Contain(
             "Till.Slices.Pick.PickHandler<T> cannot close for PickCommand`1: "
             + "Int32 does not meet the constraints of T: struct, IAmount."));
     }
@@ -383,9 +384,7 @@ public sealed class OpenClosingTests {
 
     static ServiceCollection Composed(Module module) {
         var services = new ServiceCollection();
-        using var host = new TestHost();
-        host.Compose(services, HostArguments.Empty,
-            new Kernel(), new AppTypes(new FixedModules(module)));
+        new Composer(new Kernel(), new AppTypes(new FixedModules(module)), HostArguments.Empty, []).Compose(services);
         return services;
     }
 

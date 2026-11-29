@@ -1,3 +1,4 @@
+using Umpire.Kernels;
 using UmpireEngine;
 
-return await new EngineApp().Run(new EngineConsoleHost(args));
+return await AppBuilder<EngineApp>.WithHost(new EngineConsoleHost(args)).Run();

@@ -4,7 +4,5 @@ using Umpire.Kernels;
 using VsaApp.Features.Notebook;
 
 public sealed class FixedHost : AppHost {
-    public FixedHost() {
-        ModuleProvider = new FixedModules(new NotebookModule());
-    }
+    public static FixedModules Modules() => new(new NotebookModule());
 }

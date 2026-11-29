@@ -12,6 +12,7 @@ using Signals;
 using Signals.Presenters;
 using Signals.Slices.Ring;
 using Umpire.Markers;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Contracts.Events;
 using Umpire.Vsa.Handlers.Events;
 using Umpire.Vsa.Presenters;
@@ -50,7 +51,7 @@ public sealed class PresenterEventTests {
     [Test]
     public async Task EachClosedPresenterOfAnOpenPresenterGetsTheEvent() {
         using var app = await WebApps.OnTestServer(new GaugesModule()).Start();
-        using var scope = LiveScope(app);
+        using var scope = app.Services.CreateScope();
 
         await Publish(scope, new GaugeRead(7));
 
@@ -70,7 +71,7 @@ public sealed class PresenterEventTests {
     [Test]
     public async Task APresenterGetsTheEventAfterItsHandlersWithNoView() {
         using var app = await Start();
-        using var scope = LiveScope(app);
+        using var scope = app.Services.CreateScope();
         var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
         var changed = 0;
         presenter.Changed += () => changed++;
@@ -83,36 +84,23 @@ public sealed class PresenterEventTests {
     }
 
     [Test]
-    public async Task TheEventReachesThePresentersOfTwoLiveScopes() {
+    public async Task TheEventReachesThePresenterOfThePublishingScopeOnly() {
         using var app = await Start();
-        using var first = LiveScope(app);
-        using var second = LiveScope(app);
+        using var first = app.Services.CreateScope();
+        using var second = app.Services.CreateScope();
         var one = first.ServiceProvider.GetRequiredService<BellPresenter>();
         var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
 
-        using (var request = app.Services.CreateScope()) {
-            await Publish(request, "door");
-        }
+        await Publish(first, "door");
 
         Assert.That(one.Last, Is.EqualTo("door"));
-        Assert.That(two.Last, Is.EqualTo("door"));
+        Assert.That(two.Last, Is.Null);
     }
 
     [Test]
-    public async Task APresenterOfAScopeThatIsNotLiveGetsNothing() {
+    public async Task ThePublishMakesAPresenterThatDoesNotExistYetInItsScope() {
         using var app = await Start();
         using var scope = app.Services.CreateScope();
-        var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
-
-        await Publish(scope, "door");
-
-        Assert.That(presenter.Last, Is.Null);
-    }
-
-    [Test]
-    public async Task TheDeliveryMakesAPresenterThatDoesNotExistYetInALiveScope() {
-        using var app = await Start();
-        using var scope = LiveScope(app);
 
         await Publish(scope, "door");
 
@@ -122,23 +110,17 @@ public sealed class PresenterEventTests {
     [Test]
     public async Task APresenterDoesNotGetAnEventThatAHookRejects() {
         using var app = await Start();
-        using var scope = LiveScope(app);
+        using var scope = app.Services.CreateScope();
 
         await Publish(scope, "silent");
 
         Assert.That(scope.ServiceProvider.GetRequiredService<BellPresenter>().Last, Is.Null);
     }
 
-    static IServiceScope LiveScope(WebRun app) {
-        var scope = app.Services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
-        return scope;
-    }
-
     static Task Publish(IServiceScope scope, string bell) => Publish(scope, new Rang(bell));
 
     static Task Publish(IServiceScope scope, IntegrationEvent published) =>
-        scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>().PublishAsync(published, CancellationToken.None);
+        scope.ServiceProvider.GetRequiredService<IBus>().Publish(published, CancellationToken.None);
 
     static Task<WebRun> Start() => WebApps.OnTestServer(new SignalsModule()).Start();
 

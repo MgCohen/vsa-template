@@ -79,7 +79,7 @@ public sealed partial class NotesConsumerTests {
             namespace Notes.Features.Notebook.Domain;
 
             public static class SenderProbe {
-                public static Umpire.Vsa.Contracts.Requests.IRequestSender? Sender { get; set; }
+                public static Umpire.Vsa.Contracts.Requests.IResponse? Sender { get; set; }
             }
             """);
 

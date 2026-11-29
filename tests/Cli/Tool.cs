@@ -11,7 +11,11 @@ static class Tool {
 
     public static int Run(params string[] args) {
         var host = new TestToolHost();
-        var running = new UmpireTool().Run(host);
+        var running = AppBuilder<UmpireTool>
+            .WithHost(host)
+            .WithModules(ToolModules.All())
+            .WithSettings(new NoSettings())
+            .Run();
         try {
             var result = host.Send(Commands.Request(args));
             return result.Error is { } error ? throw new UmpireException(error.Message) : result.Value is IExitCode code ? code.ExitCode : 0;
@@ -20,11 +24,5 @@ static class Tool {
         }
     }
 
-    public sealed class TestToolHost : LocalHost {
-        public TestToolHost() {
-            ModuleProvider = ToolModules.All();
-        }
-
-        protected override IReadOnlyList<ISettingsProvider> Settings(AppTypes types) => [];
-    }
+    public sealed class TestToolHost : LocalHost;
 }

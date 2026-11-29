@@ -2,10 +2,9 @@ namespace Umpire.Cli.Features.Scaffold.Slices.AddModule;
 
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
 
 sealed record AddModuleRequest(string Name)
-    : IRequest<AddModuleResponse>, IToolRequest<AddModuleRequest> {
+    : IToolRequest<AddModuleRequest, AddModuleResponse> {
     public static CommandForm Form { get; } = new(
         ["add", "module"],
         "Adds a module with all layers and a starter page.",

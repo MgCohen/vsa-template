@@ -14,7 +14,7 @@ public sealed class EmbeddedPdbTests {
     public void The_shipped_assembly_gives_the_source_path_of_each_type_under_the_mapped_root() {
         var sources = BinReader.Sources([VsaBundle]);
 
-        Assert.That(sources["Umpire.Vsa.Contracts.Requests.IRequestSender"].File,
+        Assert.That(sources["Umpire.Vsa.Contracts.Requests.IResponse"].File,
             Does.StartWith("/_/packs/Vsa/Kernel/Contracts/Requests/"));
     }
 
@@ -51,8 +51,8 @@ public sealed class EmbeddedPdbTests {
 
     [Test]
     public void A_type_of_the_shipped_assembly_binds_to_the_body_of_its_kernel_block() {
-        var source = BinReader.Sources([VsaBundle])["Umpire.Vsa.Contracts.Requests.IRequestSender"];
-        var type = new TypeFacts("Umpire.Vsa.Contracts.Requests.IRequestSender", "IRequestSender", "Umpire.Vsa", source, [], [], [], []);
+        var source = BinReader.Sources([VsaBundle])["Umpire.Vsa.Contracts.Requests.IResponse"];
+        var type = new TypeFacts("Umpire.Vsa.Contracts.Requests.IResponse", "IResponse", "Umpire.Vsa", source, [], [], [], []);
 
         var bound = new ResolvedArchitecture(new VsaArchitecture()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
 

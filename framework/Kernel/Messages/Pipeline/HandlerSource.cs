@@ -1,0 +1,72 @@
+namespace Umpire.Messages.Handlers;
+
+using System.Collections.Concurrent;
+
+sealed class HandlerSource {
+    readonly Dictionary<Type, List<Type>> closed = [];
+    readonly List<Type> open;
+    readonly ConcurrentDictionary<Type, IReadOnlyList<RouteHandler>> matches = new();
+
+    internal HandlerSource(IEnumerable<Type> handlers) {
+        List<Type> all = [.. handlers.Distinct()];
+        foreach (var handler in all.Where(h => !h.IsGenericTypeDefinition)) {
+            foreach (var message in MessageTypes.OfHandler(handler)) {
+                if (!closed.TryGetValue(message, out var list)) {
+                    closed[message] = list = [];
+                }
+                if (!list.Contains(handler)) {
+                    list.Add(handler);
+                }
+            }
+        }
+        open = [.. all.Where(h => h.IsGenericTypeDefinition)];
+    }
+
+    internal static HandlerSource Empty { get; } = new([]);
+
+    internal bool IsEmpty => closed.Count == 0 && open.Count == 0;
+
+    internal IEnumerable<Type> Closed => closed.Values.SelectMany(h => h).Distinct();
+
+    internal IReadOnlyList<RouteHandler> For(Type message) => matches.GetOrAdd(message, Match);
+
+    internal IReadOnlyList<string> CloseFailures(Type message) => [.. open
+        .SelectMany(o => MessageTypes.OfHandler(o)
+            .SelectMany(pattern => MessageTypes.CloseFailures(o, pattern, message)))
+        .Distinct()];
+
+    internal static bool HasTie(IReadOnlyList<RouteHandler> found) => NearestOf(found).Count > 1;
+
+    internal static IReadOnlyList<RouteHandler> Nearest(IReadOnlyList<RouteHandler> found, Type message) {
+        var nearest = NearestOf(found);
+        if (nearest.Count > 1) {
+            throw new InvalidOperationException(
+                $"{message.FullName} has two nearest handlers: "
+                + $"{nearest[0].Handler.FullName} for {nearest[0].Message.Name} "
+                + $"and {nearest[1].Handler.FullName} for {nearest[1].Message.Name}. "
+                + $"A pipeline with one handler runs one of them. Add a handler for {message.Name}, or remove one of them.");
+        }
+        return nearest;
+    }
+
+    static List<RouteHandler> NearestOf(IReadOnlyList<RouteHandler> found) => [.. MessageTypes.Narrowest(found, r => r.Message)
+        .GroupBy(r => r.Key)
+        .Select(g => g.First())];
+
+    IReadOnlyList<RouteHandler> Match(Type message) {
+        var found = closed
+            .Where(entry => MessageTypes.Applies(entry.Key, message))
+            .SelectMany(entry => entry.Value.Select(h => new RouteHandler(entry.Key, h)))
+            .Concat(open
+                .SelectMany(o => MessageTypes.OfHandler(o)
+                    .SelectMany(pattern => MessageTypes.Closed(o, pattern, message)))
+                .Distinct()
+                .SelectMany(c => MessageTypes.OfHandler(c)
+                    .Where(h => MessageTypes.Applies(h, message))
+                    .Select(h => new RouteHandler(h, c))));
+        return [.. MessageTypes.NearestPerDefinition(
+            MessageTypes.NearestFirst(found, r => r.Message),
+            r => r.Handler,
+            r => r.Message)];
+    }
+}

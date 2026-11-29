@@ -19,28 +19,6 @@ public class ConsoleHost : AppHost {
     public ConsoleHost(string[] args) : base(args) {
     }
 
-    public override IServiceProvider Build(App app) {
-        var args = Args;
-        var services = base.Build(app);
-        if (OperationSends.NoConverterWarning(services) is { } warning) {
-            System.Console.Error.WriteLine($"warning: {warning}");
-        }
-        var names = services.GetService<IOperationConverter>()?.Names ?? [];
-        operation = OperationOf(names, args, services.GetRequiredService<HostArguments>());
-        return services;
-    }
-
-    public override void Start(IServiceProvider services, AppStop stop) {
-        var selected = operation!;
-        Action onSignal = CancelsOnSignal(selected) ? CancelOperation : () => stop.Request();
-        signals = AppSignals.Listen(onSignal);
-        terminate = PosixSignalRegistration.Create(PosixSignal.SIGTERM, context => {
-            context.Cancel = true;
-            onSignal();
-        });
-        work = HostWork.Run(() => Run(services, selected, stop));
-    }
-
     public override void Dispose() {
         signals?.Dispose();
         signals = null;
@@ -54,6 +32,27 @@ public class ConsoleHost : AppHost {
         stopping.Dispose();
         signalled.Dispose();
         base.Dispose();
+    }
+
+    protected override IServiceProvider BuildProvider(IServiceCollection services) {
+        var provider = base.BuildProvider(services);
+        if (OperationSends.NoConverterWarning(provider) is { } warning) {
+            System.Console.Error.WriteLine($"warning: {warning}");
+        }
+        var names = provider.GetService<IOperationConverter>()?.Names ?? [];
+        operation = OperationOf(names, Args, provider.GetRequiredService<HostArguments>());
+        return provider;
+    }
+
+    protected override void Start(IServiceProvider services, AppStop stop) {
+        var selected = operation!;
+        Action onSignal = CancelsOnSignal(selected) ? CancelOperation : () => stop.Request();
+        signals = AppSignals.Listen(onSignal);
+        terminate = PosixSignalRegistration.Create(PosixSignal.SIGTERM, context => {
+            context.Cancel = true;
+            onSignal();
+        });
+        work = HostWork.Run(() => Run(services, selected, stop));
     }
 
     protected virtual Operation OperationOf(IReadOnlyCollection<string> names, string[] args, HostArguments arguments) =>

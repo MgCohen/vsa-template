@@ -2,10 +2,9 @@ namespace Umpire.Cli.Features.Scaffold.Slices.AddCommand;
 
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
 
 sealed record AddCommandRequest(string Name, string? Module)
-    : IRequest<AddCommandResponse>, IToolRequest<AddCommandRequest> {
+    : IToolRequest<AddCommandRequest, AddCommandResponse> {
     public static readonly CommandOption ModuleOption = new(["-m", "--module"], "Module", Required: true);
 
     public static CommandForm Form { get; } = new(

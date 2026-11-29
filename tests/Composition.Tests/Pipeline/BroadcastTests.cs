@@ -20,10 +20,8 @@ public sealed class BroadcastTests {
     }
 
     [Test]
-    public async Task Each_broadcast_pipeline_runs_in_registration_order() {
-        using var services = Services(
-            [typeof(CountingPing)], new PipelineBuilder<IntegrationEvent>().CallsTestHandlers()
-                .Handlers(typeof(AuditPing)));
+    public async Task The_pipeline_of_the_event_runs_before_the_pipeline_of_its_base() {
+        using var services = Services(typeof(AuditPing), typeof(CountingPing));
 
         var result = await Publish(services, new Pinged());
 
@@ -42,22 +40,17 @@ public sealed class BroadcastTests {
         Assert.That(services.GetRequiredService<PingLog>().Lines, Is.Empty);
     }
 
-    static ServiceProvider Services(params Type[] handlers) => Services(handlers, null);
-
-    static ServiceProvider Services(Type[] handlers, PipelineBuilder<IntegrationEvent>? second) {
+    static ServiceProvider Services(params Type[] handlers) {
         var services = new ServiceCollection();
         services.AddSingleton(new AppTypes(new FixedModules()));
         services.AddSingleton<PingLog>();
         services.AddEventHandlers();
         services.AddPipeline(new PipelineBuilder<Pinged>().CallsTestHandlers().Handlers(handlers));
-        if (second is not null) {
-            services.AddPipeline(second);
-        }
         return services.BuildServiceProvider();
     }
 
     static Task<Result<Unit>> Publish(IServiceProvider services, Pinged pinged, CancellationToken ct = default) =>
-        services.GetRequiredService<IIntegrationEventPublisher>().PublishAsync(pinged, ct);
+        services.GetRequiredService<IBus>().Publish(pinged, ct);
 
     public sealed record Pinged : IntegrationEvent;
 
@@ -87,8 +80,8 @@ public sealed class BroadcastTests {
         }
     }
 
-    sealed class AuditPing(PingLog log) : IIntegrationEventHandler<Pinged> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Pinged> envelope) {
+    sealed class AuditPing(PingLog log) : IIntegrationEventHandler<IntegrationEvent> {
+        public Task<Result<Unit>> HandleAsync(IEnvelope<IntegrationEvent> envelope) {
             log.Lines.Add("audit");
             return Task.FromResult<Result<Unit>>(Unit.Value);
         }

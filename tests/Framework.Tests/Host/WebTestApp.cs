@@ -1,7 +1,9 @@
 namespace Framework.Tests.Host;
 
 using Microsoft.Extensions.DependencyInjection;
+using Umpire.Config;
 using Umpire.Kernels;
+using Umpire.Messages.Handlers;
 using Umpire.Vsa.Composition;
 
 sealed class WebTestApp : App {
@@ -19,14 +21,32 @@ sealed class WebTestApp : App {
 
     public WebRun Build(params string[] args) {
         var host = CreateHost(args);
-        var services = host.Build(this);
-        host.Start(services, services.GetRequiredService<AppStop>());
+        IServiceProvider services;
+        try {
+            services = Provider(host);
+            MessageStart.Check(services);
+        } catch {
+            host.Dispose();
+            throw;
+        }
+        host.StartHost(services, services.GetRequiredService<AppStop>());
         return new WebRun(host, services);
     }
 
     public Task<WebRun> Start() => Task.FromResult(Build());
 
-    public AppInstance RunOnTestServer() => Run(CreateHost([]));
+    public App RunOnTestServer() {
+        var host = CreateHost([]);
+        IServiceProvider services;
+        try {
+            services = Provider(host);
+        } catch {
+            host.Dispose();
+            throw;
+        }
+        Start(host, services);
+        return this;
+    }
 
     public int RunToEnd() => RunOnTestServer().Completion.GetAwaiter().GetResult();
 
@@ -38,8 +58,17 @@ sealed class WebTestApp : App {
     }
 
     WebTestHost CreateHost(string[] args) {
-        var host = new WebTestHost(args) { ModuleProvider = new FixedModules(modules) };
+        var host = new WebTestHost(args);
         host.Actions.AddRange(configure);
         return host;
+    }
+
+    IServiceProvider Provider(WebTestHost host) {
+        var services = host.NewServices();
+        new Composer(Kernel, new AppTypes(new FixedModules(modules)), host.ReadArguments(),
+                [new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory))])
+            .Then(new HostStep(host))
+            .Compose(services);
+        return host.NewProvider(services);
     }
 }

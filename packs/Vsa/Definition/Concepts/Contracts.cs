@@ -11,13 +11,11 @@ public record Contracts : Layer {
     }
 
     public record Requests : Layer {
-        public override IReadOnlyList<Type> OfTypes => [typeof(IRequest), typeof(IResponse)];
+        public override IReadOnlyList<Type> OfTypes => [typeof(IRequest<>), typeof(IResponse)];
     }
 
     public record Events : Layer {
         public override IReadOnlyList<Type> OfTypes => [typeof(IntegrationEvent)];
-
-        public record Publishing : Layer;
     }
 
     public record Commands : Layer {

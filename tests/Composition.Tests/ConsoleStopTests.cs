@@ -16,7 +16,7 @@ public sealed class ConsoleStopTests {
 
         app.Start("--name", "Ann", "--code", "3");
 
-        Assert.That(StopsInTime(app), Is.True);
+        Assert.That(StopsInTime(app.Running!), Is.True);
     }
 
     [Test]
@@ -26,7 +26,7 @@ public sealed class ConsoleStopTests {
 
         AppSignals.InterruptAllListeners();
 
-        Assert.That(StopsInTime(app), Is.True);
+        Assert.That(StopsInTime(app.Running!), Is.True);
     }
 
     [Test]
@@ -102,7 +102,7 @@ public sealed class ConsoleStopTests {
 
         app.Start("halt");
 
-        Assert.That(StopsInTime(app), Is.True);
+        Assert.That(StopsInTime(app.Running!), Is.True);
     }
 
     [Test]

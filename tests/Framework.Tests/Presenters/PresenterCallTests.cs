@@ -1,8 +1,6 @@
 namespace Framework.Tests.Presenters;
 
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Logging.Abstractions;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
@@ -12,57 +10,71 @@ using Umpire.Vsa.Presenters;
 
 public sealed class PresenterCallTests {
     [Test]
-    public async Task CallsPresentersTwoTimesRaisesChangedOneTime() {
-        using var services = Services(new PipelineBuilder<IntegrationEvent>()
-            .Handlers(typeof(BeepPresenter)).CallsPresenters().CallsPresenters().Runner<LiveScopesRunner>());
+    public async Task APresenterGetsTheEventOfItsScopeAndRaisesChangedOneTime() {
+        using var services = Services();
         using var scope = services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
         var presenter = scope.ServiceProvider.GetRequiredService<BeepPresenter>();
         var changed = 0;
         presenter.Changed += () => changed++;
 
-        await services.GetRequiredService<IIntegrationEventPublisher>()
-            .PublishAsync(new Beeped(), CancellationToken.None);
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Beeped(1));
 
+        Assert.That(result.IsSuccess, Is.True);
         Assert.That(presenter.Beeps, Is.EqualTo(1));
         Assert.That(changed, Is.EqualTo(1));
     }
 
     [Test]
-    public async Task TheEventPipelineDoesNotCallAPresenter() {
-        using var services = Services(null);
+    public async Task AHandlerWithAnErrorResultRaisesChanged() {
+        using var services = Services();
         using var scope = services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
         var presenter = scope.ServiceProvider.GetRequiredService<BeepPresenter>();
+        var changed = 0;
+        presenter.Changed += () => changed++;
 
-        var result = await services.GetRequiredService<IIntegrationEventPublisher>()
-            .PublishAsync(new Beeped(), CancellationToken.None);
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Beeped(-1));
 
-        Assert.That(result.IsSuccess, Is.True);
-        Assert.That(presenter.Beeps, Is.Zero);
+        Assert.That(result.Error?.Code, Is.EqualTo("beep.negative"));
+        Assert.That(changed, Is.EqualTo(1));
     }
 
-    static ServiceProvider Services(PipelineBuilder<IntegrationEvent>? presenters) {
+    [Test]
+    public async Task AHandlerThatThrowsRaisesNoChanged() {
+        using var services = Services();
+        using var scope = services.CreateScope();
+        var presenter = scope.ServiceProvider.GetRequiredService<BeepPresenter>();
+        var changed = 0;
+        presenter.Changed += () => changed++;
+
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Beeped(0));
+
+        Assert.That(result.IsSuccess, Is.False);
+        Assert.That(changed, Is.Zero);
+    }
+
+    static ServiceProvider Services() {
         var services = new ServiceCollection();
-        services.AddSingleton(new AppTypes(new FixedModules(), typeof(PresenterCallTests).Assembly));
-        services.AddSingleton<ILogger<LiveScopesRunner>>(NullLogger<LiveScopesRunner>.Instance);
-        services.AddSingleton<LiveScopes>();
-        services.AddScoped<PresenterScope>();
+        services.AddSingleton(new AppTypes(new FixedModules()));
         services.AddScoped<BeepPresenter>();
         services.AddEventHandlers();
-        if (presenters is not null) {
-            services.AddPipeline(presenters);
-        }
+        services.AddPresenters(new AppTypes(new FixedModules()));
+        services.AddPipeline(new PipelineBuilder<Beeped>().Handlers(typeof(BeepPresenter)).CallsEventHandlers());
         return services.BuildServiceProvider();
     }
 
-    public sealed record Beeped : IntegrationEvent;
+    public sealed record Beeped(int By) : IntegrationEvent;
 
     public sealed class BeepPresenter() : Presenter(null!), IIntegrationEventHandler<Beeped> {
         public int Beeps { get; private set; }
 
         public Task<Result<Unit>> HandleAsync(IEnvelope<Beeped> envelope) {
-            Beeps++;
+            if (envelope.Message.By == 0) {
+                throw new InvalidOperationException("broken");
+            }
+            if (envelope.Message.By < 0) {
+                return Task.FromResult<Result<Unit>>(new Error("beep.negative", "Negative."));
+            }
+            Beeps += envelope.Message.By;
             return Task.FromResult<Result<Unit>>(Unit.Value);
         }
     }

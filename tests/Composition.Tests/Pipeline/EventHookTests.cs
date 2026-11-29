@@ -12,8 +12,8 @@ public sealed class EventHookTests {
         using var host = new TestApp(new SignalsModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        var result = await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>()
-            .PublishAsync(new Rang("door"), default);
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new Rang("door"), default);
 
         var log = host.Services.GetRequiredService<RingLog>();
         Assert.That(result.IsSuccess, Is.True);
@@ -26,8 +26,8 @@ public sealed class EventHookTests {
         using var host = new TestApp(new SignalsModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
 
-        var result = await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>()
-            .PublishAsync(new Rang("silent"), default);
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new Rang("silent"), default);
 
         var log = host.Services.GetRequiredService<RingLog>();
         Assert.That(result.Error?.Code, Is.EqualTo("signals.silent"));

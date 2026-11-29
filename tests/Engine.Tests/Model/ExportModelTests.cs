@@ -78,6 +78,6 @@ public sealed class ExportModelTests {
     static async Task<Umpire.Messages.Contracts.Result<ExportModelResult>> Send(ExportModelCommand command) {
         using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        return await scope.ServiceProvider.GetRequiredService<ICommandSender>().SendAsync(command, default);
+        return await scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>().Publish(command, default);
     }
 }

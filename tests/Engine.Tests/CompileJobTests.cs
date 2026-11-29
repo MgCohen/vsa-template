@@ -12,12 +12,16 @@ namespace Engine.Tests;
 [NonParallelizable]
 public sealed class CompileJobTests {
     CompileHost app = null!;
-    AppInstance running = null!;
+    EngineApp running = null!;
 
     [OneTimeSetUp]
     public void Start() {
         app = new CompileHost();
-        running = new EngineApp().Run(app);
+        running = AppBuilder<EngineApp>
+            .WithHost(app)
+            .WithModules(new FixedModules(CompileHost.Modules()))
+            .WithSettings(new NoSettings())
+            .Run();
     }
 
     [OneTimeTearDown]

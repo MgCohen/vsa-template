@@ -2,10 +2,9 @@ namespace Umpire.Cli.Features.Scaffold.Slices.Init;
 
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
 
 sealed record InitRequest(IReadOnlyList<string> Sources, string? Check)
-    : IRequest<InitResponse>, IToolRequest<InitRequest> {
+    : IToolRequest<InitRequest, InitResponse> {
     public static readonly CommandOption Source = new(["--source"], "feed", Many: true);
     public static readonly CommandOption CheckOption = new(["--check"], "true");
 

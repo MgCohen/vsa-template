@@ -3,6 +3,7 @@ namespace UmpireEngine;
 using Facts.Domain.Shared.Compile;
 using Jobs.Slices.CompileJob;
 using Operations.Domain.Shared;
+using Umpire.Kernels;
 using Umpire.Vsa.Composition;
 
 static class CompileApp {
@@ -29,7 +30,11 @@ static class CompileApp {
 
     static CompileHost Start() {
         var host = new CompileHost();
-        new EngineApp().Run(host);
+        AppBuilder<EngineApp>
+            .WithHost(host)
+            .WithModules(new FixedModules(CompileHost.Modules()))
+            .WithSettings(new NoSettings())
+            .Run();
         return host;
     }
 }

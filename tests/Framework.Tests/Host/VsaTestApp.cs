@@ -4,15 +4,14 @@ using Umpire.Kernels;
 using Umpire.Vsa.Composition;
 
 abstract class VsaTestApp(Func<AppHost> create) : App {
-    volatile AppInstance? running;
-
     public override Kernel Kernel { get; } = new VsaKernel();
 
     public AppHost CreateHost() => create();
 
-    public AppInstance Start() => running = Run(create());
+    public App Start() =>
+        AppBuilder<VsaTestApp>.WithHost(create()).WithModules(new FixedModules()).WithApp(() => this).Run();
 
     public int RunToEnd() => Start().Completion.GetAwaiter().GetResult();
 
-    public void Stop() => running?.Stop();
+    public void Stop() => Stop(0);
 }

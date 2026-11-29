@@ -14,18 +14,24 @@ sealed record PipelineDefinition(
     IReadOnlyList<PipelineStep> AfterSteps,
     IReadOnlyList<Type> Calls,
     IReadOnlyList<AfterHandledCall> AfterHandled) : IDispatchClose {
+    public bool SingleHandler { get; init; }
+    public bool EndsRun { get; init; }
+
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
-    internal IEnumerable<Type> SelectedBases => HandlerBases.Concat(Handlers);
+    internal bool Takes(Type handler) =>
+        HandlerBases.Count == 0 || HandlerBases.Any(b => MessageTypes.DerivesFrom(handler, b));
 
-    internal bool Selects(Type handlerBase) => SelectedBases.Any(t => MessageTypes.DerivesFrom(t, handlerBase));
+    internal PipelineDefinition With(IEnumerable<AddedStep> added) {
+        List<AddedStep> all = [.. added];
+        return all.Count == 0 ? this : this with {
+            BeforeSteps = [.. BeforeSteps, .. all.Where(a => a.Before && !BeforeSteps.Any(s => s.Step == a.Step.Step)).Select(a => a.Step)],
+            AfterSteps = [.. AfterSteps, .. all.Where(a => !a.Before && !AfterSteps.Any(s => s.Step == a.Step.Step)).Select(a => a.Step)],
+        };
+    }
 
-    internal bool Overlaps(PipelineDefinition other) => Message == other.Message && SharesHandlers(other);
-
-    internal bool SharesHandlers(PipelineDefinition other) =>
-        SelectedBases.Any(t => other.SelectedBases.Any(o => Related(t, o)))
-        || (!SelectedBases.Any() && !other.SelectedBases.Any());
-
-    static bool Related(Type one, Type other) =>
-        MessageTypes.DerivesFrom(one, other) || MessageTypes.DerivesFrom(other, one);
+    internal static PipelineDefinition Default(IReadOnlyList<Type> calls) =>
+        new(typeof(IMessage<>), [], [], [], [], typeof(InlineRunner), [], [], calls, []) {
+            EndsRun = true,
+        };
 }

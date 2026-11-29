@@ -13,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Resources;
 using Resources.Domain.Shared;
 using Umpire.Vsa.Contracts.Commands;
+using Umpire.Messages.Contracts;
 
 public sealed class CommandTests {
     [Test]
@@ -32,7 +33,7 @@ public sealed class CommandTests {
         using var app = await Start(new CardsModule(), new ResourcesModule());
         await using var scope = app.Services.CreateAsyncScope();
 
-        var result = await scope.ServiceProvider.GetRequiredService<ICommandSender>().SendAsync(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default);
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default);
 
         Assert.That(result.Value, Is.EqualTo(new PayCostResult(true, 7)));
     }
@@ -41,11 +42,11 @@ public sealed class CommandTests {
     public async Task A_command_with_no_handler_is_an_error() {
         using var app = await Start(new CardsModule());
         await using var scope = app.Services.CreateAsyncScope();
-        var sender = scope.ServiceProvider.GetRequiredService<ICommandSender>();
+        var sender = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var error = Assert.ThrowsAsync<InvalidOperationException>(() => sender.SendAsync(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default));
+        var result = await sender.Publish(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default);
 
-        Assert.That(error!.Message, Does.StartWith("Resources.Slices.ChangeResource.ChangeResourceCommand has no handler"));
+        Assert.That(result.Error?.Message, Does.StartWith("Resources.Slices.ChangeResource.ChangeResourceCommand has no handler"));
     }
 
     [Test]
@@ -54,7 +55,7 @@ public sealed class CommandTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => builder.Build());
 
-        Assert.That(error.Message, Does.StartWith("Command Echo.Slices.Echo.EchoCommand has two handlers:").And.EndWith("A command has one handler."));
+        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two handlers:").And.EndWith("Remove one of them."));
     }
 
     static Task<WebRun> Start(params Umpire.Kernels.Module[] modules) => WebApps.OnTestServer(modules).Start();

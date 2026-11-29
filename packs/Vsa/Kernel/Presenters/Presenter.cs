@@ -2,13 +2,12 @@ namespace Umpire.Vsa.Presenters;
 
 using Umpire.Markers;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 
 [AutoRegister]
-public abstract class Presenter(IRequestSender requests) : IDisposable {
+public abstract class Presenter(IBus bus) : IDisposable {
     public event Action? Changed;
 
-    protected IRequestSender Requests => requests;
+    protected IBus Bus => bus;
 
     internal void RaiseChanged() => Changed?.Invoke();
 

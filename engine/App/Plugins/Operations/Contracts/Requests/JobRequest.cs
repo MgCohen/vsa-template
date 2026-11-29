@@ -3,7 +3,7 @@ namespace Operations.Contracts.Requests;
 using Operations.Domain.Shared;
 using Umpire.Vsa.Contracts.Requests;
 
-public abstract record JobRequest(
+public abstract record JobRequest<TReport>(
     string Project,
     string Bin,
     string Block = "",
@@ -16,6 +16,6 @@ public abstract record JobRequest(
     bool? ProjectChecks = null,
     string State = "",
     string Snapshots = "")
-    : IRequest {
+    : IRequest<TReport> where TReport : JobReport {
     public string Folder => Block.Length > 0 ? Block : Project;
 }

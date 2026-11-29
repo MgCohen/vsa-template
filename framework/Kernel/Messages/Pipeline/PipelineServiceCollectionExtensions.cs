@@ -5,21 +5,24 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Umpire.Messages.Contracts;
 
 public static class PipelineServiceCollectionExtensions {
-    public static IServiceCollection AddPipeline<TMessage>(
-        this IServiceCollection services, PipelineBuilder<TMessage> builder) where TMessage : class {
+    public static IServiceCollection AddPipeline(this IServiceCollection services, PipelineBuilder builder) {
         if (builder is null) {
             throw new ArgumentNullException(nameof(builder));
         }
         var definition = builder.Definition();
-        if (services.Any(d => d.ImplementationInstance is PipelineDefinition other && other.Overlaps(definition))) {
+        if (!MessageTypes.IsMessage(definition.Message)) {
+            throw new ArgumentException(
+                $"{definition.Message.FullName} is not a message, so it has no pipeline on the bus. "
+                + "A pipeline type implements IMessage<TResponse>, or it is an open generic message type, for example IRequest<>.",
+                nameof(builder));
+        }
+        if (services.Any(d => d.ImplementationInstance is PipelineDefinition other && other.Message == definition.Message)) {
             throw new InvalidOperationException(
-                $"Two pipelines are registered for {typeof(TMessage).FullName} with the same handler base. "
-                + "A message base has one pipeline for each handler base. "
-                + "The default pipeline of each kind already has its message base (IMessage or IntegrationEvent) "
-                + "with its handler base, so give a module pipeline a narrower message base.");
+                $"Two pipelines are registered for {definition.Message.FullName}. A message type has one pipeline. "
+                + "Give the second pipeline a narrower message type.");
         }
         services.AddSingleton(definition);
-        AddHub(services);
+        services.AddBus();
         return services;
     }
 
@@ -28,13 +31,42 @@ public static class PipelineServiceCollectionExtensions {
             throw new InvalidOperationException($"{typeof(TStep).FullName} is already a hub step. Add each hub step one time.");
         }
         services.AddSingleton(new HubStepEntry(typeof(TStep), priority));
-        AddHub(services);
+        services.AddBus();
         return services;
     }
 
-    static void AddHub(IServiceCollection services) {
+    public static IServiceCollection AddPipelineStep<TStep>(this IServiceCollection services, int priority = Pipeline.ValidationPriority)
+        where TStep : class {
+        var step = typeof(TStep);
+        if (!typeof(BeforeStep).IsAssignableFrom(step) && !typeof(AfterStep).IsAssignableFrom(step)) {
+            throw new ArgumentException($"{step.FullName} is not a before step or an after step.", nameof(TStep));
+        }
+        if (services.Any(d => d.ImplementationInstance is AddedStep added && added.Step.Step == step)) {
+            throw new InvalidOperationException($"{step.FullName} is already a step of each pipeline. Add each step one time.");
+        }
+        services.AddSingleton(new AddedStep(new PipelineStep(step, priority), typeof(BeforeStep).IsAssignableFrom(step)));
+        services.AddBus();
+        return services;
+    }
+
+    public static IServiceCollection AddAfterHandled<THandler>(this IServiceCollection services, Action<THandler> call)
+        where THandler : class {
+        if (call is null) {
+            throw new ArgumentNullException(nameof(call));
+        }
+        services.AddSingleton(new AfterHandledCall(typeof(THandler), call, handler => call((THandler)handler)));
+        services.AddBus();
+        return services;
+    }
+
+    public static IServiceCollection AddBus(this IServiceCollection services) {
         services.TryAddSingleton(provider => new Pipelines(
-            provider, provider.GetServices<PipelineDefinition>(), provider.GetServices<HubStepEntry>()));
-        services.TryAddScoped<IMessageHub, MessageHub>();
+            provider, provider.GetServices<PipelineDefinition>(), provider.GetServices<HubStepEntry>(),
+            provider.GetServices<AfterHandledCall>(), provider.GetServices<AddedStep>()));
+        services.TryAddSingleton<RootBus>();
+        services.TryAddScoped<ScopeContext>();
+        services.TryAddScoped<Bus>();
+        services.TryAddScoped<IBus>(provider => provider.GetRequiredService<Bus>());
+        return services;
     }
 }

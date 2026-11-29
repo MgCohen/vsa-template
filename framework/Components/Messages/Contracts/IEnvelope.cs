@@ -11,8 +11,11 @@ public interface IEnvelope {
     IDictionary<string, object?> Items { get; }
     Error? Error { get; }
     IMessageResult? Result { get; }
+    bool EndedRun { get; }
 
     void Reject(Error error);
+
+    void EndRun();
 }
 
 public interface IEnvelope<out TMessage> : IEnvelope where TMessage : class {

@@ -22,12 +22,12 @@ public sealed class HandlerCallTests {
     [Test]
     public void A_send_to_a_handler_with_no_call_fails_with_the_name_of_the_handler() {
         using var services = Services();
-        var pipeline = new PipelineBuilder<Ping>().Handlers(typeof(MarkerOnlyHandler)).Build(services);
+        var pipeline = new PipelineBuilder<Ping>().SingleHandler().Handlers(typeof(MarkerOnlyHandler)).Build(services);
 
         var error = Assert.ThrowsAsync<InvalidOperationException>(() => pipeline.SendAsync<Unit>(new Ping()));
 
         Assert.That(error!.Message,
-            Does.StartWith($"The pipeline has no call for {typeof(MarkerOnlyHandler).FullName}"));
+            Does.StartWith($"The pipeline of Ping has no call for {typeof(MarkerOnlyHandler).FullName}"));
     }
 
     [Test]
@@ -40,7 +40,7 @@ public sealed class HandlerCallTests {
 
         var result = await pipeline.SendAsync<Unit>(new Rung());
 
-        Assert.That(result.Error?.Message, Does.StartWith("InterfaceRungHandler failed: The pipeline has no call"));
+        Assert.That(result.Error?.Message, Does.StartWith("InterfaceRungHandler failed: The pipeline of Rung has no call"));
         Assert.That(services.GetRequiredService<TestRungHandler>().Handled, Is.EqualTo(1));
     }
 

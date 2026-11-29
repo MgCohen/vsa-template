@@ -25,7 +25,7 @@ public sealed class ToolCommands {
     public object Request(IReadOnlyList<string> line) => Find(line).Create(new ToolCall(line, Forms));
 
     public bool CancelsOnSignal(IReadOnlyList<string> line) =>
-        all.Count > 0 && typeof(IChildProcessRequest).IsAssignableFrom(Find(line).Request);
+        all.Count > 0 && Find(line).Request.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IChildProcessRequest<>));
 
     public IReadOnlyCollection<string> Names => [.. all.Select(command => KeyOf(command.Form))];
 
@@ -46,7 +46,7 @@ public sealed class ToolCommands {
             .Select(pair => pair.Value ?? "")];
 
     static bool IsToolRequest(Type type) =>
-        !type.IsAbstract && !type.ContainsGenericParameters && type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<>));
+        !type.IsAbstract && !type.ContainsGenericParameters && type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<,>));
 
     ToolCommand Find(IReadOnlyList<string> line) =>
         all.FirstOrDefault(command => command.Form.Selects(line))
@@ -56,18 +56,15 @@ public sealed class ToolCommands {
     static string KeyOf(CommandForm form) => $"{form.Group}/{form.Name}";
 
     sealed record ToolCommand(Type Request, CommandForm Form, Func<ToolCall, object> Create) {
-        const BindingFlags Statics = BindingFlags.NonPublic | BindingFlags.Static;
+        public static ToolCommand Of(Type request) {
+            var map = request.GetInterfaceMap(request.GetInterfaces()
+                .First(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<,>)));
+            var form = Target(map, "get_Form").CreateDelegate<Func<CommandForm>>();
+            var from = Target(map, "From").CreateDelegate<Func<ToolCall, object>>();
+            return new(request, form(), from);
+        }
 
-        public static ToolCommand Of(Type request) => new(
-            request,
-            Method(nameof(FormOf), request).CreateDelegate<Func<CommandForm>>()(),
-            Method(nameof(CreateOf), request).CreateDelegate<Func<ToolCall, object>>());
-
-        static MethodInfo Method(string name, Type request) =>
-            typeof(ToolCommand).GetMethod(name, Statics)!.MakeGenericMethod(request);
-
-        static CommandForm FormOf<TRequest>() where TRequest : IToolRequest<TRequest> => TRequest.Form;
-
-        static object CreateOf<TRequest>(ToolCall call) where TRequest : IToolRequest<TRequest> => TRequest.From(call)!;
+        static MethodInfo Target(InterfaceMapping map, string name) =>
+            map.TargetMethods[Array.FindIndex(map.InterfaceMethods, m => m.Name == name)];
     }
 }
