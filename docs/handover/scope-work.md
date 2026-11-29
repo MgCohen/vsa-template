@@ -19,10 +19,11 @@ Unity main thread (scope U, joined)        Blazor tab B (scope B, joined)
 
 ## Start
 
-1. Wait until #438 and #442 are on `main`. A review session merges them.
-2. Make a branch from the latest `main`.
-3. Read `AGENTS.md`, `docs/handover/open-questions.md` and `docs/presenter-events.md`.
-4. Run the inner loop one time to get a baseline (see the Tests section of `AGENTS.md`).
+1. Make a branch from `claude/app-builder` (#442, which is stacked on #438).
+2. Open the PR against `claude/app-builder`. When #438 and #442 are on `main`, change the base of the PR to `main`.
+3. A review session pushes fixes to `claude/unified-bus` and `claude/app-builder`. When `claude/app-builder` gets new commits, merge it into your branch. Do not rebase. Expect small conflicts in `Pipelines.cs` and `PipelineServiceCollectionExtensions.cs`.
+4. Read `AGENTS.md` and `docs/presenter-events.md` of your branch. Read the decisions and this file from `main`, because `claude/app-builder` does not have them: `git show origin/main:docs/handover/open-questions.md`.
+5. Run the inner loop one time to get a baseline (see the Tests section of `AGENTS.md`).
 
 ## The decisions that this work builds
 
@@ -97,7 +98,7 @@ The term for `docs/vocabulary.md`:
 
 ## Done
 
-- The PR is open against `main` with the full set green.
+- The PR is open with the full set green: against `claude/app-builder`, or `main` after #438 and #442 merge.
 - The two-tab Playwright test passes.
 - Tracker items V61 and V62 show the PR.
 
