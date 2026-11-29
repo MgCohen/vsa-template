@@ -11,13 +11,6 @@ public class LocalHost : AppHost {
     IOperationConverter? converter;
     int sends;
 
-    public override void Start(IServiceProvider services, AppStop stop) {
-        lock (gate) {
-            converter = services.GetService<IOperationConverter>();
-            this.services = services;
-        }
-    }
-
     public override void Dispose() {
         lock (gate) {
             services = null;
@@ -51,6 +44,13 @@ public class LocalHost : AppHost {
             return await scope.ServiceProvider.SendAsync(operation, ct).ConfigureAwait(false);
         } finally {
             End();
+        }
+    }
+
+    protected override void Start(IServiceProvider services, AppStop stop) {
+        lock (gate) {
+            converter = services.GetService<IOperationConverter>();
+            this.services = services;
         }
     }
 

@@ -12,8 +12,6 @@ public sealed class TestConsoleHost : ConsoleHost, ITestHost {
         set => Args = value;
     }
 
-    protected override AppTypes TypesOf(App app) => new(ModuleProvider);
-
     protected override void Configure(IServiceCollection services, AppTypes types) {
         foreach (var add in Actions) {
             add(services);

@@ -20,24 +20,21 @@ public sealed class AppTests {
     }
 
     [Test]
-    public async Task Run_waits_until_Stop_and_the_app_can_run_again() {
-        var app = new LifecycleApp();
-        await RunUntilStop(app);
+    public async Task Run_waits_until_Stop_and_a_new_app_can_run_after_it() {
+        await RunUntilStop(new LifecycleApp());
 
-        Assert.That(await RunUntilStop(app), Is.Zero);
+        Assert.That(await RunUntilStop(new LifecycleApp()), Is.Zero);
     }
 
     [Test]
-    public void Stop_in_OnStart_makes_Run_return_and_the_app_can_run_again() {
+    public void Stop_in_OnStart_makes_Run_return() {
         var app = new LifecycleApp { StopOnStart = true };
 
-        var first = app.RunToEnd();
-        var second = app.RunToEnd();
+        var code = app.RunToEnd();
 
-        Assert.That(first, Is.Zero);
-        Assert.That(second, Is.Zero);
+        Assert.That(code, Is.Zero);
         Assert.That(app.State == AppState.Running, Is.False);
-        Assert.That(app.Stops, Is.EqualTo(2));
+        Assert.That(app.Stops, Is.EqualTo(1));
     }
 
     [Test]
@@ -71,17 +68,16 @@ public sealed class AppTests {
     }
 
     [Test]
-    public void Start_after_Stop_starts_the_app_again() {
+    public void Start_after_Stop_is_an_error_because_an_app_has_one_run() {
         var app = new LifecycleApp();
         app.Start();
         app.Stop();
 
-        app.Start();
-        var running = app.State == AppState.Running;
-        app.Stop();
+        var error = Assert.Throws<InvalidOperationException>(() => app.Start());
 
-        Assert.That(running, Is.True);
-        Assert.That(app.Stops, Is.EqualTo(2));
+        Assert.That(error!.Message, Is.EqualTo("LifecycleApp already ran. Give a new app to each AppBuilder."));
+        Assert.That(app.State, Is.EqualTo(AppState.Stopped));
+        Assert.That(app.Stops, Is.EqualTo(1));
     }
 
     [Test]
@@ -91,7 +87,8 @@ public sealed class AppTests {
         try {
             var error = Assert.Throws<InvalidOperationException>(() => app.Start());
 
-            Assert.That(error!.Message, Is.EqualTo("LifecycleApp is already running. Stop its AppInstance before the next Run."));
+            Assert.That(error!.Message, Is.EqualTo("LifecycleApp already ran. Give a new app to each AppBuilder."));
+            Assert.That(app.State, Is.EqualTo(AppState.Running));
         } finally {
             app.Stop();
         }
@@ -108,7 +105,7 @@ public sealed class AppTests {
     }
 
     [Test]
-    public async Task The_instance_completes_with_the_exit_code_of_its_stop() {
+    public async Task The_app_completes_with_the_exit_code_of_its_stop() {
         var app = new LifecycleApp();
 
         var running = app.Start();
@@ -119,11 +116,12 @@ public sealed class AppTests {
     }
 
     [Test]
-    public void An_old_instance_does_not_stop_the_next_run() {
-        var app = new LifecycleApp();
-        var first = app.Start();
+    public void A_stopped_app_does_not_stop_the_next_app() {
+        var first = new LifecycleApp();
+        first.Start();
         first.Stop();
-        var second = app.Start();
+        var second = new LifecycleApp();
+        second.Start();
 
         first.Stop();
 
@@ -132,21 +130,18 @@ public sealed class AppTests {
     }
 
     [Test]
-    public void A_host_is_for_one_run() {
-        var app = new LifecycleApp();
-        var host = new AppHost { ModuleProvider = new FixedModules() };
-        app.Run(host).Stop();
+    public void A_host_is_for_one_app() {
+        var host = new AppHost();
+        AppBuilder<LifecycleApp>.WithHost(host).WithModules(new FixedModules()).Run().Stop();
 
-        var error = Assert.Throws<InvalidOperationException>(() => app.Run(host));
+        var error = Assert.Throws<InvalidOperationException>(() => AppBuilder<LifecycleApp>.WithHost(host));
 
-        Assert.That(error!.Message, Is.EqualTo("AppHost is for one run only. Give a new host to each App.Run."));
-        Assert.That(app.State, Is.EqualTo(AppState.Stopped));
-        app.Start().Stop();
+        Assert.That(error!.Message, Is.EqualTo("AppHost is for one app only. Give a new host to each AppBuilder."));
     }
 
     [Test]
-    public void Run_with_no_host_is_an_error() {
-        Assert.Throws<ArgumentNullException>(() => new LifecycleApp().Run(null!));
+    public void WithHost_with_no_host_is_an_error() {
+        Assert.Throws<ArgumentNullException>(() => AppBuilder<LifecycleApp>.WithHost(null!));
     }
 
     [Test]
@@ -215,7 +210,7 @@ public sealed class AppTests {
 
     sealed class WebApp : App<VsaKernel>;
 
-    sealed class LifecycleApp() : VsaTestApp(() => new AppHost { ModuleProvider = new FixedModules() }) {
+    sealed class LifecycleApp() : VsaTestApp(() => new AppHost()) {
         public bool StopOnStart { get; init; }
 
         public AppTypes? TypesOnStart { get; private set; }

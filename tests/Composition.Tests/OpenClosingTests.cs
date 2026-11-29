@@ -384,9 +384,7 @@ public sealed class OpenClosingTests {
 
     static ServiceCollection Composed(Module module) {
         var services = new ServiceCollection();
-        using var host = new TestHost();
-        host.Compose(services, HostArguments.Empty,
-            new Kernel(), new AppTypes(new FixedModules(module)));
+        new Composer(new Kernel(), new AppTypes(new FixedModules(module)), HostArguments.Empty, []).Compose(services);
         return services;
     }
 

@@ -78,14 +78,9 @@ public sealed class SettingsTests {
 
     static ServiceCollection Compose(IReadOnlyList<ISettingsProvider> providers, Module module) {
         var services = new ServiceCollection();
-        using var host = new SettingsHost(providers);
-        host.Compose(services, HostArguments.Empty, new VsaKernel(),
-            new AppTypes(new FixedModules(module), typeof(SettingsTests).Assembly));
+        var types = new AppTypes(new FixedModules(module), typeof(SettingsTests).Assembly);
+        new Composer(new VsaKernel(), types, HostArguments.Empty, providers).Compose(services);
         return services;
-    }
-
-    sealed class SettingsHost(IReadOnlyList<ISettingsProvider> providers) : AppHost {
-        protected override IReadOnlyList<ISettingsProvider> Settings(AppTypes types) => providers;
     }
 
     sealed class NoAnswer : ISettingsProvider {

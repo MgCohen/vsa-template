@@ -15,16 +15,10 @@ using Umpire.Kernels;
 using Versions;
 
 public sealed class CompileHost : LocalHost {
-    public CompileHost() {
-        ModuleProvider = new FixedModules(Modules());
-    }
-
     public static Module[] Modules() => [
         new BlocksModule(), new BuildModule(), new ChangesModule(), new CodeCheckModule(), new JobsModule(), new LoadAppModule(),
         new ModelModule(), new VersionsModule(), new FactsPlugin(), new OperationsPlugin(),
     ];
-
-    protected override IReadOnlyList<ISettingsProvider> Settings(AppTypes types) => [];
 
     protected override void Configure(IServiceCollection services, AppTypes types) {
         base.Configure(services, types);

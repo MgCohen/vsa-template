@@ -24,6 +24,7 @@
     <InternalsVisibleTo Include="Umpire.Hosts.Console" />
     <InternalsVisibleTo Include="Framework.Tests" />
     <InternalsVisibleTo Include="Composition.Tests" />
+    <InternalsVisibleTo Include="Engine.Tests" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

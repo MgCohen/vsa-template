@@ -105,11 +105,12 @@ public sealed class AppStopTests {
     }
 
     [Test]
-    public void A_stop_request_of_an_earlier_start_does_not_stop_the_app() {
+    public void A_stop_request_of_an_earlier_app_does_not_stop_the_next_app() {
+        var earlierApp = new StopApp();
+        earlierApp.Start();
+        var earlier = earlierApp.Services!.GetRequiredService<AppStop>();
+        earlierApp.Stop();
         var app = new StopApp();
-        app.Start();
-        var earlier = app.Services!.GetRequiredService<AppStop>();
-        app.Stop();
         app.Start();
 
         earlier.Request();
@@ -188,7 +189,7 @@ public sealed class AppStopTests {
     [Test]
     public void An_OnStop_error_in_a_stop_on_the_thread_pool_goes_to_the_log() {
         using var logs = new CapturedLogs();
-        var app = new StopApp(() => new LogHost(logs) { ModuleProvider = new FixedModules() }) { ThrowOnStop = true };
+        var app = new StopApp(() => new LogHost(logs)) { ThrowOnStop = true };
         Task.Run(() => app.Start()).Wait(limit);
 
         app.Services!.GetRequiredService<AppStop>().Request();
@@ -225,7 +226,7 @@ public sealed class AppStopTests {
     }
 
     sealed class StopApp(Func<AppHost>? host = null)
-        : VsaTestApp(host ?? (() => new AppHost { ModuleProvider = new FixedModules() })) {
+        : VsaTestApp(host ?? (() => new AppHost())) {
         public int? RequestOnStart { get; init; }
 
         public bool ThrowOnStop { get; init; }

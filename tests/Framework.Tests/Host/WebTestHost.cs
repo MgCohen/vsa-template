@@ -9,9 +9,8 @@ using Umpire.Kernels;
 sealed class WebTestHost(string[] args) : WebHost(args) {
     public List<Action<IServiceCollection>> Actions { get; } = [];
 
-    protected override AppTypes TypesOf(App app) => new(ModuleProvider);
-
     protected override void Configure(IServiceCollection services, AppTypes types) {
+        base.Configure(services, types);
         services.AddSingleton<IServer, TestServer>();
         foreach (var add in Actions) {
             add(services);

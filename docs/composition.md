@@ -1,59 +1,67 @@
 # Composition: the app, the pack, the kernel and the hosts
 
-An app starts with one call on all hosts: `await new MyApp().Run(host)`. The app class selects one pack. The entry (`Program.cs`, a Unity shell, a test) selects the host and gives it the arguments. The pack joins the architecture (for the rule engine), the kernel (the install of the architecture) and the host (the platform). All registrations go to `IServiceCollection`, so module code does not know which container the app uses.
+An app starts with one chain on all hosts: `await AppBuilder<MyApp>.WithHost(host).Run()`. The app class selects one pack. The entry (`Program.cs`, a Unity shell, a test) selects the host, gives it the arguments and holds the chain. The pack joins the architecture (for the rule engine), the kernel (the install of the architecture) and the host (the platform). All registrations go to `IServiceCollection`, so module code does not know which container the app uses.
 
 ## Startup shape
 
 ```
-App.Run(host)                                returns an AppInstance
-├─ Services = host.Build(this)
-│  └─ host.Compose(services, arguments, Kernel, types)
-├─ host.Start(Services, AppStop)            the host work: operation, web, signals
-├─ State = Running
-└─ OnStart()
+AppBuilder<TApp>.WithHost(host)              claims the host for this app
+├─ WithModules, WithSettings, WithServices, WithStep, WithApp      the extension points
+└─ Run()                                     one time; returns the running TApp
+   ├─ app = new TApp()                       or the factory of WithApp
+   ├─ services = host.CreateServices()
+   ├─ new Composer(app.Kernel, types, arguments, settings)
+   │  ├─ .Then(HostStep)                     host.Configure
+   │  ├─ .Then(each WithServices and WithStep, in order)
+   │  └─ .Compose(services)                  see "What the Composer does"
+   ├─ provider = host.BuildProvider(services)
+   └─ app.Start(host, provider)
+      ├─ host.Start(provider, AppStop)       the host work: operation, web, signals
+      ├─ State = Running
+      └─ OnStart()
 
-the stop (AppInstance.Stop or AppStop.Request)
+the stop (app.Stop or AppStop.Request)
 ├─ State = Stopping
 ├─ OnStop()
 ├─ host.Dispose()
 ├─ State = Stopped
-└─ AppInstance.Completion gives the exit code
+└─ app.Completion gives the exit code
 ```
 
-The calls go one way. The app calls `Build`, `Start` and `Dispose` on the host. The host calls only `Compose` and `AppStop.Request`.
+The calls go one way. The builder calls `CreateServices`, `Configure` (through the host step) and `BuildProvider` on the host, and the app calls `Start` and `Dispose`. The host calls only `AppStop.Request`. If the composition throws, `Run()` disposes the host and gives the error to its caller.
 
 ```csharp
 // App/Program.cs
-return await new ShopApp().Run(new WebHost(args));
+return await AppBuilder<ShopApp>.WithHost(new WebHost(args)).Run();
 
 // App/ShopApp.cs: the VSA kernel
 public class ShopApp : App<VsaKernel>;
 
 // The console host
-return await new ToolApp().Run(new ConsoleHost(args));
+return await AppBuilder<ToolApp>.WithHost(new ConsoleHost(args)).Run();
 
-// Custom root services: one host class
-public sealed class ShopHost(string[] args) : WebHost(args) {
-    protected override void Configure(IServiceCollection services, AppTypes types) =>
-        services.AddSingleton<ShopClock>();
-}
-return await new ShopApp().Run(new ShopHost(args));
+// Custom root services: one more link of the chain
+return await AppBuilder<ShopApp>
+    .WithHost(new WebHost(args))
+    .WithServices(services => services.AddSingleton<ShopClock>())
+    .Run();
 ```
 
-The app class file imports `Umpire.Kernels` (`App<TKernel>`) and `Umpire.Vsa.Composition` (`VsaKernel`). `Program.cs` imports the namespace of the host (`Umpire.Hosts.Web` or `Umpire.Hosts.Console`). The concept record `App` is in `Umpire.Architecture.Blocks`, and the app class file does not import that namespace. So `App` in the app class file is the class `Umpire.Kernels.App`.
+`Program.cs` imports `Umpire.Kernels` (`AppBuilder<TApp>`) and the namespace of the host (`Umpire.Hosts.Web` or `Umpire.Hosts.Console`). The app class file imports `Umpire.Kernels` (`App<TKernel>`) and `Umpire.Vsa.Composition` (`VsaKernel`). The concept record `App` is in `Umpire.Architecture.Blocks`, and the app class file does not import that namespace. So `App` in the app class file is the class `Umpire.Kernels.App`.
 
 ## The kernel types
 
 | Type | Package | Job |
 |---|---|---|
-| `IApp` | Umpire.Kernels | `State` and `Run(host)`. A shell makes the app class through it |
-| `App`, `App<TKernel>` | Umpire.Kernels | The lifecycle of the app and its `Kernel`. `App<TKernel>` makes one kernel |
-| `AppInstance` | Umpire.Kernels | One run of the app: `Completion` (the exit code), `State`, `Stop(exitCode)`, `DisposeAsync()`. `await` gives the exit code |
+| `IApp` | Umpire.Kernels | `State`, `Completion` and `Stop(exitCode)`: the control of a running app, for example for a shell |
+| `App`, `App<TKernel>` | Umpire.Kernels | The lifecycle of one run and its `Kernel`: `Completion` (the exit code), `State`, `Stop(exitCode)`, `DisposeAsync()`. `await app` gives the exit code. `App<TKernel>` makes one kernel |
+| `AppBuilder<TApp>` | Umpire.Kernels | The chain that makes and runs one app: `WithHost`, the `With…` extension points, `Run()` |
+| `Composer`, `ICompositionStep` | Umpire.Kernels | The fixed install order, and the one extension type of the composition (see "What the Composer does") |
 | `IAppEntry<TKernel>` | Umpire.Kernels | The entry of an app: the engine and the analyzers read its kernel from it |
 | `Kernel` | Umpire.Kernels | The install point of an architecture: the public `Install` calls the protected `Configure` |
 | `Core` | Umpire.Kernels | The kernel of the core services: `HostArguments`, `AppTypes`, `AppStop`, `[AutoRegister]` |
 | `HostArguments` | Umpire.Kernels | The read-only key/value list of the host arguments. A key is not case-sensitive, and the last value of a key wins |
-| `AppHost` | Umpire.Kernels | The platform: its arguments, `Build`, `Start`, `Dispose`, `Compose` (fixed), `Configure` |
+| `AppHost` | Umpire.Kernels | The platform: its arguments, `CreateServices`, `Configure`, `BuildProvider`, `Start`, `Dispose` |
 | `AppState` | Umpire.Kernels | `Stopped`, `Running` or `Stopping` |
 | `AppStop` | Umpire.Kernels | A singleton service. `Request(exitCode)` stops the app. The first request gives the exit code |
 | `Operation` | Umpire.Kernels | The message of a host: a name (`{group}/{name}`) and string values. The kernel of the app converts it with its `IOperationConverter` |
@@ -68,43 +76,55 @@ The VSA pack adds `VsaKernel` (`packs/Vsa/Kernel/VsaKernel.cs`), `Plugin` and `P
 
 | Member | Default | Override to |
 |---|---|---|
-| `OnStart()` | Nothing | Run code after the build. `Services` is set |
+| `OnStart()` | Nothing | Run code after the start of the host. `Services` is set |
 | `OnStop()` | Nothing | Run code before the host disposes the services |
 
 To add app rules, derive an architecture from `VsaArchitecture`, override `Rules`, and put it in a `Definition/` project (see `architecture-engine.md`).
 
 | Lifecycle member | Use |
 |---|---|
-| `App.Run(AppHost host)` | Builds the services of the host, starts the host work, calls `OnStart`. Returns an `AppInstance` |
-| `AppInstance.Completion` | A `Task<int>` that ends with the exit code when the app stops. `await instance` gives the same value |
-| `AppInstance.Stop(exitCode)` | Stops the app and returns when the run is stopped |
-| `AppInstance.DisposeAsync()` | `Stop()`, then waits for `Completion` |
-| `State` | `Running` from the start of the host work until the stop. `AppInstance.State` is `Stopped` after its own run |
+| `AppBuilder<TApp>.WithHost(host).Run()` | Makes the app, composes the services, starts the host work, calls `OnStart`. Returns the running app |
+| `app.Completion` | A `Task<int>` that ends with the exit code when the app stops. `await app` gives the same value. For an app that no builder ran, it throws: "<App> does not run. Run it with AppBuilder<App>.WithHost(host).Run()." |
+| `app.Stop(exitCode)` | Stops the app and returns when the run is stopped |
+| `app.DisposeAsync()` | `Stop()`, then waits for `Completion` |
+| `State` | `Running` from the start of the host work until the stop |
 | `Services` | The services of the running app, else `null` |
 
-A second `Run` while the app runs is an error. A host is for one run: a second `Run` with the same host is an error. A stopped instance does nothing: its `Stop` does not stop the next run. One host is for one run: give a new host to each `Run`, so the app can run again in the same process.
+One app object has one run. A second `Run()` of one builder is an error, and an app object that ran is an error for the next builder (`WithApp(() => app)`). A host is for one app: a second `WithHost` with the same host is an error. A stopped app does nothing: its `Stop` does not stop another app. To run again, make a new chain with a new host, so a new app runs in the same process.
+
+| `AppBuilder<TApp>` link | Kind | Default |
+|---|---|---|
+| `WithHost(host)` | Static, the start | Required. Claims the host. Only `Run()` disposes the host: a chain with no `Run()` leaves it to its caller |
+| `WithModules(provider)` | Extension point | `ScannedModules` |
+| `WithSettings(providers)` | Extension point | No call, or no providers: the `.umpireconfig` of the output folder (see "Module settings"). An app with no settings gives `new NoSettings()` |
+| `WithServices(configure)` | Extension point, can repeat | None. `configure` gets the services, and in its second form also the `AppTypes` |
+| `WithStep(step)` | Extension point, can repeat | None. An `ICompositionStep` |
+| `WithApp(create)` | Extension point | The constructor of `TApp` with no parameters (public or not) |
+| `Run()` | Terminal, one time | Returns the running `TApp` |
+
+A package adds its own link as an extension method on `AppBuilder<TApp>` that calls the public links, for example `WithServices`.
 
 ### One stop path
 
-The app has two stop entries. `AppInstance.Stop()` is for the code that owns the run: a Unity shell, `Program.cs`, a test. `AppStop.Request(code)` is for the code inside the app: a module, a handler, a service. Both entries go to the same stop.
+The app has two stop entries. `app.Stop()` is for the code that owns the run: a Unity shell, `Program.cs`, a test. `AppStop.Request(code)` is for the code inside the app: a module, a handler, a service. Both entries go to the same stop.
 
 ```text
 any source ──► AppStop.Request(code)
                  └─► App posts the stop to the app thread
                        └─► OnStop ─► host.Dispose ─► State = Stopped ─► Completion
-AppInstance.Stop() on the app thread ──► the stop runs inline: no post, no wait
-AppInstance.Stop() on another thread ──► request, then wait until Stopped
+app.Stop() on the app thread ──► the stop runs inline: no post, no wait
+app.Stop() on another thread ──► request, then wait until Stopped
 ```
 
 | App thread | Where the stop runs |
 |---|---|
-| `Run` on a thread with a `SynchronizationContext` | That context. `Run` keeps `SynchronizationContext.Current` |
-| `Run` on a thread with no context | The thread pool |
+| `Run()` on a thread with a `SynchronizationContext` | That context. `Run()` keeps `SynchronizationContext.Current` |
+| `Run()` on a thread with no context | The thread pool |
 
 - Do not block a thread with a `SynchronizationContext` on `Completion` (`.Wait()`, `.GetAwaiter().GetResult()`): the stop is posted to that thread, so the wait does not end. Use `await`. `Program.cs` has no context, so `return await` is safe.
 - The inline rule prevents a deadlock. `Stop()` on the Unity main thread does not wait for work that it posted to the main thread.
-- A stop request during `Run`, for example in `OnStart`, runs after `Run` returns.
-- The first request gives the exit code. The app ignores a request of an earlier run.
+- A stop request during `Run()`, for example in `OnStart`, runs after `Run()` returns.
+- The first request gives the exit code. Each app has its own `AppStop`, so a request of another app does not stop it.
 - `Stop()` in host work only requests the stop, and returns. The stop waits for the host work, so a wait in `Stop()` is a deadlock. Host work is the console operation and each HTTP request of `WebHost`. Code inside the app uses `AppStop.Request`.
 - `ConsoleHost` runs the operation on the thread pool, so the operation does not continue on the app thread.
 - If `OnStop` or `host.Dispose` throws, `Stop()` gives the error to its caller, and `Completion` ends with the error. A stop on the thread pool also writes the error to the app log. A stop on an app thread gives the error to its `SynchronizationContext`.
@@ -112,7 +132,7 @@ AppInstance.Stop() on another thread ──► request, then wait until Stopped
 
 | Stop source | Exit code of `Completion` |
 |---|---|
-| `AppInstance.Stop(code)` | `code` (default 0) |
+| `app.Stop(code)` | `code` (default 0) |
 | `AppStop.Request(code)`, from app code | `code` |
 | The end of the console operation | The exit code of the response |
 | Ctrl+C, or SIGTERM (console and web hosts) | 0 |
@@ -131,7 +151,7 @@ sealed class QuitHandler(AppStop stop) : CommandHandler<QuitCommand, Done> {
 
 ## The hosts
 
-A host is the platform. It keeps its arguments, builds the services and starts the host work. It does not wait. A host class is also the one place for the custom root services of an app (`Configure`).
+A host is the platform. It keeps its arguments, gives the service collection and the provider, and starts the host work. It does not wait. It knows no modules and no settings: they are links of the builder. The custom root services of an app are a link too (`WithServices`); a host adds only the services of its platform (`Configure`).
 
 | Host | Package | Use |
 |---|---|---|
@@ -144,33 +164,34 @@ A host is the platform. It keeps its arguments, builds the services and starts t
 | `AppHost` member | Kind | Default |
 |---|---|---|
 | `AppHost()`, `AppHost(string[] args)` | Constructors | No arguments, or the arguments of the entry. A derived host keeps them in the protected `Args` |
-| `Build(app)` | Virtual | `ServiceCollection`, `Compose` with `Arguments(Args)`, `BuildServiceProvider`. Composes only |
-| `Arguments(args)` | Virtual | `HostArguments.Read(args)`: the Umpire options only, `--Key=Value` and `--Key Value`. The host ignores other arguments |
-| `Start(services, stop)` | Virtual | Nothing. Starts the host work, and sends each stop source to `stop.Request` |
+| `CreateServices()` | Protected virtual | `new ServiceCollection()`. `WebHost` gives the collection of `WebApplicationBuilder` |
+| `Arguments(args)` | Protected virtual | `HostArguments.Read(args)`: the Umpire options only, `--Key=Value` and `--Key Value`. The host ignores other arguments |
+| `Configure(services, types)` | Protected virtual | Nothing. The services of the platform. The host step runs it after the modules (see "What the Composer does") |
+| `BuildProvider(services)` | Protected virtual | `BuildServiceProvider`. `WebHost` builds the `WebApplication` |
+| `Start(services, stop)` | Protected virtual | Nothing. Starts the host work, and sends each stop source to `stop.Request` |
 | `Dispose()` | Virtual | Disposes the provider |
-| `Compose(services, arguments, kernel, types)` | Fixed | See "What Compose does" |
-| `Configure(services, types)` | Virtual | Nothing. The custom root services, last |
-| `ModuleProvider` | `init` property | `ScannedModules`: `AppTypes` finds the modules. A test gives a list |
+
+The builder and the app call the protected members through internal forwarders of `AppHost`. Thus an override in each assembly is `protected override`.
 
 - A host reads the arguments in `Arguments(args)`. The base host reads only `--Key=Value` and `--Key Value`, and it ignores other arguments, for example `-batchmode`, `-logFile path` or a path. So the raw arguments of a Unity player do not stop the start. `ConsoleHost` overrides it: it gives only the arguments from the first option to the base, so the words that select the request are not values.
-- `ConsoleHost.Build` calls the base `Build`, then selects the request from the words before the first option. `ConsoleHost.Start` starts the request and listens for Ctrl+C and SIGTERM.
-- `WebHost.Build` gives `Args` to `WebApplication.CreateBuilder`, and ASP.NET Core reads them. It also gives `Arguments(Args)` to `Compose`, so `HostArguments` has the same values on each host. ASP.NET Core registers its own `IConfiguration` (`appsettings.json`, environment, `args`), and a web module can use it. It builds the `WebApplication` and maps the operations and the views. `WebHost.Start` calls `StartAsync`, connects `ApplicationStopping` to `AppStop`, and listens for Ctrl+C and SIGTERM. `WebHost.Dispose` calls `StopAsync`.
+- `ConsoleHost.BuildProvider` calls the base, then selects the request from the words before the first option, because it needs the converter. `ConsoleHost.Start` starts the request and listens for Ctrl+C and SIGTERM.
+- `WebHost.CreateServices` gives `Args` to `WebApplication.CreateBuilder`, and ASP.NET Core reads them. The builder gives `Arguments(Args)` to the `Composer`, so `HostArguments` has the same values on each host. ASP.NET Core registers its own `IConfiguration` (`appsettings.json`, environment, `args`), and a web module can use it. `WebHost.Configure` adds the Razor services if the app has a views root. `WebHost.BuildProvider` builds the `WebApplication` and maps the operations and the views. `WebHost.Start` calls `StartAsync`, connects `ApplicationStopping` to `AppStop`, and listens for Ctrl+C and SIGTERM. `WebHost.Dispose` calls `StopAsync`.
 - `WebHost` turns off the native console lifetime, so only the stop path of the app reacts to Ctrl+C.
 - `AppHost` does no OS work, so a Unity app does not listen for Ctrl+C.
 - Each platform host has a public constructor with no parameters and one with the arguments.
 
 ## LocalHost: local method calls
 
-`LocalHost` is the transport of local method calls. The caller runs the app on the host, then sends requests to the host. `Run` returns when the host is ready to send.
+`LocalHost` is the transport of local method calls. The caller runs the app on the host, then sends requests to the host. `Run()` returns when the host is ready to send.
 
 ```csharp
 public class ToolApp : App<VsaKernel>;
 
 var host = new LocalHost();
-var running = new ToolApp().Run(host);
+var app = AppBuilder<ToolApp>.WithHost(host).Run();
 Result<PingResponse> typed = host.Send(new PingRequest("Ann"));
 IMessageResult untyped = host.Send((object)new PingRequest("Ann"));
-await running.DisposeAsync();
+await app.DisposeAsync();
 ```
 
 | Member | Project | Gives |
@@ -179,19 +200,19 @@ await running.DisposeAsync();
 | `Send(IRequest<T>)`, `SendAsync(IRequest<T>, ct)` | Umpire.Vsa.Composition (`LocalRequests`) | `Result<T>` |
 
 - Each `Send` is an extension method on `LocalHost`. Another host has no `Send`: the compiler refuses the call.
-- The caller keeps the host that it gave to `Run`. The app keeps no public host member.
+- The caller keeps the host that it gave to `WithHost`. The app keeps no public host member.
 - Two requests with one operation name do not stop the start: only an operation with that name gives the error `operation.ambiguous`. A handler of an abstract request accepts each derived request, but an operation cannot name the abstract request.
 - `LocalHost.Start` keeps the operation converter of the services. `Send` checks that the converter accepts the type of the message (a host exposes only requests), and it publishes the message on the bus of a new service scope. The core reads only `Operation` and the converter, so it knows no VSA type.
 - A message with no operation gives `InvalidOperationException`: "<host> does not expose <type>. A host exposes only requests". A command has no operation, because a host does not expose commands.
-- A `Send` before `Run` or after the stop gives `InvalidOperationException`: "<host> does not run. Give it to App.Run before Send."
+- A `Send` before `Run()` or after the stop gives `InvalidOperationException`: "<host> does not run. Run the app with this host before Send."
 - The typed `Send` is more specific than `Send(object)`, so the compiler selects it for a request when the file imports `Umpire.Vsa.Composition`. To read the value of `IMessageResult`, cast `Value` to the response type when `Error` is `null`.
 - The synchronous `Send` waits for the task. The default runner (`InlineRunner`) completes the task on the thread of the caller. If a handler waits for the `SynchronizationContext` of the caller, use `SendAsync`.
-- The app class names no host, so each entry gives its own host to the same app class: `new ToolApp().Run(new LocalHost())` in a test, `new ToolApp().Run(new ConsoleHost(args))` in `Program.cs`. The rule engine refuses only an app class with an open kernel argument (`AppClass.KernelsOf`).
+- The app class names no host, so each entry gives its own host to the same app class: `AppBuilder<ToolApp>.WithHost(new LocalHost()).Run()` in a test, `AppBuilder<ToolApp>.WithHost(new ConsoleHost(args)).Run()` in `Program.cs`. The rule engine refuses only an app class with an open kernel argument (`AppClass.KernelsOf`).
 
-## What Compose does
+## What the Composer does
 
 ```
-AppHost.Compose(services, arguments, kernel, types)        fixed order
+Composer.Compose(services)                                fixed order
 ├─ new Core(arguments).Install(services, types)            Umpire.Kernels
 │  ├─ HostArguments                                         keep one that exists, else the given one
 │  ├─ AppTypes, AppStop                                     singletons
@@ -201,18 +222,18 @@ AppHost.Compose(services, arguments, kernel, types)        fixed order
 │  ├─ AddEventHandlers, AddCommandHandlers
 │  ├─ AddPresenters
 │  └─ AddRequestConverter                                   the one operation converter, for the request handlers
-├─ settings = new ModuleSettings(Settings(types))           the providers of the host
+├─ settings = new ModuleSettings(providers)                 the providers of WithSettings
 ├─ module.Install(services, settings)                       each module, in Order, then by name
 │  ├─ Module                                                Configure(services)
 │  └─ Module<TSettings>, Plugin<TSettings>                  get the settings, then Configure(services, settings)
 ├─ CloseOpenDescriptors(services, types)                   closed descriptors for each open one (see "Open generics")
-├─ host.Configure(services, types)                         the custom root services
+├─ each step, in order: the host step (host.Configure), then each WithServices and WithStep
 └─ DefaultLogging                                          if no logger exists: NullLoggerFactory, ILogger<> -> Logger<>
 ```
 
-The order is inside `Compose`, so a host cannot change it. A module replaces a default with `services.Replace<TService, TImplementation>()` (Umpire.Kernels). A pack variant kernel derives from `VsaKernel`, overrides the protected `Configure` and calls `base.Configure` first. An app that owns its container calls `Compose` with its own services, arguments, kernel and `AppTypes`.
+The order is inside the `Composer`, so a host or a step cannot change it. A step comes after the modules, so a `Replace` in a step wins. An open generic that a step registers does not close. A module replaces a default with `services.Replace<TService, TImplementation>()` (Umpire.Kernels). A pack variant kernel derives from `VsaKernel`, overrides the protected `Configure` and calls `base.Configure` first. An app that owns its container calls `new Composer(kernel, types, arguments, settings).Then(steps).Compose(services)` with its own services. A caller of Composer runs the start check of the bus itself.
 
-The core uses only `Microsoft.Extensions.Logging.Abstractions` for logs. It adds the null logger last, with `TryAdd`, so a logger of a module, of the host `Configure` or of ASP.NET Core wins. If an app adds a logger after `Compose`, it must replace `ILoggerFactory`. The core does not call `AddLogging`, so it registers no `IOptions<>`. If a service registers an `ILoggerProvider` and no service registers an `ILoggerFactory`, `Compose` stops with an error, because the null logger ignores each provider.
+The core uses only `Microsoft.Extensions.Logging.Abstractions` for logs. It adds the null logger last, with `TryAdd`, so a logger of a module, of a step, of the host `Configure` or of ASP.NET Core wins. If an app adds a logger after the composition, it must replace `ILoggerFactory`. The core does not call `AddLogging`, so it registers no `IOptions<>`. If a service registers an `ILoggerProvider` and no service registers an `ILoggerFactory`, the composition stops with an error, because the null logger ignores each provider.
 
 ## Definitions and transports
 
@@ -272,14 +293,14 @@ A request declares `Group`, `Name` and `Effect` as public static properties, by 
 - Each source finds nothing where it does not apply, so the scan has no Unity case.
 - If an assembly has types that do not load, the scan keeps the types that load (`ReflectionTypeLoadException`).
 - The scan skips each assembly that references `nunit.framework`: a test assembly is not part of the app.
-- To select other modules, give a module provider in `AppHost.ModuleProvider` (`IModuleProvider`). The default is `ScannedModules` (the scan). `FixedModules(params Module[])` is a list by hand. It refuses a module type or a module name that it has two times. A custom provider calls `scan.In(assemblies)` to scan only some assemblies, for example a host that runs several apps in one process. `scan.In` does not skip an assembly that references `nunit.framework`: the provider selects its assemblies itself.
+- To select other modules, give a module provider to `WithModules` (`IModuleProvider`). The default is `ScannedModules` (the scan). `FixedModules(params Module[])` is a list by hand. It refuses a module type or a module name that it has two times. A custom provider calls `scan.In(assemblies)` to scan only some assemblies, for example a host that runs several apps in one process. `scan.In` does not skip an assembly that references `nunit.framework`: the provider selects its assemblies itself.
 - A provider gets only the module scan (`ModuleScan`), not the `AppTypes` instance. Reason: the type scans of `AppTypes` read the assemblies of the modules, so a provider that read them would ask for its own modules again.
-- `Build` makes one `AppTypes` instance: `new AppTypes(ModuleProvider, app.GetType().Assembly)`. The instance keeps the types of each assembly and the assemblies that reference each assembly, so it reads each assembly one time. The assemblies of the modules and the assembly of the app class are the scope of each other type scan (handlers, presenters, views, `[AutoRegister]`), so `Registered()` and `ConcreteTypesOf` read the same assemblies. The architecture check says where a type can be. A host can override `TypesOf(app)` to give another scope, for example a test host that scans only its modules. A new `Run` with a new host makes a new instance, so it also finds the assemblies that loaded later.
+- `Run()` makes one `AppTypes` instance: `new AppTypes(provider, app.GetType().Assembly)`. The instance keeps the types of each assembly and the assemblies that reference each assembly, so it reads each assembly one time. The assemblies of the modules and the assembly of the app class are the scope of each other type scan (handlers, presenters, views, `[AutoRegister]`), so `Registered()` and `ConcreteTypesOf` read the same assemblies. The architecture check says where a type can be. An app that composes with the `Composer` gives its own `AppTypes`, for example a test that scans only its modules. A new chain makes a new instance, so it also finds the assemblies that loaded later.
 - `LoadedTypes.Of(assembly)` (Umpire.Kernels, namespace `Umpire.Utility`) is the one load-safe read of the types of an assembly. The kernel, the unit test base and the rule engine use it.
 
 | Member | Gives |
 |---|---|
-| `new AppTypes(provider, appAssembly)` | The one constructor. With no provider, it uses `ScannedModules`. `AppHost` gives the assembly of the app class (the root project) |
+| `new AppTypes(provider, appAssembly)` | The one constructor. With no provider, it uses `ScannedModules`. `AppBuilder<TApp>` gives the assembly of the app class (the root project) |
 | `Modules` | The modules of the provider, in order |
 | `IModuleProvider.Modules(scan)` | The modules of the app. `ScannedModules` gives `scan.All()`, `FixedModules` gives its list |
 | `ModuleScan.All()`, `ModuleScan.In(assemblies)` | One module for each module class of the scan, or of the given assemblies |
@@ -354,7 +375,7 @@ The type arguments of an open class are the marked types that meet each constrai
 The container never closes a generic type itself. `CloseOpenDescriptors` replaces each open descriptor with closed descriptors before the build. Reason: Microsoft DI copies the type arguments by position, so it cannot close a nested shape such as `Entry<T> : IEntry<Put<T>>`. IL2CPP and NativeAOT also refuse a struct type argument that has no code at build time.
 
 ```text
-AppHost.Compose
+Composer.Compose
 └─ CloseOpenDescriptors(services, types)
    ├─ open descriptors       each module descriptor with an open ServiceType and ImplementationType
    ├─ 1. [AutoClose] types   each fit closes the implementation; each matching service is added
@@ -473,7 +494,7 @@ If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteract
 
 ```
 framework/Kernel/                      Umpire.Kernels
-  App/                                 App, App<TKernel>, AppInstance, IAppEntry<TKernel>, IApp, AppStop
+  App/                                 App, App<TKernel>, AppBuilder<TApp>, Composer, ICompositionStep, IAppEntry<TKernel>, IApp, AppStop
   Definition/                          Umpire.Kernels.Definition: Architecture<TKernel>, PackArchitecture, the records Core, Module, Pack
   Kernels/                             Kernel, the core step (AutoRegistration), OpenDescriptors
   Operations/                          Operation, IOperationConverter, OperationSends
@@ -564,7 +585,7 @@ A factory resolves its service on each `Create`, from the scope that resolved th
 ## Module settings
 
 ```text
-module.Install(services, settings)                 public, from AppHost.Compose
+module.Install(services, settings)                 public, from Composer.Compose
 └─ settings.Use<TSettings>(services, this, Validate)
    ├─ providers[0].Get<TSettings>(module) → null
    ├─ providers[1].Get<TSettings>(module) → TSettings   the first answer wins
@@ -574,7 +595,7 @@ module.Install(services, settings)                 public, from AppHost.Compose
 → Configure(services, settings)
 ```
 
-The host gives the providers in `AppHost.Settings(types)`. The default is `[new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory))]`: the table with the module name in the `.umpireconfig` file of the output folder, for example `[Notebook]`. `In` reads only that folder, not the folders above it. The name of a module is the last part of its namespace. The build files of the package `Umpire` copy `.umpireconfig` to the output folder. With no file or no base folder, `In` gives `UmpireConfig.Empty`, and the next provider answers. The table name and the property names match with no case. A value of the wrong type stops the start with the table name, the file, the key and the expected type. A host adds a provider in front: `[new MyProvider(), .. base.Settings(types)]`. `ModuleSettings.Get<TSettings>(module)` reads the settings with no registration.
+The entry gives the providers with `WithSettings(providers)`. With no call, or with no providers, the default is `[new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory))]`: the table with the module name in the `.umpireconfig` file of the output folder, for example `[Notebook]`. `In` reads only that folder, not the folders above it. The name of a module is the last part of its namespace. The build files of the package `Umpire` copy `.umpireconfig` to the output folder. With no file or no base folder, `In` gives `UmpireConfig.Empty`, and the next provider answers. The table name and the property names match with no case. A value of the wrong type stops the start with the table name, the file, the key and the expected type. To add a provider in front, give the default again: `WithSettings(new MyProvider(), new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory)))`. An app with no settings gives `WithSettings(new NoSettings())`: each module gets `new TSettings()`, for example the tool and the analyzer entry of the engine. `ModuleSettings.Get<TSettings>(module)` reads the settings with no registration.
 
 ```toml
 [Notebook]
@@ -590,7 +611,7 @@ Modes = { easy = 1, hard = 5 }
 | Service | `WebHost` | `ConsoleHost` | `AppHost` |
 |---|---|---|---|
 | `IBus` | In process, the context of the circuit in a view scope | In process | In process |
-| `ILogger<T>` | Yes, ASP.NET Core providers | Yes, the null logger | Yes, the null logger. A host adds a logger in `Configure` |
+| `ILogger<T>` | Yes, ASP.NET Core providers | Yes, the null logger | Yes, the null logger. A host adds a logger in `Configure`, or an entry in `WithServices` |
 | `HostArguments` | `args` (`--key value`, `--Section:Key=Value`) | `args` from the first option (`--key value`) | `args` (`--key value`, `--Section:Key=Value`) |
 | `IConfiguration` | `appsettings.json`, environment, `args` (ASP.NET Core) | None | None |
 | `IHostedService` start | Yes, inside `WebApplication` | No | No |
@@ -599,7 +620,7 @@ Modes = { easy = 1, hard = 5 }
 
 `Umpire.Kernels`, `Umpire.Vsa.Composition`, `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` and all definition layers are portable layers (`UmpirePortableLayer`): they build for `netstandard2.0` only (one build, #301). The transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core, and they build for `net9.0` only: Umpire.Hosts.Web calls `MapStaticAssets` (ASP.NET Core 9), and Umpire.Vsa.Views is in the same bundle, `Umpire.Web`. Each package targets the lowest framework that its code needs: see "Runtime targets" in `docs/requirements.md`. The limits of the `netstandard2.0` hosts (for example Unity) and their tests are in `docs/unity.md`.
 
-A host package (for example vsa-unity) gives its own host, which derives `AppHost` and overrides `Configure`, for example to add an `ILoggerFactory` of its platform. Its launcher calls `app.Run(new GameHost(args))` and keeps the `AppInstance`, then calls `instance.Stop()`. `Run` keeps the `SynchronizationContext` of its caller (the Unity main thread), so `AppStop.Request` from any thread stops the app on that thread:
+A host package (for example vsa-unity) gives its own host, which derives `AppHost` and overrides `Configure`, for example to add an `ILoggerFactory` of its platform. Its launcher runs the chain and keeps the app, then calls `app.Stop()`. `Run()` keeps the `SynchronizationContext` of its caller (the Unity main thread), so `AppStop.Request` from any thread stops the app on that thread:
 
 ```csharp
 public sealed class GameHost(string[] args) : AppHost(args) {
@@ -607,13 +628,16 @@ public sealed class GameHost(string[] args) : AppHost(args) {
         services.AddSingleton<ILoggerFactory>(new GameLoggerFactory());
     }
 }
+
+app = AppBuilder<GameApp>.WithHost(new GameHost([])).Run();
 ```
 
-An app that owns its container calls `Compose` and builds the container itself:
+An app that owns its container composes the services with the `Composer` and builds the container itself:
 
 ```csharp
-var host = new GameHost([]);
-host.Compose(collection, HostArguments.Read(args), new VsaKernel(), new AppTypes(appAssembly: typeof(GameApp).Assembly));
+var types = new AppTypes(appAssembly: typeof(GameApp).Assembly);
+var settings = new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory));
+new Composer(new VsaKernel(), types, HostArguments.Read(args), [settings]).Then(new GameObjectsStep()).Compose(collection);
 ```
 
 A bridge to another container (fallback or side by side) gets the provider in the host: `Start(services, stop)` of a custom host. The app class can also read its `protected internal` property `Services`. Other code uses a transport, for example `host.Send(request)` of `LocalHost`.
@@ -623,7 +647,9 @@ A bridge to another container (fallback or side by side) gets the provider in th
 - No VSA container interface. Reason: `IServiceCollection` and `IServiceProvider` are already container-neutral, and most containers read them.
 - No kernel scan. Reason: the pack names its kernel, so a kernel of another architecture in the bin folder does nothing.
 - No `IHost` in Umpire.Kernels. Reason: only the web platform needs it, and Unity must not vendor the Hosting DLLs.
-- No install point on `App`. Reason: the app class is the lifecycle. The custom host `Configure` is the central root install.
+- No install point on `App`. Reason: the app class is the lifecycle. The builder links (`WithServices`, `WithStep`) are the root install.
+- No second terminal method on `AppBuilder<TApp>` (`Build`, `RunAsync`). Reason: one chain has one end, and `await app` gives the exit code.
+- No restart of an app object. Reason: a new chain gives a clean composition and no run generations.
 - No operation for a command. Reason: a command is the message between features. A request is the message from outside.
 - No VContainer bridge in the framework. Reason: only a Unity app with VContainer needs it, so the app keeps it. Use the router, not a copy of the registrations.
 - No Unity code in this repository (`UnityHost`, `UnityLogProvider`, a view base). Reason: it needs `UnityEngine`. The UPM package (repo `vsa-unity`) keeps it.

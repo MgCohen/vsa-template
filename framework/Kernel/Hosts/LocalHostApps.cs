@@ -13,5 +13,5 @@ public static class LocalHostApps {
         host.SendOperationAsync(operation, ct);
 
     internal static InvalidOperationException NotRunning(string name) =>
-        new($"{name} does not run. Give it to App.Run before Send.");
+        new($"{name} does not run. Run the app with this host before Send.");
 }

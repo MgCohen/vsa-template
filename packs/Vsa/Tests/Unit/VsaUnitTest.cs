@@ -19,7 +19,6 @@ public abstract class VsaUnitTest {
     ServiceCollection? services;
     UnitTestApp<VsaKernel>? app;
     UnitTestHost? host;
-    AppInstance? running;
 
     protected IServiceCollection Services => services ?? throw new InvalidOperationException("The services exist only in a test.");
 
@@ -42,10 +41,9 @@ public abstract class VsaUnitTest {
 
     [TearDown]
     public void DisposeServices() {
-        var stopping = running;
+        var stopping = app;
         app = null;
         host = null;
-        running = null;
         stopping?.Stop();
     }
 
@@ -85,9 +83,8 @@ public abstract class VsaUnitTest {
         }
         var all = services ?? throw new InvalidOperationException("The services exist only in a test.");
         all.MakeReadOnly();
-        var started = new UnitTestApp<VsaKernel>();
-        var testHost = new UnitTestHost { TestServices = all, ModuleProvider = Modules };
-        running = started.Run(testHost);
+        var testHost = new UnitTestHost { TestServices = all };
+        var started = AppBuilder<UnitTestApp<VsaKernel>>.WithHost(testHost).WithModules(Modules).Run();
         host = testHost;
         return app = started;
     }

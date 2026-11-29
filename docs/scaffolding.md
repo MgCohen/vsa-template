@@ -39,7 +39,7 @@ Rules for all commands:
 
 ## The tool is an app
 
-The tool is a VSA app with a console host, in `tooling/`. `App/Program.cs` is only `return await new UmpireTool().Run(new ToolHost(args));`. The build checks `tooling/` as a block (`UmpireBlock`), with the definition `tooling/Definition/` (`ToolArchitecture`). The assembly name and the package id are `Umpire.Cli`.
+The tool is a VSA app with a console host, in `tooling/`. `App/Program.cs` is the chain `AppBuilder<UmpireTool>.WithHost(new ToolHost(args)).WithModules(ToolModules.All()).WithSettings(new NoSettings()).Run()`: the tool gives its fixed modules and has no module settings. The build checks `tooling/` as a block (`UmpireBlock`), with the definition `tooling/Definition/` (`ToolArchitecture`). The assembly name and the package id are `Umpire.Cli`.
 
 | Part | Type | Job |
 |---|---|---|

@@ -29,15 +29,15 @@ The reasons for the limits:
 
 | Unity replaces | Extension point | Doc |
 |---|---|---|
-| The type source of the modules | `AppHost.ModuleProvider` (`IModuleProvider`, `FixedModules`, `ModuleScan.In`), `new AppTypes(provider)` | `docs/composition.md` |
+| The type source of the modules | `WithModules(provider)` of the builder (`IModuleProvider`, `FixedModules`, `ModuleScan.In`), `new AppTypes(provider)` | `docs/composition.md` |
 | The host | `UnityHost : AppHost` with `Configure`. The shell gives it to `App<VsaKernel>.Run` | `docs/composition.md` |
-| The lifecycle | The shell calls `app.Run(new UnityHost(args))`, keeps the `AppInstance` and calls `instance.Stop()`. It owns the frame loop | `docs/composition.md` |
+| The lifecycle | The shell calls `AppBuilder<GameApp>.WithHost(new UnityHost(args)).Run()`, keeps the app and calls `app.Stop()`. It owns the frame loop | `docs/composition.md` |
 | The host arguments | The base host reads only `--Key=Value` and `--Key value` of `args` into `HostArguments`, and it ignores other arguments (for example `-batchmode` or the player path). `UnityHost.Arguments(args)` can give other values | `docs/composition.md` |
-| The container | `host.Compose(services, arguments, kernel, types)`, or a bridge in `UnityHost.Start(services, stop)` | `docs/composition.md` |
+| The container | `new Composer(kernel, types, arguments, settings).Compose(services)`, or a bridge in `UnityHost.Start(services, stop)` | `docs/composition.md` |
 | The presenter scopes | The shell or the page makes a scope and keeps it; vsa-unity sets its `ScopeContext` to the main thread | `docs/presenter-events.md` |
 | Objects that the container cannot make | `IFactory<T>`, `services.AddFactory` | `docs/composition.md` |
 | The logger | An `ILoggerFactory` in `UnityHost.Configure`. The default is the null logger of `Microsoft.Extensions.Logging.Abstractions` | `docs/composition.md` |
-| The module settings | `UnityHost.Settings(types)`: a provider in front of the default, for example one with no reflection | `docs/composition.md` |
+| The module settings | `WithSettings(providers)` of the builder: a provider in front of the default, for example one with no reflection | `docs/composition.md` |
 | The source folders | `UmpireExcludedFolders`, `umpire.check.folder_aliases`, `config.FolderAliases`. `Assets/<App>/` binds as the block root | `docs/architecture-engine.md` |
 
 ## Vendored DLLs
@@ -92,7 +92,7 @@ The portable projects target `netstandard2.0`, and not `netstandard2.1`, because
 
 - The archive holds each DLL of the runtime, also a DLL that Unity ships. vsa-unity does not copy a DLL that Unity ships: a second copy is a compile error. The manifest gives the version of each DLL.
 - `netstandard2.0` does not have `IsExternalInit`. The layers compile `tools/bundle/Umpire/build/Polyfills~/` for that target (the name ends with `~`, so the engine does not count the file as a source of the block). The polyfill is internal, so each Unity assembly with a record has its own copy. The package `Umpire` also gives the polyfill to each `netstandard2.0` and `netstandard2.1` project of an app. A project with its own `IsExternalInit` sets `UmpireIsExternalInitPolyfill` to `false`.
-- `AppTypes` finds the modules in the loaded assemblies, so a Unity app gives no modules. The Unity shell calls `app.Run(host)` and `instance.Stop()`, and an app with its own container calls `host.Compose` (`docs/composition.md`).
+- `AppTypes` finds the modules in the loaded assemblies, so a Unity app gives no modules. The Unity shell runs the builder chain and calls `app.Stop()`, and an app with its own container calls the `Composer` (`docs/composition.md`).
 
 The Umpire DLLs reference only these `Microsoft.Extensions` DLLs:
 

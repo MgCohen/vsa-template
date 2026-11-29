@@ -10,13 +10,12 @@ public sealed class ToolHost : ConsoleHost {
     ToolCommands commands = ToolCommands.Of([]);
 
     public ToolHost(string[] args) : base(args) {
-        ModuleProvider = ToolModules.All();
     }
 
-    public override IServiceProvider Build(App app) {
+    protected override IServiceCollection CreateServices() {
         line = Args;
         Args = [];
-        return base.Build(app);
+        return base.CreateServices();
     }
 
     protected override void Configure(IServiceCollection services, AppTypes types) {
@@ -29,6 +28,4 @@ public sealed class ToolHost : ConsoleHost {
         commands.OperationOf(line);
 
     protected override bool CancelsOnSignal(Operation operation) => commands.CancelsOnSignal(line);
-
-    protected override IReadOnlyList<ISettingsProvider> Settings(AppTypes types) => [];
 }

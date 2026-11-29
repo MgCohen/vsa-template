@@ -9,10 +9,10 @@ using Assembly = System.Reflection.Assembly;
 
 public sealed class ModuleProviderTests {
     [Test]
-    public void TheDefaultProviderOfAHostIsTheScan() {
-        using var host = new AppHost();
+    public void TheDefaultProviderOfTheBuilderIsTheScanSoTheBadFixtureRootStopsIt() {
+        var error = Assert.Throws<InvalidOperationException>(() => AppBuilder<ProbeApp>.WithHost(new AppHost()).Run());
 
-        Assert.That(host.ModuleProvider, Is.TypeOf<ScannedModules>());
+        Assert.That(error.Message, Does.StartWith("Module Twin has 2 Module classes"));
     }
 
     [Test]
@@ -70,13 +70,16 @@ public sealed class ModuleProviderTests {
     }
 
     [Test]
-    public void BuildComposesTheModulesOfTheProviderOfTheHost() {
-        using var host = new AppHost { ModuleProvider = new OneAssembly(typeof(ShelfModule).Assembly) };
+    public void RunComposesTheModulesOfTheProviderOfWithModules() {
+        var app = AppBuilder<ProbeApp>
+            .WithHost(new AppHost())
+            .WithModules(new OneAssembly(typeof(ShelfModule).Assembly))
+            .Run();
 
-        var services = host.Build(new ProbeApp());
+        var modules = app.Services!.GetRequiredService<AppTypes>().Modules.Select(module => module.Name).ToList();
+        app.Stop();
 
-        Assert.That(services.GetRequiredService<AppTypes>().Modules.Select(module => module.Name),
-            Is.EqualTo(new[] { "Shelf" }));
+        Assert.That(modules, Is.EqualTo(new[] { "Shelf" }));
     }
 
     sealed class OneAssembly(Assembly assembly) : IModuleProvider {
