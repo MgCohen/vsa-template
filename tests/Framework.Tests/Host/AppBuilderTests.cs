@@ -148,6 +148,15 @@ public sealed class AppBuilderTests {
     }
 
     [Test]
+    public void The_arguments_come_from_the_host_after_it_creates_its_services() {
+        var host = new ArgsHost();
+
+        Builder<PrivateApp>(host).Run().Stop();
+
+        Assert.That(host.Mode, Is.EqualTo("new"));
+    }
+
+    [Test]
     public void The_extension_points_refuse_null() {
         var builder = Builder<PrivateApp>(new AppHost());
 
@@ -179,6 +188,21 @@ public sealed class AppBuilderTests {
 
         protected override void Configure(IServiceCollection services, AppTypes types) =>
             services.AddSingleton(new Step("host"));
+    }
+
+    sealed class ArgsHost : AppHost {
+        public ArgsHost() : base(["--mode", "old"]) {
+        }
+
+        public string? Mode { get; private set; }
+
+        protected override IServiceCollection CreateServices() {
+            Args = ["--mode", "new"];
+            return base.CreateServices();
+        }
+
+        protected override void Start(IServiceProvider services, AppStop stop) =>
+            Mode = services.GetRequiredService<HostArguments>()["mode"];
     }
 
     sealed class PrivateApp : App<VsaKernel> {
