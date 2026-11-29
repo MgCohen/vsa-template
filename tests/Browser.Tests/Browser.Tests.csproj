@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests that drive a real browser (Playwright, Chromium) on tests/Fixtures/Notes, which runs as a real web server.
+       The reference to Notes only builds it first: the tests run its own output folder in a new process. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
+    <ProjectReference Include="$(RepoRoot)tests/Fixtures/Notes/Notes.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

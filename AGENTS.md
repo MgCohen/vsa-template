@@ -130,6 +130,7 @@ If more than one agent works in this repository (for example in worktrees), obey
 | `tests/Architecture.Tests/` | Tests of the rule engine core and the check model on DLL facts, on the fixture apps in `tests/Fixtures/Architecture/` |
 | `tests/Composition.Tests/` | Tests of `Compose`, the layer registrations and the console host, with no ASP.NET Core |
 | `tests/Engine.Tests/`    | Tests of the rule engine app, in the test process, on `tests/Fixtures/Notes`. `Model/`: the tests of the check model. `Model/Parity/` compiles fixtures with the analyzer and compares the compile facts with the DLL facts |
+| `tests/Browser.Tests/`   | Tests that drive a real browser (Playwright, Chromium) on `tests/Fixtures/Notes` as a real web server (`NotesServer`, `NotesBrowser`). `[Category("Browser")]`. The browser install is in `docs/testing.md` |
 | `tests/Release.Tests/`   | Tests of the release archive, on the local feed                          |
 | `tests/Rules.Tests/`     | Tests of the code check through the analyzer entry (Roslyn analyzer test library) and of the formatting rules in a real build |
 | `tests/Fixtures/`        | Small modules and apps that tests use. They are not in `Umpire.slnx`, except Notes |
