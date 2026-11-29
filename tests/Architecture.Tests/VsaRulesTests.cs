@@ -27,7 +27,7 @@ public sealed class VsaRulesTests {
         Assert.That(owners, Is.EqualTo(new[] { part }));
     }
 
-    [TestCase(typeof(Umpire.Vsa.Contracts.Requests.IRequest))]
+    [TestCase(typeof(Umpire.Vsa.Contracts.Requests.IRequest<>))]
     [TestCase(typeof(Umpire.Vsa.Contracts.Requests.IResponse))]
     public void The_request_bases_bind_to_the_request_contracts(Type requestBase) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(requestBase)).Select(p => p.Name).Distinct();
@@ -39,7 +39,6 @@ public sealed class VsaRulesTests {
     [TestCase("Domain", "Infrastructure", Permission.Deny)]
     [TestCase("Handlers.Commands", "Contracts.Events", Permission.Deny)]
     [TestCase("Handlers.Requests", "Domain", Permission.Deny)]
-    [TestCase("Presenters", "Contracts.Events.Publishing", Permission.Deny)]
     [TestCase("Views", "Handlers.Commands", Permission.Deny)]
     public void A_kernel_layer_uses_only_the_layers_of_its_project_references(string from, string to, Permission expected) {
         Assert.That(MayUse(Place("Kernel", from), Place("Kernel", to)).Permission, Is.EqualTo(expected));
@@ -127,7 +126,7 @@ public sealed class VsaRulesTests {
         Assert.That(kind.IsAssignableTo(typeof(Layer)), Is.False);
     }
 
-    [TestCase("/_/packs/Vsa/Kernel/Contracts/Requests/IRequestSender.cs", "Contracts.Requests", "Kernel")]
+    [TestCase("/_/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs", "Contracts.Requests", "Kernel")]
     [TestCase("/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandler.cs", "Handlers.Commands", "Kernel")]
     [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
@@ -156,8 +155,8 @@ public sealed class VsaRulesTests {
     [Test]
     public void A_domain_use_of_a_request_sender_in_the_VSA_runtime_DLL_is_denied() {
         var block = Path.GetFullPath("Demo");
-        var sender = new TypeFacts("Umpire.Vsa.Contracts.Requests.IRequestSender", "IRequestSender", "Umpire.Vsa",
-            new Source("/_/packs/Vsa/Kernel/Contracts/Requests/IRequestSender.cs", 1), [], [], [], []);
+        var sender = new TypeFacts("Umpire.Vsa.Contracts.Requests.IResponse", "IResponse", "Umpire.Vsa",
+            new Source("/_/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs", 1), [], [], [], []);
         var order = AppType(block, "Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs") with { Mentions = [sender.FullName] };
 
         var bindings = Resolved.Place([order, sender], block);

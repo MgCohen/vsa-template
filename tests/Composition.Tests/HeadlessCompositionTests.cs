@@ -27,7 +27,7 @@ public sealed class HeadlessCompositionTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => app.Build());
 
-        Assert.That(error.Message, Does.StartWith("Command Echo.Slices.Echo.EchoCommand has two handlers:"));
+        Assert.That(error.Message, Does.StartWith("Echo.Slices.Echo.EchoCommand has two handlers:"));
     }
 
     [Test]
@@ -36,8 +36,8 @@ public sealed class HeadlessCompositionTests {
         await using var scope = host.Services.CreateAsyncScope();
         var id = Guid.NewGuid();
 
-        var response = await scope.ServiceProvider.GetRequiredService<IRequestSender>()
-            .SendAsync(new GetItemRequest(id, 2, false));
+        var response = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new GetItemRequest(id, 2, false));
 
         Assert.That(response.Value, Is.EqualTo(new GetItemResponse(id, 2, false)));
     }
@@ -46,9 +46,9 @@ public sealed class HeadlessCompositionTests {
     public async Task A_request_error_comes_back_in_the_result() {
         using var host = App(new AnswersModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var requests = scope.ServiceProvider.GetRequiredService<IRequestSender>();
+        var requests = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await requests.SendAsync(new AnswerRequest("answers.not_found"));
+        var result = await requests.Publish(new AnswerRequest("answers.not_found"));
 
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(result.Error, Is.EqualTo(new Error("answers.not_found", "The test error.")));
@@ -59,11 +59,12 @@ public sealed class HeadlessCompositionTests {
     public async Task A_request_with_no_handler_is_an_error() {
         using var host = App().Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var requests = scope.ServiceProvider.GetRequiredService<IRequestSender>();
+        var requests = scope.ServiceProvider.GetRequiredService<IBus>();
 
-        var error = Assert.ThrowsAsync<InvalidOperationException>(() => requests.SendAsync(new ListAllRequest()));
+        var result = await requests.Publish(new ListAllRequest());
 
-        Assert.That(error!.Message, Does.StartWith("Answers.Slices.ListAll.ListAllRequest has no handler"));
+        Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
+        Assert.That(result.Error?.Message, Does.StartWith("Answers.Slices.ListAll.ListAllRequest has no handler"));
     }
 
     static TestApp App(params Module[] modules) => new(modules);

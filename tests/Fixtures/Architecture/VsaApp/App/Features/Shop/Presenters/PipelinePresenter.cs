@@ -1,9 +1,9 @@
 namespace VsaApp.Features.Shop.Presenters;
 
+using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Presenters;
 
-sealed class PipelinePresenter(IRequestSender requests, Pipelines pipelines) : Presenter(requests) {
+sealed class PipelinePresenter(IBus bus, Pipelines pipelines) : Presenter(bus) {
     public bool IsSame(Pipelines other) => ReferenceEquals(other, pipelines);
 }

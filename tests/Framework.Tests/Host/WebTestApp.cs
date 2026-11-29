@@ -2,6 +2,7 @@ namespace Framework.Tests.Host;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
+using Umpire.Messages.Handlers;
 using Umpire.Vsa.Composition;
 
 sealed class WebTestApp : App {
@@ -20,6 +21,12 @@ sealed class WebTestApp : App {
     public WebRun Build(params string[] args) {
         var host = CreateHost(args);
         var services = host.Build(this);
+        try {
+            MessageStart.Check(services);
+        } catch {
+            host.Dispose();
+            throw;
+        }
         host.Start(services, services.GetRequiredService<AppStop>());
         return new WebRun(host, services);
     }

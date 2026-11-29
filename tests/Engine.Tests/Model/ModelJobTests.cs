@@ -105,8 +105,8 @@ public sealed class ModelJobTests {
     static async Task<ConsoleOutput> Run(string block, string state = "", ReportMode? mode = null) {
         using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var requests = scope.ServiceProvider.GetRequiredService<IRequestSender>();
+        var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
         var check = new CheckJobRequest(block, block, block, mode, Model: true, State: state);
-        return ConsoleReport.Of((await requests.SendAsync(check, default)).Value);
+        return ConsoleReport.Of((await requests.Publish(check, default)).Value);
     }
 }

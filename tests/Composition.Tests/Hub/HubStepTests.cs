@@ -17,7 +17,7 @@ public sealed class HubStepTests {
     public async Task A_hub_step_runs_before_and_after_a_command() {
         using var services = Services(added => added.AddHubStep<OuterStep>());
 
-        var result = await Commands(services).SendAsync(new Hit(2), default);
+        var result = await Commands(services).Publish(new Hit(2), default);
 
         Assert.That(result.Value, Is.EqualTo(2));
         Assert.That(Log(services), Is.EqualTo(new[] { "outer before Hit", "hit 2", "outer after ok" }));
@@ -27,7 +27,7 @@ public sealed class HubStepTests {
     public async Task Hub_steps_run_in_registration_order_and_their_after_parts_in_reverse() {
         using var services = Services(added => added.AddHubStep<OuterStep>().AddHubStep<InnerStep>());
 
-        await Commands(services).SendAsync(new Hit(1), default);
+        await Commands(services).Publish(new Hit(1), default);
 
         Assert.That(Log(services), Is.EqualTo(new[] {
             "outer before Hit", "inner before Hit", "hit 1", "inner after ok", "outer after ok",
@@ -38,7 +38,7 @@ public sealed class HubStepTests {
     public async Task A_hub_step_that_refuses_stops_the_message_and_the_earlier_steps_end() {
         using var services = Services(added => added.AddHubStep<OuterStep>().AddHubStep<RefuseStep>().AddHubStep<InnerStep>());
 
-        var result = await Commands(services).SendAsync(new Hit(3), default);
+        var result = await Commands(services).Publish(new Hit(3), default);
 
         Assert.That(result.Error?.Code, Is.EqualTo("hub.closed"));
         Assert.That(Log(services), Is.EqualTo(new[] { "outer before Hit", "refuse Hit", "outer after hub.closed" }));
@@ -48,7 +48,7 @@ public sealed class HubStepTests {
     public void The_after_part_runs_when_the_handler_throws() {
         using var services = Services(added => added.AddHubStep<OuterStep>());
 
-        Assert.ThrowsAsync<InvalidOperationException>(() => Commands(services).SendAsync(new Hit(Hit.Throws), default));
+        Assert.ThrowsAsync<InvalidOperationException>(() => Commands(services).Publish(new Hit(Hit.Throws), default));
 
         Assert.That(Log(services), Is.EqualTo(new[] { "outer before Hit", "hit -1", "outer after none" }));
     }
@@ -58,7 +58,7 @@ public sealed class HubStepTests {
         using var services = Services(added => added.AddHubStep<OuterStep>());
         using var scope = services.CreateScope();
 
-        await scope.ServiceProvider.GetRequiredService<IRequestSender>().SendAsync(new Score(), default);
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Score(), default);
 
         Assert.That(Log(services), Is.EqualTo(new[] {
             "outer before Score", "score", "outer before Hit", "hit 5", "outer after ok", "outer after ok",
@@ -70,13 +70,12 @@ public sealed class HubStepTests {
         var services = new ServiceCollection();
         services.AddSingleton(new AppTypes(new FixedModules()));
         services.AddSingleton<HubLog>();
-        services.AddEventHandlers();
         services.AddPipeline(new PipelineBuilder<Scored>().CallsTestHandlers().Handlers(typeof(ScoredHandler)));
         services.AddPipeline(new PipelineBuilder<IntegrationEvent>().CallsTestHandlers().Handlers(typeof(AuditHandler)));
         services.AddHubStep<OuterStep>();
         using var provider = services.BuildServiceProvider();
 
-        var result = await provider.GetRequiredService<IIntegrationEventPublisher>().PublishAsync(new Scored(), default);
+        var result = await provider.GetRequiredService<IBus>().Publish(new Scored(), default);
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(Log(provider), Is.EqualTo(new[] { "outer before Scored", "scored", "audit", "outer after ok" }));
@@ -86,10 +85,10 @@ public sealed class HubStepTests {
     public async Task The_hub_sends_a_message_by_its_type() {
         using var services = Services(added => added.AddHubStep<OuterStep>());
         using var scope = services.CreateScope();
-        var hub = scope.ServiceProvider.GetRequiredService<IMessageHub>();
+        var hub = scope.ServiceProvider.GetRequiredService<Bus>();
 
-        var command = await hub.SendAsync(new Hit(4));
-        var request = await hub.SendAsync(new Score());
+        var command = await hub.Publish(new Hit(4));
+        var request = await hub.Publish(new Score());
 
         Assert.That(command.Value, Is.EqualTo(4));
         Assert.That(request.Value, Is.EqualTo(new ScoreResponse(5)));
@@ -100,7 +99,7 @@ public sealed class HubStepTests {
         using var services = Services(_ => { });
         using var scope = services.CreateScope();
 
-        var result = await scope.ServiceProvider.GetRequiredService<IMessageHub>().SendAsync(new Hit(Hit.Rejected));
+        var result = await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(new Hit(Hit.Rejected));
 
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(result.Error?.Code, Is.EqualTo("hit.rejected"));
@@ -110,7 +109,7 @@ public sealed class HubStepTests {
     public void An_after_part_that_throws_does_not_stop_the_earlier_after_parts() {
         using var services = Services(added => added.AddHubStep<OuterStep>().AddHubStep<BrokenAfterStep>());
 
-        var error = Assert.ThrowsAsync<InvalidOperationException>(() => Commands(services).SendAsync(new Hit(1), default));
+        var error = Assert.ThrowsAsync<InvalidOperationException>(() => Commands(services).Publish(new Hit(1), default));
 
         Assert.That(error!.Message, Is.EqualTo("broken after"));
         Assert.That(Log(services), Is.EqualTo(new[] { "outer before Hit", "hit 1", "broken after", "outer after ok" }));
@@ -120,7 +119,7 @@ public sealed class HubStepTests {
     public void A_before_part_that_throws_ends_the_earlier_steps_and_the_message_does_not_run() {
         using var services = Services(added => added.AddHubStep<OuterStep>().AddHubStep<BrokenBeforeStep>());
 
-        var error = Assert.ThrowsAsync<InvalidOperationException>(() => Commands(services).SendAsync(new Hit(1), default));
+        var error = Assert.ThrowsAsync<InvalidOperationException>(() => Commands(services).Publish(new Hit(1), default));
 
         Assert.That(error!.Message, Is.EqualTo("broken before"));
         Assert.That(Log(services), Is.EqualTo(new[] { "outer before Hit", "broken before", "outer after none" }));
@@ -131,7 +130,7 @@ public sealed class HubStepTests {
         using var services = Services(added => added.AddHubStep<TokenStep>());
         using var source = new CancellationTokenSource();
 
-        await Commands(services).SendAsync(new Hit(1), source.Token);
+        await Commands(services).Publish(new Hit(1), source.Token);
 
         Assert.That(services.GetRequiredService<HubLog>().Tokens, Is.EqualTo(new[] { source.Token, source.Token }));
     }
@@ -140,7 +139,7 @@ public sealed class HubStepTests {
     public async Task A_lower_priority_runs_first() {
         using var services = Services(added => added.AddHubStep<OuterStep>().AddHubStep<InnerStep>(priority: -1));
 
-        await Commands(services).SendAsync(new Hit(1), default);
+        await Commands(services).Publish(new Hit(1), default);
 
         Assert.That(Log(services), Is.EqualTo(new[] {
             "inner before Hit", "outer before Hit", "hit 1", "outer after ok", "inner after ok",
@@ -156,12 +155,13 @@ public sealed class HubStepTests {
     }
 
     [Test]
-    public void The_hub_names_a_message_with_no_handler() {
+    public async Task A_message_with_no_value_and_no_handler_gives_unit() {
         using var services = Services(_ => { });
         using var scope = services.CreateScope();
 
-        Assert.That(() => scope.ServiceProvider.GetRequiredService<IMessageHub>().SendAsync(new Unknown()),
-            Throws.InvalidOperationException.With.Message.Contains("No pipeline has a handler for Unknown"));
+        var result = await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(new Unknown());
+
+        Assert.That(result.IsSuccess, Is.True);
     }
 
     [Test]
@@ -174,7 +174,7 @@ public sealed class HubStepTests {
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
-        var result = await scope.ServiceProvider.GetRequiredService<IMessageHub>().SendAsync(new Scored());
+        var result = await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(new Scored());
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(Log(provider), Is.EqualTo(new[] { "scored" }));
@@ -185,14 +185,14 @@ public sealed class HubStepTests {
         var types = new AppTypes(new FixedModules(), typeof(HubStepTests).Assembly);
         services.AddSingleton(types);
         services.AddSingleton<HubLog>();
-        services.AddCommandHandlers(types);
-        services.AddRequestHandlers(types);
+        services.AddCommandHandlers();
+        services.AddRequestHandlers();
         services.AddEventHandlers();
         hubSteps(services);
         return services.BuildServiceProvider();
     }
 
-    static ICommandSender Commands(IServiceProvider services) => services.GetRequiredService<ICommandSender>();
+    static IBus Commands(IServiceProvider services) => services.GetRequiredService<IBus>();
 
     static IReadOnlyList<string> Log(IServiceProvider services) => services.GetRequiredService<HubLog>().Lines;
 
@@ -213,7 +213,7 @@ public sealed class HubStepTests {
 
     public sealed record Scored : IntegrationEvent;
 
-    public sealed record Unknown : IMessage;
+    public sealed record Unknown : IMessage<Unit>;
 
     sealed class HitHandler(HubLog log) : CommandHandler<Hit, int> {
         public override Task<Result<int>> HandleAsync(IEnvelope<Hit> envelope) {
@@ -226,10 +226,10 @@ public sealed class HubStepTests {
         }
     }
 
-    sealed class ScoreHandler(HubLog log, ICommandSender commands) : RequestHandler<Score, ScoreResponse> {
+    sealed class ScoreHandler(HubLog log, IBus commands) : RequestHandler<Score, ScoreResponse> {
         public override async Task<Result<ScoreResponse>> HandleAsync(IEnvelope<Score> envelope) {
             log.Lines.Add("score");
-            var hit = await commands.SendAsync(new Hit(5), default);
+            var hit = await commands.Publish(new Hit(5), default);
             return new ScoreResponse(hit.Value);
         }
     }

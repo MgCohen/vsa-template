@@ -5,7 +5,7 @@ using Good.Slices.GetItem;
 using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using Umpire.Kernels;
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Testing.Unit;
 
 public sealed class UnitBaseTests : VsaUnitTest {
@@ -31,14 +31,14 @@ public sealed class UnitBaseTests : VsaUnitTest {
 
 public sealed class UnitBaseConfigureTests : VsaUnitTest {
     IClock clock = null!;
-    IIntegrationEventPublisher publisher = null!;
+    IBus bus = null!;
 
     protected override IModuleProvider Modules => new FixedModules(new GoodModule());
 
     protected override void Configure(IServiceCollection services) {
         clock = Mock<IClock>();
         clock.Now.Returns(42);
-        publisher = Mock<IIntegrationEventPublisher>();
+        bus = Mock<IBus>();
     }
 
     [Test]
@@ -52,7 +52,7 @@ public sealed class UnitBaseConfigureTests : VsaUnitTest {
 
     [Test]
     public void A_mock_replaces_a_default_fake() =>
-        Assert.That(Provider.GetRequiredService<IIntegrationEventPublisher>(), Is.SameAs(publisher));
+        Assert.That(Provider.GetRequiredService<IBus>(), Is.SameAs(bus));
 }
 
 public interface IClock {

@@ -347,16 +347,16 @@ public sealed class RunEngineTests {
         if (Directory.Exists(StateOf(output)) && keepStamp is false) {
             StampFile.Delete(StateOf(output));
         }
-        var requests = scope.ServiceProvider.GetRequiredService<IRequestSender>();
+        var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
         if (build) {
             var check = new CheckJobRequest(
                 project ?? declared, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
                 ProjectChecks: projectChecks);
-            return (await requests.SendAsync(check, default)).Value;
+            return (await requests.Publish(check, default)).Value;
         }
         var request = new BuildJobRequest(
             project ?? declared, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
             ProjectChecks: projectChecks);
-        return (await requests.SendAsync(request, default)).Value;
+        return (await requests.Publish(request, default)).Value;
     }
 }

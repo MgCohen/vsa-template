@@ -2,6 +2,7 @@ namespace Composition.Tests;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
+using Umpire.Messages.Handlers;
 using Umpire.Vsa.Composition;
 
 public class TestApp<THost>(params Module[] modules) : App where THost : AppHost, ITestHost, new() {
@@ -31,7 +32,14 @@ public class TestApp<THost>(params Module[] modules) : App where THost : AppHost
 
     public TestBuild Build(params string[] args) {
         var host = CreateHost(args);
-        return new TestBuild(host, host.Build(this));
+        var services = host.Build(this);
+        try {
+            MessageStart.Check(services);
+        } catch {
+            host.Dispose();
+            throw;
+        }
+        return new TestBuild(host, services);
     }
 
     public IServiceCollection Compose(IServiceCollection services, HostArguments? arguments = null) {

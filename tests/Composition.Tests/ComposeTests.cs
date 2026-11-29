@@ -14,6 +14,7 @@ using Umpire.Kernels;
 using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Contracts.Events;
 using Umpire.Vsa.Presenters;
+using Umpire.Messages.Contracts;
 
 public sealed class ComposeTests {
     [Test]
@@ -21,21 +22,20 @@ public sealed class ComposeTests {
         await using var provider = Compose(new CardsModule(), new ResourcesModule());
         await using var scope = provider.CreateAsyncScope();
 
-        var result = await scope.ServiceProvider.GetRequiredService<ICommandSender>()
-            .SendAsync(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default);
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new PayCostCommand(new Cost(ResourceKeys.Mana.Name, 3)), default);
 
         Assert.That(result.Value, Is.EqualTo(new PayCostResult(true, 7)));
     }
 
     [Test]
-    public async Task An_event_reaches_its_handler_and_a_live_presenter_with_no_host() {
+    public async Task An_event_reaches_its_handler_and_the_presenter_of_its_scope_with_no_host() {
         await using var provider = Compose(new SignalsModule());
         await using var scope = provider.CreateAsyncScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
         var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
 
-        await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>()
-            .PublishAsync(new Rang("door"), CancellationToken.None);
+        await scope.ServiceProvider.GetRequiredService<IBus>()
+            .Publish(new Rang("door"), CancellationToken.None);
 
         Assert.That(provider.GetRequiredService<RingLog>().Bells, Is.EqualTo(new[] { "door" }));
         Assert.That(presenter.Last, Is.EqualTo("door"));

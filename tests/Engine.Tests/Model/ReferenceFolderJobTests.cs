@@ -73,9 +73,9 @@ public sealed class ReferenceFolderJobTests {
     static async Task<JobReport> Run(Copied copy) {
         using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var requests = scope.ServiceProvider.GetRequiredService<IRequestSender>();
+        var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
         var request = new BuildJobRequest(Block, copy.Bin, Block, ReportMode.Error, References: copy.Scripts, State: copy.State);
-        return (await requests.SendAsync(request, default)).Value;
+        return (await requests.Publish(request, default)).Value;
     }
 
     sealed record Copied(string Bin, string Scripts, string State);

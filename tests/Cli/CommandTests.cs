@@ -12,7 +12,7 @@ public sealed class CommandTests {
     [Test]
     public void EachToolRequestIsASealedRecordWithAFormInTheList() {
         var requests = typeof(ToolHost).Assembly.GetTypes()
-            .Where(t => t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<>)))
+            .Where(t => t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<,>)))
             .ToList();
 
         Assert.That(requests, Is.Not.Empty);

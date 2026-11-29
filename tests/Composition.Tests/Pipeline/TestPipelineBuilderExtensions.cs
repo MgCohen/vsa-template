@@ -6,8 +6,7 @@ using Umpire.Vsa.Handlers.Events;
 using Umpire.Vsa.Handlers.Requests;
 
 public static class TestPipelineBuilderExtensions {
-    public static PipelineBuilder<TMessage> CallsTestHandlers<TMessage>(this PipelineBuilder<TMessage> builder)
-        where TMessage : class =>
+    public static PipelineBuilder CallsTestHandlers(this PipelineBuilder builder) =>
         builder
             .Calls(typeof(TestHandlerCall<>))
             .CallsCommandHandlers()
