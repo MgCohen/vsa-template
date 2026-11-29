@@ -22,6 +22,7 @@ public abstract class Envelope : IEnvelope {
     public IDictionary<string, object?> Items { get; } = new Dictionary<string, object?>();
     public Error? Error { get; private set; }
     public IMessageResult? Result { get; private set; }
+    public bool EndedRun { get; private set; }
     public Exception? Exception { get; private set; }
     public IReadOnlyList<Exception> HandlerExceptions => handlerExceptions;
     public object Message => UntypedMessage;
@@ -39,6 +40,15 @@ public abstract class Envelope : IEnvelope {
         }
         Error = error ?? throw new ArgumentNullException(nameof(error));
         State = EnvelopeState.Rejected;
+    }
+
+    public void EndRun() {
+        if (Stage > EnvelopeStage.BeforeHooks) {
+            throw new InvalidOperationException(
+                $"Envelope {Id} is in stage {Stage}. End the run in a validator, a before step or a Before hook.");
+        }
+        Accept((Result<Unit>)Unit.Value);
+        EndedRun = true;
     }
 
     internal void Accept(IMessageResult result) {
