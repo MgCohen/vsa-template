@@ -38,7 +38,7 @@ Each rule of the list, with one bus:
 | A module does not send a request of another module (requests are closed) | Message type | Works |
 | A presenter does not publish: `For<Presenters>().Denies<Contracts.Events.Publishing>()` | Sender type | **Breaks.** A presenter uses event types (it handles them), so a rule on the message type cannot deny it. It needs a rule on the call |
 | A host exposes only requests | Run time (`RequestConverter.Accepts`) | Works. It is not a use rule. `LocalHost.Begin` checks the converter for each typed send |
-| `KernelParts.Messages` is denied to the domain, views, composition and contracts | Part | Works. `IBus` is in `MessagesParts.Contracts`, which these parts may use today. Check: `Domain` may not use `MessagesParts.Contracts`? Today `Domain` uses only `Domain.Shared`, so `IBus` is denied to the domain, as the senders are now |
+| `KernelParts.Messages` is denied to the domain, views, composition and contracts | Part | Works. `IBus` is in `MessagesParts.Contracts`. Handlers, presenters, contracts and infrastructure may use that part today. `Domain` may use only `Domain.Shared`, so `IBus` stays denied to the domain, as the senders are now |
 
 Options for "presenters do not publish":
 
