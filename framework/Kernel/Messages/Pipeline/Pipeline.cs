@@ -14,7 +14,7 @@ public sealed class Pipeline {
     readonly AppTypes? types;
     readonly IReadOnlyList<AfterHandledCall> afterHandled;
     readonly ConcurrentDictionary<Type, MessageRoute> routes = new();
-    readonly ConcurrentDictionary<(Type Message, Type Handler), IHandlerCall?> calls = new();
+    readonly ConcurrentDictionary<HandlerKey, IHandlerCall?> calls = new();
     HandlerSource? own;
 
     internal Pipeline(PipelineDefinition definition, IServiceProvider services, IReadOnlyList<AfterHandledCall> globalAfterHandled) {
@@ -64,7 +64,7 @@ public sealed class Pipeline {
     }
 
     internal async Task<IMessageResult> CallAsync(RouteHandler handler, object instance, Envelope envelope) {
-        var call = calls.GetOrAdd((handler.Message, handler.Handler), _ => CallFor(handler)) ?? throw NoCall(handler);
+        var call = calls.GetOrAdd(new HandlerKey(handler.Handler, handler.Message), _ => CallFor(handler)) ?? throw NoCall(handler);
         var result = await call.CallAsync(instance, envelope);
         foreach (var after in afterHandled.Where(after => after.Handler.IsInstanceOfType(instance))) {
             after.Call(instance);

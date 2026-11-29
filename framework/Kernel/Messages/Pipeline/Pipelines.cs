@@ -17,7 +17,7 @@ public sealed class Pipelines {
     readonly Pipeline fallback;
     readonly IReadOnlyList<Type> scanned;
     readonly ConcurrentDictionary<Type, Chain> chains = new();
-    readonly ConcurrentDictionary<(Type Handler, Type Message), IReadOnlyList<Pipeline>> owners = new();
+    readonly ConcurrentDictionary<HandlerKey, IReadOnlyList<Pipeline>> owners = new();
     readonly ConcurrentDictionary<Type, HandlerSource> sourceOf = new();
     readonly ConcurrentDictionary<Type, Func<object, Bus, CancellationToken, Task<IMessageResult>>> untypedRuns = new();
     readonly object gate = new();
@@ -27,13 +27,15 @@ public sealed class Pipelines {
 
     internal Pipelines(
         IServiceProvider root, IEnumerable<PipelineDefinition> definitions, IEnumerable<HubStepEntry> hubSteps,
-        IEnumerable<AfterHandledCall> afterHandled) {
+        IEnumerable<AfterHandledCall> afterHandled, IEnumerable<AddedStep> addedSteps) {
         this.root = root;
         this.hubSteps = new HubSteps(hubSteps);
-        List<PipelineDefinition> all = [.. definitions];
+        List<AddedStep> added = [.. addedSteps];
+        List<PipelineDefinition> all = [.. definitions.Select(d => d.With(added))];
         List<AfterHandledCall> after = [.. afterHandled];
         pipelines = [.. all.Select(d => new Pipeline(d, root, after))];
-        fallback = new Pipeline(PipelineDefinition.Default([.. all.SelectMany(d => d.Calls).Distinct()]), root, after);
+        fallback = new Pipeline(
+            PipelineDefinition.Default([.. all.SelectMany(d => d.Calls).Distinct()]).With(added), root, after);
         var types = root.GetService<AppTypes>();
         List<Type> listed = [.. all.SelectMany(d => d.Handlers)];
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
@@ -61,12 +63,12 @@ public sealed class Pipelines {
 
     internal IDisposable Subscribe(Subscription subscription) {
         lock (gate) {
-            appWide = [.. appWide, subscription];
+            Volatile.Write(ref appWide, [.. appWide, subscription]);
             Changed();
         }
         return new Unsubscribe(() => {
             lock (gate) {
-                appWide = [.. appWide.Where(s => s != subscription)];
+                Volatile.Write(ref appWide, [.. appWide.Where(s => s != subscription)]);
                 Changed();
             }
         });
@@ -89,8 +91,8 @@ public sealed class Pipelines {
         var exact = appTypes.Closed
             .Where(h => MessageScan.InModule(types, h))
             .SelectMany(h => MessageTypes.OfHandler(h).Select(m => new RouteHandler(m, h)))
-            .SelectMany(r => OwnersOf(r).Where(p => p.Single).Select(p => (Pipeline: p, Handler: r)))
-            .GroupBy(e => (e.Pipeline, e.Handler.Message))
+            .SelectMany(r => OwnersOf(r).Where(p => p.Single).Select(p => new OwnedHandler(p, r)))
+            .GroupBy(e => new PipelineMessage(e.Pipeline, e.Handler.Message))
             .Where(g => g.Select(e => e.Handler.Handler).Distinct().Count() > 1);
         foreach (var two in exact) {
             var names = two.Select(e => e.Handler.Handler.FullName).Distinct().ToList();
@@ -166,7 +168,11 @@ public sealed class Pipelines {
         }
         for (var i = 0; i < envelopes.Length; i++) {
             if (chain.Order[i].Single && envelopes[i] is { } single) {
-                return EnvelopeResults.Of<TResponse>(single);
+                return single.EndedRun && single.Result is not Result<TResponse>
+                    ? new Error(NoValueCode,
+                        $"{message.FullName} returns {typeof(TResponse).Name}, and a step ended its run with EndRun(), "
+                        + "so the publish has no value. To stop a message with a value, use Reject(error).")
+                    : EnvelopeResults.Of<TResponse>(single);
             }
         }
         if (Unit.Value is TResponse unit) {
@@ -179,19 +185,20 @@ public sealed class Pipelines {
     }
 
     void Changed() {
-        appTypes = new HandlerSource(scanned.Concat(appWide.Where(s => s.Instance is null).Select(s => s.Handler)));
-        routed = new();
+        Volatile.Write(ref appTypes, new HandlerSource(scanned.Concat(appWide.Where(s => s.Instance is null).Select(s => s.Handler))));
+        Volatile.Write(ref routed, new ConcurrentDictionary<Type, Routed>());
     }
 
     Chain ChainOf(Type message) => chains.GetOrAdd(message, m => Chain.Of(m, pipelines, fallback));
 
     Routed RoutedOf(Type message) {
-        var current = routed;
+        var current = Volatile.Read(ref routed);
         return current.GetOrAdd(message, m => {
-            var instances = appWide.Where(s => s.Instance is not null).ToList();
+            var source = Volatile.Read(ref appTypes);
+            var instances = Volatile.Read(ref appWide).Where(s => s.Instance is not null).ToList();
             return new Routed(
-                Distribute(appTypes.For(m).Concat(FromInstances(instances, m))),
-                appTypes.CloseFailures(m));
+                Distribute(source.For(m).Concat(FromInstances(instances, m))),
+                source.CloseFailures(m));
         });
     }
 
@@ -216,7 +223,7 @@ public sealed class Pipelines {
         return byPipeline;
     }
 
-    IReadOnlyList<Pipeline> OwnersOf(RouteHandler handler) => owners.GetOrAdd((handler.Handler, handler.Message), key => {
+    IReadOnlyList<Pipeline> OwnersOf(RouteHandler handler) => owners.GetOrAdd(new HandlerKey(handler.Handler, handler.Message), key => {
         var candidates = pipelines
             .Where(p => MessageTypes.Reaches(key.Message, p.Message) && p.Definition.Takes(key.Handler))
             .ToList();
