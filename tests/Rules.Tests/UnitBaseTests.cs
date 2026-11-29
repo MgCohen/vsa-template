@@ -6,6 +6,9 @@ using Microsoft.Extensions.DependencyInjection;
 using NSubstitute;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
+using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Handlers.Events;
 using Umpire.Vsa.Testing.Unit;
 
 public sealed class UnitBaseTests : VsaUnitTest {
@@ -57,4 +60,25 @@ public sealed class UnitBaseConfigureTests : VsaUnitTest {
 
 public interface IClock {
     int Now { get; }
+}
+
+public sealed class UnitBaseEventTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new GoodModule(), new PingModule());
+
+    [Test]
+    public async Task An_event_that_runs_in_two_pipelines_is_recorded_one_time() {
+        Events.RunHandlers = true;
+        using var scope = Provider.CreateScope();
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Pinged());
+
+        Assert.That(Events.Published, Has.Count.EqualTo(1));
+    }
+}
+
+public sealed record Pinged : IntegrationEvent;
+
+public sealed class PingModule : Module {
+    protected override void Configure(IServiceCollection services) =>
+        services.AddPipeline(new PipelineBuilder<Pinged>().CallsEventHandlers());
 }

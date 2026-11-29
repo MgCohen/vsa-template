@@ -35,7 +35,8 @@ public abstract class VsaUnitTest {
         services.AddLogging();
         services.AddSingleton(typeof(IRepository<,>), typeof(InMemoryRepository<,>));
         services.AddSingleton<RecordedEvents>();
-        services.AddPipelineStep<RecordEvents>(int.MinValue);
+        services.AddHubStep<RecordEvents>(int.MinValue);
+        services.AddPipelineStep<HoldEventHandlers>(int.MinValue);
         Configure(services);
     }
 

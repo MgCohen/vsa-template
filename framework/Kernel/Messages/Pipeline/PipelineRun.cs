@@ -36,6 +36,9 @@ sealed class PipelineRun(
                 envelope.Reject(error);
                 return;
             }
+            if (envelope.EndedRun) {
+                return;
+            }
         }
         envelope.Stage = EnvelopeStage.BeforeSteps;
         if (!await BeforeAsync(Instances<IBeforeCall>(route.BeforeSteps, envelope), envelope)) {

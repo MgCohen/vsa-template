@@ -24,13 +24,13 @@ There is no message type without a response type: a message with nothing to give
 | Rule | Detail |
 |---|---|
 | One bus for each scope | `IBus` is scoped. A publish runs in the scope of its bus, and each handler, step and hook comes from that scope. Inject `IBus` in a handler, a presenter or a view |
-| The root bus | The bus of the root provider. A subscription on it is app-wide |
+| The root bus | One singleton of the core (`RootBus`, internal), not the scoped `IBus`. A subscription on it is app-wide. The type scan uses it. It works also when the provider validates scopes (`ValidateScopes`, the default of ASP.NET Core in Development) |
 | Hosts | A host converts its input to an `Operation`, and sends the message by its type (`OperationSends`, `LocalHostApps`). That untyped way in is internal to the hosts |
 | Blocking | `Publish` returns a task. Do not block on it (`.Result`, `.Wait()`) on the thread of a client, for example a Blazor circuit or the Unity main thread |
 
 ### Subscriptions
 
-The type scan subscribes each handler class of the app at start: each concrete class that implements `IHandler<T>`, directly or through a handler base. That is the same as `Subscribe` on the root bus, done for you.
+The type scan subscribes each handler class of the app at start: each concrete class that implements `IHandler<T>`, directly or through a handler base. That is the same as `Subscribe` on the root bus, done for you. Resolve `IBus` only in a scope: with `ValidateScopes`, `IBus` from the root provider fails.
 
 | Call | Effect |
 |---|---|
@@ -201,9 +201,9 @@ services.AddHubStep<MaintenanceStep>();
 
 ## Steps and hooks
 
-A step belongs to one pipeline: the builder names it. `services.AddPipelineStep<TStep>(priority)` adds one step to each pipeline of the app; a typed step (`BeforeStep<T>`) still runs only for messages of `T`. The unit test base uses it to record the events (`docs/architecture-rules.md`). A hook belongs to a module: the pipeline finds it by its base. The name of a hook ends with `Hook`, so that a reader knows that it runs before or after the handlers of each command or event of its type.
+A step belongs to one pipeline: the builder names it. `services.AddPipelineStep<TStep>(priority)` adds one step to each pipeline of the app, the default pipeline too; a typed step (`BeforeStep<T>`) still runs only for messages of `T`. The step runs one time in each pipeline of the chain. The unit test base records each event with a hub step (one time for each publish), and it uses `AddPipelineStep` to stop the event handlers (`docs/architecture-rules.md`). A hook belongs to a module: the pipeline finds it by its base. The name of a hook ends with `Hook`, so that a reader knows that it runs before or after the handlers of each command or event of its type.
 
-A before step, a validator or a Before hook can reject the message (`envelope.Reject(error)`) or end the run of its pipeline with no handler (`envelope.EndRun()`). After `EndRun`, the envelope is accepted with `Unit`, and its branch of the chain ends.
+A before step, a validator or a Before hook can reject the message (`envelope.Reject(error)`) or end the run of its pipeline with no handler (`envelope.EndRun()`). After `EndRun`, the envelope is accepted with `Unit`, and its branch of the chain ends. A message with a value (for example a request) that ends in a pipeline with one handler gives the error `message.no_value`: to stop it, use `Reject(error)`.
 
 | Base | Project | Sees |
 |---|---|---|
