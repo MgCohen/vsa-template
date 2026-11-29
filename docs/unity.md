@@ -34,7 +34,7 @@ The reasons for the limits:
 | The lifecycle | The shell calls `app.Run(new UnityHost(args))`, keeps the `AppInstance` and calls `instance.Stop()`. It owns the frame loop | `docs/composition.md` |
 | The host arguments | The base host reads only `--Key=Value` and `--Key value` of `args` into `HostArguments`, and it ignores other arguments (for example `-batchmode` or the player path). `UnityHost.Arguments(args)` can give other values | `docs/composition.md` |
 | The container | `host.Compose(services, arguments, kernel, types)`, or a bridge in `UnityHost.Start(services, stop)` | `docs/composition.md` |
-| The presenter scopes | The shell or the page resolves `PresenterScope` in its scope | `docs/presenter-events.md` |
+| The presenter scopes | The shell or the page makes a scope and keeps it; vsa-unity sets its `ScopeContext` to the main thread | `docs/presenter-events.md` |
 | Objects that the container cannot make | `IFactory<T>`, `services.AddFactory` | `docs/composition.md` |
 | The logger | An `ILoggerFactory` in `UnityHost.Configure`. The default is the null logger of `Microsoft.Extensions.Logging.Abstractions` | `docs/composition.md` |
 | The module settings | `UnityHost.Settings(types)`: a provider in front of the default, for example one with no reflection | `docs/composition.md` |

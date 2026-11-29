@@ -77,8 +77,8 @@ Each block kind has a record on the base `Block`. `Umpire.Architecture.Blocks` h
 |---|---|---|
 | Kind | Always "kind of X": one of a fixed set of shapes of X. Write the noun: block kind, module kind, message kind | `Add<Kind>Handlers`, the block kind records, `Feature`, `Plugin` |
 | Message kind | Request, command or event | `IRequest`, `ICommand<T>`, `IntegrationEvent` |
-| Send | Give a command or a request to its one handler | `ICommandSender.SendAsync`, `IRequestSender.SendAsync` |
-| Publish | Give an event to each of its handlers | `IIntegrationEventPublisher.PublishAsync` |
+| Bus | The one way in for each message: publish and subscribe, one for each scope | `IBus` |
+| Publish | Give a message to the chain of pipelines of its type. A pipeline with one handler gives the value | `IBus.Publish` |
 | Pipeline step | A Before or After stage of one pipeline, for each message of that pipeline | `BeforeStep`, `AfterStep`, `BeforeStep<T>`, `AfterStep<T>` |
 | Hook | A Before or After hook of one message kind. It is in its own slice | `BeforeCommandHook<T>`, `AfterEventHook<T>`; the parts `Handlers.Commands.Hooks`, `Handlers.Events.Hooks` |
 

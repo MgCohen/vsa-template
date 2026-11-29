@@ -181,7 +181,7 @@ await running.DisposeAsync();
 - Each `Send` is an extension method on `LocalHost`. Another host has no `Send`: the compiler refuses the call.
 - The caller keeps the host that it gave to `Run`. The app keeps no public host member.
 - Two requests with one operation name do not stop the start: only an operation with that name gives the error `operation.ambiguous`. A handler of an abstract request accepts each derived request, but an operation cannot name the abstract request.
-- `LocalHost.Start` keeps the operation converter of the services. `Send` checks that the converter accepts the type of the message (a host exposes only requests), and it sends the message through `IMessageHub` in a new service scope. The core reads only `Operation` and the converter, so it knows no VSA type.
+- `LocalHost.Start` keeps the operation converter of the services. `Send` checks that the converter accepts the type of the message (a host exposes only requests), and it publishes the message on the bus of a new service scope. The core reads only `Operation` and the converter, so it knows no VSA type.
 - A message with no operation gives `InvalidOperationException`: "<host> does not expose <type>. A host exposes only requests". A command has no operation, because a host does not expose commands.
 - A `Send` before `Run` or after the stop gives `InvalidOperationException`: "<host> does not run. Give it to App.Run before Send."
 - The typed `Send` is more specific than `Send(object)`, so the compiler selects it for a request when the file imports `Umpire.Vsa.Composition`. To read the value of `IMessageResult`, cast `Value` to the response type when `Error` is `null`.
@@ -220,15 +220,15 @@ A module defines its requests, commands, events, handlers and presenters one tim
 
 | Kind | Part | `AppHost` | `LocalHost` | `ConsoleHost` | `WebHost` |
 |---|---|---|---|---|---|
-| Definition | Messages, in-process senders | Yes | Yes | Yes | Yes |
-| Definition | Presenters, `PresenterScope`, `LiveScopes` | Yes | Yes | Yes | Yes |
+| Definition | Messages, `IBus` | Yes | Yes | Yes | Yes |
+| Definition | Presenters | Yes | Yes | Yes | Yes |
 | Transport | Method call: `host.Send(request)` | No | Yes | No | No |
 | Transport | Command line: one request | No | No | Yes | No |
 | Transport | HTTP API: one catch-all route, and the path `/api/{group}/{name}` selects the request | No | No | No | Yes |
 | Transport | Views (`ViewsRoot`): Razor components | No | No | No | Yes |
 
 ```
-Presenter → IRequestSender.SendAsync(request) → hub → RequestHandler<,>             every host
+Presenter → IBus.Publish(request) → hub → RequestHandler<,>                       every host
 API client → HTTP /api/{group}/{name} → Operation → RequestConverter → hub → RequestHandler<,>          web host
 Command line → {group} {name} --arg value → Operation → RequestConverter → hub → RequestHandler<,>   console host
 Caller → host.Send(request) → hub → RequestHandler<,>                           local host
@@ -237,7 +237,7 @@ Caller → host.Send(request) → hub → RequestHandler<,>                     
 A request is the message that comes from outside the app. A command is the message between features, so a host does not expose commands. The VSA kernel registers one `RequestConverter`: it maps the name of each operation to a request type, and it binds the values with a binder that it builds one time at start. The hosts read only `Operation` and the converter, so they know no VSA type.
 
 ```csharp
-public interface IRequest : IMessage;
+public interface IRequest<TResponse> : IMessage<TResponse> where TResponse : IResponse;
 
 public sealed record ListNotesRequest : IRequest<ListNotesResponse> {
     public static Effect Effect => Effect.Read;
@@ -250,13 +250,13 @@ public sealed record ListNotesRequest : IRequest<ListNotesResponse> {
 | `Name` | The type name with no `Request` suffix, kebab case | Route segment | Second word, optional |
 | `Effect` | `Write` | Not read now: the web host maps one catch-all route for all methods. Kept for later route filters | Not used |
 
-A request declares `Group`, `Name` and `Effect` as public static properties, by convention. `RequestNames` reads `Group` and `Name` by reflection, so the same request works on each target. `Umpire.Vsa.dll` has one build, `netstandard2.0`, so `IRequest` has no `static virtual` members.
+A request declares `Group`, `Name` and `Effect` as public static properties, by convention. `RequestNames` reads `Group` and `Name` by reflection, so the same request works on each target. `Umpire.Vsa.dll` has one build, `netstandard2.0`, so `IRequest<TResponse>` has no `static virtual` members.
 
 - `Effect` is in `Umpire.Messages.Contracts` (#199).
 - `RequestConverter` makes no generic call: it reads the metadata and the constructor of each request at start, and the hub sends the message with the existing pipelines. So IL2CPP needs no generic instance for an operation.
 - A response that implements `IExitCode` gives the exit code of the console. An error gives 1. Else the code is 0.
 - If the app has one request, the console words are optional. Else the console needs the name, or the group and the name.
-- `IResponse` is the marker of a response type. `IRequest<TResponse>`, `RequestHandler<,>` and `IRequestSender` require it. The build files of the package `Umpire` also use it to find the contract files of a slice.
+- `IResponse` is the marker of a response type. `IRequest<TResponse>` and `RequestHandler<,>` require it. The build files of the package `Umpire` also use it to find the contract files of a slice.
 
 ## AppTypes finds the parts of the app
 
@@ -313,7 +313,7 @@ AppTypes.Registered()
 
 The markers are in `Umpire.Markers`. `MarkedTypes` reads them by full name. They are the only markers of the core, because the scan needs them on each host.
 
-The template bases have `[AutoRegister]`: `CommandHandler<,>`, `RequestHandler<,>`, `IntegrationEventHandler<>`, `Validator<>`, `PresenterValidator<>`, the four hook bases and `Presenter`. A class that derives from one of them needs no marker.
+The template bases have `[AutoRegister]`: `CommandHandler<,>`, `RequestHandler<,>`, `IntegrationEventHandler<>`, `Validator<>`, the four hook bases and `Presenter`. A class that derives from one of them needs no marker.
 
 ```csharp
 [AutoClose]
@@ -465,7 +465,7 @@ The checks read the registered types. They do not find types.
 | Error of the handler | A problem response: 404 if the code ends with `.not_found`, else 400 |
 | Value that does not bind | A problem response, 400, title `request.not_valid` |
 
-`OperationSends.SendAsync` converts the operation with the registered `IOperationConverter`, then sends the message through `IMessageHub`. Each hub step runs for each HTTP request.
+`OperationSends.SendAsync` converts the operation with the registered `IOperationConverter`, then publishes the message on the bus of the request scope. Each hub step runs for each HTTP request.
 
 If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteractiveServerComponents()` and maps `MapRazorComponents<TRoot>()` (#204). `Umpire.Vsa.Views` has only the presenter components (`PresenterWatcher`, `PresenterComponent<T>`).
 
@@ -589,7 +589,7 @@ Modes = { easy = 1, hard = 5 }
 
 | Service | `WebHost` | `ConsoleHost` | `AppHost` |
 |---|---|---|---|
-| `ICommandSender`, `IRequestSender`, `IIntegrationEventPublisher` | In process | In process | In process |
+| `IBus` | In process, the context of the circuit in a view scope | In process | In process |
 | `ILogger<T>` | Yes, ASP.NET Core providers | Yes, the null logger | Yes, the null logger. A host adds a logger in `Configure` |
 | `HostArguments` | `args` (`--key value`, `--Section:Key=Value`) | `args` from the first option (`--key value`) | `args` (`--key value`, `--Section:Key=Value`) |
 | `IConfiguration` | `appsettings.json`, environment, `args` (ASP.NET Core) | None | None |
@@ -632,7 +632,7 @@ A bridge to another container (fallback or side by side) gets the provider in th
 
 ## Open questions
 
-- Remote request sender: an `IRequestSender` over HTTP, for a view or a Unity client in another process. It can use the same routes as the HTTP API.
+- Remote bus: an `IBus` over HTTP, for a view or a Unity client in another process. It can use the same routes as the HTTP API.
 - Other type sources: a source generator or a hand list, behind one source interface that an app can replace (#138). The build files of the package `Umpire` know the module projects at build time, so it can write the list in the host assembly.
 - The pack: keep it as a join of architecture, kernel and host, or replace it at the app level (#198).
 - The copy of the base `Build` in `ConsoleHost` (#203).

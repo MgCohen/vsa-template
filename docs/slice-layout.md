@@ -104,7 +104,7 @@ A module in its own assembly (for example the fixture modules in `tests/Fixtures
 
 The host finds each class that inherits `Module` or `Plugin` in the loaded assemblies. The name of a module is the last part of the namespace of its module class, for example `Notebook`. One assembly can have many modules.
 
-`IResponse` is a marker interface. `IRequest`, `RequestHandler`, `IRequestSender.SendAsync` and `VsaUnitTest.Handle` require it on the response, so the compiler rejects a response without it.
+`IResponse` is a marker interface. `IRequest<TResponse>`, `RequestHandler` and `VsaUnitTest.Handle` require it on the response, so the compiler rejects a response without it.
 
 ## The published domain (Domain/Shared/)
 
@@ -140,9 +140,9 @@ A command goes from one module to another in the same process. It has one handle
 
 | Message | Sent by | Handlers | Result | Transport |
 |---|---|---|---|---|
-| Request (`IRequest<T>`) | A client or a module | One `RequestHandler` | `IResponse` | In process (`IRequestSender.SendAsync`), or HTTP on the web host |
-| Command (`ICommand<T>`) | A handler of a module | One `CommandHandler` | Any type of the slice | In process, `ICommandSender` |
-| Event (`IntegrationEvent`) | A handler, after a change | Zero or more | `Unit` | `IIntegrationEventPublisher` |
+| Request (`IRequest<T>`) | A client or a module | One `RequestHandler` | `IResponse` | In process (`IBus.Publish`), or HTTP on the web host |
+| Command (`ICommand<T>`) | A handler of a module | One `CommandHandler` | Any type of the slice | In process, `IBus.Publish` |
+| Event (`IntegrationEvent`) | A handler, after a change | Zero or more | `Unit` | `IBus.Publish` |
 
 Each handler takes the envelope of its message and returns `Result<T>`, and each send returns `Result<T>`. A slice can also have validators for its messages: each `Validator<T>` is the part `Slice.Validators`, in the slice folder. A type in a slice that no type uses, for example a subclass that code finds by reflection, follows its base class in the same folder. A Before or After hook is in its own slice: it is the part `Handlers.Commands.Hooks` or `Handlers.Events.Hooks`, and the engine checks that a slice has one kind of handler (`UMP020301`). See `docs/handler-pipeline.md`.
 
@@ -161,14 +161,14 @@ sealed class ChangeResourceHandler(Wallet wallet) : CommandHandler<ChangeResourc
 }
 ```
 
-To send a command, get `ICommandSender` from the services and call `SendAsync`:
+To send a command or publish an event, get `IBus` from the services and call `Publish`:
 
 ```csharp
 // App/Features/Cards/Slices/PayCost/PayCostHandler.cs
-sealed class PayCostHandler(ICommandSender commands, IIntegrationEventPublisher events) : CommandHandler<PayCostCommand, PayCostResult> {
+sealed class PayCostHandler(IBus bus) : CommandHandler<PayCostCommand, PayCostResult> {
     public override async Task<Result<PayCostResult>> HandleAsync(IEnvelope<PayCostCommand> envelope) {
         var cost = envelope.Message.Cost;
-        var changed = await commands.SendAsync(new ChangeResourceCommand(cost.Resource, -cost.Amount), envelope.Cancellation);
+        var changed = await bus.Publish(new ChangeResourceCommand(cost.Resource, -cost.Amount), envelope.Cancellation);
         if (!changed.IsSuccess) {
             return changed.Error!;
         }
@@ -178,8 +178,8 @@ sealed class PayCostHandler(ICommandSender commands, IIntegrationEventPublisher 
 ```
 
 - The definition lets each handler use the `Contracts.Commands` of each module, so each handler can send each command.
-- A command has exactly one handler. If two handlers handle one command, `AddCommandHandlers` stops start-up. If a command has no handler, `SendAsync` fails.
-- `AddCommandHandlers` (`Umpire.Vsa.Handlers.Commands`) registers `ICommandSender` and each command handler of the modules (`docs/composition.md`).
+- A command has exactly one handler. If two handlers handle one command, the start stops. If a command has no handler, the start logs a warning, and `Publish` gives the error `message.no_handler`.
+- `AddCommandHandlers` (`Umpire.Vsa.Handlers.Commands`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
 - A unit test sends a command to its handler with `VsaUnitTest.Send` (see `architecture-rules.md`).
 
 VSA has no direction check for commands. See L-04 in "Open questions".

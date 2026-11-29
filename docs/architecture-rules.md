@@ -54,12 +54,11 @@ Retired analyzer IDs: `UMP010202`, `UMP010203`, `UMP010204`, `UMP010205`, `UMP01
 | Rule | Line | Code |
 |---|---|---|
 | A request and a response of a feature is a record (a class or a struct) or an abstract class | `For<Contracts.Requests>().Under<Feature>().Are(Trait.Record \| Trait.Abstract)` | `UMP020303` |
-| An event handler uses no request, no response and no `IRequestSender` | `For<Handlers.Events>().Denies<Contracts.Requests>()` | `UMP020101` |
-| A presenter does not publish events. `Contracts.Events.Publishing` is the kernel folder of `IIntegrationEventPublisher` | `For<Presenters>().Denies<Contracts.Events.Publishing>().Under<Kernel>()` | `UMP020101` |
+| An event handler uses no request and no response | `For<Handlers.Events>().Denies<Contracts.Requests>()` | `UMP020101` |
 | A `Domain.Shared` type is immutable | `For<Domain.Shared>().Are<Immutable>()` | `UMP020303` |
 | A presenter implements `IIntegrationEventHandler<TEvent>` of the kernel | `For<Presenters>().Uses<Handlers.Events>().Under<Kernel>()` | `UMP020101` |
 
-A presenter also does not use `Pipelines`: no rule lets `Presenters` use `KernelParts.Messages` (the bus of the kernel). The marker `IHandler<T>` is in `MessagesParts.Contracts`, so a presenter can implement an event handler interface. The base types of `Domain.Shared` types and the types of a contract folder are uses and bindings, so `UMP020101` and `UMP020202` check them.
+A presenter also does not use `Pipelines`: no rule lets `Presenters` use `KernelParts.Messages` (the bus of the kernel). `IBus` is in `MessagesParts.Contracts`, so each layer that publishes uses it. The old rule "a presenter does not publish events" was a rule on the type of the publisher. With one bus, it comes back later as a rule on the creation of event types. The marker `IHandler<T>` is in `MessagesParts.Contracts`, so a presenter can implement an event handler interface. The base types of `Domain.Shared` types and the types of a contract folder are uses and bindings, so `UMP020101` and `UMP020202` check them.
 
 `UMP010201` also runs, because the record line does not read these cases:
 
@@ -67,12 +66,12 @@ A presenter also does not use `Pipelines`: no rule lets `Presenters` use `Kernel
 - A request or a response in `Slices/Shared/`.
 - A nested request or a nested response.
 
-The option `check_responses` is only for `UMP010201`. The record line always checks a response of a feature, and it does not permit an interface that derives from `IRequest` or `IResponse`.
+The option `check_responses` is only for `UMP010201`. The record line always checks a response of a feature, and it does not permit an interface that derives from `IRequest<TResponse>` or `IResponse`.
 
 The deny lines check the part of the used type:
 
-- A request type or an own interface that derives from `IRequestSender` or `IIntegrationEventPublisher`, in `Slices/Shared/`, is in the part `Slice.Shared`. The deny lines do not read it.
-- The last rule wins. An app line such as `For<Presenters>().Uses<Contracts.Events>()` also allows `Contracts.Events.Publishing`. Add `.Under<Feature>()`, or write the deny line again after it.
+- A request type in `Slices/Shared/` is in the part `Slice.Shared`. The deny lines do not read it.
+- The last rule wins. Add `.Under<Feature>()` to an app line, or write the deny line again after it.
 
 ### Rules between the kernel layers
 
@@ -81,11 +80,11 @@ The deny lines check the part of the used type:
 | Kernel part | Kernel parts that it uses |
 |---|---|
 | `Domain`, `Contracts.Requests`, `Contracts.Commands` | None |
-| `Contracts.Events` | `Contracts.Events.Publishing` |
+| `Contracts.Events` | None |
 | `Infrastructure` | `Domain` |
 | `Handlers.Requests`, `Handlers.Events`, `Handlers.Commands` | The contract part of the same kind |
-| `Presenters` | `Contracts.Requests`, `Contracts.Events` (not `Publishing`), `Handlers.Events` |
-| `Views` | `Presenters`, the parts that `Presenters` uses, and `Contracts.Events.Publishing` |
+| `Presenters` | `Contracts.Requests`, `Contracts.Events`, `Handlers.Events` |
+| `Views` | `Presenters` and the parts that `Presenters` uses |
 | `Composition` | `Presenters`, each handler part and each contract part |
 | The top of the kernel (`VsaKernel`) | Each kernel part |
 
@@ -337,11 +336,11 @@ The app of a test is `UnitTestApp<VsaKernel>`, an `App<VsaKernel>` that runs on 
 
 ```csharp
 public sealed class CreateNotePublisherTests : VsaUnitTest {
-    IIntegrationEventPublisher publisher = null!;
+    IBus bus = null!;
 
     protected override void Configure(IServiceCollection services) {
-        publisher = Mock<IIntegrationEventPublisher>();
-        publisher.PublishAsync(Arg.Any<NoteCreated>(), Arg.Any<CancellationToken>()).ThrowsAsync(new TimeoutException());
+        bus = Mock<IBus>();
+        bus.Publish(Arg.Any<NoteCreated>(), Arg.Any<CancellationToken>()).ThrowsAsync(new TimeoutException());
     }
 
     [Test]
@@ -353,12 +352,11 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 | Service | Default | Seed or replace |
 |---|---|---|
 | `IRepository<T, TId>` | `InMemoryRepository<T, TId>` | `Repository<T, TId>().With(...)` |
-| `IIntegrationEventPublisher` | `RecordingEventPublisher` (`Events`) | `Mock<IIntegrationEventPublisher>()` |
+| The events | `RecordedEvents` (`Events`): a step on each pipeline records each `IntegrationEvent` and ends its run, so no event handler runs. `Events.RunHandlers = true` lets them run | `Mock<IBus>()` replaces the whole bus |
 | `ILogger<T>` | Logging with no output | `services.AddLogging(...)` (the test base has ASP.NET Core) |
-| `ICommandSender` | None | `Mock<ICommandSender>()` |
 | Other services | None | `Mock<T>()` |
 
-`Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "does not expose" the request. `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<ICommandSender>()` in `Configure`.
+`Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "does not expose" the request. `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<IBus>()` in `Configure`, and give the result of each command.
 
 Add or replace services before the app starts. After the start, the test services are read-only, and a change fails.
 
