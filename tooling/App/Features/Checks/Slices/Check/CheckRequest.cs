@@ -2,10 +2,9 @@ namespace Umpire.Cli.Features.Checks.Slices.Check;
 
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
 
 sealed record CheckRequest(string? Configuration, string? Mode)
-    : IRequest<CheckResponse>, IToolRequest<CheckRequest>, IChildProcessRequest {
+    : IToolRequest<CheckRequest, CheckResponse>, IChildProcessRequest<CheckResponse> {
     public static readonly CommandOption ConfigurationOption = new(["-c", "--configuration"], "Debug|Release");
     public static readonly CommandOption ModeOption = new(["--mode"], "Warn|Error");
 

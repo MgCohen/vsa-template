@@ -2,10 +2,9 @@ namespace Umpire.Cli.Features.Scaffold.Slices.NewApp;
 
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
 
 sealed record NewAppRequest(string Name, IReadOnlyList<string> Sources)
-    : IRequest<NewAppResponse>, IToolRequest<NewAppRequest> {
+    : IToolRequest<NewAppRequest, NewAppResponse> {
     public static readonly CommandOption Source = new(["--source"], "feed", Many: true);
 
     public static CommandForm Form { get; } = new(

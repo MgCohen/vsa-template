@@ -2,10 +2,9 @@ namespace Umpire.Cli.Features.Checks.Slices.Test;
 
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
 
 sealed record TestRequest(string? Configuration)
-    : IRequest<TestResponse>, IToolRequest<TestRequest>, IChildProcessRequest {
+    : IToolRequest<TestRequest, TestResponse>, IChildProcessRequest<TestResponse> {
     public static readonly CommandOption ConfigurationOption = new(["-c", "--configuration"], "configuration");
 
     public static CommandForm Form { get; } = new(

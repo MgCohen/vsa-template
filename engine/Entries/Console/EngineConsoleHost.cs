@@ -37,7 +37,16 @@ public sealed class EngineConsoleHost : ConsoleHost {
         base.Configure(services, types);
         services.AddSingleton<IFactSource<DefinitionQuery, IDefinitionLoader>, DefinitionSource>();
         services.Replace(ServiceDescriptor.Singleton<IOperationConverter>(
-            RequestConverter.Of(types, request => typeof(JobRequest).IsAssignableFrom(request))));
+            RequestConverter.Of(types, IsJobRequest)));
+    }
+
+    static bool IsJobRequest(Type request) {
+        for (var type = request; type is not null; type = type.BaseType) {
+            if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(JobRequest<>)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     protected override int ExitCodeOf(IMessageResult result) =>

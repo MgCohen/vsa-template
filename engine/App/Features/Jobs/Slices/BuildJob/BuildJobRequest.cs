@@ -17,7 +17,6 @@ public sealed record BuildJobRequest(
     bool? ProjectChecks = null,
     string State = "",
     string Snapshots = "")
-    : JobRequest(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State, Snapshots),
-      IRequest<BuildJobReport> {
+    : JobRequest<BuildJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State, Snapshots) {
     public static string Name => "build";
 }

@@ -2,9 +2,8 @@ namespace Umpire.Cli.Features.Versions.Slices.Update;
 
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
 
-sealed record UpdateRequest(string? Version) : IRequest<UpdateResponse>, IToolRequest<UpdateRequest> {
+sealed record UpdateRequest(string? Version) : IToolRequest<UpdateRequest, UpdateResponse> {
     public static readonly CommandOption VersionOption = new(["--version"], "version");
 
     public static CommandForm Form { get; } = new(

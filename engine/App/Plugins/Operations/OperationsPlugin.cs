@@ -1,7 +1,7 @@
 namespace Operations;
 
 using Microsoft.Extensions.DependencyInjection;
-using Operations.Domain.Shared;
+using Operations.Contracts.Commands;
 using Operations.Infrastructure;
 using Umpire.Vsa.Composition;
 using Umpire.Messages.Handlers;
@@ -11,8 +11,10 @@ public sealed class OperationsPlugin : Plugin {
     protected override void Configure(IServiceCollection services) {
         services.AddScoped<OperationLog>();
         services.AddScoped<RunOptions>();
-        services.AddPipeline(new PipelineBuilder<IJobOperation>()
+        services.AddPipeline(new PipelineBuilder(typeof(JobOperation<>))
             .HandlersOf(typeof(CommandHandler<,>))
+            .SingleHandler()
+            .EndsRun()
             .CallsCommandHandlers()
             .Runner<OperationRunner>()
             .AfterStep<RecordOperation>());
