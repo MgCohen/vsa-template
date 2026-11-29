@@ -94,7 +94,7 @@ One app object has one run. A second `Run()` of one builder is an error, and an 
 
 | `AppBuilder<TApp>` link | Kind | Default |
 |---|---|---|
-| `WithHost(host)` | Static, the start | Required. Claims the host |
+| `WithHost(host)` | Static, the start | Required. Claims the host. Only `Run()` disposes the host: a chain with no `Run()` leaves it to its caller |
 | `WithModules(provider)` | Extension point | `ScannedModules` |
 | `WithSettings(providers)` | Extension point | No call, or no providers: the `.umpireconfig` of the output folder (see "Module settings"). An app with no settings gives `new NoSettings()` |
 | `WithServices(configure)` | Extension point, can repeat | None. `configure` gets the services, and in its second form also the `AppTypes` |
@@ -234,7 +234,7 @@ Composer.Compose(services)                                fixed order
 └─ DefaultLogging                                          if no logger exists: NullLoggerFactory, ILogger<> -> Logger<>
 ```
 
-The order is inside the `Composer`, so a host or a step cannot change it. A step comes after the modules, so a `Replace` in a step wins. An open generic that a step registers does not close. A module replaces a default with `services.Replace<TService, TImplementation>()` (Umpire.Kernels). A pack variant kernel derives from `VsaKernel`, overrides the protected `Configure` and calls `base.Configure` first. An app that owns its container calls `new Composer(kernel, types, arguments, settings).Then(steps).Compose(services)` with its own services.
+The order is inside the `Composer`, so a host or a step cannot change it. A step comes after the modules, so a `Replace` in a step wins. An open generic that a step registers does not close. A module replaces a default with `services.Replace<TService, TImplementation>()` (Umpire.Kernels). A pack variant kernel derives from `VsaKernel`, overrides the protected `Configure` and calls `base.Configure` first. An app that owns its container calls `new Composer(kernel, types, arguments, settings).Then(steps).Compose(services)` with its own services. A caller of Composer runs the start check of the bus itself.
 
 The core uses only `Microsoft.Extensions.Logging.Abstractions` for logs. It adds the null logger last, with `TryAdd`, so a logger of a module, of a step, of the host `Configure` or of ASP.NET Core wins. If an app adds a logger after the composition, it must replace `ILoggerFactory`. The core does not call `AddLogging`, so it registers no `IOptions<>`. If a service registers an `ILoggerProvider` and no service registers an `ILoggerFactory`, the composition stops with an error, because the null logger ignores each provider.
 

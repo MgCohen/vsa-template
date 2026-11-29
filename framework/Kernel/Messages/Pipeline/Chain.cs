@@ -30,16 +30,16 @@ sealed class Chain {
 
     static int[] Below(List<Pipeline> order, Pipeline above, Pipeline fallback) =>
         [.. order
-            .Select((p, index) => (p, index))
-            .Where(e => e.p != fallback && MessageTypes.IsNarrower(e.p.Message, above.Message)
+            .Select((p, index) => new IndexedPipeline(p, index))
+            .Where(e => e.Pipeline != fallback && MessageTypes.IsNarrower(e.Pipeline.Message, above.Message)
                 && !order.Exists(r => r != fallback
-                    && MessageTypes.IsNarrower(e.p.Message, r.Message) && MessageTypes.IsNarrower(r.Message, above.Message)))
-            .Select(e => e.index)];
+                    && MessageTypes.IsNarrower(e.Pipeline.Message, r.Message) && MessageTypes.IsNarrower(r.Message, above.Message)))
+            .Select(e => e.Index)];
 
     static int[] Roots(List<Pipeline> order, Pipeline fallback) =>
         [.. order
-            .Select((p, index) => (p, index))
-            .Where(e => e.p != fallback
-                && !order.Exists(o => o != fallback && MessageTypes.IsNarrower(e.p.Message, o.Message)))
-            .Select(e => e.index)];
+            .Select((p, index) => new IndexedPipeline(p, index))
+            .Where(e => e.Pipeline != fallback
+                && !order.Exists(o => o != fallback && MessageTypes.IsNarrower(e.Pipeline.Message, o.Message)))
+            .Select(e => e.Index)];
 }

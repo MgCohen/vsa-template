@@ -352,7 +352,7 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 | Service | Default | Seed or replace |
 |---|---|---|
 | `IRepository<T, TId>` | `InMemoryRepository<T, TId>` | `Repository<T, TId>().With(...)` |
-| The events | `RecordedEvents` (`Events`): a step on each pipeline records each `IntegrationEvent` and ends its run, so no event handler runs. `Events.RunHandlers = true` lets them run | `Mock<IBus>()` replaces the whole bus |
+| The events | `RecordedEvents` (`Events`): a hub step records each `IntegrationEvent` one time for each publish, and a step on each pipeline ends its run, so no event handler runs. `Events.RunHandlers = true` lets them run | `Mock<IBus>()` replaces the whole bus |
 | `ILogger<T>` | Logging with no output | `services.AddLogging(...)` (the test base has ASP.NET Core) |
 | Other services | None | `Mock<T>()` |
 

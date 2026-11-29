@@ -34,9 +34,7 @@ sealed class ScopeRouter(ILogger logger) {
     async Task RunInAsync(ScopeRun run, Bus target) {
         var message = run.Message.GetType().Name;
         try {
-            var envelope = await target.InOwnContext(() => run.Pipeline.RunAsync(
-                run.Message, target.Services, CancellationToken.None, run.HandlersOf(target), [], run.CloseFailures))
-                .ConfigureAwait(false);
+            var envelope = await run.RunInAsync(target).ConfigureAwait(false);
             if (envelope.Exception is { } thrown) {
                 logger.LogWarning(thrown, "The run of {Message} in another scope threw.", message);
             } else if (envelope.Error is { } error) {

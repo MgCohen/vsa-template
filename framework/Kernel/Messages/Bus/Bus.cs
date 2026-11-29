@@ -32,10 +32,10 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         return OnContext(() => hub.PublishObjectAsync(message, this, ct));
     }
 
-    public IDisposable Subscribe<THandler>() where THandler : class => Add(new Subscription(typeof(THandler), null));
+    public IDisposable Subscribe<THandler>() where THandler : class => Add(Subscription.Of(typeof(THandler), null));
 
     public IDisposable Subscribe(object handler) =>
-        Add(new Subscription((handler ?? throw new ArgumentNullException(nameof(handler))).GetType(), handler));
+        Add(Subscription.Of((handler ?? throw new ArgumentNullException(nameof(handler))).GetType(), handler));
 
     public void Dispose() {
         hub.Router.Leave(this);
@@ -73,11 +73,6 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
     }
 
     IDisposable Add(Subscription subscription) {
-        if (subscription.Handler.IsAbstract || subscription.Handler.ContainsGenericParameters) {
-            throw new ArgumentException(
-                $"{subscription.Handler.FullName} is abstract or open, so the bus cannot make it. Subscribe a concrete handler.");
-        }
-        MessageTypes.OfHandler(subscription.Handler);
         if (hub.IsRoot(services)) {
             return hub.Subscribe(subscription);
         }
