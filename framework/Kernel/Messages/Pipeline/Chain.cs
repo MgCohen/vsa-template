@@ -1,0 +1,38 @@
+namespace Umpire.Messages.Handlers;
+
+sealed class Chain {
+    Chain(IReadOnlyList<Pipeline> order, IReadOnlyList<int[]> before) {
+        Order = order;
+        Before = before;
+    }
+
+    internal IReadOnlyList<Pipeline> Order { get; }
+
+    internal IReadOnlyList<int[]> Before { get; }
+
+    internal bool HasSingle => Order.Any(p => p.Single);
+
+    internal static Chain Of(Type message, IReadOnlyList<Pipeline> pipelines, Pipeline fallback) {
+        var on = pipelines.Where(p => MessageTypes.Reaches(message, p.Message)).ToList();
+        List<Pipeline> order = [.. on
+            .OrderByDescending(p => on.Count(o => MessageTypes.IsNarrower(p.Message, o.Message)))
+            .ThenBy(p => p.Message.FullName, StringComparer.Ordinal), fallback];
+        var before = order.Select(p => p == fallback ? Roots(order, fallback) : Below(order, p, fallback)).ToList();
+        return new Chain(order, before);
+    }
+
+    static int[] Below(List<Pipeline> order, Pipeline above, Pipeline fallback) =>
+        [.. order
+            .Select((p, index) => (p, index))
+            .Where(e => e.p != fallback && MessageTypes.IsNarrower(e.p.Message, above.Message)
+                && !order.Exists(r => r != fallback
+                    && MessageTypes.IsNarrower(e.p.Message, r.Message) && MessageTypes.IsNarrower(r.Message, above.Message)))
+            .Select(e => e.index)];
+
+    static int[] Roots(List<Pipeline> order, Pipeline fallback) =>
+        [.. order
+            .Select((p, index) => (p, index))
+            .Where(e => e.p != fallback
+                && !order.Exists(o => o != fallback && MessageTypes.IsNarrower(e.p.Message, o.Message)))
+            .Select(e => e.index)];
+}

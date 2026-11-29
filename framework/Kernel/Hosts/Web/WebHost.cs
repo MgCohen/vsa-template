@@ -1,7 +1,9 @@
 namespace Umpire.Hosts.Web;
 
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using System.Runtime.InteropServices;
@@ -28,6 +30,7 @@ public class WebHost : AppHost {
         var root = Views.RootOf(types);
         if (root is not null) {
             builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+            builder.Services.TryAddEnumerable(ServiceDescriptor.Scoped<CircuitHandler, CircuitContext>());
         }
         web = builder.Build();
         if (OperationSends.NoConverterWarning(web.Services) is { } warning) {

@@ -2,6 +2,7 @@ namespace Umpire.Kernels;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
 
 public static class OperationSends {
     public const string NoConverterCode = "operation.no_converter";
@@ -15,7 +16,7 @@ public static class OperationSends {
         if (converted.Error is { } error) {
             return (Result<Unit>)error;
         }
-        return await scope.GetRequiredService<IMessageHub>().SendAsync(converted.Value, ct).ConfigureAwait(false);
+        return await scope.GetRequiredService<Bus>().PublishObject(converted.Value, ct).ConfigureAwait(false);
     }
 
     public static string? NoConverterWarning(IServiceProvider services) =>

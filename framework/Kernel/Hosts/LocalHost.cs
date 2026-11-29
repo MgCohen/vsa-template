@@ -2,6 +2,7 @@ namespace Umpire.Kernels;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
+using Umpire.Messages.Handlers;
 
 public class LocalHost : AppHost {
     readonly object gate = new();
@@ -36,7 +37,7 @@ public class LocalHost : AppHost {
         try {
             HostWork.MarkCurrentFlow();
             using var scope = provider.CreateScope();
-            return await scope.ServiceProvider.GetRequiredService<IMessageHub>().SendAsync(message, ct).ConfigureAwait(false);
+            return await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(message, ct).ConfigureAwait(false);
         } finally {
             End();
         }

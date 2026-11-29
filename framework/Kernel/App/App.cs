@@ -3,6 +3,7 @@ namespace Umpire.Kernels;
 using System.Runtime.ExceptionServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using Umpire.Messages.Handlers;
 
 public abstract class App : IApp {
     const int NoThread = -1;
@@ -148,6 +149,7 @@ public abstract class App : IApp {
 
     void Launch(AppHost started, int current) {
         var provider = started.Build(this);
+        MessageStart.Check(provider);
         var stop = provider.GetRequiredService<AppStop>();
         lock (gate) {
             host = started;

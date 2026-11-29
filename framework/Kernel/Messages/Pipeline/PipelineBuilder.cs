@@ -1,6 +1,9 @@
 namespace Umpire.Messages.Handlers;
 
-public sealed class PipelineBuilder<TMessage> where TMessage : class {
+public sealed class PipelineBuilder<TMessage>() : PipelineBuilder(typeof(TMessage)) where TMessage : class;
+
+public class PipelineBuilder {
+    readonly Type message;
     readonly List<Type> handlerBases = [];
     readonly List<Type> handlers = [];
     readonly List<Type> hookBases = [];
@@ -10,16 +13,32 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
     readonly List<Type> calls = [];
     readonly List<AfterHandledCall> afterHandled = [];
     Type runner = typeof(InlineRunner);
+    bool singleHandler;
+    bool endsRun;
 
-    public PipelineBuilder<TMessage> Handlers<THandlerBase>() where THandlerBase : class =>
+    public PipelineBuilder(Type message) {
+        this.message = message ?? throw new ArgumentNullException(nameof(message));
+    }
+
+    public PipelineBuilder SingleHandler() {
+        singleHandler = true;
+        return this;
+    }
+
+    public PipelineBuilder EndsRun() {
+        endsRun = true;
+        return this;
+    }
+
+    public PipelineBuilder Handlers<THandlerBase>() where THandlerBase : class =>
         HandlersOf(typeof(THandlerBase));
 
-    public PipelineBuilder<TMessage> HandlersOf(Type handlerBase) {
+    public PipelineBuilder HandlersOf(Type handlerBase) {
         handlerBases.Add(handlerBase ?? throw new ArgumentNullException(nameof(handlerBase)));
         return this;
     }
 
-    public PipelineBuilder<TMessage> Handlers(params Type[] handlers) {
+    public PipelineBuilder Handlers(params Type[] handlers) {
         foreach (var handler in handlers ?? throw new ArgumentNullException(nameof(handlers))) {
             MessageTypes.OfHandler(handler);
             this.handlers.Add(handler);
@@ -27,7 +46,7 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
         return this;
     }
 
-    public PipelineBuilder<TMessage> HooksOf(params Type[] hookBases) {
+    public PipelineBuilder HooksOf(params Type[] hookBases) {
         foreach (var hookBase in hookBases ?? throw new ArgumentNullException(nameof(hookBases))) {
             if (!IsHookBase(hookBase)) {
                 throw new ArgumentException(
@@ -41,7 +60,7 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
         return this;
     }
 
-    public PipelineBuilder<TMessage> ValidatorsOf(params Type[] validatorBases) {
+    public PipelineBuilder ValidatorsOf(params Type[] validatorBases) {
         foreach (var validatorBase in validatorBases ?? throw new ArgumentNullException(nameof(validatorBases))) {
             if (!IsValidatorBase(validatorBase)) {
                 throw new ArgumentException(
@@ -57,7 +76,7 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
         return this;
     }
 
-    public PipelineBuilder<TMessage> Calls(params Type[] calls) {
+    public PipelineBuilder Calls(params Type[] calls) {
         foreach (var call in calls ?? throw new ArgumentNullException(nameof(calls))) {
             if (!HandlerCalls.IsCall(call)) {
                 throw new ArgumentException(
@@ -73,7 +92,7 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
         return this;
     }
 
-    public PipelineBuilder<TMessage> AfterHandled<THandler>(Action<THandler> call) where THandler : class {
+    public PipelineBuilder AfterHandled<THandler>(Action<THandler> call) where THandler : class {
         if (call is null) {
             throw new ArgumentNullException(nameof(call));
         }
@@ -83,30 +102,33 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
         return this;
     }
 
-    public PipelineBuilder<TMessage> Runner<TRunner>() where TRunner : IRunner {
+    public PipelineBuilder Runner<TRunner>() where TRunner : IRunner {
         runner = typeof(TRunner);
         return this;
     }
 
-    public PipelineBuilder<TMessage> BeforeStep<TStep>(int priority = Pipeline.ValidationPriority)
+    public PipelineBuilder BeforeStep<TStep>(int priority = Pipeline.ValidationPriority)
         where TStep : BeforeStep {
         AddOnce(beforeSteps, new PipelineStep(typeof(TStep), priority), "a before");
         return this;
     }
 
-    public PipelineBuilder<TMessage> AfterStep<TStep>(int priority = Pipeline.ValidationPriority)
+    public PipelineBuilder AfterStep<TStep>(int priority = Pipeline.ValidationPriority)
         where TStep : AfterStep {
         AddOnce(afterSteps, new PipelineStep(typeof(TStep), priority), "an after");
         return this;
     }
 
     public Pipeline Build(IServiceProvider services) =>
-        new(Definition(), services ?? throw new ArgumentNullException(nameof(services)));
+        Pipeline.Standalone(Definition(), services ?? throw new ArgumentNullException(nameof(services)));
 
     internal PipelineDefinition Definition() =>
-        new(typeof(TMessage), [.. handlerBases], [.. handlers], [.. hookBases],
+        new(message, [.. handlerBases], [.. handlers], [.. hookBases],
             validatorBases.Count > 0 ? [.. validatorBases] : [typeof(Validator<>)], runner,
-            [.. beforeSteps], [.. afterSteps], [.. calls], [.. afterHandled]);
+            [.. beforeSteps], [.. afterSteps], [.. calls], [.. afterHandled]) {
+            SingleHandler = singleHandler,
+            EndsRun = endsRun,
+        };
 
     static bool IsValidatorBase(Type? type) =>
         type is { IsGenericTypeDefinition: true }
@@ -121,10 +143,10 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
     static bool IsStep(Type type) =>
         typeof(BeforeStep).IsAssignableFrom(type) || typeof(AfterStep).IsAssignableFrom(type);
 
-    static void AddOnce(List<PipelineStep> steps, PipelineStep step, string stage) {
+    void AddOnce(List<PipelineStep> steps, PipelineStep step, string stage) {
         if (steps.Exists(added => added.Step == step.Step)) {
             throw new InvalidOperationException(
-                $"{step.Step.FullName} is already {stage} step of the pipeline of {typeof(TMessage).Name}. "
+                $"{step.Step.FullName} is already {stage} step of the pipeline of {message.Name}. "
                 + "Add each step one time.");
         }
         steps.Add(step);
