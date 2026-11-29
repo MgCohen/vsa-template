@@ -40,4 +40,16 @@ public sealed class NotesPageTests {
         await Assertions.Expect(notes.Note(title)).ToBeVisibleAsync();
         await Assertions.Expect(notes.TitleInput).ToHaveValueAsync("");
     }
+
+    [Test]
+    public async Task A_note_created_in_one_tab_shows_in_the_other_tab_with_no_reload() {
+        var first = await Browser.OpenPageAsync();
+        var second = await Browser.OpenPageAsync();
+        var title = $"Note {Guid.NewGuid():N}";
+
+        await first.CreateNoteAsync(title);
+
+        await Assertions.Expect(first.Note(title)).ToBeVisibleAsync();
+        await Assertions.Expect(second.Note(title)).ToBeVisibleAsync();
+    }
 }
