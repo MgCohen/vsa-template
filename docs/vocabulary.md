@@ -19,7 +19,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 
 | Term | Meaning | Code names |
 |---|---|---|
-| App | A block that runs. Its app class is the check entry and the lifecycle: `Run(host)` gives an `AppInstance`, and the instance stops the run | `App`, `App<TKernel>`, `IApp`, `NotesApp`, `EngineApp`; the root record `App` |
+| App | A block that runs. Its app class is the check entry and the lifecycle of one run: `AppBuilder<TApp>.WithHost(host).Run()` gives the running app, and `app.Stop()` stops it | `App`, `App<TKernel>`, `AppBuilder<TApp>`, `IApp`, `NotesApp`, `EngineApp`; the root record `App` |
 | Host | The platform of an app. The host class builds the services and disposes them. It does not run or wait | `AppHost`, `WebHost`, `ConsoleHost`; the layer record `Host` |
 | Kernel | The install point of an architecture. `Core` installs the core services, then the kernel of the pack installs the layers | `Kernel`, `Core`, `VsaKernel` |
 | Operation (host) | The message of a host: a name and string values. The kernel converts it to its own message. It is not an engine operation | `Operation` (Umpire.Kernels), `IOperationConverter`, `OperationSends` |

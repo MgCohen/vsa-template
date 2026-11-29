@@ -107,18 +107,19 @@ The runtime references no definition code. The type helpers `LoadedTypes` and `C
 ## How the kernel starts an app
 
 ```
-App.Run(host)                             Umpire.Kernels: the entry gives a new host with its arguments
+AppBuilder<TApp>.WithHost(host).Run()    Umpire.Kernels: the entry gives a new host with its arguments
 ├─ start
-│  ├─ AppHost.Build(app)                  open: plain, console or web
-│  │  └─ Compose(services, arguments, app.Kernel, types)         fixed
-│  │     ├─ Core.Install                  the core services
-│  │     ├─ Kernel.Install                Kernel.Configure (VsaKernel: the VSA layers)
-│  │     ├─ Module.Install                each module, in Order, then by name
-│  │     ├─ AppHost.Configure             open
-│  │     └─ DefaultLogging                the null logger, if no logger exists
+│  ├─ AppHost.CreateServices()            open: plain, console or web
+│  ├─ Composer.Compose(services)          fixed
+│  │  ├─ Core.Install                     the core services
+│  │  ├─ Kernel.Install                   Kernel.Configure (VsaKernel: the VSA layers)
+│  │  ├─ Module.Install                   each module of WithModules, in Order, then by name
+│  │  ├─ the steps                        the host step (AppHost.Configure), then WithServices and WithStep
+│  │  └─ DefaultLogging                   the null logger, if no logger exists
+│  ├─ AppHost.BuildProvider(services)     open
 │  └─ AppHost.Start(services, stop)       open: the host work and its stop sources
-├─ return the AppInstance
-└─ the stop                               OnStop, then AppHost.Dispose, then AppInstance.Completion
+├─ return the running app
+└─ the stop                               OnStop, then AppHost.Dispose, then app.Completion
 ```
 
 See `composition.md` for each step.

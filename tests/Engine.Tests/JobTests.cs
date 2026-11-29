@@ -70,9 +70,9 @@ public sealed class JobTests {
     [TestCase(ReportMode.Warn, 0)]
     public async Task The_console_entry_converts_the_report_of_a_job_into_the_exit_code(ReportMode mode, int exitCode) {
         string[] args = ["jobs", "build", "--project", root, "--bin", root, "--mode", mode.ToString()];
-        var host = new EngineConsoleHost(args) { ModuleProvider = new FixedModules(RunEngineTests.EngineModules()) };
+        var host = new EngineConsoleHost(args);
         try {
-            var services = host.Build(new EngineApp());
+            var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
             using var scope = services.CreateScope();
 
             var result = await scope.ServiceProvider.SendAsync(
@@ -124,9 +124,9 @@ public sealed class JobTests {
 
     [Test]
     public void The_console_entry_names_the_two_jobs() {
-        var host = new EngineConsoleHost(["jobs", "check"]) { ModuleProvider = new FixedModules(RunEngineTests.EngineModules()) };
+        var host = new EngineConsoleHost(["jobs", "check"]);
         try {
-            var services = host.Build(new EngineApp());
+            var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
             var names = services.GetRequiredService<IOperationConverter>().Names;
 

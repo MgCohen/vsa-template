@@ -17,15 +17,15 @@ public sealed class EngineConsoleHost : ConsoleHost {
     public EngineConsoleHost(string[] args) : base(args) {
     }
 
-    public override IServiceProvider Build(App app) {
+    protected override IServiceCollection CreateServices() {
         if (HookMismatch.HasNoJobWord(Args)) {
             mismatch = HookMismatch.Mode(HostArguments.Read(Args));
             Args = [.. JobWords];
         }
-        return base.Build(app);
+        return base.CreateServices();
     }
 
-    public override void Start(IServiceProvider services, AppStop stop) {
+    protected override void Start(IServiceProvider services, AppStop stop) {
         if (mismatch is { } mode) {
             stop.Request(ConsoleReport.Write(mode, [HookMismatch.Finding]));
             return;

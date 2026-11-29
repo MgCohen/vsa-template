@@ -64,7 +64,7 @@ public sealed class LocalHostTests {
 
         var error = Assert.Throws<InvalidOperationException>(() => stopped.Host.Send(new PingRequest("Ann")));
 
-        Assert.That(error!.Message, Is.EqualTo("TestLocalHost does not run. Give it to App.Run before Send."));
+        Assert.That(error!.Message, Is.EqualTo("TestLocalHost does not run. Run the app with this host before Send."));
     }
 
     [Test]

@@ -3,5 +3,7 @@ namespace Umpire.Kernels;
 public interface IApp {
     AppState State { get; }
 
-    AppInstance Run(AppHost host);
+    Task<int> Completion { get; }
+
+    void Stop(int exitCode = 0);
 }

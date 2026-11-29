@@ -1,1 +1,1 @@
-return await new OneLine.Host.OneLineApp().Run(new Umpire.Kernels.AppHost(args));
+return await Umpire.Kernels.AppBuilder<OneLine.Host.OneLineApp>.WithHost(new Umpire.Kernels.AppHost(args)).Run();

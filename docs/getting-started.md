@@ -67,7 +67,7 @@ public class ShopApp : App<VsaKernel>;
 
 ```csharp
 // App/Program.cs
-return await new Shop.Host.ShopApp().Run(new Umpire.Hosts.Console.ConsoleHost(args));
+return await Umpire.Kernels.AppBuilder<Shop.Host.ShopApp>.WithHost(new Umpire.Hosts.Console.ConsoleHost(args)).Run();
 ```
 
 The setup tasks are in [scaffolding.md](scaffolding.md) ("Setup tasks").

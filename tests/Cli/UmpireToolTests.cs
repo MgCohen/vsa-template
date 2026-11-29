@@ -195,7 +195,7 @@ public sealed class UmpireToolTests {
             public class ShopApp : App<EcsKernel>;
             """);
         File.WriteAllText(Path.Combine(app, "App", "Program.cs"), $"""
-            return await new Shop.Host.ShopApp().Run(new {hostNamespace}.{host}(args));
+            return await Umpire.Kernels.AppBuilder<Shop.Host.ShopApp>.WithHost(new {hostNamespace}.{host}(args)).Run();
             """);
 
         Dotnet.Run(app, env, "build", "Shop.csproj", "-nodeReuse:false").EnsureSuccess();

@@ -1,5 +1,6 @@
 namespace Umpire.Kernels;
 
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -11,11 +12,13 @@ public abstract class App : IApp {
     static readonly SynchronizationContext threadPoolWhenNoAppThread = new();
 
     readonly object gate = new();
+    readonly ManualResetEventSlim stopped = new();
+    readonly TaskCompletionSource<int> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
     AppHost? host;
     IServiceProvider? services;
     ILogger? log;
     AppState state;
-    int generation;
+    bool started;
     bool starting;
     int startThread = NoThread;
     int stopThread = NoThread;
@@ -23,8 +26,6 @@ public abstract class App : IApp {
     bool stopRequested;
     int exitCode;
     Exception? stopError;
-    ManualResetEventSlim stopped = new(initialState: true);
-    TaskCompletionSource<int> completion = null!;
 
     public abstract Kernel Kernel { get; }
 
@@ -36,6 +37,17 @@ public abstract class App : IApp {
         }
     }
 
+    public Task<int> Completion {
+        get {
+            lock (gate) {
+                if (!started) {
+                    throw NotStarted();
+                }
+            }
+            return completion.Task;
+        }
+    }
+
     protected internal IServiceProvider? Services {
         get {
             lock (gate) {
@@ -44,30 +56,72 @@ public abstract class App : IApp {
         }
     }
 
-    public AppInstance Run(AppHost host) {
-        if (host is null) {
-            throw new ArgumentNullException(nameof(host));
-        }
-        var current = Begin();
-        try {
-            host.Claim();
-        } catch {
-            EndFailedStart(stopped);
-            throw;
-        }
-        ManualResetEventSlim done;
-        Task<int> completed;
+    public TaskAwaiter<int> GetAwaiter() => Completion.GetAwaiter();
+
+    public async ValueTask DisposeAsync() {
         lock (gate) {
-            done = stopped;
-            completed = completion.Task;
+            if (!started) {
+                return;
+            }
+        }
+        Stop();
+        await completion.Task.ConfigureAwait(false);
+    }
+
+    public void Stop(int exitCode = 0) {
+        var thread = Environment.CurrentManagedThreadId;
+        bool inline;
+        bool deferred;
+        lock (gate) {
+            if (!started || (state == AppState.Stopped && !starting) || stopThread == thread) {
+                return;
+            }
+            inline = !starting && state == AppState.Running && OnAppThread();
+            deferred = (starting && startThread == thread) || HostWork.IsCurrent;
+            if (inline && !stopRequested) {
+                this.exitCode = exitCode;
+            }
+        }
+        if (inline) {
+            StopNow();
+            return;
+        }
+        OnRequest(exitCode);
+        if (deferred) {
+            return;
+        }
+        stopped.Wait();
+        Exception? error;
+        lock (gate) {
+            error = stopError;
+        }
+        if (error is not null) {
+            ExceptionDispatchInfo.Capture(error).Throw();
+        }
+    }
+
+    internal void Start(AppHost runHost, IServiceProvider provider) {
+        bool again;
+        lock (gate) {
+            again = started;
+            started = true;
+            if (!again) {
+                starting = true;
+                startThread = Environment.CurrentManagedThreadId;
+                appThread = SynchronizationContext.Current;
+            }
+        }
+        if (again) {
+            runHost.Dispose();
+            throw new InvalidOperationException($"{GetType().Name} already ran. Give a new app to each AppBuilder.");
         }
         try {
-            Launch(host, current);
-        } catch {
+            Launch(runHost, provider);
+        } catch (Exception e) {
             try {
-                host.Dispose();
+                runHost.Dispose();
             } finally {
-                EndFailedStart(done);
+                EndFailedStart(e);
             }
             throw;
         }
@@ -78,48 +132,7 @@ public abstract class App : IApp {
             requested = stopRequested;
         }
         if (requested) {
-            Dispatch(current);
-        }
-        return new AppInstance(this, current, completed);
-    }
-
-    internal AppState StateOf(int run) {
-        lock (gate) {
-            return run == generation ? state : AppState.Stopped;
-        }
-    }
-
-    internal void Stop(int run, int code) {
-        var thread = Environment.CurrentManagedThreadId;
-        bool inline;
-        bool deferred;
-        ManualResetEventSlim done;
-        lock (gate) {
-            if (run != generation || (state == AppState.Stopped && !starting) || stopThread == thread) {
-                return;
-            }
-            done = stopped;
-            inline = !starting && state == AppState.Running && OnAppThread();
-            deferred = (starting && startThread == thread) || HostWork.IsCurrent;
-            if (inline && !stopRequested) {
-                exitCode = code;
-            }
-        }
-        if (inline) {
-            StopNow(run);
-            return;
-        }
-        OnRequest(run, code);
-        if (deferred) {
-            return;
-        }
-        done.Wait();
-        Exception? error;
-        lock (gate) {
-            error = run == generation ? stopError : null;
-        }
-        if (error is not null) {
-            ExceptionDispatchInfo.Capture(error).Throw();
+            Dispatch();
         }
     }
 
@@ -129,55 +142,45 @@ public abstract class App : IApp {
     protected virtual void OnStop() {
     }
 
-    int Begin() {
-        lock (gate) {
-            if (state != AppState.Stopped || starting) {
-                throw new InvalidOperationException(
-                    $"{GetType().Name} is already running. Stop its AppInstance before the next Run.");
-            }
-            starting = true;
-            startThread = Environment.CurrentManagedThreadId;
-            appThread = SynchronizationContext.Current;
-            stopRequested = false;
-            exitCode = 0;
-            stopError = null;
-            stopped = new ManualResetEventSlim();
-            completion = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
-            return ++generation;
-        }
+    InvalidOperationException NotStarted() {
+        var name = GetType().Name;
+        return new InvalidOperationException(
+            $"{name} does not run. Run it with AppBuilder<{name}>.WithHost(host).Run().");
     }
 
-    void Launch(AppHost started, int current) {
-        var provider = started.Build(this);
+    void Launch(AppHost runHost, IServiceProvider provider) {
         MessageStart.Check(provider);
         var stop = provider.GetRequiredService<AppStop>();
         lock (gate) {
-            host = started;
+            host = runHost;
             services = provider;
             log = provider.GetService<ILoggerFactory>()?.CreateLogger(GetType());
         }
-        stop.Listen(code => OnRequest(current, code));
-        started.Start(provider, stop);
+        stop.Listen(OnRequest);
+        runHost.StartHost(provider, stop);
         lock (gate) {
             state = AppState.Running;
         }
         OnStart();
     }
 
-    void EndFailedStart(ManualResetEventSlim done) {
+    void EndFailedStart(Exception error) {
         lock (gate) {
             host = null;
             services = null;
+            log = null;
             state = AppState.Stopped;
             starting = false;
             startThread = NoThread;
         }
-        done.Set();
+        stopped.Set();
+        completion.TrySetException(error);
+        _ = completion.Task.Exception;
     }
 
-    void OnRequest(int from, int code) {
+    void OnRequest(int code) {
         lock (gate) {
-            if (from != generation || stopRequested || (state != AppState.Running && !starting)) {
+            if (stopRequested || (state != AppState.Running && !starting)) {
                 return;
             }
             stopRequested = true;
@@ -186,47 +189,35 @@ public abstract class App : IApp {
                 return;
             }
         }
-        Dispatch(from);
+        Dispatch();
     }
 
-    void Dispatch(int from) {
+    void Dispatch() {
         SynchronizationContext? context;
         lock (gate) {
-            if (from != generation) {
-                return;
-            }
             context = appThread;
         }
         var target = context ?? threadPoolWhenNoAppThread;
-        target.Post(_ => StopPosted(from, onThreadPool: context is null), null);
+        target.Post(_ => StopPosted(onThreadPool: context is null), null);
     }
 
-    void StopPosted(int from, bool onThreadPool) {
-        lock (gate) {
-            if (from != generation) {
-                return;
-            }
-        }
+    void StopPosted(bool onThreadPool) {
         try {
-            StopNow(from, logErrors: onThreadPool);
+            StopNow(logErrors: onThreadPool);
         } catch when (onThreadPool) {
         }
     }
 
-    int StopNow(int run, bool logErrors = false) {
+    void StopNow(bool logErrors = false) {
         AppHost? stopping;
-        ManualResetEventSlim done;
-        TaskCompletionSource<int> completed;
         lock (gate) {
-            if (run != generation || state != AppState.Running || starting) {
-                return exitCode;
+            if (state != AppState.Running || starting) {
+                return;
             }
-            completed = completion;
             state = AppState.Stopping;
             stopRequested = true;
             stopThread = Environment.CurrentManagedThreadId;
             stopping = host;
-            done = stopped;
         }
         var error = RunStopSteps(stopping, logErrors);
         int code;
@@ -239,14 +230,13 @@ public abstract class App : IApp {
             code = exitCode;
             log = null;
         }
-        done.Set();
+        stopped.Set();
         if (error is not null) {
-            completed.TrySetException(error);
-            _ = completed.Task.Exception;
+            completion.TrySetException(error);
+            _ = completion.Task.Exception;
             ExceptionDispatchInfo.Capture(error).Throw();
         }
-        completed.TrySetResult(code);
-        return code;
+        completion.TrySetResult(code);
     }
 
     Exception? RunStopSteps(AppHost? stopping, bool logErrors) {

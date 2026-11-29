@@ -1,4 +1,5 @@
 using Umpire.Hosts.Web;
+using Umpire.Kernels;
 using Notes.Host;
 
-return await new NotesApp().Run(new WebHost(args));
+return await AppBuilder<NotesApp>.WithHost(new WebHost(args)).Run();
