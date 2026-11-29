@@ -12,7 +12,8 @@ Sources: `main` (`packs/Vsa/Kernel/Presenters/`), the spike PR #427 (`spikes/ses
 - A client keeps one scope. The client is the owner: it makes the scope, and it disposes the scope.
 - A scope that wants the events of other scopes says so with one call: `scope.Listen(dispatcher)`. The singleton list holds plain pairs: a scope and its dispatcher.
 - The one thing that a scope needs besides itself is a **dispatcher**: the thread or the context of its client. All work of a client scope runs on it. This gives one answer to the order and the thread questions.
-- The only host change: `LocalHost.OpenScope()`, which gives a `LocalScope` (the scope, and sends that run on its dispatcher). `host.SendAsync` keeps one new scope for each send, for the one-shot callers.
+- `LocalHost` keeps one scope, as each other client. It makes the scope at `Start` and disposes it at `Dispose`. Each send runs in it, on the dispatcher of the host. No new type.
+- `CompileHost` stops being a `LocalHost`: the compile entry is a server with one scope for each call, as `/api`.
 - A unit of work is a sibling scope with no link to its client. Its events reach the client scope by the normal layer 2 path.
 
 ## 1. Hosts and their scopes today
@@ -23,33 +24,66 @@ Sources: `main` (`packs/Vsa/Kernel/Presenters/`), the spike PR #427 (`spikes/ses
 | `WebHost` `/api` (`HttpApi.cs`) | One request scope for each call | No | No. A call is one-shot. No presenter lives there |
 | `ConsoleHost` (`ConsoleHost.cs:80`) | One scope for the one operation of the process | No | No. One-shot |
 | Unity with its own container (`host.Compose`) | The shell makes a scope for each screen | Yes | No. Presenters send with `IRequestSender` of that scope, so all work stays in it |
-| `LocalHost` (`LocalHost.cs:38`, `:49`) | One new scope for each `Send` | Sometimes | **Yes.** A caller outside the app (a test, a Unity shell that uses the transport) can not keep a scope |
+| `LocalHost` (`LocalHost.cs:38`, `:49`) | One new scope for each `Send` | Yes | **Yes.** A caller outside the app (a test, a Unity shell that uses the transport) can not keep a scope. Fix: `LocalHost` keeps one scope |
 | `VsaUnitTest` | `Handle` goes through `LocalHost` (a new scope each time). `Send` makes its own scope. `Provider` is the root | Yes (one test) | **Yes.** A presenter test can not see the events of its own requests |
-| `CompileHost` (engine) | `LocalHost`, a new scope for each stage | No | No. The stages keep their state in singletons. It must keep the per-send scope |
+| `CompileHost` (engine) | `LocalHost`, a new scope for each stage | No: one call for each stage, on many threads | No, today. It needs a scope for each call (`OperationLog` is scoped), so it leaves `LocalHost` |
 
-Fact: code inside the app never has this problem. A presenter gets `IRequestSender` from its own scope, so the handler runs in that scope. Only a transport that enters the app from outside makes new scopes. So the fix is in the transport, and only in `LocalHost`.
+Fact: code inside the app never has this problem. A presenter gets `IRequestSender` from its own scope, so the handler runs in that scope. Only a transport that enters the app from outside makes new scopes. `LocalHost` is our own transport, so we fix it, and do not add a second form beside it.
 
-### Smallest host change
+### Host change: `LocalHost` keeps one scope
+
+`LocalHost` is our own transport, so we change it to the rule of the other clients: one host, one scope. There is no `OpenScope`, no `LocalScope` and no `LocalSession`.
 
 ```csharp
 public class LocalHost : AppHost {
-    public LocalScope OpenScope(IScopeDispatcher? dispatcher = null) {
-        var provider = Running();
-        var scope = provider.CreateAsyncScope();
-        return new LocalScope(this, scope, dispatcher ?? new SerialDispatcher());
-    }
-}
+    AsyncServiceScope? scope;
+    readonly SerialDispatcher dispatcher = new();
 
-public sealed class LocalScope : IAsyncDisposable {
-    public IServiceProvider Services => scope.ServiceProvider;
-    public Task<IMessageResult> SendAsync(object message, CancellationToken ct = default) =>
-        dispatcher.RunAsync(() => host.SendInScopeAsync(Services, message, ct));
-    public Task IdleAsync() => dispatcher.IdleAsync();
-    public ValueTask DisposeAsync() => scope.DisposeAsync();
+    public IServiceProvider Services => scope?.ServiceProvider ?? throw LocalHostApps.NotRunning(GetType().Name);
+
+    public override void Start(IServiceProvider services, AppStop stop) {
+        scope = services.CreateAsyncScope();             // the one scope of the client
+        Services.Listen(Dispatcher);                     // VSA: only if the kernel adds presenters (see below)
+    }
+
+    protected virtual IScopeDispatcher Dispatcher => dispatcher;   // Unity: the main-thread context
+
+    internal Task<IMessageResult> SendMessageAsync(object message, CancellationToken ct) =>
+        dispatcher.RunAsync(() => Services.GetRequiredService<IMessageHub>().SendAsync(message, ct));
+
+    public override void Dispose() {
+        // wait for the sends, as today, then dispose the scope, then the root
+    }
 }
 ```
 
-This is `LocalSession` of #428 with two differences: the name says what it is (a scope), and each send runs on the dispatcher of the scope. It has no Open, no Close and no state of its own. `host.SendAsync(message)` stays as it is.
+- Each `host.SendAsync` runs in the one scope, on the dispatcher of the host. So the sends of one client run one after the other. Two sends of a test do not overlap in a scope that is not thread-safe.
+- `LocalHost` is in the kernel and knows no VSA. So the host does not call `Listen` itself. The kernel of the pack does: `VsaKernel` registers a start step (or the host gives its dispatcher as a service, `IScopeDispatcher`, and the VSA presenter code calls `Listen` on the first presenter delivery). This detail is open.
+- `HostWork.MarkCurrentFlow`, the converter check and the wait for the sends at `Dispose` stay.
+- A second client scope in the same process (layer 2 in a test) is a second app with its own host, or a scope from `host.Services.GetRequiredService<IServiceScopeFactory>()` that calls `Listen`.
+
+### Consequence: `CompileHost` is not a client
+
+`CompileHost` is a `LocalHost` today. With one scope it breaks:
+
+- The compiler runs the analyzer on many threads (`EnableConcurrentExecution`), and one static host serves each compilation of the compiler process (`CompileApp`).
+- `OperationLog` and `RunOptions` are scoped (`OperationsPlugin.cs:12`). With one scope, the findings of all projects and all threads go to one list, with no lock.
+
+The compile entry is a server, not a client: each call is a separate job, as an HTTP request of `/api`. So:
+
+| Option | Change | Opinion |
+|---|---|---|
+| a) `CompileHost : AppHost`, with its own send that makes one scope for each call (about 20 lines, the current `LocalHost` send) | Engine only | **Yes, now.** The rule is then "a scope is one client, and a server call is a client of one call" |
+| b) The engine makes the state of a job explicit: the job handler makes its `OperationLog` and `RunOptions`, and gives them to its operations | 13 engine files | Later. It is the right model for a job (a unit of work), but it is a separate change |
+
+`ConsoleHost` (one scope for the one operation of the process) and `WebHost` `/api` (one scope for each HTTP call) already follow the rule: the process, or the call, is the client.
+
+### Other users of `LocalHost`
+
+| User | Effect |
+|---|---|
+| `VsaUnitTest` | Good. `Handle` runs in the one scope of the test. `Send` uses the same scope in place of its own `CreateScope`. `Provider` becomes the scope, so a test resolves its presenter there and sees the events of its own requests |
+| `TestLocalHost` (`tests/Composition.Tests`) and `TestToolHost` (`tests/Cli`) | Check each test that depends on a new scope for each send. The handlers are scoped, so a handler with state now keeps it between sends |
 
 ## 2. Can we drop the `Session` type?
 
@@ -104,7 +138,7 @@ Scoped services are not thread-safe. Three sources of concurrent work in one sco
 | Source | Answer |
 |---|---|
 | A delivery from another scope | It goes to the dispatcher of the scope. It never runs on the thread of the publisher. This removes the rule of `main` "the flow of circuit X can run the presenters of circuit Y" |
-| The own work of the client (two clicks, two awaits) | The client runs on its dispatcher (Blazor circuit, Unity main thread). Work interleaves at `await`, as in each UI. `LocalScope.SendAsync` runs each send on its `SerialDispatcher`, so two sends of a test do not overlap |
+| The own work of the client (two clicks, two awaits) | The client runs on its dispatcher (Blazor circuit, Unity main thread). Work interleaves at `await`, as in each UI. `LocalHost` runs each send on its `SerialDispatcher`, so two sends of a test do not overlap |
 | Code that leaves the dispatcher (`Task.Run`, `ConfigureAwait(false)` in app code) and then publishes | The runner sees `IsCurrent == false` for the own scope, so it posts the delivery and does not wait. The presenters still run on the dispatcher |
 
 The rule for the runner:
@@ -166,13 +200,13 @@ The dispatchers:
 |---|---|---|
 | Blazor circuit | `InvokeAsync` of the circuit (`Dispatcher.CheckAccess` for `IsCurrent`) | `PresenterWatcher.Watch` calls `Services.Listen(...)`, in place of `MakeTheScopeLive` |
 | Unity screen | The main thread `SynchronizationContext` (`IsCurrent`: `SynchronizationContext.Current == context`) | The shell, one time, when it makes the scope |
-| Test, `LocalHost` caller | `SerialDispatcher`: a chain of tasks, `IsCurrent` by an `AsyncLocal` flag, and `IdleAsync()` | `LocalHost.OpenScope()` |
+| Test, `LocalHost` caller | `SerialDispatcher`: a chain of tasks, `IsCurrent` by an `AsyncLocal` flag, and `IdleAsync()` | `LocalHost`, one for the host |
 
 `SerialDispatcher` is about 30 lines. It replaces the queue of `PresenterScope`. The difference: its own chain runs the work, not the flow of whichever publish found the scope idle.
 
-`VsaUnitTest` opens one `LocalScope` for each test. `Handle` sends in it. A new `protected IServiceProvider Scope` gives the scope, so a test resolves its presenter there and sees the events of its own requests. A test of another scope opens a second `LocalScope` and awaits `IdleAsync()`.
+`VsaUnitTest` has one host, so one scope, for each test. `Handle` and `Send` run in it, and `Provider` is that scope. A test of another scope makes a second scope from `IServiceScopeFactory`, calls `Listen`, and awaits `IdleAsync()`.
 
-No change: `WebHost` `/api`, `ConsoleHost`, `CompileHost`, `IRequestSender`, the hub, `Pipeline`.
+No change: `WebHost` `/api`, `ConsoleHost`, `IRequestSender`, the hub, `Pipeline`.
 
 ## What it removes
 
@@ -194,9 +228,9 @@ From #428:
 | `Sessions` (68 lines) | Replaced by `Listeners`. `IdleAsync` moves to `SerialDispatcher` (one for each scope, not one for the app) |
 | `SessionPresenters`, `HandlersFrom`, `IHandlerSource`, the changes to `PipelineRun`, `PipelineBuilder`, `PipelineDefinition`, `MessageRoute` | Removed. No kernel pipeline change |
 | `TrackPresenters` and `Kernel.ConfigureAfterModules` | Removed. No kernel change |
-| `LocalSession` | Renamed `LocalScope`, plus the dispatcher |
+| `LocalSession`, `OpenSession`, `SendInSessionAsync`, `SendOperationInSessionAsync` | Removed. `LocalHost` itself keeps the one scope |
 
-The kernel change is then `LocalHost.OpenScope()` and `LocalScope` only. The rest is in the VSA pack.
+The kernel change is then `LocalHost` with one scope (and less code: no `CreateScope` for each send). The engine change is `CompileHost : AppHost` with a scope for each call. The rest is in the VSA pack.
 
 ## Open questions
 
@@ -205,4 +239,6 @@ The kernel change is then `LocalHost.OpenScope()` and `LocalScope` only. The res
 3. The dispatcher of a Blazor circuit: from the first `PresenterWatcher` (as the spike), or from a `CircuitHandler`. The component dispatcher is the circuit dispatcher, so the first watcher is enough, but a test must show it after that component ends.
 4. A limit on the posts of a slow or dead scope (spike Q8). Opinion: a limit, then stop listening, and the view loads its state again.
 5. Keep or remove the blocking `LocalHostApps.Send`.
-6. Name: `Listen` and `Listeners`, or keep `LiveScopes` with a new `Live(dispatcher)` call.
+6. Who calls `Listen` for `LocalHost`: the VSA kernel at start, or the first presenter delivery. The kernel host knows no VSA.
+7. `CompileHost`: option a now (a scope for each call), option b (explicit job state) later?
+8. Name: `Listen` and `Listeners`, or keep `LiveScopes` with a new `Live(dispatcher)` call.
