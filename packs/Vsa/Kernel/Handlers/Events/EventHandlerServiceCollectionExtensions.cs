@@ -5,12 +5,9 @@ using Umpire.Vsa.Contracts.Events;
 using Umpire.Messages.Handlers;
 
 public static class EventHandlerServiceCollectionExtensions {
-    public static IServiceCollection AddEventHandlers(this IServiceCollection services) {
-        services.AddScoped<IIntegrationEventPublisher, InProcessEventPublisher>();
+    public static IServiceCollection AddEventHandlers(this IServiceCollection services) =>
         services.AddPipeline(new PipelineBuilder<IntegrationEvent>()
-            .HandlersOf(typeof(IntegrationEventHandler<>))
+            .HandlersOf(typeof(IIntegrationEventHandler<>))
             .CallsEventHandlers()
             .HooksOf(typeof(BeforeEventHook<>), typeof(AfterEventHook<>)));
-        return services;
-    }
 }

@@ -3,7 +3,6 @@ namespace Umpire.Vsa.Handlers.Events;
 using Umpire.Messages.Handlers;
 
 public static class EventPipelineBuilderExtensions {
-    public static PipelineBuilder<TMessage> CallsEventHandlers<TMessage>(this PipelineBuilder<TMessage> builder)
-        where TMessage : class =>
+    public static PipelineBuilder CallsEventHandlers(this PipelineBuilder builder) =>
         builder.Calls(typeof(EventHandlerCall<>));
 }

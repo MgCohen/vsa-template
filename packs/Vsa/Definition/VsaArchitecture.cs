@@ -23,7 +23,7 @@ public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> whe
         kernel.Add<Domain>().And<Infrastructure>().And<Presenters>();
         var contracts = kernel.Add<Contracts>();
         contracts.Add<Contracts.Requests>();
-        contracts.Add<Contracts.Events>().Add<Contracts.Events.Publishing>();
+        contracts.Add<Contracts.Events>();
         contracts.Add<Contracts.Commands>();
         kernel.Add<Handlers>().Add<Handlers.Requests>().And<Handlers.Events>().And<Handlers.Commands>();
         kernel.Add<Views>().And<Composition>();
@@ -86,7 +86,6 @@ public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> whe
         BusRules(rules);
 
         rules.For<Handlers.Events>().Denies<Contracts.Requests>();
-        rules.For<Presenters>().Denies<Contracts.Events.Publishing>().Under<Kernel>();
         rules.For<Contracts.Requests>().Under<Feature>().Are(Trait.Record | Trait.Abstract);
         rules.For<Domain.Shared>().Are<Immutable>();
     }

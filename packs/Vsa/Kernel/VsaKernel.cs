@@ -9,9 +9,9 @@ using Umpire.Vsa.Presenters;
 
 public class VsaKernel : Kernel {
     protected override void Configure(IServiceCollection services, AppTypes types) {
-        services.AddRequestHandlers(types);
+        services.AddRequestHandlers();
         services.AddEventHandlers();
-        services.AddCommandHandlers(types);
+        services.AddCommandHandlers();
         services.AddPresenters(types);
         services.AddRequestConverter(types);
     }

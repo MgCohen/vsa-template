@@ -25,7 +25,7 @@ public abstract class VsaUnitTest {
 
     protected IServiceProvider Provider => Started().Provider;
 
-    protected RecordingEventPublisher Events => Provider.GetRequiredService<RecordingEventPublisher>();
+    protected RecordedEvents Events => Provider.GetRequiredService<RecordedEvents>();
 
     protected virtual IModuleProvider Modules => new ScannedModules();
 
@@ -34,8 +34,8 @@ public abstract class VsaUnitTest {
         services = [];
         services.AddLogging();
         services.AddSingleton(typeof(IRepository<,>), typeof(InMemoryRepository<,>));
-        services.AddSingleton<RecordingEventPublisher>();
-        services.AddSingleton<IIntegrationEventPublisher>(s => s.GetRequiredService<RecordingEventPublisher>());
+        services.AddSingleton<RecordedEvents>();
+        services.AddPipelineStep<RecordEvents>(int.MinValue);
         Configure(services);
     }
 
@@ -70,8 +70,9 @@ public abstract class VsaUnitTest {
     protected async Task<Result<TResult>> Send<TResult>(ICommand<TResult> command, CancellationToken ct = default) {
         ArgumentNullException.ThrowIfNull(command);
         using var scope = Provider.CreateScope();
-        var pipeline = new PipelineBuilder<IMessage>()
+        var pipeline = new PipelineBuilder(typeof(ICommand<>))
             .Handlers(HandlerOf(typeof(CommandHandler<,>), command.GetType()))
+            .SingleHandler()
             .CallsCommandHandlers()
             .Build(scope.ServiceProvider);
         return await pipeline.SendAsync<TResult>(command, ct).ConfigureAwait(false);
