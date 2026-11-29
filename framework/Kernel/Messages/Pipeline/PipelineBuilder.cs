@@ -10,6 +10,7 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
     readonly List<Type> calls = [];
     readonly List<AfterHandledCall> afterHandled = [];
     Type runner = typeof(InlineRunner);
+    Type? handlerSource;
 
     public PipelineBuilder<TMessage> Handlers<THandlerBase>() where THandlerBase : class =>
         HandlersOf(typeof(THandlerBase));
@@ -83,6 +84,11 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
         return this;
     }
 
+    public PipelineBuilder<TMessage> HandlersFrom<TSource>() where TSource : IHandlerSource {
+        handlerSource = typeof(TSource);
+        return this;
+    }
+
     public PipelineBuilder<TMessage> Runner<TRunner>() where TRunner : IRunner {
         runner = typeof(TRunner);
         return this;
@@ -106,7 +112,7 @@ public sealed class PipelineBuilder<TMessage> where TMessage : class {
     internal PipelineDefinition Definition() =>
         new(typeof(TMessage), [.. handlerBases], [.. handlers], [.. hookBases],
             validatorBases.Count > 0 ? [.. validatorBases] : [typeof(Validator<>)], runner,
-            [.. beforeSteps], [.. afterSteps], [.. calls], [.. afterHandled]);
+            [.. beforeSteps], [.. afterSteps], [.. calls], [.. afterHandled], handlerSource);
 
     static bool IsValidatorBase(Type? type) =>
         type is { IsGenericTypeDefinition: true }

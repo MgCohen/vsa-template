@@ -28,10 +28,10 @@ public sealed class ComposeTests {
     }
 
     [Test]
-    public async Task An_event_reaches_its_handler_and_a_live_presenter_with_no_host() {
+    public async Task An_event_reaches_its_handler_and_a_presenter_of_an_open_session_with_no_host() {
         await using var provider = Compose(new SignalsModule());
         await using var scope = provider.CreateAsyncScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
+        scope.ServiceProvider.GetRequiredService<Session>().Open();
         var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
 
         await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>()

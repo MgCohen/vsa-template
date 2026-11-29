@@ -33,6 +33,7 @@ sealed class MessageRoute {
     internal IReadOnlyList<Type> AfterHooks { get; init; } = [];
     internal IReadOnlyList<Type> AfterSteps { get; init; } = [];
     internal IReadOnlyList<string> CloseFailures { get; init; } = [];
+    internal Type? HandlerSource { get; init; }
 
     internal async Task<IMessageResult> CallAsync(RouteHandler handler, object instance, Envelope envelope) {
         var call = calls[handler] ?? throw NoCall(handler);

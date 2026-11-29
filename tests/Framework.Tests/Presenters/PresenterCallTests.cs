@@ -14,14 +14,15 @@ public sealed class PresenterCallTests {
     [Test]
     public async Task CallsPresentersTwoTimesRaisesChangedOneTime() {
         using var services = Services(new PipelineBuilder<IntegrationEvent>()
-            .Handlers(typeof(BeepPresenter)).CallsPresenters().CallsPresenters().Runner<LiveScopesRunner>());
+            .Handlers(typeof(BeepPresenter)).CallsPresenters().CallsPresenters()
+            .HandlersFrom<SessionPresenters>().Runner<SessionRunner>());
         using var scope = services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
+        scope.ServiceProvider.GetRequiredService<Session>().Open();
         var presenter = scope.ServiceProvider.GetRequiredService<BeepPresenter>();
         var changed = 0;
         presenter.Changed += () => changed++;
 
-        await services.GetRequiredService<IIntegrationEventPublisher>()
+        await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>()
             .PublishAsync(new Beeped(), CancellationToken.None);
 
         Assert.That(presenter.Beeps, Is.EqualTo(1));
@@ -32,10 +33,10 @@ public sealed class PresenterCallTests {
     public async Task TheEventPipelineDoesNotCallAPresenter() {
         using var services = Services(null);
         using var scope = services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
+        scope.ServiceProvider.GetRequiredService<Session>().Open();
         var presenter = scope.ServiceProvider.GetRequiredService<BeepPresenter>();
 
-        var result = await services.GetRequiredService<IIntegrationEventPublisher>()
+        var result = await scope.ServiceProvider.GetRequiredService<IIntegrationEventPublisher>()
             .PublishAsync(new Beeped(), CancellationToken.None);
 
         Assert.That(result.IsSuccess, Is.True);
@@ -45,14 +46,15 @@ public sealed class PresenterCallTests {
     static ServiceProvider Services(PipelineBuilder<IntegrationEvent>? presenters) {
         var services = new ServiceCollection();
         services.AddSingleton(new AppTypes(new FixedModules(), typeof(PresenterCallTests).Assembly));
-        services.AddSingleton<ILogger<LiveScopesRunner>>(NullLogger<LiveScopesRunner>.Instance);
-        services.AddSingleton<LiveScopes>();
-        services.AddScoped<PresenterScope>();
+        services.AddSingleton<ILogger<SessionRunner>>(NullLogger<SessionRunner>.Instance);
+        services.AddSingleton<Sessions>();
+        services.AddScoped<Session>();
         services.AddScoped<BeepPresenter>();
         services.AddEventHandlers();
         if (presenters is not null) {
             services.AddPipeline(presenters);
         }
+        services.TrackPresenters();
         return services.BuildServiceProvider();
     }
 

@@ -12,6 +12,14 @@ public static class LocalHostApps {
     public static Task<IMessageResult> SendAsync(this LocalHost host, Operation operation, CancellationToken ct = default) =>
         host.SendOperationAsync(operation, ct);
 
+    public static Task<IMessageResult> SendAsync(
+        this LocalSession session, object message, CancellationToken ct = default) =>
+        session.Host.SendInSessionAsync(session, message, ct);
+
+    public static Task<IMessageResult> SendAsync(
+        this LocalSession session, Operation operation, CancellationToken ct = default) =>
+        session.Host.SendOperationInSessionAsync(session, operation, ct);
+
     internal static InvalidOperationException NotRunning(string name) =>
         new($"{name} does not run. Give it to App.Run before Send.");
 }

@@ -15,4 +15,7 @@ public class VsaKernel : Kernel {
         services.AddPresenters(types);
         services.AddRequestConverter(types);
     }
+
+    protected override void ConfigureAfterModules(IServiceCollection services, AppTypes types) =>
+        services.TrackPresenters();
 }

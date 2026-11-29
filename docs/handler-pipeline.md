@@ -262,6 +262,7 @@ public sealed class ArenaModule : Module {
 | `.HooksOf(typeof(A<>), typeof(B<,>))` | Each hook of the modules that derives from these bases. A step base is not a hook base. With no `HooksOf`, no hook runs |
 | `.Calls(typeof(A<>))` | The handler calls of this pipeline. Each kind has a short form, for example `.CallsCommandHandlers()` |
 | `.AfterHandled<THandler>(action)` | An action on each `THandler` instance after its call returns a result. Add each action one time |
+| `.HandlersFrom<TSource>()` | An `IHandlerSource` of the scope gives each handler instance of an event. A handler that the source does not give does not run, and the pipeline does not make it. Default: the pipeline resolves or makes each handler |
 | `.Runner<TRunner>()` | The runner. Default: `InlineRunner` |
 | `.ValidatorsOf(typeof(A<>))` | The validator bases of this pipeline. Default: `Validator<>` |
 | `.BeforeStep<T>(priority)`, `.AfterStep<T>(priority)` | A step of this pipeline. `T` derives from `BeforeStep` or `AfterStep`. Default priority 0. Add each step one time |
@@ -282,7 +283,7 @@ Each kind adds its default pipeline with `AddPipeline`, as a module does:
 |---|---|---|
 | Commands | `CommandHandler<,>`, `.CallsCommandHandlers()` | `BeforeCommandHook<>`, `AfterCommandHook<,>` |
 | Events | `IntegrationEventHandler<>`, `.CallsEventHandlers()` | `BeforeEventHook<>`, `AfterEventHook<>` |
-| Presenters | `Presenter`, `.CallsPresenters()`, runner `LiveScopesRunner`, validators `PresenterValidator<>` | None |
+| Presenters | `Presenter`, `.CallsPresenters()`, handler source `SessionPresenters`, runner `SessionRunner`, validators `PresenterValidator<>` | None |
 | Requests | `RequestHandler<,>`, `.CallsRequestHandlers()` | None |
 
 A message base has one pipeline for each handler base: a second `AddPipeline` with the same message base and a related handler base fails. Two handler bases are related if one derives from the other. A listed handler counts as a handler base. The command and the request defaults both have the base `IMessage`, with different handler bases.
@@ -297,7 +298,7 @@ A command or a request goes to one pipeline. An event (`IBroadcastMessage`) goes
 IIntegrationEventPublisher.PublishAsync(event)
  └─ Pipelines.PublishAsync
      1. events      IntegrationEventHandler<>   in the scope of the publish     → its result is the result of the publish
-     2. presenters  Presenter                   in each live presenter scope    → only if 1 is Accepted
+     2. presenters  Presenter                   in each open session            → only if 1 is Accepted
      3. a module broadcast pipeline, for example an audit                       → only if 1 is Accepted
 ```
 

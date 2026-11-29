@@ -50,6 +50,7 @@ public class AppHost : IDisposable {
             module.Install(services, settings);
         }
         CloseOpenDescriptors(services, types, kernelServices);
+        kernel.InstallAfterModules(services, types);
         Configure(services, types);
         DefaultLogging.AddIfMissing(services);
     }

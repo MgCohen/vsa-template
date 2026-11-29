@@ -1,5 +1,6 @@
 namespace Composition.Tests;
 
+using System.Runtime.CompilerServices;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Composition;
@@ -110,7 +111,38 @@ public sealed class LocalHostTests {
             .Select(method => method.GetParameters()[0].ParameterType)
             .ToList();
 
-        Assert.That(hosts, Has.Count.EqualTo(5).And.All.EqualTo(typeof(LocalHost)));
+        Assert.That(hosts.Count(host => host == typeof(LocalHost)), Is.EqualTo(5));
+        Assert.That(hosts.Count(host => host == typeof(LocalSession)), Is.EqualTo(3));
+        Assert.That(hosts, Has.Count.EqualTo(8));
+    }
+
+    [Test]
+    public async Task A_session_sends_each_message_in_its_own_scope() {
+        using var session = app.Host.OpenSession();
+
+        var first = await session.SendAsync(new ScopeRequest());
+        var second = await session.SendAsync(new ScopeRequest());
+        var outside = await app.Host.SendAsync(new ScopeRequest());
+
+        Assert.That(first.Value.Scope, Is.EqualTo(RuntimeHelpers.GetHashCode(session.Services)));
+        Assert.That(second.Value.Scope, Is.EqualTo(first.Value.Scope));
+        Assert.That(outside.Value.Scope, Is.Not.EqualTo(first.Value.Scope));
+    }
+
+    [Test]
+    public void A_session_refuses_a_message_with_no_operation() {
+        using var session = app.Host.OpenSession();
+
+        Assert.ThrowsAsync<InvalidOperationException>(() => session.SendAsync(new NotARequest()));
+    }
+
+    [Test]
+    public void OpenSession_before_Start_gives_a_clear_error() {
+        var stopped = new LocalApp<TestLocalHost>(new PingModule());
+
+        var error = Assert.Throws<InvalidOperationException>(() => stopped.Host.OpenSession());
+
+        Assert.That(error!.Message, Is.EqualTo("TestLocalHost does not run. Give it to App.Run before Send."));
     }
 
     public sealed class PingModule : Module;
@@ -122,6 +154,15 @@ public sealed class LocalHostTests {
     public sealed record LoudPingRequest(string Name) : PingRequest(Name);
 
     public sealed record NotARequest;
+
+    public sealed record ScopeRequest : IRequest<ScopeResponse>;
+
+    public sealed record ScopeResponse(int Scope) : IResponse;
+
+    public sealed class ScopeHandler(IServiceProvider scope) : RequestHandler<ScopeRequest, ScopeResponse> {
+        public override Task<Result<ScopeResponse>> HandleAsync(IEnvelope<ScopeRequest> envelope) =>
+            Task.FromResult<Result<ScopeResponse>>(new ScopeResponse(RuntimeHelpers.GetHashCode(scope)));
+    }
 
     public sealed record SlowRequest : IRequest<SlowResponse>;
 

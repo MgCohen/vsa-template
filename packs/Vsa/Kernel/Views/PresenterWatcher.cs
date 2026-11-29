@@ -11,7 +11,7 @@ public abstract class PresenterWatcher : ComponentBase, IDisposable {
     [Inject] IServiceProvider Services { get; set; } = default!;
 
     protected void Watch(params Presenter[] presenters) {
-        MakeTheScopeLive();
+        OpenTheSession();
         if (Enumerable.SequenceEqual(watched, presenters, ReferenceEqualityComparer.Instance)) {
             return;
         }
@@ -22,7 +22,7 @@ public abstract class PresenterWatcher : ComponentBase, IDisposable {
         }
     }
 
-    void MakeTheScopeLive() => Services.GetService<PresenterScope>();
+    void OpenTheSession() => Services.GetRequiredService<Session>().Open(work => InvokeAsync(work));
 
     async void OnChanged() {
         if (disposed) {

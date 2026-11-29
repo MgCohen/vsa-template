@@ -73,8 +73,13 @@ static class PipelineRun {
             return await route.CallAsync(handler, Resolve<IHandler>(handler.Handler, envelope), envelope);
         }
         IMessageResult result = (Result<Unit>)Unit.Value;
+        var source = route.HandlerSource is { } sourceType ? Resolve<IHandlerSource>(sourceType, envelope) : null;
         foreach (var handler in route.Handlers) {
-            var handled = await OneOfManyAsync(route, handler, envelope);
+            var instance = source is null ? null : source.Find(handler.Handler);
+            if (source is not null && instance is null) {
+                continue;
+            }
+            var handled = await OneOfManyAsync(route, handler, instance, envelope);
             if (!handled.IsSuccess && result.IsSuccess) {
                 result = handled;
             }
@@ -82,9 +87,10 @@ static class PipelineRun {
         return result;
     }
 
-    static async Task<IMessageResult> OneOfManyAsync(MessageRoute route, RouteHandler handler, Envelope envelope) {
+    static async Task<IMessageResult> OneOfManyAsync(
+        MessageRoute route, RouteHandler handler, object? found, Envelope envelope) {
         try {
-            return await route.CallAsync(handler, Resolve<IHandler>(handler.Handler, envelope), envelope);
+            return await route.CallAsync(handler, found ?? Resolve<IHandler>(handler.Handler, envelope), envelope);
         } catch (Exception e)
             when (e is not OperationCanceledException || !envelope.Cancellation.IsCancellationRequested) {
             envelope.AddHandlerException(e);

@@ -28,6 +28,39 @@ public class LocalHost : AppHost {
         base.Dispose();
     }
 
+    public LocalSession OpenSession() {
+        lock (gate) {
+            var provider = services ?? throw LocalHostApps.NotRunning(GetType().Name);
+            return new LocalSession(this, provider.CreateScope());
+        }
+    }
+
+    internal async Task<IMessageResult> SendInSessionAsync(
+        LocalSession session, object message, CancellationToken ct) {
+        if (message is null) {
+            throw new ArgumentNullException(nameof(message));
+        }
+        Begin(message.GetType());
+        try {
+            HostWork.MarkCurrentFlow();
+            var hub = session.Services.GetRequiredService<IMessageHub>();
+            return await hub.SendAsync(message, ct).ConfigureAwait(false);
+        } finally {
+            End();
+        }
+    }
+
+    internal async Task<IMessageResult> SendOperationInSessionAsync(
+        LocalSession session, Operation operation, CancellationToken ct) {
+        Begin(null);
+        try {
+            HostWork.MarkCurrentFlow();
+            return await session.Services.SendAsync(operation, ct).ConfigureAwait(false);
+        } finally {
+            End();
+        }
+    }
+
     internal async Task<IMessageResult> SendMessageAsync(object message, CancellationToken ct) {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));

@@ -12,29 +12,86 @@ using Umpire.Vsa.Presenters;
 
 public sealed class PresenterPipelineTests {
     [Test]
-    public async Task APresenterOfALiveScopeGetsItsEventAndRaisesChanged() {
+    public async Task APresenterOfTheOriginSessionGetsItsEventBeforeThePublishReturns() {
         using var services = Services([typeof(CountPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var presenter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
         var changed = 0;
         presenter.Changed += () => changed++;
 
-        await Publish(services, new Counted(3), CancellationToken.None);
+        await Publish(scope, new Counted(3), CancellationToken.None);
 
         Assert.That(presenter.Total, Is.EqualTo(3));
         Assert.That(changed, Is.EqualTo(1));
     }
 
     [Test]
+    public async Task APresenterOfAnotherSessionGetsTheEventAfterThePublish() {
+        using var services = Services([typeof(SlowPresenter)]);
+        using var origin = OpenSession(services);
+        using var other = OpenSession(services);
+        var presenter = other.ServiceProvider.GetRequiredService<SlowPresenter>();
+
+        var publish = Publish(origin, new Counted(1), CancellationToken.None);
+
+        Assert.That(await Task.WhenAny(publish, Task.Delay(TimeSpan.FromSeconds(5))), Is.SameAs(publish));
+        Assert.That(presenter.Handled, Is.Zero);
+        presenter.Release();
+        await Settle(services);
+        Assert.That(presenter.Handled, Is.EqualTo(1));
+    }
+
+    [Test]
+    public async Task TheDispatcherOfASessionRunsEachDeliveryToIt() {
+        using var services = Services([typeof(CountPresenter)]);
+        var dispatched = 0;
+        using var scope = OpenSession(services, async work => {
+            Interlocked.Increment(ref dispatched);
+            await work();
+        });
+        var presenter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
+
+        await Publish(services, new Counted(2), CancellationToken.None);
+        await Settle(services);
+
+        Assert.That(presenter.Total, Is.EqualTo(2));
+        Assert.That(dispatched, Is.EqualTo(1));
+    }
+
+    [Test]
+    public async Task ADeliveryDoesNotMakeAPresenter() {
+        using var services = Services([typeof(CountPresenter), typeof(OtherPresenter)]);
+        using var scope = OpenSession(services);
+        var other = scope.ServiceProvider.GetRequiredService<OtherPresenter>();
+
+        await Publish(scope, new Counted(3), CancellationToken.None);
+
+        Assert.That(scope.ServiceProvider.GetRequiredService<CountPresenter>().Total, Is.Zero);
+        Assert.That(other.Seen, Is.Zero);
+    }
+
+    [Test]
+    public async Task AScopeThatIsNotOpenGetsNothingAlsoFromItsOwnPublish() {
+        using var services = Services([typeof(CountPresenter)]);
+        using var scope = services.CreateScope();
+        var presenter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
+
+        await Publish(scope, new Counted(3), CancellationToken.None);
+        await Settle(services);
+
+        Assert.That(presenter.Total, Is.Zero);
+    }
+
+    [Test]
     public async Task APresenterWithTwoEventsGetsEachOne() {
         using var services = Services([typeof(TwoEventsPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var presenter = scope.ServiceProvider.GetRequiredService<TwoEventsPresenter>();
         var changed = 0;
         presenter.Changed += () => changed++;
 
-        await Publish(services, new Counted(4), CancellationToken.None);
-        await Publish(services, new Other(), CancellationToken.None);
+        await Publish(scope, new Counted(4), CancellationToken.None);
+        await Publish(scope, new Other(), CancellationToken.None);
 
         Assert.That(presenter.Total, Is.EqualTo(4));
         Assert.That(presenter.Others, Is.EqualTo(1));
@@ -44,67 +101,76 @@ public sealed class PresenterPipelineTests {
     [Test]
     public async Task AFailedHandlerStillRaisesChanged() {
         using var services = Services([typeof(ErrorPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var changed = 0;
         scope.ServiceProvider.GetRequiredService<ErrorPresenter>().Changed += () => changed++;
 
-        await Publish(services, new Counted(1), CancellationToken.None);
+        await Publish(scope, new Counted(1), CancellationToken.None);
 
         Assert.That(changed, Is.EqualTo(1));
     }
 
     [Test]
-    public async Task TheEnvelopeHasTheServicesOfThePresenterScope() {
+    public async Task TheEnvelopeHasTheServicesOfTheSession() {
         using var services = Services([typeof(CountPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
+        var presenter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
+        using var request = services.CreateScope();
 
-        await Publish(services, new Counted(1), CancellationToken.None);
+        await Publish(request, new Counted(1), CancellationToken.None);
+        await Settle(services);
 
-        Assert.That(scope.ServiceProvider.GetRequiredService<CountPresenter>().Services, Is.SameAs(scope.ServiceProvider));
+        Assert.That(presenter.Services, Is.SameAs(scope.ServiceProvider));
     }
 
     [Test]
     public async Task APresenterWithNoHandlerForTheEventGetsNothing() {
         using var services = Services([typeof(CountPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var presenter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
         var changed = 0;
         presenter.Changed += () => changed++;
 
-        await Publish(services, new Other(), CancellationToken.None);
+        await Publish(scope, new Other(), CancellationToken.None);
 
         Assert.That(changed, Is.Zero);
     }
 
     [Test]
-    public async Task AScopeAfterItsEndGetsNothing() {
+    public async Task ASessionAfterItsEndGetsNothing() {
         using var services = Services([typeof(CountPresenter)]);
-        var scope = LiveScope(services);
+        var scope = OpenSession(services);
         var presenter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
         scope.Dispose();
 
         await Publish(services, new Counted(3), CancellationToken.None);
+        await Settle(services);
 
         Assert.That(presenter.Total, Is.Zero);
+        Assert.That(services.GetRequiredService<Sessions>().Count, Is.Zero);
     }
 
     [Test]
     public async Task AFailedHandlerDoesNotStopTheNextOne() {
         using var services = Services([typeof(BrokenPresenter), typeof(ErrorPresenter), typeof(CountPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
+        scope.ServiceProvider.GetRequiredService<BrokenPresenter>();
+        scope.ServiceProvider.GetRequiredService<ErrorPresenter>();
+        var counter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
 
-        await Publish(services, new Counted(2), CancellationToken.None);
+        await Publish(scope, new Counted(2), CancellationToken.None);
 
-        Assert.That(scope.ServiceProvider.GetRequiredService<CountPresenter>().Total, Is.EqualTo(2));
+        Assert.That(counter.Total, Is.EqualTo(2));
     }
 
     [Test]
-    public async Task ThePublishWaitsForTheHandlers() {
+    public async Task ThePublishWaitsForThePresentersOfItsOwnIdleSession() {
         using var services = Services([typeof(SlowPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var presenter = scope.ServiceProvider.GetRequiredService<SlowPresenter>();
 
-        var publish = Publish(services, new Counted(1), CancellationToken.None);
+        var publish = Publish(scope, new Counted(1), CancellationToken.None);
+        await presenter.Started.Task;
         Assert.That(publish.IsCompleted, Is.False);
         presenter.Release();
         await publish;
@@ -113,112 +179,117 @@ public sealed class PresenterPipelineTests {
     }
 
     [Test]
-    public async Task TheEventsOfOneScopeRunOneAtATime() {
+    public async Task TheEventsOfOneSessionRunOneAtATime() {
         using var services = Services([typeof(SlowPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var presenter = scope.ServiceProvider.GetRequiredService<SlowPresenter>();
 
-        var first = Task.Run(() => Publish(services, new Counted(1), CancellationToken.None));
-        var second = Task.Run(() => Publish(services, new Counted(1), CancellationToken.None));
+        await Publish(services, new Counted(1), CancellationToken.None);
+        await Publish(services, new Counted(1), CancellationToken.None);
         await presenter.Started.Task;
         presenter.Release();
         presenter.Release();
-        await Task.WhenAll(first, second);
+        await Settle(services);
 
         Assert.That(presenter.Handled, Is.EqualTo(2));
         Assert.That(presenter.MostAtOnce, Is.EqualTo(1));
     }
 
     [Test]
-    public async Task APublishFromAHandlerInTheSameScopeRunsAfterTheCurrentEvent() {
+    public async Task APublishFromAHandlerInTheSameSessionRunsAfterTheCurrentEvent() {
         using var services = Services([typeof(PresenterWhoseRequestPublishes), typeof(OtherPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
+        scope.ServiceProvider.GetRequiredService<PresenterWhoseRequestPublishes>();
+        var other = scope.ServiceProvider.GetRequiredService<OtherPresenter>();
 
-        var publish = Publish(services, new Counted(1), CancellationToken.None);
+        var publish = Publish(scope, new Counted(1), CancellationToken.None);
 
         Assert.That(await Task.WhenAny(publish, Task.Delay(TimeSpan.FromSeconds(5))), Is.SameAs(publish));
-        Assert.That(scope.ServiceProvider.GetRequiredService<OtherPresenter>().Seen, Is.EqualTo(1));
+        await Settle(services);
+        Assert.That(other.Seen, Is.EqualTo(1));
     }
 
     [Test]
-    public async Task TwoScopesThatPublishToEachOtherDuringADeliveryDoNotWaitForEachOther() {
+    public async Task TwoSessionsThatPublishToEachOtherDuringADeliveryDoNotWaitForEachOther() {
         using var services = Services([typeof(KnockPresenter), typeof(OtherPresenter)], s => s.AddSingleton<Meeting>());
-        using var first = LiveScope(services);
-        using var second = LiveScope(services);
+        using var first = OpenSession(services);
+        using var second = OpenSession(services);
         first.ServiceProvider.GetRequiredService<KnockPresenter>().Id = 1;
         second.ServiceProvider.GetRequiredService<KnockPresenter>().Id = 2;
+        var firstOther = first.ServiceProvider.GetRequiredService<OtherPresenter>();
+        var secondOther = second.ServiceProvider.GetRequiredService<OtherPresenter>();
 
-        var meeting = services.GetRequiredService<Meeting>();
+        await Publish(services, new Knock(1), CancellationToken.None);
+        await services.GetRequiredService<Meeting>().FirstArrived.Task;
+        await Publish(services, new Knock(2), CancellationToken.None);
+        await Settle(services);
 
-        var firstPublish = Task.Run(() => Publish(services, new Knock(1), CancellationToken.None));
-        await meeting.FirstArrived.Task;
-        var secondPublish = Task.Run(() => Publish(services, new Knock(2), CancellationToken.None));
-        var both = Task.WhenAll(firstPublish, secondPublish);
-
-        Assert.That(await Task.WhenAny(both, Task.Delay(TimeSpan.FromSeconds(5))), Is.SameAs(both));
-        Assert.That(first.ServiceProvider.GetRequiredService<OtherPresenter>().Seen, Is.EqualTo(2));
-        Assert.That(second.ServiceProvider.GetRequiredService<OtherPresenter>().Seen, Is.EqualTo(2));
+        Assert.That(firstOther.Seen, Is.EqualTo(2));
+        Assert.That(secondOther.Seen, Is.EqualTo(2));
     }
 
     [Test]
-    public async Task APublishFromATaskThatAPresenterStartedWaitsForTheTurnOfTheScope() {
+    public async Task APublishFromATaskThatAPresenterStartedWaitsForTheTurnOfTheSession() {
         using var services = Services(
             [typeof(SpawnPresenter), typeof(SlowOtherPresenter), typeof(TurnPresenter)], s => s.AddScoped<Turns>());
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var spawner = scope.ServiceProvider.GetRequiredService<SpawnPresenter>();
         var slow = scope.ServiceProvider.GetRequiredService<SlowOtherPresenter>();
-        await Publish(services, new Counted(1), CancellationToken.None);
+        var turn = scope.ServiceProvider.GetRequiredService<TurnPresenter>();
+        await Publish(scope, new Counted(1), CancellationToken.None);
 
-        var slowPublish = Task.Run(() => Publish(services, new Slow(), CancellationToken.None));
+        await Publish(services, new Slow(), CancellationToken.None);
         await slow.Started.Task;
         spawner.Go.SetResult();
         await spawner.Spawned!;
         slow.Release();
-        await slowPublish;
+        await Settle(services);
 
-        Assert.That(scope.ServiceProvider.GetRequiredService<TurnPresenter>().Seen, Is.EqualTo(1));
+        Assert.That(turn.Seen, Is.EqualTo(1));
         Assert.That(scope.ServiceProvider.GetRequiredService<Turns>().MostAtOnce, Is.EqualTo(1));
     }
 
     [Test]
-    public async Task AScopeThatEndsDuringTheDeliveryGetsNoMoreHandlersAndNoError() {
+    public async Task ASessionThatEndsDuringTheDeliveryGetsNoMoreHandlersAndNoError() {
         var errors = new ErrorLog();
         using var services = Services([typeof(EndingPresenter), typeof(CountPresenter)], errors);
-        var scope = LiveScope(services);
+        var scope = OpenSession(services);
         var ending = scope.ServiceProvider.GetRequiredService<EndingPresenter>();
         var counter = scope.ServiceProvider.GetRequiredService<CountPresenter>();
 
-        var publish = Publish(services, new Counted(1), CancellationToken.None);
+        await Publish(services, new Counted(1), CancellationToken.None);
         await ending.Started.Task;
         scope.Dispose();
         ending.Release();
-        await publish;
+        await Settle(services);
 
         Assert.That(counter.Total, Is.Zero);
         Assert.That(errors.Count, Is.Zero);
     }
 
     [Test]
-    public async Task AChangedListenerThatThrowsDoesNotStopTheQueueOrTheOtherScopes() {
+    public async Task AChangedListenerThatThrowsDoesNotStopTheQueueOrTheOtherSessions() {
         var errors = new ErrorLog();
         using var services = Services([typeof(SlowPresenter), typeof(CountPresenter)], errors);
-        using var first = LiveScope(services);
-        using var second = LiveScope(services);
+        using var first = OpenSession(services);
+        using var second = OpenSession(services);
         var slow = first.ServiceProvider.GetRequiredService<SlowPresenter>();
         slow.Changed += () => throw new InvalidOperationException("listener");
         second.ServiceProvider.GetRequiredService<SlowPresenter>().Release();
         second.ServiceProvider.GetRequiredService<SlowPresenter>().Release();
+        var firstCount = first.ServiceProvider.GetRequiredService<CountPresenter>();
+        var secondCount = second.ServiceProvider.GetRequiredService<CountPresenter>();
 
-        var drainer = Task.Run(() => Publish(services, new Counted(1), CancellationToken.None));
+        await Publish(services, new Counted(1), CancellationToken.None);
         await slow.Started.Task;
         await Publish(services, new Counted(2), CancellationToken.None);
         slow.Release();
         slow.Release();
-        await drainer;
+        await Settle(services);
 
         Assert.That(slow.Handled, Is.EqualTo(2));
-        Assert.That(first.ServiceProvider.GetRequiredService<CountPresenter>().Total, Is.EqualTo(3));
-        Assert.That(second.ServiceProvider.GetRequiredService<CountPresenter>().Total, Is.EqualTo(3));
+        Assert.That(firstCount.Total, Is.EqualTo(3));
+        Assert.That(secondCount.Total, Is.EqualTo(3));
         Assert.That(errors.Count, Is.EqualTo(2));
     }
 
@@ -226,9 +297,10 @@ public sealed class PresenterPipelineTests {
     public async Task TheLogHasTheExceptionOfAPresenterThatThrows() {
         var errors = new ErrorLog();
         using var services = Services([typeof(BrokenPresenter)], errors);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
+        scope.ServiceProvider.GetRequiredService<BrokenPresenter>();
 
-        await Publish(services, new Counted(1), CancellationToken.None);
+        await Publish(scope, new Counted(1), CancellationToken.None);
 
         Assert.That(errors.Exceptions, Has.Count.EqualTo(1));
         Assert.That(errors.Exceptions[0], Is.TypeOf<InvalidOperationException>().With.Message.EqualTo("broken"));
@@ -239,11 +311,11 @@ public sealed class PresenterPipelineTests {
     public async Task AHandlerThatThrowsRaisesNoChanged() {
         var errors = new ErrorLog();
         using var services = Services([typeof(BrokenPresenter)], errors);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var changed = 0;
         scope.ServiceProvider.GetRequiredService<BrokenPresenter>().Changed += () => changed++;
 
-        await Publish(services, new Counted(1), CancellationToken.None);
+        await Publish(scope, new Counted(1), CancellationToken.None);
 
         Assert.That(changed, Is.Zero);
         Assert.That(errors.Exceptions.Select(e => e.Message), Is.EqualTo(new[] { "broken" }));
@@ -252,11 +324,11 @@ public sealed class PresenterPipelineTests {
     [Test]
     public async Task AHandlerWithAnErrorResultRaisesChanged() {
         using var services = Services([typeof(ErrorPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var changed = 0;
         scope.ServiceProvider.GetRequiredService<ErrorPresenter>().Changed += () => changed++;
 
-        await Publish(services, new Counted(1), CancellationToken.None);
+        await Publish(scope, new Counted(1), CancellationToken.None);
 
         Assert.That(changed, Is.EqualTo(1));
     }
@@ -264,13 +336,13 @@ public sealed class PresenterPipelineTests {
     [Test]
     public async Task ACancelledDeliveryRaisesNoChanged() {
         using var services = Services([typeof(CancelledPresenter)]);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
         var changed = 0;
         scope.ServiceProvider.GetRequiredService<CancelledPresenter>().Changed += () => changed++;
         using var cancelled = new CancellationTokenSource();
         await cancelled.CancelAsync();
 
-        await Publish(services, new Counted(1), cancelled.Token);
+        await Publish(scope, new Counted(1), cancelled.Token);
 
         Assert.That(changed, Is.Zero);
     }
@@ -279,52 +351,62 @@ public sealed class PresenterPipelineTests {
     public async Task ACancelledDeliveryIsNotAnError() {
         var errors = new ErrorLog();
         using var services = Services([typeof(CancelledPresenter)], errors);
-        using var scope = LiveScope(services);
+        using var scope = OpenSession(services);
+        scope.ServiceProvider.GetRequiredService<CancelledPresenter>();
         using var cancelled = new CancellationTokenSource();
         await cancelled.CancelAsync();
 
-        await Publish(services, new Counted(1), cancelled.Token);
+        await Publish(scope, new Counted(1), cancelled.Token);
 
         Assert.That(errors.Count, Is.Zero);
     }
 
     [Test]
-    public void APresenterScopeFromTheRootProviderThrows() {
+    public void ASessionFromTheRootProviderThrows() {
         using var services = Services([typeof(CountPresenter)]);
 
-        Assert.Throws<InvalidOperationException>(() => services.GetRequiredService<PresenterScope>());
+        Assert.Throws<InvalidOperationException>(() => services.GetRequiredService<Session>());
     }
 
     static Task<Result<Unit>> Done => Task.FromResult<Result<Unit>>(Unit.Value);
 
-    static ServiceProvider Services(Type[] presenters, ILogger<LiveScopesRunner>? logger = null) =>
+    static ServiceProvider Services(Type[] presenters, ILogger<SessionRunner>? logger = null) =>
         Services(presenters, _ => { }, logger);
 
     static ServiceProvider Services(
-        Type[] presenters, Action<IServiceCollection> more, ILogger<LiveScopesRunner>? logger = null) {
+        Type[] presenters, Action<IServiceCollection> more, ILogger<SessionRunner>? logger = null) {
         var services = new ServiceCollection();
         services.AddSingleton(new AppTypes(new FixedModules()));
-        services.AddSingleton(logger ?? NullLogger<LiveScopesRunner>.Instance);
+        services.AddSingleton(logger ?? NullLogger<SessionRunner>.Instance);
         services.AddEventHandlers();
-        services.AddSingleton<LiveScopes>();
-        services.AddScoped<PresenterScope>();
+        services.AddSingleton<Sessions>();
+        services.AddScoped<Session>();
         foreach (var presenter in presenters) {
             services.AddScoped(presenter);
         }
         services.AddPipeline(new PipelineBuilder<IntegrationEvent>()
-            .Handlers(presenters).CallsPresenters().Runner<LiveScopesRunner>());
+            .Handlers(presenters).CallsPresenters().HandlersFrom<SessionPresenters>().Runner<SessionRunner>());
         more(services);
+        services.TrackPresenters();
         return services.BuildServiceProvider();
     }
 
-    static IServiceScope LiveScope(IServiceProvider services) {
+    static IServiceScope OpenSession(IServiceProvider services, Func<Func<Task>, Task>? dispatcher = null) {
         var scope = services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
+        scope.ServiceProvider.GetRequiredService<Session>().Open(dispatcher);
         return scope;
     }
 
     static Task<Result<Unit>> Publish(IServiceProvider services, IntegrationEvent published, CancellationToken ct) =>
         services.GetRequiredService<IIntegrationEventPublisher>().PublishAsync(published, ct);
+
+    static Task<Result<Unit>> Publish(IServiceScope scope, IntegrationEvent published, CancellationToken ct) =>
+        Publish(scope.ServiceProvider, published, ct);
+
+    static async Task Settle(IServiceProvider services) {
+        var idle = services.GetRequiredService<Sessions>().IdleAsync();
+        Assert.That(await Task.WhenAny(idle, Task.Delay(TimeSpan.FromSeconds(5))), Is.SameAs(idle));
+    }
 
     sealed record Counted(int By) : IntegrationEvent;
 
@@ -506,7 +588,7 @@ public sealed class PresenterPipelineTests {
         }
     }
 
-    sealed class ErrorLog : ILogger<LiveScopesRunner> {
+    sealed class ErrorLog : ILogger<SessionRunner> {
         public int Count { get; private set; }
         public List<Exception> Exceptions { get; } = [];
 

@@ -191,6 +191,7 @@ public sealed class Pipeline {
             AfterHooks = ByName(hooks.Where(h => typeof(IAfterCall).IsAssignableFrom(h.Implementation)), message),
             AfterSteps = HighestFirst(Steps(Definition.AfterSteps, typeof(AfterStep<>), message)),
             CloseFailures = CloseFailuresFor(message),
+            HandlerSource = Definition.HandlerSource,
         };
     }
 }

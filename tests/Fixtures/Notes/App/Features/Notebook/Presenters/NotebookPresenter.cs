@@ -5,9 +5,11 @@ using Notes.Features.Notebook.Slices.DeleteNote;
 using Notes.Features.Notebook.Slices.ListNotes;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Contracts.Requests;
+using Umpire.Vsa.Handlers.Events;
 using Umpire.Vsa.Presenters;
 
-public sealed class NotebookPresenter(IRequestSender requests) : Presenter(requests) {
+public sealed class NotebookPresenter(IRequestSender requests)
+    : Presenter(requests), IIntegrationEventHandler<NoteCreated>, IIntegrationEventHandler<NoteDeleted> {
     static readonly Guid SampleAuthor = new("00000000-0000-0000-0000-000000000001");
 
     public IReadOnlyList<NoteItem> Notes { get; private set; } = [];
@@ -22,6 +24,17 @@ public sealed class NotebookPresenter(IRequestSender requests) : Presenter(reque
 
     public Task DeleteAsync(Guid id) => Run(Delete, async () =>
         (await Requests.SendAsync(new DeleteNoteRequest(id))).Error ?? await Refresh());
+
+    public Task<Result<Unit>> HandleAsync(IEnvelope<NoteCreated> envelope) {
+        var created = new NoteItem(envelope.Message.NoteId, envelope.Message.Title);
+        Notes = [.. Notes.Where(n => n.Id != created.Id).Append(created).OrderBy(n => n.Title)];
+        return Task.FromResult<Result<Unit>>(Unit.Value);
+    }
+
+    public Task<Result<Unit>> HandleAsync(IEnvelope<NoteDeleted> envelope) {
+        Notes = [.. Notes.Where(n => n.Id != envelope.Message.NoteId)];
+        return Task.FromResult<Result<Unit>>(Unit.Value);
+    }
 
     async Task<Error?> Refresh() {
         var listed = await Requests.SendAsync(new ListNotesRequest());

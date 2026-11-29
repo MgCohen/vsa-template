@@ -11,19 +11,26 @@ Changes go in two directions:
 
 The bottom-up path works at the presenter level. It does not need a view: a view only listens to `Changed` and renders.
 
-## Flow
+## Sessions
 
-The delivery to the presenters is a pipeline on the bus, the same as each other kind (`docs/handler-pipeline.md`, "Broadcast").
+A session is one client of the app: one Blazor circuit, one Unity screen, one test. A session is one DI scope. Its presenters and its senders come from that scope, so a request of the session runs in the scope of the session, and the events of its handlers are published in that scope.
+
+| Layer | Who gets the event | How |
+|---|---|---|
+| 1. The same session | The presenters of the session that publishes | In the scope of the publish, through the queue of the session. The publish waits for them if the session is idle |
+| 2. Another session in the same process | The presenters of each other open session | In the scope of that session, through its queue and its dispatcher. The publish does not wait |
+| 3. Another process | Not supported yet | — |
 
 ```text
-module handler ──PublishAsync──▶ Pipelines.PublishAsync
-                                  1. the event pipeline: each IntegrationEventHandler<TEvent>, in the scope of the publish
-                                  2. if 1 is Accepted: the presenter pipeline, HandlersOf(Presenter)
-                                       LiveScopesRunner: for each live presenter scope
-                                         add the delivery to the queue of the scope, with an envelope of that scope
-                                         if the scope is idle: this flow runs the queue until it is empty
-                                         if the scope is busy: the flow that runs the queue runs this delivery later
-                                       one delivery: each presenter of the event, then Changed of that presenter
+module handler (scope of session A) ──PublishAsync──▶ Pipelines.PublishAsync
+   1. the event pipeline: each IntegrationEventHandler<TEvent>, in the scope of the publish
+   2. if 1 is Accepted: the presenter pipeline, HandlersOf(Presenter), HandlersFrom<SessionPresenters>
+        SessionRunner: for each open session
+          add the delivery to the queue of the session (session A: the envelope of the publish;
+            another session: an envelope in the scope of that session)
+          the queue runs one delivery at a time, through the dispatcher of the session
+          the publish waits only for the delivery to session A, and only if session A was idle
+        one delivery: each presenter of the event that exists in the session, then Changed of that presenter
 PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
 ```
 
@@ -34,61 +41,76 @@ PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
 | `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa.Handlers.Events` | The one handler shape for an event: `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. It has no `[AutoRegister]` |
 | `CallsPresenters()` | `Umpire.Vsa.Presenters` | The call of the presenter pipeline: `EventHandlerCall<>`, then `Changed` after each `HandleAsync` that completes, also with an error result |
 | `Presenter` | `Umpire.Vsa.Presenters` | The base of each presenter. It has `[AutoRegister]`, so the core step registers each presenter as scoped |
-| `PresenterScope` | `Umpire.Vsa.Presenters` | Scoped service. Its first resolve in a scope makes that scope live. The end of the scope removes it. It has the queue of the deliveries to the scope |
-| `LiveScopes` | `Umpire.Vsa.Presenters` | The live presenter scopes, for the whole app |
-| `LiveScopesRunner` | `Umpire.Vsa.Presenters` | The runner of the presenter pipeline. It runs the pipeline one time in each live scope, and logs each error |
-| `AddPresenters` | `Umpire.Vsa.Presenters` | Adds `LiveScopes`, `PresenterScope` and the presenter pipeline. A presenter with a lifetime other than `Scoped` stops the start |
-| `PresenterWatcher` | `Umpire.Vsa.Views` | The base of a component that shows one or more presenters. `Watch(a, b)` resolves `PresenterScope`, listens to `Changed` of each presenter and renders |
+| `Session` | `Umpire.Vsa.Presenters` | Scoped service: the session of a scope. `Open(dispatcher)` makes the session get events, `Close()` and the end of the scope stop them. It keeps the presenters of the scope and the queue of the deliveries |
+| `Sessions` | `Umpire.Vsa.Presenters` | Singleton: the open sessions of the app. `IdleAsync()` waits until each queued delivery is done (for tests) |
+| `SessionRunner` | `Umpire.Vsa.Presenters` | The runner of the presenter pipeline. It adds one delivery to the queue of each open session, and logs each error |
+| `SessionPresenters` | `Umpire.Vsa.Presenters` | The handler source of the presenter pipeline (`HandlersFrom<SessionPresenters>()`): it gives only the presenters that exist in the session |
+| `TrackPresenters` | `Umpire.Vsa.Presenters` | Changes the registration of each presenter, so that the `Session` of its scope keeps it. `VsaKernel` calls it after the modules (`ConfigureAfterModules`) |
+| `AddPresenters` | `Umpire.Vsa.Presenters` | Adds `Sessions`, `Session` and the presenter pipeline. A presenter with a lifetime other than `Scoped` stops the start |
+| `PresenterWatcher` | `Umpire.Vsa.Views` | The base of a component that shows one or more presenters. `Watch(a, b)` opens the `Session` of the circuit with `InvokeAsync` as its dispatcher, listens to `Changed` of each presenter and renders |
 | `PresenterComponent<T>` | `Umpire.Vsa.Views` | A `PresenterWatcher` for one presenter, given as the `Presenter` parameter |
+| `LocalHost.OpenSession()` | `Umpire.Kernels` | A `LocalSession`: one scope that the caller keeps. `session.SendAsync(request)` sends each request in that scope |
 
-## Presenter scopes
+## Open a session
 
-A scope gets events only when it is live. These parts resolve `PresenterScope`:
+A scope gets presenter events only when its `Session` is open.
 
-| App | Presenter scope | Resolves `PresenterScope` |
+| App | Session | Opens the session |
 |---|---|---|
-| Blazor | One for each circuit | The first `PresenterWatcher` of the circuit |
-| Unity | One for each page, or one for the app | The shell or the page that makes the scope, one time |
-| Test | The test scope | The test, with `GetRequiredService<PresenterScope>()` |
+| Blazor | One for each circuit | The first `PresenterWatcher` of the circuit, with `InvokeAsync` as the dispatcher |
+| Unity | One for each screen, or one for the app | The shell or the screen: `host.OpenSession()`, then `session.Services.GetRequiredService<Session>().Open(dispatcher)` with a main-thread dispatcher |
+| Test | The test scope | The test: `GetRequiredService<Session>().Open()`. With no dispatcher, a delivery runs on a pool thread |
 
-- Dispose each scope that resolves `PresenterScope`. A scope that you do not dispose stays live: it keeps its presenters and gets each event until the app stops. Blazor disposes the scope of a circuit at the end of the circuit. In Unity, the shell or the page that makes the scope disposes it.
-- Resolve `PresenterScope` in a scope only. A resolve from the root provider throws `InvalidOperationException`, because a root `PresenterScope` stays live until the app stops.
-- A scope gets the events that are published after it becomes live. A `PresenterWatcher` makes the scope live in `Watch`. If the first view of a circuit calls `Watch` late, for example after an `await` in `OnInitializedAsync`, the presenters of the circuit do not get the events of that time. Call `Watch` in `OnParametersSet`, before the first `await`. `PresenterComponent<T>` calls `Watch` in `OnParametersSet`.
+- Dispose each scope that opens a session. The end of the scope closes the session. A scope that you do not dispose stays open: it keeps its presenters and gets each event until the app stops. Blazor disposes the scope of a circuit at the end of the circuit.
+- Resolve `Session` in a scope only. A resolve from the root provider throws `InvalidOperationException`.
+- A session gets the events that are published after it opens. A `PresenterWatcher` opens it in `Watch`. Call `Watch` in `OnParametersSet`, before the first `await`. `PresenterComponent<T>` calls `Watch` in `OnParametersSet`.
+- A Blazor page runs two times: one time in the scope of the HTTP request (prerender), then in the scope of the circuit. The session of the prerender ends at the end of the request.
 
 ## Rules
 
-- Each presenter of a live scope gets its events, also when no view shows it. A scope gets no more events after its end.
-- The delivery resolves the handlers in the live scope. If a presenter does not exist yet in that scope, the resolve makes it.
-- A presenter constructor does not send requests. A resolve during a publish then cannot start a second publish.
-- `LiveScopes` is one for the app. Each presenter of the event type gets the event, in each live scope (for example each circuit). In an app with more than one user, the presenter must ignore the events that are not for its user.
-- Each scope has a queue of deliveries. The presenters of one scope get one event at a time, in the order of the queue. The handlers of one event have no order.
-- If the scope is idle, the delivery runs on the thread of the publish, and the publish waits for it. If the scope is busy, the publish adds the delivery to the queue and does not wait. The flow that runs the queue then runs the delivery. A publish never waits for another flow, so two scopes that publish to each other cannot deadlock.
-- The order of a response and its event depends on the sender of the request:
+- A delivery calls only the presenters that exist in the session. It does not make a presenter. Resolve or inject a presenter before the events that it must get.
+- Each presenter of an open session gets its events, also when no view shows it. A session gets no more events after its end.
+- `Sessions` is one for the app. Each presenter of the event type gets the event, in each open session (for example each circuit). In an app with more than one user, the presenter must ignore the events that are not for its user.
+- Each session has a queue. The presenters of one session get one event at a time, in the order of the queue. The handlers of one event have no order.
+- The dispatcher of the session runs each delivery. In Blazor it is `InvokeAsync` of the circuit, so a delivery runs on the thread of the circuit, and a circuit never runs the presenters of another circuit. In Unity it is the main thread.
+- The publish waits for the delivery to its own session if that session is idle. It does not wait for another session, and it does not wait when its own session is busy (for example a presenter handler that sends a request that publishes). So a publish never waits for another flow, and two sessions that publish to each other cannot deadlock.
+- The order of a response and its event:
 
-  | Sender of the request | State of the scope | Order |
+  | Sender of the request | Order in the session of the sender | Order in another session |
   |---|---|---|
-  | A presenter handler, during a delivery | Busy | The event goes in the queue. The response comes first |
-  | A view or a presenter method, outside a delivery | Idle | The event runs during the publish. The event can come first |
+  | A view or a presenter method, outside a delivery | The event, then the response | The response comes first. The event comes later |
+  | A presenter handler, during a delivery | The response, then the event | The response comes first. The event comes later |
 
   Make `HandleAsync` safe for a change that the presenter has already applied, for example replace by ID.
-- The thread of a delivery is the thread of the flow that runs the queue. That flow can be another publish, not the publish of the event. In Unity, the presenters run on the main thread only if each publish runs on the main thread. A publish from `Task.Run` to an idle scope runs the presenters on a pool thread. A main-thread publish to a scope that a pool thread delivers to also runs on that pool thread.
-- In Blazor, the flow of circuit X can run the presenters of circuit Y on the thread of X. The render of Y stays safe, because `PresenterWatcher` calls `InvokeAsync`. But the state of a presenter of Y can change while Y renders.
-- The cost of a publish: the publish runs the presenters of each idle live scope, one scope after the other. It does not wait for a busy scope. The flow that runs the queue of a scope also runs the deliveries that other flows add during that time. Keep presenter handlers short: a slow handler makes each publish to an idle scope slow.
-- The runner checks that the scope is live before the delivery. If the scope ends during the delivery, the next handlers cannot resolve, and the runner logs no error for an ended scope.
+- The runner checks that the session is open before the delivery. If the session ends during the delivery, the next presenters get nothing, and the runner logs no error for an ended session.
 - If a handler throws or returns an error, the next handler runs. The log gets each exception with its stack trace (`Envelope.HandlerExceptions`). If no handler throws, it gets the first error of the delivery.
 - `Changed` is raised after each handler that completes, also with an error result. It is not raised after a handler that throws or after a cancellation, so a view does not render a state that a throw left half changed. A `Changed` listener that throws is an error of its handler.
-- A delivery that starts later keeps the token of its publish. If that token is cancelled, an `OperationCanceledException` stops the delivery to that scope, and it is not an error.
+- A delivery keeps the token of its publish. If that token is cancelled, an `OperationCanceledException` stops the delivery to that session, and it is not an error.
 - `IIntegrationEventHandler<TEvent>` has no `[AutoRegister]`. The event pipeline takes the classes of `IntegrationEventHandler<TEvent>`, and the presenter pipeline takes the classes of `Presenter` that are event handlers. A class has one base class, so a presenter is never a module handler.
 - One presenter can show many events: it implements `IIntegrationEventHandler<T>` one time for each event.
-- An open presenter, for example `GaugePresenter<T> where T : struct, IGauge`, is closed for each `[AutoClose]` type that meets its constraints, the same as an open handler (`docs/composition.md`). If its event type does not use each type parameter (here `GaugeRead`), the presenter needs one `[AutoClose]` type that fits, else the start stops with a message (MgCohen/vsa-template#214). A presenter of an event that uses each type parameter is an open handler (`docs/composition.md`).
+- An open presenter, for example `GaugePresenter<T> where T : struct, IGauge`, is closed for each `[AutoClose]` type that meets its constraints, the same as an open handler (`docs/composition.md`). If its event type does not use each type parameter (here `GaugeRead`), the presenter needs one `[AutoClose]` type that fits, else the start stops with a message (MgCohen/vsa-template#214).
 - `Presenter` is a service, with one forward for each presenter. Thus `GetServices<Presenter>()` in a scope makes each presenter of that scope.
-- The presenter pipeline runs only the validators of `PresenterValidator<TEvent>`, one time for each live scope. A `Validator<TEvent>` runs one time, in the event pipeline. A presenter validator that rejects keeps the event from the presenters of that scope, and the publish stays accepted.
-- Each scope gets its own envelope. `Envelope.Services` is the provider of the presenter scope, and `Envelope.Cancellation` is the token of the publish.
-- A view renders on its own thread: `PresenterWatcher` calls `InvokeAsync(StateHasChanged)`.
+- The presenter pipeline runs only the validators of `PresenterValidator<TEvent>`, one time for each session. A `Validator<TEvent>` runs one time, in the event pipeline. A presenter validator that rejects keeps the event from the presenters of that session, and the publish stays accepted.
+- Each session gets its own envelope. `Envelope.Services` is the provider of the session, and `Envelope.Cancellation` is the token of the publish.
 - The presenter pipeline runs after the event pipeline. Publish an event after the change is saved, so that a view does not show a change that a rollback removes.
 - A presenter does not publish events, and does not use `IIntegrationEventPublisher` or `Pipelines` (`UMP020101`). To change state, it sends a request with `IRequestSender`, and the request handler publishes the event.
 - A presenter shows the events of its own module only. The definition lets `Presenters` use the `Contracts.Events` of its own module only (`UMP020101`).
 - The definition lets `Presenters` use `Handlers.Events` of the kernel, for `IIntegrationEventHandler<TEvent>` (`rules.For<Presenters>().Uses<Handlers.Events>().Under<Kernel>()`).
+
+## Tests
+
+A publish from a scope that is not open, or from the root provider, does not wait for the sessions. Wait for them before an assert:
+
+```csharp
+using var scope = services.CreateScope();
+scope.ServiceProvider.GetRequiredService<Session>().Open();
+var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
+
+await services.GetRequiredService<IIntegrationEventPublisher>().PublishAsync(new Rang("door"), ct);
+await services.GetRequiredService<Sessions>().IdleAsync();
+```
+
+A publish from the scope of the session waits for its own presenters, so no `IdleAsync` is necessary.
 
 ## Example
 

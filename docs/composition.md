@@ -221,8 +221,8 @@ A module defines its requests, commands, events, handlers and presenters one tim
 | Kind | Part | `AppHost` | `LocalHost` | `ConsoleHost` | `WebHost` |
 |---|---|---|---|---|---|
 | Definition | Messages, in-process senders | Yes | Yes | Yes | Yes |
-| Definition | Presenters, `PresenterScope`, `LiveScopes` | Yes | Yes | Yes | Yes |
-| Transport | Method call: `host.Send(request)` | No | Yes | No | No |
+| Definition | Presenters, `Session`, `Sessions` | Yes | Yes | Yes | Yes |
+| Transport | Method call: `host.Send(request)`, and `host.OpenSession()` for a scope that the caller keeps | No | Yes | No | No |
 | Transport | Command line: one request | No | No | Yes | No |
 | Transport | HTTP API: one catch-all route, and the path `/api/{group}/{name}` selects the request | No | No | No | Yes |
 | Transport | Views (`ViewsRoot`): Razor components | No | No | No | Yes |

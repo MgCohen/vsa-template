@@ -14,6 +14,11 @@ public static class LocalRequests {
         where TResponse : IResponse =>
         SendAsync(host, request).GetAwaiter().GetResult();
 
+    public static async Task<Result<TResponse>> SendAsync<TResponse>(
+        this LocalSession session, IRequest<TResponse> request, CancellationToken ct = default)
+        where TResponse : IResponse =>
+        ResultOf<TResponse>(await LocalHostApps.SendAsync(session, (object)request, ct).ConfigureAwait(false));
+
     static Result<TResponse> ResultOf<TResponse>(IMessageResult result) where TResponse : IResponse {
         if (result.Error is { } error) {
             return error;

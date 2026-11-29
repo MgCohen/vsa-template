@@ -13,7 +13,8 @@ sealed record PipelineDefinition(
     IReadOnlyList<PipelineStep> BeforeSteps,
     IReadOnlyList<PipelineStep> AfterSteps,
     IReadOnlyList<Type> Calls,
-    IReadOnlyList<AfterHandledCall> AfterHandled) : IDispatchClose {
+    IReadOnlyList<AfterHandledCall> AfterHandled,
+    Type? HandlerSource = null) : IDispatchClose {
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
     internal IEnumerable<Type> SelectedBases => HandlerBases.Concat(Handlers);

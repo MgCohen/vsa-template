@@ -33,8 +33,8 @@ public sealed class PresenterEventTests {
 
         Assert.That(registrations.Any(s => s.ServiceType != typeof(RingLog) && s.ImplementationType == typeof(RingLog)),
             Is.False);
-        Assert.That(registrations.Where(s => s.ImplementationType == typeof(BellPresenter)).Select(s => s.ServiceType),
-            Is.EqualTo(new[] { typeof(BellPresenter) }));
+        Assert.That(registrations.Single(s => s.ServiceType == typeof(BellPresenter)).Lifetime,
+            Is.EqualTo(ServiceLifetime.Scoped));
         Assert.That(registrations.Any(s => s.ServiceType == typeof(IIntegrationEventHandler<Rang>)), Is.False);
         Assert.That(registrations.Count(s => s.ServiceType == typeof(IntegrationEventHandler<Rang>)), Is.EqualTo(1));
     }
@@ -50,12 +50,14 @@ public sealed class PresenterEventTests {
     [Test]
     public async Task EachClosedPresenterOfAnOpenPresenterGetsTheEvent() {
         using var app = await WebApps.OnTestServer(new GaugesModule()).Start();
-        using var scope = LiveScope(app);
+        using var scope = OpenSession(app);
+        var fuel = scope.ServiceProvider.GetRequiredService<GaugePresenter<Fuel>>();
+        var heat = scope.ServiceProvider.GetRequiredService<GaugePresenter<Heat>>();
 
         await Publish(scope, new GaugeRead(7));
 
-        Assert.That(scope.ServiceProvider.GetRequiredService<GaugePresenter<Fuel>>().Last, Is.EqualTo(7));
-        Assert.That(scope.ServiceProvider.GetRequiredService<GaugePresenter<Heat>>().Last, Is.EqualTo(7));
+        Assert.That(fuel.Last, Is.EqualTo(7));
+        Assert.That(heat.Last, Is.EqualTo(7));
     }
 
     [Test]
@@ -70,7 +72,7 @@ public sealed class PresenterEventTests {
     [Test]
     public async Task APresenterGetsTheEventAfterItsHandlersWithNoView() {
         using var app = await Start();
-        using var scope = LiveScope(app);
+        using var scope = OpenSession(app);
         var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
         var changed = 0;
         presenter.Changed += () => changed++;
@@ -83,23 +85,24 @@ public sealed class PresenterEventTests {
     }
 
     [Test]
-    public async Task TheEventReachesThePresentersOfTwoLiveScopes() {
+    public async Task TheEventOfARequestScopeReachesThePresentersOfTwoOpenSessions() {
         using var app = await Start();
-        using var first = LiveScope(app);
-        using var second = LiveScope(app);
+        using var first = OpenSession(app);
+        using var second = OpenSession(app);
         var one = first.ServiceProvider.GetRequiredService<BellPresenter>();
         var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
 
         using (var request = app.Services.CreateScope()) {
             await Publish(request, "door");
         }
+        await app.Services.GetRequiredService<Sessions>().IdleAsync();
 
         Assert.That(one.Last, Is.EqualTo("door"));
         Assert.That(two.Last, Is.EqualTo("door"));
     }
 
     [Test]
-    public async Task APresenterOfAScopeThatIsNotLiveGetsNothing() {
+    public async Task APresenterOfAScopeThatIsNotOpenGetsNothing() {
         using var app = await Start();
         using var scope = app.Services.CreateScope();
         var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
@@ -110,28 +113,29 @@ public sealed class PresenterEventTests {
     }
 
     [Test]
-    public async Task TheDeliveryMakesAPresenterThatDoesNotExistYetInALiveScope() {
+    public async Task TheDeliveryDoesNotMakeAPresenterThatDoesNotExistYetInAnOpenSession() {
         using var app = await Start();
-        using var scope = LiveScope(app);
+        using var scope = OpenSession(app);
 
         await Publish(scope, "door");
 
-        Assert.That(scope.ServiceProvider.GetRequiredService<BellPresenter>().Last, Is.EqualTo("door"));
+        Assert.That(scope.ServiceProvider.GetRequiredService<BellPresenter>().Last, Is.Null);
     }
 
     [Test]
     public async Task APresenterDoesNotGetAnEventThatAHookRejects() {
         using var app = await Start();
-        using var scope = LiveScope(app);
+        using var scope = OpenSession(app);
+        var presenter = scope.ServiceProvider.GetRequiredService<BellPresenter>();
 
         await Publish(scope, "silent");
 
-        Assert.That(scope.ServiceProvider.GetRequiredService<BellPresenter>().Last, Is.Null);
+        Assert.That(presenter.Last, Is.Null);
     }
 
-    static IServiceScope LiveScope(WebRun app) {
+    static IServiceScope OpenSession(WebRun app) {
         var scope = app.Services.CreateScope();
-        scope.ServiceProvider.GetRequiredService<PresenterScope>();
+        scope.ServiceProvider.GetRequiredService<Session>().Open();
         return scope;
     }
 
