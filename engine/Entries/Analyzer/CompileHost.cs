@@ -33,11 +33,17 @@ public sealed class CompileHost : AppHost {
         return await scope.ServiceProvider.GetRequiredService<IBus>().Publish(message, ct).ConfigureAwait(false);
     }
 
+    public override void Dispose() {
+        Volatile.Write(ref services, null);
+        base.Dispose();
+    }
+
     protected override void Configure(IServiceCollection services, AppTypes types) {
         base.Configure(services, types);
         services.AddSingleton<IFactSource<PackQuery, bool>, PackSource>();
         services.AddSingleton<IFactSource<ModelQuery, IModelFacts>, ModelSource>();
     }
 
-    protected override void Start(IServiceProvider services, AppStop stop) => Volatile.Write(ref this.services, services);
+    protected override void Start(IServiceProvider services, AppStop stop) =>
+        Volatile.Write(ref this.services, services);
 }

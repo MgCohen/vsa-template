@@ -69,7 +69,7 @@ Tick : IEvent, with no pipeline of its kind     default only
 | Once | Each pipeline runs at most one time in a publish. A base that two branches reach runs one time |
 | Ends the run | A pipeline with `.EndsRun()`, a rejection and a fault stop only their own branch. A wider pipeline runs if at least one branch that reaches it went on |
 | Default | The core adds the default pipeline on `IMessage<>`. It takes the handlers that no other pipeline takes, runs them, and ends the run. With no handler, it does not run |
-| Two pipelines on one type | A type can have more than one pipeline if their handler bases differ, for example the event pipeline and the presenter pipeline on `IntegrationEvent`. They run in the order of `AddPipeline`, and each one runs only if the one before it went on. A second `AddPipeline` for the same type fails if one of the two has no handler base or both share a handler base. A handler that two pipelines of one type take stops the start: exclude it from one with `.Except(typeof(TBase))` |
+| Two pipelines on one type | A type can have more than one pipeline if their handler bases differ, for example the event pipeline and the presenter pipeline on `IntegrationEvent`. They run in the order of `AddPipeline`, and each one runs only if the one before it went on. The steps of `AddPipelineStep` and the default validators run only in the first pipeline of the type, so they run one time for each publish. A second `AddPipeline` for the same type fails if one of the two has no handler base or both share a handler base. A handler that two pipelines of one type take stops the start: exclude it from one with `.Except(typeof(TBase))` |
 | The result | The first error of the run (a rejection, or an error result of a handler). Else the value of the first pipeline with one handler that ran a handler. Else `Unit`. A message with a value that no pipeline with one handler ran gives the error `message.no_value` |
 
 ### Which pipeline takes a handler
@@ -169,7 +169,7 @@ Each pipeline runs the validators of its validator bases. With no `ValidatorsOf`
 | Commands, events, requests, presenters, a module pipeline | `Validator<>` |
 | A module pipeline with `.ValidatorsOf(typeof(MyCheck<>))` | `MyCheck<>` only |
 
-A validator of an event runs in the event pipeline and again in the presenter pipeline of each scope that gets the event.
+If a type has two pipelines, the default validators (`Validator<>`) run only in the first one. A later pipeline of that type runs validators only if it names its validator bases with `ValidatorsOf`.
 
 A validator base is an open generic type with one type parameter, the message, and it implements `IValidation`. Give it `[AutoRegister]`, so the scan finds its validators.
 

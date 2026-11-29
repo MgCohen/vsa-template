@@ -40,7 +40,8 @@ sealed class ScopeRouter(ILogger logger) {
             if (envelope.Exception is { } thrown) {
                 logger.LogWarning(thrown, "The run of {Message} in another scope threw.", message);
             } else if (envelope.Error is { } error) {
-                logger.LogWarning("The run of {Message} in another scope gave {Code}: {Text}", message, error.Code, error.Message);
+                logger.LogWarning(
+                    "The run of {Message} in another scope gave {Code}: {Text}", message, error.Code, error.Message);
             }
         } catch (ObjectDisposedException e) {
             logger.LogDebug(e, "The scope of the run of {Message} ended.", message);

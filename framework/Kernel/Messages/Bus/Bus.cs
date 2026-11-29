@@ -5,6 +5,8 @@ using Umpire.Messages.Contracts;
 sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context) : IBus, IDisposable {
     readonly object gate = new();
     Subscription[] subscriptions = [];
+    Task routed = Task.CompletedTask;
+    PostedRun[] posts = [];
 
     internal IServiceProvider Services => services;
 
@@ -47,11 +49,27 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
     internal Task<TResult> InOwnContext<TResult>(Func<Task<TResult>> run) {
         var target = context.Context;
         if (target is null) {
-            return Task.Run(run);
+            lock (gate) {
+                var next = routed
+                    .ContinueWith(
+                        _ => run(), CancellationToken.None, TaskContinuationOptions.DenyChildAttach, TaskScheduler.Default)
+                    .Unwrap();
+                routed = next;
+                return next;
+            }
         }
-        var done = new TaskCompletionSource<TResult>(TaskCreationOptions.RunContinuationsAsynchronously);
-        target.Post(_ => RunPosted(run, done), null);
-        return done.Task;
+        return Post(target, run);
+    }
+
+    internal void CancelPosts() {
+        PostedRun[] waiting;
+        lock (gate) {
+            waiting = posts;
+            posts = [];
+        }
+        foreach (var posted in waiting) {
+            posted.Cancel();
+        }
     }
 
     IDisposable Add(Subscription subscription) {
@@ -78,8 +96,23 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         if (target is null || SynchronizationContext.Current == target) {
             return run();
         }
+        return Post(target, run);
+    }
+
+    Task<TResult> Post<TResult>(SynchronizationContext target, Func<Task<TResult>> run) {
         var done = new TaskCompletionSource<TResult>(TaskCreationOptions.RunContinuationsAsynchronously);
-        target.Post(_ => RunPosted(run, done), null);
+        var posted = new PostedRun(() => done.TrySetCanceled());
+        lock (gate) {
+            posts = [.. posts, posted];
+        }
+        target.Post(_ => {
+            lock (gate) {
+                posts = [.. posts.Where(p => p != posted)];
+            }
+            if (posted.Claim()) {
+                RunPosted(run, done);
+            }
+        }, null);
         return done.Task;
     }
 

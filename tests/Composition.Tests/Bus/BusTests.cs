@@ -69,6 +69,20 @@ public sealed class BusTests {
     }
 
     [Test]
+    public async Task A_step_of_each_pipeline_runs_one_time_for_two_pipelines_of_one_type() {
+        using var services = Services([
+            new PipelineBuilder<Tick>().CallsTestHandlers()
+                .HandlersOf(typeof(ITestHandler<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
+            new PipelineBuilder<Tick>().CallsTestHandlers()
+                .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)),
+        ], s => s.AddPipelineStep<StepC>());
+
+        await Publish(services, new Tick());
+
+        Assert.That(Lines(services), Is.EqualTo(new[] { "C", "tick", "view" }));
+    }
+
+    [Test]
     public async Task A_rejection_in_the_first_pipeline_of_a_type_stops_the_second() {
         using var services = Services(
             new PipelineBuilder<Tick>().CallsTestHandlers().BeforeStep<RejectStep>()

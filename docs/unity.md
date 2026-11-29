@@ -111,7 +111,7 @@ The Umpire DLLs do not reference `Microsoft.Extensions.Configuration`, `Logging`
 | Item | What can occur | What vsa-unity examines |
 |---|---|---|
 | The thread of `Run` | `LocalHost.Start` keeps `SynchronizationContext.Current`. If `Run` is not on the main thread, each publish runs on the thread of its caller | Call `Run` on the main thread, and add a test that a publish from a worker thread runs on the main thread |
-| `Stop` on the main thread | The stop waits for the sends in progress. If a send waits for a post to the main thread while the main thread waits in the stop, the two wait for each other | A test with a send in progress at the exit of Play Mode |
+| `Stop` on the main thread | The stop cancels a send that waits for its post to the main thread. It still waits for a send that started. If that send then waits for the main thread (an `await` with no `ConfigureAwait(false)`), the stop and the send wait for each other | A test with a send in progress at the exit of Play Mode |
 | A synchronous `Send` | `host.Send` waits for its task. On the main thread it runs at once. From a worker thread it waits for the next frame | Use `SendAsync` from a worker thread |
 | A scope with no context | The router runs the pipeline of a scope with no context on the thread pool (`Task.Run`). WebGL has no thread pool | A WebGL player with two scopes, or always a context in each joined scope |
 | A delay of one frame | A run from the router to the main thread starts on the next frame of `UnitySynchronizationContext` | Accept, or measure in a player |

@@ -115,6 +115,19 @@ public sealed class ScopeRouterTests {
     }
 
     [Test]
+    public async Task The_runs_in_a_scope_with_no_context_are_in_the_order_of_the_publishes() {
+        using var services = Services(acrossScopes: true);
+        using var a = Joined(services, "a");
+        using var b = Joined(services, "ordered");
+
+        await Publish(a, new Tick(1));
+        await Publish(a, new Tick(2));
+
+        Assert.That(Arrivals(services).Take(4, wait).Where(n => n.StartsWith("ordered", StringComparison.Ordinal)),
+            Is.EqualTo(new[] { "ordered:1", "ordered:2" }));
+    }
+
+    [Test]
     public async Task A_pipeline_without_the_setting_runs_only_in_the_origin() {
         using var services = Services(acrossScopes: false);
         using var a = Joined(services, "a");
@@ -157,7 +170,7 @@ public sealed class ScopeRouterTests {
 
     static Arrived Arrivals(IServiceProvider services) => services.GetRequiredService<Arrived>();
 
-    public sealed record Tick : IMessage<Unit>;
+    public sealed record Tick(int Number = 0) : IMessage<Unit>;
 
     public sealed class ScopeName {
         public string Value { get; set; } = "";
@@ -189,6 +202,11 @@ public sealed class ScopeRouterTests {
 
     public sealed class TickHandler(ScopeName scope, Arrived arrived, Gate gate) : ITestHandler<Tick> {
         public Task<IMessageResult> RunAsync(IEnvelope<Tick> envelope) {
+            if (scope.Value == "ordered") {
+                Thread.Sleep(envelope.Message.Number == 1 ? 200 : 0);
+                arrived.Add($"ordered:{envelope.Message.Number}");
+                return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
+            }
             arrived.Add(scope.Value);
             if (scope.Value == "throws") {
                 throw new InvalidOperationException("The handler of this scope throws.");

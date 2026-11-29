@@ -18,6 +18,7 @@ public class LocalHost : AppHost {
             scope = null;
             converter = null;
         }
+        ended?.ServiceProvider.GetService<Bus>()?.CancelPosts();
         if (!HostWork.IsCurrent) {
             noSends.Wait();
         }
@@ -50,8 +51,8 @@ public class LocalHost : AppHost {
 
     protected override void Start(IServiceProvider services, AppStop stop) {
         var started = services.CreateScope();
-        if (started.ServiceProvider.GetService<ScopeContext>() is { } context) {
-            context.Context = SynchronizationContext.Current;
+        if (started.ServiceProvider.GetService<ScopeContext>() is { } scopeContext) {
+            scopeContext.Context = SynchronizationContext.Current;
         }
         started.ServiceProvider.JoinRouter();
         lock (gate) {
