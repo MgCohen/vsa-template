@@ -165,6 +165,44 @@ Order of the work:
 3. Add the member rule; move "presenters do not publish" to it; remove `Contracts.Events.Publishing`.
 4. Move the call sites and remove the three senders.
 
+## Update: one verb (after review by the owner)
+
+The owner asked: why two methods? The bus needs one verb to put a message on it (`Send`) and one verb to listen (`Subscribe`). The result, the number of handlers, the parent layers and the rest are the configuration of the message kind.
+
+This works, and it is simpler than section 4:
+
+```csharp
+public interface IBus {
+    Task<Result<T>> Send<T>(IMessage<T> message, CancellationToken ct = default);
+    IDisposable Subscribe<TMessage>(Func<IEnvelope<TMessage>, Task> listener) where TMessage : IMessage;
+}
+
+public abstract record IntegrationEvent : IMessage<Unit>;
+```
+
+`Send<T>` is generic only so that C# types the result. It is not a second verb. An event is an `IMessage<Unit>`.
+
+The kind configuration replaces the senders and `IBroadcastMessage`. Each pack declares its kinds on the message base:
+
+| Kind | Handlers | Result | Subscribers |
+|---|---|---|---|
+| `IRequest<T>` | exactly one | the handler result | no |
+| `ICommand<T>` | exactly one | the handler result | no |
+| `IntegrationEvent` | zero or more | `Unit` (or: the first failure) | yes |
+| `IJobOperation` (engine) | exactly one, runner `OperationRunner` | the handler result | no |
+
+This is the job of `PipelineBuilder<TMessage>` today, with two new settings: the handler count and the result rule. `Pipelines.PublishAsync` and `BroadcastsOf` become the case "zero or more".
+
+`Subscribe` has two forms. A handler class is a static subscription: the scan finds it, as today. `bus.Subscribe<T>(...)` is a run-time subscription of a scope (a presenter, a view, a session of the spike), and its `IDisposable` ends it. The engine sees the call: the reader records `T` as a type argument of the call, so a rule on the message type also covers a run-time subscription.
+
+The rule "presenters do not publish" becomes a rule on the message type, with no member rule: a presenter does not create an event. A presenter only receives events, so it never needs `new SomeEvent(...)`. The facts exist: both readers record a `Create` use of the event type (`ReferenceReader`, `BodyUses.CallKind`). The rule engine does not filter by use kind today, so the rule needs one option, for example `For<Presenters>().Denies<Contracts.Events>(Use.Create)`. That is smaller than a member rule, and it follows the idea that the message types drive the rules.
+
+Open points of the one-verb form:
+
+1. Where does the kind configuration live: in the kernel (run time) or in the definition (check time)? The handler count is also a check (`Has<T>`). One source is better; the engine could read the kind from the pack.
+2. The result of an event with many handlers: `Unit`, the first failure, or all results.
+3. A presenter that forwards a received event still sends an event. The create rule does not catch it. Probably rare enough.
+
 ## Open questions
 
 1. Is `IBroadcastMessage` an `IMessage`? Today it is not. One bus with `Publish(IBroadcastMessage)` does not need it, but a hub step that takes `IMessage` would.
