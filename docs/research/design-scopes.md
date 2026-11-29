@@ -73,8 +73,11 @@ The compile entry is a server, not a client: each call is a separate job, as an 
 
 | Option | Change | Opinion |
 |---|---|---|
-| a) `CompileHost : AppHost`, with its own send that makes one scope for each call (about 20 lines, the current `LocalHost` send) | Engine only | **Yes, now.** The rule is then "a scope is one client, and a server call is a client of one call" |
-| b) The engine makes the state of a job explicit: the job handler makes its `OperationLog` and `RunOptions`, and gives them to its operations | 13 engine files | Later. It is the right model for a job (a unit of work), but it is a separate change |
+| a) `CompileHost : AppHost`, its own host with one scope for each call. It copies the send of `LocalHost` today (about 30 lines: the converter check, `HostWork`, the wait for the sends at `Dispose`) | Engine only | **Yes.** Each host then has one scope rule: `LocalHost` is a client (one scope), `CompileHost` is a server (one scope for each call, as `/api`) |
+| b) `LocalHost` with a switch, for example `ScopePerSend = true` | Kernel | Works, and has no copy. But `LocalHost` then has two modes, and `Listen` and the dispatcher mean something in one mode only |
+| c) The engine makes the state of a job explicit: the job handler makes its `OperationLog` and `RunOptions`, and gives them to its operations. `CompileHost` stays a `LocalHost` with one scope | 13 engine files | Later, if at all. The handlers are scoped too, so one scope on many threads also needs stateless handlers |
+
+The user is fine with a or b. Opinion: a. If the copy grows, move the shared send into an internal helper of the kernel, not into a mode of `LocalHost`.
 
 `ConsoleHost` (one scope for the one operation of the process) and `WebHost` `/api` (one scope for each HTTP call) already follow the rule: the process, or the call, is the client.
 
