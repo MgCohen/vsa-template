@@ -31,7 +31,7 @@ public sealed class BundleSourceTests {
     ];
 
     static readonly string[] WebProjects = [
-        "src/framework/Kernel/Hosts/Web/Umpire.Hosts.Web.csproj",
+        "src/framework/Hosts/Web/Umpire.Hosts.Web.csproj",
         "src/packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj",
     ];
 
@@ -44,7 +44,7 @@ public sealed class BundleSourceTests {
             new[] { "src/packs/Vsa/Definition/Umpire.Vsa.csproj" }).SetArgDisplayNames("Umpire.Vsa.Definition");
         yield return new TestCaseData("src/packages/Web/Umpire.Web.csproj", WebProjects).SetArgDisplayNames("Umpire.Web");
         yield return new TestCaseData("src/packages/Console/Umpire.Console.csproj",
-            new[] { "src/framework/Kernel/Hosts/Console/Umpire.Hosts.Console.csproj" }).SetArgDisplayNames("Umpire.Console");
+            new[] { "src/framework/Hosts/Console/Umpire.Hosts.Console.csproj" }).SetArgDisplayNames("Umpire.Console");
         yield return new TestCaseData("src/packages/Testing/Umpire.Testing.csproj",
             new[] { "src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" }).SetArgDisplayNames("Umpire.Testing");
     }

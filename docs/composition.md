@@ -501,13 +501,12 @@ src/framework/Kernel/                      Umpire.Kernels
   Definition/                          Umpire.Kernels.Definition: Architecture<TKernel>, PackArchitecture, the records Core, Module, Pack
   Kernels/                             Kernel, the core step (AutoRegistration), OpenDescriptors
   Operations/                          Operation, IOperationConverter, OperationSends
-  Hosts/                               AppHost
-  Hosts/Web/                           Umpire.Hosts.Web: WebHost, ViewsRoot, the HTTP API, the request binder
-  Hosts/Console/                       Umpire.Hosts.Console: ConsoleHost, the command-line binder
+  Hosts/                               AppHost, LocalHost
   Modules/                             Module, Module<TSettings>, ModuleSettings, ISettingsProvider, UmpireConfigSettings
   Services/                            ServiceCollectionExtensions: Replace<TService, TImplementation>
   Scan/                                AppTypes, ModuleRoot, ServiceImplementation, ConstraintTypeArguments, MarkedTypes, OpenGenerics
   Factories/                           IFactory<T>, AddFactory
+  Markers/                             Umpire.Markers: AutoRegister, AutoClose
   Utility/                             Umpire.Utility: LoadedTypes, ClosedBase
   Paths/                               Umpire.Utility: RelativePath, BuildOutput, CompilerNames
   Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
@@ -524,6 +523,9 @@ src/packs/Vsa/
     Presenters/                        AddPresenters
     Views/                             PresenterWatcher, PresenterComponent<T>
     Composition/                       Umpire.Vsa.Composition: RequestConverter, RequestNames, RequestBinder, Plugin, Plugin<TSettings>
+src/framework/Hosts/
+  Web/                                 Umpire.Hosts.Web: WebHost, ViewsRoot, the HTTP API, the request binder
+  Console/                             Umpire.Hosts.Console: ConsoleHost, the command-line binder
 ```
 
 ```mermaid

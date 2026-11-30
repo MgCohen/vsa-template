@@ -3547,7 +3547,7 @@ Views -> Kernel/Handlers/Handlers.Events [any] Deny
 Views -> Kernel/Handlers/Handlers.Commands [any] Deny
 Views -> Kernel/Views [any] Allow Public
 Views -> Kernel/Composition [any] Deny
-Views -> UmpireLibraries [any] Deny
+Views -> UmpireLibraries [any] Allow Public
 Kernel -> App [any] Deny
 Kernel -> App/MessagesComponent [any] Deny
 Kernel -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -4405,7 +4405,7 @@ Kernel/Views -> Kernel/Handlers/Handlers.Requests [any] Deny
 Kernel/Views -> Kernel/Handlers/Handlers.Events [any] Allow Public
 Kernel/Views -> Kernel/Handlers/Handlers.Commands [any] Deny
 Kernel/Views -> Kernel/Composition [any] Deny
-Kernel/Views -> UmpireLibraries [any] Deny
+Kernel/Views -> UmpireLibraries [any] Allow Public
 Kernel/Composition -> App [any] Deny
 Kernel/Composition -> App/MessagesComponent [any] Deny
 Kernel/Composition -> App/MessagesComponent/MessagesParts.Contracts [any] Deny

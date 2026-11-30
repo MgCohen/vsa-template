@@ -38,9 +38,9 @@
     <_UmpireUnitPart Include="Vsa" Kind="Library" Source="src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" Bundle="src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <_UmpireUnitPart Include="Vsa" Kind="Library" Source="src/packs/Vsa/Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" Bundle="src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <_UmpireUnitPart Include="Vsa" Kind="PackDefinition" PackName="Umpire.Vsa" Package="Umpire.Vsa.Definition" Source="src/packs/Vsa/Definition/Umpire.Vsa.csproj" Bundle="src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" />
-    <_UmpireUnitPart Include="Web" Kind="Library" Source="src/framework/Kernel/Hosts/Web/Umpire.Hosts.Web.csproj" Bundle="src/packages/Web/Umpire.Web.csproj" />
+    <_UmpireUnitPart Include="Web" Kind="Library" Source="src/framework/Hosts/Web/Umpire.Hosts.Web.csproj" Bundle="src/packages/Web/Umpire.Web.csproj" />
     <_UmpireUnitPart Include="Web" Kind="Library" Source="src/packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj" Bundle="src/packages/Web/Umpire.Web.csproj" />
-    <_UmpireUnitPart Include="Console" Kind="Library" Source="src/framework/Kernel/Hosts/Console/Umpire.Hosts.Console.csproj" Bundle="src/packages/Console/Umpire.Console.csproj" />
+    <_UmpireUnitPart Include="Console" Kind="Library" Source="src/framework/Hosts/Console/Umpire.Hosts.Console.csproj" Bundle="src/packages/Console/Umpire.Console.csproj" />
     <_UmpireUnitPart Include="Definition" Kind="Library" Source="src/framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" Bundle="src/packages/Definition/Umpire.Definition.csproj" />
     <_UmpireUnitPart Include="VsaDefinition" Kind="Library" Source="src/packs/Vsa/Definition/Umpire.Vsa.csproj" Bundle="src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" />
     <_UmpireUnitPart Include="Testing" Kind="Library" Source="src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" Bundle="src/packages/Testing/Umpire.Testing.csproj" />

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The console host: ConsoleHost. It needs SIGTERM from .NET 8, so it is a block of its own and ships in Umpire.Console.dll. -->
+  <ItemGroup>
+    <ProjectReference Include="../../Kernel/Umpire.Kernels.csproj" />
+  </ItemGroup>
+  <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ComponentArchitecture, Umpire.Kernels.Definition" />
+  </ItemGroup>
+</Project>

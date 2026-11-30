@@ -20,6 +20,7 @@ flowchart BT
     Architecture["src/architecture/"]
     Kernel --> Messages["src/framework/Components/Messages"]
     Kernel --> Config["src/framework/Components/Config"]
+    Hosts["src/framework/Hosts"] --> Kernel
     Versions --> Kernel
     Vsa["src/packs/Vsa"] --> Kernel["src/framework/Kernel"]
     Vsa --> Messages
@@ -72,7 +73,7 @@ Inside `src/`:
 |---|---|
 | R1 | One folder for each product area. An area holds blocks. |
 | R2 | One block is one folder: the unit that the engine checks. |
-| R3 | In a block, each root goes to one DLL kind: the runtime, `Definition/`, `Tests/`. A part that needs a platform (`Kernel/Hosts/Web/`, `Kernel/Hosts/Console/`, `Vsa/Kernel/Views/`) ships in the DLL of that platform. |
+| R3 | In a block, each root goes to one DLL kind: the runtime, `Definition/`, `Tests/`. A part that needs a platform (`Vsa/Kernel/Views/`) ships in the DLL of that platform. A platform host is a block of its own (`src/framework/Hosts/`). |
 | R4 | A DLL can merge the same root kind from many blocks. |
 | R5 | A package project lists whole folders. It has no `Exclude` of a subfolder. |
 | R6 | One source file goes into exactly one DLL. |

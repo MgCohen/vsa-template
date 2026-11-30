@@ -136,7 +136,7 @@ In a DLL that an `External` names, the engine reads the source path of each type
 
 ```
 /_/packs/Vsa/Kernel/Domain/Entity.cs        -> Kernel/Domain
-/_/framework/Kernel/Hosts/Web/WebHost.cs    -> Core/Hosts
+/_/framework/Kernel/Hosts/AppHost.cs        -> Core/Hosts
 /_/framework/Components/Messages/Contracts/Envelope.cs -> MessagesComponent/MessagesParts.Contracts
 /_/framework/Kernel/Messages/Pipeline/Pipelines.cs -> Core/KernelParts.Messages
 ```

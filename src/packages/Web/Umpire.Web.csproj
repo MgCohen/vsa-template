@@ -5,7 +5,7 @@
     <Description>The Umpire web host and the views of the VSA pack.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Hosts/Web/**/*.cs;$(UmpireRoot)src/packs/Vsa/Kernel/Views/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/framework/Hosts/Web/**/*.cs;$(UmpireRoot)src/packs/Vsa/Kernel/Views/**/*.cs" Exclude="$(_UmpireNotBundled)" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

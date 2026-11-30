@@ -2,7 +2,7 @@
   <!-- Umpire.dll: the core of the runtime: the markers, the config reader, the kernel and the messages. It holds no pack:
        the package Umpire.Vsa holds the VSA kernel. It holds no definition code: the packages Umpire.Definition and
        Umpire.Vsa.Definition hold it. Each package lists whole folders and excludes no subfolder: Kernel/Definition/ is in
-       Umpire.Definition.dll, and Kernel/Hosts/Web/ and Kernel/Hosts/Console/ are in Umpire.Web.dll and Umpire.Console.dll. -->
+       Umpire.Definition.dll. The platform hosts (src/framework/Hosts/) are in Umpire.Web.dll and Umpire.Console.dll. -->
   <PropertyGroup>
     <Description>The Umpire runtime core: the kernel and the messages.</Description>
   </PropertyGroup>
@@ -10,7 +10,8 @@
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Markers/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Components/Config/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Components/Messages/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/*.cs;$(UmpireRoot)src/framework/Kernel/Hosts/*.cs" />
+    <Compile Include="$(UmpireRoot)src/framework/Kernel/*.cs" />
+    <Compile Include="$(UmpireRoot)src/framework/Kernel/Hosts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/App/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Factories/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Kernels/**/*.cs" Exclude="$(_UmpireNotBundled)" />
