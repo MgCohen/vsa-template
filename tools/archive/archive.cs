@@ -71,7 +71,7 @@ static string Here([CallerFilePath] string path = "") {
 
 static class Archive {
     const string ArchiveProject = "UmpireArchive";
-    static readonly string[] RuntimePackages = ["Umpire", "Umpire.Vsa"];
+    static readonly string[] RuntimePackages = ["Umpire", "Umpire.Vsa", "Umpire.Binding"];
     static readonly string[] DefinitionPackages = ["Umpire.Definition", "Umpire.Vsa.Definition"];
 
     public static IReadOnlyDictionary<string, PackageName> Runtime(
