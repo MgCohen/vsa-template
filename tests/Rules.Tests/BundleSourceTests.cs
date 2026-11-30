@@ -45,6 +45,8 @@ public sealed class BundleSourceTests {
         yield return new TestCaseData("src/packages/Web/Umpire.Web.csproj", WebProjects).SetArgDisplayNames("Umpire.Web");
         yield return new TestCaseData("src/packages/Console/Umpire.Console.csproj",
             new[] { "src/framework/Kernel/Hosts/Console/Umpire.Hosts.Console.csproj" }).SetArgDisplayNames("Umpire.Console");
+        yield return new TestCaseData("src/packages/Binding/Umpire.Binding.csproj",
+            new[] { "src/framework/Components/Binding/Umpire.Components.Binding.csproj" }).SetArgDisplayNames("Umpire.Binding");
         yield return new TestCaseData("src/packages/Testing/Umpire.Testing.csproj",
             new[] { "src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" }).SetArgDisplayNames("Umpire.Testing");
     }

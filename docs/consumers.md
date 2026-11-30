@@ -137,6 +137,7 @@ An app project is a normal .NET project: `<Project Sdk="Microsoft.NET.Sdk">`, or
 | `Umpire.Vsa` | The VSA kernel: each layer base, `VsaKernel`, `Plugin` and the composition. Its build props name the VSA definition for the check | `Umpire` |
 | `Umpire.Web` | The web host and the views | `Umpire.Vsa` |
 | `Umpire.Console` | The console host | `Umpire` |
+| `Umpire.Binding` | The factories and the binder (`IFactory<T>`, `IBinder`, `AddFactory`), for a host that binds objects that the container cannot make | `Umpire` |
 | `Umpire.Definition` | The definition API (`Umpire.Architecture`) and the definitions of the framework blocks (`Umpire.Kernels.Definition`) | `Umpire` |
 | `Umpire.Vsa.Definition` | The VSA definition (`VsaArchitecture`, the layers, `Feature`, `Plugin`) | `Umpire.Definition`, `Umpire.Vsa` |
 | `Umpire.Testing` | The test bases `VsaUnitTest` and `VsaArchitectureTest` | `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition`, `NUnit` |

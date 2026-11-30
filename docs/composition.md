@@ -507,13 +507,13 @@ src/framework/Kernel/                      Umpire.Kernels
   Modules/                             Module, Module<TSettings>, ModuleSettings, ISettingsProvider, UmpireConfigSettings
   Services/                            ServiceCollectionExtensions: Replace<TService, TImplementation>
   Scan/                                AppTypes, ModuleRoot, ServiceImplementation, ConstraintTypeArguments, MarkedTypes, OpenGenerics
-  Factories/                           IFactory<T>, AddFactory
   Utility/                             Umpire.Utility: LoadedTypes, ClosedBase
   Paths/                               Umpire.Utility: RelativePath, BuildOutput, CompilerNames
   Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
 src/architecture/                          Umpire.Architecture: Architecture
 src/framework/Components/Messages/
   Contracts/                           IMessage, Envelope, Result, Error, Effect
+src/framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>, IFactory<T>, IFactory<TArg, T>, AddFactory, AddBinding
 src/packs/Vsa/
   Definition/                          Umpire.Vsa.Definition: VsaArchitecture, the VSA layers, Feature and Plugin
   Kernel/
@@ -566,14 +566,23 @@ Module code and the layer registrations use two shared interfaces from .NET:
 
 An app with a container that cannot read `IServiceCollection` builds the Microsoft container from `Compose`, then routes to it: for each service type, its container gets a registration that resolves the service from the Microsoft container. So the services keep the Microsoft semantics. A copy of each `ServiceDescriptor` often does not work, because the app registers several instances of one type and reads them as a list (`AddPipeline`).
 
-## Factories
+## Factories and the binder
 
-A factory makes objects that the container cannot make, for example Unity objects from a prefab. The factory gets one service, and it gives the made object what it needs. Only the composition root and the factories resolve services. The made objects do not get `IServiceProvider`.
+A factory makes objects that the container cannot make, for example Unity objects from a prefab. The binder gives an object that the container did not make the service that it needs, for example a scoped presenter. Only the composition root, the factories and the binder resolve services. The made objects and the bound objects do not get `IServiceProvider`.
+
+The package `Umpire.Binding` (`src/framework/Components/Binding/`) holds the factories and the binder. It needs only the DI abstractions, not the kernel. Only a host that binds objects references it, for example the Unity host. The core `Umpire` has no factory and no binder.
 
 | Type | Use |
 |---|---|
 | `IFactory<T>` | `T Create()` |
+| `IFactory<TArg, T>` | `T Create(TArg arg)`. For more values, give one record as the argument |
+| `IBindable<T>` | An object that binds to one `T`: `void Bind(T target)` |
+| `IBinder` | `Bind(target)`: `T` from the factory of `T`, else from the scope of the binder. `Bind(target, arg)`: `T` from the factory of `T` with an argument. An object that is not `IBindable<T>` stays as it is |
+| `services.AddFactory<T>()` | A factory that resolves `T`. If `T` has no registration, `T` is transient |
+| `services.AddFactory<T>(create)`, `AddFactory<TArg, T>(create)` | A factory: a function of the provider (and of the argument) |
 | `services.AddFactory<T, TService>(create)` | A factory: a function of one service |
+| `services.AddFactory<T, TFactory>()` | A factory class. Register it as a singleton or scoped first to keep one instance, for example a pool |
+| `services.AddBinding()` | `IBinder` (transient). Each `AddFactory` call adds it too |
 
 ```csharp
 services.AddFactory<CounterLabel, CounterPresenter>(presenter => {
@@ -583,7 +592,27 @@ services.AddFactory<CounterLabel, CounterPresenter>(presenter => {
 });
 ```
 
-A factory resolves its service on each `Create`, from the scope that resolved the factory. A factory knows no view and no presenter: views, enemies and other objects use the same factories. For a factory with more services, write a class that implements `IFactory<T>` and register it as a normal service.
+A factory resolves its service on each `Create`, from the scope that resolved the factory. Each factory binds its product if the product is `IBindable<T>`. The first registration of a type wins. A disposable transient product stops the start, because the scope keeps each disposable transient until it ends. A factory knows no view and no presenter: views, enemies and other objects use the same factories.
+
+The binder that a scope resolves gives the services of that scope. A `LocalHost` app has one app scope, and `SendAsync` and the events use it. A host subclass reads it from the protected `AppScope` (null before the start and after `Dispose`), and resolves the binder there one time:
+
+```csharp
+sealed class ShellHost : LocalHost {
+    public IBinder? Binder { get; private set; }
+
+    protected override void Configure(IServiceCollection services, AppTypes types) {
+        base.Configure(services, types);
+        services.AddBinding();
+    }
+
+    protected override void Start(IServiceProvider services, AppStop stop) {
+        base.Start(services, stop);
+        Binder = AppScope!.GetRequiredService<IBinder>();
+    }
+}
+```
+
+A binder of the root provider or of a second scope gives other instances of the scoped services. `SendAsync` and the events do not see them. The binder finds `T` with reflection one time for each type, and the registry holds a function from each generic `AddFactory` call, so it calls no `MakeGenericType` and no `MakeGenericMethod`.
 
 ## Module settings
 

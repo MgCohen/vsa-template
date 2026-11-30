@@ -11,6 +11,16 @@ public class LocalHost : AppHost {
     IOperationConverter? converter;
     int sends;
 
+    // The provider of the one app scope: the scope that SendAsync and the events use. Null before Start and after
+    // Dispose. Only a host subclass sees it, for example to resolve a binder of the app scope.
+    protected IServiceProvider? AppScope {
+        get {
+            lock (gate) {
+                return scope?.ServiceProvider;
+            }
+        }
+    }
+
     public override void Dispose() {
         IServiceScope? ended;
         lock (gate) {

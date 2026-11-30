@@ -15,8 +15,6 @@ public static class KernelParts {
 
     public sealed record Scan : Concept;
 
-    public sealed record Factories : Concept;
-
     public sealed record Services : Concept;
 
     public sealed record Utility : Concept;
