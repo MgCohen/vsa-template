@@ -33,7 +33,7 @@
        Kind Analyzer is the analyzer entry of the engine. Kind PackDefinition is the check-time definition of a pack (_UmpirePackDefinition). -->
   <ItemGroup>
     <_UmpireUnitPart Include="Core" Kind="Library" Source="src/framework/Kernel/Umpire.Kernels.csproj" Bundle="src/packages/Umpire/Umpire.csproj" />
-    <_UmpireUnitPart Include="Core" Kind="Library" Source="src/architecture/Markers/Umpire.Markers.csproj" Bundle="src/packages/Umpire/Umpire.csproj" />
+    <_UmpireUnitPart Include="Core" Kind="Library" Source="src/framework/Kernel/Markers/Umpire.Markers.csproj" Bundle="src/packages/Umpire/Umpire.csproj" />
     <_UmpireUnitPart Include="Core" Kind="Analyzer" Source="src/engine/Entries/Analyzer/Engine.Analyzer.csproj" />
     <_UmpireUnitPart Include="Vsa" Kind="Library" Source="src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" Bundle="src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <_UmpireUnitPart Include="Vsa" Kind="Library" Source="src/packs/Vsa/Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" Bundle="src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />

@@ -10,7 +10,7 @@ sealed class ApiArchitecture : Architecture {
 
     protected override void Define(Part root, Part kernel) {
         root.Add<Root>().InParentFolder().OfType<object>();
-        root.Add<ApiParts.Concepts>().And<ApiParts.Markers>().And<ApiParts.Options>().And<ApiParts.Parts>()
+        root.Add<ApiParts.Concepts>().And<ApiParts.Options>().And<ApiParts.Parts>()
             .And<ApiParts.Rules>();
     }
 }

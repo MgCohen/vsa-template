@@ -6,7 +6,7 @@ namespace Rules.Tests;
 [Parallelizable(ParallelScope.Self)]
 public sealed class BundleSourceTests {
     static readonly string[] RuntimeProjects = [
-        "src/architecture/Markers/Umpire.Markers.csproj",
+        "src/framework/Kernel/Markers/Umpire.Markers.csproj",
         "src/framework/Components/Config/Umpire.Config.csproj",
         "src/framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj",
         "src/framework/Kernel/Umpire.Kernels.csproj",
@@ -55,6 +55,28 @@ public sealed class BundleSourceTests {
 
         Assert.That(SourceFiles(bundle).Order(StringComparer.OrdinalIgnoreCase),
             Is.EqualTo(expected.Order(StringComparer.OrdinalIgnoreCase)));
+    }
+
+    [TestCaseSource(nameof(Bundles))]
+    public void A_bundle_lists_whole_folders_and_excludes_no_subfolder(string bundle, string[] projects) {
+        var project = System.Xml.Linq.XDocument.Load(Repo.Path(bundle));
+        var excludes = project.Descendants("Compile")
+            .Select(item => (string?)item.Attribute("Exclude"))
+            .Where(exclude => exclude is not null && exclude != "$(_UmpireNotBundled)");
+
+        Assert.That(excludes, Is.Empty);
+    }
+
+    [Test]
+    public void A_source_file_is_in_one_bundle_only() {
+        var inMoreThanOne = Bundles()
+            .SelectMany(bundle => SourceFiles((string)bundle.Arguments[0]!))
+            .Where(file => !file.Contains("Polyfills~", StringComparison.Ordinal))
+            .GroupBy(file => file, StringComparer.OrdinalIgnoreCase)
+            .Where(group => group.Count() > 1)
+            .Select(group => group.Key);
+
+        Assert.That(inMoreThanOne, Is.Empty);
     }
 
     static IEnumerable<string> SourceFiles(string project) {

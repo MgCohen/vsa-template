@@ -1,8 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The definitions of the framework blocks, the block records of the kernel and Architecture<TKernel>. It is check-time code:
-       no runtime project references it. The package Umpire.Definition (src/packages/Definition/) ships it with Umpire.Architecture. -->
+  <!-- The definitions of the framework blocks, the block records of the kernel, Architecture<TKernel>, and the answers of the
+       rules on plain data (Queries/, namespace Umpire.Architecture). It is check-time code: no runtime project references it.
+       The package Umpire.Definition (src/packages/Definition/) ships it with Umpire.Architecture. The engine and the definition
+       test base ask the queries, so they see the internals. -->
   <ItemGroup>
     <ProjectReference Include="../Umpire.Kernels.csproj" />
     <ProjectReference Include="../../../architecture/Umpire.Architecture.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Umpire.Engine" />
+    <InternalsVisibleTo Include="Umpire.Vsa.Testing.Unit" />
+    <InternalsVisibleTo Include="Engine.Tests" />
+    <InternalsVisibleTo Include="Architecture.Tests" />
   </ItemGroup>
 </Project>

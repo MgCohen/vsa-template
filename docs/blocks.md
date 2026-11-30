@@ -33,7 +33,7 @@ Block                    core meaning                                   example
 
 - An **independent block** has its own definition and its own check entry, for example an app or a pack.
 - An **owned block** gets its shape from the definition of the block around it, for example each feature module of an app (`AddGroup<Feature>()`).
-- A block is not a project. A project of types that only one block uses is a part of that block, for example `src/architecture/Markers/` or the fixture `Kit`.
+- A block is not a project. A project of types that only one block uses is a part of that block, for example `src/framework/Kernel/Markers/` or the fixture `Kit`.
 - A module is consumer code and ships with its app. A component is free code that a kernel installs by name. A module is found by the host. That is the difference.
 - There are two kernels. The core (the record `Core`, `src/framework/Kernel/`) has no layer, and it owns the platform hosts (`Hosts/`). `Architecture<TKernel>` adds it as a root. The kernel root of a pack (`src/packs/Vsa/Kernel/`) adds the layers of its architecture. `VsaArchitecture` writes the layers into the kernel root and places `MessagesComponent`.
 - A block has three forms: source (folders), a DLL with structure (bound by the PDB path) and an opaque DLL (`External`, bound by name).
