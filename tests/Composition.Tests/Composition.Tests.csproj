@@ -7,6 +7,7 @@
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
     <ProjectReference Include="$(RepoRoot)src/framework/Hosts/Console/Umpire.Hosts.Console.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/framework/Components/Binding/Umpire.Components.Binding.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Echo/Echo.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Arena/Arena.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Answers/Answers.csproj" />

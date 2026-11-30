@@ -35,7 +35,7 @@ The reasons for the limits:
 | The host arguments | The base host reads only `--Key=Value` and `--Key value` of `args` into `HostArguments`, and it ignores other arguments (for example `-batchmode` or the player path). `UnityHost.Arguments(args)` can give other values | `docs/composition.md` |
 | The container | `new Composer(kernel, types, arguments, settings).Compose(services)`, or a bridge in `UnityHost.Start(services, stop)` | `docs/composition.md` |
 | The presenter scopes | The shell or the page makes a scope and keeps it; vsa-unity sets its `ScopeContext` to the main thread | `docs/presenter-events.md` |
-| Objects that the container cannot make | `IFactory<T>`, `services.AddFactory` | `docs/composition.md` |
+| Objects that the container cannot make, and objects to bind to the app scope | `Umpire.Binding`: `IFactory<T>`, `services.AddFactory`, `IBinder`, `LocalHost.AppScope` | "Factories and the binder" in `docs/composition.md` |
 | The logger | An `ILoggerFactory` in `UnityHost.Configure`. The default is the null logger of `Microsoft.Extensions.Logging.Abstractions` | `docs/composition.md` |
 | The module settings | `WithSettings(providers)` of the builder: a provider in front of the default, for example one with no reflection | `docs/composition.md` |
 | The source folders | `UmpireExcludedFolders`, `umpire.check.folder_aliases`, `config.FolderAliases`. `Assets/<App>/` binds as the block root | `docs/architecture-engine.md` |

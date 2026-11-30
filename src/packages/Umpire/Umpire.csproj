@@ -13,7 +13,6 @@
     <Compile Include="$(UmpireRoot)src/framework/Kernel/*.cs" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Hosts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/App/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Factories/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Kernels/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Messages/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Modules/**/*.cs" Exclude="$(_UmpireNotBundled)" />

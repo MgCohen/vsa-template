@@ -8,6 +8,7 @@ namespace Consumer.Tests;
 public sealed class PackageTargetTests {
     [TestCase("Umpire.Web", "lib/net9.0/Umpire.Web.dll")]
     [TestCase("Umpire.Console", "lib/net8.0/Umpire.Console.dll")]
+    [TestCase("Umpire.Binding", "lib/netstandard2.0/Umpire.Binding.dll")]
     [TestCase("Umpire.Testing", "lib/net8.0/Umpire.Testing.dll")]
     [TestCase("Umpire.Cli", "tools/net8.0/any/Umpire.Cli.dll")]
     public void A_dotnet_package_has_only_the_library_of_its_lowest_framework(string package, string library) {
