@@ -24,7 +24,7 @@ Make one base check system. VSA details come later.
 ## State of the code
 
 - Phases 0 to 5 of `next-work.md` and the host model of the sibling session are in `main`. The unification pass reviews them together.
-- The check model is in the engine (`engine/App/Features/Model/`, `docs/check-model.md`). The build uses it.
+- The check model is in the engine (`src/engine/App/Features/Model/`, `docs/check-model.md`). The build uses it.
 - Last published preview: `0.2.0-preview.24`. The consumers are not updated.
 - #78 is a paused draft. Do not touch it.
 
@@ -66,7 +66,7 @@ definition + one snapshot for each project -> app model (not saved) -> jobs -> o
 - To find the architecture: the app, its kernel, then the architecture that matches the kernel closest. If two have the same kernel, the one in the `Definition/` of the app wins (technical choice).
 
 **Moved to later by the user**
-- VSA rule details (#143): records for plugins and interfaces, the three presenter findings, the kernel rules of `packs/Vsa/`.
+- VSA rule details (#143): records for plugins and interfaces, the three presenter findings, the kernel rules of `src/packs/Vsa/`.
 - The meaning of "data" (#142). The user decided to remove `UMP010206`.
 - Which request rules the hosts need in the core (#376).
 

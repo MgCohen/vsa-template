@@ -15,14 +15,14 @@ public sealed class Net8EngineTests {
         var bin = TempFolder.Create();
         try {
             TempFolder.Copy(EngineBin(), bin);
-            TempFolder.Delete(Repo.Path("engine", "artifacts~", "umpire-checks"));
+            TempFolder.Delete(Repo.Path("src", "engine", "artifacts~", "umpire-checks"));
 
             var run = dotnet.Run("exec", Path.Combine(bin, "umpire-engine.dll"), "jobs", "build",
-                "--project", Repo.Path("engine"), "--block", Repo.Path("engine"), "--bin", bin);
+                "--project", Repo.Path("src", "engine"), "--block", Repo.Path("src", "engine"), "--bin", bin);
 
             Assert.That(run.ExitCode, Is.EqualTo(0), run.Output);
             Assert.That(run.Output, Does.Contain("umpire-engine: 0 errors").And.Not.Contain("UMP030201")
-                .And.Not.Contain($"The block {Repo.Path("engine")} did not change"), run.Output);
+                .And.Not.Contain($"The block {Repo.Path("src", "engine")} did not change"), run.Output);
         } finally {
             TempFolder.Delete(bin);
         }
@@ -37,7 +37,7 @@ public sealed class Net8EngineTests {
 
     static string EngineBin() {
         var configuration = Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-        return Repo.Path("engine", "artifacts~", "bin", "Engine.Console", configuration);
+        return Repo.Path("src", "engine", "artifacts~", "bin", "Engine.Console", configuration);
     }
 
     sealed record Net8Dotnet(string Executable) {

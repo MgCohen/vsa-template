@@ -144,7 +144,7 @@ public sealed class ScaffoldingTests {
     [Test]
     public void EachTrackedTemplateFileIsInTheTool() {
         var git = Process.Start(new ProcessStartInfo("git", "ls-files") {
-            WorkingDirectory = Repo.Path("tooling", "Templates"),
+            WorkingDirectory = Repo.Path("src", "tooling", "Templates"),
             RedirectStandardOutput = true,
         })!;
         var tracked = git.StandardOutput.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -252,7 +252,7 @@ public sealed class ScaffoldingTests {
         var versions = System.Xml.Linq.XDocument.Load(Repo.Path("Directory.Packages.props")).Descendants("PackageVersion")
             .Where(e => e.Parent!.Attribute("Condition") is null)
             .ToDictionary(e => (string)e.Attribute("Include")!, e => (string)e.Attribute("Version")!);
-        var project = System.Xml.Linq.XDocument.Load(Repo.Path("tooling", "Templates", "App", "Tests", "App.Tests.csproj"));
+        var project = System.Xml.Linq.XDocument.Load(Repo.Path("src", "tooling", "Templates", "App", "Tests", "App.Tests.csproj"));
 
         var nunit = project.Descendants("PackageReference").Where(reference => ((string)reference.Attribute("Include")!).StartsWith("NUnit", StringComparison.Ordinal)).ToList();
 

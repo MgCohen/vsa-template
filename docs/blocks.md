@@ -15,9 +15,9 @@ Each guideline has one of two marks:
 Block                    core meaning                                   example
  ├─ App                  the code root of an app                        App/ (MyApp : App<TKernel>)
  ├─ Definition           the root of the architecture class             Definition/
- ├─ Pack                 an architecture with its kernel                packs/Vsa (VsaArchitecture, VsaKernel)
- ├─ Kernel               installs an architecture; owns the hosts       Core (framework/Kernel), the kernel root (packs/Vsa/Kernel)
- ├─ Component            code that travels together, no entry point     MessagesComponent (framework/Components/Messages), engine/Versions/
+ ├─ Pack                 an architecture with its kernel                src/packs/Vsa (VsaArchitecture, VsaKernel)
+ ├─ Kernel               installs an architecture; owns the hosts       Core (src/framework/Kernel), the kernel root (src/packs/Vsa/Kernel)
+ ├─ Component            code that travels together, no entry point     MessagesComponent (src/framework/Components/Messages), src/engine/Versions/
  │   └─ Module           a component that the host installs             Feature, Plugin
  └─ Slice                an owned block of a feature                    App/Features/<Feature>/Slices/<Slice>
 ```
@@ -25,17 +25,17 @@ Block                    core meaning                                   example
 | Namespace | Records |
 |---|---|
 | `Umpire.Architecture.Blocks` | `Block`, `App`, `Definition`, `Kernel`, `Component` |
-| `Umpire.Kernels.Blocks` (`framework/Kernel/Definition/`) | `Core`, `Module`, `Pack` |
-| `Umpire.Kernels` (`framework/Kernel/Definition/`) | `MessagesComponent` |
+| `Umpire.Kernels.Blocks` (`src/framework/Kernel/Definition/`) | `Core`, `Module`, `Pack` |
+| `Umpire.Kernels` (`src/framework/Kernel/Definition/`) | `MessagesComponent` |
 | `Umpire.Vsa.Definition` | `Feature`, `Plugin`, `Slice` |
 
 `App` and `Definition` are roots: the base `Architecture.Configure` adds them with `config.Roots.Add<T>()`. The kernel root is a part of the concept `Kernel` with the folder `Kernel`. `Define(Part root, Part kernel)` writes its body into `kernel`.
 
 - An **independent block** has its own definition and its own check entry, for example an app or a pack.
 - An **owned block** gets its shape from the definition of the block around it, for example each feature module of an app (`AddGroup<Feature>()`).
-- A block is not a project. A project of types that only one block uses is a part of that block, for example `architecture/Markers/` or the fixture `Kit`.
+- A block is not a project. A project of types that only one block uses is a part of that block, for example `src/architecture/Markers/` or the fixture `Kit`.
 - A module is consumer code and ships with its app. A component is free code that a kernel installs by name. A module is found by the host. That is the difference.
-- There are two kernels. The core (the record `Core`, `framework/Kernel/`) has no layer, and it owns the platform hosts (`Hosts/`). `Architecture<TKernel>` adds it as a root. The kernel root of a pack (`packs/Vsa/Kernel/`) adds the layers of its architecture. `VsaArchitecture` writes the layers into the kernel root and places `MessagesComponent`.
+- There are two kernels. The core (the record `Core`, `src/framework/Kernel/`) has no layer, and it owns the platform hosts (`Hosts/`). `Architecture<TKernel>` adds it as a root. The kernel root of a pack (`src/packs/Vsa/Kernel/`) adds the layers of its architecture. `VsaArchitecture` writes the layers into the kernel root and places `MessagesComponent`.
 - A block has three forms: source (folders), a DLL with structure (bound by the PDB path) and an opaque DLL (`External`, bound by name).
 
 ## Two entries
@@ -65,7 +65,7 @@ The check entry has five forms. The kinds above give the default form. Each form
 | Form | Example |
 |---|---|
 | App class | `NotesApp : App<VsaKernel>` |
-| Definition of a kernel | `VsaArchitecture` in `packs/Vsa/Definition/` |
+| Definition of a kernel | `VsaArchitecture` in `src/packs/Vsa/Definition/` |
 | Typed base | `public class ToolsBlock : Block<ToolsArchitecture>`. The project needs the definition package (see "Packages of an app" in `consumers.md`) |
 | `AssemblyMetadata` | `<AssemblyMetadata Include="Umpire.Architecture" Value="<type>, <assembly>" />` |
 | `.umpireconfig` | `umpire.architecture = "<type>, <assembly>"` |
@@ -74,7 +74,7 @@ The check entry has five forms. The kinds above give the default form. Each form
 - A check entry names a type that loads and that is an `Architecture`. **Checked** (`UMP030302`).
 - An entry in code wins over the key `umpire.architecture` in the same folder. **Checked** (`UMP030304`, a warning).
 - A typed base counts only for a type that is not abstract. **Checked** (`FindBlocks`).
-- The framework definitions (`KernelArchitecture`, `MessagesArchitecture`, `ApiArchitecture`, `ComponentArchitecture`, in `framework/Kernel/Definition/`) have the folders of the block as parts, no rules and `DefaultPermission = Allow`. `KernelArchitecture` and `MessagesArchitecture` place the records `Core` and `MessagesComponent` with `InParentFolder()`, so each body is written one time. The same pipeline checks them as each other definition. A run of an app finds them as used blocks.
+- The framework definitions (`KernelArchitecture`, `MessagesArchitecture`, `ApiArchitecture`, `ComponentArchitecture`, in `src/framework/Kernel/Definition/`) have the folders of the block as parts, no rules and `DefaultPermission = Allow`. `KernelArchitecture` and `MessagesArchitecture` place the records `Core` and `MessagesComponent` with `InParentFolder()`, so each body is written one time. The same pipeline checks them as each other definition. A run of an app finds them as used blocks.
 
 A component installs with a public extension that the kernel calls by name. `VsaKernel.Configure` calls each handler kind, and each kind calls `AddPipeline` of the bus of the kernel:
 
@@ -141,7 +141,7 @@ In a DLL that an `External` names, the engine reads the source path of each type
 /_/framework/Kernel/Messages/Pipeline/Pipelines.cs -> Core/KernelParts.Messages
 ```
 
-If two placed blocks match one path, the engine gives an error that names both. Give one record a longer `Folder`, for example `"Vsa/Kernel"`. The bundle packages embed their PDB with the source paths under `/_/` (`tools/bundle/Directory.Build.props`).
+If two placed blocks match one path, the engine gives an error that names both. Give one record a longer `Folder`, for example `"Vsa/Kernel"`. The bundle packages embed their PDB with the source paths under `/_/` (`src/packages/Directory.Build.props`).
 
 ## Non-goals
 

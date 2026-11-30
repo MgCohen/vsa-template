@@ -9,12 +9,12 @@ The framework obeys the limits that Unity 6 gives, and a test checks each limit 
 | Target of the portable projects | `netstandard2.0` only (one build for Unity, .NET apps, the engine and the compiler) | `Directory.Build.props` (`UmpirePortableLayer`) | `PortableTargetTests` |
 | APIs of the portable projects | `netstandard2.0` only | The compiler, on the `netstandard2.0` target | The build |
 | `Microsoft.Extensions` on `netstandard2.0` | 8.0 | `Directory.Packages.props` | `PortableReferenceTests` |
-| Roslyn of the analyzer entry | 4.10 at most | `engine/Entries/Analyzer/Engine.Analyzer.csproj` | `AnalyzerRoslynTests` |
+| Roslyn of the analyzer entry | 4.10 at most | `src/engine/Entries/Analyzer/Engine.Analyzer.csproj` | `AnalyzerRoslynTests` |
 | Target of the analyzer items | `netstandard2.0` | `Directory.Build.props` (`UmpireEngineCore`) | `AnalyzerRoslynTests` |
 | Compiler assemblies of the analyzer items | SCI and `System.Reflection.Metadata` 8.0 at most, other references in the analyzer folder | `Directory.Packages.props` | `AnalyzerRoslynTests` |
 | The analyzer entry loads and reads `.umpireconfig` in the Unity compiler | .NET 8, Roslyn 4.10, SCI 8.0 | The analyzer items | `AnalyzerLoadTests` |
 | The engine runs on the .NET 8 of a Unity 6000.6 Editor | `net8.0`, `RollForward` `Major` | `Directory.Build.props` (`UmpireEngineLayer`) | `Net8EngineTests` (`UMPIRE_NET8_DOTNET_ROOT`) |
-| Target of `Umpire.Markers` | `netstandard2.0` | `architecture/Markers/Umpire.Markers.csproj` | `PortableTargetTests` |
+| Target of `Umpire.Markers` | `netstandard2.0` | `src/architecture/Markers/Umpire.Markers.csproj` | `PortableTargetTests` |
 
 The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts~/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a project to `UmpirePortableLayer`, also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
 
@@ -80,8 +80,8 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 | Handlers, requests | `Umpire.Vsa.Handlers.Requests` | Yes |
 | Presenters | `Umpire.Vsa.Presenters` | Yes |
 | Architecture definition | `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |
-| The core: the kernel, the config reader and the messages, in one DLL | `Umpire` (`tools/bundle/Umpire/`) | Yes. Unity vendors this DLL, not the projects above |
-| The VSA kernel: each VSA layer above except the views, in one DLL | `Umpire.Vsa` (`tools/bundle/Vsa/Umpire.Vsa.Kernel.csproj`) | Yes. Unity vendors this DLL, not the projects above |
+| The core: the kernel, the config reader and the messages, in one DLL | `Umpire` (`src/packages/Umpire/`) | Yes. Unity vendors this DLL, not the projects above |
+| The VSA kernel: each VSA layer above except the views, in one DLL | `Umpire.Vsa` (`src/packages/Vsa/Umpire.Vsa.Kernel.csproj`) | Yes. Unity vendors this DLL, not the projects above |
 | Host; Views | ASP.NET Core packages | No: ASP.NET Core |
 
 ## Rules for the netstandard2.0 target
@@ -91,7 +91,7 @@ The portable projects target `netstandard2.0`, and not `netstandard2.1`, because
 - On `netstandard2.0`, the 8.0 `Microsoft.Extensions` packages depend on more packages, for example `Microsoft.Bcl.AsyncInterfaces`, `System.Memory`, `System.Buffers` and `System.Threading.Tasks.Extensions`. The portable projects add no direct reference to them.
 
 - The archive holds each DLL of the runtime, also a DLL that Unity ships. vsa-unity does not copy a DLL that Unity ships: a second copy is a compile error. The manifest gives the version of each DLL.
-- `netstandard2.0` does not have `IsExternalInit`. The layers compile `tools/bundle/Umpire/build/Polyfills~/` for that target (the name ends with `~`, so the engine does not count the file as a source of the block). The polyfill is internal, so each Unity assembly with a record has its own copy. The package `Umpire` also gives the polyfill to each `netstandard2.0` and `netstandard2.1` project of an app. A project with its own `IsExternalInit` sets `UmpireIsExternalInitPolyfill` to `false`.
+- `netstandard2.0` does not have `IsExternalInit`. The layers compile `src/packages/Umpire/build/Polyfills~/` for that target (the name ends with `~`, so the engine does not count the file as a source of the block). The polyfill is internal, so each Unity assembly with a record has its own copy. The package `Umpire` also gives the polyfill to each `netstandard2.0` and `netstandard2.1` project of an app. A project with its own `IsExternalInit` sets `UmpireIsExternalInitPolyfill` to `false`.
 - `AppTypes` finds the modules in the loaded assemblies, so a Unity app gives no modules. The Unity shell runs the builder chain and calls `app.Stop()`, and an app with its own container calls the `Composer` (`docs/composition.md`).
 
 The Umpire DLLs reference only these `Microsoft.Extensions` DLLs:

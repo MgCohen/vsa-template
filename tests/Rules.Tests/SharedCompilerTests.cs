@@ -95,7 +95,7 @@ public sealed class SharedCompilerTests {
                 <UmpireBlock>$(MSBuildThisFileDirectory)</UmpireBlock>
                 <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts~</ArtifactsPath>
               </PropertyGroup>
-              <Import Project="{Repo.Path("tools", "bundle", "SourceMode", "Umpire.SourceMode.props")}" />
+              <Import Project="{Repo.Path("src", "packages", "SourceMode", "Umpire.SourceMode.props")}" />
             </Project>
             """);
         File.WriteAllText(Path.Combine(folder, "Probe.csproj"), """

@@ -6,7 +6,7 @@ namespace Rules.Tests;
 [Parallelizable(ParallelScope.Self)]
 [Category("Package")]
 public sealed class FormattingBuildTests {
-    static readonly string[] styleFiles = ["Directory.Build.props", "tools/bundle/SourceMode/Umpire.SourceMode.props"];
+    static readonly string[] styleFiles = ["Directory.Build.props", "src/packages/SourceMode/Umpire.SourceMode.props"];
     static readonly string[] styleSwitches =
         ["AnalysisLevel", "EnforceCodeStyleInBuild", "GenerateDocumentationFile", "NoWarn"];
     static readonly RuleInFile[] warnings = [

@@ -50,7 +50,7 @@ public sealed class BlocksTests {
         Assert.That(EntriesIn(Path.Combine(app, "App", "Packs", "Ecs")), Is.EqualTo(new[] { EntryForm.Definition }));
     }
 
-    [TestCase("packs/Vsa", "Umpire.Vsa.Definition.VsaArchitecture")]
+    [TestCase("src/packs/Vsa", "Umpire.Vsa.Definition.VsaArchitecture")]
     [TestCase("tests/Fixtures/PackVariant/App/Packs/Ecs", "PackVariant.Packs.Ecs.Definition.EcsArchitecture")]
     public void A_pack_entry_names_the_architecture_of_the_pack(string folder, string architecture) {
         var packed = Entries.Where(e => Same(e.Folder, Repo.Path(folder.Split('/'))) && e.Packed is not null)
@@ -168,7 +168,7 @@ public sealed class BlocksTests {
             var found = reader.Index().Definitions.Single(d => d.Type.Assembly == "Engine.Definition");
             var created = new AppLoader(bin).CreateArchitecture(found.Type);
 
-            Assert.That(found.Folder, Is.EqualTo(Repo.Path("engine")));
+            Assert.That(found.Folder, Is.EqualTo(Repo.Path("src", "engine")));
             Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
             Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineArchitecture).FullName));
         } finally {
@@ -202,12 +202,12 @@ public sealed class BlocksTests {
 
     [Test]
     public void An_abstract_architecture_base_is_no_check_entry() {
-        Assert.That(EntriesIn(Repo.Path("framework", "Kernel", "Definition")), Is.Empty);
+        Assert.That(EntriesIn(Repo.Path("src", "framework", "Kernel", "Definition")), Is.Empty);
     }
 
     [Test]
     public void The_VSA_pack_has_one_check_entry() {
-        var vsa = Entries.Where(e => Same(e.Folder, Repo.Path("packs", "Vsa"))).ToList();
+        var vsa = Entries.Where(e => Same(e.Folder, Repo.Path("src", "packs", "Vsa"))).ToList();
 
         Assert.That(vsa.Select(e => e.Key).Distinct(), Is.EqualTo(new[] { $"Definition: {VsaArchitecture}" }));
     }

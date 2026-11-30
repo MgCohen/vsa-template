@@ -92,7 +92,7 @@ dotnet test --project tests/Browser.Tests --no-build
 2. List the slowest test projects, classes and tests:
 
    ```bash
-   dotnet run tools/testtimes/testtimes.cs -- artifacts~/test-results 20
+   dotnet run scripts/testtimes/testtimes.cs -- artifacts~/test-results 20
    ```
 
    The first table gives the wall time of each test project. The longest project sets the time of the full set. The other two tables give the sum of the test times of each class and the time of each test.

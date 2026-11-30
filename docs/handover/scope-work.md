@@ -44,14 +44,14 @@ Unity main thread (scope U, joined)        Blazor tab B (scope B, joined)
 
 ### 1. One scope for `LocalHost` (D1, Q6)
 
-- `framework/Kernel/Hosts/LocalHost.cs`: `SendMessageAsync` and `SendOperationAsync` each make a scope (`provider.CreateScope()`). Make one scope in `Start`, use it for each send, and dispose it in `Dispose`.
+- `src/framework/Kernel/Hosts/LocalHost.cs`: `SendMessageAsync` and `SendOperationAsync` each make a scope (`provider.CreateScope()`). Make one scope in `Start`, use it for each send, and dispose it in `Dispose`.
 - Set the `ScopeContext` of that scope to `SynchronizationContext.Current` at `Start`. In Unity, `Run` is on the main thread. With no context, a publish runs on the caller thread.
 - Join the scope to the router (step 4).
-- Examine the tests that expect a new scope for each send, for example in `tests/Composition.Tests` and `packs/Vsa/Tests/Unit/`. A unit test base can keep one scope for each test.
+- Examine the tests that expect a new scope for each send, for example in `tests/Composition.Tests` and `src/packs/Vsa/Tests/Unit/`. A unit test base can keep one scope for each test.
 
 ### 2. `CompileHost` leaves `LocalHost` (D3)
 
-- `engine/Entries/Analyzer/CompileHost.cs` is `CompileHost : LocalHost`. The compiler calls it from many threads at the same time, so it keeps a scope for each call.
+- `src/engine/Entries/Analyzer/CompileHost.cs` is `CompileHost : LocalHost`. The compiler calls it from many threads at the same time, so it keeps a scope for each call.
 - Make it a host of its own, on `AppHost`, with the send code that it needs. It does not join the router.
 
 ### 3. Two pipelines on one message type (Q5)
@@ -66,7 +66,7 @@ Unity main thread (scope U, joined)        Blazor tab B (scope B, joined)
 
 ### 4. The router (Q2, Q3, Q7, Q8, D5)
 
-- One small class in the kernel bus (`framework/Kernel/Messages/Bus/`). No public type for the hosts other than "join a scope" and its `IDisposable`.
+- One small class in the kernel bus (`src/framework/Kernel/Messages/Bus/`). No public type for the hosts other than "join a scope" and its `IDisposable`.
 - A host joins a long scope: `WebHost` in `CircuitContext` when the circuit opens, `LocalHost` in `Start`. The join ends when the scope is disposed.
 - `/api`, `ConsoleHost` and `CompileHost` do not join.
 - When a pipeline with `AcrossScopes()` ends its run in the origin scope, the router runs the same pipeline in each other joined scope:

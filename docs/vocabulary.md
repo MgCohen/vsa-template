@@ -9,8 +9,8 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Term | Meaning | Code names |
 |---|---|---|
 | Umpire | The product: framework, rule engine and tool | `Umpire.Kernels`, `umpire` tool |
-| Framework | The Umpire code in `framework/`: the core and the components. Not a .NET assembly, and not an external part | `framework/Kernel/`, `framework/Components/` |
-| Pack | One architecture with its definition, bases and rules | `packs/Vsa/`, `VsaArchitecture`, `VsaKernel` |
+| Framework | The Umpire code in `src/framework/`: the core and the components. Not a .NET assembly, and not an external part | `src/framework/Kernel/`, `src/framework/Components/` |
+| Pack | One architecture with its definition, bases and rules | `src/packs/Vsa/`, `VsaArchitecture`, `VsaKernel` |
 | Pack variant | A pack whose architecture inherits the architecture of another pack and adds parts and rules | `App/Packs/Ecs/`, `EcsArchitecture : VsaArchitecture` |
 | VSA | The Vertical Slice Architecture pack | `Umpire.Vsa.*`, `VsaArchitecture` |
 | Architecture | A definition: concepts, parts and rules | `VsaArchitecture : Architecture` |
@@ -34,10 +34,10 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 |---|---|---|
 | App | The root of the app code. It runs, and its app class is the check entry | `App/`, the root record `App`, `NotesApp`, `EngineApp` |
 | Definition | The root of the architecture class of a block, with its records and externals | `Definition/`, the root record `Definition` |
-| Pack | A block with one architecture and its kernel | `packs/Vsa/`, the record `Pack` |
-| Core | Free base code that each app has, with no layer. It owns the hosts | `framework/Kernel/`, the root record `Core`, `Architecture<TKernel>` |
-| Kernel root | The layer bases of a pack: the `kernel` part of `Define` | `packs/Vsa/Kernel/`, the record `Kernel` |
-| Component | Code that travels together, with no entry point. A kernel can install it by name | `framework/Components/Messages/` (`MessagesComponent`), `engine/Versions/` |
+| Pack | A block with one architecture and its kernel | `src/packs/Vsa/`, the record `Pack` |
+| Core | Free base code that each app has, with no layer. It owns the hosts | `src/framework/Kernel/`, the root record `Core`, `Architecture<TKernel>` |
+| Kernel root | The layer bases of a pack: the `kernel` part of `Define` | `src/packs/Vsa/Kernel/`, the record `Kernel` |
+| Component | Code that travels together, with no entry point. A kernel can install it by name | `src/framework/Components/Messages/` (`MessagesComponent`), `src/engine/Versions/` |
 | Module | A component that the host installs. It ships with the app | A feature module, a plugin module |
 | Slice | An owned block of a feature. It has no entry, and it does not travel | `App/Features/<Feature>/Slices/<Slice>` |
 
@@ -68,7 +68,7 @@ Each block kind has a record on the base `Block`. `Umpire.Architecture.Blocks` h
 | System assembly | A .NET assembly that the engine does not load from the app: `System.*`, `Microsoft.*`, `netstandard`, `mscorlib` | `BinDll.IsSystem` |
 | Rule | Who may use whom | `rules.For<A>().Uses<B>()` |
 | Model rule | One check of the check model that gives the findings of some codes (`RuleCodes`) | `ReferenceCheck` |
-| Queries | The answers of the rules on plain facts (`engine/App/Plugins/Facts/Domain/Shared/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `Counts`, `Matches` |
+| Queries | The answers of the rules on plain facts (`src/engine/App/Plugins/Facts/Domain/Shared/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `Counts`, `Matches` |
 | Count | A rule statement that counts the types of a concept in each instance of a group, the types that take each type of a part, or the types that inherit a runtime type | `Has<T>()`, `HasTypes<T>()` |
 | Match | A rule statement that a type takes a type argument of a concept, in the same instance of a group | `Takes<T>().InSame<G>()` |
 

@@ -6,14 +6,14 @@ namespace Engine.Tests;
 
 public sealed class BlockStampTests {
     const string Definition = "Base: Probe|C:/probe";
-    static readonly string pack = Repo.Path("packs", "Vsa");
+    static readonly string pack = Repo.Path("src", "packs", "Vsa");
 
     [Test]
     public async Task A_run_at_a_lower_level_skips_a_block_that_a_top_level_run_checked() {
-        Delete(Repo.Path("engine"));
+        Delete(Repo.Path("src", "engine"));
         Delete(pack);
 
-        var top = await RunEngineTests.Run(project: Repo.Path("engine"));
+        var top = await RunEngineTests.Run(project: Repo.Path("src", "engine"));
         var lower = await RunEngineTests.Run(project: pack);
 
         Assert.That(top.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, top.Lines));

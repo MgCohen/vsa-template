@@ -15,5 +15,5 @@
     <UmpireBlock>$(MSBuildThisFileDirectory)$(_UmpireDevApp.Substring(0, $(_UmpireDevApp.IndexOf('/'))))/</UmpireBlock>
     <ArtifactsPath>$(UmpireBlock)artifacts~</ArtifactsPath>
   </PropertyGroup>
-  <Import Project="$(UmpireFrameworkSourceDir)tools/bundle/SourceMode/Umpire.SourceMode.props" />
+  <Import Project="$(UmpireFrameworkSourceDir)src/packages/SourceMode/Umpire.SourceMode.props" />
 </Project>

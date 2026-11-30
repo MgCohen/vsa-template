@@ -6,7 +6,7 @@ A pack variant is a pack that inherits the architecture of another pack and adds
 
 | Need | Form |
 |---|---|
-| Some rules about the code of one app | A definition project in the app, for example `engine/Definition/` |
+| Some rules about the code of one app | A definition project in the app, for example `src/engine/Definition/` |
 | A new module kind, its bases and its rules | A pack variant in `App/Packs/<Name>/` |
 | A part in each module of a base kind | A pack variant that overrides a define method |
 | A different architecture, not VSA | A new definition that inherits `Architecture<TKernel>`, with its own kernel (a block with no app: `Architecture`, `tests/Fixtures/Architecture/LayeredApp`) |

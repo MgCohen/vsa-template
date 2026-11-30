@@ -1,6 +1,6 @@
 # VSA checks
 
-The VSA checks ship with the framework and run on the modules of the consumer. Libraries do the work: the .NET analyzers, Roslyn, `System.Reflection.Metadata`, NUnit and NSubstitute. VSA adds base classes and one architecture definition (`packs/Vsa/Definition/VsaArchitecture.cs`, see `architecture-engine.md`).
+The VSA checks ship with the framework and run on the modules of the consumer. Libraries do the work: the .NET analyzers, Roslyn, `System.Reflection.Metadata`, NUnit and NSubstitute. VSA adds base classes and one architecture definition (`src/packs/Vsa/Definition/VsaArchitecture.cs`, see `architecture-engine.md`).
 
 ## Levels
 
@@ -90,7 +90,7 @@ The deny lines check the part of the used type:
 
 The rules do not limit the uses of `Core`, the uses to and from the top of the kernel, or a new top layer of a pack variant. A part below a VSA layer, or a record that derives from a VSA layer, has the rules of that layer.
 
-The check of `packs/Vsa/` uses `PackArchitecture`, which permits each use between kernel parts and does not read these rules. There, the project references enforce the layers.
+The check of `src/packs/Vsa/` uses `PackArchitecture`, which permits each use between kernel parts and does not read these rules. There, the project references enforce the layers.
 
 ## Disabled rules
 
@@ -105,7 +105,7 @@ No rule is disabled now, so the table has no row.
 
 ## Plugin modules
 
-A plugin module has the layers of a module and the folder layout of the framework: one folder for each layer, and no slices (see `slice-layout.md`). It is for the base types of the app, as the VSA pack (`packs/Vsa`) is the base of each layer. The VSA definition gives its rules:
+A plugin module has the layers of a module and the folder layout of the framework: one folder for each layer, and no slices (see `slice-layout.md`). It is for the base types of the app, as the VSA pack (`src/packs/Vsa`) is the base of each layer. The VSA definition gives its rules:
 
 | Rule | Check |
 |---|---|
@@ -122,7 +122,7 @@ A plugin module has the layers of a module and the folder layout of the framewor
 
 ## The host part
 
-The app part `Host` is the folder `App/Host/` of the app, for custom host code only. The kernel part `Hosts` is the folder `framework/Kernel/Hosts/` of the root `Core`: `Umpire.Hosts.Web` and `Umpire.Hosts.Console`. The app class and `Program.cs` are at the top of `App/`, so they bind to the `App` root.
+The app part `Host` is the folder `App/Host/` of the app, for custom host code only. The kernel part `Hosts` is the folder `src/framework/Kernel/Hosts/` of the root `Core`: `Umpire.Hosts.Web` and `Umpire.Hosts.Console`. The app class and `Program.cs` are at the top of `App/`, so they bind to the `App` root.
 
 | Rule | Check |
 |---|---|
@@ -148,7 +148,7 @@ The host configures the plugin modules first, then the other modules. In each gr
 
 ## Code check: the analyzer entry and `CodeRule`
 
-All Umpire analyzer rules are rules of the code check operation of the engine. The only Umpire analyzer DLL is the analyzer entry of the engine (`engine/Entries/Analyzer/`, assembly `Umpire.Engine.Analyzer`). It reads the facts of the compilation, and the engine checks them.
+All Umpire analyzer rules are rules of the code check operation of the engine. The only Umpire analyzer DLL is the analyzer entry of the engine (`src/engine/Entries/Analyzer/`, assembly `Umpire.Engine.Analyzer`). It reads the facts of the compilation, and the engine checks them.
 
 ```
 compiler (Roslyn 4.10 or later)
@@ -168,7 +168,7 @@ compiler (Roslyn 4.10 or later)
 
 The entry gives two facts through fact sources (`CompileHost`): the pack selection (`PackSource`, `PackSelection`) and the facts of the check model (`ModelSource`, `ProjectFacts`). The engine asks for them only when a rule needs them. The entry composes the app with a fixed module list (`FixedModules`) and with no module settings, because the compiler folder is not the folder of an app. It does no file I/O of its own: the engine reads the state of the check model.
 
-A rule is one class on a group base in `engine/App/Features/CodeCheck/Slices/CheckCode/`: `KernelRule` (group `01`, about any code) or `VsaRule` (group `02`, only in a compilation that selects the VSA pack). The engine finds each rule class in its assembly (`CodeRule.All`). A rule sets its `Number`, its `Title`, its `Message` and the defaults of its options, and it checks the facts of a file or of a type. A rule option wins over a global option.
+A rule is one class on a group base in `src/engine/App/Features/CodeCheck/Slices/CheckCode/`: `KernelRule` (group `01`, about any code) or `VsaRule` (group `02`, only in a compilation that selects the VSA pack). The engine finds each rule class in its assembly (`CodeRule.All`). A rule sets its `Number`, its `Title`, its `Message` and the defaults of its options, and it checks the facts of a file or of a type. A rule option wins over a global option.
 
 ```csharp
 public sealed class RecordPayloadRule : VsaRule {
@@ -220,13 +220,13 @@ The compiler owns some assemblies, for example Roslyn and `System.Collections.Im
 
 - The compiler gives `Microsoft.CodeAnalysis*` and the `System.*` libraries, so they are not analyzer items. `System.Reflection.MetadataLoadContext` is not in the runtime, so it is an analyzer item.
 - The package `Umpire.Engine` holds the items in `analyzers/dotnet/cs/`. The package `Umpire` depends on it, so each project with an Umpire package gets the analyzer.
-- In this repository, `tools/bundle/SourceMode/Umpire.EngineAnalyzer.targets` makes each DLL of the output folder of the entry an analyzer item.
+- In this repository, `src/packages/SourceMode/Umpire.EngineAnalyzer.targets` makes each DLL of the output folder of the entry an analyzer item.
 - The engine core of the analyzer targets `netstandard2.0` and uses SCI and `System.Reflection.Metadata` 8.0 (`System.Reflection.MetadataLoadContext` 8.0.1).
 - `AnalyzerRoslynTests` checks that each Umpire analyzer DLL references only the assemblies of the Unity compiler, at the Unity version or lower, the `System` libraries of .NET 8, and the other analyzer items.
 - `AnalyzerLoadTests` compiles a file with a real .NET 8 compiler (Roslyn 4.10, SCI 8.0), for example the one of a Unity 6 install, with the analyzer items and a `.umpireconfig`. If the computer has no .NET 8 compiler, the test is ignored. `UMPIRE_NET8_DOTNET_ROOT` selects a dotnet folder.
 - `SharedCompilerTests` checks that a deleted copy of an analyzer DLL on the compiler server does not stop the rules (`CS8032`).
 
-The Umpire packages ship no native style: no .NET rule severity, no `TreatWarningsAsErrors` and no `AnalysisLevel`. A consumer app sets its own style in its `.editorconfig`. The root `.editorconfig` and `Directory.Build.props` are the style of this repository only. `tools/bundle/SourceMode/Umpire.SourceMode.props` also sets `AnalysisLevel = latest-recommended` for the apps of this repository (the engine, the fixtures and the templates). `Directory.Build.targets` gives the framework projects the analyzer entry, with `UmpireFrameworkCode = true`: then only the rules about any code run (`IsModuleRule` is false), not the module rules.
+The Umpire packages ship no native style: no .NET rule severity, no `TreatWarningsAsErrors` and no `AnalysisLevel`. A consumer app sets its own style in its `.editorconfig`. The root `.editorconfig` and `Directory.Build.props` are the style of this repository only. `src/packages/SourceMode/Umpire.SourceMode.props` also sets `AnalysisLevel = latest-recommended` for the apps of this repository (the engine, the fixtures and the templates). `Directory.Build.targets` gives the framework projects the analyzer entry, with `UmpireFrameworkCode = true`: then only the rules about any code run (`IsModuleRule` is false), not the module rules.
 
 The analyzer of this repository is the analyzer build of the entry (`UmpireAnalyzerBuild=true`). The entry and the engine core build on the bundles, in the output folder `<config>-analyzer`, with no analyzer. The bundles get no analyzer (`UmpireNoAnalyzer`), because the analyzer builds on them, and the runtime projects check the same files. Thus each runtime project, the engine and the entry get the analyzer, and no project is a dependency of its own analyzer.
 
@@ -363,7 +363,7 @@ Add or replace services before the app starts. After the start, the test service
 ## Add a rule
 
 1. If a built-in .NET rule does the check, set its severity in the root `.editorconfig`. This is the style of this repository only: the Umpire packages ship no native style, and a consumer sets its own.
-2. If one file or one type shows the problem, write a rule of the code check operation of the engine: a class on `KernelRule` or `VsaRule` in `engine/App/Features/CodeCheck/Slices/CheckCode/`. Set the next free `Number` of its group, and the defaults of its options. If the rule needs a fact that the compile job does not have, add the fact to `App/Plugins/Facts/Domain/Shared/Compile/` and read it in the analyzer entry (`engine/Entries/Analyzer/Facts/`).
-3. Else change the rules of the VSA definition (`packs/Vsa/Definition/VsaArchitecture.cs`).
+2. If one file or one type shows the problem, write a rule of the code check operation of the engine: a class on `KernelRule` or `VsaRule` in `src/engine/App/Features/CodeCheck/Slices/CheckCode/`. Set the next free `Number` of its group, and the defaults of its options. If the rule needs a fact that the compile job does not have, add the fact to `App/Plugins/Facts/Domain/Shared/Compile/` and read it in the analyzer entry (`src/engine/Entries/Analyzer/Facts/`).
+3. Else change the rules of the VSA definition (`src/packs/Vsa/Definition/VsaArchitecture.cs`).
 4. Add tests. For a code rule, use `tests/Rules.Tests/AnalyzerTests.cs` (the Roslyn analyzer test library on the analyzer entry). For the engine, add a case to `tests/Architecture.Tests` with the fixture apps in `tests/Fixtures/Architecture/`.
 5. Add the rule to the table in this file.

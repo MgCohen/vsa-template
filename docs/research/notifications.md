@@ -135,7 +135,7 @@ handler ─PublishAsync─▶ event pipeline                                    
 | Part | Place | Job |
 |---|---|---|
 | `INotified` (or a base `NotifiedEvent`) | `Umpire.Vsa.Contracts.Events` | Marks an integration event type that crosses processes. The rule is by type: a pipeline step selects the events by their type, as each other step |
-| `INotificationStore` | A new component, for example `framework/Components/Notifications/` (Umpire.Notifications, `netstandard2.0`) | The port: `Append(notifications)`, `ReadAfter(position, max)`, `Changed()` (a cheap check, for example `data_version`), `Trim(before)` |
+| `INotificationStore` | A new component, for example `src/framework/Components/Notifications/` (Umpire.Notifications, `netstandard2.0`) | The port: `Append(notifications)`, `ReadAfter(position, max)`, `Changed()` (a cheap check, for example `data_version`), `Trim(before)` |
 | `INotificationCodec` | The same component | Gives a type name and a payload for an event, and the reverse. The default in .NET can use `System.Text.Json`. A Unity package gives its own codec |
 | `NotifyStep` | `Umpire.Vsa.Handlers.Events` (a step of the event pipeline) | An after step of the event pipeline. If the event is `INotified` and the publish is accepted, it appends one notification |
 | `NotificationFeed` | The component, with VSA glue | Reads new notifications, skips its own origin, decodes each one and sends it to the presenter pipeline only |

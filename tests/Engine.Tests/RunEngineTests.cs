@@ -54,7 +54,7 @@ public sealed class RunEngineTests {
     public void The_engine_finds_the_definition_of_the_app_in_its_Definition_folder() {
         using var reader = new BinReader(AppContext.BaseDirectory);
         var bin = reader.Index();
-        var folder = Repo.Path("engine");
+        var folder = Repo.Path("src", "engine");
         var entry = new BlockEntry(folder, EntryForm.App, null, folder);
 
         var result = LoadApp.Slices.LoadApp.LoadAppHandler.Definition(
@@ -157,7 +157,7 @@ public sealed class RunEngineTests {
         }
     }
 
-    [TestCase("packs", "Vsa")]
+    [TestCase("src", "packs", "Vsa")]
     [TestCase("tests", "Fixtures", "Blocks", "App", "Packs", "Alpha")]
     [TestCase("tests", "Fixtures", "PackVariant", "App", "Packs", "Ecs")]
     public async Task A_pack_block_passes_its_own_check(params string[] folder) {

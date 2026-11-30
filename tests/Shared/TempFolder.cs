@@ -38,11 +38,23 @@ public static class TempFolder {
             if (LastUse(folder) >= before) {
                 continue;
             }
-            using var taken = FeedLock.TryTake(folder);
-            if (taken is not null && LastUse(folder) < before) {
-                Delete(folder);
-                File.Delete(FeedLock.PathOf(folder));
+            bool unused;
+            using (var taken = FeedLock.TryTake(folder)) {
+                unused = taken is not null && LastUse(folder) < before;
+                if (unused) {
+                    Delete(folder);
+                }
             }
+            if (unused) {
+                DeleteFile(FeedLock.PathOf(folder));
+            }
+        }
+    }
+
+    static void DeleteFile(string path) {
+        try {
+            File.Delete(path);
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
         }
     }
 

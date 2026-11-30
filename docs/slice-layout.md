@@ -33,7 +33,7 @@ App/Features/Cards/
 
 ## Plugin module layout
 
-A plugin module is the base of the same layer in each module, as the VSA pack (`packs/Vsa`) is. It has the layout of the framework: one folder for each layer, and no `Slices/`. Its module class inherits `Plugin` or `Plugin<TSettings>` (`UMP020101`, `UMP020301`), and the module class of a feature module inherits `Module` or `Module<TSettings>`. `umpire add plugin <Name>` writes a new one.
+A plugin module is the base of the same layer in each module, as the VSA pack (`src/packs/Vsa`) is. It has the layout of the framework: one folder for each layer, and no `Slices/`. Its module class inherits `Plugin` or `Plugin<TSettings>` (`UMP020101`, `UMP020301`), and the module class of a feature module inherits `Module` or `Module<TSettings>`. `umpire add plugin <Name>` writes a new one.
 
 ```
 App/Plugins/Pipeline/

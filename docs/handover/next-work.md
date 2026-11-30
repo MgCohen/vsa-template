@@ -14,11 +14,11 @@ Base: `main`. Small PRs, one reviewer subagent for each diff. The user decides e
 | Test speed | Done: two test sets, one shared feed. Full set about 3.6 min (warm feed), inner loop 35 to 55 s plus the build. See `docs/testing.md` |
 | 3 Engine | Done: `EngineApp : App<VsaKernel>`, jobs and operations, the engine core on `netstandard2.0`, the check model and all analyzers in the engine (#401, #403, #404, #405) |
 | 4 Switch | Done: the build checks on the model path (#406). The engine reads reference folder DLLs with `MetadataLoadContext`. ArchUnitNET, `TypeFactSource` and the Rules operation are gone (#412) |
-| 5 Consumers of the engine | Done: `VsaUnitTest` on a `LocalHost` (#407). The `umpire` tool is a VSA app and a checked block in `tooling/` (#413). In-block types of `Umpire.*` are checked (#417). The analyzer entry passes the check, and the engine domain does no file I/O (#419) |
+| 5 Consumers of the engine | Done: `VsaUnitTest` on a `LocalHost` (#407). The `umpire` tool is a VSA app and a checked block in `src/tooling/` (#413). In-block types of `Umpire.*` are checked (#417). The analyzer entry passes the check, and the engine domain does no file I/O (#419) |
 | Host model (sibling session) | Done: #408 (decisions), #414 (hub steps), #415 (`Operation` and one converter of the kernel), #416 (`AppInstance Run(AppHost)`), #420 (the bus in the kernel). One app has one host in each process (2026-11-28) |
 | Unification pass | Done: one review of the two streams together (#422) |
 | App builder | Done (branch `claude/app-builder`, on `claude/unified-bus`): `AppBuilder<TApp>`, the `Composer`, `ICompositionStep`, `NoSettings`. `AppInstance`, the run generations and the modules and settings on `AppHost` are gone. The consumer repos and vsa-unity change their `Program.cs` and their hosts at the next release |
-| Test cleanup (V37) | Done (branch `claude/test-cleanup`): the path bugs of the #386 review, the guide `docs/testing.md`, the TRX times and `tools/testtimes/`, the slow classes run at the same time, the Parity compiles in one MSBuild process for each pass |
+| Test cleanup (V37) | Done (branch `claude/test-cleanup`): the path bugs of the #386 review, the guide `docs/testing.md`, the TRX times and `scripts/testtimes/`, the slow classes run at the same time, the Parity compiles in one MSBuild process for each pass |
 | Notifications between processes | Research done (#421, `docs/research/`). Plan page https://claude.ai/artifact/8fizoRmT8LnidQYmGDkN6U. 7 questions wait for the user |
 | 6 Release | Not started: needs the computer of the user. The consumer repos and the vsa-unity package need updates before the next release |
 
