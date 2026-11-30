@@ -19,10 +19,11 @@ jobs:
         with:
           global-json-file: global.json
 
-      # The same test step as Publish. Browser.Tests needs the Chromium of its Playwright version (docs/testing.md).
+      # The same test step as Publish. It is the full set of docs/testing.md, in Debug, because the fixture tests
+      # expect the facts of a Debug build. Browser.Tests needs the Chromium of its Playwright version.
       - name: Test
         run: |
           dotnet run solution.cs
-          dotnet build Umpire.slnx -c Release
-          pwsh artifacts~/bin/Browser.Tests/release/playwright.ps1 install --with-deps chromium
-          dotnet test Umpire.slnx -c Release --no-build
+          dotnet build Umpire.slnx
+          pwsh artifacts~/bin/Browser.Tests/debug/playwright.ps1 install --with-deps chromium
+          dotnet test Umpire.slnx --no-build
