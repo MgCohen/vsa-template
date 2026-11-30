@@ -48,7 +48,7 @@
     <ItemGroup>
       <_UmpireLibraryBundle Include="$(UmpireRoot)tools/bundle/Umpire/Umpire.csproj;$(UmpireRoot)tools/bundle/Vsa/Umpire.Vsa.Kernel.csproj" />
       <_UmpireLibraryBundle Include="$(UmpireRoot)tools/bundle/Definition/Umpire.Definition.csproj;$(UmpireRoot)tools/bundle/VsaDefinition/Umpire.Vsa.Definition.csproj" />
-      <_UmpireLibraryBundle Include="$(UmpireRoot)tools/bundle/Web/Umpire.Web.csproj;$(UmpireRoot)tools/bundle/Console/Umpire.Console.csproj;$(UmpireRoot)tools/bundle/Testing/Umpire.Testing.csproj" />
+      <_UmpireLibraryBundle Include="$(UmpireRoot)tools/bundle/Web/Umpire.Web.csproj;$(UmpireRoot)tools/bundle/Console/Umpire.Console.csproj;$(UmpireRoot)tools/bundle/Binding/Umpire.Binding.csproj;$(UmpireRoot)tools/bundle/Testing/Umpire.Testing.csproj" />
     </ItemGroup>
     <RemoveDir Directories="$(_UmpireLibraryFolder)" />
     <MSBuild Projects="@(_UmpireLibraryBundle)" Targets="Restore"
