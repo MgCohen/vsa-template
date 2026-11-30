@@ -30,6 +30,7 @@
     <PortableProject Include="$(RepoRoot)architecture/Umpire.Architecture.csproj" />
     <PortableProject Include="$(RepoRoot)framework/Kernel/Umpire.Kernels.csproj" />
     <PortableProject Include="$(RepoRoot)framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
+    <PortableProject Include="$(RepoRoot)framework/Components/Binding/Umpire.Components.Binding.csproj" />
     <PortableProject Include="$(RepoRoot)framework/Components/Config/Umpire.Config.csproj" />
     <PortableProject Include="$(RepoRoot)framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
     <PortableProject Include="$(RepoRoot)packs/Vsa/Definition/Umpire.Vsa.csproj" />
@@ -47,6 +48,7 @@
     <PortableProject Include="$(RepoRoot)tools/bundle/Vsa/Umpire.Vsa.Kernel.csproj" />
     <PortableProject Include="$(RepoRoot)tools/bundle/Definition/Umpire.Definition.csproj" />
     <PortableProject Include="$(RepoRoot)tools/bundle/VsaDefinition/Umpire.Vsa.Definition.csproj" />
+    <PortableProject Include="$(RepoRoot)tools/bundle/Binding/Umpire.Binding.csproj" />
     <ProjectReference Include="@(PortableProject)" Exclude="@(ProjectReference)" ReferenceOutputAssembly="false" />
     <ProjectReference Include="$(RepoRoot)architecture/Markers/Umpire.Markers.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>

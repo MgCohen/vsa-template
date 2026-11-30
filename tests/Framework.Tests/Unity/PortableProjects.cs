@@ -4,6 +4,8 @@ public static class PortableProjects {
     public static readonly string[] Names = [
         "Umpire",
         "Umpire.Architecture",
+        "Umpire.Binding",
+        "Umpire.Components.Binding",
         "Umpire.Config",
         "Umpire.Definition",
         "Umpire.Kernels",
