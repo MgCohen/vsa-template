@@ -11,6 +11,11 @@ using Umpire.CheckModel.Export;
 using Data = Umpire.CheckModel;
 
 sealed partial class ModelRun : IDisposable {
+    // The configuration of this test build. The compile uses the outputs of the references (BuildProjectReferences=false),
+    // so it uses the configuration that built them, not the default Debug.
+    static readonly string configuration =
+        Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+
     readonly DllRun engine;
     readonly List<Data.StateFolder> states = [];
 
@@ -87,7 +92,7 @@ sealed partial class ModelRun : IDisposable {
             var traversal = Path.Combine(folder, "compile.proj");
             new XDocument(new XElement("Project", new XElement("Target", new XAttribute("Name", "Build"), calls))).Save(traversal);
             var result = Dotnet.Run(Repo.Root, null,
-                "msbuild", traversal, "-nologo", "-p:BuildProjectReferences=false", "-p:UmpireCheck=false", "-p:ProduceReferenceAssembly=false",
+                "msbuild", traversal, "-nologo", $"-p:Configuration={configuration}", "-p:BuildProjectReferences=false", "-p:UmpireCheck=false", "-p:ProduceReferenceAssembly=false",
                 $"-p:CustomAfterMicrosoftCommonTargets={Repo.Path("tests", "Engine.Tests", "Model", "Parity", "Inject.targets")}");
             foreach (var compile in compiles) {
                 Assert.That(compile.State.SnapshotFile(compile.Name), Does.Exist, result.Output);
