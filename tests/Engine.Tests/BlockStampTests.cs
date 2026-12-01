@@ -4,7 +4,6 @@ using Tests.Shared;
 
 namespace Engine.Tests;
 
-[NonParallelizable]
 public sealed class BlockStampTests {
     const string Definition = "Base: Probe|C:/probe";
     static readonly string pack = Repo.Path("packs", "Vsa");
