@@ -39,6 +39,10 @@ public sealed class ProjectFacts : IModelFacts {
 
     public CurrentProject Current => new(Declared, References);
 
+    public string? KernelArchitecture => KernelArchitectureReader.Read(compilation);
+
+    public IReadOnlyDictionary<TypeName, IReadOnlyList<TypeName>> ExternalBasesOf(Snapshot full) => ExternalBaseReader.Read(compilation, full);
+
     public static Location LocationOf(Compilation compilation, string? file, int lineNumber, int column) {
         var tree = compilation.SyntaxTrees.FirstOrDefault(t => IsOwnFile(t, file));
         var line = new LinePosition(lineNumber - 1, column - 1);

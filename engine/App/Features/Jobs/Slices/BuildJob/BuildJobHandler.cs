@@ -22,7 +22,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         options.FailFast = job.FailFast;
         options.Apply(
             CheckSettings.Of(job.Folder, job.References, job.SourceRoot, job.IgnoredFolders, job.ProjectChecks));
-        options.Use(job.State, job.Snapshots, job.Bin);
+        options.Use(job.State, job.Bin);
         await Check(job, envelope.Cancellation);
         return new BuildJobReport(job.Mode!.Value, [.. log.Findings]);
     }
@@ -72,7 +72,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             : log.Skip<LoadAppCommand, AppInput>();
         var state = options.StateOf(tree.Current.Folder, find.IsUsed);
         var export = app.IsSuccess
-            ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, options.Snapshots, job.Mode!.Value), ct)
+            ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();
         if (export.IsSuccess) {
             await bus.Publish(new CheckModelCommand(tree.Current.Folder, export.Value.State, job.Mode), ct);

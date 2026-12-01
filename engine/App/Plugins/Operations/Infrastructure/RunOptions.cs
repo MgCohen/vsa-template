@@ -4,7 +4,6 @@ using System.Text;
 using Operations.Domain.Shared;
 
 public sealed class RunOptions {
-    public const string SnapshotList = "snapshots.txt";
     const string UsedFolder = "used";
     const string BinFolder = "bin";
     const string ObjFolder = "obj";
@@ -25,8 +24,6 @@ public sealed class RunOptions {
 
     public string? State { get; set; }
 
-    public string Snapshots { get; set; } = "";
-
     public string? ConfiguredState { get; set; }
 
     public void Apply(CheckSettings settings) {
@@ -37,13 +34,9 @@ public sealed class RunOptions {
         ConfiguredState = settings.State;
     }
 
-    public void Use(string state, string snapshots, string bin) {
+    public void Use(string state, string bin) {
         var own = OwnFolderOf(bin);
         State = state.Length > 0 ? Path.GetFullPath(state) : ConfiguredState ?? (own is null ? null : Path.Combine(own, CheckFolder));
-        Snapshots = snapshots.Length > 0 ? Path.GetFullPath(snapshots)
-            : own is not null && File.Exists(Path.Combine(own, SnapshotList)) ? Path.Combine(own, SnapshotList)
-            : State is { } folder ? Path.Combine(folder, SnapshotList)
-            : "";
     }
 
     public static string? OwnFolderOf(string bin) {

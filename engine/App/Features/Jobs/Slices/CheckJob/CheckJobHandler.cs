@@ -22,7 +22,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         if (given.Model) {
             options.Apply(CheckSettings.Of(
                 given.Folder, given.References, given.SourceRoot, given.IgnoredFolders, given.ProjectChecks));
-            options.Use(given.State, given.Snapshots, given.Bin);
+            options.Use(given.State, given.Bin);
             var state = given.State.Length > 0 || options.State is null ? given.State : options.StateOf(given.Folder, false);
             var model = await bus.Publish(new CheckModelCommand(given.Folder, state, given.Mode), envelope.Cancellation);
             return new CheckJobReport(model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder), [.. log.Findings]);
@@ -31,7 +31,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         options.FailFast = job.FailFast;
         options.Apply(
             CheckSettings.Of(job.Folder, job.References, job.SourceRoot, job.IgnoredFolders, job.ProjectChecks));
-        options.Use(job.State, job.Snapshots, job.Bin);
+        options.Use(job.State, job.Bin);
         var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), envelope.Cancellation);
         if (build.IsSuccess && !build.Value.Failed) {
             await Check(job, envelope.Cancellation);
@@ -86,7 +86,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             : log.Skip<LoadAppCommand, AppInput>();
         var state = options.StateOf(tree.Current.Folder, find.IsUsed);
         var export = app.IsSuccess
-            ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, options.Snapshots, job.Mode!.Value), ct)
+            ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();
         if (export.IsSuccess) {
             await bus.Publish(new CheckModelCommand(tree.Current.Folder, export.Value.State, job.Mode), ct);

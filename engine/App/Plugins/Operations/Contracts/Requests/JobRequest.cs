@@ -14,8 +14,7 @@ public abstract record JobRequest<TReport>(
     string SourceRoot = "",
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
-    string State = "",
-    string Snapshots = "")
+    string State = "")
     : IRequest<TReport> where TReport : JobReport {
     public string Folder => Block.Length > 0 ? Block : Project;
 }
