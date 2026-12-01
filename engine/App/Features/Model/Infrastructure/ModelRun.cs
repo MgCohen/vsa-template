@@ -31,6 +31,9 @@ public sealed class ModelRun {
     public static ModelRun Start(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
         try {
             var target = SnapshotTarget.Of(project);
+            if (target is null && Skipped(project) is { } skipped) {
+                return new ModelRun(project, null, [skipped]);
+            }
             var loaded = target is null ? null : Load(project, source, target);
             return loaded is null && SavesOnly(project.Model, target)
                 ? new ModelRun(project, null, [], source, target)
@@ -82,6 +85,14 @@ public sealed class ModelRun {
         }
         return findings;
     }
+
+    // T8: a compile in a block (a .umpireconfig) that saves no snapshot by design tells why, so the Unity log shows it.
+    static Finding? Skipped(CompileProject project) =>
+        project.Model.Saves && project.Model.Library is not { Length: > 0 } && project.ConfigPath is { Length: > 0 } config
+        && Path.GetDirectoryName(Path.GetFullPath(config)) is { } folder
+        && SnapshotScope.SkipReason(project, folder) is { } reason
+            ? new Finding(DataCodes.NotInScope, Severity.Info, $"No snapshot of {project.Name} is saved: {reason}.")
+            : null;
 
     static bool SavesOnly(ModelSettings model, SnapshotTarget? target) =>
         model.Saves && (target is not null || model.Library is { Length: > 0 });

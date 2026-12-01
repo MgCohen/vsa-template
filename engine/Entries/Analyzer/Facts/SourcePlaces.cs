@@ -58,7 +58,8 @@ sealed class SourcePlaces {
             : "");
     }
 
-    bool IsOutput(string path) => TreePaths.Source(path, baseFolder) is not { } full || BlockPath.IsInOutput(BlockPath.Of(block, full));
+    // A tree with no file on disk is generator output: Unity gives it a rooted path in Library/Bee/artifacts/.
+    bool IsOutput(string path) => TreePaths.OnDisk(path, baseFolder) is not { } full || BlockPath.IsInOutput(BlockPath.Of(block, full));
 
     string HintOf(string path) {
         var normal = "/" + (Path.IsPathRooted(path) ? BlockPath.Of(block, path) : path.Replace('\\', '/'));
