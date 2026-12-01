@@ -86,7 +86,8 @@ Hello/
 │  └─ Tests/                App.Tests.csproj: the unit tests and HelloArchitectureTests.cs
 ├─ Views/                  the Views root: the Blazor views
 ├─ AGENTS.md               the instructions for an agent in this app
-├─ .umpireconfig           the Umpire file (TOML): the anchor of artifacts~/, the rule values and the module settings
+├─ .umpireconfig           the Umpire file (TOML): the anchor of the app, artifacts~/ and State/, the rule values and the module settings
+├─ State/                  the check state after the first build: Architectures/, Snapshots/, Stamps/. Keep it in git
 ├─ nuget.config            the Umpire feed, with the token in GITHUB_TOKEN
 └─ .gitignore              the build folders and the local files
 ```
@@ -113,7 +114,7 @@ The root project references two Umpire packages, and the other packages come as 
 | `Umpire.Engine` | The root project, and `Umpire` (a dependency) | The rule engine: the analyzer of each project, and the check after the build of the root project |
 | `Umpire.Vsa` | `Umpire.Web` (a dependency) | One `Umpire.Vsa.dll`: the VSA kernel with the base of each layer. It holds no definition code |
 | `Umpire` | `Umpire.Vsa` (a dependency) | One `Umpire.dll`: the app start and the markers, and the build files of each Umpire project. It holds no pack and no definition code |
-| `Umpire.Definition`, `Umpire.Vsa.Definition` | A project in `Definition/`, and `Umpire.Testing` | The definition API and the VSA definition. The root project does not compile against them: it copies them from `Umpire.Engine` to `umpire-definitions/` for the check |
+| `Umpire.Definition`, `Umpire.Vsa.Definition` | A project in `Definition/`, and `Umpire.Testing` | The definition API and the VSA definition. The root project does not compile against them. The check reads the definition from `State/Architectures/` |
 | `Umpire.Testing` | `App/Tests/App.Tests.csproj` | The test bases |
 
 Each Umpire package reference has the same version. The rule engine checks it on each run (`UMP030401`), and the `doctor` command of the tool does the same check.
