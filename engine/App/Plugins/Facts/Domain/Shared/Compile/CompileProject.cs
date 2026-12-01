@@ -12,5 +12,5 @@ public sealed record CompileProject(
     ModelSettings Model) {
     public const string ConfigFile = UmpireConfig.FileName;
 
-    public static CompileProject None { get; } = new("", "", "", false, [], [], new ModelSettings(null, null, null, [], false));
+    public static CompileProject None { get; } = new("", "", "", false, [], [], new ModelSettings(null, null, [], false));
 }

@@ -12,11 +12,15 @@ public sealed class ModelRun {
     readonly CompileProject project;
     readonly Loaded? loaded;
     readonly IFactSource<ModelQuery, IModelFacts>? unloaded;
+    readonly SnapshotTarget? target;
 
-    ModelRun(CompileProject project, Loaded? loaded, IReadOnlyList<Finding> notices, IFactSource<ModelQuery, IModelFacts>? unloaded = null) {
+    ModelRun(
+        CompileProject project, Loaded? loaded, IReadOnlyList<Finding> notices, IFactSource<ModelQuery, IModelFacts>? unloaded = null,
+        SnapshotTarget? target = null) {
         this.project = project;
         this.loaded = loaded;
         this.unloaded = unloaded;
+        this.target = target;
         Notices = notices;
     }
 
@@ -26,9 +30,10 @@ public sealed class ModelRun {
 
     public static ModelRun Start(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
         try {
-            return SavesOnly(project.Model)
-                ? new ModelRun(project, null, [], source)
-                : new ModelRun(project, Load(project, source), [], source);
+            var target = SnapshotTarget.Of(project);
+            return SavesOnly(project.Model, target)
+                ? new ModelRun(project, null, [], source, target)
+                : new ModelRun(project, Load(project, source), [], source, target);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
             return new ModelRun(project, null, [new Finding(DataCodes.NoModel, Severity.Warning, $"The check model cannot load: {e.Message}")]);
@@ -48,7 +53,7 @@ public sealed class ModelRun {
 
     public IReadOnlyList<Finding> End(bool hasErrors) {
         if (loaded is not { } run) {
-            return unloaded is not null && project.Model.Saves && !hasErrors && SavesOnly(project.Model)
+            return unloaded is not null && project.Model.Saves && !hasErrors && SavesOnly(project.Model, target)
                 ? [.. Notices, .. Save()]
                 : Notices;
         }
@@ -70,10 +75,10 @@ public sealed class ModelRun {
             return findings;
         }
         try {
-            if (project.Model.State is { Length: > 0 } || project.Model.Snapshot is not { Length: > 0 } own) {
+            if (target is null) {
                 run.State.Save(app.WithSurfaces(Full(run.Facts, run.Block, run.NotCompiled) with { Root = null }));
             } else {
-                StateFolder.SaveSnapshot(own, app.WithSurfaces(Full(run.Facts, run.Block, run.NotCompiled)));
+                findings.AddRange(SaveTo(target, run.Facts, app.WithSurfaces(Full(run.Facts, run.Block, run.NotCompiled))));
             }
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             findings.Add(Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: {e.Message}"));
@@ -81,8 +86,8 @@ public sealed class ModelRun {
         return findings;
     }
 
-    static bool SavesOnly(ModelSettings model) =>
-        model.Saves && model.State is not { Length: > 0 } && (model.Snapshot is { Length: > 0 } || model.Library is { Length: > 0 });
+    static bool SavesOnly(ModelSettings model, SnapshotTarget? target) =>
+        model.Saves && (target is not null || model.Library is { Length: > 0 });
 
     IReadOnlyList<Finding> Save() {
         var folder = FolderOf(project);
@@ -98,14 +103,27 @@ public sealed class ModelRun {
             if (project.Model.Library is { Length: > 0 } library) {
                 StateFolder.SaveSnapshot(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
             }
-            if (project.Model.Snapshot is { Length: > 0 } file) {
-                StateFolder.SaveSnapshot(file, full);
-            }
-            return [];
+            return target is null ? [] : SaveTo(target, facts, full);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
             return [Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: {e.Message}")];
         }
+    }
+
+    IReadOnlyList<Finding> SaveTo(SnapshotTarget place, IModelFacts facts, Snapshot full) {
+        if (place.OtherProjectFile() is { } other) {
+            return [new Finding(DataCodes.SameAssembly, Severity.Error,
+                $"The snapshot of {project.Name} is not saved: the project {other} has the same assembly name, and its snapshot is "
+                + $"in {place.File}. Give {place.ProjectFile} another assembly name, or remove the snapshot of the old project.")];
+        }
+        StateFolder.SaveSnapshot(place.File, full with {
+            Block = place.Block,
+            ProjectFile = place.ProjectFile,
+            Architecture = place.ArchitectureOf(null, facts.KernelArchitecture),
+            Externals = [.. facts.ExternalBasesOf(full).OrderBy(pair => pair.Key.ToString(), StringComparer.Ordinal)
+                .Select(pair => LibraryExport.TypeOf(pair.Key, pair.Value))],
+        });
+        return [];
     }
 
     static string LibraryPath(string path, string? root) => root is { Length: > 0 } && BlockPath.IsUnder(root, path)
@@ -133,12 +151,6 @@ public sealed class ModelRun {
 
     static StateFolder? StateOf(CompileProject project) {
         var model = project.Model;
-        if (model.State is { Length: > 0 } given) {
-            return StateFolder.At(Path.Combine(model.ProjectFolder ?? "", given)) is { HasDefinition: true } state ? state : null;
-        }
-        if (model.Snapshot is { Length: > 0 } snapshot && StatePointer.Read(snapshot) is { HasDefinition: true } pointed) {
-            return pointed;
-        }
         if (project.ConfigPath is { Length: > 0 } file
             && Path.GetDirectoryName(Path.GetFullPath(file)) is { } folder
             && Configured(folder) is { HasDefinition: true } configured) {

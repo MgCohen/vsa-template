@@ -27,14 +27,12 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         var app = command.App;
         var block = app.Blocks.Current.Folder;
         var state = StateFolder.At(command.State);
-        var places = SnapshotList.Read(command.Snapshots);
         var projects = new HashSet<string>(app.Projects, StringComparer.OrdinalIgnoreCase);
-        var own = places.Where(place => projects.Contains(place.Project)).ToList();
         var resolved = new ResolvedArchitecture(app.Architecture);
         var config = UmpireConfig.Find(block);
         var problems = new List<Finding>();
-        var libraries = Libraries(command, places, projects, block, problems);
-        libraries.AddRange(FromDlls(command, places, projects, resolved, state, problems));
+        var libraries = Libraries(command, projects, block, problems);
+        libraries.AddRange(FromDlls(command, projects, resolved, state, problems));
         var input = new BlockInput(block, app.Projects) {
             Libraries = [.. libraries.Select(library => library.Project)],
             InnerBlocks = app.Blocks.InnerFolders,
@@ -43,17 +41,13 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
             DefinitionSources = DefinitionSources.Of(resolved, block, BinIndex.Sources(command.Bin.Dlls).ToDictionary(s => s.Key, s => s.Value.File)),
             InputFiles = [.. config.FilePath is { } file ? new[] { file } : [], .. SourceFiles.ProjectFiles(block)],
             Config = config.Values(),
-            Snapshots = own,
         };
-        var before = Before(state);
         var mode = command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn;
         var settings = BlockExport.Of(state, input) with { Mode = mode };
         state.Save(DefinitionExport.Of(resolved), settings);
         foreach (var library in libraries) {
             state.SaveLibrary(library);
         }
-        SnapshotFiles.Complete(state, own);
-        SnapshotFiles.RemoveOld(before, own);
         return new ExportModelResult(
             [.. Setup(options.References, settings, FolderAliasConfig.Of(config, block).BadKeys), .. problems], state.Folder);
     }
@@ -85,34 +79,16 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         return file is not null && File.Exists(file) ? file : null;
     }
 
-    static IReadOnlyList<SnapshotPlace> Before(StateFolder state) {
-        try {
-            return File.Exists(state.BlockFile)
-                ? [.. state.ReadBlock().Snapshots.Select(place => place with { File = state.SnapshotFile(place.Project, place.File) })]
-                : [];
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
-            return [];
-        }
-    }
-
-    static List<Data.Snapshot> Libraries(
-        ExportModelCommand command, IReadOnlyList<SnapshotPlace> places, HashSet<string> projects, string block, List<Finding> problems) {
+    static List<Data.Snapshot> Libraries(ExportModelCommand command, HashSet<string> projects, string block, List<Finding> problems) {
         var libraries = new List<Data.Snapshot>();
-        var ofProjects = new HashSet<string>(
-            command.Bin.Dlls.Where(dll => dll.IsProject).Select(dll => dll.Name), StringComparer.OrdinalIgnoreCase);
         foreach (var dll in command.App.Dlls) {
             var name = Path.GetFileNameWithoutExtension(dll);
             if (projects.Contains(name)) {
                 continue;
             }
             try {
-                var place = places.FirstOrDefault(p => string.Equals(p.Project, name, StringComparison.OrdinalIgnoreCase));
-                if (place is not null && File.Exists(place.File)) {
-                    libraries.Add(LibraryExport.Of(SnapshotText.Read(File.ReadAllText(place.File)), DiskFiles.Mark(block, dll)));
-                } else if (Shipped(name) is { } shipped) {
+                if (Shipped(name) is { } shipped) {
                     libraries.Add(SnapshotText.Read(File.ReadAllText(shipped)) with { Source = DiskFiles.Mark(block, dll) });
-                } else if (ofProjects.Contains(name)) {
-                    problems.Add(NoFacts(name, "the list of the snapshots has no snapshot of the project"));
                 }
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
                 problems.Add(NoFacts(name, e.Message));
@@ -122,13 +98,11 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
     }
 
     List<Data.Snapshot> FromDlls(
-        ExportModelCommand command, IReadOnlyList<SnapshotPlace> places, HashSet<string> projects, ResolvedArchitecture resolved,
-        StateFolder state, List<Finding> problems) {
+        ExportModelCommand command, HashSet<string> projects, ResolvedArchitecture resolved, StateFolder state, List<Finding> problems) {
         var block = command.App.Blocks.Current.Folder;
         var externals = resolved.Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
         var bin = command.Bin.Dlls.ToDictionary(dll => dll.Path, StringComparer.OrdinalIgnoreCase);
-        var unread = command.App.Dlls.Where(dll => bin.TryGetValue(dll, out var found) && !found.IsProject
-            && !places.Any(p => string.Equals(p.Project, found.Name, StringComparison.OrdinalIgnoreCase) && File.Exists(p.File))).ToList();
+        var unread = command.App.Dlls.Where(bin.ContainsKey).ToList();
         var own = unread.Where(dll => projects.Contains(bin[dll].Name)).ToList();
         var named = unread.Where(dll => !projects.Contains(bin[dll].Name) && Shipped(bin[dll].Name) is null
             && externals.Any(e => bin[dll].Name == e || bin[dll].Name.StartsWith(e + ".", StringComparison.Ordinal))).ToList();

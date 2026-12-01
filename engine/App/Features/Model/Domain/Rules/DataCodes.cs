@@ -6,4 +6,5 @@ public static class DataCodes {
     public const string OldSnapshot = "UMP030803";
     public const string NotSaved = "UMP030804";
     public const string NotComplete = "UMP030805";
+    public const string SameAssembly = "UMP030806";
 }

@@ -9,12 +9,13 @@ using Umpire.CheckModel;
 using UmpireEngine;
 
 sealed class SampleBuild : IDisposable {
+    const string CodeFindings = "UMP01";
+    const string UmpireConfigFile = ".umpireconfig";
+
     static readonly ImmutableArray<MetadataReference> runtime = [..
         ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
             .Where(f => Path.GetFileName(f).StartsWith("System.", StringComparison.Ordinal) || Path.GetFileName(f) is "netstandard.dll")
             .Select(f => MetadataReference.CreateFromFile(f))];
-
-    const string CodeFindings = "UMP01";
 
     readonly TempState temp = new();
 
@@ -25,6 +26,13 @@ sealed class SampleBuild : IDisposable {
     public string Block => temp.Block;
     public StateFolder State => temp.State;
     public Dictionary<string, string> Options { get; } = new() { ["build_property.UmpireSaveSnapshot"] = "true" };
+    public List<AdditionalText> AdditionalFiles { get; } = [];
+
+    public string Config(string text) {
+        var file = Write(UmpireConfigFile, text);
+        AdditionalFiles.Add(new SampleFile(file));
+        return file;
+    }
 
     public void Save(Definition definition, BlockSettings? settings = null) => State.Save(definition, settings ?? State.ReadBlock());
 
@@ -47,7 +55,7 @@ sealed class SampleBuild : IDisposable {
         new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
 
     public IReadOnlyList<Diagnostic> Analyze(Compilation compilation) {
-        var options = new AnalyzerOptions([], new SampleOptions(Options));
+        var options = new AnalyzerOptions([.. AdditionalFiles], new SampleOptions(Options));
         var run = compilation.WithAnalyzers([new EngineAnalyzer()], options);
         var diagnostics = run.GetAnalyzerDiagnosticsAsync().GetAwaiter().GetResult();
         Assert.That(diagnostics.Where(d => d.Id == "AD0001"), Is.Empty);
@@ -57,6 +65,12 @@ sealed class SampleBuild : IDisposable {
     public Snapshot Saved(string project = "Sample") => SnapshotText.Read(File.ReadAllText(State.SnapshotFile(project)));
 
     public void Dispose() => temp.Dispose();
+
+    sealed class SampleFile(string path) : AdditionalText {
+        public override string Path { get; } = path;
+
+        public override SourceText GetText(CancellationToken cancellationToken = default) => SourceText.From(File.ReadAllText(Path));
+    }
 
     sealed class SampleOptions(IReadOnlyDictionary<string, string> values) : AnalyzerConfigOptionsProvider {
         public override AnalyzerConfigOptions GlobalOptions { get; } = new SampleConfig(values);
