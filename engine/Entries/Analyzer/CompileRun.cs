@@ -128,7 +128,7 @@ sealed class CompileRun {
         options.TryGetValue(key, out var value) && value.Length > 0 ? value : null;
 
     static IReadOnlyList<string> SourceFolders(Compilation compilation) => [.. compilation.SyntaxTrees
-        .Select(tree => tree.FilePath).Where(Path.IsPathRooted).Select(Path.GetDirectoryName)
+        .Select(tree => TreePaths.Source(tree.FilePath)).OfType<string>().Select(Path.GetDirectoryName)
         .OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
 
     void Report(CompileJobRequest job, Action<Diagnostic> report, CancellationToken cancellation) {

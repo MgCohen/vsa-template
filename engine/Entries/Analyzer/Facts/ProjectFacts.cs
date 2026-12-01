@@ -65,7 +65,8 @@ public sealed class ProjectFacts : IModelFacts {
     };
 
     static string? FolderOf(Compilation compilation, string block) {
-        var folders = compilation.SyntaxTrees.Select(t => t.FilePath).Where(f => Path.IsPathRooted(f) && !BlockPath.IsInOutput(BlockPath.Of(block, f)))
+        var folders = compilation.SyntaxTrees.Select(t => TreePaths.Source(t.FilePath)).OfType<string>()
+            .Where(f => !BlockPath.IsInOutput(BlockPath.Of(block, f)))
             .Select(f => Path.GetDirectoryName(f)!).ToList();
         var common = folders.OrderBy(f => f.Length).FirstOrDefault();
         while (common is not null && !folders.All(f => f == common || BlockPath.IsUnder(common, f))) {
