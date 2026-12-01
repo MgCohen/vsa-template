@@ -8,6 +8,8 @@ public sealed class SnapshotSaveTests {
     public void A_compile_with_an_umpireconfig_saves_its_snapshot_in_the_state_folder_with_no_msbuild_property() {
         using var build = Wrong();
         build.Config("");
+        build.Write("Data/Store.cs", "namespace Sample;\npublic class Store : Screen, System.IDisposable {\n"
+            + "    public void Dispose() { }\n}\n");
 
         build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
 
@@ -18,9 +20,8 @@ public sealed class SnapshotSaveTests {
             Assert.That(saved.ProjectFile, Is.Null);
             Assert.That(saved.Architecture, Is.Null);
             Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Store.cs" }));
-            var screen = saved.Externals!.Single(t => t.Name.FullName == "Sample.Screen");
-            Assert.That(screen.Content.Bases.Select(b => b.FullName),
-                Is.EqualTo(new[] { "Sample.Screen", "System.Object" }));
+            var screen = saved.Externals!.Single();
+            Assert.That(screen.Content.Bases.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen" }));
         });
     }
 
