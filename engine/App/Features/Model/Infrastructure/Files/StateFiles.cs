@@ -37,7 +37,7 @@ public sealed class StateFiles {
         }
     }
 
-    // The State/ folder of a block: given (--state) wins, else umpire.state.path of the root config. Null with neither.
+    // The State/ folder of a block: given (--state) wins, else umpire.paths.state of the root config. Null with neither.
     public static StateFiles? Of(string block, string? given = null) {
         var root = RootConfig.Find(block);
         var folder = given is { Length: > 0 } ? Path.GetFullPath(given) : root?.StateFolder;

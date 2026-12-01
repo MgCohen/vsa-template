@@ -32,7 +32,7 @@ public sealed class RunOptions {
         ConfiguredState = settings.State;
     }
 
-    // --state names the State/ folder. Else umpire.state.path of the root config (default State). Null with neither.
+    // --state names the State/ folder. Else umpire.paths.state of the root config (default State). Null with neither.
     public void Use(string state, string bin) {
         State = state.Length > 0 ? Path.GetFullPath(state) : ConfiguredState;
     }

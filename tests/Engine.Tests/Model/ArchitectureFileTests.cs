@@ -49,7 +49,7 @@ public sealed class ArchitectureFileTests {
             var config = Path.Combine(folder, configFolder);
             Directory.CreateDirectory(config);
             File.WriteAllText(Path.Combine(config, ".umpireconfig"),
-                statePath.Length == 0 ? "" : $"umpire.state.path = \"{statePath}\"\n");
+                statePath.Length == 0 ? "" : $"umpire.paths.state = \"{statePath}\"\n");
             State = Path.GetFullPath(Path.Combine(config, statePath.Length == 0 ? "State" : statePath));
         }
 

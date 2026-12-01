@@ -146,7 +146,7 @@
     <_UmpireDotnet Condition="'$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</_UmpireDotnet>
     <_UmpireDotnet Condition="'$(_UmpireDotnet)' == ''">dotnet</_UmpireDotnet>
   </PropertyGroup>
-  <!-- The check state is in State/ (umpire.state.path of the root .umpireconfig, default State). The analyzer writes the
+  <!-- The check state is in State/ (umpire.paths.state of the root .umpireconfig, default State). The analyzer writes the
        snapshot of each project in State/Snapshots/. The build job writes State/Architectures/ and State/Stamps/. The optional
        property UmpireStateFolder gives another State/ folder (the engine option state). -->
   <Target Name="UmpireCheck" AfterTargets="Build"

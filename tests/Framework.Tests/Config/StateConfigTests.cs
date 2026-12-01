@@ -28,8 +28,8 @@ public sealed class StateConfigTests {
     [Test]
     public void The_first_file_upward_that_sets_the_key_is_the_root_config() {
         var inner = Write(Path.Combine(root, "Outer", "Inner"), "");
-        Write(Path.Combine(root, "Outer"), "umpire.state.path = \"Saved\"");
-        Write(root, "umpire.state.path = \"Top\"");
+        Write(Path.Combine(root, "Outer"), "umpire.paths.state = \"Saved\"");
+        Write(root, "umpire.paths.state = \"Top\"");
 
         var config = RootConfig.Find(inner)!;
 
@@ -39,14 +39,14 @@ public sealed class StateConfigTests {
 
     [Test]
     public void A_relative_state_path_starts_at_the_folder_of_its_config_file() {
-        var settings = Write(Path.Combine(root, "Game", "ProjectSettings"), "umpire.state.path = \"../State\"");
+        var settings = Write(Path.Combine(root, "Game", "ProjectSettings"), "umpire.paths.state = \"../State\"");
 
         Assert.That(RootConfig.Find(settings)!.StateFolder, Is.EqualTo(Path.Combine(root, "Game", "State")));
     }
 
     [Test]
     public void The_state_flag_overrides_the_key() {
-        var block = Write(root, "umpire.state.path = \"Saved\"");
+        var block = Write(root, "umpire.paths.state = \"Saved\"");
         var flag = Path.Combine(root, "Given");
 
         Assert.That(RootConfig.StateFolderOf(block, flag), Is.EqualTo(flag));
