@@ -67,7 +67,7 @@ dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
 └─ checks all types from State/
 ```
 
-- Put `.umpireconfig` at the root of the Unity project, not in `ProjectSettings/`. The default `umpire.state.path` (`State`) then gives `<project>/State/`.
+- Put `.umpireconfig` at the root of the Unity project, not in `ProjectSettings/`. The default `umpire.paths.state` (`State`) then gives `<project>/State/`.
 - The engine runs on the .NET 8 of the Unity Editor. The release archive holds it in `engine/net8.0/`.
 - Keep `State/` in git.
 

@@ -651,13 +651,13 @@ State/
 | Source | Gives | Order |
 |---|---|---|
 | `--state <folder>` | The State folder for one run. A relative folder starts at the current folder | 1 |
-| `umpire.state.path` in the root config | The State folder. A relative value starts at the folder of that `.umpireconfig` | 2 |
+| `umpire.paths.state` in the root config | The State folder. A relative value starts at the folder of that `.umpireconfig` | 2 |
 | The default | `State` in the folder of the root config | 3 |
 
-The root config is the first `.umpireconfig` upward that sets `umpire.state.path`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The `block` field of each snapshot gives its block folder, relative to the folder of the root config.
+The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The `block` field of each snapshot gives its block folder, relative to the folder of the root config.
 
 ```toml
-umpire.state.path = "State"                                  # the default
+umpire.paths.state = "State"                                  # the default
 umpire.architecture = "MyCompany.Definition.GameArchitecture" # optional: the architecture of the block
 ```
 

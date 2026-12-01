@@ -32,7 +32,7 @@ The model domain is generic: no part of it knows a slice or a feature. The domai
 
 ## Saved files
 
-A build writes the check state to `State/` at the root of the app (see "State files" in `architecture-engine.md`). The root `.umpireconfig` gives the folder with `umpire.state.path` (default `State`, relative to that file). The option `--state` of a job gives another folder for one run.
+A build writes the check state to `State/` at the root of the app (see "State files" in `architecture-engine.md`). The root `.umpireconfig` gives the folder with `umpire.paths.state` (default `State`, relative to that file). The option `--state` of a job gives another folder for one run.
 
 | File | Contains | Only writer |
 |---|---|---|

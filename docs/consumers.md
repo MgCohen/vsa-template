@@ -181,7 +181,7 @@ Each project then writes to `artifacts~/bin/<Project>/` and `artifacts~/obj/<Pro
 | `<FullTypeName>.architecture.json` | `State/Architectures/` | The resolved definition of one architecture |
 | Stamps | `State/Stamps/` | The check stamp of each block and the run stamp |
 
-Keep `State/` in git, the stamps too. `umpire.state.path` in the root `.umpireconfig` moves the folder (default `State`, relative to that file). See "State files" in [architecture-engine.md](architecture-engine.md).
+Keep `State/` in git, the stamps too. `umpire.paths.state` in the root `.umpireconfig` moves the folder (default `State`, relative to that file). See "State files" in [architecture-engine.md](architecture-engine.md).
 
 The external types of the Umpire DLLs come from the `externals` of each snapshot and from `tools/net8.0/libraries/` of the package `Umpire.Engine`, so the check reads no PDB of a package. A root project with more than one target framework (`TargetFrameworks`) needs no other property: each inner build checks its own target.
 
