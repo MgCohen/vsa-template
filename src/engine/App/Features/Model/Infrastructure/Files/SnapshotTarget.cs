@@ -6,7 +6,8 @@ using Umpire.Utility;
 
 // The block root is the folder of the nearest .umpireconfig (P-5).
 public sealed record SnapshotTarget(
-    string File, string Block, string? ProjectFile, string? ConfiguredArchitecture, string BlockFolder, string StateFolder) {
+    string File, string Block, string? ProjectFile, string? ConfiguredArchitecture, string BlockFolder, string StateFolder,
+    string RootFolder = "") {
     public static SnapshotTarget? Of(CompileProject project) {
         if (project.ConfigPath is not { Length: > 0 } config
             || Path.GetDirectoryName(Path.GetFullPath(config)) is not { } folder
@@ -24,12 +25,15 @@ public sealed record SnapshotTarget(
             model.ProjectFile is { Length: > 0 } file ? Relative(root.Folder, file) : null,
             RootConfig.ArchitectureOf(nearest),
             folder,
-            root.StateFolder);
+            root.StateFolder,
+            root.Folder);
     }
 
     public string? ArchitectureOf(string? fromDefinitionFolder, string? fromKernel) =>
         fromDefinitionFolder ?? fromKernel ?? ConfiguredArchitecture;
 
+    // A saved project file that no longer exists marks a stale snapshot (a moved or renamed project): the analyzer writes over it,
+    // as the clean step would delete it.
     public string? OtherProjectFile() {
         if (ProjectFile is null || !System.IO.File.Exists(File)) {
             return null;
@@ -37,6 +41,7 @@ public sealed record SnapshotTarget(
         try {
             return SnapshotText.Read(StateFile.Read(File)).ProjectFile is { } saved
                 && !string.Equals(saved, ProjectFile, RelativePath.Comparison)
+                && (RootFolder.Length == 0 || System.IO.File.Exists(Path.Combine(RootFolder, saved)))
                 ? saved
                 : null;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
