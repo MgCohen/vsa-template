@@ -343,6 +343,7 @@ public sealed class RunEngineTests {
         using var host = new EngineTestApp(EngineModules()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var declared = project is null ? block ?? Notes : "";
+        using var fixture = FixtureLock.FixtureOf(project ?? declared) is { } name ? FixtureLock.Take(name) : null;
         var output = bin ?? AppContext.BaseDirectory;
         if (Directory.Exists(StateOf(output)) && keepStamp is false) {
             StampFile.Delete(StateOf(output));
