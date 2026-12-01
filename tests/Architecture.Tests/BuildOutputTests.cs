@@ -22,6 +22,7 @@ public sealed class BuildOutputTests {
     [TestCase("OBJ")]
     [TestCase(".git")]
     [TestCase("artifacts~")]
+    [TestCase("artifacts")]
     public void A_build_output_folder_a_dot_folder_and_a_tilde_folder_are_ignored(string folder) {
         Assert.That(BuildOutput.IsIgnored(folder), Is.True);
     }
