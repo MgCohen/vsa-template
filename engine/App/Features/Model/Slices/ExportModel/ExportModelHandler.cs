@@ -72,8 +72,13 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
             return [.. definition.Snapshot.Files.Where(file => !file.IsGenerated).Select(definition.Loaded.FileOf)];
         }
         var sources = BinIndex.Sources(command.Bin.Dlls).ToDictionary(s => s.Key, s => s.Value.File);
-        return DefinitionSources.FilesOf(new ResolvedArchitecture(command.App.Architecture), sources);
+        var files = DefinitionSources.FilesOf(new ResolvedArchitecture(command.App.Architecture), sources);
+        return files.Count > 0 ? files : PackageDll(command.App.Architecture);
     }
+
+    // A definition from a package has no source file on disk: its mark is the definition DLL that the job loaded.
+    static IReadOnlyList<string> PackageDll(Umpire.Architecture.Architecture architecture) =>
+        architecture.GetType().Assembly.Location is { Length: > 0 } dll && File.Exists(dll) ? [dll] : [];
 
     internal static IEnumerable<Finding> Setup(IReadOnlyList<string> references, BlockSettings settings, IReadOnlyList<string> badAliases) {
         var found = references.Where(folder => !Directory.Exists(folder)).Select(folder => new Finding(
