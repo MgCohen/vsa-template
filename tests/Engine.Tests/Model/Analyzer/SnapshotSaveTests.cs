@@ -67,6 +67,8 @@ public sealed class SnapshotSaveTests {
         build.Config("");
         var file = SnapshotFile(build, "Data.snapshot.json");
         StateFolder.SaveSnapshot(file, Snapshot.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
+        File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
@@ -77,6 +79,23 @@ public sealed class SnapshotSaveTests {
             Assert.That(SnapshotText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Other/Data.csproj"));
         });
     }
+
+    [Test]
+    public void A_snapshot_of_a_project_that_no_longer_exists_is_written_over() {
+        using var build = Wrong();
+        build.Config("");
+        var file = SnapshotFile(build, "Data.snapshot.json");
+        StateFolder.SaveSnapshot(file, Snapshot.Of("Data", []) with { ProjectFile = "Moved/Data.csproj" });
+        build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
+
+        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
+
+        Assert.Multiple(() => {
+            Assert.That(diagnostics.Any(d => d.Id == DataCodes.SameAssembly), Is.False);
+            Assert.That(SnapshotText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Data/Data.csproj"));
+        });
+    }
+
     [Test]
     public void A_finding_that_two_targets_give_is_in_the_report_one_time() {
         using var build = Wrong();
