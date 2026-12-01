@@ -92,7 +92,8 @@ public sealed class ModelJobTests {
         state.Save(Snapshot.Of("Sample", [screen]));
         Assert.That((await Run(temp.Block, state.Folder)).ExitCode, Is.Zero);
 
-        File.WriteAllText(Path.Combine(temp.Block, ".umpireconfig"), $"{StateFolder.Key} = \"Library/Umpire\"");
+        var config = Path.Combine(temp.Block, ".umpireconfig");
+        File.WriteAllText(config, $"{Umpire.Config.RootConfig.StatePathKey} = \"Library/Umpire\"");
 
         Assert.That((await Run(temp.Block)).ExitCode, Is.Zero);
     }

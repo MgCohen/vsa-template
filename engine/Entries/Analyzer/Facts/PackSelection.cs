@@ -5,7 +5,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 
 public static class PackSelection {
-    public const string ArchitectureKey = "umpire.architecture";
+    public const string ArchitectureKey = Umpire.Config.RootConfig.ArchitectureKey;
     const string MetadataKey = "Umpire.Architecture";
     const string MetadataAttribute = "System.Reflection.AssemblyMetadataAttribute";
     const string AppType = "Umpire.Kernels.App`1";

@@ -55,5 +55,20 @@ public sealed class CheckSettingsTests {
         Assert.That(settings.SourceRoot, Is.Null);
         Assert.That(settings.IgnoredFolders, Is.Empty);
         Assert.That(settings.ProjectChecks, Is.True);
+        Assert.That(settings.State, Is.Null);
+    }
+
+    [Test]
+    public void The_state_path_key_gives_the_state_folder_and_the_flag_overrides_it() {
+        File.AppendAllText(Path.Combine(block, ".umpireconfig"), "\n[umpire.state]\npath = \"../State\"\n");
+        var options = new RunOptions();
+        options.Apply(CheckSettings.Of(block, "", "", "", null));
+        var state = Path.GetFullPath(Path.Combine(block, "..", "State"));
+
+        options.Use("", "", "");
+        Assert.That(options.State, Is.EqualTo(state));
+
+        options.Use(Path.Combine(block, "Given"), "", "");
+        Assert.That(options.State, Is.EqualTo(Path.Combine(block, "Given")));
     }
 }
