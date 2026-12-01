@@ -106,10 +106,10 @@ There are two test sets. Times are from a 4-core machine with the shared compile
 
 | Set | When | Commands | Time |
 |---|---|---|---|
-| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
-| Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
+| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity&TestCategory!=Browser" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
+| Full set | One time before a merge | `dotnet build Umpire.slnx`, then install Chromium if it is not installed (`docs/testing.md`, "Browser tests"), then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
 
-- `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. `[Category("Parity")]` marks the parity tests of the check model (`tests/Engine.Tests/Model/Parity/`). Put the category on each new class of these kinds.
+- `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. `[Category("Parity")]` marks the parity tests of the check model (`tests/Engine.Tests/Model/Parity/`). `[Category("Browser")]` marks a test class that drives Chromium. The inner loop skips the three categories, so a session needs no browser install for it. Put the category on each new class of these kinds.
 - A slow class with no shared state runs at the same time as the other slow classes (`[Parallelizable(ParallelScope.Self)]` or `ParallelScope.Children`). A class that changes a global state stays `[NonParallelizable]`. See `docs/testing.md`.
 - For the time of each test, add `--report-trx --results-directory artifacts~/test-results`, then run `dotnet run tools/testtimes/testtimes.cs -- artifacts~/test-results`.
 - With the filter, some projects run no test. `--ignore-exit-code 8` accepts this result.
