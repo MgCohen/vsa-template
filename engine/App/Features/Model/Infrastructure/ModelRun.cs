@@ -141,17 +141,19 @@ public sealed class ModelRun {
         }
         if (project.ConfigPath is { Length: > 0 } file
             && Path.GetDirectoryName(Path.GetFullPath(file)) is { } folder
-            && StateFolder.Of(folder, Configured(project)) is { HasDefinition: true } configured) {
+            && Configured(folder) is { HasDefinition: true } configured) {
             return configured;
         }
         return model.SourceFolders.Select(StateFolder.Above).FirstOrDefault(state => state is not null);
     }
 
-    static string? Configured(CompileProject project) {
+    static StateFolder Configured(string folder) {
         try {
-            return UmpireConfig.Parse(project.ConfigText).Value(StateFolder.Key);
+            return RootConfig.Find(folder) is { SetsStatePath: true } root
+                ? StateFolder.At(root.StateFolder)
+                : StateFolder.Of(folder);
         } catch (Exception e) when (e is not OperationCanceledException) {
-            return null;
+            return StateFolder.Of(folder);
         }
     }
 

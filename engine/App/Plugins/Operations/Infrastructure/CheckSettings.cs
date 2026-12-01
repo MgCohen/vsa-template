@@ -8,7 +8,6 @@ public sealed record CheckSettings(
     public const string SourceRootKey = "umpire.check.source_root";
     public const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     public const string ProjectChecksKey = "umpire.check.project_checks";
-    public const string StateKey = "umpire.check.state";
     static readonly char[] ListSeparators = [',', ';'];
     static readonly string[] Off = ["false", "0", "no", "off"];
 
@@ -23,7 +22,15 @@ public sealed record CheckSettings(
             RootOfSources(sourceRoot, config.Value(SourceRootKey), root),
             ignored.Length > 0 ? ignored : List(config.Value(IgnoredFoldersKey)),
             projectChecks ?? IsOn(config.Value(ProjectChecksKey)),
-            config.Value(StateKey) is { Length: > 0 } state ? Path.GetFullPath(Path.Combine(root, state)) : null);
+            ConfiguredState(folder));
+    }
+
+    static string? ConfiguredState(string folder) {
+        try {
+            return RootConfig.Find(folder) is { SetsStatePath: true } root ? root.StateFolder : null;
+        } catch (Exception e) when (e is not OperationCanceledException) {
+            return null;
+        }
     }
 
     static bool IsOn(string? value) => !Off.Contains(value ?? "", StringComparer.OrdinalIgnoreCase);

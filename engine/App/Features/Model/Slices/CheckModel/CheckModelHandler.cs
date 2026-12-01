@@ -55,10 +55,7 @@ sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folde
             return StateFolder.At(Path.GetFullPath(command.State));
         }
         var block = Path.GetFullPath(command.Block);
-        var config = UmpireConfig.Find(block);
-        return config.Value(StateFolder.Key) is { Length: > 0 } configured
-            ? StateFolder.Of(Path.GetDirectoryName(config.FilePath!)!, configured)
-            : StateFolder.Of(block);
+        return RootConfig.Find(block) is { SetsStatePath: true } root ? StateFolder.At(root.StateFolder) : StateFolder.Of(block);
     }
 
     internal static Operations.Domain.Shared.Finding Converted(ModelFinding finding) => new(

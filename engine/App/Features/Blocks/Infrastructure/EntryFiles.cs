@@ -7,7 +7,7 @@ using Umpire.Config;
 
 public static class EntryFiles {
     public const string Name = UmpireConfig.FileName;
-    public const string Key = "umpire.architecture";
+    public const string Key = RootConfig.ArchitectureKey;
 
     public static IReadOnlyList<BlockEntry> Above(string folder) {
         var found = new List<BlockEntry>();
