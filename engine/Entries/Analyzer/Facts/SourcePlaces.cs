@@ -48,14 +48,14 @@ sealed class SourcePlaces {
             return "";
         }
         if (!IsOutput(path)) {
-            return Path.GetFullPath(path);
+            return TreePaths.Source(path)!;
         }
         return Checksum(tree) ?? (projectFolder is not null && HintOf(path) is { Length: > 0 } hint
             ? Path.GetFullPath(Path.Combine(projectFolder, hint))
             : "");
     }
 
-    bool IsOutput(string path) => !Path.IsPathRooted(path) || BlockPath.IsInOutput(BlockPath.Of(block, path));
+    bool IsOutput(string path) => TreePaths.Source(path) is not { } full || BlockPath.IsInOutput(BlockPath.Of(block, full));
 
     string HintOf(string path) {
         var normal = "/" + (Path.IsPathRooted(path) ? BlockPath.Of(block, path) : path.Replace('\\', '/'));

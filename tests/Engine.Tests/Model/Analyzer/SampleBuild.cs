@@ -73,13 +73,17 @@ sealed class SampleBuild : IDisposable {
 
     public bool ReferencesUmpire { get; set; } = true;
 
+    // Unity: the trees have paths relative to the block, the working folder of the compiler.
+    public bool RelativePaths { get; set; }
+
     IEnumerable<MetadataReference> UmpireReference() => ReferencesUmpire ? [umpire] : [];
 
     public CSharpCompilation Compile(string project, IReadOnlyList<Compilation> references, params string[] paths) => CSharpCompilation.Create(
         project,
         paths.Select(path => Path.Combine(Block, path)).Select(file => {
             using var stream = File.OpenRead(file);
-            return CSharpSyntaxTree.ParseText(SourceText.From(stream, checksumAlgorithm: SourceHashAlgorithm.Sha256), path: file);
+            return CSharpSyntaxTree.ParseText(SourceText.From(stream, checksumAlgorithm: SourceHashAlgorithm.Sha256),
+                path: RelativePaths ? Path.GetRelativePath(Block, file) : file);
         }),
         [.. runtime, .. UmpireReference(), .. references.Select(r => r.ToMetadataReference())],
         new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
