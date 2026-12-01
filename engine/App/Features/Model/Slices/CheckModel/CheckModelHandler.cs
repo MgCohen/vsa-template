@@ -24,8 +24,11 @@ sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folde
         Report report;
         try {
             if (StateFiles.Of(block, command.State) is not { } state) {
+                // In the build job (Projects given), a used block with no .umpireconfig has no State/: it is not checked.
                 report = new Report();
-                report.Fail($"the block {block} has no State/ folder: add a .umpireconfig file, or give --state");
+                if (command.Projects is null) {
+                    report.Fail($"the block {block} has no State/ folder: add a .umpireconfig file, or give --state");
+                }
             } else {
                 state.Clean();
                 report = StateCheck.Run(state, new StateInput(block) {
