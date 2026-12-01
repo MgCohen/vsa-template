@@ -31,9 +31,10 @@ public sealed class ModelRun {
     public static ModelRun Start(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
         try {
             var target = SnapshotTarget.Of(project);
-            return SavesOnly(project.Model, target)
+            var loaded = target is null ? null : Load(project, source, target);
+            return loaded is null && SavesOnly(project.Model, target)
                 ? new ModelRun(project, null, [], source, target)
-                : new ModelRun(project, Load(project, source), [], source, target);
+                : new ModelRun(project, loaded, [], source, target);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
             return new ModelRun(project, null, [new Finding(DataCodes.NoModel, Severity.Warning, $"The check model cannot load: {e.Message}")]);
@@ -75,11 +76,7 @@ public sealed class ModelRun {
             return findings;
         }
         try {
-            if (target is null) {
-                run.State.Save(app.WithSurfaces(Full(run.Facts, run.Block, run.NotCompiled) with { Root = null }));
-            } else {
-                findings.AddRange(SaveTo(target, run.Facts, app.WithSurfaces(Full(run.Facts, run.Block, run.NotCompiled))));
-            }
+            findings.AddRange(SaveTo(target!, run.Facts, app.WithSurfaces(Full(run.Facts, run.Block, run.NotCompiled))));
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             findings.Add(Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: {e.Message}"));
         }
@@ -119,7 +116,7 @@ public sealed class ModelRun {
         StateFolder.SaveSnapshot(place.File, full with {
             Block = place.Block,
             ProjectFile = place.ProjectFile,
-            Architecture = place.ArchitectureOf(null, facts.KernelArchitecture),
+            Architecture = ArchitectureOf(place, facts),
             Externals = [.. facts.ExternalBasesOf(full).OrderBy(pair => pair.Key.ToString(), StringComparer.Ordinal)
                 .Select(pair => LibraryExport.TypeOf(pair.Key, pair.Value))],
         });
@@ -135,40 +132,43 @@ public sealed class ModelRun {
         : project.Model.SourceFolders.Count > 0 ? project.Model.SourceFolders[0]
         : null;
 
-    static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
-        if (StateOf(project) is not { } state) {
+    // The selection order (decision 5): (a) the Definition/ folder of the block, (b) the kernel chain of the app class matched to
+    // the kernel field of the architecture files (on the first build, before the files exist, the architecture of the same
+    // kernel in the referenced assemblies), (c) umpire.architecture.
+    static string? ArchitectureOf(SnapshotTarget place, IModelFacts facts) {
+        var state = StateFiles.At(place.StateFolder, RootOf(place));
+        return place.ArchitectureOf(state.ByDefinitionFolder(place.BlockFolder), state.ByKernel(facts.Kernels) ?? facts.KernelArchitecture);
+    }
+
+    static string RootOf(SnapshotTarget place) => RootConfig.Find(place.BlockFolder)?.Folder ?? place.BlockFolder;
+
+    // The type checks of the compile: the definition and the other snapshots come from State/. Only the root project of a block
+    // (its project file is in the block folder) is checked: State/ does not tell which other project is in an inner block. The
+    // compile reads no DLL, so it does not check a use of an external type with no source path (IgnoresUnknown). A block with
+    // no architecture file yet (the first build) is not checked: the compile only saves the snapshot.
+    static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, SnapshotTarget target) {
+        var block = target.BlockFolder;
+        if (target.ProjectFile is not { } file
+            || !string.Equals(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), BlockPath.Full(block), StringComparison.OrdinalIgnoreCase)) {
             return null;
         }
-        var settings = state.ReadBlock();
-        if (!settings.Projects.Contains(project.Name, StringComparer.OrdinalIgnoreCase)) {
+        var state = StateFiles.At(target.StateFolder, RootOf(target));
+        if (state.Architectures.Count == 0) {
             return null;
         }
-        var block = state.BlockOf(settings);
         var facts = source.Read(new ModelQuery(project, block));
-        var app = AppModels.Load(state, settings, facts.Current, CheckModes.Parse(project.Model.Mode), project.Model.Target);
-        return new Loaded(state, block, facts, app, project.Model.Saves ? NotCompiled(facts, block) : []);
-    }
-
-    static StateFolder? StateOf(CompileProject project) {
-        var model = project.Model;
-        if (project.ConfigPath is { Length: > 0 } file
-            && Path.GetDirectoryName(Path.GetFullPath(file)) is { } folder
-            && Configured(folder) is { HasDefinition: true } configured) {
-            return configured;
+        if (ArchitectureOf(target, facts) is not { } name || state.Architecture(name) is null) {
+            return null;
         }
-        return model.SourceFolders.Select(StateFolder.Above).FirstOrDefault(state => state is not null);
+        var app = StateModel.Load(state, new StateInput(block) {
+            Mode = CheckModes.Parse(project.Model.Mode),
+            Selected = name,
+            Target = project.Model.Target,
+            Current = facts.Current,
+            IgnoresUnknown = true,
+        });
+        return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block) : []);
     }
-
-    static StateFolder Configured(string folder) {
-        try {
-            return RootConfig.Find(folder) is { SetsStatePath: true } root
-                ? StateFolder.At(root.StateFolder)
-                : StateFolder.Of(folder);
-        } catch (Exception e) when (e is not OperationCanceledException) {
-            return StateFolder.Of(folder);
-        }
-    }
-
     static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block) {
         try {
             var compiled = new HashSet<string>(facts.Current.Snapshot.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
@@ -204,9 +204,7 @@ public sealed class ModelRun {
             ? Severity.Warning
             : finding.Severity;
 
-    sealed class Loaded(StateFolder state, string block, IModelFacts facts, AppModel app, IReadOnlyList<string>? notCompiled) {
-        public StateFolder State { get; } = state;
-
+    sealed class Loaded(string block, IModelFacts facts, AppModel app, IReadOnlyList<string>? notCompiled) {
         public string Block { get; } = block;
 
         public IModelFacts Facts { get; } = facts;

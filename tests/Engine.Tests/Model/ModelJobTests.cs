@@ -5,10 +5,12 @@ using Jobs.Slices.CheckJob;
 using Microsoft.Extensions.DependencyInjection;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
+using Umpire.Config;
 using Umpire.Vsa.Contracts.Requests;
 using UmpireEngine;
 
 public sealed class ModelJobTests {
+    const string Name = "Sample.Definition.LayersArchitecture";
     static readonly FileFacts screen = Samples.File("Ui/Screen.cs", Samples.Type("Screen"));
     static readonly FileFacts store = Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12)));
 
@@ -39,21 +41,32 @@ public sealed class ModelJobTests {
     public async Task A_changed_rule_is_found_with_no_compile() {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen);
-        temp.State.Save(
-            Samples.Layers with { Parts = [Samples.Part(Samples.Data, "Data"), Samples.Part(Samples.Ui, "Screens")] }, Samples.Settings("Sample"));
+        SaveArchitecture(temp.Block, Samples.Layers with { Parts = [Samples.Part(Samples.Data, "Data"), Samples.Part(Samples.Ui, "Screens")] });
 
         Assert.That((await Run(temp.Block)).Lines, Has.Some.Contains("error UMP020202: Screen is in a folder"));
     }
 
     [Test]
-    public async Task An_old_and_a_missing_snapshot_are_warnings() {
+    public async Task An_old_snapshot_is_a_warning() {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen with { Hash = "0" });
-        temp.State.Save(Samples.Layers, Samples.Settings("Sample", "Missing"));
 
         var result = await Run(temp.Block);
 
-        Assert.That(result.Lines, Has.Some.Contains("warning UMP030803").And.Some.Contains("warning UMP030802"));
+        Assert.That(result.Lines, Has.Some.Contains("warning UMP030803"));
+    }
+
+    [Test]
+    public async Task A_snapshot_of_a_project_that_does_not_exist_is_ignored_and_deleted() {
+        using var temp = new TempState();
+        Save(temp, Samples.Layers, screen, store);
+        var file = SnapshotFile(temp.Block);
+        SaveSnapshot(file, Snapshot.Of("Sample", [screen, store]) with { Block = ".", ProjectFile = "Gone/Sample.csproj" });
+
+        var result = await Run(temp.Block);
+
+        Assert.That(result.Lines, Has.Some.Contains("UMP030801"));
+        Assert.That(File.Exists(file), Is.False);
     }
 
     [Test]
@@ -87,22 +100,39 @@ public sealed class ModelJobTests {
     [Test]
     public async Task The_config_key_and_the_option_give_the_state_folder() {
         using var temp = new TempState();
-        var state = StateFolder.Of(temp.Block, "Library/Umpire");
-        state.Save(Samples.Layers, Samples.Settings("Sample"));
-        state.Save(Snapshot.Of("Sample", [screen]));
-        Assert.That((await Run(temp.Block, state.Folder)).ExitCode, Is.Zero);
+        var state = Path.Combine(temp.Block, "Library", "Umpire");
+        Save(temp, Samples.Layers, state, screen);
+        Assert.That((await Run(temp.Block, state)).ExitCode, Is.Zero);
 
-        var config = Path.Combine(temp.Block, ".umpireconfig");
-        File.WriteAllText(config, $"{Umpire.Config.RootConfig.StatePathKey} = \"Library/Umpire\"");
+        File.WriteAllText(Path.Combine(temp.Block, ".umpireconfig"), $"{RootConfig.StatePathKey} = \"Library/Umpire\"");
 
         Assert.That((await Run(temp.Block)).ExitCode, Is.Zero);
     }
 
-    static void Save(TempState temp, Definition definition, params FileFacts[] files) {
-        temp.Load(definition, files);
-        temp.State.Save(definition, Samples.Settings("Sample"));
+    // The State/ files of the block: the architecture file and one snapshot (block "."), as the build writes them.
+    static void Save(TempState temp, Definition definition, params FileFacts[] files) =>
+        Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
+
+    static void Save(TempState temp, Definition definition, string state, params FileFacts[] files) {
+        var config = Path.Combine(temp.Block, ".umpireconfig");
+        if (!File.Exists(config)) {
+            File.WriteAllText(config, "umpire.check.mode = \"Error\"\n");
+        }
+        SaveArchitecture(temp.Block, definition, state);
+        SaveSnapshot(new StateLayout(state).SnapshotFile("Sample", null, null),
+            Snapshot.Of("Sample", files) with { Block = ".", Architecture = Name, Root = temp.Block });
     }
 
+    static void SaveArchitecture(string block, Definition definition, string? state = null) {
+        var file = new StateLayout(state ?? Path.Combine(block, RootConfig.DefaultStatePath)).ArchitectureFile(Name);
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        File.WriteAllText(file, (definition with { Sources = [new FileMark("NoSuchSource.cs", "", 0)] }).Write());
+    }
+
+    static void SaveSnapshot(string file, Snapshot snapshot) => StateFolder.SaveSnapshot(file, snapshot);
+
+    static string SnapshotFile(string block) =>
+        new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).SnapshotFile("Sample", null, null);
     static async Task<ConsoleOutput> Run(string block, string state = "", ReportMode? mode = null) {
         using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
         await using var scope = host.Services.CreateAsyncScope();

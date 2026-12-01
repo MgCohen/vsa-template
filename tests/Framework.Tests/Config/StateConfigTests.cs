@@ -58,14 +58,18 @@ public sealed class StateConfigTests {
         Assert.That(RootConfig.StateFolderOf(root, null), Is.Null);
 
     [Test]
-    public void The_block_path_and_the_architecture_come_from_their_config_file() {
-        var settings = Write(Path.Combine(root, "Game", "ProjectSettings"),
-            "umpire.block.path = \"..\"\numpire.architecture = \"Game.Definition.GameArchitecture\"");
-        var config = UmpireConfig.In(settings);
+    public void The_architecture_comes_from_its_config_file() {
+        var settings = Write(Path.Combine(root, "Game"), "umpire.architecture = \"Game.Definition.GameArchitecture\"");
 
-        Assert.That(RootConfig.BlockFolderOf(config), Is.EqualTo(Path.Combine(root, "Game")));
-        Assert.That(RootConfig.ArchitectureOf(config), Is.EqualTo("Game.Definition.GameArchitecture"));
-        Assert.That(RootConfig.BlockFolderOf(UmpireConfig.In(Write(root, ""))), Is.EqualTo(Path.GetFullPath(root)));
+        Assert.That(RootConfig.ArchitectureOf(UmpireConfig.In(settings)), Is.EqualTo("Game.Definition.GameArchitecture"));
+    }
+
+    [Test]
+    public void The_nearest_config_comes_from_a_search_up_from_the_source_folders() {
+        var config = Write(Path.Combine(root, "Game"), "");
+        var sources = new[] { Path.Combine(root, "Game", "Assets", "App", "Features"), Path.Combine(root, "Game", "Assets", "Definition") };
+
+        Assert.That(RootConfig.NearestFile(sources), Is.EqualTo(Path.Combine(root, "Game", ".umpireconfig")));
     }
 
     [Test]

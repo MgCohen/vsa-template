@@ -4,7 +4,9 @@ using Facts.Domain.Shared.Compile;
 using Umpire.Config;
 using Umpire.Utility;
 
-public sealed record SnapshotTarget(string File, string Block, string? ProjectFile, string? ConfiguredArchitecture) {
+// The block root is the folder of the nearest .umpireconfig (P-5).
+public sealed record SnapshotTarget(
+    string File, string Block, string? ProjectFile, string? ConfiguredArchitecture, string BlockFolder, string StateFolder) {
     public static SnapshotTarget? Of(CompileProject project) {
         if (project.ConfigPath is not { Length: > 0 } config
             || Path.GetDirectoryName(Path.GetFullPath(config)) is not { } folder
@@ -15,9 +17,11 @@ public sealed record SnapshotTarget(string File, string Block, string? ProjectFi
         var model = project.Model;
         return new SnapshotTarget(
             new StateLayout(root.StateFolder).SnapshotFile(project.Name, model.TargetFrameworks, model.Target),
-            Relative(root.Folder, RootConfig.BlockFolderOf(nearest) ?? folder),
+            Relative(root.Folder, folder),
             model.ProjectFile is { Length: > 0 } file ? Relative(root.Folder, file) : null,
-            RootConfig.ArchitectureOf(nearest));
+            RootConfig.ArchitectureOf(nearest),
+            folder,
+            root.StateFolder);
     }
 
     public string? ArchitectureOf(string? fromDefinitionFolder, string? fromKernel) =>

@@ -8,6 +8,7 @@ using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
+using Umpire.Config;
 
 sealed class CompileRun {
     const string FolderProperty = "build_property.ProjectDir";
@@ -43,10 +44,11 @@ sealed class CompileRun {
     public static CompileRun Start(Compilation compilation, AnalyzerOptions options, CancellationToken cancellation) {
         var global = options.AnalyzerConfigOptionsProvider.GlobalOptions;
         var config = ConfigFileOf(options);
+        var found = config is null ? RootConfig.NearestFile(SourceFolders(compilation).Where(IsOwnFolder)) : null;
         var project = new CompileProject(
             compilation.AssemblyName ?? "",
-            config?.Path ?? "",
-            config?.GetText(cancellation)?.ToString() ?? "",
+            config?.Path ?? found ?? "",
+            config?.GetText(cancellation)?.ToString() ?? (found is null ? "" : TextOf(found)),
             string.Equals(Value(global, FrameworkProperty), "true", StringComparison.OrdinalIgnoreCase),
             [.. Descriptors.CodeRules.Where(id => RuleSuppression.IsOff(id, compilation, cancellation))],
             [.. compilation.ReferencedAssemblyNames.Select(assembly => assembly.Name)],
@@ -109,6 +111,18 @@ sealed class CompileRun {
     static AdditionalText? ConfigFileOf(AnalyzerOptions options) =>
         options.AdditionalFiles.FirstOrDefault(file =>
             string.Equals(Path.GetFileName(file.Path), CompileProject.ConfigFile, StringComparison.OrdinalIgnoreCase));
+
+    // A folder of the compilation that is not build output and not a shared build folder (a name that ends with ~).
+    static bool IsOwnFolder(string folder) => !folder.Split('/', '\\').Any(part =>
+        part.EndsWith("~", StringComparison.Ordinal) || part is "obj" or "bin");
+
+    static string TextOf(string file) {
+        try {
+            return RootConfig.ReadText(file);
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+            return "";
+        }
+    }
 
     static string? Value(AnalyzerConfigOptions options, string key) =>
         options.TryGetValue(key, out var value) && value.Length > 0 ? value : null;

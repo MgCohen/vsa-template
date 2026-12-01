@@ -9,6 +9,8 @@ public sealed class AppModel {
     readonly HelperPlaces helpers;
     readonly Places places;
     readonly FolderPaths paths;
+    readonly HashSet<string> pathless;
+    readonly bool ignoresUnknown;
 
     internal AppModel(
         Definition definition, BlockSettings settings, string block, SnapshotSet snapshots, CurrentProject? current, bool isDefinitionOfBlock,
@@ -25,8 +27,13 @@ public sealed class AppModel {
         paths = new FolderPaths(block, [.. definition.FolderAliases, .. settings.FolderAliases], settings.IgnoredFolders);
         places = new Places(Parts, paths, InnerBlocks);
         Known = [.. snapshots.All.SelectMany(snapshot => TypesOf(snapshot, current))];
+        pathless = new HashSet<string>(snapshots.Pathless, StringComparer.OrdinalIgnoreCase);
+        ignoresUnknown = snapshots.IgnoresUnknown;
         foreach (var type in Known) {
             places.Place(type);
+            if (ignoresUnknown && pathless.Contains(type.Project)) {
+                type.Placement = null;
+            }
             byType[type.Name] = type;
             if (!byName.ContainsKey(type.Name.FullName)) {
                 byName.Add(type.Name.FullName, type);
@@ -66,7 +73,7 @@ public sealed class AppModel {
         if (Find(name) is { } type) {
             return PlacementOf(type) is { } placement ? new Target(name, placement, type) : null;
         }
-        return places.Outside(name) is { } outside ? new Target(name, outside, null) : null;
+        return !ignoresUnknown && places.Outside(name) is { } outside ? new Target(name, outside, null) : null;
     }
 
     public Decision DecisionFor(Placement from, Placement to) => Decisions.Of(from.Part, from.Values, to.Part, to.Values);

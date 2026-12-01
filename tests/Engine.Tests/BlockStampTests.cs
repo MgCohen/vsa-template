@@ -94,7 +94,7 @@ public sealed class BlockStampTests {
     public void A_stamp_that_cannot_be_read_is_no_stamp() {
         var root = TempFolder.Create();
         try {
-            var file = BlockStamp.Write(BlockStamp.In(root, "view"), "hash");
+            var file = BlockStamp.Write(BlockStamp.FileIn(root, "view"), "hash");
             using var locked = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
 
             Assert.That(BlockStamp.Read(file), Is.Null);
@@ -111,15 +111,7 @@ public sealed class BlockStampTests {
         return file;
     }
 
-    static string[] Stamps(string block) {
-        var folder = Path.GetDirectoryName(BlockStamp.In(block, "view"))!;
-        return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + BlockStamp.Extension) : [];
-    }
+    static string[] Stamps(string block) => RunEngineTests.BlockStampFiles(block);
 
-    static void Delete(string block) {
-        var folder = Path.GetDirectoryName(BlockStamp.In(block, "view"))!;
-        if (Directory.Exists(folder)) {
-            Directory.Delete(folder, recursive: true);
-        }
-    }
+    static void Delete(string block) => RunEngineTests.DeleteBlockStamps(block);
 }

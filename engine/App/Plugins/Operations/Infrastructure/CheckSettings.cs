@@ -27,7 +27,7 @@ public sealed record CheckSettings(
 
     static string? ConfiguredState(string folder) {
         try {
-            return RootConfig.Find(folder) is { SetsStatePath: true } root ? root.StateFolder : null;
+            return RootConfig.Find(folder)?.StateFolder;
         } catch (Exception e) when (e is not OperationCanceledException) {
             return null;
         }

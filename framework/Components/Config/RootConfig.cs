@@ -2,7 +2,6 @@ namespace Umpire.Config;
 
 public sealed class RootConfig {
     public const string StatePathKey = "umpire.state.path";
-    public const string BlockPathKey = "umpire.block.path";
     public const string ArchitectureKey = "umpire.architecture";
     public const string DefaultStatePath = "State";
 
@@ -39,15 +38,26 @@ public sealed class RootConfig {
     public static string? StateFolderOf(string folder, string? given) =>
         given is { Length: > 0 } ? Path.GetFullPath(given) : Find(folder)?.StateFolder;
 
-    public static string? BlockFolderOf(UmpireConfig config) {
-        if (config.FilePath is not { } file) {
+    // The nearest .umpireconfig of a compilation with no additional file (T1, P-5): the search goes up from the common
+    // folder of the source folders. The block root is the folder of that file.
+    public static string? NearestFile(IEnumerable<string> sourceFolders) {
+        var folders = sourceFolders.Select(Path.GetFullPath).Select(f => f.TrimEnd('/', '\\')).ToList();
+        if (folders.Count == 0) {
             return null;
         }
-        var folder = Path.GetDirectoryName(file)!;
-        var path = config.Value(BlockPathKey);
-        return Path.GetFullPath(path is { Length: > 0 } ? Path.Combine(folder, path) : folder);
+        var common = folders[0];
+        while (common.Length > 0 && !folders.All(f => IsSameOrUnder(common, f))) {
+            common = Path.GetDirectoryName(common) ?? "";
+        }
+        return UmpireConfig.Find(common.Length > 0 ? common : folders[0]).FilePath;
     }
 
+    public static string ReadText(string file) => File.ReadAllText(file);
     public static string? ArchitectureOf(UmpireConfig config) =>
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;
+
+    static bool IsSameOrUnder(string folder, string path) =>
+        string.Equals(folder, path, StringComparison.OrdinalIgnoreCase)
+        || path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+        || path.StartsWith(folder + Path.AltDirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 }
