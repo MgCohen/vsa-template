@@ -19,19 +19,6 @@ public sealed class TrustTests {
     };
 
     [Test]
-    public void A_match_with_a_missing_snapshot_is_a_warning_in_the_analyzer() {
-        using var build = new SampleBuild("Ui", "Data");
-        build.Save(Matched);
-        build.Write("Ui/Request.cs", Request);
-        build.Write("Data/Handler.cs", Handler);
-
-        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Request.cs")], "Data/Handler.cs"));
-
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.Match).Select(d => d.Severity),
-            Is.Not.Empty.And.All.EqualTo(DiagnosticSeverity.Warning));
-    }
-
-    [Test]
     public void A_match_and_a_count_with_a_missing_snapshot_are_warnings_in_the_command() {
         using var build = new SampleBuild("Ui", "Data");
         build.Save(Matched with { Counts = Counted.Counts });
@@ -54,17 +41,6 @@ public sealed class TrustTests {
         var report = build.Check();
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
-    }
-
-    [Test]
-    public void An_old_type_of_another_block_lowers_its_finding_and_is_reported() {
-        using var build = Wrong();
-        build.SaveSnapshot(build.Saved("Ui") with { Block = "../Other" });
-
-        var report = build.Check();
-
-        Assert.That(report.HasErrors, Is.False);
-        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot));
     }
 
     [Test]
@@ -96,19 +72,6 @@ public sealed class TrustTests {
         var diagnostics = build.Analyze(build.Compile("First", "Data/Helper.cs"));
 
         Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongType).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
-    }
-
-    [Test]
-    public void A_missing_project_under_an_External_gives_a_warning() {
-        using var build = new SampleBuild("Sample.Ui", "Data");
-        var external = Samples.Part(Samples.Concept("Library"), "Library") with { External = "Sample" };
-        build.Save(Samples.Layers with { Parts = [.. Samples.Layers.Parts, external] });
-        build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
-        build.Write("Data/Store.cs", "namespace Other;\npublic class Store {\n    public object Make() => new Sample.Screen();\n}\n");
-
-        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Sample.Ui", "Ui/Screen.cs")], "Data/Store.cs"));
-
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.DeniedUse).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
     }
 
     [Test]

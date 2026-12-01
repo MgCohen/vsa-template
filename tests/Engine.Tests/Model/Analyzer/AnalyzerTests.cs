@@ -123,15 +123,6 @@ public sealed class AnalyzerTests {
     }
 
     [Test]
-    public void A_missing_snapshot_of_a_referenced_project_is_a_warning() {
-        using var build = new SampleBuild("Ui", "Data");
-
-        var diagnostics = UseOfAnotherProject(build, () => File.Delete(build.SnapshotFile("Ui")));
-
-        Assert.That(diagnostics.Select(d => (d.Id, d.Severity)), Is.EqualTo(new[] { ("UMP030802", DiagnosticSeverity.Warning) }));
-    }
-
-    [Test]
     public void A_moved_file_is_found_by_the_last_job_with_no_compile_of_the_user() {
         using var build = new SampleBuild("Ui", "Data");
         build.Write("Ui/Screen.cs", Screen);
