@@ -17,7 +17,7 @@ public sealed class NotesServer : IAsyncDisposable {
     }
 
     public static string OutputFolder { get; } = Repo.Path(
-        "tests", "Fixtures", "Notes", "artifacts~", "bin", "Notes", new DirectoryInfo(AppContext.BaseDirectory).Name);
+        "tests", "Fixtures", "Notes", "artifacts", "bin", "Notes", new DirectoryInfo(AppContext.BaseDirectory).Name);
 
     public Uri Url { get; }
 

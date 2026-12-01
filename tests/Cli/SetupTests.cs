@@ -107,7 +107,7 @@ public sealed class SetupTests {
     public void AGitIgnoreGetsOnlyTheMissingLines() {
         Write(".gitignore", "bin/\nnode_modules/");
 
-        Assert.That(Written(".gitignore"), Is.EqualTo("bin/\nnode_modules/\nartifacts~/\nobj/\nTestResults/\n*.user\n.vs/\n"));
+        Assert.That(Written(".gitignore"), Is.EqualTo("bin/\nnode_modules/\nartifacts/\nobj/\nTestResults/\n*.user\n.vs/\n"));
     }
 
     [Test]
@@ -117,7 +117,7 @@ public sealed class SetupTests {
 
         Plan().Write();
 
-        Assert.That(File.ReadAllText(Path.Combine(block, ".gitignore")), Is.EqualTo("bin/\r\nobj/\r\nartifacts~/\r\nTestResults/\r\n*.user\r\n.vs/\r\n"));
+        Assert.That(File.ReadAllText(Path.Combine(block, ".gitignore")), Is.EqualTo("bin/\r\nobj/\r\nartifacts/\r\nTestResults/\r\n*.user\r\n.vs/\r\n"));
         Assert.That(File.ReadAllText(Path.Combine(block, Project)).Replace("\r\n", ""), Does.Not.Contain("\n"));
     }
 
@@ -282,7 +282,7 @@ public sealed class SetupTests {
         Plan().Write();
 
         Assert.That(File.ReadAllText(Path.Combine(block, ".gitignore")),
-            Is.EqualTo("bin/\r\nobj/\r\nnode_modules/\r\nartifacts~/\r\nTestResults/\r\n*.user\r\n.vs/\r\n"));
+            Is.EqualTo("bin/\r\nobj/\r\nnode_modules/\r\nartifacts/\r\nTestResults/\r\n*.user\r\n.vs/\r\n"));
     }
 
     [Test]

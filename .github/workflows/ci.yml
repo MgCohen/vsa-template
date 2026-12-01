@@ -35,5 +35,5 @@ jobs:
         run: |
           dotnet run solution.cs
           dotnet build Umpire.slnx
-          pwsh artifacts~/bin/Browser.Tests/debug/playwright.ps1 install chromium
+          pwsh artifacts/bin/Browser.Tests/debug/playwright.ps1 install chromium
           dotnet test Umpire.slnx --no-build

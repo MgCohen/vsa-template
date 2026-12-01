@@ -46,7 +46,7 @@ public sealed class SpikeRunTests {
             Has.One.Contains(alpha + " ").And.One.Contains(bravo + " "), string.Join(Environment.NewLine, lower.Lines));
     }
 
-    static string Bin(string project) => Path.Combine(spike, "artifacts~", "bin", project, Configuration());
+    static string Bin(string project) => Path.Combine(spike, "artifacts", "bin", project, Configuration());
 
     static string Configuration() =>
         Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));

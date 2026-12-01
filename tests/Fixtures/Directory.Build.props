@@ -13,7 +13,7 @@
   <PropertyGroup>
     <_UmpireDevApp>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_UmpireDevApp>
     <UmpireBlock>$(MSBuildThisFileDirectory)$(_UmpireDevApp.Substring(0, $(_UmpireDevApp.IndexOf('/'))))/</UmpireBlock>
-    <ArtifactsPath>$(UmpireBlock)artifacts~</ArtifactsPath>
+    <ArtifactsPath>$(UmpireBlock)artifacts</ArtifactsPath>
   </PropertyGroup>
   <Import Project="$(UmpireFrameworkSourceDir)tools/bundle/SourceMode/Umpire.SourceMode.props" />
 </Project>

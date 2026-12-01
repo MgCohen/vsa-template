@@ -67,6 +67,6 @@ public sealed class EmbeddedPdbTests {
     static string Shipped(string assembly) => Shipped(assembly, assembly);
 
     static string Shipped(string project, string assembly) => Directory
-        .GetFiles(Repo.Path("artifacts~", "bin", project), $"{assembly}.dll", SearchOption.AllDirectories)
+        .GetFiles(Repo.Path("artifacts", "bin", project), $"{assembly}.dll", SearchOption.AllDirectories)
         .OrderByDescending(File.GetLastWriteTimeUtc).First();
 }

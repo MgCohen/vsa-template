@@ -43,7 +43,7 @@ The rule engine checks each type against the VSA definition. The package `Umpire
 
 `.umpireconfig` is TOML. The top-level keys are the rule values, for example `umpire.UMP010101.max = 140`. A table with the name of a module holds its settings, for example `[Notebook]`. A string needs quotes.
 
-All build output goes to `artifacts~/` in the app folder, the folder of `.umpireconfig`. No `bin/` or `obj/` folder is next to the code. To get a clean build, delete `artifacts~/`.
+All build output goes to `artifacts/` in the app folder, the folder of `.umpireconfig`. No `bin/` or `obj/` folder is next to the code. To get a clean build, delete `artifacts/`.
 
 The Umpire packages come from GitHub Packages. Set `GITHUB_TOKEN` before a restore, for example to the output of `gh auth token`.
 

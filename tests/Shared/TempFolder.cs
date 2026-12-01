@@ -72,7 +72,7 @@ public static class TempFolder {
         }
         foreach (var dir in Directory.EnumerateDirectories(from)) {
             var name = Path.GetFileName(dir);
-            if (name is not ("bin" or "obj" or "artifacts~")) {
+            if (name is not ("bin" or "obj" or "artifacts")) {
                 Copy(dir, Path.Combine(to, name));
             }
         }

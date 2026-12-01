@@ -131,7 +131,7 @@ public sealed class ChangesTests {
 
     [TestCase("node_modules")]
     [TestCase(".git")]
-    [TestCase("artifacts~")]
+    [TestCase("artifacts")]
     public void A_project_file_in_an_ignored_folder_does_not_change_the_input_hash(string folder) {
         var root = TempFolder.Create();
         try {

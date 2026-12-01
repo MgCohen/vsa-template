@@ -618,7 +618,7 @@ The Changes operation makes a hash of the inputs of the check: the DLL, PDB and 
 
 ### State files
 
-All state files are in the intermediate output path (`obj/`, or `artifacts~/obj/` with `UseArtifactsOutput`). A build of the root project writes them with no manual step.
+All state files are in the intermediate output path (`obj/`, or `artifacts/obj/` with `UseArtifactsOutput`). A build of the root project writes them with no manual step.
 
 | File | Place | Written by |
 |---|---|---|

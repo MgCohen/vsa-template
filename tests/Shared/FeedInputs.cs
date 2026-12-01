@@ -4,7 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 static class FeedInputs {
-    static readonly string[] buildOutputFolders = ["artifacts~", "bin", "obj", "node_modules"];
+    static readonly string[] buildOutputFolders = ["artifacts", "bin", "obj", "node_modules"];
 
     public static string Hash(IReadOnlyList<string> packRoots, string packArguments) {
         var files = Files(packRoots);

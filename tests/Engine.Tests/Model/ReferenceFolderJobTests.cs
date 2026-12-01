@@ -58,7 +58,7 @@ public sealed class ReferenceFolderJobTests {
     }
 
     static Copied Copy(string root) {
-        var from = Repo.Path("tests", "Fixtures", App, "artifacts~", "bin", App, configuration);
+        var from = Repo.Path("tests", "Fixtures", App, "artifacts", "bin", App, configuration);
         var bin = Path.Combine(root, "bin");
         var scripts = Path.Combine(root, "Scripts");
         TempFolder.Copy(from, bin);

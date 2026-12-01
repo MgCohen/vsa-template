@@ -47,7 +47,7 @@ NUnit runs the classes of one test project one after the other, unless a class s
 
 ## FixtureLock
 
-`FixtureLock.Take(fixture)` is a lock file in `artifacts~/fixture-locks/`. Take it:
+`FixtureLock.Take(fixture)` is a lock file in `artifacts/fixture-locks/`. Take it:
 
 - in a test that changes a file of a fixture in `tests/Fixtures/`, and
 - in a test that reads the files of a fixture while another test process can change them (for example the parity test and the copy of Notes).
@@ -70,7 +70,7 @@ A test class takes `FixtureLock.Take("Notes")`, because other tests change the f
 Each version of Playwright uses one browser revision: `Microsoft.Playwright` 1.65.1 uses Chromium revision 1255. If that revision is not in `%LOCALAPPDATA%\ms-playwright\` (Linux: `~/.cache/ms-playwright/`), the test fails with "Executable doesn't exist". To install the browser on a new machine, build the test project, then run:
 
 ```powershell
-pwsh artifacts~/bin/Browser.Tests/debug/playwright.ps1 install chromium
+pwsh artifacts/bin/Browser.Tests/debug/playwright.ps1 install chromium
 ```
 
 After a change of the Playwright version in `Directory.Packages.props`, install the browser again.
@@ -86,14 +86,14 @@ dotnet test --project tests/Browser.Tests --no-build
 1. Run a set with a TRX report:
 
    ```bash
-   dotnet test --solution Umpire.slnx --no-build --report-trx --results-directory artifacts~/test-results
+   dotnet test --solution Umpire.slnx --no-build --report-trx --results-directory artifacts/test-results
    ```
 
    Each NUnit test project of this repository has the TRX extension (`Microsoft.Testing.Extensions.TrxReport`, in the root `Directory.Build.targets`). A consumer test project does not get it.
 2. List the slowest test projects, classes and tests:
 
    ```bash
-   dotnet run tools/testtimes/testtimes.cs -- artifacts~/test-results 20
+   dotnet run tools/testtimes/testtimes.cs -- artifacts/test-results 20
    ```
 
    The first table gives the wall time of each test project. The longest project sets the time of the full set. The other two tables give the sum of the test times of each class and the time of each test.

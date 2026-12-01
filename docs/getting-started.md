@@ -77,7 +77,7 @@ The setup tasks are in [scaffolding.md](scaffolding.md) ("Setup tasks").
 ```text
 Hello/
 ├─ Hello.csproj            the one root project: Microsoft.NET.Sdk.Web with Umpire.Web and Umpire.Engine, it compiles each file in its folder tree
-├─ Directory.Build.props   the artifacts output: all build output goes to artifacts~/
+├─ Directory.Build.props   the artifacts output: all build output goes to artifacts/
 ├─ Hello.slnx              the root project and App/Tests/
 ├─ appsettings.json        the settings of the web host
 ├─ Properties/             launchSettings.json: the start settings
@@ -86,7 +86,7 @@ Hello/
 │  └─ Tests/                App.Tests.csproj: the unit tests and HelloArchitectureTests.cs
 ├─ Views/                  the Views root: the Blazor views
 ├─ AGENTS.md               the instructions for an agent in this app
-├─ .umpireconfig           the Umpire file (TOML): the anchor of artifacts~/, the rule values and the module settings
+├─ .umpireconfig           the Umpire file (TOML): the anchor of artifacts/, the rule values and the module settings
 ├─ nuget.config            the Umpire feed, with the token in GITHUB_TOKEN
 └─ .gitignore              the build folders and the local files
 ```
