@@ -1,14 +1,19 @@
 namespace CheckModel.Tests;
 
 using System.Collections.Immutable;
+using Facts.Infrastructure;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 using Umpire.CheckModel;
+using Umpire.Config;
 using UmpireEngine;
 
+// A block in a temp folder with the State/ layout: .umpireconfig names the architecture, State/Architectures/ holds its
+// file, and the analyzer writes State/Snapshots/.
 sealed class SampleBuild : IDisposable {
+    public const string ArchitectureName = "Sample.Layers";
     const string CodeFindings = "UMP01";
     const string UmpireConfigFile = ".umpireconfig";
 
@@ -20,21 +25,39 @@ sealed class SampleBuild : IDisposable {
     readonly TempState temp = new();
 
     public SampleBuild(params string[] projects) {
-        Save(Samples.Layers, Samples.Settings(projects.Length > 0 ? projects : ["Sample"]));
+        _ = projects;
+        Save(Samples.Layers);
     }
 
     public string Block => temp.Block;
-    public StateFolder State => temp.State;
+    public StateLayout Layout => new(Path.Combine(Block, "State"));
+    public string DefinitionFile => Layout.ArchitectureFile(ArchitectureName);
+    public string[] SnapshotFiles => Directory.Exists(Layout.Snapshots) ? Directory.GetFiles(Layout.Snapshots) : [];
     public Dictionary<string, string> Options { get; } = new() { ["build_property.UmpireSaveSnapshot"] = "true" };
     public List<AdditionalText> AdditionalFiles { get; } = [];
 
     public string Config(string text) {
         var file = Write(UmpireConfigFile, text);
-        AdditionalFiles.Add(new SampleFile(file));
+        if (!AdditionalFiles.Any(f => f.Path == file)) {
+            AdditionalFiles.Add(new SampleFile(file));
+        }
         return file;
     }
 
-    public void Save(Definition definition, BlockSettings? settings = null) => State.Save(definition, settings ?? State.ReadBlock());
+    // The definition goes to State/Architectures/, and the mode to .umpireconfig. The default definition source is a file
+    // that does not exist, so the findings are sure (errors).
+    public void Save(Definition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<FileMark>? sources = null) {
+        Config($"umpire.architecture = \"{ArchitectureName}\"\numpire.check.mode = \"{mode}\"\n");
+        StateFile.Save(DefinitionFile, (definition with { Sources = sources ?? [new FileMark("NoSuchSource.cs", "", 0)] }).Write());
+    }
+
+    public void SaveSnapshot(Snapshot snapshot) =>
+        StateFolder.SaveSnapshot(SnapshotFile(snapshot.Project), snapshot with { Block = snapshot.Block ?? "." });
+
+    public string SnapshotFile(string project) => Layout.SnapshotFile(project, null, null);
+
+    public Report Check(CheckMode? mode = null) =>
+        StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, new BlockFolderSource());
 
     public string Write(string path, string text) {
         var file = Path.Combine(Block, path);
@@ -62,7 +85,7 @@ sealed class SampleBuild : IDisposable {
         return [.. diagnostics.Where(d => !d.Id.StartsWith(CodeFindings, StringComparison.Ordinal))];
     }
 
-    public Snapshot Saved(string project = "Sample") => SnapshotText.Read(File.ReadAllText(State.SnapshotFile(project)));
+    public Snapshot Saved(string project = "Sample") => SnapshotText.Read(File.ReadAllText(SnapshotFile(project)));
 
     public void Dispose() => temp.Dispose();
 

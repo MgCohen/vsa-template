@@ -81,15 +81,11 @@ public sealed class SnapshotSaveTests {
     public void A_finding_that_two_targets_give_is_in_the_report_one_time() {
         using var build = Wrong();
         var data = build.Saved("Data");
-        var first = Path.Combine(build.Block, "obj", "net8.0", "snapshot.json");
-        var second = Path.Combine(build.Block, "obj", "net10.0", "snapshot.json");
-        StateFolder.SaveSnapshot(first, data with { Target = "net8.0" });
-        StateFolder.SaveSnapshot(second, data with { Target = "net10.0" });
-        build.Save(Samples.Layers, build.State.ReadBlock() with {
-            Snapshots = [new SnapshotPlace("Data", first, "net8.0"), new SnapshotPlace("Data", second, "net10.0")],
-        });
+        File.Delete(build.SnapshotFile("Data"));
+        StateFolder.SaveSnapshot(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
+        StateFolder.SaveSnapshot(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
 
-        var report = StateCheck.Run(build.State);
+        var report = build.Check();
 
         Assert.Multiple(() => {
             Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse), Has.Exactly(1).Items);
