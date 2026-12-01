@@ -23,7 +23,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             options.Apply(CheckSettings.Of(
                 given.Folder, given.References, given.SourceRoot, given.IgnoredFolders, given.ProjectChecks));
             options.Use(given.State, given.Bin);
-            var state = given.State.Length > 0 || options.State is null ? given.State : options.StateOf(given.Folder, false);
+            var state = given.State.Length > 0 || options.State is null ? given.State : options.StateOf(given.Folder);
             var model = await bus.Publish(new CheckModelCommand(given.Folder, state, given.Mode), envelope.Cancellation);
             return new CheckJobReport(model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder), [.. log.Findings]);
         }
@@ -84,7 +84,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         var app = versions.IsSuccess
             ? await bus.Publish(new LoadAppCommand(tree, found.Bin, job.Skip, find.IsUsed), ct)
             : log.Skip<LoadAppCommand, AppInput>();
-        var state = options.StateOf(tree.Current.Folder, find.IsUsed);
+        var state = options.StateOf(tree.Current.Folder);
         var export = app.IsSuccess
             ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();
