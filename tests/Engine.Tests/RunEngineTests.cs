@@ -354,8 +354,15 @@ public sealed class RunEngineTests {
     ];
 
     // The run stamp file of a run on a block: State/Stamps/ of the block, else .umpire-check in the bin folder.
-    internal static string RunStamp(string block, string bin) =>
-        new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.RunStamp(bin);
+    internal static string RunStamp(string block, string bin) => new RunOptions { State = StateOf(block) }.RunStamp(bin);
+
+    static string? StateOf(string block) {
+        try {
+            return Umpire.Config.RootConfig.StateFolderOf(block, null);
+        } catch (FormatException) {
+            return null;
+        }
+    }
 
     // The block stamp files of a block: State/Stamps/ of its root config, else artifacts~/umpire-checks of the block.
     internal static string[] BlockStampFiles(string block) {
