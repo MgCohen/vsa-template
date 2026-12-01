@@ -3,6 +3,7 @@ using Tests.Shared;
 
 namespace Rules.Tests;
 
+[Category("Build")]
 [NonParallelizable]
 public sealed class SharedCompilerTests {
     static readonly string Configuration =
