@@ -24,6 +24,20 @@ public sealed class StateSnapshotsTests {
     }
 
     [Test]
+    public void A_snapshot_older_than_a_source_of_the_Definition_folder_does_not_cover_it() {
+        var block = UnityBlock();
+        try {
+            Snapshot(block, "Game.Definition", Path.Combine(block, "Definition"));
+            var snapshot = Path.Combine(block, "State", "Snapshots", "Game.Definition.snapshot.json");
+            File.SetLastWriteTimeUtc(snapshot, DateTime.UtcNow.AddMinutes(-5));
+
+            Assert.That(StateSnapshots.Of(block).CoversDefinition(block), Is.False);
+        } finally {
+            TempFolder.Delete(block);
+        }
+    }
+
+    [Test]
     public void A_snapshot_of_another_block_is_not_a_snapshot_of_the_block() {
         var block = UnityBlock();
         try {
