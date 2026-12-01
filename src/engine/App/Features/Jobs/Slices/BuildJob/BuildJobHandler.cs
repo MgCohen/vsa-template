@@ -22,7 +22,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         options.FailFast = job.FailFast;
         options.Apply(
             CheckSettings.Of(job.Folder, job.References, job.SourceRoot, job.IgnoredFolders, job.ProjectChecks));
-        options.Use(job.State, job.Snapshots, job.Bin);
+        options.Use(job.State, job.Bin);
         await Check(job, envelope.Cancellation);
         return new BuildJobReport(job.Mode!.Value, [.. log.Findings]);
     }
@@ -33,7 +33,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             return;
         }
         var before = log.Findings.Count;
-        var used = await Block(job, new FindBlocksCommand(job.Project, job.Bin, job.Block), ct);
+        var used = await Block(job, new FindBlocksCommand(job.Project.Length > 0 ? job.Project : job.Folder, job.Bin, job.Block), ct);
         foreach (var folder in used) {
             await Block(job, new FindBlocksCommand(folder, job.Bin, "", IsUsed: true), ct);
         }
@@ -70,12 +70,14 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         var app = versions.IsSuccess
             ? await bus.Publish(new LoadAppCommand(tree, found.Bin, job.Skip, find.IsUsed), ct)
             : log.Skip<LoadAppCommand, AppInput>();
-        var state = options.StateOf(tree.Current.Folder, find.IsUsed);
+        var state = options.StateOf(tree.Current.Folder);
         var export = app.IsSuccess
-            ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, options.Snapshots, job.Mode!.Value), ct)
+            ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();
         if (export.IsSuccess) {
-            await bus.Publish(new CheckModelCommand(tree.Current.Folder, export.Value.State, job.Mode), ct);
+            await bus.Publish(new CheckModelCommand(
+                tree.Current.Folder, export.Value.State, job.Mode, app.Value.Projects, tree.InnerFolders, export.Value.Architecture,
+                export.Value.Libraries), ct);
         } else {
             log.Skip<CheckModelCommand, CheckModelResult>();
         }

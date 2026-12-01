@@ -8,14 +8,15 @@ using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
+using Umpire.Config;
 
 sealed class CompileRun {
     const string FolderProperty = "build_property.ProjectDir";
-    const string StateProperty = "build_property.UmpireCheckState";
     const string ModeProperty = "build_property.UmpireCheckMode";
     const string FrameworkProperty = "build_property.UmpireFrameworkCode";
-    const string SnapshotProperty = "build_property.UmpireSnapshot";
     const string TargetProperty = "build_property.TargetFramework";
+    const string TargetsProperty = "build_property.TargetFrameworks";
+    const string ProjectFileProperty = "build_property.MSBuildProjectFullPath";
     const string LibraryProperty = "build_property.UmpireLibrary";
     const string LibraryRootProperty = "build_property.UmpireLibraryRoot";
     const string RequestType = "Umpire.Vsa.Contracts.Requests.IRequest`1";
@@ -42,19 +43,21 @@ sealed class CompileRun {
 
     public static CompileRun Start(Compilation compilation, AnalyzerOptions options, CancellationToken cancellation) {
         var global = options.AnalyzerConfigOptionsProvider.GlobalOptions;
+        _ = TreePaths.BaseOf(compilation, options);
         var config = ConfigFileOf(options);
+        var found = config is null ? RootConfig.NearestFile(SourceFolders(compilation).Where(IsOwnFolder)) : null;
         var project = new CompileProject(
             compilation.AssemblyName ?? "",
-            config?.Path ?? "",
-            config?.GetText(cancellation)?.ToString() ?? "",
+            config?.Path ?? found ?? "",
+            config?.GetText(cancellation)?.ToString() ?? (found is null ? "" : TextOf(found)),
             string.Equals(Value(global, FrameworkProperty), "true", StringComparison.OrdinalIgnoreCase),
             [.. Descriptors.CodeRules.Where(id => RuleSuppression.IsOff(id, compilation, cancellation))],
             [.. compilation.ReferencedAssemblyNames.Select(assembly => assembly.Name)],
             new ModelSettings(
-                Value(global, FolderProperty), Value(global, StateProperty), Value(global, ModeProperty),
-                SourceFolders(compilation), BuildHost.Saves(global)) {
-                Snapshot = Value(global, SnapshotProperty),
+                Value(global, FolderProperty), Value(global, ModeProperty), SourceFolders(compilation), BuildHost.Saves(global)) {
                 Target = Value(global, TargetProperty),
+                TargetFrameworks = Value(global, TargetsProperty),
+                ProjectFile = Value(global, ProjectFileProperty),
                 Library = Value(global, LibraryProperty),
                 LibraryRoot = Value(global, LibraryRootProperty),
             });
@@ -88,7 +91,7 @@ sealed class CompileRun {
 
     public void End(CompilationAnalysisContext context) {
         var model = project.Model;
-        var hasErrors = model.Saves && HasErrors(context.Compilation, inModel, model.Snapshot is not null || model.Library is not null,
+        var hasErrors = model.Saves && HasErrors(context.Compilation, inModel, project.ConfigPath.Length > 0 || model.Library is not null,
             context.CancellationToken);
         Report(new CompileJobRequest(project, CompileStage.End, HasErrors: hasErrors), context.ReportDiagnostic, context.CancellationToken);
         while (atEnd.TryDequeue(out var diagnostic)) {
@@ -110,11 +113,24 @@ sealed class CompileRun {
         options.AdditionalFiles.FirstOrDefault(file =>
             string.Equals(Path.GetFileName(file.Path), CompileProject.ConfigFile, StringComparison.OrdinalIgnoreCase));
 
+    // A folder of the compilation that is not build output and not a shared build folder (a name that ends with ~).
+    static bool IsOwnFolder(string folder) => !folder.Split('/', '\\').Any(part =>
+        part.EndsWith("~", StringComparison.Ordinal) || part is "obj" or "bin");
+
+    static string TextOf(string file) {
+        try {
+            return RootConfig.ReadText(file);
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+            return "";
+        }
+    }
+
     static string? Value(AnalyzerConfigOptions options, string key) =>
         options.TryGetValue(key, out var value) && value.Length > 0 ? value : null;
 
     static IReadOnlyList<string> SourceFolders(Compilation compilation) => [.. compilation.SyntaxTrees
-        .Select(tree => tree.FilePath).Where(Path.IsPathRooted).Select(Path.GetDirectoryName)
+        .Select(tree => TreePaths.OnDisk(tree.FilePath, TreePaths.BaseOf(compilation))).OfType<string>()
+        .Select(Path.GetDirectoryName)
         .OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
 
     void Report(CompileJobRequest job, Action<Diagnostic> report, CancellationToken cancellation) {

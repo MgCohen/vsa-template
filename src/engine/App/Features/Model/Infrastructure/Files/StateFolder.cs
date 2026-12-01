@@ -1,7 +1,6 @@
 namespace Umpire.CheckModel;
 
 public sealed class StateFolder {
-    public const string Key = "umpire.check.state";
     const string DefaultFolder = "artifacts~/umpire";
     const string Extension = ".json";
 

@@ -4,9 +4,9 @@ The rule engine checks each type of the app against one architecture definition.
 
 ```mermaid
 flowchart LR
-    C["compile: analyzer entry"] -->|saves| S["snapshot of each project"]
+    C["compile: analyzer entry"] -->|writes| S["State/Snapshots/"]
     D[Definition: Umpire.Architecture] --> E["ExportModel"]
-    E -->|writes| J["definition.json, block.json, libraries/"]
+    E -->|writes| J["State/Architectures/"]
     S --> M["CheckModel: app model"]
     J --> M
     M --> F["Finding (code, severity, message, file, line)"]
@@ -19,7 +19,7 @@ flowchart LR
 | `Umpire.Architecture` | `src/architecture/` | The definition API and the plain data of its compiled form. No DLL reader |
 | `Umpire.Vsa` | `src/packs/Vsa/Definition/` | `VsaArchitecture` and the VSA layers (`Concepts/`). No DLL reader |
 | `Umpire.Engine.Versions` | `src/engine/Versions/` | The version check (`UMP030401`). The engine app and the `umpire` tool bundle it |
-| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL and PDB files, each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, `DllSource` (`DllReader`) for the type facts of a DLL with no snapshot, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the snapshots of the compile. Its root project `src/engine/Engine.csproj` is not a package |
+| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL and PDB files, each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, `DllSource` (`DllReader`) for the type facts of an `External` DLL, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the snapshots of the compile. Its root project `src/engine/Engine.csproj` is not a package |
 | Console entry | `src/engine/Entries/Console/` | `net8.0` executable `umpire-engine`: `EngineConsoleHost`, `ConsoleReport`, `HookMismatch` and `DefinitionSource` (`AppLoader`, an `AssemblyLoadContext`). The package `Umpire.Engine` holds it in `tools/net8.0/` |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | `netstandard2.0` Roslyn analyzer `Umpire.Engine.Analyzer`: `EngineAnalyzer`, `CompileHost` (an `AppHost` with a scope for each send), the fact readers of the compile job in `Facts/`. The package `Umpire.Engine` holds it in `analyzers/dotnet/cs/` |
 
@@ -470,25 +470,35 @@ rules.Type<HttpClient>().OnlyIn<Infrastructure>();       // only Infrastructure 
 | Source file out of the block folder | Not checked |
 | Source file in no folder alias (if the definition has aliases) | Not checked. If an `External` part names its assembly, the `External` part, as for a source file out of the block folder |
 
-The check model reads the source file and the place of each type from the snapshot of its project. For a DLL of another block or of a package, it reads the library facts (`libraries/<assembly>.json`): the full name, the source path and the base types of each type. A project DLL gets its library facts from its snapshot. A package DLL gets them from the file that the package `Umpire.Engine` ships in `tools/net8.0/libraries/`, with the source paths under `/_/`. The Blocks operation reads the PDB of each DLL to find the check entries and the DLLs of a block (`BinReader`). A DLL with no snapshot gets its facts from the DLL itself (see "DLL facts").
+The check model reads the source file and the place of each type from the snapshot of its project. For a type of another assembly, `StateModel` takes the first source in this order:
+
+| Order | Source | Facts |
+|---|---|---|
+| 1 | A DLL that an `External` part names (ExportModel, in memory, see "DLL facts") | Types with their PDB source paths |
+| 2 | `libraries/<Assembly>.json` next to the engine DLL. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/` | Library facts, source paths under `/_/` |
+| 3 | The `externals` of the snapshots | The full name and the base types of each external type, with no source path |
+
+The `externals` leave out the framework assemblies (`System.*`, `Microsoft.*`, `netstandard`, `mscorlib`), and a chain stops at the first framework type. A type with no source path is not placed in a part.
+
+The Blocks operation reads the PDB of each DLL to find the check entries and the DLLs of a block (`BinReader`). An app DLL with no snapshot is not checked (see "DLL facts").
 
 ### DLL facts
 
-A DLL of a reference folder (`umpire.check.references`, for example the Unity `ScriptAssemblies`) has no snapshot, because no compile of this build makes it. ExportModel reads its type facts with `DllSource` of the Facts plugin, and CheckModel checks its types as the types of a project.
+ExportModel reads the type facts of each DLL that an `External` part names, with `DllSource` of the Facts plugin. Reason: the `externals` of a snapshot have no source path, and a kernel body of an Umpire DLL binds by its PDB path. The facts stay in memory for one job (`ExportModelResult.Libraries`). Nothing writes them to `State/`.
 
 ```mermaid
 flowchart LR
     D["DLL and PDB"] --> R["DllReader: MetadataLoadContext, IL, sequence points"]
     R --> F["DllFacts (Facts plugin)"]
-    F --> S["DllSnapshots: snapshots/assembly.json"]
+    F --> S["DllSnapshots: library in memory"]
     S --> M["CheckModel"]
 ```
 
 | DLL | Condition | Facts |
 |---|---|---|
-| App DLL | Source under the block, no snapshot, not a project of `deps.json` | A snapshot in `snapshots/<assembly>.json` of the state folder |
-| DLL of an `External` | No snapshot, no file in `tools/net8.0/libraries/`, a PDB | Library facts in `libraries/<assembly>.json` |
-| Project DLL with no snapshot | A project of `deps.json` | `UMP030802`: build the project again |
+| DLL of an `External` | In the bin, not a project of the block | Library facts in memory, for this job only |
+| DLL of an `External`, not readable | The DLL or its PDB does not read | `UMP030802`, a warning. Uses of its types are not checked |
+| App DLL with no snapshot | For example a DLL of a reference folder | None. The check does not check its types |
 
 | Fact | Source |
 |---|---|
@@ -563,7 +573,7 @@ The build job and the check job check with the check model: ExportModel, then Ch
 | `UMP020401` | `BlockPlaceCheck` | Error | A part of the definition covers the folder of another block (see "Blocks and check entries") |
 | `UMP020402` | `BlockPlaceCheck` | Error | A block place folder (`AddBlock<T>()`, `AddBlockGroup<T>()`) holds no check entry. A place with no folder is the DLL form |
 
-ExportModel reads the nearest `.umpireconfig` file at or above the block folder and writes the severity of each code to `block.json`. The key `umpire.<code>.severity` has no case. It is the same key as for the analyzers:
+At each run, the check reads the severity of each code from the nearest `.umpireconfig` file at or above the block folder. The key `umpire.<code>.severity` has no case. It is the same key as for the analyzers:
 
 ```toml
 umpire.UMP020101.severity = "warning"   # error, warning, suggestion, or none (the rule does not run)
@@ -584,20 +594,21 @@ umpire-engine jobs check --project <root> --block <block> --bin <output> [--mode
 ├─ 1 Build      dotnet build <root> -p:UmpireCheck=false → each build line becomes a finding
 └─ the operations of the build job
 
-umpire-engine jobs build --project <root> --block <block> --bin <output> [--mode Error]
-├─ 2 Changes    same input hash as the stamp in --bin → the check stops (UMP030201)
+umpire-engine jobs build --project <root> --block <block> --bin <output> [--state <State folder>] [--mode Error]
+├─ 2 Changes    same input hash as the run stamp in State/Stamps/ → the check stops (UMP030201)
 ├─ 3 Blocks
 ├─ 4 Versions
 ├─ 5 LoadApp
-├─ 7 ExportModel writes definition.json, block.json and libraries/ to the state folder
-└─ 8 CheckModel  checks all types from the state folder and the snapshots
+├─ 7 ExportModel writes State/Architectures/<FullTypeName>.architecture.json
+└─ 8 CheckModel  checks all types from State/Architectures/ and State/Snapshots/
 
 dotnet build <root project>
-├─ CoreCompile of each project: the analyzer entry saves obj/.../umpire/snapshot.json
-├─ _UmpireSnapshotList: obj/.../umpire/snapshots.txt (the snapshot of each project of the root)
+├─ CoreCompile of each project: the analyzer entry writes State/Snapshots/<Assembly>.snapshot.json
 └─ UmpireCheck (Umpire.After.targets of the package Umpire, AfterTargets="Build")
-   └─ umpire-engine jobs build --project <root> --bin <output> --state <obj>/umpire/check --snapshots <obj>/umpire/snapshots.txt [--block $(UmpireBlock)] [--mode $(UmpireCheckMode)]
+   └─ umpire-engine jobs build --project <root> --bin <output> [--block $(UmpireBlock)] [--state $(UmpireStateFolder)] [--mode $(UmpireCheckMode)]
 ```
+
+The hook gives `--state` only if the MSBuild property `UmpireStateFolder` is set. It gives no other state option. With no `--state`, the engine finds `State/` from the root config.
 
 A job is one call of the engine: one request, one input and one report. The words `jobs build` and `jobs check` select the job. The console entry has no word for the compile job: only the analyzer entry sends it (see "The compile job"). A call with no job word comes from a hook of another Umpire version, for example the old form `--stage Check`. The engine then runs no job and gives `UMP030401`: give `Umpire` and `Umpire.Engine` the same version, or run `umpire update`. Each job handler names its operations in order. The operations fill the report (`JobReport`: the mode and the findings), and the caller converts it. The console entry (`EngineConsoleHost`, `ConsoleReport`) writes the `file(line,col): error CODE: text` lines and gives the exit code.
 
@@ -614,24 +625,85 @@ In the mode `Warn`, each error is a warning, also the codes of the group `00` an
 
 The compile job of the analyzer entry gets the text of `.umpireconfig` from the compiler (see "Rule files" in `architecture-rules.md`), so no operation runs before the compile. The Build operation of the check job builds with `-p:UmpireCheck=false`, so a manual run checks one time. If the Build operation fails, the check job skips the other operations. If the engine file does not exist, for example because the root project has no `Umpire.Engine`, the hook gives `UMP030003`. If the engine crashes, the hook gives `UMP030004`: the exit code is not 0, and it is not 1 with a finding line. The two codes are warnings, and errors in the mode `Error`. Only the executable project in the block root runs the hook. In source mode (this repository), the hook runs the engine of the source build: the engine checks itself with its own `TargetPath`, and each other root project gets a `ProjectReference` to `src/engine/Engine.csproj` with no assembly, so the engine builds first. `tests/Fixtures/` sets `UmpireCheck=false`.
 
-The Changes operation makes a hash of the inputs of the check: the DLL, PDB and EXE files of `--bin`, each `.umpireconfig` and project file of the block, the engine build and the run options. The stamp is `.umpire-check` in the state folder. The engine writes it only after a check with no error and no warning, so a skip hides no finding.
+The Changes operation makes a hash of the inputs of the check: the DLL, PDB and EXE files of `--bin`, each `.umpireconfig` and project file of the block, the engine build and the run options. The run stamp is in `State/Stamps/`. The engine writes it only after a check with no error and no warning, so a skip hides no finding.
 
 ### State files
 
-All state files are in the intermediate output path (`obj/`, or `artifacts~/obj/` with `UseArtifactsOutput`). A build of the root project writes them with no manual step.
+All check state is in one folder `State/` at the root of the app. A build of the root project writes it with no manual step. Each file has one writer.
 
-| File | Place | Written by |
+```text
+State/
+├─ Architectures/  <FullTypeName>.architecture.json   one file for each architecture
+├─ Snapshots/      <Assembly>.snapshot.json           one file for each assembly
+└─ Stamps/         the block stamps and the run stamp
+```
+
+| Folder | Contains | Only writer |
 |---|---|---|
-| `snapshot.json` | `$(IntermediateOutputPath)umpire/` of each project and target framework | The analyzer entry, at the end of a compile (`UmpireSnapshot`) |
-| `state.txt` | Next to each snapshot | ExportModel: the state folder of the block of the project |
-| `snapshots.txt` | `$(IntermediateOutputPath)umpire/` of each project | The build (`UmpireSnapshotList`): one line `assembly\|target\|file` for each project that the project uses |
-| `definition.json`, `block.json`, `libraries/` | The state folder: `$(IntermediateOutputPath)umpire/check/` of the root project (`UmpireStateFolder`) | ExportModel |
-| The same files of a used block | `check/used/<folder>-<hash>/` | ExportModel |
-| `.umpire-check` | The state folder | Changes, after a clean check |
+| `Architectures/` | The resolved definition, `sources`, `kernel` | ExportModel of `jobs build` (`ArchitectureFile.Write`) |
+| `Snapshots/` | The type facts, `block`, `projectFile`, `architecture`, `externals` | The analyzer entry, at the end of a compile |
+| `Stamps/` | The block stamps and the run stamp | The check, after a clean check |
 
-The compile saves a snapshot with no definition, so the first build also has all files. The compile in a build saves only, and the build job gives all findings. A compile in an editor finds the state of the last build with `state.txt` and checks each type. ExportModel completes the surface of each reference in a snapshot of the block, and it deletes the snapshot of a target that the list no longer has. A project with two target frameworks has one snapshot for each target. CheckModel checks each target, and a finding that two targets give is in the report one time. With no `--state`, the job takes the key `umpire.check.state`, else the folder `umpire/check` in the intermediate path of `--bin` (the folder `bin` of the path becomes `obj`). With no `--snapshots`, it takes `umpire/snapshots.txt` there.
+**The State folder.**
 
-`block.json` stays a separate file: the compile of a project needs the projects of the block, the place of each snapshot, the mode, the severities and the marks of the inputs, and the definition does not hold them. ExportModel writes the two files in one run, and `block.json` has the hash of `definition.json`.
+`.umpireconfig` is the anchor of the app, as `.gitignore` is for git. Put it at the app root or in an inner app folder. The analyzer searches up from the source folders of the compile, and the nearest file wins. The folder of that file is the block root. The analyzer needs no MSBuild property and no response file for this search.
+
+| Source | Gives | Order |
+|---|---|---|
+| `--state <folder>` | The State folder for one run. A relative folder starts at the current folder | 1 |
+| `umpire.paths.state` in the root config | The State folder. A relative value starts at the folder of that `.umpireconfig` | 2 |
+| The default | `State` in the folder of the root config | 3 |
+
+The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The `block` field of each snapshot gives its block folder, relative to the folder of the root config.
+
+```toml
+umpire.paths.state = "State"                                  # the default
+umpire.architecture = "MyCompany.Definition.GameArchitecture" # optional: the architecture of the block
+```
+
+**Files.**
+
+- **Architecture file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. `sources` lists the path and the hash of each definition file. `kernel` is the full type name of the `TKernel` of `Architecture<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaArchitecture` and the `Umpire.Kernels.*Architecture` classes). It writes a file only if the text changed. The packages ship no `.architecture.json` file. A definition from a package has no source file: its `sources` has the definition DLL that the job loaded.
+- **Snapshot file.** The name is `<Assembly>.snapshot.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.snapshot.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one snapshot file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a snapshot (see "Analyzer" in `check-model.md`).
+- **Stamps.** The run stamp is described above (the Changes operation). The block stamp is in "Blocks and check entries" below.
+
+**Architecture of a snapshot.**
+
+The analyzer writes the full type name of the selected architecture to the `architecture` field of the snapshot. The check reads it. The analyzer selects the first match in this order:
+
+| Order | Source | Example |
+|---|---|---|
+| 1 | The block has a `Definition/` folder: the architecture whose `sources` are in that folder | `EngineArchitecture` |
+| 2 | The app class `App<T>`: its kernel chain (Roslyn symbols) matches the `kernel` field of a file in `State/Architectures/`. On the first build, with no file: the root architecture of the kernel in the referenced assemblies | `NotesApp : App<VsaKernel>` → `VsaArchitecture` |
+| 3 | `umpire.architecture` in `.umpireconfig` | `umpire.architecture = "..."` |
+
+The check (`StateModel.ArchitectureOf`) finds the architecture of a block in this order:
+
+1. The `architecture` field of the block snapshots that has a file in `State/Architectures/`. If the snapshots name more than one, the most frequent wins.
+2. The architecture whose `sources` are in the `Definition/` folder of the block.
+3. `umpire.architecture` in `.umpireconfig`.
+4. The architecture that LoadApp loaded in the same job (the first build, before the analyzer can read the file).
+
+**Errors and clean step.**
+
+| Case | Result |
+|---|---|
+| Two projects have the same assembly name (a snapshot file with another `projectFile` exists) | `UMP030806`, an error. The analyzer does not write the snapshot |
+| The `projectFile` of a snapshot does not exist | The check ignores the snapshot. The clean step deletes it |
+
+The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. A snapshot with no `projectFile` (Unity) is not deleted.
+
+**State in git.**
+
+Keep all of `State/` in git, the stamps too. The engine writes no `.gitignore`. This repository also keeps its `State/` folders in git (#463 observes the result).
+
+**Other rules.**
+
+The compile writes a snapshot with no definition, so the first build also has all files. The compile in a build writes only, and the build job gives all findings. A compile in an editor reads `State/` of the root config and checks each type (see "Analyzer" in `check-model.md`). A project with two target frameworks has one snapshot for each target. CheckModel checks each target, and a finding that two targets give is in the report one time. The block settings (projects, mode, severities, marks of the inputs) are not a file: the check reads them from `.umpireconfig` and the project files at each run.
+
+An editor compile selects the architecture with the order of the analyzer above. It checks only if `State/Architectures/` has the file of that architecture.
+
+CheckModel reads only the `State/` files. The analyzer also reads the Roslyn symbols of the current compile.
 
 One definition applies to one block: the folder tree of code that the definition checks. The definition applies to its block folder, not to the repository. `Architecture.Configure` places the roots in the block folder, and each part path is relative to it. A source file outside the block folder is not checked.
 
@@ -639,7 +711,7 @@ One definition applies to one block: the folder tree of code that the definition
 umpire-engine.dll jobs build --project <host project folder> [--block <block folder>] --bin <host output>
 ```
 
-The hook gives `--project`. It gives `--block` only if the MSBuild property `UmpireBlock` is set.
+The hook gives `--project`. It gives `--block` only if the MSBuild property `UmpireBlock` is set. `--project` is optional: with no `--project`, FindBlocks starts at `--block` (the Unity call).
 
 | Step | Source |
 |---|---|
@@ -655,6 +727,8 @@ The hook gives `--project`. It gives `--block` only if the MSBuild property `Ump
 
 The app class names its kernel, and the definition names its kernel. No runtime type names a definition. The engine makes only the definition. It reads the app class, the kernel and the definitions from the metadata, and it makes no app type.
 
+LoadApp uses the order of this table. The analyzer uses another order (see "Architecture of a snapshot"): there, the kernel match comes before `umpire.architecture`.
+
 | Step | Definition of an app block | Example |
 |---|---|---|
 | 1 | The most derived architecture with its source in `<block>/Definition/` | `EngineArchitecture` |
@@ -664,7 +738,9 @@ The app class names its kernel, and the definition names its kernel. No runtime 
 - The app class is the one most derived closed class that implements `IAppEntry<TKernel>` (`App<TKernel>` does). A launcher, for example a Unity shell with a private app class, is an app class too.
 - If no definition names the kernel of the app, the engine searches the base classes of that kernel, the nearest first.
 - The definition of steps 1 and 2 must name the kernel of the app, or the kernel that step 3 finds. Else the engine gives `UMP030507`.
-- A definition is in its own check-time DLL. The package `Umpire` builds each nested project `Definition/*.csproj` before the project around it, with no reference to its assembly. In package mode, it restores that project first (`_UmpireRestoreAddedReferences`), because the first restore of the project around it does not import the package files. It copies the DLL, the PDB and each DLL that only the definition uses (not the `System.*`, `Microsoft.Extensions.*` and `Microsoft.AspNetCore.*` DLLs) to the folder `umpire-definitions/` of the output. The engine reads that folder as a part of the bin, and `dotnet publish` does not copy it.
+- A definition is in its own check-time DLL. The package `Umpire` builds each nested project `Definition/*.csproj` before the project around it, with no reference to its assembly. In package mode, it restores that project first (`_UmpireRestoreAddedReferences`), because the first restore of the project around it does not import the package files. `jobs build` finds the definition assembly of a block from `State/Snapshots/`: it is the snapshot whose files are in the `Definition/` folder of the block. The `sources` of the architecture file are the files of that snapshot. LoadApp loads the definition DLL from `<bin>` and from `<bin>/umpire-definitions/` (`BinReader`, `AppLoader`).
+  - In .NET the root project does not reference the definition assembly (`ReferenceOutputAssembly="false"`). So the build files of the package `Umpire` copy each definition DLL to `umpire-definitions/` of the output (`_UmpireCopyDefinitions`).
+  - In Unity the definition assembly is in `Library/ScriptAssemblies`, so `--bin` has it, and no copy is necessary.
 - A definition can derive from a definition in another DLL, for example of the company. Only the definition project references that DLL.
 - The definitions below a nested project belong to that project. A project that references it gets them in its output too.
 - The folder name `Definition` ignores the case.
@@ -742,7 +818,13 @@ A block is a folder tree of code with one check entry. The check entry names the
 - An outer part whose folder is at, above or below the folder of an inner block gives `UMP020401`, unless a place marks that folder. One finding names the deepest part at or above the folder of the inner block, else the nearest part below it. A block in another inner block is a problem of that inner block. A place folder with no check entry gives `UMP020402`. A place of a block with a body and no folder is the DLL form: its types bind by their PDB path (see "Binding"). A place with no body and no folder gives `UMP020402`.
 - The check also reads the library facts of the DLLs of the host output that the app DLLs reference, so a base type chain is complete. The check of the block does not check the types of these DLLs.
 - After the check of the block, the run checks each used block with its own definition, the same bin and the same operations (FindBlocks, Versions, LoadApp, ExportModel, CheckModel). A used block is an inner block, or a block with a check entry in a DLL that the block references through a project reference (`deps.json` type `project`, transitive). A DLL of a package is the block of another repository, so the run skips it. With no `deps.json` (Unity), only the inner blocks are used. The run does not check the projects of a used block (`UMP0303xx`), and it does not look for the blocks that a used block uses: the reference walk is already transitive.
-- Each block has its own check stamp in `artifacts~/umpire-checks/` of the block folder. A run reads the stamp before the check of the block, and writes it after a check with no error and no warning. The key has the name of the definition, the content of the block DLLs, of the DLLs that they reference, of the DLL that holds the definition type, of for an app block each DLL with a definition of a kernel, and of each DLL that the engine shares with the app (`AppLoader.Shared`), the project and config files of the block and above it, the engine and the run options. So a change in the body of a definition makes a new key. The name of the stamp file has the DLL names, not their content: two hosts with the same DLL names and other content use one file, and each run of one host writes over the stamp of the other. The stamp is written to a temporary file and then moved, and a stamp that cannot be read counts as no stamp. The key does not have the path of the bin, so two apps that use one block share its stamp, and a run at a lower level skips a block that a run at a top level checked (`UMP030202`). Delete `umpire-checks/` to check the block again. The run stamp (`.umpire-check` in the state folder) skips the full run when no input of the run changed (`UMP030201`). The block stamp stays in the block folder and not in the state folder of one root project, because each app that uses the block reads it.
+- Each block has its own check stamp in `State/Stamps/`. A run reads the stamp before the check of the block, and writes it after a check with no error and no warning. The key has the name of the definition, the content of the block DLLs, of the DLLs that they reference, of the DLL that holds the definition type, of for an app block each DLL with a definition of a kernel, and of each DLL that the engine shares with the app (`AppLoader.Shared`), the project and config files of the block and above it, the engine and the run options. So a change in the body of a definition makes a new key. The name of the stamp file has the DLL names, not their content: two hosts with the same DLL names and other content use one file, and each run of one host writes over the stamp of the other. The stamp is written to a temporary file and then moved, and a stamp that cannot be read counts as no stamp. The key does not have the path of the bin, so two apps that use one block share its stamp, and a run at a lower level skips a block that a run at a top level checked (`UMP030202`). Delete the stamp files in `State/Stamps/` to check the block again. The run stamp (also in `State/Stamps/`) skips the full run when no input of the run changed (`UMP030201`). All blocks under one root config share `State/Stamps/`, so each app that uses a block reads its stamp.
+
+  | Stamp | File | Name part |
+  |---|---|---|
+  | Block stamp | `State/Stamps/<view>.stamp` | 16 hex characters: the hash of the definition, the run options and the DLL names (`BlockHash.View`) |
+  | Run stamp | `State/Stamps/run-<hash>.stamp` | 16 hex characters: the hash of the full bin path |
+  | No `State/` folder | `<block>/artifacts~/umpire-checks/` and `<bin>/.umpire-check` | The block stamps and the run stamp |
 - Known gap of a used block: the bin has only the DLLs of the block that the host references, so the check sees only that part (for example, the engine bin has no `Umpire.Engine.Analyzer`). Each set of DLLs gets its own stamp.
 
 ### Projects of a block

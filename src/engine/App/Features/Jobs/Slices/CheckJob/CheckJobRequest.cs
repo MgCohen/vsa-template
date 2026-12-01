@@ -16,8 +16,7 @@ public sealed record CheckJobRequest(
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
     bool Model = false,
-    string State = "",
-    string Snapshots = "")
-    : JobRequest<CheckJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State, Snapshots) {
+    string State = "")
+    : JobRequest<CheckJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State) {
     public static string Name => "check";
 }

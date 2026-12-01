@@ -9,16 +9,18 @@ public sealed class BlockStampTests {
     static readonly string pack = Repo.Path("src", "packs", "Vsa");
 
     [Test]
-    public async Task A_run_at_a_lower_level_skips_a_block_that_a_top_level_run_checked() {
-        Delete(Repo.Path("src", "engine"));
+    public async Task A_second_run_skips_a_block_that_did_not_change_and_a_used_block_with_no_snapshot_gets_no_stamp() {
+        var engine = Repo.Path("src", "engine");
+        Delete(engine);
         Delete(pack);
 
-        var top = await RunEngineTests.Run(project: Repo.Path("src", "engine"));
-        var lower = await RunEngineTests.Run(project: pack);
+        var first = await RunEngineTests.Run(project: engine);
+        var second = await RunEngineTests.Run(project: engine);
 
-        Assert.That(top.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, top.Lines));
-        Assert.That(Stamps(pack), Is.Not.Empty);
-        Assert.That(lower.Lines, Has.One.Contains("UMP030202").And.Contains(pack));
+        Assert.That(first.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, first.Lines));
+        Assert.That(Stamps(engine), Is.Not.Empty);
+        Assert.That(Stamps(pack), Is.Empty);
+        Assert.That(second.Lines, Has.Some.Contains("UMP030202").And.Contains(engine), string.Join(Environment.NewLine, second.Lines));
     }
 
     [Test]
@@ -94,7 +96,7 @@ public sealed class BlockStampTests {
     public void A_stamp_that_cannot_be_read_is_no_stamp() {
         var root = TempFolder.Create();
         try {
-            var file = BlockStamp.Write(BlockStamp.In(root, "view"), "hash");
+            var file = BlockStamp.Write(BlockStamp.FileIn(root, "view"), "hash");
             using var locked = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
 
             Assert.That(BlockStamp.Read(file), Is.Null);
@@ -111,15 +113,7 @@ public sealed class BlockStampTests {
         return file;
     }
 
-    static string[] Stamps(string block) {
-        var folder = Path.GetDirectoryName(BlockStamp.In(block, "view"))!;
-        return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + BlockStamp.Extension) : [];
-    }
+    static string[] Stamps(string block) => RunEngineTests.BlockStampFiles(block);
 
-    static void Delete(string block) {
-        var folder = Path.GetDirectoryName(BlockStamp.In(block, "view"))!;
-        if (Directory.Exists(folder)) {
-            Directory.Delete(folder, recursive: true);
-        }
-    }
+    static void Delete(string block) => RunEngineTests.DeleteBlockStamps(block);
 }

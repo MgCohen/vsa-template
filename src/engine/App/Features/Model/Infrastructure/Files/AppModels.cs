@@ -11,6 +11,10 @@ public static class AppModels {
             FileHash.OfText(text) == settings.DefinitionHash, target);
     }
 
+    public static AppModel Load(
+        Definition definition, BlockSettings settings, StateFolder state, CheckMode? mode = null, string? target = null) =>
+        Of(definition, settings with { Mode = mode ?? settings.Mode }, state, null, true, target);
+
     public static AppModel Load(Definition definition, StateFolder state, CurrentProject? current = null) =>
         Of(definition, state.ReadBlock(), state, current, true, null);
 

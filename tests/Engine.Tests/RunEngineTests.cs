@@ -322,13 +322,60 @@ public sealed class RunEngineTests {
         }
     }
 
+    [Test]
+    public async Task The_build_job_runs_with_only_the_bin_and_the_block() {
+        var bin = AppContext.BaseDirectory;
+        var stamp = RunStamp(Notes, bin);
+        if (File.Exists(stamp)) {
+            StampFile.Delete(stamp);
+        }
+        string[] args = ["jobs", "build", "--bin", bin, "--block", Notes, "--mode", "Error"];
+        var host = new EngineConsoleHost(args);
+        try {
+            var services = HostBuilds.Build(host, new EngineApp(), EngineModules());
+            using var scope = services.CreateScope();
+
+            var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/build", Values(HostArguments.Read(args))));
+
+            Assert.That(result.Error, Is.Null, result.Error?.Message);
+            var report = (JobReport)result.Value!;
+            Assert.That(ConsoleReport.Of(report).ExitCode, Is.Zero, string.Join("\n", ConsoleReport.Of(report).Lines));
+            Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
+        } finally {
+            host.Dispose();
+        }
+    }
+
+    static Dictionary<string, string?> Values(HostArguments arguments) =>
+        arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
         new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new ChangesModule(), new BlocksModule(),
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(),
     ];
 
-    internal static string StateOf(string bin) =>
-        RunOptions.OwnFolderOf(bin) is { } own ? Path.Combine(own, "check") : bin;
+    // The run stamp file of a run on a block: State/Stamps/ of the block, else .umpire-check in the bin folder.
+    internal static string RunStamp(string block, string bin) => new RunOptions { State = StateOf(block) }.RunStamp(bin);
+
+    static string? StateOf(string block) {
+        try {
+            return Umpire.Config.RootConfig.StateFolderOf(block, null);
+        } catch (FormatException) {
+            return null;
+        }
+    }
+
+    // The block stamp files of a block: State/Stamps/ of its root config, else artifacts~/umpire-checks of the block.
+    internal static string[] BlockStampFiles(string block) {
+        var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.BlockStamps(block);
+        return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + BlockStamp.Extension) : [];
+    }
+
+    // Deletes only the stamp files, never a folder: the stamp folder can be State/Stamps/ or the block folder of an old layout.
+    internal static void DeleteBlockStamps(string block) {
+        foreach (var file in BlockStampFiles(block)) {
+            File.Delete(file);
+        }
+    }
 
     internal static async Task<ConsoleOutput> Run(
         string? block = null, string? bin = null, bool failFast = false, string? project = null,
@@ -344,8 +391,9 @@ public sealed class RunEngineTests {
         await using var scope = host.Services.CreateAsyncScope();
         var declared = project is null ? block ?? Notes : "";
         var output = bin ?? AppContext.BaseDirectory;
-        if (Directory.Exists(StateOf(output)) && keepStamp is false) {
-            StampFile.Delete(StateOf(output));
+        var stamp = RunStamp(project ?? declared, output);
+        if (File.Exists(stamp) && keepStamp is false) {
+            StampFile.Delete(stamp);
         }
         var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
         if (build) {

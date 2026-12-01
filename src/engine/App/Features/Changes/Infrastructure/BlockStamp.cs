@@ -1,11 +1,11 @@
 namespace Changes.Infrastructure;
 
 public static class BlockStamp {
-    public const string Folder = "umpire-checks";
     public const string Extension = ".stamp";
 
-    public static string In(string block, string view) =>
-        Path.Combine(block, "artifacts~", Folder, view + Extension);
+    // The stamp file in the stamp folder: State/Stamps/, or artifacts~/umpire-checks of the block with no State/ folder
+    // (RunOptions.BlockStamps).
+    public static string FileIn(string stamps, string view) => Path.Combine(stamps, view + Extension);
 
     public static string? Read(string file) {
         try {

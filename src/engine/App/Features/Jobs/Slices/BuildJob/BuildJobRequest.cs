@@ -4,9 +4,11 @@ using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
 using Umpire.Vsa.Contracts.Requests;
 
+// Project is optional: Unity runs the job with only --bin and --block (T6). Bin has a default only because a C# optional
+// value cannot come before a required one; the job fails with no bin.
 public sealed record BuildJobRequest(
-    string Project,
-    string Bin,
+    string Project = "",
+    string Bin = "",
     string Block = "",
     ReportMode? Mode = null,
     string Skip = "",
@@ -15,8 +17,7 @@ public sealed record BuildJobRequest(
     string SourceRoot = "",
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
-    string State = "",
-    string Snapshots = "")
-    : JobRequest<BuildJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State, Snapshots) {
+    string State = "")
+    : JobRequest<BuildJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State) {
     public static string Name => "build";
 }
