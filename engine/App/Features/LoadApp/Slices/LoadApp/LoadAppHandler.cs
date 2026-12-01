@@ -37,7 +37,9 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         var dlls = app.Concat(bin.ExternalDlls(externals)).Concat(bin.ReferencedDlls(app, skip)).Distinct().ToList();
         return new AppInput(definition, blocks, [.. dlls.Select(d => d.Path)], BinIndex.Sources(dlls)) {
             Findings = command.IsUsed || !options.ProjectChecks ? [] : Unloaded(root, bin),
-            Projects = [.. app.Select(dll => dll.Name)],
+            // A definition assembly is not an own project: the check reads the definition snapshot apart
+            // (StateModel.DefinitionOf), and a definition project has no engine analyzer, so it writes no snapshot.
+            Projects = [.. app.Where(dll => dll.Definitions.Count == 0).Select(dll => dll.Name)],
         };
     }
 

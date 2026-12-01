@@ -52,6 +52,33 @@ Each Umpire analyzer rule has the defaults of its values on its class, and a dis
 
 The analyzer entry of the engine needs the engine core, the bundles and the third-party DLLs of the engine. The compiler loads a dependency of an analyzer only if that file is an analyzer item. Roslyn finds a dependency first in the folder of the analyzer. In another folder, it takes the first registered path with the same name and version, also a deleted one. So `Umpire.Engine` holds each DLL of the entry in `analyzers/dotnet/cs/`, and a host that loads the analyzer itself gives each DLL of that folder as an analyzer item. If a DLL does not load, the build gives `UMP010003`. A Unity host that vendors the archive gets the folder `analyzers/dotnet/cs/`.
 
+## Architecture check
+
+Unity gives the analyzer no MSBuild property and no project file. The check works with `.umpireconfig` and the assembly name only.
+
+```text
+Unity compile of each assembly
+└─ analyzer entry: search up from the source folders → nearest .umpireconfig
+   └─ writes State/Snapshots/<Assembly>.snapshot.json      (no TFM suffix)
+
+After each reload, the Unity Editor (vsa-unity) runs:
+dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
+├─ writes State/Architectures/<FullTypeName>.architecture.json
+└─ checks all types from State/
+```
+
+- Put `.umpireconfig` at the root of the Unity project, not in `ProjectSettings/`. The default `umpire.paths.state` (`State`) then gives `<project>/State/`.
+- The engine runs on the .NET 8 of the Unity Editor. The release archive holds it in `engine/net8.0/`.
+- Keep `State/` in git.
+
+| Topic | Rule |
+|---|---|
+| `--project` | Optional. With no `--project`, the block search starts at `--block` |
+| Projects of the block | From `State/Snapshots/`. With snapshots, the IDE `.csproj` files give no `UMP030305` or `UMP030306` |
+| `Definition/` with an asmdef | Valid if a snapshot has its root in `Definition/`: no `UMP030308` |
+| Definition DLL | In `Library/ScriptAssemblies`, so `--bin` has it. No `umpire-definitions/` copy |
+| Unity packages | No snapshot: `Library/` and `Packages/` are ignored folders |
+
 ## Build output
 
 An Umpire app writes all build output to `artifacts/` in the app folder: `umpire new app` and `umpire init` write `UseArtifactsOutput` and `ArtifactsPath` in its `Directory.Build.props`. The Umpire packages do not set the output folder. A folder whose name ends with `~` is not source: the rule engine and `umpire init` do not read it.

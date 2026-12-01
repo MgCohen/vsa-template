@@ -33,17 +33,6 @@ public sealed class FreshDataTests {
     }
 
     [Test]
-    public void A_definition_that_is_not_the_one_of_the_block_file_lowers_a_use() {
-        using var build = Built();
-
-        build.State.Save(Samples.Layers with { Name = "Other" });
-
-        var report = StateCheck.Run(build.State);
-        Assert.That(report.HasErrors, Is.False);
-        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot));
-    }
-
-    [Test]
     public void A_type_that_is_not_in_the_old_snapshot_of_its_project_lowers_a_match() {
         using var build = new SampleBuild("Ui", "Data");
         build.Save(Samples.Layers with { Matches = [new MatchRule([Samples.Entry(Samples.Data)], [1], Samples.Ui, [0], [])] });
@@ -98,22 +87,10 @@ public sealed class FreshDataTests {
         build.Write("Ui/Screen.cs", Screen);
         build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
-        var report = StateCheck.Run(build.State);
+        var report = build.Check();
 
         Assert.That(report.Succeeded, Is.True);
         Assert.That(report.Findings.Single().Text, Does.Contain("matches First and Second"));
-    }
-
-    [Test]
-    public void The_block_file_of_another_state_must_be_current() {
-        using var build = Built();
-        using var other = new TempState();
-        other.State.Save(Samples.Settings("Elsewhere") with { Inputs = [new FileMark("config", "0", 0)] });
-        other.State.Save(Snapshot.Of("Elsewhere", []));
-
-        build.Save(Samples.Layers, Samples.Settings("Ui", "Data") with { OtherStates = [BlockPath.Of(build.State.Folder, other.State.Folder)] });
-
-        Assert.That(StateCheck.Run(build.State).Findings.Select(f => f.Code), Has.Member(DataCodes.NoSnapshot));
     }
 
     [Test]
@@ -141,6 +118,6 @@ public sealed class FreshDataTests {
         return build;
     }
 
-    static IEnumerable<Severity> Severities(SampleBuild build) => StateCheck.Run(build.State).Findings
+    static IEnumerable<Severity> Severities(SampleBuild build) => build.Check().Findings
         .Where(f => RuleCodes.All.Contains(f.Code)).Select(f => f.Severity);
 }

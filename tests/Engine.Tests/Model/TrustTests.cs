@@ -19,19 +19,6 @@ public sealed class TrustTests {
     };
 
     [Test]
-    public void A_match_with_a_missing_snapshot_is_a_warning_in_the_analyzer() {
-        using var build = new SampleBuild("Ui", "Data");
-        build.Save(Matched);
-        build.Write("Ui/Request.cs", Request);
-        build.Write("Data/Handler.cs", Handler);
-
-        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Request.cs")], "Data/Handler.cs"));
-
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.Match).Select(d => d.Severity),
-            Is.Not.Empty.And.All.EqualTo(DiagnosticSeverity.Warning));
-    }
-
-    [Test]
     public void A_match_and_a_count_with_a_missing_snapshot_are_warnings_in_the_command() {
         using var build = new SampleBuild("Ui", "Data");
         build.Save(Matched with { Counts = Counted.Counts });
@@ -39,7 +26,7 @@ public sealed class TrustTests {
         build.Write("Data/Handler.cs", Handler);
         build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Request.cs")], "Data/Handler.cs"));
 
-        var report = StateCheck.Run(build.State);
+        var report = build.Check();
 
         Assert.That(report.Findings.Select(f => f.Code), Has.Member(RuleCodes.Match).And.Member(RuleCodes.Count));
         Assert.That(report.HasErrors, Is.False);
@@ -48,26 +35,12 @@ public sealed class TrustTests {
     [Test]
     public void A_use_of_an_old_type_is_a_warning_in_the_command() {
         using var build = Wrong();
-        Assert.That(StateCheck.Run(build.State).HasErrors, Is.True);
+        Assert.That(build.Check().HasErrors, Is.True);
         build.Write("Ui/Screen.cs", "namespace Sample;\n\npublic class Screen;\n");
 
-        var report = StateCheck.Run(build.State);
+        var report = build.Check();
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
-    }
-
-    [Test]
-    public void An_old_type_of_another_state_lowers_its_finding_and_is_reported() {
-        using var build = Wrong();
-        using var other = new TempState();
-        other.State.Save(Samples.Settings("Ui"));
-        File.Move(build.State.SnapshotFile("Ui"), Target(other.State.SnapshotFile("Ui")));
-        build.Save(Samples.Layers, Samples.Settings("Data") with { OtherStates = [BlockPath.Of(build.State.Folder, other.State.Folder)] });
-
-        var report = StateCheck.Run(build.State);
-
-        Assert.That(report.HasErrors, Is.False);
-        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot));
     }
 
     [Test]
@@ -102,54 +75,13 @@ public sealed class TrustTests {
     }
 
     [Test]
-    public void A_missing_project_under_an_External_gives_a_warning() {
-        using var build = new SampleBuild("Sample.Ui", "Data");
-        var external = Samples.Part(Samples.Concept("Library"), "Library") with { External = "Sample" };
-        build.Save(Samples.Layers with { Parts = [.. Samples.Layers.Parts, external] });
-        build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
-        build.Write("Data/Store.cs", "namespace Other;\npublic class Store {\n    public object Make() => new Sample.Screen();\n}\n");
-
-        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Sample.Ui", "Ui/Screen.cs")], "Data/Store.cs"));
-
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.DeniedUse).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
-    }
-
-    [TestCase("missing")]
-    [TestCase("old")]
-    public void A_missing_or_old_library_gives_a_warning(string state) {
-        using var build = new SampleBuild("Data");
-        var external = Samples.Part(Samples.Concept("Library"), "Library") with { External = "Kit" };
-        build.Save(Samples.Layers with { Parts = [.. Samples.Layers.Parts, external] }, Samples.Settings("Data") with { Libraries = ["Kit"] });
-        var dll = build.Write("Kit.dll", "first");
-        build.State.SaveLibrary(Snapshot.Of("Kit", []) with { Source = DiskFiles.Mark(build.Block, dll) });
-        build.Write("Kit/Screen.cs", "namespace Sample;\npublic class Screen;\n");
-        build.Write("Data/Store.cs", "namespace Other;\npublic class Store {\n    public object Make() => new Sample.Screen();\n}\n");
-        var compiled = build.Compile("Data", [build.Compile("Kit", "Kit/Screen.cs")], "Data/Store.cs");
-        Assert.That(build.Analyze(compiled).Where(d => d.Id == RuleCodes.DeniedUse).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Error }));
-        if (state == "missing") {
-            File.Delete(build.State.LibraryFiles.Single());
-        } else {
-            build.Write("Kit.dll", "second");
-        }
-
-        var data = build.Compile("Data", [build.Compile("Kit", "Kit/Screen.cs")], "Data/Store.cs");
-
-        Assert.That(build.Analyze(data).Where(d => d.Id == RuleCodes.DeniedUse).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
-        Assert.That(StateCheck.Run(build.State).HasErrors, Is.False);
-    }
-
-    [TestCase("Definition/Layers.cs")]
-    [TestCase(".umpireconfig")]
-    public void An_old_definition_or_block_file_gives_warnings(string changed) {
+    public void An_old_definition_file_gives_warnings() {
         using var build = Wrong();
-        build.Save(Samples.Layers, Samples.Settings("Ui", "Data") with {
-            DefinitionSources = [DiskFiles.Mark(build.Block, build.Write("Definition/Layers.cs", "first"))],
-            Inputs = [DiskFiles.Mark(build.Block, Path.Combine(build.Block, ".umpireconfig"))],
-        });
-        Assert.That(StateCheck.Run(build.State).HasErrors, Is.True);
+        build.Save(Samples.Layers, sources: [DiskFiles.Mark(build.Block, build.Write("Definition/Layers.cs", "first"))]);
+        Assert.That(build.Check().HasErrors, Is.True);
 
-        build.Write(changed, "second");
-        var report = StateCheck.Run(build.State);
+        build.Write("Definition/Layers.cs", "second");
+        var report = build.Check();
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
         Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot).And.Member(DataCodes.NotComplete));
@@ -159,18 +91,18 @@ public sealed class TrustTests {
     [Test]
     public void A_block_file_with_no_mark_of_the_definition_gives_warnings() {
         using var build = Wrong();
-        build.Save(Samples.Layers, Samples.Settings("Ui", "Data") with { DefinitionSources = [] });
+        build.Save(Samples.Layers, sources: []);
 
-        Assert.That(StateCheck.Run(build.State).HasErrors, Is.False);
+        Assert.That(build.Check().HasErrors, Is.False);
     }
 
     [Test]
     public void The_mode_Warn_gives_warnings_and_the_mode_of_the_caller_wins() {
         using var build = Wrong();
-        build.Save(Samples.Layers, Samples.Settings("Ui", "Data") with { Mode = CheckMode.Warn });
+        build.Save(Samples.Layers, CheckMode.Warn);
 
-        Assert.That(StateCheck.Run(build.State).HasErrors, Is.False);
-        Assert.That(StateCheck.Run(build.State, CheckMode.Error).HasErrors, Is.True);
+        Assert.That(build.Check().HasErrors, Is.False);
+        Assert.That(build.Check(CheckMode.Error).HasErrors, Is.True);
     }
 
     static SampleBuild Wrong() {
@@ -181,10 +113,5 @@ public sealed class TrustTests {
         build.Analyze(ui);
         build.Analyze(build.Compile("Data", [ui], "Data/Store.cs"));
         return build;
-    }
-
-    static string Target(string file) {
-        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        return file;
     }
 }

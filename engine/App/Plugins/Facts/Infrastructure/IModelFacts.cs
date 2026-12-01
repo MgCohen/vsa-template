@@ -7,5 +7,11 @@ public interface IModelFacts {
 
     CurrentProject Current { get; }
 
+    string? KernelArchitecture { get; }
+
+    IReadOnlyList<string> Kernels { get; }
+
+    IReadOnlyDictionary<TypeName, IReadOnlyList<TypeName>> ExternalBasesOf(Snapshot full);
+
     Snapshot Full();
 }

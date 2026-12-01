@@ -51,17 +51,11 @@ public sealed class SpikeRunTests {
     static string Configuration() =>
         Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
 
-    static string[] Stamps(string block) {
-        var folder = Path.GetDirectoryName(BlockStamp.In(block, "view"))!;
-        return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + BlockStamp.Extension) : [];
-    }
+    static string[] Stamps(string block) => RunEngineTests.BlockStampFiles(block);
 
     static void DeleteStamps() {
         foreach (var block in blocks) {
-            var folder = Path.GetDirectoryName(BlockStamp.In(block, "view"))!;
-            if (Directory.Exists(folder)) {
-                Directory.Delete(folder, recursive: true);
-            }
+            RunEngineTests.DeleteBlockStamps(block);
         }
     }
 }

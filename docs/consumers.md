@@ -50,6 +50,10 @@ umpire-<version>.zip
 └── engine/net8.0/           umpire-engine.dll, its runtimeconfig, its deps.json and its DLLs
 ```
 
+The archive and the release have no `.architecture.json` file. The engine writes the architecture files of the app and of each pack that it loads into `State/Architectures/`.
+
+A Unity host runs the engine of the archive after each reload: `dotnet engine/net8.0/umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .` (see "Architecture check" in [unity.md](unity.md)).
+
 | Manifest key | Value |
 |---|---|
 | `version` | The exact package version, for example `0.2.0-preview.21` |
@@ -117,7 +121,7 @@ It shows each step that it cannot do, for example a `global.json` that pins `Ump
 
 ## The architecture check of a new app
 
-The package `Umpire.Engine` holds the rule engine. The root project references it with `PrivateAssets="all"`. After each build of the root project, the build files of the package `Umpire` run the engine check, and each finding is a build warning. If the root project has no `Umpire.Engine`, the build gives the warning `UMP030003`. `umpire.check.mode = "Error"` in `.umpireconfig` makes each error finding a build error, and `-p:UmpireCheckMode=Error` does it for one build. `TreatWarningsAsErrors` does not change an Umpire warning. The mode does not change the analyzer findings: `umpire.<ID>.severity = "error"` makes one an error. `-p:UmpireCheck=false` stops the check for one build. The check also covers each block that the app uses: each inner block (for example `App/Packs/<Name>/`) and each block with a check entry in a project reference. A block in a package is not checked again. Each block has a check stamp in `artifacts~/umpire-checks/`, so a block that did not change is not checked again. A manual engine run builds the root project, then checks it, and gives one report with the build findings and the architecture findings. `Umpire.Engine` has the version of the other Umpire packages, and `umpire doctor` and `umpire update` read it as one more package.
+The package `Umpire.Engine` holds the rule engine. The root project references it with `PrivateAssets="all"`. After each build of the root project, the build files of the package `Umpire` run the engine check, and each finding is a build warning. If the root project has no `Umpire.Engine`, the build gives the warning `UMP030003`. `umpire.check.mode = "Error"` in `.umpireconfig` makes each error finding a build error, and `-p:UmpireCheckMode=Error` does it for one build. `TreatWarningsAsErrors` does not change an Umpire warning. The mode does not change the analyzer findings: `umpire.<ID>.severity = "error"` makes one an error. `-p:UmpireCheck=false` stops the check for one build. The check also covers each block that the app uses: each inner block (for example `App/Packs/<Name>/`) and each block with a check entry in a project reference. A block in a package is not checked again. Each block has a check stamp in `State/Stamps/`, so a block that did not change is not checked again. A manual engine run builds the root project, then checks it, and gives one report with the build findings and the architecture findings. `Umpire.Engine` has the version of the other Umpire packages, and `umpire doctor` and `umpire update` read it as one more package.
 
 ## Packages of an app
 
@@ -145,13 +149,13 @@ An app project is a normal .NET project: `<Project Sdk="Microsoft.NET.Sdk">`, or
 
 Each dependency between the Umpire packages has no excluded assets, so the build files and the analyzers flow to each project that gets a package through another package. `Umpire.dll` holds the kernel and no pack. `Umpire.Vsa.dll` holds the VSA kernel with each layer base. The two DLLs hold no definition code.
 
-An app project does not compile against the definition packages. The architecture check still needs the definition of the pack, so the root project copies `Umpire.Definition.dll` and `Umpire.Vsa.Definition.dll` from the engine folder of `Umpire.Engine` (`tools/net8.0/`, the same build) to its folder `umpire-definitions/`. The package of the pack names its definition: `build/Umpire.Vsa.props` adds the item `_UmpirePackDefinition`. A publish does not copy that folder. A project with definition code outside a folder `Definition/` references the definition package with `PrivateAssets="all"`, so the package does not flow to the root project. Or it sets the property `UmpireDefinitionProject` to `true`. The code selects the pack: the app class names its kernel (`App<VsaKernel>`). A package only makes a pack available. Another pack is a normal `PackageReference`. A project that references only `Umpire` gets no VSA rule and no VSA definition. The rules of a pack run only in a compilation that selects that pack: an app class of the pack, a `Block<T>` or an `AssemblyMetadata` entry that names its architecture, the `umpire.architecture` key, or, with no entry, a reference to a type in the namespace of the pack. The package `Umpire.Engine` holds the one analyzer, the analyzer entry of the engine, and each DLL that it loads in one folder, so each finding comes one time. To change a rule value or a severity, set the key in the `.umpireconfig` file of the block.
+An app project does not compile against the definition packages. The architecture check still needs the definition of the pack, so the root project copies `Umpire.Definition.dll` and `Umpire.Vsa.Definition.dll` from the engine folder of `Umpire.Engine` (`tools/net8.0/`, the same build) to its folder `umpire-definitions/`. The package of the pack names its definition: `build/Umpire.Vsa.props` adds the item `_UmpirePackDefinition`. A publish does not copy that folder. The build job loads the definition of the pack and writes its architecture file to `State/Architectures/`. The packages ship no `.architecture.json` file. A project with definition code outside a folder `Definition/` references the definition package with `PrivateAssets="all"`, so the package does not flow to the root project. Or it sets the property `UmpireDefinitionProject` to `true`. The code selects the pack: the app class names its kernel (`App<VsaKernel>`). A package only makes a pack available. Another pack is a normal `PackageReference`. A project that references only `Umpire` gets no VSA rule and no VSA definition. The rules of a pack run only in a compilation that selects that pack: an app class of the pack, a `Block<T>` or an `AssemblyMetadata` entry that names its architecture, the `umpire.architecture` key, or, with no entry, a reference to a type in the namespace of the pack. The package `Umpire.Engine` holds the one analyzer, the analyzer entry of the engine, and each DLL that it loads in one folder, so each finding comes one time. To change a rule value or a severity, set the key in the `.umpireconfig` file of the block.
 
 The build files of the package `Umpire` (`build/Umpire.props`, and `build/Umpire.After.targets`, which the .NET SDK imports after its own targets through `AfterMicrosoftNETSdkTargets`) do these things:
 
 - **Block root.** The block root is the folder of the nearest `.umpireconfig` file at or above the project. With no `.umpireconfig` file, it is the project folder. A block with more than one project needs a `.umpireconfig` file, also an empty one.
 - **Source folders.** The root project compiles each file in its folder tree, except the folders of the nested projects, `bin/`, `obj/` and the folders in `UmpireExcludedFolders` (default `node_modules`).
-- **Definitions.** The project builds each nested project in a folder `Definition/` first, with no reference to its assembly, and copies the definitions to `umpire-definitions/`. It also references each pack variant kernel in `App/Packs/<Name>/Kernel/`.
+- **Definitions.** The project builds each nested project in a folder `Definition/` first, with no reference to its assembly, and copies the definitions to `umpire-definitions/`. The build job writes the architecture file of that definition to `State/Architectures/`. It also references each pack variant kernel in `App/Packs/<Name>/Kernel/`.
 - **Rule values.** `.umpireconfig` is TOML, and it holds only Umpire values (`umpire.<ID>.<key>`, `umpire.<ID>.severity`). The package gives the file to the compiler as an additional file, and the Umpire analyzers read it with Umpire.Config. A value there wins over the default on the rule class. A file-pattern section, for example `[*.cs]`, is not valid TOML: the build gives `UMP010002`, and the engine run stops with the line of the error. The severities of the .NET rules stay in the `.editorconfig` of the app.
 - **Module settings.** The package copies `.umpireconfig` to the output folder of each executable project. A module reads the table with its name (`docs/composition.md`).
 - **Codes.** `Umpire.Codes.props` lists each Umpire code in `WarningsNotAsErrors`, so `TreatWarningsAsErrors` does not make an Umpire finding an error.
@@ -164,21 +168,22 @@ The packages do not set the output folder. The .NET SDK reads `UseArtifactsOutpu
 <Project>
   <PropertyGroup>
     <UseArtifactsOutput>true</UseArtifactsOutput>
-    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts~</ArtifactsPath>
   </PropertyGroup>
 </Project>
 ```
 
-Each project then writes to `artifacts/bin/<Project>/` and `artifacts/obj/<Project>/`, and no `bin/` or `obj/` folder is next to the code. A build writes these check files. No file needs a manual step:
+Each project then writes to `artifacts~/bin/<Project>/` and `artifacts~/obj/<Project>/`, and no `bin/` or `obj/` folder is next to the code. A build writes the check files to `State/` in the folder of the root `.umpireconfig`. No file needs a manual step:
 
 | File | Place | Contains |
 |---|---|---|
-| `umpire/snapshot.json` | Intermediate output of each project and target | The type facts of the compile |
-| `umpire/snapshots.txt` | Intermediate output of each project | The snapshots of the projects that it uses |
-| `umpire/check/` | Intermediate output of the root project | `definition.json`, `block.json`, `libraries/`, `.umpire-check` |
-| `umpire-checks/` | `artifacts~/` of each block | The check stamp of the block |
+| `<Assembly>.snapshot.json` | `State/Snapshots/` | The type facts of the compile of one assembly |
+| `<FullTypeName>.architecture.json` | `State/Architectures/` | The resolved definition of one architecture |
+| Stamps | `State/Stamps/` | The check stamp of each block and the run stamp |
 
-The facts of the Umpire DLLs come from `tools/net8.0/libraries/` of the package `Umpire.Engine`, so the check reads no PDB of a package. A root project with more than one target framework (`TargetFrameworks`) needs no other property: each inner build checks its own target.
+Keep `State/` in git, the stamps too. `umpire.paths.state` in the root `.umpireconfig` moves the folder (default `State`, relative to that file). See "State files" in [architecture-engine.md](architecture-engine.md).
+
+The external types of the Umpire DLLs come from the `externals` of each snapshot and from `tools/net8.0/libraries/` of the package `Umpire.Engine`, so the check reads no PDB of a package. A root project with more than one target framework (`TargetFrameworks`) needs no other property: each inner build checks its own target.
 
 These settings must be in place before NuGet imports the package files, so a package cannot give them:
 
