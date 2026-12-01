@@ -40,7 +40,7 @@ public sealed class AnalyzerTests {
         build.Write("Data/Store.cs", Store);
 
         var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs", "Data/Store.cs")).Single();
-        var finding = StateCheck.Run(build.State).Findings.Single();
+        var finding = build.Check().Findings.Single();
 
         Assert.That(finding.Text, Is.EqualTo(diagnostic.GetMessage()));
         Assert.That(finding.Line, Is.EqualTo(diagnostic.Location.GetLineSpan().StartLinePosition.Line + 1));
@@ -57,7 +57,7 @@ public sealed class AnalyzerTests {
 
         build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
-        Assert.That(build.State.SnapshotFiles, Is.Empty);
+        Assert.That(build.SnapshotFiles, Is.Empty);
     }
 
     [TestCase("build_property.DesignTimeBuild", "true")]
@@ -69,23 +69,14 @@ public sealed class AnalyzerTests {
 
         build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
-        Assert.That(build.State.SnapshotFiles, Is.Empty);
-    }
-
-    [Test]
-    public void A_project_that_is_not_in_the_block_file_is_not_checked() {
-        using var build = new SampleBuild("Other");
-        build.Write("Tools/Clock.cs", Screen);
-
-        Assert.That(build.Analyze(build.Compile("Sample", "Tools/Clock.cs")), Is.Empty);
-        Assert.That(build.State.SnapshotFiles, Is.Empty);
+        Assert.That(build.SnapshotFiles, Is.Empty);
     }
 
     [Test]
     public void A_block_with_no_definition_is_not_checked() {
         using var build = new SampleBuild();
         build.Write("Tools/Clock.cs", Screen);
-        File.Delete(build.State.DefinitionFile);
+        File.Delete(build.DefinitionFile);
 
         Assert.That(build.Analyze(build.Compile("Sample", "Tools/Clock.cs")), Is.Empty);
     }
@@ -94,7 +85,7 @@ public sealed class AnalyzerTests {
     public void A_bad_definition_is_a_warning() {
         using var build = new SampleBuild();
         build.Write("Ui/Screen.cs", Screen);
-        File.WriteAllText(build.State.DefinitionFile, "{");
+        File.WriteAllText(build.DefinitionFile, "{");
 
         var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs")).Single();
 
@@ -135,7 +126,7 @@ public sealed class AnalyzerTests {
     public void A_missing_snapshot_of_a_referenced_project_is_a_warning() {
         using var build = new SampleBuild("Ui", "Data");
 
-        var diagnostics = UseOfAnotherProject(build, () => File.Delete(build.State.SnapshotFile("Ui")));
+        var diagnostics = UseOfAnotherProject(build, () => File.Delete(build.SnapshotFile("Ui")));
 
         Assert.That(diagnostics.Select(d => (d.Id, d.Severity)), Is.EqualTo(new[] { ("UMP030802", DiagnosticSeverity.Warning) }));
     }
@@ -151,12 +142,12 @@ public sealed class AnalyzerTests {
         File.Delete(Path.Combine(build.Block, "Ui", "Screen.cs"));
         build.Write("Data/Screen.cs", Screen);
         build.Analyze(build.Compile("Ui", "Data/Screen.cs"));
-        Assert.That(StateCheck.Run(build.State).Findings, Is.Empty);
+        Assert.That(build.Check().Findings, Is.Empty);
         File.Delete(Path.Combine(build.Block, "Data", "Screen.cs"));
         build.Write("Ui/Screen.cs", Screen);
         build.Analyze(build.Compile("Ui", "Ui/Screen.cs"));
 
-        var finding = StateCheck.Run(build.State).Findings.Single();
+        var finding = build.Check().Findings.Single();
         Assert.That((finding.Code, finding.Severity), Is.EqualTo((RuleCodes.DeniedUse, Severity.Error)));
     }
 

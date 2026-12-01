@@ -133,8 +133,10 @@ public sealed class StateFiles {
             try {
                 var name = Path.GetFileName(file).Substring(0, Path.GetFileName(file).Length - StateLayout.ArchitectureExtension.Length);
                 found.Add(new SavedArchitecture(name, file, Definition.Read(StateFile.Read(file))));
-            } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
+            } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
+            } catch (FormatException e) {
+                throw new FormatException($"{file} cannot be read: {e.Message}", e);
             }
         }
         return found;

@@ -58,7 +58,7 @@ public sealed class ReferenceTrustTests {
     [Test]
     public void A_new_file_of_a_nested_project_is_not_hidden_by_a_compile_of_the_root() {
         using var build = new SampleBuild("Root", "Data");
-        build.Save(Definition, Samples.Settings("Root", "Data"));
+        build.Save(Definition);
         build.Options["build_property.ProjectDir"] = build.Block;
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base;\n");
         build.Write("Data/Data.csproj", "");
@@ -149,9 +149,9 @@ public sealed class ReferenceTrustTests {
     public void Two_saved_projects_that_reference_each_other_do_not_stop_the_job() {
         using var build = Built();
         var ui = build.Saved("Ui");
-        build.State.Save(ui with { References = [.. ui.References, new ProjectReference("Data", "old")] });
+        build.SaveSnapshot(ui with { References = [.. ui.References, new ProjectReference("Data", "old")] });
 
-        Assert.That(StateCheck.Run(build.State).Succeeded, Is.True);
+        Assert.That(build.Check().Succeeded, Is.True);
         Assert.That(WrongType(build), Is.EqualTo(Severity.Warning));
     }
 
@@ -164,13 +164,13 @@ public sealed class ReferenceTrustTests {
 
         build.Write("Packs/New/.umpireconfig", "");
 
-        Assert.That(StateCheck.Run(build.State).Findings.Single(f => f.Code == RuleCodes.EmptyBlockPlace).Severity, Is.EqualTo(Severity.Warning));
+        Assert.That(build.Check().Findings.Single(f => f.Code == RuleCodes.EmptyBlockPlace).Severity, Is.EqualTo(Severity.Warning));
     }
 
     [Test]
     public void A_generated_base_with_no_file_does_not_lower_the_finding() {
         using var build = new SampleBuild("Data");
-        build.Save(Definition, Samples.Settings("Data"));
+        build.Save(Definition);
         build.Write("Data/Store.cs", Store);
         build.Write("obj/Base.cs", "namespace Sample;\npublic class Base;\n");
 
@@ -212,5 +212,5 @@ public sealed class ReferenceTrustTests {
     }
 
     static Severity WrongType(SampleBuild build) =>
-        StateCheck.Run(build.State).Findings.Single(f => f.Code == RuleCodes.WrongType).Severity;
+        build.Check().Findings.Single(f => f.Code == RuleCodes.WrongType).Severity;
 }
