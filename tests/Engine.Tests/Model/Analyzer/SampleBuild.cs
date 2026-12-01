@@ -22,6 +22,9 @@ sealed class SampleBuild : IDisposable {
             .Where(f => Path.GetFileName(f).StartsWith("System.", StringComparison.Ordinal) || Path.GetFileName(f) is "netstandard.dll")
             .Select(f => MetadataReference.CreateFromFile(f))];
 
+    // P-6: the analyzer saves a snapshot only for a compilation that references an Umpire assembly.
+    static readonly MetadataReference umpire = CSharpCompilation.Create("Umpire").ToMetadataReference();
+
     readonly TempState temp = new();
 
     public SampleBuild(params string[] projects) {
@@ -68,13 +71,17 @@ sealed class SampleBuild : IDisposable {
 
     public CSharpCompilation Compile(string project, params string[] paths) => Compile(project, [], paths);
 
+    public bool ReferencesUmpire { get; set; } = true;
+
+    IEnumerable<MetadataReference> UmpireReference() => ReferencesUmpire ? [umpire] : [];
+
     public CSharpCompilation Compile(string project, IReadOnlyList<Compilation> references, params string[] paths) => CSharpCompilation.Create(
         project,
         paths.Select(path => Path.Combine(Block, path)).Select(file => {
             using var stream = File.OpenRead(file);
             return CSharpSyntaxTree.ParseText(SourceText.From(stream, checksumAlgorithm: SourceHashAlgorithm.Sha256), path: file);
         }),
-        [.. runtime, .. references.Select(r => r.ToMetadataReference())],
+        [.. runtime, .. UmpireReference(), .. references.Select(r => r.ToMetadataReference())],
         new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
 
     public IReadOnlyList<Diagnostic> Analyze(Compilation compilation) {
