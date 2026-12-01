@@ -43,7 +43,8 @@ static class FeedInputs {
     static IEnumerable<string> Lines(DotnetResult listed) =>
         listed.Output.Split('\0', StringSplitOptions.RemoveEmptyEntries);
 
-    static bool IsBuildOutput(string file) => file.Split('/')[..^1].Any(buildOutputFolders.Contains);
+    static bool IsBuildOutput(string file) =>
+        file.Split('/')[..^1].Any(folder => buildOutputFolders.Contains(folder) || folder.EndsWith('~'));
 
     static bool IsInput(string file, IReadOnlyList<string> packRoots) =>
         !file.Contains('/') || packRoots.Any(root => file.StartsWith($"{root}/", StringComparison.Ordinal));
