@@ -9,16 +9,18 @@ public sealed class BlockStampTests {
     static readonly string pack = Repo.Path("packs", "Vsa");
 
     [Test]
-    public async Task A_run_at_a_lower_level_skips_a_block_that_a_top_level_run_checked() {
-        Delete(Repo.Path("engine"));
+    public async Task A_second_run_skips_a_block_that_did_not_change_and_a_used_block_with_no_snapshot_gets_no_stamp() {
+        var engine = Repo.Path("engine");
+        Delete(engine);
         Delete(pack);
 
-        var top = await RunEngineTests.Run(project: Repo.Path("engine"));
-        var lower = await RunEngineTests.Run(project: pack);
+        var first = await RunEngineTests.Run(project: engine);
+        var second = await RunEngineTests.Run(project: engine);
 
-        Assert.That(top.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, top.Lines));
-        Assert.That(Stamps(pack), Is.Not.Empty);
-        Assert.That(lower.Lines, Has.One.Contains("UMP030202").And.Contains(pack));
+        Assert.That(first.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, first.Lines));
+        Assert.That(Stamps(engine), Is.Not.Empty);
+        Assert.That(Stamps(pack), Is.Empty);
+        Assert.That(second.Lines, Has.Some.Contains("UMP030202").And.Contains(engine), string.Join(Environment.NewLine, second.Lines));
     }
 
     [Test]

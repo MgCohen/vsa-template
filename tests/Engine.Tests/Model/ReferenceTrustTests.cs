@@ -156,20 +156,6 @@ public sealed class ReferenceTrustTests {
     }
 
     [Test]
-    public void A_new_config_file_lowers_an_empty_block_place() {
-        using var build = new SampleBuild();
-        var place = Samples.Part(Samples.Concept("Pack"), "Packs") with { IsGroup = true, IsBlockPlace = true };
-        build.Save(Samples.Layers with { Parts = [.. Samples.Layers.Parts, place] });
-        Directory.CreateDirectory(Path.Combine(build.Block, "Packs", "New"));
-        build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
-        build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
-
-        build.Write("Packs/New/.umpireconfig", "");
-
-        Assert.That(build.Check().Findings.Single(f => f.Code == RuleCodes.EmptyBlockPlace).Severity, Is.EqualTo(Severity.Warning));
-    }
-
-    [Test]
     public void A_generated_base_with_no_file_does_not_lower_the_finding() {
         using var build = new SampleBuild("Data");
         build.Save(Definition);

@@ -329,16 +329,25 @@ public sealed class RunEngineTests {
         if (File.Exists(stamp)) {
             StampFile.Delete(stamp);
         }
-        using var host = new EngineTestApp(EngineModules()).Build();
-        await using var scope = host.Services.CreateAsyncScope();
-        var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
+        string[] args = ["jobs", "build", "--bin", bin, "--block", Notes, "--mode", "Error"];
+        var host = new EngineConsoleHost(args);
+        try {
+            var services = HostBuilds.Build(host, new EngineApp(), EngineModules());
+            using var scope = services.CreateScope();
 
-        var report = (await requests.Publish(new BuildJobRequest("", bin, Notes, ReportMode.Error), default)).Value;
-        var output = ConsoleReport.Of(report);
+            var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/build", Values(HostArguments.Read(args))));
 
-        Assert.That(output.ExitCode, Is.Zero, string.Join("\n", output.Lines));
-        Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
+            Assert.That(result.Error, Is.Null, result.Error?.Message);
+            var report = (JobReport)result.Value!;
+            Assert.That(ConsoleReport.Of(report).ExitCode, Is.Zero, string.Join("\n", ConsoleReport.Of(report).Lines));
+            Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
+        } finally {
+            host.Dispose();
+        }
     }
+
+    static Dictionary<string, string?> Values(HostArguments arguments) =>
+        arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
         new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new ChangesModule(), new BlocksModule(),
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(),
