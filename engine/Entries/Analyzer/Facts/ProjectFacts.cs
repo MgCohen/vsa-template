@@ -16,7 +16,7 @@ public sealed class ProjectFacts : IModelFacts {
         this.compilation = compilation;
         this.block = block;
         folder = projectFolder ?? FolderOf(compilation, block);
-        places = new SourcePlaces(block, folder);
+        places = new SourcePlaces(block, folder, TreePaths.BaseOf(compilation));
         var types = new List<TypeFile>();
         foreach (var type in Symbols.TypesOf(compilation.Assembly.GlobalNamespace)) {
             types.AddRange(Declarations(type));
@@ -46,7 +46,7 @@ public sealed class ProjectFacts : IModelFacts {
     public IReadOnlyDictionary<TypeName, IReadOnlyList<TypeName>> ExternalBasesOf(Snapshot full) => ExternalBaseReader.Read(compilation, full);
 
     public static Location LocationOf(Compilation compilation, string? file, int lineNumber, int column) {
-        var tree = compilation.SyntaxTrees.FirstOrDefault(t => IsOwnFile(t, file));
+        var tree = compilation.SyntaxTrees.FirstOrDefault(t => IsOwnFile(compilation, t, file));
         var line = new LinePosition(lineNumber - 1, column - 1);
         if (tree is not null && line.Line < tree.GetText().Lines.Count && line.Character <= tree.GetText().Lines[line.Line].Span.Length) {
             return tree.GetRoot().FindToken(tree.GetText().Lines.GetPosition(line)).GetLocation();
@@ -65,7 +65,7 @@ public sealed class ProjectFacts : IModelFacts {
     };
 
     static string? FolderOf(Compilation compilation, string block) {
-        var folders = compilation.SyntaxTrees.Select(t => TreePaths.Source(t.FilePath)).OfType<string>()
+        var folders = compilation.SyntaxTrees.Select(t => TreePaths.Source(t.FilePath, TreePaths.BaseOf(compilation))).OfType<string>()
             .Where(f => !BlockPath.IsInOutput(BlockPath.Of(block, f)))
             .Select(f => Path.GetDirectoryName(f)!).ToList();
         var common = folders.OrderBy(f => f.Length).FirstOrDefault();
@@ -75,14 +75,14 @@ public sealed class ProjectFacts : IModelFacts {
         return common;
     }
 
-    static bool IsOwnFile(SyntaxTree tree, string? file) =>
-        tree.FilePath.Length > 0 && string.Equals(Path.GetFullPath(tree.FilePath), file, StringComparison.OrdinalIgnoreCase);
+    static bool IsOwnFile(Compilation compilation, SyntaxTree tree, string? file) =>
+        TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation)) is { } full && string.Equals(full, file, StringComparison.OrdinalIgnoreCase);
 
-    static string Hash(SyntaxTree tree) {
+    static string Hash(SyntaxTree tree, string file) {
         var text = tree.GetText();
         return text.ChecksumAlgorithm == SourceHashAlgorithm.Sha256
             ? BitConverter.ToString([.. text.GetChecksum()]).Replace("-", "").ToLowerInvariant()
-            : DiskFiles.Hash(tree.FilePath);
+            : DiskFiles.Hash(file);
     }
 
     bool HasFriends => compilation.Assembly.GetAttributes()
@@ -102,11 +102,11 @@ public sealed class ProjectFacts : IModelFacts {
 
     IEnumerable<SyntaxTree> Trees() => compilation.SyntaxTrees
         .Where(tree => places.FileOf(tree) is { Length: > 0 } file && !BlockPath.IsInOutput(BlockPath.Of(block, file)))
-        .GroupBy(places.FileOf, StringComparer.OrdinalIgnoreCase).Select(group => group.OrderByDescending(t => IsOwnFile(t, group.Key)).First());
+        .GroupBy(places.FileOf, StringComparer.OrdinalIgnoreCase).Select(group => group.OrderByDescending(t => IsOwnFile(compilation, t, group.Key)).First());
 
     FileFacts FactsOf(SyntaxTree tree, ILookup<string, TypeFacts> byFile) {
         var file = places.FileOf(tree);
-        var hash = !File.Exists(file) ? "" : IsOwnFile(tree, file) ? Hash(tree) : DiskFiles.Hash(file);
+        var hash = !File.Exists(file) ? "" : IsOwnFile(compilation, tree, file) ? Hash(tree, file) : DiskFiles.Hash(file);
         return new FileFacts(BlockPath.Of(block, file), hash, 0, places.IsGenerated(tree), [.. byFile[file]]);
     }
 

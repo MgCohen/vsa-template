@@ -43,6 +43,7 @@ sealed class CompileRun {
 
     public static CompileRun Start(Compilation compilation, AnalyzerOptions options, CancellationToken cancellation) {
         var global = options.AnalyzerConfigOptionsProvider.GlobalOptions;
+        _ = TreePaths.BaseOf(compilation, options);
         var config = ConfigFileOf(options);
         var found = config is null ? RootConfig.NearestFile(SourceFolders(compilation).Where(IsOwnFolder)) : null;
         var project = new CompileProject(
@@ -128,7 +129,7 @@ sealed class CompileRun {
         options.TryGetValue(key, out var value) && value.Length > 0 ? value : null;
 
     static IReadOnlyList<string> SourceFolders(Compilation compilation) => [.. compilation.SyntaxTrees
-        .Select(tree => TreePaths.Source(tree.FilePath)).OfType<string>().Select(Path.GetDirectoryName)
+        .Select(tree => TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation))).OfType<string>().Select(Path.GetDirectoryName)
         .OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
 
     void Report(CompileJobRequest job, Action<Diagnostic> report, CancellationToken cancellation) {
