@@ -15,7 +15,7 @@ public sealed class Net8EngineTests {
         var bin = TempFolder.Create();
         try {
             TempFolder.Copy(EngineBin(), bin);
-            TempFolder.Delete(Repo.Path("src", "engine", "artifacts~", "umpire-checks"));
+            RunEngineTests.DeleteBlockStamps(Repo.Path("src", "engine"));
 
             var run = dotnet.Run("exec", Path.Combine(bin, "umpire-engine.dll"), "jobs", "build",
                 "--project", Repo.Path("src", "engine"), "--block", Repo.Path("src", "engine"), "--bin", bin);

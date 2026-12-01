@@ -2,29 +2,49 @@ namespace Model.Slices.CheckModel;
 
 using Facts.Infrastructure;
 using Operations.Domain.Shared;
+using Operations.Infrastructure;
 using Umpire.CheckModel;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
 using BlockFolders = Umpire.Architecture.BlockFolders;
+using CheckMode = Umpire.CheckModel.CheckMode;
 using ModelFinding = Umpire.CheckModel.Finding;
 
-sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folders) : CommandHandler<CheckModelCommand, CheckModelResult> {
+// The check reads only State/: the architecture files and the snapshots. It makes the block settings from .umpireconfig at
+// each run. First it deletes each snapshot whose project file does not exist (the clean step).
+sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folders, RunOptions options)
+    : CommandHandler<CheckModelCommand, CheckModelResult> {
     public override Task<Result<CheckModelResult>> HandleAsync(IEnvelope<CheckModelCommand> envelope) =>
         Task.FromResult<Result<CheckModelResult>>(Check(envelope.Message));
 
     CheckModelResult Check(CheckModelCommand command) {
         CheckMode? given = command.Mode is { } mode ? mode == ReportMode.Error ? CheckMode.Error : CheckMode.Warn : null;
-        StateFolder? state = null;
+        var block = Path.GetFullPath(command.Block);
         Report report;
         try {
-            state = StateOf(command);
-            report = StateCheck.Run(state, folders, given);
+            if (StateFiles.Of(block, command.State) is not { } state) {
+                // In the build job (Projects given), a used block with no .umpireconfig has no State/: it is not checked.
+                report = new Report();
+                if (command.Projects is null) {
+                    report.Fail($"the block {block} has no State/ folder: add a .umpireconfig file, or give --state");
+                }
+            } else {
+                state.Clean();
+                report = StateCheck.Run(state, new StateInput(block) {
+                    Mode = given ?? ConfiguredMode(block),
+                    Projects = command.Projects,
+                    InnerBlocks = command.InnerBlocks,
+                    IgnoredFolders = options.IgnoredFolders.Count > 0 ? options.IgnoredFolders : null,
+                    Architecture = command.Architecture,
+                    Libraries = command.Libraries ?? [],
+                }, folders);
+            }
         } catch (Exception e) when (e is not OperationCanceledException) {
             report = new Report();
             report.Fail($"{e.GetType().Name}: {e.Message}");
         }
-        var effective = given ?? SavedMode(state, command.Block);
+        var effective = given ?? ConfiguredMode(block);
         var findings = report.Findings.Select(Converted).ToList();
         if (report.Reason is { } reason) {
             findings.Add(new Operations.Domain.Shared.Finding(DataCodes.NoModel,
@@ -34,31 +54,12 @@ sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folde
         return new CheckModelResult(findings, effective == CheckMode.Error ? ReportMode.Error : ReportMode.Warn);
     }
 
-    static CheckMode SavedMode(StateFolder? state, string block) {
-        try {
-            return state is null ? ConfiguredMode(block) : state.ReadBlock().Mode;
-        } catch (Exception e) when (e is not OperationCanceledException) {
-            return ConfiguredMode(block);
-        }
-    }
-
     static CheckMode ConfiguredMode(string block) {
         try {
             return CheckModes.Of(UmpireConfig.Find(block).Value(CheckModes.Key));
         } catch (Exception e) when (e is not OperationCanceledException) {
             return CheckModes.Default;
         }
-    }
-
-    static StateFolder StateOf(CheckModelCommand command) {
-        if (command.State.Length > 0) {
-            return StateFolder.At(Path.GetFullPath(command.State));
-        }
-        var block = Path.GetFullPath(command.Block);
-        var config = UmpireConfig.Find(block);
-        return config.Value(StateFolder.Key) is { Length: > 0 } configured
-            ? StateFolder.Of(Path.GetDirectoryName(config.FilePath!)!, configured)
-            : StateFolder.Of(block);
     }
 
     internal static Operations.Domain.Shared.Finding Converted(ModelFinding finding) => new(

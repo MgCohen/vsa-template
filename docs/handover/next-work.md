@@ -64,7 +64,7 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - The analyzer items leave out the `System.*` DLLs. On the .NET Framework compiler (Visual Studio, `msbuild.exe`), some may be missing. Not tested.
 
 **Model path (#406, #412)**
-- The analyzer of a build compile saves only and reports no type finding; the build job reports all. An editor compile checks types with the state of the last build (`state.txt`). Two roots that share a project write over its `state.txt`.
+- The analyzer of a build compile saves only and reports no type finding; the build job reports all. An editor compile checks types with the state of the last build in `State/` of the root config. Debug and Release share one snapshot file, so the last build writes over it.
 - A multi-target root checks in each inner build, so a finding of two targets is in the build output one time for each inner build.
 - ExportModel reads the facts of an app DLL only if it has no snapshot and `deps.json` does not list it as a project. A project with no snapshot gives `UMP030802`.
 - The DLL facts follow the IL: a `nameof`, a constant or an enum value is not a use. K3 says that they are a use. Open.

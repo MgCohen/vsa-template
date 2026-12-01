@@ -14,6 +14,9 @@ public static class LibraryExport {
         return Of(project.Project, source, types);
     }
 
+    public static TypeFacts TypeOf(TypeName name, IReadOnlyList<TypeName> bases) =>
+        Facts(name, new LibraryType(name.FullName, "", 0, 0, [.. bases.Where(b => b != name)]));
+
     static string Same(string path) => path;
 
     static TypeFacts Facts(TypeName name, LibraryType type) => new(

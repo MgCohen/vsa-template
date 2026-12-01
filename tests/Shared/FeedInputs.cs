@@ -6,6 +6,9 @@ using System.Text;
 static class FeedInputs {
     static readonly string[] buildOutputFolders = ["artifacts~", "bin", "obj", "node_modules"];
 
+    // The check state of a block (State/) changes at each check run, also during the tests, and no package holds it.
+    const string StateFolder = "State";
+
     public static string Hash(IReadOnlyList<string> packRoots, string packArguments) {
         var files = Files(packRoots);
         if (files is null) {
@@ -35,7 +38,7 @@ static class FeedInputs {
             return null;
         }
         return [.. Lines(listed).Concat(Lines(ignored).Where(file => !IsBuildOutput(file)))
-            .Where(file => IsInput(file, packRoots))
+            .Where(file => IsInput(file, packRoots) && !file.Split('/')[..^1].Contains(StateFolder))
             .Distinct()
             .Order(StringComparer.Ordinal)];
     }
