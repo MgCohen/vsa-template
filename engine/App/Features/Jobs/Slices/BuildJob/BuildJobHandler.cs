@@ -70,7 +70,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         var app = versions.IsSuccess
             ? await bus.Publish(new LoadAppCommand(tree, found.Bin, job.Skip, find.IsUsed), ct)
             : log.Skip<LoadAppCommand, AppInput>();
-        var state = options.StateOf(tree.Current.Folder, find.IsUsed);
+        var state = options.StateOf(tree.Current.Folder);
         var export = app.IsSuccess
             ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();

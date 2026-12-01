@@ -1,16 +1,13 @@
 namespace Operations.Infrastructure;
 
-using System.Text;
 using Operations.Domain.Shared;
 
 public sealed class RunOptions {
-    const string UsedFolder = "used";
     const string BinFolder = "bin";
     const string ObjFolder = "obj";
     const string ArtifactsFolder = "artifacts~";
     const string UmpireFolder = "umpire";
     const string CheckFolder = "check";
-    const int KeyLength = 8;
 
     public bool FailFast { get; set; }
 
@@ -52,17 +49,9 @@ public sealed class RunOptions {
         return Path.Combine(string.Join(Path.DirectorySeparatorChar.ToString(), parts), UmpireFolder);
     }
 
-    public string StateOf(string block, bool isUsed) {
-        if (State is not { } folder) {
-            return Path.Combine(Path.GetFullPath(block), ArtifactsFolder, UmpireFolder);
-        }
-        if (!isUsed) {
-            return folder;
-        }
-        var full = Path.GetFullPath(block);
-        var key = PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(full.ToLowerInvariant())).Substring(0, KeyLength);
-        return Path.Combine(folder, UsedFolder, $"{Path.GetFileName(full.TrimEnd('/', '\\'))}-{key}");
-    }
+    // A used block shares the state folder of the job: the folder used/ is gone. Step 4 moves this state to State/.
+    public string StateOf(string block) =>
+        State ?? Path.Combine(Path.GetFullPath(block), ArtifactsFolder, UmpireFolder);
 
     public string StampFolder(string bin) => State ?? bin;
 

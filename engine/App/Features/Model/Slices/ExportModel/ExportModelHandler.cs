@@ -16,7 +16,8 @@ using Umpire.Vsa.Handlers.Commands;
 using Data = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
-sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadOnlyList<DllFacts>> dlls)
+sealed class ExportModelHandler(
+    RunOptions options, IFactSource<DllQuery, IReadOnlyList<DllFacts>> dlls, ExportedModels exported)
     : CommandHandler<ExportModelCommand, ExportModelResult> {
     const string LibraryFolder = "libraries";
 
@@ -33,21 +34,26 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         var problems = new List<Finding>();
         var libraries = Libraries(command, projects, block, problems);
         libraries.AddRange(FromDlls(command, projects, resolved, state, problems));
+        var sources = BinIndex.Sources(command.Bin.Dlls).ToDictionary(s => s.Key, s => s.Value.File);
         var input = new BlockInput(block, app.Projects) {
             Libraries = [.. libraries.Select(library => library.Project)],
             InnerBlocks = app.Blocks.InnerFolders,
             IgnoredFolders = options.IgnoredFolders,
             FolderAliases = [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new Data.FolderAlias(alias.Folder, alias.As))],
-            DefinitionSources = DefinitionSources.Of(resolved, block, BinIndex.Sources(command.Bin.Dlls).ToDictionary(s => s.Key, s => s.Value.File)),
+            DefinitionSources = DefinitionSources.Of(resolved, block, sources),
             InputFiles = [.. config.FilePath is { } file ? new[] { file } : [], .. SourceFiles.ProjectFiles(block)],
             Config = config.Values(),
         };
         var mode = command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn;
-        var settings = BlockExport.Of(state, input) with { Mode = mode };
-        state.Save(DefinitionExport.Of(resolved), settings);
+        var definition = DefinitionExport.Of(resolved);
+        var settings = BlockExport.Of(state, input) with { Mode = mode, DefinitionHash = FileHash.OfText(definition.Write()) };
+        if (RootConfig.Find(block) is { } root) {
+            ArchitectureFile.Write(app.Architecture, DefinitionSources.FilesOf(resolved, sources), root.StateFolder);
+        }
         foreach (var library in libraries) {
             state.SaveLibrary(library);
         }
+        exported.Add(state.Folder, definition, settings);
         return new ExportModelResult(
             [.. Setup(options.References, settings, FolderAliasConfig.Of(config, block).BadKeys), .. problems], state.Folder);
     }

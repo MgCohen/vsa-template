@@ -1,6 +1,7 @@
 namespace Model.Slices.CheckModel;
 
 using Facts.Infrastructure;
+using Model.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
@@ -9,7 +10,8 @@ using Umpire.Vsa.Handlers.Commands;
 using BlockFolders = Umpire.Architecture.BlockFolders;
 using ModelFinding = Umpire.CheckModel.Finding;
 
-sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folders) : CommandHandler<CheckModelCommand, CheckModelResult> {
+sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folders, ExportedModels exported)
+    : CommandHandler<CheckModelCommand, CheckModelResult> {
     public override Task<Result<CheckModelResult>> HandleAsync(IEnvelope<CheckModelCommand> envelope) =>
         Task.FromResult<Result<CheckModelResult>>(Check(envelope.Message));
 
@@ -19,12 +21,15 @@ sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folde
         Report report;
         try {
             state = StateOf(command);
-            report = StateCheck.Run(state, folders, given);
+            report = exported.Of(state.Folder) is { } model
+                ? StateCheck.Run(state, model.Definition, model.Settings, folders, given)
+                : StateCheck.Run(state, folders, given);
         } catch (Exception e) when (e is not OperationCanceledException) {
             report = new Report();
             report.Fail($"{e.GetType().Name}: {e.Message}");
         }
-        var effective = given ?? SavedMode(state, command.Block);
+        var exportedMode = state is null ? null : exported.Of(state.Folder)?.Settings.Mode;
+        var effective = given ?? exportedMode ?? SavedMode(state, command.Block);
         var findings = report.Findings.Select(Converted).ToList();
         if (report.Reason is { } reason) {
             findings.Add(new Operations.Domain.Shared.Finding(DataCodes.NoModel,
