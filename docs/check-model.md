@@ -20,12 +20,12 @@ flowchart LR
 |---|---|---|
 | Snapshot facts | `engine/App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot, `TypeName`, `FileMark`, `BlockPath`, `Surface` and the JSON writer: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
 | Model domain | `engine/App/Features/Model/Domain/` | The definition data, the block settings, the app model, the report, the JSON reader (`SnapshotText.Read`) and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the app model asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
-| State files | `engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFolder`, `StateFile`, `SnapshotTarget`, `SnapshotCache`, `SourceFiles`, the loader of the app model (`AppModels.Load`, `SnapshotLoad`), `DiskState` (the `IFileState` of the disk) and `StateCheck` (it loads the state and runs `ModelCheck` for each target). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
+| State files | `engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the app model of a block from `State/` and `.umpireconfig`), `StateFile`, `SnapshotTarget` (with `SnapshotScope`), `SnapshotCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) and `StateCheck` (it loads the state and runs `ModelCheck` for each target). `StateFolder`, `AppModels` and `SnapshotLoad` read and write only the fixture format of the unit tests. `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
 | Export | `engine/App/Features/Model/Domain/Export/` and `engine/App/Features/Model/Infrastructure/Export/` | The architecture file and the block settings. Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`), the writer of the architecture file (`ArchitectureFile`, public) and the block settings (`BlockExport`, `BlockInput`) are in `Infrastructure/` |
 | ExportModel operation | `engine/App/Features/Model/Slices/ExportModel/` | Writes the architecture files in the build job and the check job |
 | CheckModel operation | `engine/App/Features/Model/Slices/CheckModel/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
 | CheckTypes operation | `engine/App/Features/Model/Slices/CheckTypes/` | The checks of each type in a compile (the compile job) |
-| DLL snapshots | `engine/App/Features/Model/Infrastructure/DllSnapshots.cs` | The snapshot of a DLL from the DLL facts of the Facts plugin (`DllSource`) |
+| DLL snapshots | `engine/App/Features/Model/Infrastructure/DllSnapshots.cs` | The library facts of an `External` DLL from the DLL facts of the Facts plugin (`DllSource`) |
 | Analyzer entry | `engine/Entries/Analyzer/` | The facts from symbols (`Facts/`, `ProjectFacts`). It sends the compile job |
 
 The model domain is generic: no part of it knows a slice or a feature. The domain uses no Roslyn and no package, so the compiler can load the engine core for the analyzer. No part is a package.
@@ -40,7 +40,7 @@ A build writes the check state to `State/` at the root of the app (see "State fi
 | `Snapshots/<Assembly>.snapshot.json` | The type facts of a project, `block`, `projectFile`, `architecture`, `externals` | The analyzer, at the end of a compile |
 | `Stamps/` | The block stamps and the run stamp | The check |
 
-The block settings (block folder, projects, inner blocks, severities, mode, marks) are not a file. The check makes them from `.umpireconfig` and the project files at each run. The facts of an app DLL with no snapshot (`DllSnapshots`) stay in memory for one run.
+The block settings (block folder, projects, inner blocks, severities, mode, marks) are not a file. The check makes them from `.umpireconfig` and the project files at each run. The facts of an `External` DLL (`DllSnapshots`) stay in memory for one job. An app DLL with no snapshot is not checked.
 
 A writer does not write a file again if only its date is different. A writer leaves out an empty list and a value that is false. A reader fails on an unknown field, another missing field or another format.
 
@@ -63,7 +63,7 @@ The facts of a type are complete: no check reads the code again. A partial type 
 
 ## App model and model rules
 
-`AppModels.Load(state)` joins the architecture file and the snapshots, and nothing saves the result. A type gets its part from its file. A type with no part of its own in a shared folder gets the part of the type that uses it.
+`StateModel.Load(state, input)` joins the architecture file and the snapshots, and nothing saves the result. A type gets its part from its file. A type with no part of its own in a shared folder gets the part of the type that uses it.
 
 | Model rule | Findings |
 |---|---|
@@ -93,13 +93,11 @@ A saved project is current if all its files and all projects and libraries that 
 | Data | Mark |
 |---|---|
 | Snapshot | The hash and the time of each file |
-| Library | The hash and the time of its DLL |
-| Architecture file | The `sources` of the architecture file: the path and the hash of each definition file |
-| Block settings | The input files, for example `.umpireconfig` and the project files |
+| Library | The hash and the time of its DLL or of its library file |
+| Architecture file | The `sources`: the path and the hash of each definition file. For a package definition: the definition DLL |
+| Block settings | The input files (`.umpireconfig`, the project and config files). The check makes these marks at each run, so they are always current |
 
-<!-- TODO step 4: confirm the marks of the architecture file and of the block settings, and the rule for an architecture file with no sources. -->
-
-An architecture file with no `sources` is not current. Thus the compile of a changed definition has no architecture error and does not stop the job that writes the files. A count in the analyzer is a warning if the block has many projects, because a file that is not compiled is in no snapshot.
+An architecture file with no `sources` is not current (`UMP030803`). Thus the compile of a changed definition has no architecture error and does not stop the job that writes the files. A count in the analyzer is a warning if the block has many projects, because a file that is not compiled is in no snapshot.
 
 ## Analyzer
 
@@ -109,9 +107,21 @@ The analyzer entry of the engine sends the compile job, and the CheckTypes opera
 2. For each type the entry gives the name, and the engine runs the three checks with the references of that type.
 3. At the end the engine writes `State/Snapshots/<Assembly>.snapshot.json` of the project.
 
-It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `DesignTimeBuild` or a compile error. `UmpireSaveSnapshot` selects another answer for one run. The compile does steps 1 and 2 only in an editor. In a build it only writes, with no definition, and the build job gives the findings. An editor compile reads `State/` of the last build. It does nothing if `State/Architectures/` has no file for the architecture of the snapshot.
+It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `DesignTimeBuild` or a compile error. `UmpireSaveSnapshot` selects another answer for one run. The compile does steps 1 and 2 only in an editor. In a build it only writes, with no definition, and the build job gives the findings. The analyzer writes a snapshot only for a compilation that obeys the two rules below (`SnapshotScope`). Reason: a Unity project has many package assemblies, and their snapshots are large.
 
-<!-- TODO step 4: confirm the editor compile rule (which projects it checks, and what it does with no architecture file). -->
+- The compilation is an Umpire assembly (`Umpire` or `Umpire.*`), or it references one.
+- No source folder of the compilation is in an ignored folder of the block: `umpire.check.ignored_folders` of the nearest `.umpireconfig`, and `Library/` and `Packages/`.
+
+The `notCompiled` list of a snapshot leaves out the files in the ignored folders.
+
+An editor compile reads `State/` of the last build (`ModelRun.Load`):
+
+| Case | Result |
+|---|---|
+| The project file is directly in the block folder, or the project has no project file (Unity) | The compile checks the types |
+| The project file is in a folder below the block folder | No check: `State/` does not tell which projects belong to an inner block |
+| `State/Architectures/` has no file for the selected architecture (for example the first build) | No check |
+| A type with no source path, or a use of a type that no snapshot has | Not placed, and the use is not checked (`IgnoresUnknown`): the compile reads no DLL |
 
 The analyzer finds `.umpireconfig` with a search up from the source folders of the compile. It needs no MSBuild property, so it works in Unity too. The MSBuild values `TargetFrameworks` and `MSBuildProjectFullPath` are optional extras: the first gives the TFM suffix, the second gives `projectFile`.
 
@@ -147,7 +157,7 @@ The model gets the type facts of a project from one of two sources. `tests/Engin
 | Source | Made by | Used for |
 |---|---|---|
 | Compile facts | The analyzer entry, at the end of each compile | Each project of a build |
-| DLL facts | `DllSource` of the Facts plugin, in ExportModel | A DLL of a reference folder, and an `External` DLL with no library file |
+| DLL facts | `DllSource` of the Facts plugin, in ExportModel | Each `External` DLL that is not a project of the block |
 
 The findings of the model rules, the diagnostics of the analyzer and the severities are the same on the two sources. The texts are the same. These facts differ:
 

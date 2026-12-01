@@ -71,7 +71,13 @@ dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
 - The engine runs on the .NET 8 of the Unity Editor. The release archive holds it in `engine/net8.0/`.
 - Keep `State/` in git.
 
-<!-- TODO step 4: confirm that jobs build works with only --bin and --block (no --project) and finds the definition DLL in Library/ScriptAssemblies. -->
+| Topic | Rule |
+|---|---|
+| `--project` | Optional. With no `--project`, the block search starts at `--block` |
+| Projects of the block | From `State/Snapshots/`. With snapshots, the IDE `.csproj` files give no `UMP030305` or `UMP030306` |
+| `Definition/` with an asmdef | Valid if a snapshot has its root in `Definition/`: no `UMP030308` |
+| Definition DLL | In `Library/ScriptAssemblies`, so `--bin` has it. No `umpire-definitions/` copy |
+| Unity packages | No snapshot: `Library/` and `Packages/` are ignored folders |
 
 ## Build output
 
