@@ -9,12 +9,13 @@ public sealed class ChangesTests {
     static readonly string Notes = Repo.Path("tests", "Fixtures", "Notes");
     static readonly string TwoApps = Repo.Path("tests", "Fixtures", "TwoApps");
     static readonly string Bin = AppContext.BaseDirectory;
-    static readonly string State = RunEngineTests.StateOf(Bin);
+    static readonly string NotesStamp = RunEngineTests.RunStamp(Notes, Bin);
+    static readonly string State = RunEngineTests.RunStamp(TwoApps, Bin);
 
     [TearDown]
     public void Delete() {
-        if (Directory.Exists(State)) {
-            StampFile.Delete(State);
+        foreach (var stamp in new[] { NotesStamp, State }.Where(File.Exists)) {
+            StampFile.Delete(stamp);
         }
     }
 
@@ -23,7 +24,7 @@ public sealed class ChangesTests {
         var result = await RunEngineTests.Run(project: Notes);
 
         Assert.That(result.ExitCode, Is.Zero, string.Join("\n", result.Lines));
-        Assert.That(StampFile.Read(State), Is.Not.Null.And.Not.Empty);
+        Assert.That(StampFile.Read(NotesStamp), Is.Not.Null.And.Not.Empty);
     }
 
     [Test]

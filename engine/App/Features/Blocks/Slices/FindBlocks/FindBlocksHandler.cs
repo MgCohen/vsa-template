@@ -53,10 +53,14 @@ sealed class FindBlocksHandler(RunOptions options, IFactSource<BinQuery, BinFact
             return found;
         }
         var folder = found.Blocks.Current.Folder;
-        var projects = BlockProjects.In(folder, found.Blocks.InnerFolders);
-        var checks = ProjectCheck.Findings(folder, projects, BlockProjects.HasConfigFile(folder));
+        // A block with snapshots in State/ takes its projects from the snapshots: the .csproj files can be IDE files (Unity).
+        var snapshots = StateSnapshots.Of(folder);
+        IReadOnlyList<Finding> checks = snapshots.HasAny
+            ? []
+            : ProjectCheck.Findings(folder, BlockProjects.In(folder, found.Blocks.InnerFolders), BlockProjects.HasConfigFile(folder));
         Finding[] definition = IsApp(found.Blocks.Current)
             && DefinitionFolder.Of(folder, options.IgnoredFolders) is { HasSource: true, HasProject: false }
+            && !snapshots.CoversDefinition(folder)
             ? [ProjectCheck.NoDefinitionProject(folder)]
             : [];
         return found with { Findings = [.. found.Findings, .. checks, .. definition] };

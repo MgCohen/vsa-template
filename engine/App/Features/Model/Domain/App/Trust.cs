@@ -30,8 +30,8 @@ public sealed class Trust {
     public bool IsAllSure => isAllSure.Value;
 
     public string? BlockProblem => IsBlockCurrent ? null
-        : !isDefinitionOfBlock ? "definition.json and block.json are not from one run"
-        : app.Settings.DefinitionSources.Count == 0 ? "block.json has no mark of the definition"
+        : !isDefinitionOfBlock ? "the definition and the block settings are not from one run"
+        : app.Settings.DefinitionSources.Count == 0 ? "the architecture file has no sources"
         : $"these files changed: {string.Join(", ", OldInputs.Select(mark => mark.Path))}";
 
     public bool IsSure(string project) => projects.IsSure(project);

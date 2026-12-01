@@ -5,7 +5,7 @@ using Operations.Domain.Shared;
 using Umpire.Config;
 
 sealed class CodeRun {
-    const string ArchitectureKey = "umpire.architecture";
+    const string ArchitectureKey = RootConfig.ArchitectureKey;
 
     readonly IReadOnlyList<RunningRule> rules;
 

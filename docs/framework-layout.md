@@ -82,7 +82,7 @@ This table is a guideline. **Not enforced in 0.1.0.**
 ```
 engine CheckModel operation (engine/App/Features/Model)
 ├─ snapshots of the compile                       analyzer entry: ProjectFacts
-├─ facts of a DLL with no snapshot                Facts plugin: DllSource (MetadataLoadContext)
+├─ facts of an External DLL                      Facts plugin: DllSource (MetadataLoadContext)
 └─ model rules on the app model                   Model domain: Rules/
 
 ArchitectureTest<T> (a test of a definition, packs/Vsa/Tests/Unit)

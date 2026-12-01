@@ -9,7 +9,7 @@ using Umpire.Vsa.Handlers.Commands;
 sealed class WriteStampHandler(RunOptions options) : CommandHandler<WriteStampCommand, StampResult> {
     public override Task<Result<StampResult>> HandleAsync(IEnvelope<WriteStampCommand> envelope) {
         var command = envelope.Message;
-        var file = StampFile.Write(options.StampFolder(command.Bin), command.Hash);
+        var file = StampFile.Write(options.RunStamp(command.Bin), command.Hash);
         return Task.FromResult<Result<StampResult>>(new StampResult(file));
     }
 }

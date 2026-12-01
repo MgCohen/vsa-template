@@ -1,9 +1,11 @@
 namespace Facts.Domain.Shared.Compile;
 
-public sealed record ModelSettings(string? ProjectFolder, string? State, string? Mode, IReadOnlyList<string> SourceFolders, bool Saves) {
-    public string? Snapshot { get; init; }
-
+public sealed record ModelSettings(string? ProjectFolder, string? Mode, IReadOnlyList<string> SourceFolders, bool Saves) {
     public string? Target { get; init; }
+
+    public string? TargetFrameworks { get; init; }
+
+    public string? ProjectFile { get; init; }
 
     public string? Library { get; init; }
 
