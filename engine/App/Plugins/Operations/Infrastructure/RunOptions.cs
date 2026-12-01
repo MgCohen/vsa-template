@@ -1,13 +1,14 @@
 namespace Operations.Infrastructure;
 
 using Operations.Domain.Shared;
+using Umpire.CheckModel;
+using Umpire.Config;
 
 public sealed class RunOptions {
-    const string BinFolder = "bin";
-    const string ObjFolder = "obj";
     const string ArtifactsFolder = "artifacts~";
-    const string UmpireFolder = "umpire";
-    const string CheckFolder = "check";
+    const string ChecksFolder = "umpire-checks";
+    const string RunStampName = ".umpire-check";
+    const string StampExtension = ".stamp";
 
     public bool FailFast { get; set; }
 
@@ -31,30 +32,23 @@ public sealed class RunOptions {
         ConfiguredState = settings.State;
     }
 
+    // --state names the State/ folder. Else umpire.state.path of the root config (default State). Null with neither.
     public void Use(string state, string bin) {
-        var own = OwnFolderOf(bin);
-        State = state.Length > 0 ? Path.GetFullPath(state) : ConfiguredState ?? (own is null ? null : Path.Combine(own, CheckFolder));
+        State = state.Length > 0 ? Path.GetFullPath(state) : ConfiguredState;
     }
 
-    public static string? OwnFolderOf(string bin) {
-        if (bin.Length == 0) {
-            return null;
-        }
-        var parts = Path.GetFullPath(bin).TrimEnd('/', '\\').Split('/', '\\');
-        var last = Array.FindLastIndex(parts, part => string.Equals(part, BinFolder, StringComparison.OrdinalIgnoreCase));
-        if (last < 0) {
-            return null;
-        }
-        parts[last] = ObjFolder;
-        return Path.Combine(string.Join(Path.DirectorySeparatorChar.ToString(), parts), UmpireFolder);
-    }
+    // A used block shares the State/ folder of the job.
+    public string StateOf(string block) => State ?? RootConfig.StateFolderOf(block, null) ?? "";
 
-    // A used block shares the state folder of the job: the folder used/ is gone. Step 4 moves this state to State/.
-    public string StateOf(string block) =>
-        State ?? Path.Combine(Path.GetFullPath(block), ArtifactsFolder, UmpireFolder);
+    // The run stamp: State/Stamps/run-<hash of the bin folder>.stamp. With no State/ folder, .umpire-check in the bin.
+    public string RunStamp(string bin) => State is null
+        ? Path.Combine(bin, RunStampName)
+        : Path.Combine(new StateLayout(State).Stamps, "run-" + FileHash.OfText(Path.GetFullPath(bin)).Substring(0, 16) + StampExtension);
 
-    public string StampFolder(string bin) => State ?? bin;
-
+    // The block stamps: State/Stamps/. With no State/ folder, artifacts~/umpire-checks of the block.
+    public string BlockStamps(string block) => State is null
+        ? Path.Combine(block, ArtifactsFolder, ChecksFolder)
+        : new StateLayout(State).Stamps;
     public string Inputs(ReportMode? mode, string skip, string block) =>
         $"{mode}|{skip}|{block}|{string.Join(";", References)}|{SourceRoot}"
         + $"|{string.Join(";", IgnoredFolders)}|{ProjectChecks}";

@@ -24,6 +24,13 @@ static class KernelArchitectureReader {
         return null;
     }
 
+    // The kernel chain of the app class, most derived first: selection (b) matches it to the kernel field of the
+    // architecture files in State/Architectures/ (U-2, P-3).
+    public static IReadOnlyList<string> Kernels(Compilation compilation) =>
+        compilation.GetTypeByMetadataName(AppEntryType) is { } entry && AppKernel(compilation, entry) is { } kernel
+            ? [.. KernelChain(kernel).Select(type => Symbols.NameOf(type).FullName)]
+            : [];
+
     static INamedTypeSymbol? AppKernel(Compilation compilation, INamedTypeSymbol entry) =>
         Symbols.TypesOf(compilation.Assembly.GlobalNamespace)
             .Where(type => type.TypeKind == TypeKind.Class && !type.IsAbstract)

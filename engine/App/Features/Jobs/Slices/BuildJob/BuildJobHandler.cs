@@ -33,7 +33,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             return;
         }
         var before = log.Findings.Count;
-        var used = await Block(job, new FindBlocksCommand(job.Project, job.Bin, job.Block), ct);
+        var used = await Block(job, new FindBlocksCommand(job.Project.Length > 0 ? job.Project : job.Folder, job.Bin, job.Block), ct);
         foreach (var folder in used) {
             await Block(job, new FindBlocksCommand(folder, job.Bin, "", IsUsed: true), ct);
         }
@@ -75,7 +75,9 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();
         if (export.IsSuccess) {
-            await bus.Publish(new CheckModelCommand(tree.Current.Folder, export.Value.State, job.Mode), ct);
+            await bus.Publish(new CheckModelCommand(
+                tree.Current.Folder, export.Value.State, job.Mode, app.Value.Projects, tree.InnerFolders, export.Value.Architecture,
+                export.Value.Libraries), ct);
         } else {
             log.Skip<CheckModelCommand, CheckModelResult>();
         }

@@ -41,6 +41,8 @@ public sealed class ProjectFacts : IModelFacts {
 
     public string? KernelArchitecture => KernelArchitectureReader.Read(compilation);
 
+    public IReadOnlyList<string> Kernels => KernelArchitectureReader.Kernels(compilation);
+
     public IReadOnlyDictionary<TypeName, IReadOnlyList<TypeName>> ExternalBasesOf(Snapshot full) => ExternalBaseReader.Read(compilation, full);
 
     public static Location LocationOf(Compilation compilation, string? file, int lineNumber, int column) {

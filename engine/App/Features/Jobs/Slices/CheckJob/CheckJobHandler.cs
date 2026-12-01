@@ -23,8 +23,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             options.Apply(CheckSettings.Of(
                 given.Folder, given.References, given.SourceRoot, given.IgnoredFolders, given.ProjectChecks));
             options.Use(given.State, given.Bin);
-            var state = given.State.Length > 0 || options.State is null ? given.State : options.StateOf(given.Folder);
-            var model = await bus.Publish(new CheckModelCommand(given.Folder, state, given.Mode), envelope.Cancellation);
+            var model = await bus.Publish(new CheckModelCommand(given.Folder, options.State ?? "", given.Mode), envelope.Cancellation);
             return new CheckJobReport(model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder), [.. log.Findings]);
         }
         var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
@@ -47,7 +46,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             return;
         }
         var before = log.Findings.Count;
-        var used = await Block(job, new FindBlocksCommand(job.Project, job.Bin, job.Block), ct);
+        var used = await Block(job, new FindBlocksCommand(job.Project.Length > 0 ? job.Project : job.Folder, job.Bin, job.Block), ct);
         foreach (var folder in used) {
             await Block(job, new FindBlocksCommand(folder, job.Bin, "", IsUsed: true), ct);
         }
@@ -89,7 +88,9 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();
         if (export.IsSuccess) {
-            await bus.Publish(new CheckModelCommand(tree.Current.Folder, export.Value.State, job.Mode), ct);
+            await bus.Publish(new CheckModelCommand(
+                tree.Current.Folder, export.Value.State, job.Mode, app.Value.Projects, tree.InnerFolders, export.Value.Architecture,
+                export.Value.Libraries), ct);
         } else {
             log.Skip<CheckModelCommand, CheckModelResult>();
         }

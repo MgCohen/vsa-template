@@ -4,7 +4,6 @@ using Facts.Domain.Shared;
 using Facts.Domain.Shared.Dll;
 using Facts.Infrastructure;
 using Model.Infrastructure;
-using LoadApp.Domain.Shared;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Architecture;
@@ -16,46 +15,64 @@ using Umpire.Vsa.Handlers.Commands;
 using Data = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
-sealed class ExportModelHandler(
-    RunOptions options, IFactSource<DllQuery, IReadOnlyList<DllFacts>> dlls, ExportedModels exported)
+// The one writer of State/Architectures/: the definition that LoadApp loaded, with the source files of the definition. The
+// sources are the files of the snapshot of the definition project (the snapshot with its files in <block>/Definition/), else
+// the source files of the definition types in the PDB of the bin DLLs.
+sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadOnlyList<DllFacts>> dlls)
     : CommandHandler<ExportModelCommand, ExportModelResult> {
-    const string LibraryFolder = "libraries";
-
     public override Task<Result<ExportModelResult>> HandleAsync(IEnvelope<ExportModelCommand> envelope) =>
         Task.FromResult<Result<ExportModelResult>>(Export(envelope.Message));
 
     ExportModelResult Export(ExportModelCommand command) {
         var app = command.App;
         var block = app.Blocks.Current.Folder;
-        var state = StateFolder.At(command.State);
-        var projects = new HashSet<string>(app.Projects, StringComparer.OrdinalIgnoreCase);
-        var resolved = new ResolvedArchitecture(app.Architecture);
         var config = UmpireConfig.Find(block);
-        var problems = new List<Finding>();
-        var libraries = Libraries(command, projects, block, problems);
-        libraries.AddRange(FromDlls(command, projects, resolved, state, problems));
-        var sources = BinIndex.Sources(command.Bin.Dlls).ToDictionary(s => s.Key, s => s.Value.File);
-        var input = new BlockInput(block, app.Projects) {
-            Libraries = [.. libraries.Select(library => library.Project)],
-            InnerBlocks = app.Blocks.InnerFolders,
-            IgnoredFolders = options.IgnoredFolders,
-            FolderAliases = [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new Data.FolderAlias(alias.Folder, alias.As))],
-            DefinitionSources = DefinitionSources.Of(resolved, block, sources),
-            InputFiles = [.. config.FilePath is { } file ? new[] { file } : [], .. SourceFiles.ProjectFiles(block)],
-            Config = config.Values(),
+        var aliases = FolderAliasConfig.Of(config, block);
+        var settings = BlockSettings.Of(block) with {
+            Mode = command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn,
+            Severities = StateModel.Severities(config.Values()),
         };
-        var mode = command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn;
-        var definition = DefinitionExport.Of(resolved);
-        var settings = BlockExport.Of(state, input) with { Mode = mode, DefinitionHash = FileHash.OfText(definition.Write()) };
-        if (RootConfig.Find(block) is { } root) {
-            ArchitectureFile.Write(app.Architecture, DefinitionSources.FilesOf(resolved, sources), root.StateFolder);
+        var state = StateFiles.Of(block, command.State);
+        if (state is not null) {
+            ArchitectureFile.Write(app.Architecture, SourcesOf(state, block, command), state.Folder);
         }
-        foreach (var library in libraries) {
-            state.SaveLibrary(library);
-        }
-        exported.Add(state.Folder, definition, settings);
+        var problems = new List<Finding>();
+        var libraries = ExternalDlls(command, new ResolvedArchitecture(app.Architecture), problems);
         return new ExportModelResult(
-            [.. Setup(options.References, settings, FolderAliasConfig.Of(config, block).BadKeys), .. problems], state.Folder);
+            [.. Setup(options.References, settings, aliases.BadKeys), .. problems], state?.Folder ?? "", app.Architecture.GetType().FullName!) {
+            Libraries = libraries,
+        };
+    }
+
+    // The facts of the DLLs that an External of the definition names, with the source paths of their PDB (S4-7): the
+    // externals of the snapshots have no source path, so a kernel body of an Umpire DLL does not bind without them.
+    List<Data.Snapshot> ExternalDlls(ExportModelCommand command, ResolvedArchitecture resolved, List<Finding> problems) {
+        var block = command.App.Blocks.Current.Folder;
+        var projects = new HashSet<string>(command.App.Projects, StringComparer.OrdinalIgnoreCase);
+        var externals = resolved.Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
+        var bin = command.Bin.Dlls.ToDictionary(dll => dll.Path, StringComparer.OrdinalIgnoreCase);
+        var named = command.App.Dlls.Where(bin.ContainsKey).Where(dll => !projects.Contains(bin[dll].Name)
+            && externals.Any(e => bin[dll].Name == e || bin[dll].Name.StartsWith(e + ".", StringComparison.Ordinal))).ToList();
+        if (named.Count == 0) {
+            return [];
+        }
+        var read = dlls.Read(new DllQuery(named, [.. command.Bin.Dlls.Select(d => d.Path)], options.SourceRoot))
+            .ToDictionary(facts => facts.Path, StringComparer.OrdinalIgnoreCase);
+        foreach (var dll in named.Where(dll => !read.ContainsKey(dll))) {
+            problems.Add(new Finding(DataCodes.NoSnapshot, FindingSeverity.Warning,
+                $"The check has no facts of the types of {bin[dll].Name}: the DLL {dll} or its PDB cannot be read. A use of these types is "
+                + "not checked. Build the project again, for example with dotnet build --no-incremental."));
+        }
+        return [.. named.Where(read.ContainsKey)
+            .Select(dll => LibraryExport.Of(DllSnapshots.Of([read[dll]], block)[0], DiskFiles.Mark(block, dll)))];
+    }
+
+    static IReadOnlyList<string> SourcesOf(StateFiles state, string block, ExportModelCommand command) {
+        if (state.DefinitionOf(block) is { } definition) {
+            return [.. definition.Snapshot.Files.Where(file => !file.IsGenerated).Select(definition.Loaded.FileOf)];
+        }
+        var sources = BinIndex.Sources(command.Bin.Dlls).ToDictionary(s => s.Key, s => s.Value.File);
+        return DefinitionSources.FilesOf(new ResolvedArchitecture(command.App.Architecture), sources);
     }
 
     internal static IEnumerable<Finding> Setup(IReadOnlyList<string> references, BlockSettings settings, IReadOnlyList<string> badAliases) {
@@ -78,57 +95,4 @@ sealed class ExportModelHandler(
         Data.Severity.Warning => FindingSeverity.Warning,
         _ => FindingSeverity.Info,
     };
-
-    static string? Shipped(string assembly) {
-        var folder = Path.GetDirectoryName(typeof(ExportModelHandler).Assembly.Location);
-        var file = folder is null ? null : Path.Combine(folder, LibraryFolder, assembly + ".json");
-        return file is not null && File.Exists(file) ? file : null;
-    }
-
-    static List<Data.Snapshot> Libraries(ExportModelCommand command, HashSet<string> projects, string block, List<Finding> problems) {
-        var libraries = new List<Data.Snapshot>();
-        foreach (var dll in command.App.Dlls) {
-            var name = Path.GetFileNameWithoutExtension(dll);
-            if (projects.Contains(name)) {
-                continue;
-            }
-            try {
-                if (Shipped(name) is { } shipped) {
-                    libraries.Add(SnapshotText.Read(File.ReadAllText(shipped)) with { Source = DiskFiles.Mark(block, dll) });
-                }
-            } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
-                problems.Add(NoFacts(name, e.Message));
-            }
-        }
-        return libraries;
-    }
-
-    List<Data.Snapshot> FromDlls(
-        ExportModelCommand command, HashSet<string> projects, ResolvedArchitecture resolved, StateFolder state, List<Finding> problems) {
-        var block = command.App.Blocks.Current.Folder;
-        var externals = resolved.Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
-        var bin = command.Bin.Dlls.ToDictionary(dll => dll.Path, StringComparer.OrdinalIgnoreCase);
-        var unread = command.App.Dlls.Where(bin.ContainsKey).ToList();
-        var own = unread.Where(dll => projects.Contains(bin[dll].Name)).ToList();
-        var named = unread.Where(dll => !projects.Contains(bin[dll].Name) && Shipped(bin[dll].Name) is null
-            && externals.Any(e => bin[dll].Name == e || bin[dll].Name.StartsWith(e + ".", StringComparison.Ordinal))).ToList();
-        var read = dlls.Read(new DllQuery([.. own, .. named], [.. command.Bin.Dlls.Select(d => d.Path)], options.SourceRoot))
-            .ToDictionary(facts => facts.Path, StringComparer.OrdinalIgnoreCase);
-        foreach (var dll in own) {
-            if (File.Exists(state.SnapshotFile(bin[dll].Name))) {
-                File.Delete(state.SnapshotFile(bin[dll].Name));
-            }
-            if (!read.ContainsKey(dll)) {
-                problems.Add(NoFacts(bin[dll].Name, $"the DLL {dll} or its PDB cannot be read"));
-            }
-        }
-        foreach (var snapshot in DllSnapshots.Of([.. own.Where(read.ContainsKey).Select(dll => read[dll])], block)) {
-            state.Save(snapshot);
-        }
-        return [.. named.Where(read.ContainsKey).Select(dll => LibraryExport.Of(DllSnapshots.Of([read[dll]], block)[0], DiskFiles.Mark(block, dll)))];
-    }
-
-    static Finding NoFacts(string assembly, string reason) => new(DataCodes.NoSnapshot, FindingSeverity.Warning,
-        $"The check has no facts of the types of {assembly}: {reason}. A use of these types is not checked. "
-        + "Build the project again, for example with dotnet build --no-incremental.");
 }
