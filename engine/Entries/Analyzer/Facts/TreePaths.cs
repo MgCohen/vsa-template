@@ -28,6 +28,11 @@ static class TreePaths {
         return File.Exists(full) ? full : null;
     }
 
+    // A source file that exists on disk. A tree of a source generator has a rooted path in the -out folder of the compiler
+    // (Unity: Library/Bee/artifacts/...) and no file, so it is not a source folder of the project.
+    public static string? OnDisk(string path, string baseFolder) =>
+        Source(path, baseFolder) is { } full && File.Exists(full) ? full : null;
+
     static string? ResolverBase(Compilation compilation) =>
         compilation.Options.SourceReferenceResolver is SourceFileResolver { BaseDirectory: { Length: > 0 } folder } ? folder : null;
 

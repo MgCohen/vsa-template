@@ -119,6 +119,7 @@ The package build runs the compile job on the source of each shipped Umpire DLL 
 | `UMP030804` | The snapshot is not saved |
 | `UMP030805` | The check is not complete |
 | `UMP030806` | Two projects have the same assembly name, so the snapshot is not saved (an error) |
+| `UMP030807` | The compile saves no snapshot by design: the compilation does not use Umpire, or all its source folders are in ignored folders (an info) |
 
 The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors` (`tools/bundle/Umpire/build/Umpire.Codes.props`), so `TreatWarningsAsErrors` makes no error of a warning.
 

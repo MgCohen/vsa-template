@@ -15,7 +15,7 @@ public sealed record SnapshotTarget(
         }
         var nearest = UmpireConfig.In(folder);
         var model = project.Model;
-        if (!SnapshotScope.UsesUmpire(project) || SnapshotScope.Any(SnapshotScope.IgnoredFolders(folder), model.SourceFolders)) {
+        if (SnapshotScope.SkipReason(project, folder) is not null) {
             return null;
         }
         return new SnapshotTarget(
@@ -47,9 +47,10 @@ public sealed record SnapshotTarget(
     static string Relative(string root, string path) => RelativePath.Of(root, path).Replace('\\', '/');
 }
 
-// P-6: the analyzer writes a snapshot only for a compilation that is or references an Umpire assembly, and only if no source
-// folder is in an ignored folder of the block (umpire.check.ignored_folders, and Library/ and Packages/ of Unity). The
-// notCompiled list of a snapshot also leaves out the files in the ignored folders.
+// P-6: the analyzer writes a snapshot only for a compilation that is or references an Umpire assembly, and only if a source
+// folder is outside the ignored folders of the block (umpire.check.ignored_folders, and Library/ and Packages/ of Unity): a
+// compilation with all its sources there is a package. Unity adds generated files under Library/ to each compilation, so one
+// ignored folder does not skip it. The notCompiled list of a snapshot also leaves out the files in the ignored folders.
 public static class SnapshotScope {
     const string UmpireAssembly = "Umpire";
     const string IgnoredFoldersKey = "umpire.check.ignored_folders";
@@ -57,6 +58,18 @@ public static class SnapshotScope {
     static readonly char[] Separators = [',', ';'];
 
     public static bool UsesUmpire(CompileProject project) => IsUmpire(project.Name) || project.References.Any(IsUmpire);
+
+    // Null if the compile saves the snapshot of the project, else the reason (UMP030807).
+    public static string? SkipReason(CompileProject project, string block) {
+        if (!UsesUmpire(project)) {
+            return $"{project.Name} is not an Umpire compilation: it is not and does not reference an Umpire assembly";
+        }
+        var ignored = IgnoredFolders(block);
+        var folders = project.Model.SourceFolders;
+        return folders.Count > 0 && folders.All(folder => IsIgnored(ignored, folder))
+            ? $"all source folders of {project.Name} are in the ignored folders ({string.Join(", ", ignored.Where(i => Any([i], folders)))})"
+            : null;
+    }
 
     // The full paths of the ignored folders of a block, relative to the block folder.
     public static IReadOnlyList<string> IgnoredFolders(string block) {
