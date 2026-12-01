@@ -13,11 +13,13 @@ sealed class SourcePlaces {
 
     readonly string block;
     readonly string? projectFolder;
+    readonly string baseFolder;
     readonly ConcurrentDictionary<SyntaxTree, string> files = new();
 
-    public SourcePlaces(string block, string? projectFolder) {
+    public SourcePlaces(string block, string? projectFolder, string baseFolder) {
         this.block = block;
         this.projectFolder = projectFolder;
+        this.baseFolder = baseFolder;
     }
 
     public string FileOf(SyntaxTree tree) => files.GetOrAdd(tree, Find);
@@ -39,8 +41,9 @@ sealed class SourcePlaces {
     bool SameFile(string path, SyntaxTree? tree) =>
         tree is not null && path.Length > 0 && string.Equals(Full(path, tree), FileOf(tree), StringComparison.OrdinalIgnoreCase);
 
-    static string Full(string path, SyntaxTree tree) =>
-        Path.IsPathRooted(path) ? Path.GetFullPath(path) : Path.GetFullPath(Path.Combine(Path.GetDirectoryName(tree.FilePath) ?? "", path));
+    string Full(string path, SyntaxTree tree) => Path.IsPathRooted(path)
+        ? Path.GetFullPath(path)
+        : Path.GetFullPath(Path.Combine(baseFolder, Path.GetDirectoryName(tree.FilePath) ?? "", path));
 
     string Find(SyntaxTree tree) {
         var path = tree.FilePath;
@@ -48,14 +51,14 @@ sealed class SourcePlaces {
             return "";
         }
         if (!IsOutput(path)) {
-            return TreePaths.Source(path)!;
+            return TreePaths.Source(path, baseFolder)!;
         }
         return Checksum(tree) ?? (projectFolder is not null && HintOf(path) is { Length: > 0 } hint
             ? Path.GetFullPath(Path.Combine(projectFolder, hint))
             : "");
     }
 
-    bool IsOutput(string path) => TreePaths.Source(path) is not { } full || BlockPath.IsInOutput(BlockPath.Of(block, full));
+    bool IsOutput(string path) => TreePaths.Source(path, baseFolder) is not { } full || BlockPath.IsInOutput(BlockPath.Of(block, full));
 
     string HintOf(string path) {
         var normal = "/" + (Path.IsPathRooted(path) ? BlockPath.Of(block, path) : path.Replace('\\', '/'));

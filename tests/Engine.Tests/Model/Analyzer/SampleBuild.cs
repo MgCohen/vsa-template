@@ -73,7 +73,7 @@ sealed class SampleBuild : IDisposable {
 
     public bool ReferencesUmpire { get; set; } = true;
 
-    // Unity: the trees have paths relative to the block, the working folder of the compiler.
+    // Unity: the trees have paths relative to the block, and the source resolver has the block as its base folder.
     public bool RelativePaths { get; set; }
 
     IEnumerable<MetadataReference> UmpireReference() => ReferencesUmpire ? [umpire] : [];
@@ -86,7 +86,8 @@ sealed class SampleBuild : IDisposable {
                 path: RelativePaths ? Path.GetRelativePath(Block, file) : file);
         }),
         [.. runtime, .. UmpireReference(), .. references.Select(r => r.ToMetadataReference())],
-        new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
+        new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable,
+            sourceReferenceResolver: RelativePaths ? new SourceFileResolver([], Block) : null));
 
     public IReadOnlyList<Diagnostic> Analyze(Compilation compilation) {
         var options = new AnalyzerOptions([.. AdditionalFiles], new SampleOptions(Options));
