@@ -93,7 +93,7 @@ public sealed class ModelRun {
         }
         try {
             var facts = unloaded!.Read(new ModelQuery(project, folder));
-            if (NotCompiled(facts, folder) is not { } notCompiled) {
+            if (NotCompiled(facts, folder, SnapshotScope.IgnoredFolders(target?.BlockFolder ?? folder)) is not { } notCompiled) {
                 return [Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: a folder of the project cannot be read.")];
             }
             var full = Full(facts, folder, notCompiled);
@@ -167,12 +167,12 @@ public sealed class ModelRun {
             Current = facts.Current,
             IgnoresUnknown = true,
         });
-        return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block) : []);
+        return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block, SnapshotScope.IgnoredFolders(block)) : []);
     }
-    static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block) {
+    static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IReadOnlyList<string> ignored) {
         try {
             var compiled = new HashSet<string>(facts.Current.Snapshot.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
-            return facts.Folder is not { } folder ? [] : [.. SourceFiles.In(folder).Select(f => BlockPath.Of(block, f))
+            return facts.Folder is not { } folder ? [] : [.. SourceFiles.In(folder).Where(f => !SnapshotScope.IsIgnored(ignored, f)).Select(f => BlockPath.Of(block, f))
                 .Where(f => !compiled.Contains(f)).OrderBy(f => f, StringComparer.Ordinal)];
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return null;

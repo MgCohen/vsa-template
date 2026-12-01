@@ -93,6 +93,28 @@ public sealed class SnapshotSaveTests {
         });
     }
 
+    [Test]
+    public void A_compile_with_no_Umpire_reference_or_with_a_source_in_an_ignored_folder_saves_no_snapshot() {
+        using var build = new SampleBuild();
+        build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
+        build.Write("Library/PackageCache/Kit.cs", "namespace Kit;\npublic class Tool;\n");
+        build.Write("Tools/Clock.cs", "namespace Tools;\npublic class Clock;\n");
+        build.Config("umpire.architecture = \"Sample.Layers\"\numpire.check.ignored_folders = \"Tools\"\n");
+
+        build.Analyze(build.Compile("Kit", "Library/PackageCache/Kit.cs"));
+        build.Analyze(build.Compile("Clock", "Tools/Clock.cs"));
+        build.ReferencesUmpire = false;
+        build.Analyze(build.Compile("Plain", "Ui/Screen.cs"));
+        build.ReferencesUmpire = true;
+        build.Options["build_property.ProjectDir"] = build.Block;
+        build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
+
+        Assert.Multiple(() => {
+            Assert.That(build.SnapshotFiles.Select(Path.GetFileName), Is.EqualTo(new[] { "Sample.snapshot.json" }));
+            Assert.That(build.Saved().NotCompiled, Is.Empty);
+        });
+    }
+
     static string SnapshotFile(SampleBuild build, string name) => Path.Combine(build.Block, "State", "Snapshots", name);
 
     static Snapshot Saved(SampleBuild build, string name) =>
