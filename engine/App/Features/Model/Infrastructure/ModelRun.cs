@@ -142,14 +142,14 @@ public sealed class ModelRun {
 
     static string RootOf(SnapshotTarget place) => RootConfig.Find(place.BlockFolder)?.Folder ?? place.BlockFolder;
 
-    // The type checks of the compile: the definition and the other snapshots come from State/. Only the root project of a block
-    // (its project file is in the block folder) is checked: State/ does not tell which other project is in an inner block. The
+    // The type checks of the compile: the definition and the other snapshots come from State/. A project with a project file
+    // outside the block folder is not checked (no project file, for example Unity: checked): State/ does not tell which other project is in an inner block. The
     // compile reads no DLL, so it does not check a use of an external type with no source path (IgnoresUnknown). A block with
     // no architecture file yet (the first build) is not checked: the compile only saves the snapshot.
     static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, SnapshotTarget target) {
         var block = target.BlockFolder;
-        if (target.ProjectFile is not { } file
-            || !string.Equals(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), BlockPath.Full(block), StringComparison.OrdinalIgnoreCase)) {
+        if (target.ProjectFile is { } file
+            && !string.Equals(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), BlockPath.Full(block), StringComparison.OrdinalIgnoreCase)) {
             return null;
         }
         var state = StateFiles.At(target.StateFolder, RootOf(target));
