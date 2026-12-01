@@ -8,7 +8,6 @@ using UmpireEngine;
 
 namespace Engine.Tests;
 
-[NonParallelizable]
 public sealed class JobTests {
     static readonly string Notes = Repo.Path("tests", "Fixtures", "Notes");
     string root = "";
