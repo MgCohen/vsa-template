@@ -161,6 +161,8 @@ public sealed class ReferenceTrustTests {
         var place = Samples.Part(Samples.Concept("Pack"), "Packs") with { IsGroup = true, IsBlockPlace = true };
         build.Save(Samples.Layers with { Parts = [.. Samples.Layers.Parts, place] });
         Directory.CreateDirectory(Path.Combine(build.Block, "Packs", "New"));
+        build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
+        build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
         build.Write("Packs/New/.umpireconfig", "");
 
