@@ -26,7 +26,7 @@ public sealed class DefinitionFolderTests {
     [TestCase("App/Packs/X/Definition/Tests/XTests.cs")]
     [TestCase("App/Tests/Definition/Stub.cs")]
     [TestCase("node_modules/a/Definition/Copy.cs")]
-    [TestCase("artifacts~/Definition/Copy.cs")]
+    [TestCase("artifacts/Definition/Copy.cs")]
     [TestCase("Draft/Definition/Draft.cs")]
     public void Another_folder_is_not_found(string file) {
         Write(file);

@@ -40,13 +40,13 @@ public sealed class OneLineBuildTests {
     [TestCase("obj/OneLine")]
     [TestCase("obj/OneLine.Tests")]
     public void Each_project_writes_to_the_artifacts_folder_of_the_block(string folder) =>
-        Assert.That(Directory.Exists(Path.Combine(workspace.Src, "artifacts~", folder)), Is.True, build.Output);
+        Assert.That(Directory.Exists(Path.Combine(workspace.Src, "artifacts", folder)), Is.True, build.Output);
 
     [TestCase("bin")]
     [TestCase("obj")]
     [TestCase("App/Tests/bin")]
     [TestCase("App/Tests/obj")]
-    [TestCase("App/Tests/artifacts~")]
+    [TestCase("App/Tests/artifacts")]
     public void No_output_folder_is_next_to_the_code(string folder) =>
         Assert.That(Directory.Exists(Path.Combine(workspace.Src, folder)), Is.False);
 
@@ -155,7 +155,7 @@ public sealed class OneLineBuildTests {
 
     [Test]
     public void The_umpireconfig_file_is_in_the_output_folder() =>
-        Assert.That(File.Exists(Path.Combine(workspace.Src, "artifacts~", "bin", "OneLine", "debug", ".umpireconfig")),
+        Assert.That(File.Exists(Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug", ".umpireconfig")),
             Is.True, first.Output);
 
     [Test]
@@ -223,7 +223,7 @@ public sealed class OneLineBuildTests {
 
     [Test]
     public void The_root_project_gets_the_engine_package_only_for_its_build() {
-        var deps = File.ReadAllText(Path.Combine(workspace.Src, "artifacts~", "bin", "OneLine", "debug", "OneLine.deps.json"));
+        var deps = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug", "OneLine.deps.json"));
         var references = Evaluate("OneLine.csproj", "-getItem:PackageReference");
         Assert.That(references.Output, Does.Contain("\"Umpire.Engine\""), references.Output);
         Assert.That(deps, Does.Not.Contain("umpire-engine"), deps);
@@ -231,7 +231,7 @@ public sealed class OneLineBuildTests {
 
     [Test]
     public void The_web_package_brings_the_core_and_the_VSA_bundles() {
-        var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts~", "obj", "OneLine", "project.assets.json"));
+        var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "obj", "OneLine", "project.assets.json"));
         Assert.That(assets, Does.Contain("\"Umpire/").And.Contain("\"Umpire.Vsa/").And.Contain("\"Umpire.Web/")
             .And.Not.Contain("\"Umpire.Vsa.Definition/"));
     }
@@ -253,7 +253,7 @@ public sealed class OneLineBuildTests {
         try {
             workspace.Dotnet("restore", "App/Core/Core.csproj", "-nodeReuse:false").EnsureSuccess();
             var definitions = Evaluate("App/Core/Core.csproj", "-getItem:_UmpirePackDefinition");
-            var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts~", "obj", "Core", "project.assets.json"));
+            var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "obj", "Core", "project.assets.json"));
 
             Assert.That(definitions.Output, Does.Not.Contain("Umpire.Vsa"), definitions.Output);
             Assert.That(assets, Does.Contain("\"Umpire/").And.Not.Contain("\"Umpire.Vsa/"));
@@ -271,7 +271,7 @@ public sealed class OneLineBuildTests {
 
     [Test]
     public void The_root_project_gives_the_definition_of_the_pack_only_to_the_check() {
-        var bin = Path.Combine(workspace.Src, "artifacts~", "bin", "OneLine", "debug");
+        var bin = Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug");
         Assert.Multiple(() => {
             foreach (var dll in new[] { "Umpire.Definition.dll", "Umpire.Vsa.Definition.dll" }) {
                 Assert.That(File.Exists(Path.Combine(bin, "umpire-definitions", dll)), Is.True, dll);
@@ -282,7 +282,7 @@ public sealed class OneLineBuildTests {
 
     [Test]
     public void The_test_project_gets_the_definition_packages_with_the_test_bases() {
-        var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts~", "obj", "OneLine.Tests", "project.assets.json"));
+        var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "obj", "OneLine.Tests", "project.assets.json"));
         Assert.That(assets, Does.Contain("\"Umpire.Definition/").And.Contain("\"Umpire.Vsa.Definition/"));
     }
 
@@ -295,7 +295,7 @@ public sealed class OneLineBuildTests {
     }
 
     DotnetResult RunEngine() => workspace.Dotnet("exec", Engine, "jobs", "check", "--project", workspace.Src,
-        "--bin", Path.Combine(workspace.Src, "artifacts~", "bin", "OneLine", "debug"));
+        "--bin", Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug"));
 
     DotnetResult Evaluate(params string[] args) =>
         workspace.Dotnet(["msbuild", .. args, "-nodeReuse:false"]).EnsureSuccess();

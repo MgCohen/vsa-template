@@ -19,7 +19,7 @@ public sealed partial class NotesConsumerTests {
 
         var clean = workspace.Dotnet("build", "Notes.csproj", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
         Assert.That(clean.Output, Does.Contain(Summary).And.Contain("0 errors"));
-        var runtimeDependencies = File.ReadAllText(Path.Combine(workspace.Src, "artifacts~", "bin", "Notes", "release", "Notes.deps.json"));
+        var runtimeDependencies = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "bin", "Notes", "release", "Notes.deps.json"));
         Assert.That(runtimeDependencies, Does.Contain("\"Umpire/").And.Contain("\"Umpire.Vsa/").And.Contain("\"Umpire.Web/").And.Not.Contain("Umpire.Vsa.Definition").And.Not.Contain("ArchUnitNET").And.Not.Contain("Mono.Cecil"));
 
         var url = $"http://127.0.0.1:{FreePort()}";

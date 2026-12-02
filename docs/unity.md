@@ -16,7 +16,7 @@ The framework obeys the limits that Unity 6 gives, and a test checks each limit 
 | The engine runs on the .NET 8 of a Unity 6000.6 Editor | `net8.0`, `RollForward` `Major` | `Directory.Build.props` (`UmpireEngineLayer`) | `Net8EngineTests` (`UMPIRE_NET8_DOTNET_ROOT`) |
 | Target of `Umpire.Markers` | `netstandard2.0` | `src/architecture/Markers/Umpire.Markers.csproj` | `PortableTargetTests` |
 
-The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts~/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a project to `UmpirePortableLayer`, also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
+The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a project to `UmpirePortableLayer`, also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
 
 The reasons for the limits:
 
@@ -81,7 +81,7 @@ dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
 
 ## Build output
 
-An Umpire app writes all build output to `artifacts~/` in the app folder: `umpire new app` and `umpire init` write `UseArtifactsOutput` and `ArtifactsPath` in its `Directory.Build.props`. The Umpire packages do not set the output folder. A folder whose name ends with `~` is not source: the rule engine and `umpire init` do not read it.
+An Umpire app writes all build output to `artifacts/` in the app folder: `umpire new app` and `umpire init` write `UseArtifactsOutput` and `ArtifactsPath` in its `Directory.Build.props`. The Umpire packages do not set the output folder. A folder whose name ends with `~` is not source: the rule engine and `umpire init` do not read it.
 
 | Need | Do this in `Directory.Build.props` |
 |------|-------------------------------------|

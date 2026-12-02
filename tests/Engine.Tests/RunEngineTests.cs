@@ -364,7 +364,7 @@ public sealed class RunEngineTests {
         }
     }
 
-    // The block stamp files of a block: State/Stamps/ of its root config, else artifacts~/umpire-checks of the block.
+    // The block stamp files of a block: State/Stamps/ of its root config, else artifacts/umpire-checks of the block.
     internal static string[] BlockStampFiles(string block) {
         var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.BlockStamps(block);
         return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + BlockStamp.Extension) : [];
