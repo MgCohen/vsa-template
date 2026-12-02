@@ -9,7 +9,13 @@
     <Description>The Umpire VSA kernel: VsaKernel and the VSA layer bases.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/**/*.cs" Exclude="$(_UmpireNotBundled);$(UmpireRoot)src/packs/Vsa/Kernel/Views/**" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/*.cs" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Composition/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Contracts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Domain/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Handlers/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Infrastructure/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Presenters/**/*.cs" Exclude="$(_UmpireNotBundled)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Umpire/Umpire.csproj" PrivateAssets="none" />

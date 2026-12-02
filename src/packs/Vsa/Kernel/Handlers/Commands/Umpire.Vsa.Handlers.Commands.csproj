@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="../../../../../architecture/Markers/Umpire.Markers.csproj" />
+    <ProjectReference Include="../../../../../framework/Kernel/Markers/Umpire.Markers.csproj" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />

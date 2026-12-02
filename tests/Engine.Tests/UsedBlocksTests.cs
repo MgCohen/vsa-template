@@ -6,9 +6,14 @@ using Tests.Shared;
 namespace Engine.Tests;
 
 public sealed class UsedBlocksTests {
-    static readonly string[] frameworkBlocks = [
+    static readonly string[] webAppBlocks = [
+        Repo.Path("src", "framework", "Components", "Config"), Repo.Path("src", "framework", "Components", "Messages"),
+        Repo.Path("src", "framework", "Hosts", "Web"), Repo.Path("src", "framework", "Kernel"), Repo.Path("src", "packs", "Vsa"),
+    ];
+    static readonly string[] engineBlocks = [
         Repo.Path("src", "architecture"), Repo.Path("src", "framework", "Components", "Config"),
-        Repo.Path("src", "framework", "Components", "Messages"), Repo.Path("src", "framework", "Kernel"), Repo.Path("src", "packs", "Vsa"),
+        Repo.Path("src", "framework", "Components", "Messages"), Repo.Path("src", "framework", "Hosts", "Console"),
+        Repo.Path("src", "framework", "Kernel"), Repo.Path("src", "packs", "Vsa"),
     ];
     static BinIndex? index;
 
@@ -22,12 +27,18 @@ public sealed class UsedBlocksTests {
         }
     }
 
-    [TestCase("tests", "Fixtures", "Notes")]
-    [TestCase("src", "engine")]
-    public void A_block_uses_only_the_framework_blocks_of_its_project_references(params string[] folder) {
-        var used = UsedBlocks.Of(Repo.Path(folder), [], Index.Entries, Index);
+    [Test]
+    public void A_web_app_uses_the_runtime_blocks_and_the_web_host() {
+        var used = UsedBlocks.Of(Repo.Path("tests", "Fixtures", "Notes"), [], Index.Entries, Index);
 
-        Assert.That(used, Is.EqualTo(frameworkBlocks.Select(Path.GetFullPath)));
+        Assert.That(used, Is.EqualTo(webAppBlocks.Select(Path.GetFullPath)));
+    }
+
+    [Test]
+    public void The_engine_uses_the_definition_api_and_the_console_host() {
+        var used = UsedBlocks.Of(Repo.Path("src", "engine"), [], Index.Entries, Index);
+
+        Assert.That(used, Is.EqualTo(engineBlocks.Select(Path.GetFullPath)));
     }
 
     [Test]

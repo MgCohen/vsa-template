@@ -7,7 +7,7 @@ namespace Rules.Tests;
 [Parallelizable(ParallelScope.Self)]
 public sealed class BundleSourceTests {
     static readonly string[] RuntimeProjects = [
-        "src/architecture/Markers/Umpire.Markers.csproj",
+        "src/framework/Kernel/Markers/Umpire.Markers.csproj",
         "src/framework/Components/Config/Umpire.Config.csproj",
         "src/framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj",
         "src/framework/Kernel/Umpire.Kernels.csproj",
@@ -32,7 +32,7 @@ public sealed class BundleSourceTests {
     ];
 
     static readonly string[] WebProjects = [
-        "src/framework/Kernel/Hosts/Web/Umpire.Hosts.Web.csproj",
+        "src/framework/Hosts/Web/Umpire.Hosts.Web.csproj",
         "src/packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj",
     ];
 
@@ -45,7 +45,7 @@ public sealed class BundleSourceTests {
             new[] { "src/packs/Vsa/Definition/Umpire.Vsa.csproj" }).SetArgDisplayNames("Umpire.Vsa.Definition");
         yield return new TestCaseData("src/packages/Web/Umpire.Web.csproj", WebProjects).SetArgDisplayNames("Umpire.Web");
         yield return new TestCaseData("src/packages/Console/Umpire.Console.csproj",
-            new[] { "src/framework/Kernel/Hosts/Console/Umpire.Hosts.Console.csproj" }).SetArgDisplayNames("Umpire.Console");
+            new[] { "src/framework/Hosts/Console/Umpire.Hosts.Console.csproj" }).SetArgDisplayNames("Umpire.Console");
         yield return new TestCaseData("src/packages/Binding/Umpire.Binding.csproj",
             new[] { "src/framework/Components/Binding/Umpire.Components.Binding.csproj" }).SetArgDisplayNames("Umpire.Binding");
         yield return new TestCaseData("src/packages/Testing/Umpire.Testing.csproj",
@@ -58,6 +58,28 @@ public sealed class BundleSourceTests {
 
         Assert.That(SourceFiles(bundle).Order(StringComparer.OrdinalIgnoreCase),
             Is.EqualTo(expected.Order(StringComparer.OrdinalIgnoreCase)));
+    }
+
+    [TestCaseSource(nameof(Bundles))]
+    public void A_bundle_lists_whole_folders_and_excludes_no_subfolder(string bundle, string[] projects) {
+        var project = System.Xml.Linq.XDocument.Load(Repo.Path(bundle));
+        var excludes = project.Descendants("Compile")
+            .Select(item => (string?)item.Attribute("Exclude"))
+            .Where(exclude => exclude is not null && exclude != "$(_UmpireNotBundled)");
+
+        Assert.That(excludes, Is.Empty);
+    }
+
+    [Test]
+    public void A_source_file_is_in_one_bundle_only() {
+        var inMoreThanOne = Bundles()
+            .SelectMany(bundle => SourceFiles((string)bundle.Arguments[0]!))
+            .Where(file => !file.Contains("Polyfills~", StringComparison.Ordinal))
+            .GroupBy(file => file, StringComparer.OrdinalIgnoreCase)
+            .Where(group => group.Count() > 1)
+            .Select(group => group.Key);
+
+        Assert.That(inMoreThanOne, Is.Empty);
     }
 
     static IEnumerable<string> SourceFiles(string project) {

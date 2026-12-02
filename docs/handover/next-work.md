@@ -56,7 +56,7 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - `--stage Build` is removed. A call with no job word gives `UMP030401` with the fix. vsa-unity may call the engine with the old form.
 - `IFactSource<TQuery, TFacts>` has two type parameters. Some file reads stay outside Facts (`TargetRuntime`, `DefinitionFolder`, the Changes hashes, `EntryFiles`).
 - `jobs check --model true` gives exit code 1 only for an error. It still needs `--project` and `--bin`.
-- `ArchitectureTest` needs the queries, so `Umpire.Vsa.Testing.Unit` and the `Umpire.Testing` bundle compile a copy of the query files.
+- `ArchitectureTest` needs the queries. They are in the kernel definition (`src/framework/Kernel/Definition/Queries/`), so the test base gets them from `Umpire.Definition`.
 - `AppLoader` stays in the console entry, because `AssemblyLoadContext` has no `netstandard2.0` API.
 - The analyzer entry gets its codes from the compile job at the stage `Load`. The first composition of the app happens when the compiler first reads `SupportedDiagnostics`.
 - Solved (unification pass): the message of `UMP010003` names the analyzer folder of `Umpire.Engine`, not `Umpire.Config`.

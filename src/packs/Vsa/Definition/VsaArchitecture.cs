@@ -74,6 +74,7 @@ public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> whe
         rules.For<Host>().Uses<Composition>().And<Core>().And<UmpireLibraries>();
         rules.For<Views>().Uses<Presenters>();
         rules.For<Views>().Uses<Hosts>().Under<Kernel>();
+        rules.For<Views>().Uses<UmpireLibraries>();
         rules.For<Host>().Uses<Pack>();
         rules.For<App>(Depth.Self).Uses<Host>().And<DefinitionRoot>().And<Composition>().And<Core>().And<UmpireLibraries>()
             .And<Pack>();

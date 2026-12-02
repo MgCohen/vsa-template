@@ -6,7 +6,7 @@
     <PackageReference Include="Microsoft.AspNetCore.TestHost" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Hosts/Web/Umpire.Hosts.Web.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/framework/Hosts/Web/Umpire.Hosts.Web.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Plugins/Toolbox/Toolbox.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Bare/Bare.csproj" />
@@ -50,7 +50,7 @@
     <PortableProject Include="$(RepoRoot)src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Binding/Umpire.Binding.csproj" />
     <ProjectReference Include="@(PortableProject)" Exclude="@(ProjectReference)" ReferenceOutputAssembly="false" />
-    <ProjectReference Include="$(RepoRoot)src/architecture/Markers/Umpire.Markers.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Markers/Umpire.Markers.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
   <!-- The evaluated target frameworks of each portable project, for PortableTargetTests. Old build folders in artifacts do not change them. -->
   <Target Name="_WritePortableFrameworks" AfterTargets="ResolveProjectReferences">

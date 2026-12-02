@@ -20,6 +20,7 @@ flowchart BT
     Architecture["src/architecture/"]
     Kernel --> Messages["src/framework/Components/Messages"]
     Kernel --> Config["src/framework/Components/Config"]
+    Hosts["src/framework/Hosts"] --> Kernel
     Versions --> Kernel
     Vsa["src/packs/Vsa"] --> Kernel["src/framework/Kernel"]
     Vsa --> Messages
@@ -27,7 +28,6 @@ flowchart BT
     Engine["src/engine/"] --> Vsa
     Engine --> Versions
     Console["src/engine/Entries/Console"] --> Engine
-    Testing["src/packs/Vsa/Tests/Unit"] -. compiles .-> Engine
     Cli["tooling"] --> Versions["src/engine/Versions"]
     Cli --> Vsa
     Cli --> Files["src/tooling/Files"]
@@ -39,14 +39,14 @@ The projects of the groups are for development: their references enforce the lay
 
 | Package | DLL | Source projects | Depends on |
 |---|---|---|---|
-| `Umpire` | `Umpire.dll` (`netstandard2.0`) | Markers, Config, Kernels (with `Utility/`, `Paths/` and the bus in `Messages/`), the message contracts: the core | `Umpire.Engine` (for its analyzer) |
+| `Umpire` | `Umpire.dll` (`netstandard2.0`) | Kernels (with `Markers/`, `Utility/`, `Paths/` and the bus in `Messages/`), Config, the message contracts: the core | `Umpire.Engine` (for its analyzer) |
 | `Umpire.Vsa` | `Umpire.Vsa.dll` (`netstandard2.0`) | Each VSA layer base, `VsaKernel`, `Plugin` and the composition (`src/packs/Vsa/Kernel/`, with no views): the VSA kernel | `Umpire` |
-| `Umpire.Definition` | `Umpire.Definition.dll` (`netstandard2.0`) | Architecture (with no markers), Kernels.Definition | `Umpire` |
+| `Umpire.Definition` | `Umpire.Definition.dll` (`netstandard2.0`) | Architecture, Kernels.Definition (with the queries in `Queries/`) | `Umpire` |
 | `Umpire.Vsa.Definition` | `Umpire.Vsa.Definition.dll` (`netstandard2.0`) | Umpire.Vsa (`src/packs/Vsa/Definition/`) | `Umpire.Definition`, `Umpire.Vsa` |
 | `Umpire.Web` | `Umpire.Web.dll` | Umpire.Hosts.Web, Umpire.Vsa.Views | `Umpire.Vsa` |
 | `Umpire.Console` | `Umpire.Console.dll` | Umpire.Hosts.Console | `Umpire` |
 | `Umpire.Binding` | `Umpire.Binding.dll` (`netstandard2.0`) | Umpire.Components.Binding (`src/framework/Components/Binding/`) | `Umpire` |
-| `Umpire.Testing` | `Umpire.Testing.dll` | Umpire.Vsa.Testing.Unit, and the query files of the engine core | `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` |
+| `Umpire.Testing` | `Umpire.Testing.dll` | Umpire.Vsa.Testing.Unit | `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` |
 
 The core `Umpire` holds no pack and no definition code. The VSA kernel is in `Umpire.Vsa`, so an app with another pack and no web host gets no VSA code and no VSA rule. The definition code is check-time code, so it is in the two definition packages. The views and the VSA test bases stay in `Umpire.Web` and `Umpire.Testing`, so these two packages depend on `Umpire.Vsa`.
 
@@ -54,7 +54,33 @@ The VSA kernel uses internal members of the kernel and of the messages, as the r
 
 The package `Umpire` depends on `Umpire.Engine`, which holds the analyzer entry of the engine and each DLL that it loads in `analyzers/dotnet/cs/`. The entry is the only Umpire analyzer. The VSA rules select their pack by namespace (`VsaRule.PackNamespace`, `PackSelection` in the analyzer entry): with no code entry, a reference to the assembly `Umpire.Vsa` selects VSA.
 
-`BundleSourceTests` makes sure that each bundle compiles the same files as its source projects. `_UmpireUseBundle=true` (private) makes the source mode (`src/packages/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The package `Umpire.Engine` builds its rule engine so, because the engine loads the definition of an app and its `Architecture` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Architecture` and `Concept` use `protected` members and internal call methods.
+`BundleSourceTests` makes sure that each bundle compiles the same files as its source projects, that a bundle lists whole folders with no `Exclude` of a subfolder, and that no source file is in two bundles. `_UmpireUseBundle=true` (private) makes the source mode (`src/packages/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The package `Umpire.Engine` builds its rule engine so, because the engine loads the definition of an app and its `Architecture` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Architecture` and `Concept` use `protected` members and internal call methods.
+
+## Layout rules
+
+Ask the questions in this order. The first "yes" gives the place of a file.
+
+| # | Question | If yes |
+|---|---|---|
+| 1 | Does it ship in a package or in the release archive? | `src/<area>/` |
+| 2 | Does it test the product? | `tests/` |
+| 3 | Is it a dev or release script? | `scripts/` |
+| 4 | Does MSBuild or the SDK find it by walking up? | The root |
+| 5 | Is it repo text: readme, agent guide, docs, CI? | The root, `docs/`, `.github/` |
+
+Inside `src/`:
+
+| # | Rule |
+|---|---|
+| R1 | One folder for each product area. An area holds blocks. |
+| R2 | One block is one folder: the unit that the engine checks. |
+| R3 | In a block, each root goes to one DLL kind: the runtime, `Definition/`, `Tests/`. A part that needs a platform (`Vsa/Kernel/Views/`) ships in the DLL of that platform. A platform host is a block of its own (`src/framework/Hosts/`). |
+| R4 | A DLL can merge the same root kind from many blocks. |
+| R5 | A package project lists whole folders. It has no `Exclude` of a subfolder. |
+| R6 | One source file goes into exactly one DLL. |
+| R7 | One `.umpireconfig` for each block, in the block folder. Never one at the repo root: the nearest file is the block root. |
+
+`BundleSourceTests` enforces R5 and R6.
 
 ## Kinds of block
 
@@ -67,7 +93,7 @@ This table is a guideline. **Not enforced in 0.1.0.**
 | You add | Folder |
 |---|---|
 | A type of the definition API | `src/architecture/` |
-| A rule question on plain data | `src/engine/App/Plugins/Facts/Domain/Shared/Queries/` |
+| A rule question on plain data | `src/framework/Kernel/Definition/Queries/` |
 | A type that each app needs to start | `src/framework/Kernel/` |
 | A free block for two or more packs | `src/framework/Components/<Name>/` |
 | A new architecture | `src/packs/<Name>/`: `Definition/`, `Kernel/`, `Tests/` |
@@ -87,12 +113,12 @@ engine CheckModel operation (src/engine/App/Features/Model)
 
 ArchitectureTest<T> (a test of a definition, src/packs/Vsa/Tests/Unit)
 ├─ reflection: the base types of one type        TypeFactsOf
-└─ ResolvedArchitecture.Place, DecisionFor        Facts plugin, Queries: PartOf, ResolvedArchitecture
+└─ ResolvedArchitecture.Place, DecisionFor        kernel definition, Queries: PartOf, ResolvedArchitecture
 ```
 
-The queries (`src/engine/App/Plugins/Facts/Domain/Shared/Queries/`) take plain facts (`TypeFacts` of the definition API: file, assembly, base types, the type arguments of the base types, uses), so a tool with no DLL reader can ask the same questions. They use only the definition API and `Umpire.Utility`, so the definition test base (`src/packs/Vsa/Tests/Unit/` and the package `Umpire.Testing`) compiles a copy of them. A test project thus gets no engine module. `src/engine/Versions` (`Umpire.Engine.Versions`) has no pack reference. The engine app and the `umpire` tool bundle it for the version check.
+The queries (`src/framework/Kernel/Definition/Queries/`) take plain facts (`TypeFacts` of the definition API: file, assembly, base types, the type arguments of the base types, uses), so a tool with no DLL reader can ask the same questions. They use only the definition API and `Umpire.Utility`, so they ship in `Umpire.Definition.dll`. The engine and the definition test base (`src/packs/Vsa/Tests/Unit/` and the package `Umpire.Testing`) ask the same code, and a test project gets no engine module. `src/engine/Versions` (`Umpire.Engine.Versions`) has no pack reference. The engine app and the `umpire` tool bundle it for the version check.
 
-The runtime references no definition code. The type helpers `LoadedTypes` and `ClosedBase` are in `src/framework/Kernel/Utility/` (the part `KernelParts.Utility`). The pure path and name helpers `RelativePath`, `BuildOutput` and `CompilerNames` are in `src/framework/Kernel/Paths/` (the part `KernelParts.Paths`). Both folders use the namespace `Umpire.Utility`. The runtime, the engine and the version check use them from there. In the engine definition, `Domain` (and so `Domain.Shared`) can use only `KernelParts.Paths`, and `Infrastructure` can use both parts. The definition API is portable and reads no DLL.
+The runtime references no definition code. The type helpers `LoadedTypes` and `ClosedBase` are in `src/framework/Kernel/Utility/` (the part `KernelParts.Utility`). The pure path and name helpers `RelativePath`, `BuildOutput` and `CompilerNames` are in `src/framework/Kernel/Paths/` (the part `KernelParts.Paths`). Both folders use the namespace `Umpire.Utility`. The runtime, the engine and the version check use them from there. In the engine definition, `Domain` (and so `Domain.Shared`) can use `KernelParts.Paths` and the definition code (`EngineLibraries`, for the queries), and `Infrastructure` can use both kernel parts. The definition API is portable and reads no DLL.
 
 ## Two kinds of type
 

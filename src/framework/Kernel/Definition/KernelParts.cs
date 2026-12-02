@@ -22,4 +22,6 @@ public static class KernelParts {
     public sealed record Paths : Concept;
 
     public sealed record Analyzers : Concept;
+
+    public sealed record Markers : Concept;
 }

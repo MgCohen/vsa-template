@@ -130,7 +130,7 @@ public sealed class VsaRulesTests {
     [TestCase("/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandler.cs", "Handlers.Commands", "Kernel")]
     [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
-    [TestCase("/_/framework/Kernel/Hosts/Web/WebHost.cs", "Hosts", "Core")]
+    [TestCase("/_/framework/Kernel/Hosts/AppHost.cs", "Hosts", "Core")]
     [TestCase("/_/framework/Kernel/App/App.cs", "KernelParts.App", "Core")]
     [TestCase("/_/framework/Kernel/Messages/Pipeline/Pipelines.cs", "KernelParts.Messages", "Core")]
     public void A_type_of_a_DLL_binds_to_the_body_part_of_its_source_path(string file, string part, string block) {

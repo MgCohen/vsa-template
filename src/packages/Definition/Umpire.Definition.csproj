@@ -6,7 +6,7 @@
     <Description>The Umpire architecture definition API and the definitions of the framework blocks.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/architecture/**/*.cs" Exclude="$(_UmpireNotBundled);$(UmpireRoot)src/architecture/Markers/**" />
+    <Compile Include="$(UmpireRoot)src/architecture/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Definition/**/*.cs" Exclude="$(_UmpireNotBundled)" />
   </ItemGroup>
   <ItemGroup>
