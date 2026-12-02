@@ -5,7 +5,7 @@ using Umpire.CheckModel;
 using Umpire.Config;
 
 public sealed class RunOptions {
-    const string ArtifactsFolder = "artifacts~";
+    const string ArtifactsFolder = "artifacts";
     const string ChecksFolder = "umpire-checks";
     const string RunStampName = ".umpire-check";
     const string StampExtension = ".stamp";
@@ -45,7 +45,7 @@ public sealed class RunOptions {
         ? Path.Combine(bin, RunStampName)
         : Path.Combine(new StateLayout(State).Stamps, "run-" + FileHash.OfText(Path.GetFullPath(bin)).Substring(0, 16) + StampExtension);
 
-    // The block stamps: State/Stamps/. With no State/ folder, artifacts~/umpire-checks of the block.
+    // The block stamps: State/Stamps/. With no State/ folder, artifacts/umpire-checks of the block.
     public string BlockStamps(string block) => State is null
         ? Path.Combine(block, ArtifactsFolder, ChecksFolder)
         : new StateLayout(State).Stamps;

@@ -824,7 +824,7 @@ A block is a folder tree of code with one check entry. The check entry names the
   |---|---|---|
   | Block stamp | `State/Stamps/<view>.stamp` | 16 hex characters: the hash of the definition, the run options and the DLL names (`BlockHash.View`) |
   | Run stamp | `State/Stamps/run-<hash>.stamp` | 16 hex characters: the hash of the full bin path |
-  | No `State/` folder | `<block>/artifacts~/umpire-checks/` and `<bin>/.umpire-check` | The block stamps and the run stamp |
+  | No `State/` folder | `<block>/artifacts/umpire-checks/` and `<bin>/.umpire-check` | The block stamps and the run stamp |
 - Known gap of a used block: the bin has only the DLLs of the block that the host references, so the check sees only that part (for example, the engine bin has no `Umpire.Engine.Analyzer`). Each set of DLLs gets its own stamp.
 
 ### Projects of a block

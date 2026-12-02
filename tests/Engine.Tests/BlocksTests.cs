@@ -307,7 +307,7 @@ public sealed class BlocksTests {
 
     [Test]
     public void The_source_folder_of_a_library_skips_the_generated_files_but_not_a_parent_folder_named_bin() {
-        var sources = new[] { "C:/x/bin/Lib/A.cs", "C:/x/bin/Lib/Sub/B.cs", "C:/x/bin/artifacts~/obj/Lib/G.cs" }
+        var sources = new[] { "C:/x/bin/Lib/A.cs", "C:/x/bin/Lib/Sub/B.cs", "C:/x/bin/artifacts/obj/Lib/G.cs" }
             .Select(file => new Umpire.Architecture.Source(file, 1));
 
         Assert.That(BinReader.SourceFolder(sources), Is.EqualTo(Path.GetFullPath("C:/x/bin/Lib")));
@@ -420,7 +420,7 @@ public sealed class BlocksTests {
             WriteFile(root, "Tests/App.Tests.csproj", "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <ItemGroup>\n    <PackageReference Include=\"Umpire.Testing\" Version=\"$(UmpireVersion)\" />\n  </ItemGroup>\n</Project>");
             WriteFile(root, "Tools/Tool.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
             WriteFile(root, "Inner/Inner.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
-            WriteFile(root, "artifacts~/Copy.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
+            WriteFile(root, "artifacts/Copy.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
             var full = Path.GetFullPath(root);
 
             var projects = BlockProjects.In(full, [Path.Combine(full, "Inner")]);
@@ -471,7 +471,7 @@ public sealed class BlocksTests {
     public void The_search_for_entry_files_skips_the_build_output() {
         var root = TempFolder.Create();
         try {
-            foreach (var folder in new[] { "Tools", "bin", "obj", "artifacts~", Path.Combine("Tools", "obj") }) {
+            foreach (var folder in new[] { "Tools", "bin", "obj", "artifacts", Path.Combine("Tools", "obj") }) {
                 Directory.CreateDirectory(Path.Combine(root, folder));
                 File.WriteAllText(Path.Combine(root, folder, EntryFiles.Name), $"umpire.architecture = \"{VsaArchitecture}\"");
             }

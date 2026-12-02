@@ -178,7 +178,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         Assert.That(build.Output, Does.Contain("warning UMP020301"));
         Assert.That(Definitions("Company.dll"), Is.Not.Empty);
-        Assert.That(File.Exists(Path.Combine(Workspace.Src, "artifacts~", "bin", "Shop", "debug", "Company.dll")), Is.False);
+        Assert.That(File.Exists(Path.Combine(Workspace.Src, "artifacts", "bin", "Shop", "debug", "Company.dll")), Is.False);
     }
 
     [Test]
@@ -242,7 +242,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     }
 
     IReadOnlyList<string> Definitions(string pattern) =>
-        [.. Directory.GetFiles(Path.Combine(Workspace.Src, "artifacts~", "bin"), pattern, SearchOption.AllDirectories)
+        [.. Directory.GetFiles(Path.Combine(Workspace.Src, "artifacts", "bin"), pattern, SearchOption.AllDirectories)
             .Where(file => Path.GetFileName(Path.GetDirectoryName(file)) == "umpire-definitions")];
 
     void DeleteDefinition() => Directory.Delete(Path.Combine(Workspace.Src, "Definition"), recursive: true);

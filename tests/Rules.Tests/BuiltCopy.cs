@@ -41,7 +41,7 @@ sealed class BuiltCopy {
         }
         foreach (var dir in Directory.EnumerateDirectories(from)) {
             var name = Path.GetFileName(dir);
-            if (Path.GetFileName(from) != "artifacts~" || !buildOutputs.Contains(name)) {
+            if (Path.GetFileName(from) != "artifacts" || !buildOutputs.Contains(name)) {
                 Copy(dir, Path.Combine(to, name));
             }
         }

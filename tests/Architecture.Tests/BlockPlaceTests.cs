@@ -128,7 +128,7 @@ public sealed class BlockPlaceTests {
 
     [Test]
     public void Each_subfolder_of_a_block_group_must_hold_a_block() {
-        foreach (var folder in new[] { "Alpha", "Beta", "bin", "obj", "artifacts~" }) {
+        foreach (var folder in new[] { "Alpha", "Beta", "bin", "obj", "artifacts" }) {
             Directory.CreateDirectory(Path.Combine(block, "Packs", folder));
         }
 

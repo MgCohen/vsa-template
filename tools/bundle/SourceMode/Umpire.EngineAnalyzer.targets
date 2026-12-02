@@ -14,7 +14,7 @@
     </ItemGroup>
     <PropertyGroup>
       <_UmpireEngineAnalyzerSource>@(_UmpireEngineAnalyzerProject->'%(RootDir)%(Directory)'->Distinct())</_UmpireEngineAnalyzerSource>
-      <_UmpireEngineAnalyzerAssets>$(_UmpireEngineAnalyzerSource)../../artifacts~/obj/Engine.Analyzer/project.assets.json</_UmpireEngineAnalyzerAssets>
+      <_UmpireEngineAnalyzerAssets>$(_UmpireEngineAnalyzerSource)../../artifacts/obj/Engine.Analyzer/project.assets.json</_UmpireEngineAnalyzerAssets>
       <_UmpireBundleSource>$(_UmpireEngineAnalyzerSource)../../../tools/bundle/</_UmpireBundleSource>
     </PropertyGroup>
     <ItemGroup Condition="'$(_UmpireEngineAnalyzerSource)' != '' and !Exists('$(_UmpireEngineAnalyzerAssets)')">

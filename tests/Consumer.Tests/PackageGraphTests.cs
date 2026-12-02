@@ -19,12 +19,12 @@ public sealed class PackageGraphTests {
         using var workspace = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "PackGraph"));
         build = workspace.Dotnet("build", "PackGraph.csproj", "-nodeReuse:false");
         analyzers = Analyzers(workspace, "PackGraph.csproj");
-        var assetsFile = Path.Combine(workspace.Src, "artifacts~", "obj", "PackGraph", "project.assets.json");
+        var assetsFile = Path.Combine(workspace.Src, "artifacts", "obj", "PackGraph", "project.assets.json");
         assets = File.ReadAllText(assetsFile);
         using var noPack = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "NoPack"));
         noPackBuild = noPack.Dotnet("build", "NoPack.csproj", "-nodeReuse:false");
         noPackAnalyzers = Analyzers(noPack, "NoPack.csproj");
-        noPackAssets = File.ReadAllText(Path.Combine(noPack.Src, "artifacts~", "obj", "NoPack", "project.assets.json"));
+        noPackAssets = File.ReadAllText(Path.Combine(noPack.Src, "artifacts", "obj", "NoPack", "project.assets.json"));
     }
 
     [Test]

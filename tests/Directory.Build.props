@@ -4,6 +4,8 @@
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <RepoRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..'))</RepoRoot>
+    <!-- Only the English resources of the packages: no language folders (cs, de, ...) in the output folders. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
   <!-- A test project is a project whose name ends with ".Tests". NUnit runs it on Microsoft.Testing.Platform (see global.json). -->
   <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">

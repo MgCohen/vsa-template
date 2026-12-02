@@ -3,6 +3,7 @@ using Tests.Shared;
 
 namespace Rules.Tests;
 
+[Category("Build")]
 [NonParallelizable]
 public sealed class SharedCompilerTests {
     static readonly string Configuration =
@@ -36,7 +37,7 @@ public sealed class SharedCompilerTests {
     [Test]
     public void A_deleted_copy_of_an_analyzer_file_on_the_compiler_server_does_not_stop_the_rules() {
         var server = new Dictionary<string, string> { ["SharedCompilationId"] = "umpire-test-" + Guid.NewGuid().ToString("N") };
-        var decoy = Repo.Path("artifacts~", "0-decoy-" + Guid.NewGuid().ToString("N")[..8]);
+        var decoy = Repo.Path("artifacts", "0-decoy-" + Guid.NewGuid().ToString("N")[..8]);
         var decoyProject = TempFolder.Create();
         var probe = TempFolder.Create();
         try {
@@ -93,7 +94,7 @@ public sealed class SharedCompilerTests {
                 <UmpireFrameworkSourceDir>$([MSBuild]::NormalizeDirectory('{Repo.Root}'))</UmpireFrameworkSourceDir>
                 <UmpireCheck>false</UmpireCheck>
                 <UmpireBlock>$(MSBuildThisFileDirectory)</UmpireBlock>
-                <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts~</ArtifactsPath>
+                <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
               </PropertyGroup>
               <Import Project="{Repo.Path("tools", "bundle", "SourceMode", "Umpire.SourceMode.props")}" />
             </Project>
