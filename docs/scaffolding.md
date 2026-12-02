@@ -33,8 +33,8 @@ Rules for all commands:
 - `add module` stops if `App/Plugins/<Name>/` exists, and `add plugin` stops if `App/Features/<Name>/` exists: the two would have the same module name.
 - `add pack` stops if `App/Packs/<Name>/` exists.
 - `new app` writes a `nuget.config` that gets the Umpire packages from GitHub Packages, with the token in `GITHUB_TOKEN` (see `docs/consumers.md`). Each `--source` replaces that feed, for example a local folder.
-- `new app` writes a `Directory.Build.props` with `UseArtifactsOutput` and `ArtifactsPath`, so all build output goes to `artifacts~/` in the app folder. No `bin/` or `obj/` folder is next to the code. A folder whose name ends with `~` is not source: the rule engine and `umpire init` do not read it. To use another folder, change `ArtifactsPath`.
-- `new app` writes a `.gitignore` for the build folders and the local files (`artifacts~/`, `bin/`, `obj/`, `TestResults/`, `*.user`, `.vs/`).
+- `new app` writes a `Directory.Build.props` with `UseArtifactsOutput` and `ArtifactsPath`, so all build output goes to `artifacts/` in the app folder. No `bin/` or `obj/` folder is next to the code. A folder whose name ends with `~` is not source: the rule engine and `umpire init` do not read it. To use another folder, change `ArtifactsPath`.
+- `new app` writes a `.gitignore` for the build folders and the local files (`artifacts/`, `bin/`, `obj/`, `TestResults/`, `*.user`, `.vs/`).
 - The app has one root project. A module, a request, a command and a plugin add only source files, and the root project compiles them.
 
 ## The tool is an app

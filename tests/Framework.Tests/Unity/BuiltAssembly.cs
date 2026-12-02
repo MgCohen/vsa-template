@@ -16,11 +16,11 @@ public sealed record BuiltAssembly(string Path, string TargetFramework, IReadOnl
         ["Umpire.Vsa.Kernel"] = "Umpire.Vsa",
     };
 
-    public static string BinFolder => Repo.Path("artifacts~", "bin");
+    public static string BinFolder => Repo.Path("artifacts", "bin");
 
     public static string AnalyzerEntry => "Umpire.Engine.Analyzer.dll";
 
-    public static string AnalyzerFolder => Repo.Path("src", "engine", "artifacts~", "bin", "Engine.Analyzer", $"{Configuration}-analyzer");
+    public static string AnalyzerFolder => Repo.Path("src", "engine", "artifacts", "bin", "Engine.Analyzer", $"{Configuration}-analyzer");
 
     public static BuiltAssembly OfSingleTarget(string project) =>
         Read(System.IO.Path.Combine(BinFolder, project, Configuration, $"{AssemblyOfProject.GetValueOrDefault(project, project)}.dll"));

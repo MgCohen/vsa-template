@@ -9,7 +9,7 @@
   <PropertyGroup>
     <UmpireRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireRoot>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <_UmpireNotBundled>$(UmpireRoot)**/artifacts~/**;$(UmpireRoot)**/bin/**;$(UmpireRoot)**/obj/**</_UmpireNotBundled>
+    <_UmpireNotBundled>$(UmpireRoot)**/artifacts/**;$(UmpireRoot)**/bin/**;$(UmpireRoot)**/obj/**</_UmpireNotBundled>
     <DebugType>embedded</DebugType>
     <PathMap>$([MSBuild]::NormalizeDirectory('$(UmpireRoot)', 'src'))=/_/</PathMap>
     <UmpireNoAnalyzer>true</UmpireNoAnalyzer>

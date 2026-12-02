@@ -53,7 +53,7 @@ public sealed class Workspace : IDisposable {
                 <ImplicitUsings>enable</ImplicitUsings>
                 <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
                 <UseArtifactsOutput>true</UseArtifactsOutput>
-                <ArtifactsPath>$(MSBuildThisFileDirectory)src/artifacts~</ArtifactsPath>
+                <ArtifactsPath>$(MSBuildThisFileDirectory)src/artifacts</ArtifactsPath>
               </PropertyGroup>
             </Project>
             """);

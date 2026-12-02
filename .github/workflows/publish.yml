@@ -30,13 +30,23 @@ jobs:
         with:
           global-json-file: global.json
 
+      # The NuGet packages and the Chromium of Playwright. The keys change with the package versions.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.nuget/packages
+            ~/.cache/ms-playwright
+          key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/packages.lock.json') }}
+          restore-keys: test-${{ runner.os }}-
+
       # The same test step as CI. It is the full set of docs/testing.md, in Debug, because the fixture tests
       # expect the facts of a Debug build. Browser.Tests needs the Chromium of its Playwright version.
+      # The runner image has the system packages of Chromium, so the install needs no --with-deps (16 s, was up to 456 s).
       - name: Test
         run: |
           dotnet run solution.cs
           dotnet build Umpire.slnx
-          pwsh artifacts~/bin/Browser.Tests/debug/playwright.ps1 install --with-deps chromium
+          pwsh artifacts/bin/Browser.Tests/debug/playwright.ps1 install chromium
           dotnet test Umpire.slnx --no-build
 
       - name: Get the version from the tag

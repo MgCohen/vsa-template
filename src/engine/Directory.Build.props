@@ -6,7 +6,7 @@
     <IsPackable>false</IsPackable>
     <UmpireFrameworkSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireFrameworkSourceDir>
     <UmpireBlock>$(MSBuildThisFileDirectory)</UmpireBlock>
-    <ArtifactsPath>$(UmpireBlock)artifacts~</ArtifactsPath>
+    <ArtifactsPath>$(UmpireBlock)artifacts</ArtifactsPath>
   </PropertyGroup>
   <Import Project="$(UmpireFrameworkSourceDir)src/packages/SourceMode/Umpire.SourceMode.props" />
 </Project>

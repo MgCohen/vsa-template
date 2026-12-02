@@ -6,7 +6,7 @@ using System.Text.RegularExpressions;
 using Umpire.Config;
 
 public sealed class RepositoryConfigTests {
-    const string OutputFolder = "artifacts~";
+    const string OutputFolder = "artifacts";
 
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
         ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
@@ -68,7 +68,7 @@ public sealed class RepositoryConfigTests {
     static IEnumerable<string> Files() =>
         Directory.EnumerateFiles(Repo.Root, UmpireConfig.FileName, SearchOption.AllDirectories)
             .Select(file => Path.GetRelativePath(Repo.Root, file).Replace('\\', '/'))
-            .Where(file => !file.Split('/').Contains(OutputFolder) && !file.StartsWith(".", StringComparison.Ordinal))
+            .Where(file => !file.Split('/').Any(part => part == OutputFolder || part.EndsWith('~')) && !file.StartsWith(".", StringComparison.Ordinal))
             .Order(StringComparer.Ordinal);
 
     static List<Dictionary<string, string>> Blocks(string document) =>

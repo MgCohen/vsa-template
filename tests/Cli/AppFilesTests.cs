@@ -33,7 +33,7 @@ public sealed class AppFilesTests {
         Write("Tests/App.Tests.csproj", "<Project />");
         Write("Packs/Ecs/Tests/Ecs.Tests.csproj", "<Project />");
         Write("Tests/Helpers.csproj", "<Project />");
-        Write("artifacts~/obj/Old.Tests.csproj", "<Project />");
+        Write("artifacts/obj/Old.Tests.csproj", "<Project />");
         Write("Tests/bin/Copy.Tests.csproj", "<Project />");
 
         Assert.That(TestHandler.TestProjects(root),

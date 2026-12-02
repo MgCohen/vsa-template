@@ -52,7 +52,7 @@
     <ProjectReference Include="@(PortableProject)" Exclude="@(ProjectReference)" ReferenceOutputAssembly="false" />
     <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Markers/Umpire.Markers.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
-  <!-- The evaluated target frameworks of each portable project, for PortableTargetTests. Old build folders in artifacts~ do not change them. -->
+  <!-- The evaluated target frameworks of each portable project, for PortableTargetTests. Old build folders in artifacts do not change them. -->
   <Target Name="_WritePortableFrameworks" AfterTargets="ResolveProjectReferences">
     <MSBuild Projects="@(PortableProject)" Targets="GetTargetFrameworks" BuildInParallel="true" RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained">
       <Output TaskParameter="TargetOutputs" ItemName="_PortableFramework" />

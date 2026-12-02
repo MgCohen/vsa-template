@@ -5,7 +5,7 @@ using Umpire.Files;
 
 sealed class UmpireConfigTask : SetupTask {
     const string FileName = UmpireConfig.FileName;
-    static readonly string[] notSource = ["bin", "obj"];
+    static readonly string[] notSource = ["bin", "obj", "artifacts"];
 
     public override string Id => "umpire-config";
 

@@ -38,22 +38,24 @@ public static class TempFolder {
             if (LastUse(folder) >= before) {
                 continue;
             }
-            bool unused;
-            using (var taken = FeedLock.TryTake(folder)) {
-                unused = taken is not null && LastUse(folder) < before;
-                if (unused) {
-                    Delete(folder);
-                }
-            }
-            if (unused) {
-                DeleteFile(FeedLock.PathOf(folder));
+            if (DeleteUnusedFeed(folder, before)) {
+                DeleteLock(folder);
             }
         }
     }
 
-    static void DeleteFile(string path) {
+    static bool DeleteUnusedFeed(string feed, DateTime before) {
+        using var taken = FeedLock.TryTake(feed);
+        if (taken is null || LastUse(feed) >= before) {
+            return false;
+        }
+        Delete(feed);
+        return true;
+    }
+
+    static void DeleteLock(string feed) {
         try {
-            File.Delete(path);
+            File.Delete(FeedLock.PathOf(feed));
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
         }
     }
@@ -70,7 +72,7 @@ public static class TempFolder {
         }
         foreach (var dir in Directory.EnumerateDirectories(from)) {
             var name = Path.GetFileName(dir);
-            if (name is not ("bin" or "obj" or "artifacts~")) {
+            if (name is not ("bin" or "obj" or "artifacts")) {
                 Copy(dir, Path.Combine(to, name));
             }
         }

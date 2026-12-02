@@ -173,7 +173,7 @@ public sealed class ScaffoldingTests {
     public void NewAppIgnoresTheBuildAndLocalFolders() {
         var gitIgnore = NewApp("Hello").Single(f => f.Path == ".gitignore").Content;
 
-        Assert.That(gitIgnore.Split('\n', StringSplitOptions.TrimEntries), Is.SupersetOf(new[] { "artifacts~/", "bin/", "obj/", "TestResults/", "*.user", ".vs/" }));
+        Assert.That(gitIgnore.Split('\n', StringSplitOptions.TrimEntries), Is.SupersetOf(new[] { "artifacts/", "bin/", "obj/", "TestResults/", "*.user", ".vs/" }));
     }
 
     [Test]
@@ -184,7 +184,7 @@ public sealed class ScaffoldingTests {
         Assert.That(paths, Does.Contain(".umpireconfig"));
         Assert.That(paths, Has.None.EqualTo("dotnet-tools.json").And.None.EqualTo("global.json"));
         Assert.That(files.Single(f => f.Path == "Directory.Build.props").Content,
-            Does.Contain("<UseArtifactsOutput>true</UseArtifactsOutput>").And.Contain("<ArtifactsPath>$(MSBuildThisFileDirectory)artifacts~</ArtifactsPath>"));
+            Does.Contain("<UseArtifactsOutput>true</UseArtifactsOutput>").And.Contain("<ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>"));
     }
 
     [Test]

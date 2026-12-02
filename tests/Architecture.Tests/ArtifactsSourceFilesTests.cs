@@ -4,7 +4,7 @@ using Facts.Infrastructure;
 using Umpire.Architecture;
 
 public sealed class ArtifactsSourceFilesTests {
-    const string ProjectOutput = "artifacts~/obj/Host/debug";
+    const string ProjectOutput = "artifacts/obj/Host/debug";
     const string Generator = "Microsoft.CodeAnalysis.Razor.Compiler/Microsoft.NET.Sdk.Razor.SourceGenerators.RazorSourceGenerator";
 
     ProjectFolder project = null!;
