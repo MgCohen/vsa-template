@@ -95,11 +95,11 @@ public sealed class UmpireToolTests {
 
         Dotnet.Run(app, env, "build", "Hello.slnx", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
 
-        var artifacts = Path.Combine(app, "artifacts~");
+        var artifacts = Path.Combine(app, "artifacts");
         Assert.That(File.Exists(Path.Combine(artifacts, "bin", "Hello", "release", "Hello.dll")), Is.True);
         var outputFoldersNextToCode = Directory.EnumerateDirectories(app, "*", SearchOption.AllDirectories)
             .Select(folder => Path.GetRelativePath(app, folder).Replace('\\', '/'))
-            .Where(folder => !folder.StartsWith("artifacts~", StringComparison.Ordinal))
+            .Where(folder => !folder.StartsWith("artifacts", StringComparison.Ordinal))
             .Where(folder => Path.GetFileName(folder) is "bin" or "obj");
         Assert.That(outputFoldersNextToCode, Is.Empty);
         await RunAndCall(app, ct, async (client, _) =>
@@ -152,7 +152,7 @@ public sealed class UmpireToolTests {
             """);
 
         Dotnet.Run(app, env, "build", "Shop.slnx", "-nodeReuse:false").EnsureSuccess();
-        var bin = Path.Combine(app, "artifacts~", "bin", "Shop", "debug");
+        var bin = Path.Combine(app, "artifacts", "bin", "Shop", "debug");
         Assert.That(File.Exists(Path.Combine(bin, "umpire-definitions", "Shop.Definition.dll")), Is.True);
         Assert.That(File.Exists(Path.Combine(bin, "Shop.Definition.dll")), Is.False);
     }
@@ -214,7 +214,7 @@ public sealed class UmpireToolTests {
 
     async Task RunAndCall(string app, CancellationToken ct, Func<HttpClient, StringBuilder, Task> calls) {
         var url = $"http://127.0.0.1:{FreePort()}";
-        var dll = Directory.GetFiles(Path.Combine(app, "artifacts~", "bin", "Hello", "release"), "Hello.dll", SearchOption.AllDirectories).Single();
+        var dll = Directory.GetFiles(Path.Combine(app, "artifacts", "bin", "Hello", "release"), "Hello.dll", SearchOption.AllDirectories).Single();
         using var process = Dotnet.Start(app, env, dll, "--urls", url);
         var output = new StringBuilder();
         process.OutputDataReceived += (_, e) => { lock (output) { output.AppendLine(e.Data); } };

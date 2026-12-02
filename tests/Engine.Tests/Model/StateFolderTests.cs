@@ -7,7 +7,7 @@ public sealed class StateFolderTests {
     public void The_default_folder_is_in_the_intermediate_output_of_the_block() {
         using var temp = new TempState();
 
-        Assert.That(temp.State.Folder, Is.EqualTo(Path.Combine(temp.Block, "artifacts~", "umpire")));
+        Assert.That(temp.State.Folder, Is.EqualTo(Path.Combine(temp.Block, "artifacts", "umpire")));
     }
 
     [Test]

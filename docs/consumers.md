@@ -168,12 +168,12 @@ The packages do not set the output folder. The .NET SDK reads `UseArtifactsOutpu
 <Project>
   <PropertyGroup>
     <UseArtifactsOutput>true</UseArtifactsOutput>
-    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts~</ArtifactsPath>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
   </PropertyGroup>
 </Project>
 ```
 
-Each project then writes to `artifacts~/bin/<Project>/` and `artifacts~/obj/<Project>/`, and no `bin/` or `obj/` folder is next to the code. A build writes the check files to `State/` in the folder of the root `.umpireconfig`. No file needs a manual step:
+Each project then writes to `artifacts/bin/<Project>/` and `artifacts/obj/<Project>/`, and no `bin/` or `obj/` folder is next to the code. A build writes the check files to `State/` in the folder of the root `.umpireconfig`. No file needs a manual step:
 
 | File | Place | Contains |
 |---|---|---|
