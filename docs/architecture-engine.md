@@ -1,6 +1,6 @@
 # Architecture engine
 
-The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedArchitecture(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries of the engine (`engine/App/Plugins/Facts/Domain/Shared/Queries/`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedArchitecture.DecisionFor`). The counts, the matches and the block places are model rules only (`CountCheck`, `MatchCheck` and `BlockPlaceCheck` in `engine/App/Features/Model/Domain/Rules/`). The engine app (`engine/`) writes the definition as data, reads the snapshots of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
+The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedArchitecture(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries of the engine (`src/engine/App/Plugins/Facts/Domain/Shared/Queries/`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedArchitecture.DecisionFor`). The counts, the matches and the block places are model rules only (`CountCheck`, `MatchCheck` and `BlockPlaceCheck` in `src/engine/App/Features/Model/Domain/Rules/`). The engine app (`src/engine/`) writes the definition as data, reads the snapshots of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
 
 ```mermaid
 flowchart LR
@@ -16,12 +16,12 @@ flowchart LR
 
 | Project | Path | Contains |
 |---|---|---|
-| `Umpire.Architecture` | `architecture/` | The definition API and the plain data of its compiled form. No DLL reader |
-| `Umpire.Vsa` | `packs/Vsa/Definition/` | `VsaArchitecture` and the VSA layers (`Concepts/`). No DLL reader |
-| `Umpire.Engine.Versions` | `engine/Versions/` | The version check (`UMP030401`). The engine app and the `umpire` tool bundle it |
-| Engine core | `engine/` | One `netstandard2.0` library (`Umpire.Engine`). The queries (`App/Plugins/Facts/Domain/Shared/Queries/`), the jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL and PDB files, each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, `DllSource` (`DllReader`) for the type facts of an `External` DLL, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the snapshots of the compile. Its root project `engine/Engine.csproj` is not a package |
-| Console entry | `engine/Entries/Console/` | `net8.0` executable `umpire-engine`: `EngineConsoleHost`, `ConsoleReport`, `HookMismatch` and `DefinitionSource` (`AppLoader`, an `AssemblyLoadContext`). The package `Umpire.Engine` holds it in `tools/net8.0/` |
-| Analyzer entry | `engine/Entries/Analyzer/` | `netstandard2.0` Roslyn analyzer `Umpire.Engine.Analyzer`: `EngineAnalyzer`, `CompileHost` (an `AppHost` with a scope for each send), the fact readers of the compile job in `Facts/`. The package `Umpire.Engine` holds it in `analyzers/dotnet/cs/` |
+| `Umpire.Architecture` | `src/architecture/` | The definition API and the plain data of its compiled form. No DLL reader |
+| `Umpire.Vsa` | `src/packs/Vsa/Definition/` | `VsaArchitecture` and the VSA layers (`Concepts/`). No DLL reader |
+| `Umpire.Engine.Versions` | `src/engine/Versions/` | The version check (`UMP030401`). The engine app and the `umpire` tool bundle it |
+| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The queries (`App/Plugins/Facts/Domain/Shared/Queries/`), the jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL and PDB files, each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, `DllSource` (`DllReader`) for the type facts of an `External` DLL, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the snapshots of the compile. Its root project `src/engine/Engine.csproj` is not a package |
+| Console entry | `src/engine/Entries/Console/` | `net8.0` executable `umpire-engine`: `EngineConsoleHost`, `ConsoleReport`, `HookMismatch` and `DefinitionSource` (`AppLoader`, an `AssemblyLoadContext`). The package `Umpire.Engine` holds it in `tools/net8.0/` |
+| Analyzer entry | `src/engine/Entries/Analyzer/` | `netstandard2.0` Roslyn analyzer `Umpire.Engine.Analyzer`: `EngineAnalyzer`, `CompileHost` (an `AppHost` with a scope for each send), the fact readers of the compile job in `Facts/`. The package `Umpire.Engine` holds it in `analyzers/dotnet/cs/` |
 
 The runtime of an app does not reference `Umpire.Architecture`, and `Umpire.Architecture` references no runtime project. A definition project references `Umpire.Vsa.Definition` (with `Umpire.Vsa`), which depends on `Umpire.Definition` (with `Umpire.Architecture`). Each other project gets the runtime package `Umpire`, which holds no definition code. So `Umpire.Architecture` and `Umpire.Vsa` use only the BCL, the kernel and the VSA contracts. They also target `netstandard2.0`, for Unity and for the compiler.
 
@@ -108,7 +108,7 @@ The roots of each level:
 | Level | Roots |
 |---|---|
 | `Architecture` | `App` (folder `""`), `Definition` (folder `Definition`) |
-| `Architecture<TKernel>` (`framework/Kernel/Definition/`) | `Core` (folder `framework/Kernel`, record in `Umpire.Kernels.Blocks`) |
+| `Architecture<TKernel>` (`src/framework/Kernel/Definition/`) | `Core` (folder `src/framework/Kernel`, record in `Umpire.Kernels.Blocks`) |
 | `VsaArchitecture<TKernel>` | `App` with the folder `App`, and `Views` |
 
 A second `Roots.Add<T>()` of one record keeps one root. `Roots.Add<T>(folder)` on a later level sets its folder. `Define(Part root, Part kernel)` gets two parts. `root` is the `App` root. `kernel` is the kernel root: a part of the concept `Kernel` with the folder `Kernel`. If `Define` adds no part to `kernel`, the kernel root is not in the definition.
@@ -158,7 +158,7 @@ public sealed class UnityTestArchitecture : VsaArchitecture {
 }
 ```
 
-The kernel is three blocks: the root `Core`, `MessagesComponent` and the kernel root. `Architecture<TKernel>` adds `Core`, and `VsaArchitecture` places `MessagesComponent` and writes the layers into `kernel`. `MessagesComponent` holds only the message contracts. The message bus is the part `KernelParts.Messages` of `Core` (`framework/Kernel/Messages/`). Two checks use the kernel:
+The kernel is three blocks: the root `Core`, `MessagesComponent` and the kernel root. `Architecture<TKernel>` adds `Core`, and `VsaArchitecture` places `MessagesComponent` and writes the layers into `kernel`. `MessagesComponent` holds only the message contracts. The message bus is the part `KernelParts.Messages` of `Core` (`src/framework/Kernel/Messages/`). Two checks use the kernel:
 
 | Check | Kernel form | Binding | Rules |
 |---|---|---|---|
@@ -551,11 +551,11 @@ The engine knows no host build system. A host that compiles the app in its own w
 | A DLL name in `--bin` and in a reference folder | The engine reads the `--bin` DLL only |
 | A type in two DLLs | The engine loads it once. The copy in a reference folder wins |
 
-`CheckSettings` (`engine/App/Plugins/Operations/Infrastructure`) reads the settings, and `RunOptions` (same folder) gives them to the operations.
+`CheckSettings` (`src/engine/App/Plugins/Operations/Infrastructure`) reads the settings, and `RunOptions` (same folder) gives them to the operations.
 
 ## The architecture findings
 
-The build job and the check job check with the check model: ExportModel, then CheckModel. The model rules are in `engine/App/Features/Model/Domain/Rules/`, and `RuleCodes` holds their codes. ExportModel gives the setup findings `UMP020205` and `UMP020206`. See `check-model.md`.
+The build job and the check job check with the check model: ExportModel, then CheckModel. The model rules are in `src/engine/App/Features/Model/Domain/Rules/`, and `RuleCodes` holds their codes. ExportModel gives the setup findings `UMP020205` and `UMP020206`. See `check-model.md`.
 
 | ID | Model rule | Severity | Problem |
 |---|---|---|---|
@@ -621,9 +621,9 @@ A job is one call of the engine: one request, one input and one report. The word
 
 In the mode `Warn`, each error is a warning, also the codes of the group `00` and of the groups `02` to `05`. The findings of the Build operation (compiler errors and `UMP030101`) stay errors. A mode value that is not valid and a `.umpireconfig` that is not valid TOML give the default mode. An error line fails the build, and a warning line does not.
 
-`tools/bundle/Umpire/build/Umpire.Codes.props` is the one list of the Umpire codes. The package `Umpire` adds it to `WarningsNotAsErrors` and `MSBuildWarningsNotAsErrors`, so `TreatWarningsAsErrors` and `-warnaserror` do not make a warning an error. A code in `WarningsAsErrors` of the project stays an error. This repository uses the mode `Error` (`UmpireCheckMode` in the root `Directory.Build.props`).
+`src/packages/Umpire/build/Umpire.Codes.props` is the one list of the Umpire codes. The package `Umpire` adds it to `WarningsNotAsErrors` and `MSBuildWarningsNotAsErrors`, so `TreatWarningsAsErrors` and `-warnaserror` do not make a warning an error. A code in `WarningsAsErrors` of the project stays an error. This repository uses the mode `Error` (`UmpireCheckMode` in the root `Directory.Build.props`).
 
-The compile job of the analyzer entry gets the text of `.umpireconfig` from the compiler (see "Rule files" in `architecture-rules.md`), so no operation runs before the compile. The Build operation of the check job builds with `-p:UmpireCheck=false`, so a manual run checks one time. If the Build operation fails, the check job skips the other operations. If the engine file does not exist, for example because the root project has no `Umpire.Engine`, the hook gives `UMP030003`. If the engine crashes, the hook gives `UMP030004`: the exit code is not 0, and it is not 1 with a finding line. The two codes are warnings, and errors in the mode `Error`. Only the executable project in the block root runs the hook. In source mode (this repository), the hook runs the engine of the source build: the engine checks itself with its own `TargetPath`, and each other root project gets a `ProjectReference` to `engine/Engine.csproj` with no assembly, so the engine builds first. `tests/Fixtures/` sets `UmpireCheck=false`.
+The compile job of the analyzer entry gets the text of `.umpireconfig` from the compiler (see "Rule files" in `architecture-rules.md`), so no operation runs before the compile. The Build operation of the check job builds with `-p:UmpireCheck=false`, so a manual run checks one time. If the Build operation fails, the check job skips the other operations. If the engine file does not exist, for example because the root project has no `Umpire.Engine`, the hook gives `UMP030003`. If the engine crashes, the hook gives `UMP030004`: the exit code is not 0, and it is not 1 with a finding line. The two codes are warnings, and errors in the mode `Error`. Only the executable project in the block root runs the hook. In source mode (this repository), the hook runs the engine of the source build: the engine checks itself with its own `TargetPath`, and each other root project gets a `ProjectReference` to `src/engine/Engine.csproj` with no assembly, so the engine builds first. `tests/Fixtures/` sets `UmpireCheck=false`.
 
 The Changes operation makes a hash of the inputs of the check: the DLL, PDB and EXE files of `--bin`, each `.umpireconfig` and project file of the block, the engine build and the run options. The run stamp is in `State/Stamps/`. The engine writes it only after a check with no error and no warning, so a skip hides no finding.
 
@@ -760,7 +760,7 @@ The table gives the severity in the mode `Error`.
 |---|---|---|---|
 | `UMP030001` | 00 Run | Error | An operation throws an exception. The job continues |
 | `UMP030002` | 00 Run | Info | An operation is skipped, because an earlier operation failed |
-| `UMP030003` | 00 Run | Error | The hook does not find the engine file. Restore the project again. In source mode, build `engine/Entries/Console/Engine.Console.csproj` |
+| `UMP030003` | 00 Run | Error | The hook does not find the engine file. Restore the project again. In source mode, build `src/engine/Entries/Console/Engine.Console.csproj` |
 | `UMP030202` | 02 Changes | Info | The block did not change since its last clean check, so its check did not run |
 | `UMP030004` | 00 Run | Error | The engine stops with an exit code that is not 0 and does not report its findings, for example after a crash |
 | `UMP030101` | 01 Build | Error | The build of the root project fails. The check job does not run its other operations |
@@ -791,12 +791,12 @@ A TOML error in `.umpireconfig` throws in the Blocks operation, and the job give
 
 ### Blocks and check entries
 
-A block is a folder tree of code with one check entry. The check entry names the architecture of the block. The operation `FindBlocks` (`engine/App/Features/Blocks/`) reads the entries before all other operations of the check. The kinds of block and their entries are in `blocks.md`.
+A block is a folder tree of code with one check entry. The check entry names the architecture of the block. The operation `FindBlocks` (`src/engine/App/Features/Blocks/`) reads the entries before all other operations of the check. The kinds of block and their entries are in `blocks.md`.
 
 | Form | Example | Block folder |
 |---|---|---|
 | App class | `NotesApp : App<VsaKernel>` | The project folder of its assembly |
-| Definition of a kernel | `VsaArchitecture` in `packs/Vsa/Definition/` | The folder around `Definition/` |
+| Definition of a kernel | `VsaArchitecture` in `src/packs/Vsa/Definition/` | The folder around `Definition/` |
 | Typed base | `public class ToolsBlock : Block<ToolsArchitecture>` | The folder of the source file of each concrete subclass |
 | `AssemblyMetadata` | `<AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition" />` | The project folder of the assembly. `<AssemblyMetadata Include="Umpire.Root" Value=".." />` moves it, relative to the project folder |
 | `.umpireconfig` | `umpire.architecture = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition"` | The folder of the file |
@@ -842,7 +842,7 @@ After it finds the block, the operation `FindBlocks` reads the `.csproj` files o
 
 ## The compile job
 
-The analyzer entry (`engine/Entries/Analyzer/`) runs the compile job in the compiler. It runs `EngineApp` on a `CompileHost` one time for each compiler process, and it sends one request for each stage of a compilation.
+The analyzer entry (`src/engine/Entries/Analyzer/`) runs the compile job in the compiler. It runs `EngineApp` on a `CompileHost` one time for each compiler process, and it sends one request for each stage of a compilation.
 
 ```csharp
 static readonly Lazy<CompileHost> Running = new(Start, LazyThreadSafetyMode.ExecutionAndPublication);
@@ -870,7 +870,7 @@ static CompileHost Start() {
 | `CheckTypesCommand` | `App/Features/Model/Slices/CheckTypes/` | The type checks of the check model, type scope only |
 | Compile facts | `App/Plugins/Facts/Domain/Shared/Compile/` | Plain records: `CompileProject`, `CodeFile`, `CodeType` |
 | Snapshot facts | `App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot (`Snapshot`, `TypeFacts`, `TypeContent`, `MemberFact` and the others), `TypeName`, `BlockPath`, `Surface` and the JSON writer. The fact readers of the entry make them. They keep the namespace `Umpire.CheckModel` |
-| `PackSource`, `ModelSource` | `engine/Entries/Analyzer/` | The fact sources of the compilation (`PackQuery`, `ModelQuery` and `IModelFacts` are in `App/Plugins/Facts/Infrastructure/`) |
+| `PackSource`, `ModelSource` | `src/engine/Entries/Analyzer/` | The fact sources of the compilation (`PackQuery`, `ModelQuery` and `IModelFacts` are in `App/Plugins/Facts/Infrastructure/`) |
 
 The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckTypes operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
 
@@ -915,7 +915,7 @@ The console report (`ConsoleReport`) sorts the findings: the findings with no fi
 
 ## Tests of a definition
 
-A consumer tests its own definition with the base `ArchitectureTest<TArchitecture>` (`packs/Vsa/Tests/Unit/`, in `Umpire.Testing`). It asks the queries of the engine core, so its project and the package `Umpire.Testing` compile a copy of the query files, and the definition package does not depend on the engine. The base does not send a job to an `EngineApp` on a `LocalHost`. Reason: a job needs a built block, a bin and the loader of the definition, and the loader is an `AssemblyLoadContext` in the console entry only. A test of a definition has only a type and a folder. The queries are the code of the engine, so the test base has no copy of the rules. A test names a type and a folder of the block. The base binds the type to a part, and it gives the decision of a use. A VSA app uses `VsaArchitectureTest` (`Umpire.Vsa.Testing.Unit`), with the folder helpers `Feature`, `Slice` and `Plugin`.
+A consumer tests its own definition with the base `ArchitectureTest<TArchitecture>` (`src/packs/Vsa/Tests/Unit/`, in `Umpire.Testing`). It asks the queries of the engine core, so its project and the package `Umpire.Testing` compile a copy of the query files, and the definition package does not depend on the engine. The base does not send a job to an `EngineApp` on a `LocalHost`. Reason: a job needs a built block, a bin and the loader of the definition, and the loader is an `AssemblyLoadContext` in the console entry only. A test of a definition has only a type and a folder. The queries are the code of the engine, so the test base has no copy of the rules. A test names a type and a folder of the block. The base binds the type to a part, and it gives the decision of a use. A VSA app uses `VsaArchitectureTest` (`Umpire.Vsa.Testing.Unit`), with the folder helpers `Feature`, `Slice` and `Plugin`.
 
 ```csharp
 public sealed class NotesArchitectureTests : VsaArchitectureTest {

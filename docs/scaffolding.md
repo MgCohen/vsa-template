@@ -39,7 +39,7 @@ Rules for all commands:
 
 ## The tool is an app
 
-The tool is a VSA app with a console host, in `tooling/`. `App/Program.cs` is the chain `AppBuilder<UmpireTool>.WithHost(new ToolHost(args)).WithModules(ToolModules.All()).WithSettings(new NoSettings()).Run()`: the tool gives its fixed modules and has no module settings. The build checks `tooling/` as a block (`UmpireBlock`), with the definition `tooling/Definition/` (`ToolArchitecture`). The assembly name and the package id are `Umpire.Cli`.
+The tool is a VSA app with a console host, in `src/tooling/`. `App/Program.cs` is the chain `AppBuilder<UmpireTool>.WithHost(new ToolHost(args)).WithModules(ToolModules.All()).WithSettings(new NoSettings()).Run()`: the tool gives its fixed modules and has no module settings. The build checks `src/tooling/` as a block (`UmpireBlock`), with the definition `src/tooling/Definition/` (`ToolArchitecture`). The assembly name and the package id are `Umpire.Cli`.
 
 | Part | Type | Job |
 |---|---|---|
@@ -75,7 +75,7 @@ If the app has no `Umpire.Engine`, the engine file does not exist, or the root p
 
 ## Add a command
 
-Each command of the tool is one slice in a feature module of `tooling/App/Features/`. The help text comes from the forms of the requests.
+Each command of the tool is one slice in a feature module of `src/tooling/App/Features/`. The help text comes from the forms of the requests.
 
 | File | Content |
 |---|---|
@@ -96,7 +96,7 @@ A command in an app checks the input in this order: the name, then the app folde
 ## Template format A
 
 ```
-tooling/Templates/
+src/tooling/Templates/
 ├─ AGENTS.md.template                 new app (the tool removes ".template")
 ├─ SampleApp.csproj                   new app (the root project, becomes <Name>.csproj)
 ├─ SampleApp.slnx.template           new app (becomes <Name>.slnx)
@@ -142,7 +142,7 @@ The suffix `.template` keeps a file inactive in this repository, for example a `
 
 ## Source mode and package mode
 
-The templates build in this repository in source mode, as the fixtures do: `Templates/Directory.Build.props` imports `tools/bundle/SourceMode/Umpire.SourceMode.props`. Each template `.csproj` has the consumer form already: the .NET SDK and a `PackageReference` to each Umpire package. The tool changes only the source-mode versions:
+The templates build in this repository in source mode, as the fixtures do: `Templates/Directory.Build.props` imports `src/packages/SourceMode/Umpire.SourceMode.props`. Each template `.csproj` has the consumer form already: the .NET SDK and a `PackageReference` to each Umpire package. The tool changes only the source-mode versions:
 
 | Source mode (repository) | Package mode (consumer) |
 |---|---|
@@ -160,7 +160,7 @@ An engine run checks the architecture of the host (see [architecture-engine.md](
 
 ## Setup tasks
 
-`umpire init` adds the Umpire setup to an existing app, in the current folder. `umpire new app` plans its app files, then runs the same setup tasks on the planned files only: it reads no file on disk, so each task gives the full template. Then one check (`TextFile.WriteAllOrNone`) stops if a file of the plan exists. The tasks are the list `SetupTasks.Default` in `tooling/App/Features/Scaffold/Domain/Setup/`, with one class for each task in `Tasks/`.
+`umpire init` adds the Umpire setup to an existing app, in the current folder. `umpire new app` plans its app files, then runs the same setup tasks on the planned files only: it reads no file on disk, so each task gives the full template. Then one check (`TextFile.WriteAllOrNone`) stops if a file of the plan exists. The tasks are the list `SetupTasks.Default` in `src/tooling/App/Features/Scaffold/Domain/Setup/`, with one class for each task in `Tasks/`.
 
 ```
 umpire init                          umpire new app <Name>
@@ -187,7 +187,7 @@ Rules of a task:
 1. A task only plans. The tool writes all changes after all tasks.
 2. A task adds. It does not remove, reorder or change a value of the app.
 3. A conflict is a by-hand task, with the fix in its message.
-4. The tool writes each file with `TextFile` (`tooling/Files/`). A new file is LF with no byte order mark. A changed file keeps its byte order mark and gets its dominant line ending: CRLF if the file has more CRLF lines than LF lines, else LF.
+4. The tool writes each file with `TextFile` (`src/tooling/Files/`). A new file is LF with no byte order mark. A changed file keeps its byte order mark and gets its dominant line ending: CRLF if the file has more CRLF lines than LF lines, else LF.
 5. A new XML element gets the indent of the first child element of the file.
 6. A changed JSON file keeps its indent, but the tool writes all of the JSON again in the indented form. So a JSON file with comments is a by-hand task.
 7. Two tasks can change one file. A task plans on the planned content of the tasks before it.

@@ -4,7 +4,7 @@
     <UmpirePortableLayer Condition="'$(MSBuildProjectName)' == 'Umpire.Vsa.Domain' or '$(MSBuildProjectName)' == 'Umpire.Messages.Contracts' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Contracts.Events' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Contracts.Commands' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Handlers.Commands' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Handlers.Events' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Infrastructure' or '$(MSBuildProjectName)' == 'Umpire.Kernels' or '$(MSBuildProjectName)' == 'Umpire.Kernels.Definition' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Composition' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Contracts.Requests' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Handlers.Requests' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Presenters' or '$(MSBuildProjectName)' == 'Umpire.Architecture' or '$(MSBuildProjectName)' == 'Umpire.Vsa' or '$(MSBuildProjectName)' == 'Umpire.Config' or '$(MSBuildProjectName)' == 'Umpire.Components.Binding' or '$(MSBuildProjectName)' == 'Umpire.Binding' or'$(MSBuildProjectName)' == 'Umpire' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Kernel' or '$(MSBuildProjectName)' == 'Umpire.Definition' or '$(MSBuildProjectName)' == 'Umpire.Vsa.Definition'">true</UmpirePortableLayer>
   </PropertyGroup>
 
-  <!-- The runtime projects and the definition projects ship in the bundle packages of tools/bundle/ (Umpire, Umpire.Vsa,
+  <!-- The runtime projects and the definition projects ship in the bundle packages of src/packages/ (Umpire, Umpire.Vsa,
        Umpire.Definition, Umpire.Vsa.Definition, Umpire.Web, Umpire.Console, Umpire.Binding, Umpire.Testing), so they are not packages. -->
   <PropertyGroup>
     <UmpireBundled Condition="$([System.String]::Copy(';Umpire.Markers;Umpire.Architecture;Umpire.Config;Umpire.Components.Binding;Umpire.Kernels;Umpire.Kernels.Definition;Umpire.Messages.Contracts;Umpire.Vsa;Umpire.Vsa.Composition;Umpire.Vsa.Domain;Umpire.Vsa.Infrastructure;Umpire.Vsa.Presenters;Umpire.Vsa.Contracts.Requests;Umpire.Vsa.Contracts.Events;Umpire.Vsa.Contracts.Commands;Umpire.Vsa.Handlers.Requests;Umpire.Vsa.Handlers.Events;Umpire.Vsa.Handlers.Commands;Umpire.Vsa.Views;Umpire.Hosts.Web;Umpire.Hosts.Console;Umpire.Vsa.Testing.Unit;').Contains(';$(MSBuildProjectName);'))">true</UmpireBundled>
@@ -33,8 +33,8 @@
     <UmpireEngineCore Condition="'$(MSBuildProjectName)' == 'Engine' or '$(MSBuildProjectName)' == 'Umpire.Engine.Versions' or '$(MSBuildProjectName)' == 'Engine.Analyzer'">true</UmpireEngineCore>
   </PropertyGroup>
 
-  <!-- The analyzer of each project is the analyzer entry of the engine (engine/Entries/Analyzer/). Each project references the entry
-       with UmpireAnalyzerBuild=true (tools/bundle/SourceMode/Umpire.EngineAnalyzer.targets). That build is the analyzer build: the
+  <!-- The analyzer of each project is the analyzer entry of the engine (src/engine/Entries/Analyzer/). Each project references the entry
+       with UmpireAnalyzerBuild=true (src/packages/SourceMode/Umpire.EngineAnalyzer.targets). That build is the analyzer build: the
        entry and the engine core build on the bundles, as the package Umpire.Engine holds them, in their own output folder, and
        with no analyzer and no check. So the analyzer does not depend on the projects that it checks. The restore does not see
        the reference to the entry (MSBuildIsRestoring), so the analyzer build uses the restore of the normal build, and it takes
@@ -106,6 +106,6 @@
   <!-- netstandard2.0 does not have some types that the compiler needs. The analyzer and check model projects also target
        netstandard2.0, but they are not portable layers, so they add the polyfills that they need. -->
   <ItemGroup Condition="'$(UmpirePortableLayer)' == 'true' or '$(UmpireEngineCore)' == 'true'">
-    <Compile Include="$(MSBuildThisFileDirectory)tools/bundle/Umpire/build/Polyfills~/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Polyfills~/*.cs" />
   </ItemGroup>
 </Project>

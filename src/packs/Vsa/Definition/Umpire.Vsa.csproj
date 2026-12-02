@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The VSA architecture definition: the VSA layers and rules. VsaArchitecture names its kernel, VsaKernel, and no kernel
+       project references this project. It references each layer base of the VSA kernel. The package Umpire.Vsa.Definition (src/packages/VsaDefinition/) ships it.
+       It has no test framework and no Mono.Cecil. -->
+  <ItemGroup>
+    <ProjectReference Include="../../../architecture/Umpire.Architecture.csproj" />
+    <ProjectReference Include="../../../framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
+    <ProjectReference Include="../Kernel/Composition/Umpire.Vsa.Composition.csproj" />
+    <ProjectReference Include="../Kernel/Domain/Umpire.Vsa.Domain.csproj" />
+    <ProjectReference Include="../Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" />
+    <ProjectReference Include="../Kernel/Presenters/Umpire.Vsa.Presenters.csproj" />
+    <ProjectReference Include="../Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
+    <ProjectReference Include="../Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj" />
+    <ProjectReference Include="../Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
+    <ProjectReference Include="../Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj" />
+    <ProjectReference Include="../Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj" />
+    <ProjectReference Include="../Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj" />
+  </ItemGroup>
+</Project>

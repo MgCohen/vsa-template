@@ -13,6 +13,6 @@
   <ItemGroup>
     <ProjectReference Include="../../../../PackVariant.csproj" />
     <ProjectReference Include="../Definition/Ecs.Definition.csproj" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" />
   </ItemGroup>
 </Project>

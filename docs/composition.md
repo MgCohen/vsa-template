@@ -68,7 +68,7 @@ return await AppBuilder<ShopApp>
 | `Module`, `Module<TSettings>` | Umpire.Kernels | The module class at the top of a module folder: the public `Install` and the protected `Configure`. `Order` 1 |
 | `AppTypes` | Umpire.Kernels | The one type source: the modules and their types |
 
-The VSA pack adds `VsaKernel` (`packs/Vsa/Kernel/VsaKernel.cs`), `Plugin` and `Plugin<TSettings>` (the module class of a plugin module, `Order` 0) in Umpire.Vsa.Composition. Each type argument is a class with `new()`, so IL2CPP keeps one shared generic code.
+The VSA pack adds `VsaKernel` (`src/packs/Vsa/Kernel/VsaKernel.cs`), `Plugin` and `Plugin<TSettings>` (the module class of a plugin module, `Order` 0) in Umpire.Vsa.Composition. Each type argument is a class with `new()`, so IL2CPP keeps one shared generic code.
 
 ## The app class
 
@@ -496,7 +496,7 @@ If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteract
 ## Projects
 
 ```
-framework/Kernel/                      Umpire.Kernels
+src/framework/Kernel/                      Umpire.Kernels
   App/                                 App, App<TKernel>, AppBuilder<TApp>, Composer, ICompositionStep, IAppEntry<TKernel>, IApp, AppStop
   Definition/                          Umpire.Kernels.Definition: Architecture<TKernel>, PackArchitecture, the records Core, Module, Pack
   Kernels/                             Kernel, the core step (AutoRegistration), OpenDescriptors
@@ -510,11 +510,11 @@ framework/Kernel/                      Umpire.Kernels
   Utility/                             Umpire.Utility: LoadedTypes, ClosedBase
   Paths/                               Umpire.Utility: RelativePath, BuildOutput, CompilerNames
   Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
-architecture/                          Umpire.Architecture: Architecture
-framework/Components/Messages/
+src/architecture/                          Umpire.Architecture: Architecture
+src/framework/Components/Messages/
   Contracts/                           IMessage, Envelope, Result, Error, Effect
-framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>, IFactory<T>, IFactory<TArg, T>, AddFactory, AddBinding
-packs/Vsa/
+src/framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>, IFactory<T>, IFactory<TArg, T>, AddFactory, AddBinding
+src/packs/Vsa/
   Definition/                          Umpire.Vsa.Definition: VsaArchitecture, the VSA layers, Feature and Plugin
   Kernel/
     VsaKernel.cs                       Umpire.Vsa.Composition: VsaKernel
@@ -570,7 +570,7 @@ An app with a container that cannot read `IServiceCollection` builds the Microso
 
 A factory makes objects that the container cannot make, for example Unity objects from a prefab. The binder gives an object that the container did not make the service that it needs, for example a scoped presenter. Only the composition root, the factories and the binder resolve services. The made objects and the bound objects do not get `IServiceProvider`.
 
-The package `Umpire.Binding` (`framework/Components/Binding/`) holds the factories and the binder. It needs only the DI abstractions, not the kernel. Only a host that binds objects references it, for example the Unity host. The core `Umpire` has no factory and no binder.
+The package `Umpire.Binding` (`src/framework/Components/Binding/`) holds the factories and the binder. It needs only the DI abstractions, not the kernel. Only a host that binds objects references it, for example the Unity host. The core `Umpire` has no factory and no binder.
 
 | Type | Use |
 |---|---|

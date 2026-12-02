@@ -6,11 +6,11 @@ namespace Engine.Tests;
 
 public sealed class BlockStampTests {
     const string Definition = "Base: Probe|C:/probe";
-    static readonly string pack = Repo.Path("packs", "Vsa");
+    static readonly string pack = Repo.Path("src", "packs", "Vsa");
 
     [Test]
     public async Task A_second_run_skips_a_block_that_did_not_change_and_a_used_block_with_no_snapshot_gets_no_stamp() {
-        var engine = Repo.Path("engine");
+        var engine = Repo.Path("src", "engine");
         Delete(engine);
         Delete(pack);
 

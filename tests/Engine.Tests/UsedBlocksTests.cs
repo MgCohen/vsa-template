@@ -7,8 +7,8 @@ namespace Engine.Tests;
 
 public sealed class UsedBlocksTests {
     static readonly string[] frameworkBlocks = [
-        Repo.Path("architecture"), Repo.Path("framework", "Components", "Config"),
-        Repo.Path("framework", "Components", "Messages"), Repo.Path("framework", "Kernel"), Repo.Path("packs", "Vsa"),
+        Repo.Path("src", "architecture"), Repo.Path("src", "framework", "Components", "Config"),
+        Repo.Path("src", "framework", "Components", "Messages"), Repo.Path("src", "framework", "Kernel"), Repo.Path("src", "packs", "Vsa"),
     ];
     static BinIndex? index;
 
@@ -23,7 +23,7 @@ public sealed class UsedBlocksTests {
     }
 
     [TestCase("tests", "Fixtures", "Notes")]
-    [TestCase("engine")]
+    [TestCase("src", "engine")]
     public void A_block_uses_only_the_framework_blocks_of_its_project_references(params string[] folder) {
         var used = UsedBlocks.Of(Repo.Path(folder), [], Index.Entries, Index);
 

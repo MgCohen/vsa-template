@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The package Umpire.Engine: the rule engine in two entries. tools/net8.0/ holds the console entry, and build/Umpire.Engine.props
+       gives its path to the architecture check of the package Umpire (UmpireEngineFile, UmpireEngineDir). analyzers/dotnet/cs/
+       holds the analyzer entry and each DLL that it loads, because the compiler loads a dependency of an analyzer only if it is an
+       analyzer item. The compiler gives Microsoft.CodeAnalysis and the System libraries, so the package does not hold them. The
+       package Umpire depends on this package, so each project with an Umpire package gets the analyzer. The package has no
+       library and no dependency. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <Description>The Umpire rule engine: the analyzer of each Umpire project and the architecture check after the build of the root project of an app.</Description>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5128;NU5100</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="build/**" />
+    <None Include="build/*" Pack="true" PackagePath="build" />
+  </ItemGroup>
+  <!-- The entries build with the global properties of the pack (configuration, version), on the bundles (_UmpireUseBundle),
+       in their own output folder, and with no self-check: the source build of the engine checks it. The engine loads the
+       definition of an app, so its Architecture type must come from the same Umpire.Definition.dll as the app. -->
+  <PropertyGroup>
+    <_UmpireEngineProject>$(UmpireRoot)src/engine/Entries/Console/Engine.Console.csproj</_UmpireEngineProject>
+    <_UmpireAnalyzerProject>$(UmpireRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj</_UmpireAnalyzerProject>
+    <_UmpireEngineProperties>_UmpireUseBundle=true;UmpireCheck=false;ArtifactsPath=$(ArtifactsPath)/engine-bundle</_UmpireEngineProperties>
+  </PropertyGroup>
+  <Target Name="_UmpireEngineInPackage" BeforeTargets="_GetPackageFiles">
+    <!-- The output folder of the entries is new, so they need their own restore. A restore needs its own evaluation. -->
+    <MSBuild Projects="$(_UmpireEngineProject)" Targets="Restore"
+             Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-engine" />
+    <MSBuild Projects="$(_UmpireAnalyzerProject)" Targets="Restore"
+             Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-engine-analyzer" />
+    <MSBuild Projects="$(_UmpireEngineProject)" Targets="Build;GetTargetPath"
+             Properties="$(_UmpireEngineProperties)">
+      <Output TaskParameter="TargetOutputs" ItemName="_UmpireEngineTarget" />
+    </MSBuild>
+    <MSBuild Projects="$(_UmpireAnalyzerProject)" Targets="Build;GetTargetPath"
+             Properties="$(_UmpireEngineProperties)">
+      <Output TaskParameter="TargetOutputs" ItemName="_UmpireAnalyzerTarget" />
+    </MSBuild>
+    <PropertyGroup>
+      <_UmpireEngineDir>@(_UmpireEngineTarget->'%(RootDir)%(Directory)'->Distinct())</_UmpireEngineDir>
+      <_UmpireAnalyzerDir>@(_UmpireAnalyzerTarget->'%(RootDir)%(Directory)'->Distinct())</_UmpireAnalyzerDir>
+      <_UmpireLibraryFolder>$(ArtifactsPath)/engine-bundle/libraries/</_UmpireLibraryFolder>
+    </PropertyGroup>
+    <!-- The library facts of each shipped DLL (decision Q8): the compile job runs on the source of each bundle and saves
+         libraries/<assembly>.json. The check reads them in place of the PDB of the package DLLs. -->
+    <ItemGroup>
+      <_UmpireLibraryBundle Include="$(UmpireRoot)src/packages/Umpire/Umpire.csproj;$(UmpireRoot)src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
+      <_UmpireLibraryBundle Include="$(UmpireRoot)src/packages/Definition/Umpire.Definition.csproj;$(UmpireRoot)src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" />
+      <_UmpireLibraryBundle Include="$(UmpireRoot)src/packages/Web/Umpire.Web.csproj;$(UmpireRoot)src/packages/Console/Umpire.Console.csproj;$(UmpireRoot)src/packages/Binding/Umpire.Binding.csproj;$(UmpireRoot)src/packages/Testing/Umpire.Testing.csproj" />
+    </ItemGroup>
+    <RemoveDir Directories="$(_UmpireLibraryFolder)" />
+    <MSBuild Projects="@(_UmpireLibraryBundle)" Targets="Restore"
+             Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-libraries" />
+    <MSBuild Projects="@(_UmpireLibraryBundle)" Targets="Rebuild"
+             Properties="$(_UmpireEngineProperties);UmpireLibraryPass=true;UmpireLibraryAnalyzer=$(_UmpireAnalyzerDir);UmpireLibraryFolder=$(_UmpireLibraryFolder);ArtifactsPivots=library" />
+    <ItemGroup>
+      <_UmpireLibraryFile Include="@(_UmpireLibraryBundle->'$(_UmpireLibraryFolder)%(Filename).json')" Condition="Exists('$(_UmpireLibraryFolder)%(Filename).json')" />
+      <_UmpireLibraryFile Include="$(_UmpireLibraryFolder)Umpire.Vsa.json" Condition="Exists('$(_UmpireLibraryFolder)Umpire.Vsa.json')" />
+      <None Include="@(_UmpireLibraryFile)" Pack="true" PackagePath="tools/net8.0/libraries" Visible="false" />
+    </ItemGroup>
+    <ItemGroup>
+      <_UmpireEngineFile Include="$(_UmpireEngineDir)**" Exclude="$(_UmpireEngineDir)**/*.pdb;$(_UmpireEngineDir).umpireconfig;$(_UmpireEngineDir).umpire-check;$(_UmpireEngineDir)umpire-definitions/**" />
+      <None Include="@(_UmpireEngineFile)" Pack="true" PackagePath="tools/net8.0/%(RecursiveDir)" Visible="false" />
+      <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)*.dll;$(_UmpireAnalyzerDir)Umpire.Engine.Analyzer.deps.json"
+                           Exclude="$(_UmpireAnalyzerDir)Microsoft.CodeAnalysis*.dll;$(_UmpireAnalyzerDir)System.*.dll" />
+      <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)System.Reflection.MetadataLoadContext.dll" />
+      <None Include="@(_UmpireAnalyzerFile)" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
+    </ItemGroup>
+  </Target>
+</Project>

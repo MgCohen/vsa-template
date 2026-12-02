@@ -6,8 +6,8 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 
 | Set | When | Commands | Budget on 4 cores |
 |---|---|---|---|
-| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity&TestCategory!=Browser&TestCategory!=Build" --ignore-exit-code 8` | 1 min for the tests |
-| Full set | One time before a merge | `dotnet build Umpire.slnx`, then install Chromium if it is not installed (see "Browser tests"), then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
+| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity" --ignore-exit-code 8` | 1 min for the tests |
+| Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
 
 Run each set one time: the inner loop after each change, the full set one time before a merge. One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
 
@@ -31,8 +31,7 @@ A new workspace or a new pack needs a reason. Prefer one workspace for a class: 
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
 | `Parity` | The parity tests of the check model (`tests/Engine.Tests/Model/Parity/`) | Skips it |
-| `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Skips it: a new machine must install Chromium first (see "Browser tests") |
-| `Build` | Each class that starts `dotnet build` or `dotnet msbuild` on projects of the repository, with no pack and no workspace (`SharedCompilerTests`, `BundleSourceTests`) | Skips it |
+| `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.
 
@@ -93,7 +92,7 @@ dotnet test --project tests/Browser.Tests --no-build
 2. List the slowest test projects, classes and tests:
 
    ```bash
-   dotnet run tools/testtimes/testtimes.cs -- artifacts/test-results 20
+   dotnet run scripts/testtimes/testtimes.cs -- artifacts/test-results 20
    ```
 
    The first table gives the wall time of each test project. The longest project sets the time of the full set. The other two tables give the sum of the test times of each class and the time of each test.

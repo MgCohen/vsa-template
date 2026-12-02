@@ -42,7 +42,7 @@ public sealed class ArchiveTests {
     [OneTimeSetUp]
     public void MakeTheArchive() {
         folder = TempFolder.Create();
-        var run = Dotnet.Run(Repo.Root, null, "run", Repo.Path("tools", "archive", "archive.cs"), "--",
+        var run = Dotnet.Run(Repo.Root, null, "run", Repo.Path("scripts", "archive", "archive.cs"), "--",
             "--feed", LocalFeed.Path, "--version", LocalFeed.Version, "--out", Path.Combine(folder, "out"));
         Assert.That(run.Succeeded, Is.True,
             "The archive script failed. It needs nuget.org for the third-party packages."

@@ -1,10 +1,10 @@
 # Persistence
 
-VSA has one persistence port, `IRepository<T, TId>` (`packs/Vsa/Kernel/Infrastructure/IRepository.cs`). VSA has no storage adapter. Each module writes its adapter in `Infrastructure/` and registers it in its module class.
+VSA has one persistence port, `IRepository<T, TId>` (`src/packs/Vsa/Kernel/Infrastructure/IRepository.cs`). VSA has no storage adapter. Each module writes its adapter in `Infrastructure/` and registers it in its module class.
 
 ## The domain base
 
-`Entity<TId>` (`packs/Vsa/Kernel/Domain/Entity.cs`) is the one domain base of VSA. It holds only `Id`. It has no behavior.
+`Entity<TId>` (`src/packs/Vsa/Kernel/Domain/Entity.cs`) is the one domain base of VSA. It holds only `Id`. It has no behavior.
 
 | Type | Constraint |
 |---|---|

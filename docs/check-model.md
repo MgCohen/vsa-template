@@ -1,6 +1,6 @@
 # Check model
 
-The check model is the check side of the K3 decision (#293). It is a part of the engine core: the feature module `engine/App/Features/Model/`. The build job checks with it after each build (ExportModel, then CheckModel). The names and the packages of the check model are working names (K4, K6).
+The check model is the check side of the K3 decision (#293). It is a part of the engine core: the feature module `src/engine/App/Features/Model/`. The build job checks with it after each build (ExportModel, then CheckModel). The names and the packages of the check model are working names (K4, K6).
 
 ```mermaid
 flowchart LR
@@ -18,15 +18,15 @@ flowchart LR
 
 | Part | Folder | Contains |
 |---|---|---|
-| Snapshot facts | `engine/App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot, `TypeName`, `FileMark`, `BlockPath`, `Surface` and the JSON writer: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
-| Model domain | `engine/App/Features/Model/Domain/` | The definition data, the block settings, the app model, the report, the JSON reader (`SnapshotText.Read`) and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the app model asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
-| State files | `engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the app model of a block from `State/` and `.umpireconfig`), `StateFile`, `SnapshotTarget` (with `SnapshotScope`), `SnapshotCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) and `StateCheck` (it loads the state and runs `ModelCheck` for each target). `StateFolder`, `AppModels` and `SnapshotLoad` read and write only the fixture format of the unit tests. `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
-| Export | `engine/App/Features/Model/Domain/Export/` and `engine/App/Features/Model/Infrastructure/Export/` | The architecture file and the block settings. Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`), the writer of the architecture file (`ArchitectureFile`, public) and the block settings (`BlockExport`, `BlockInput`) are in `Infrastructure/` |
-| ExportModel operation | `engine/App/Features/Model/Slices/ExportModel/` | Writes the architecture files in the build job and the check job |
-| CheckModel operation | `engine/App/Features/Model/Slices/CheckModel/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
-| CheckTypes operation | `engine/App/Features/Model/Slices/CheckTypes/` | The checks of each type in a compile (the compile job) |
-| DLL snapshots | `engine/App/Features/Model/Infrastructure/DllSnapshots.cs` | The library facts of an `External` DLL from the DLL facts of the Facts plugin (`DllSource`) |
-| Analyzer entry | `engine/Entries/Analyzer/` | The facts from symbols (`Facts/`, `ProjectFacts`). It sends the compile job |
+| Snapshot facts | `src/engine/App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot, `TypeName`, `FileMark`, `BlockPath`, `Surface` and the JSON writer: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
+| Model domain | `src/engine/App/Features/Model/Domain/` | The definition data, the block settings, the app model, the report, the JSON reader (`SnapshotText.Read`) and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the app model asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
+| State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the app model of a block from `State/` and `.umpireconfig`), `StateFile`, `SnapshotTarget` (with `SnapshotScope`), `SnapshotCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) and `StateCheck` (it loads the state and runs `ModelCheck` for each target). `StateFolder`, `AppModels` and `SnapshotLoad` read and write only the fixture format of the unit tests. `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
+| Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The architecture file and the block settings. Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`), the writer of the architecture file (`ArchitectureFile`, public) and the block settings (`BlockExport`, `BlockInput`) are in `Infrastructure/` |
+| ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the architecture files in the build job and the check job |
+| CheckModel operation | `src/engine/App/Features/Model/Slices/CheckModel/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
+| CheckTypes operation | `src/engine/App/Features/Model/Slices/CheckTypes/` | The checks of each type in a compile (the compile job) |
+| DLL snapshots | `src/engine/App/Features/Model/Infrastructure/DllSnapshots.cs` | The library facts of an `External` DLL from the DLL facts of the Facts plugin (`DllSource`) |
+| Analyzer entry | `src/engine/Entries/Analyzer/` | The facts from symbols (`Facts/`, `ProjectFacts`). It sends the compile job |
 
 The model domain is generic: no part of it knows a slice or a feature. The domain uses no Roslyn and no package, so the compiler can load the engine core for the analyzer. No part is a package.
 
@@ -125,7 +125,7 @@ An editor compile reads `State/` of the last build (`ModelRun.Load`):
 
 The analyzer finds `.umpireconfig` with a search up from the source folders of the compile. It needs no MSBuild property, so it works in Unity too. The MSBuild values `TargetFrameworks` and `MSBuildProjectFullPath` are optional extras: the first gives the TFM suffix, the second gives `projectFile`.
 
-The package build runs the compile job on the source of each shipped Umpire DLL (`UmpireLibraryPass` in `tools/bundle/Engine/Umpire.Engine.csproj`). With `UmpireLibrary`, the compile saves the library facts of the DLL, with the source paths under `/_/`. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/`.
+The package build runs the compile job on the source of each shipped Umpire DLL (`UmpireLibraryPass` in `src/packages/Engine/Umpire.Engine.csproj`). With `UmpireLibrary`, the compile saves the library facts of the DLL, with the source paths under `/_/`. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/`.
 
 | Code | Meaning |
 |---|---|
@@ -137,7 +137,7 @@ The package build runs the compile job on the source of each shipped Umpire DLL 
 | `UMP030806` | Two projects have the same assembly name, so the snapshot is not saved (an error) |
 | `UMP030807` | The compile saves no snapshot by design: the compilation does not use Umpire, or all its source folders are in ignored folders (an info) |
 
-The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors` (`tools/bundle/Umpire/build/Umpire.Codes.props`), so `TreatWarningsAsErrors` makes no error of a warning.
+The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors` (`src/packages/Umpire/build/Umpire.Codes.props`), so `TreatWarningsAsErrors` makes no error of a warning.
 
 ## Check job with the model
 

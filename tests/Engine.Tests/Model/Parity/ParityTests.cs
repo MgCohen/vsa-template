@@ -42,16 +42,16 @@ public sealed class ParityTests {
         Same(DllRun.Of(Bin(fixture, project), Fixture(fixture, block)), 0);
     }
 
-    [TestCase("engine")]
-    [TestCase("packs", "Vsa")]
-    [TestCase("framework", "Kernel")]
-    [TestCase("architecture")]
+    [TestCase("src", "engine")]
+    [TestCase("src", "packs", "Vsa")]
+    [TestCase("src", "framework", "Kernel")]
+    [TestCase("src", "architecture")]
     public void A_block_of_the_repository_gives_the_findings_of_the_engine(params string[] block) =>
         Same(DllRun.Of(EngineBin(), Repo.Path(block)), 0);
 
     [Test]
     public void An_inner_block_with_its_own_state_gives_the_findings_of_the_engine() =>
-        Same(DllRun.Of(EngineBin(), Repo.Path("engine")), 0, "Umpire.Engine.Versions");
+        Same(DllRun.Of(EngineBin(), Repo.Path("src", "engine")), 0, "Umpire.Engine.Versions");
 
     static void Same(DllRun engine, int findings, params string[] otherProjects) {
         using var dll = engine;
@@ -83,7 +83,7 @@ public sealed class ParityTests {
     static string Fixture(string fixture, string block) =>
         Path.TrimEndingDirectorySeparator(Repo.Path("tests", "Fixtures", fixture, block));
 
-    static string EngineBin() => Repo.Path("engine", "artifacts", "bin", "Engine.Console", configuration);
+    static string EngineBin() => Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration);
 
     static string Bin(string fixture, string project) =>
         Repo.Path("tests", "Fixtures", fixture, "artifacts", "bin", project, configuration);

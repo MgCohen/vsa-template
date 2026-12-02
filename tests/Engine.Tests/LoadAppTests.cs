@@ -17,7 +17,7 @@ public sealed class LoadAppTests {
     [Test]
     public void The_definition_of_a_pack_entry_has_the_kernel_of_the_pack_architecture() {
         using var reader = new BinReader(AppContext.BaseDirectory);
-        var packs = Repo.Path("packs", "Vsa");
+        var packs = Repo.Path("src", "packs", "Vsa");
         var entry = reader.Index().Entries.First(e => Same(e.Folder, packs) && e.Packed is not null);
 
         var definition = LoadAppHandler.Definition(new BlockTree(entry, []), [], [], new AppLoader(AppContext.BaseDirectory));
@@ -319,7 +319,7 @@ public sealed class LoadAppTests {
     public async Task The_dlls_to_check_have_each_shared_dll_that_the_block_references_with_no_external_name() {
         using var reader = new BinReader(AppContext.BaseDirectory);
         var bin = reader.Index();
-        var kernel = Repo.Path("framework", "Kernel");
+        var kernel = Repo.Path("src", "framework", "Kernel");
         var entry = bin.Entries.Single(e => Same(e.Folder, kernel) && e.Form == EntryForm.Metadata);
         var command = new LoadAppCommand(new BlockTree(entry, []), bin, "");
         using var services = new ServiceCollection().BuildServiceProvider();

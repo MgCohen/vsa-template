@@ -19,7 +19,7 @@ flowchart LR
 | Item | Value |
 |---|---|
 | Workflow | `.github/workflows/publish.yml` |
-| Steps | Test, get the version, pack each project under `framework/`, push, make the release archive, attach it to the GitHub release |
+| Steps | Test, get the version, pack each project under `src/framework/`, push, make the release archive, attach it to the GitHub release |
 | Version on `main` | `<base>-preview.<n>`: `<base>` is `<Version>` in `Directory.Build.props`, `<n>` is the highest preview tag plus one |
 | Version on a tag | The tag name without `v` |
 | Tag on `main` | The workflow pushes `v<base>-preview.<n>` before the packages. A rerun of the same commit uses that tag again |
@@ -38,7 +38,7 @@ After a new version, update the Umpire version in each consumer repo, then make 
 
 ## Release archive
 
-Each release tag `v<version>` has a GitHub release with one archive, `umpire-<version>.zip`. It is for a host that cannot restore NuGet packages, for example vsa-unity. A version with a suffix (`-preview.<n>`) is a prerelease. The repository is public, so a download needs no token. `tools/archive/archive.cs` makes the archive from the packed feed, so each file has the bytes of the NuGet packages.
+Each release tag `v<version>` has a GitHub release with one archive, `umpire-<version>.zip`. It is for a host that cannot restore NuGet packages, for example vsa-unity. A version with a suffix (`-preview.<n>`) is a prerelease. The repository is public, so a download needs no token. `scripts/archive/archive.cs` makes the archive from the packed feed, so each file has the bytes of the NuGet packages.
 
 ```text
 umpire-<version>.zip
@@ -77,7 +77,7 @@ A Unity host runs the engine of the archive after each reload: `dotnet engine/ne
 
 While CI is off, make the release on a local computer, after the pack:
 
-1. Make the archive: `dotnet run tools/archive/archive.cs -- --feed feed --version <version> --out release --commit $(git rev-list -n1 v<version>)`.
+1. Make the archive: `dotnet run scripts/archive/archive.cs -- --feed feed --version <version> --out release --commit $(git rev-list -n1 v<version>)`.
 2. Make the release: `gh release create v<version> release/umpire-<version>.zip --verify-tag --title v<version> --notes "Umpire <version>"`.
 3. For a preview, add `--prerelease` to step 2.
 

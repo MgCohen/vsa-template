@@ -9,15 +9,15 @@ public sealed class RepositoryConfigTests {
     const string OutputFolder = "artifacts";
 
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
-        ["engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["tests/Fixtures/Blocks/App/Tools/.umpireconfig"] = new() {
             ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa",
         },
         ["tests/Fixtures/Built/OneLine/.umpireconfig"] = new() { ["umpire.UMP010101.max"] = "60" },
         ["tests/Fixtures/Built/Shop/.umpireconfig"] = [],
         ["tests/Fixtures/Notes/.umpireconfig"] = [],
-        ["tooling/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
-        ["tooling/Templates/.umpireconfig"] = [],
+        ["src/tooling/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/tooling/Templates/.umpireconfig"] = [],
     };
 
     static readonly Dictionary<string, Dictionary<string, string>> documentBlocks = new() {
