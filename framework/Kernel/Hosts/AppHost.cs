@@ -45,6 +45,7 @@ public class AppHost : IDisposable {
 
     protected virtual IServiceProvider BuildProvider(IServiceCollection services) {
         provider = services.BuildServiceProvider();
+        DiEngine.UseReflectionIfInterpreted(provider);
         return provider;
     }
 
