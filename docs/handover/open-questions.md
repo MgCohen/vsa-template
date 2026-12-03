@@ -25,6 +25,17 @@ The user has this list and did not answer it. An opinion is not a decision.
 
 Also in K4: the place of `LoadedTypes` and `ClosedBase`. Closed by P8: they are in `framework/Kernel/Utility/` (namespace `Umpire.Utility`), and `Umpire.Architecture` uses them from the kernel.
 
+## K5: definition follow-ups (#344), answered 2026-12-02
+
+All rounds R1 to R14 have an answer. Each pick and build item is on the page "Pending Decisions" (https://claude.ai/artifact/PGmtwf5bMHNdCUW4iytLaN), tab "Hand-over".
+
+- **Order to 0.1.0.** 0 cleanup code steps (T3 `State/` content, PDB removal), 1 K5 build (streams A, B, C), 2 code cleanup review, 3 core message review (#472), 4 base Host rule (#74), 5 R7 renames and the layer rename (#327), 6 final API review (#473), 7 DLL count review (#247), 8 0.1.0. The user decided steps 0, 1, 2 and 7. The order of steps 2 to 4 is a proposal.
+- **Core message review (#472).** The user: review `Operation`, `Effect` and a core (non-VSA) request "before moving further", before 0.1.0. Do not delete `Effect` in the K5 build.
+- **R7 names.** D1 D: `Config` for a whole set, `Options` for one part, no `Settings`. D2 A and D3 A: no record renames, except the block record `Definition` (layer rename); examine again in #473. D4 C. Q1 Close, Q2 Park (#433), Q3 Keep.
+- **Layer rename.** The base class `Architecture` becomes `Definition`, `ResolvedArchitecture` becomes `Architecture`, and the block record `Definition` gets a new name (step 5).
+- **After 0.1.0.** #299 (VSA layer shape), #351 (placement option; IDE0130 is the guideline now), #454 (auto fix), #474 (baseline), #475 (rule tags), #409 (events between processes), #240 (analyzer load on other compilers), #261 (docs and templates for agents, with #283 and #263).
+- **Other owners.** Expected paths (R3 Q2) and `umpire.paths.artifacts` go to the folder alias work of "VSA review". R9 D1 to D3 and #207 go to the vsa-unity tracker. The block stamp (#254, #321, #342) goes to the cleanup work.
+
 ## K3 remainder
 
 - Is the definition plus snapshot data one artifact or many?
@@ -87,6 +98,7 @@ The proposals and the questions of https://claude.ai/artifact/GQkEAJ48rdzvsDjPtX
 - **Job names (2026-11-26).** Each job has the name of its trigger: compile job (the analyzer), build job, check job.
 - **P10 (2026-11-26).** Accepted: the target tree. `framework/` (package `Umpire`: Kernel, Hosts with `AppHost` and `LocalHost`, Hosts/Web, Hosts/Console, Messages, Utility), `definition/` (package `Umpire.Definition`, from `architecture/` and `framework/Kernel/Definition/`), `packs/Vsa/Kernel` and `packs/Vsa/Definition`, `engine/` (one VSA app: `App/Features/Jobs/` with the job slices, one feature module for each operation, the plugins Jobs and Facts, `Entries/Analyzer/`, `Entries/Console/`, `Definition/`), `testing/`, `tooling/` (the scaffolding app and its templates), `tools/` (only build scripts). `check/`, `architecture/Queries/`, the analyzer folders, `tools/sdk/` and `engine/Versions/` go. The moves happen in steps with the work.
 - **P11 (2026-11-26).** Parked until K5 (#344): "those rules are related to the definition API." The scope of a rule (one type or all types) is for speed and to stop the same app-wide finding at each type in the compile job.
+- **P11 answered (2026-12-02, K5 R13 D5 C).** One `.umpireconfig` key for each rule kind stops that kind in the compile job, for example `compile_counts = false`. The K5 build adds the keys. Rule tags (#475) can replace them after 0.1.0.
 - **Q4 of the page (2026-11-26).** Closed by P6 and P8: the runtime and the engine use the same config reader in `Umpire`.
 - **Q2 of the page (2026-11-26).** Option A, to watch: `umpire check` starts the `Umpire.Engine` version that the app restored. "Let's keep an eye on this."
 - **Q6 of the page (2026-11-26).** Option A: `UMP010201` stays as debt until #143. Its code moves into the code check operation of the engine, with no change in what it checks. `UMP010206` goes (brief D, item 5).
