@@ -167,7 +167,7 @@ A host is the platform. It keeps its arguments, gives the service collection and
 | `CreateServices()` | Protected virtual | `new ServiceCollection()`. `WebHost` gives the collection of `WebApplicationBuilder` |
 | `Arguments(args)` | Protected virtual | `HostArguments.Read(args)`: the Umpire options only, `--Key=Value` and `--Key Value`. The host ignores other arguments |
 | `Configure(services, types)` | Protected virtual | Nothing. The services of the platform. The host step runs it after the modules (see "What the Composer does") |
-| `BuildProvider(services)` | Protected virtual | `BuildServiceProvider`. `WebHost` builds the `WebApplication` |
+| `BuildProvider(services)` | Protected virtual | `BuildServiceProvider`. If `Expression.Compile` is interpreted (Unity IL2CPP), the provider gets the DI reflection engine (`DiEngine`, vsa-template#458). `WebHost` builds the `WebApplication` |
 | `Start(services, stop)` | Protected virtual | Nothing. Starts the host work, and sends each stop source to `stop.Request` |
 | `Dispose()` | Virtual | Disposes the provider |
 
