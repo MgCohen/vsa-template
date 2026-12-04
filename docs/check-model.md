@@ -125,7 +125,7 @@ The analyzer entry of the engine sends the compile job, and the CheckTypes opera
 2. For each type the entry gives the name, and the engine runs the three checks with the references of that type.
 3. At the end the engine writes `State/Facts/<Assembly>.facts.json` of the project.
 
-It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `DesignTimeBuild` or a compile error. `UmpireSaveFacts` selects another answer for one run. The compile does steps 1 and 2 only in an editor. In a build it only writes, with no definition, and the build job gives the findings. The analyzer writes a facts file only for a compilation that obeys the two rules below (`FactsScope`). Reason: a Unity project has many package assemblies, and their facts files are large.
+It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `DesignTimeBuild` or a compile error. `UmpireSaveFacts` selects another answer for one run. The compile does steps 1 and 2 when `State/Definitions/` has the definition of the block and `UmpireCheck` is not `false`, in an editor and in a build. In the first build of a block it only writes the facts, because the build job writes the definition file after the compile. The analyzer writes a facts file only for a compilation that obeys the two rules below (`FactsScope`). Reason: a Unity project has many package assemblies, and their facts files are large.
 
 - The compilation is an Umpire assembly (`Umpire` or `Umpire.*`), or it references one.
 - No source folder of the compilation is in an ignored folder of the block: `umpire.check.ignored_folders` of the nearest `.umpireconfig`, and `Library/` and `Packages/`.
@@ -170,7 +170,7 @@ A check that does not come to its end gives `UMP030801`: a warning in the mode `
 
 ## Compile facts and DLL facts
 
-The model gets the type facts of a project from one of two sources. `tests/Engine.Tests/Model/Parity` compares them on the fixtures and on the blocks of this repository.
+The model gets the type facts of a project from one of two sources. `Rules.Tests/ParityBuildTests` checks that the type check of the compile and the check of the build job give the same findings on one `State/`.
 
 | Source | Made by | Used for |
 |---|---|---|
@@ -189,7 +189,7 @@ The findings of the model rules, the diagnostics of the analyzer and the severit
 | Type only in compiler output | A use | Not a use |
 | Deconstruct of a generic type | Not an exposure | An exposure |
 
-"Type only in compiler output" is the array of a `params` call, the type of a default argument, the result type of an `await` and the `Dispose` call of a `using`. `FactParity` lists each case.
+"Type only in compiler output" is the array of a `params` call, the type of a default argument, the result type of an `await` and the `Dispose` call of a `using`.
 
 ## Limits
 

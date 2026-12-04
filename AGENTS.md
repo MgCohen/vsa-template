@@ -107,10 +107,10 @@ There are two test sets. Times are from a 4-core machine with the shared compile
 
 | Set | When | Commands | Time |
 |---|---|---|---|
-| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
+| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
 | Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
 
-- `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. `[Category("Parity")]` marks the parity tests of the check model (`tests/Engine.Tests/Model/Parity/`). Put the category on each new class of these kinds.
+- `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. Put the category on each new class of this kind.
 - A slow class with no shared state runs at the same time as the other slow classes (`[Parallelizable(ParallelScope.Self)]` or `ParallelScope.Children`). A class that changes a global state stays `[NonParallelizable]`. See `docs/testing.md`.
 - For the time of each test, add `--report-trx --results-directory artifacts/test-results`, then run `dotnet run scripts/testtimes/testtimes.cs -- artifacts/test-results`.
 - With the filter, some projects run no test. `--ignore-exit-code 8` accepts this result.
@@ -130,7 +130,7 @@ If more than one agent works in this repository (for example in worktrees), obey
 | `tests/Cli/`             | Tests of the `umpire` tool and its templates                                 |
 | `tests/Architecture.Tests/` | Tests of the rule engine core and the check model on DLL facts, on the fixture apps in `tests/Fixtures/Architecture/` |
 | `tests/Composition.Tests/` | Tests of `Compose`, the layer registrations and the console host, with no ASP.NET Core |
-| `tests/Engine.Tests/`    | Tests of the rule engine app, in the test process, on `tests/Fixtures/Notes`. `Model/`: the tests of the check model. `Model/Parity/` compiles fixtures with the analyzer and compares the compile facts with the DLL facts |
+| `tests/Engine.Tests/`    | Tests of the rule engine app, in the test process, on `tests/Fixtures/Notes`. `Model/`: the tests of the check model. |
 | `tests/Browser.Tests/`   | Tests that drive a real browser (Playwright, Chromium) on `tests/Fixtures/Notes` as a real web server (`NotesServer`, `NotesBrowser`). `[Category("Browser")]`. The browser install is in `docs/testing.md` |
 | `tests/Release.Tests/`   | Tests of the release archive, on the local feed                          |
 | `tests/Rules.Tests/`     | Tests of the code check through the analyzer entry (Roslyn analyzer test library) and of the formatting rules in a real build |

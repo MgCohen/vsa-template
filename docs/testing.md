@@ -6,7 +6,7 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 
 | Set | When | Commands | Budget on 4 cores |
 |---|---|---|---|
-| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Parity" --ignore-exit-code 8` | 1 min for the tests |
+| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | 1 min for the tests |
 | Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
 
 Run each set one time: the inner loop after each change, the full set one time before a merge. One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
@@ -19,7 +19,7 @@ Use the first kind in this list that can show the behavior.
 
 1. **In process.** The test calls the code directly: a query of the engine, a model rule, a host on a `LocalHost`, the analyzer entry through the Roslyn analyzer test library. Most tests are of this kind. Each one takes less than 0.1 s.
 2. **A referenced fixture.** The test project has a `ProjectReference` to a small module in `tests/Fixtures/`, and the test reads its types or its built DLL. The fixture builds with the solution, so the test itself runs in process.
-3. **A built fixture in the repository.** The test runs the engine or the compiler on a fixture folder in `tests/Fixtures/` that the solution builds (for example the Parity tests). Mark the class `[Category("Parity")]` or `[Category("Package")]`.
+3. **A built fixture in the repository.** The test runs the engine or the compiler on a fixture folder in `tests/Fixtures/` that the solution builds. Mark the class `[Category("Package")]`.
 4. **A workspace.** The test copies a fixture to a temporary folder with `Workspace.Create(folder)` and builds it from the packages of the local feed. Use it only for a behavior that only a real consumer build shows: the build files of a package, the check after the build, the severity of a finding in the build output. Mark the class `[Category("Package")]`.
 5. **A package test.** The test reads the packed files of the local feed (`LocalFeed.Path`) with no build. Mark the class `[Category("Package")]`.
 
@@ -30,7 +30,6 @@ A new workspace or a new pack needs a reason. Prefer one workspace for a class: 
 | Category | Put it on | The inner loop |
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
-| `Parity` | The parity tests of the check model (`tests/Engine.Tests/Model/Parity/`) | Skips it |
 | `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.
@@ -40,7 +39,7 @@ Put the category on the class, not on a single test. A class with no category is
 NUnit runs the classes of one test project one after the other, unless a class says otherwise. The test projects run at the same time. So the slowest project sets the time of the full set.
 
 - A class with its own workspace and no shared state can run at the same time as other such classes: `[Parallelizable(ParallelScope.Self)]` (for example `DefinitionBuildTests` and `SeverityBuildTests`, which share the base `ShopBuildTests` but each have their own workspace).
-- A class whose test cases share no state can run its cases at the same time: `[Parallelizable(ParallelScope.Children)]` (for example `ParityTests`: each case has its own temporary state folders).
+- A class whose test cases share no state can run its cases at the same time: `[Parallelizable(ParallelScope.Children)]`.
 - A class that changes a global state (the compiler server, an environment variable, a file of the repository) stays `[NonParallelizable]` (for example `SharedCompilerTests`).
 - Two tests that change or read the same fixture folder take `FixtureLock.Take(fixture)`. The lock works across test processes and across the threads of one process.
 
