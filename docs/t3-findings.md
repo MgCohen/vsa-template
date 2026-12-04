@@ -59,7 +59,7 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F49 | Stamp names and the job root | 5 | Job root, names with no collision |
 | F50 | Stamp reads in the Model module | 5 | Two Model commands |
 | F52 | Cost of the stamp inputs | 5 | More checks again, by design |
-| F53 | Source files with no compile | 5 | Recorded |
+| F53 | Source files with no compile | 5 | Accepted |
 
 ## F1: facts top fields for T1
 
@@ -541,4 +541,5 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** the build hook always runs after the compile, and the compile writes new facts. Only a manual `jobs build` with no build has this case.
 - **Disabled:** none.
 - **Ignored tests:** none.
-- **Fix needs:** a decision if the stamp hashes the source file marks (cost) or if `jobs build` always checks old facts.
+- **Decision:** accepted. A build compiles the project first and writes new facts, so the normal path does not skip. A manual `jobs build` with no compile is a rare case.
+- **Fix needs:** none.
