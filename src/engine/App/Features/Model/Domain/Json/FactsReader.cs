@@ -2,7 +2,6 @@ namespace Umpire.CheckModel;
 
 sealed class FactsReader {
     const string ExposedMember = "a member";
-    const string MutableMember = "a field or a setter";
 
     static readonly HashSet<string> SpecialBases = ["System.Object", "System.ValueType", "System.Enum", "System.Delegate", "System.MulticastDelegate"];
 
@@ -45,7 +44,7 @@ sealed class FactsReader {
             name,
             new TypeLocation(name.Namespace, 0, 0, plus < 0 ? null : name.FullName.Substring(0, plus)),
             Content(type, isFirst),
-            isFirst ? [.. type.Relations.Select(r => new ReferenceFact(Of(r.Target), KindOf(r), 0, 0, IsMember(r) ? ExposedMember : null))] : []);
+            isFirst ? [.. type.Relations.Select(r => new ReferenceFact(Of(r.Target), KindOf(r), 0, 0, IsMember(r) ? r.Member ?? ExposedMember : null))] : []);
     }
 
     TypeContent Content(FactsEntry type, bool isFirst) {
@@ -55,13 +54,13 @@ sealed class FactsReader {
         return new TypeContent(
             FactsTags.KindIn(tags),
             FactsTags.AccessIn(tags),
-            tags.Contains(FactsTags.Abstract),
-            tags.Contains(FactsTags.Static),
-            tags.Contains(FactsTags.Sealed),
-            tags.Contains(FactsTags.Record),
-            tags.Contains(FactsTags.Partial),
-            tags.Contains(FactsTags.ReadOnly),
-            tags.Contains(FactsTags.RefLike),
+            FactsTags.Has(tags, FactsTags.Abstract),
+            FactsTags.Has(tags, FactsTags.Static),
+            FactsTags.Has(tags, FactsTags.Sealed),
+            FactsTags.Has(tags, FactsTags.Record),
+            FactsTags.Has(tags, FactsTags.Partial),
+            FactsTags.Has(tags, FactsTags.ReadOnly),
+            FactsTags.Has(tags, FactsTags.RefLike),
             [],
             interfaces,
             interfaces,
@@ -69,7 +68,7 @@ sealed class FactsReader {
             [.. type.Relations.Where(r => r.Type is FactsRelation.Base or FactsRelation.Implements).SelectMany(r => r.Args).Select(Of).Distinct()],
             isFirst ? [.. type.Relations.Where(r => r.Type is FactsRelation.Attribute or FactsRelation.MemberAttribute).Select(Attribute)] : [],
             isFirst ? [.. type.Relations.Where(r => r.Type == FactsRelation.Expose).Select(Member)] : [],
-            tags.Contains(FactsTags.Mutable) ? [MutableMember] : [],
+            FactsTags.MutableIn(tags),
             direct is null || SpecialBases.Contains(Of(direct.Target).FullName) ? null : Shape(direct));
     }
 
@@ -100,10 +99,10 @@ sealed class FactsReader {
         Of(relation.Target),
         [Of(relation.Target), .. Chain(types[relation.Target])],
         [],
-        relation.Type == FactsRelation.MemberAttribute ? ExposedMember : null);
+        relation.Type == FactsRelation.MemberAttribute ? relation.Member ?? ExposedMember : null);
 
     MemberFact Member(FactsRelation relation) => new(
-        ExposedMember, MemberKind.Property,
+        relation.Member ?? ExposedMember, MemberKind.Property,
         relation.Access == FactsRelation.Public ? MemberAccess.Public : MemberAccess.Internal,
         [], [], [], false, false, false, false, false, false, false, false, false, 0,
         new TypeShape(Of(relation.Target).FullName, [Of(relation.Target)]));

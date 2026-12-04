@@ -195,6 +195,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 | Limit | `ILimit` | `atLeast`, `atMost`, `exactly` (`value`) |
 | Trait | `ITraitTag` | `static`, `sealed`, `immutable`, `anyOf`, `allOf`, `not` and more |
 | Verb | `IVerb` | `use`, `count`, `countTypes`, `are`, `match` |
+| Type tag (facts) | `ITypeTag` | `class`, `public`, `abstract`, `record` and more (`TypeTag`); `mutable` (`members`, `MutableTag`) |
 
 ### Facts file
 
@@ -202,7 +203,8 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 ```json
 {
-  "version": 6,
+  "version": 7,
+  "projectFile": "Definition/Engine.Definition.csproj",
   "types": [
     {
       "local": true,
@@ -214,7 +216,13 @@ The examples show one value on each line. The writer puts a tag object and each 
       "tags": [
         "class",
         "public",
-        "record"
+        "record",
+        {
+          "type": "mutable",
+          "members": [
+            "Names"
+          ]
+        }
       ],
       "relations": [
         {
@@ -231,7 +239,8 @@ The examples show one value on each line. The writer puts a tag object and each 
         {
           "type": "expose",
           "target": 2,
-          "access": "public"
+          "access": "public",
+          "member": "Names"
         },
         {
           "type": "use",
@@ -245,7 +254,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 | Field | Contains |
 |---|---|
-| `version` | 6 |
+| `version` | 7 |
 | `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
 | `notCompiled` | Source files of the project folder that the compile does not read |
 | `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs` |
@@ -272,7 +281,7 @@ The clean step of the check deletes a facts file whose project file does not exi
 | `local` | `true` for a type of this compile. Absent for an outside type |
 | `name`, `assembly` | The full metadata name and the assembly |
 | `paths` | The written source files, relative to the job root |
-| `tags` | Kind, access, then `abstract`, `static`, `sealed`, `record`, `partial`, `readonly`, `ref`, `mutable` |
+| `tags` | Kind, access, then `abstract`, `static`, `sealed`, `record`, `partial`, `readonly`, `ref` (words, `TypeTag`), then `{"type":"mutable","members":[...]}` (`MutableTag`) with the fields and setters that can change, in the order of the code |
 | `relations` | `FactsRelation` rows |
 
 | Relation field | Contains |
@@ -280,6 +289,7 @@ The clean step of the check deletes a facts file whose project file does not exi
 | `type` | `base`, `implements`, `expose`, `attribute`, `member-attribute`, `use` (in this order) |
 | `target`, `args` | Indexes into `types` |
 | `access` | `public` or `internal`, only on `expose` |
+| `member` | The member name, only on `expose` and `member-attribute`. A method has its parameter types, for example `Replay(App.Created)` |
 
 ### Stamp
 
@@ -357,8 +367,8 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
 | Definition data | `version` | 4 (`DefinitionData.CurrentVersion`) | Refuses the file. The next build writes it again |
-| Facts file | `version` | 6 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
-| Library facts | `version` | 6 | Refuses the file |
+| Facts file | `version` | 7 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
+| Library facts | `version` | 7 | Refuses the file |
 | Stamp | None | `StampRecord` (`path`, `value`) | Ignores the stamp. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.

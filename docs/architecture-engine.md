@@ -655,7 +655,7 @@ State/
 | Folder | Contains | Only writer |
 |---|---|---|
 | `Definitions/` | The definition data (version 4), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
-| `Facts/` | The facts of a project (version 6), paths relative to the job root | The analyzer entry, at the end of a compile |
+| `Facts/` | The facts of a project (version 7), paths relative to the job root | The analyzer entry, at the end of a compile |
 | `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
 
 **The State folder.**

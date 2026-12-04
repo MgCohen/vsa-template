@@ -17,7 +17,7 @@ public sealed class BadAppTests {
     static string ExposureFailures => Lines("UMP020102");
 
     [Test]
-    [Ignore("T3 PR 1: an expose relation has no member name, so the exposures of one target are one finding (F5). See docs/t3-findings.md.")]
+    [Ignore("The DLL facts of FixtureApps have no members, so no exposure names its member (F5). B2 moves the fixture to analyzer facts.")]
     public void The_bad_app_has_only_the_known_findings() {
         Assert.That(AllFindings.Value, Has.Count.EqualTo(19), Lines(null));
     }
@@ -73,7 +73,7 @@ public sealed class BadAppTests {
     [TestCase("InClosure")]
     [TestCase("InLocalFunction")]
     [TestCase("InIterator")]
-    [Ignore("T3 PR 1: a use relation has no member name (F5). See docs/t3-findings.md.")]
+    [Ignore("A use relation has no member: no rule reads the member of a use (F5). See docs/t3-findings.md.")]
     public void The_loader_gives_a_use_inside_compiler_generated_code_to_the_declaring_method(string method) {
         var handler = FixtureApps.Bad.Named("ArchiveInvoiceHandler");
         var uses = handler.References.Where(r => r.Fact.Member == method).Select(r => r.Fact.Target.Name);
@@ -112,7 +112,7 @@ public sealed class BadAppTests {
     }
 
     [Test]
-    [Ignore("T3 PR 1: an expose relation has no member name (F5). See docs/t3-findings.md.")]
+    [Ignore("The DLL facts of FixtureApps have no members, so no exposure names its member (F5). B2 moves the fixture to analyzer facts.")]
     public void A_public_member_that_exposes_a_use_only_part_gives_UMP020102() {
         Assert.That(ExposureFailures, Does.Contain(
             $"{Billing}/Presenters/InvoicePresenter.cs(6): error UMP020102: InvoicePresenter in Presenters ({BillingPart}/Presenters) "
@@ -126,7 +126,7 @@ public sealed class BadAppTests {
     [TestCase("InvoiceCreated", "Latest")]
     [TestCase("Invoice", "base type")]
     [TestCase("Invoice", "Equals(BadApp.Billing.Domain.Invoice)")]
-    [Ignore("T3 PR 1: an expose relation has no member name (F5). See docs/t3-findings.md.")]
+    [Ignore("The DLL facts of FixtureApps have no members, so no exposure names its member (F5). B2 moves the fixture to analyzer facts.")]
     public void A_public_member_that_implements_no_framework_interface_gives_UMP020102(string target, string member) {
         Assert.That(ExposureFailures, Does.Contain($"error UMP020102: BellPresenter in Presenters ({BillingPart}/Presenters) exposes {target} in")
             .And.Contain($") in {member} with Public access"));
@@ -140,7 +140,7 @@ public sealed class BadAppTests {
     }
 
     [Test]
-    [Ignore("T3 PR 1: an expose relation has no member name, so the exposures of one target are one finding (F5). See docs/t3-findings.md.")]
+    [Ignore("The DLL facts of FixtureApps have no members, so no exposure names its member (F5). B2 moves the fixture to analyzer facts.")]
     public void The_bad_app_has_only_the_known_exposure_failures() {
         Assert.That(ExposureFailures.Split(Environment.NewLine), Has.Length.EqualTo(6), ExposureFailures);
     }
