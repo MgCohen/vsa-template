@@ -42,8 +42,8 @@ The test app `tests/Fixtures/Notes` keeps its notes in memory (`Infrastructure/N
 
 ## Non-goals
 
-- **No EF Core package.** EF Core does not run in Unity with IL2CPP. The game consumers keep their state in an ECS world, and write it as an event log and facts files. A .NET server consumer can add EF Core in the `Infrastructure/` project of its module.
+- **No EF Core package.** EF Core does not run in Unity with IL2CPP. The game consumers keep their state in an ECS world, and write it as an event log and snapshots. A .NET server consumer can add EF Core in the `Infrastructure/` project of its module.
 
 ## Open questions
 
-- Should VSA ship a general in-memory adapter or a facts file adapter for `IRepository<T, TId>`?
+- Should VSA ship a general in-memory adapter or a snapshot adapter for `IRepository<T, TId>`?

@@ -65,7 +65,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         var packed = found.Value == entry.Type ? entry.Packed : null;
         return packed is not null && !loader.TakesPacked(found.Value)
             ? new Error(LoadAppCodes.NoPackedConstructor,
-                $"The block architecture {found.Value.FullName} has no public constructor with one Definition parameter, "
+                $"The block definition {found.Value.FullName} has no public constructor with one Definition parameter, "
                 + $"so the engine cannot check the kernel of the pack with {packed.FullName}. "
                 + "Use the same Umpire version for the pack and the engine (see UMP030401).")
             : loader.CreateDefinition(found.Value, packed);

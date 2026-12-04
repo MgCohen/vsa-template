@@ -32,7 +32,7 @@ public static class EntryFiles {
         var full = DiskPath.Of(file);
         var entry = new BlockEntry(Path.GetDirectoryName(full)!, EntryForm.File, null, full);
         if (name.Length == 0) {
-            return entry with { Problem = $"does not name an architecture: the key {Key} has no value" };
+            return entry with { Problem = $"does not name a definition: the key {Key} has no value" };
         }
         return TypeName.Parse(name) is { } type ? entry with { Type = type } : entry.Names(name, TypeName.NoAssembly);
     }

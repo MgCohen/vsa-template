@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Instructions for AI coding agents (and humans) working in SampleApp. SampleApp uses Umpire with the VSA pack: Vertical Slice Definition with one folder for each module.
+Instructions for AI coding agents (and humans) working in SampleApp. SampleApp uses Umpire with the VSA pack: Vertical Slice Architecture with one folder for each module.
 
 ## Layout
 

@@ -316,7 +316,7 @@ public class Part : IPartChain {
         var placer = string.Join(", ", Placers.Select(p => p.Name));
         throw new InvalidOperationException(
             $"Define: {placer} adds {child.Name}, but {child.Name} belongs to {owner}. "
-            + $"Only {owner}, or an architecture that derives from it, can place {child.Name}. "
+            + $"Only {owner}, or a definition that derives from it, can place {child.Name}. "
             + $"Add your own concept, place a block that holds {child.Name}, or give {child.Name} another OwnedBy.");
     }
 

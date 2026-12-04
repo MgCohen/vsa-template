@@ -101,7 +101,7 @@ static class BlockSearch {
     static Finding BadDefinition(BlockEntry entry) =>
         Error(BlocksCodes.BadDefinition, entry.Source,
             $"{Capital(entry.ToString())} {entry.Problem}. "
-            + $"Name the architecture with its full type name and its assembly, for example \"{Example}\".");
+            + $"Name the definition with its full type name and its assembly, for example \"{Example}\".");
 
     static Finding Error(string code, string file, string message) => new(code, FindingSeverity.Error, message, file);
 

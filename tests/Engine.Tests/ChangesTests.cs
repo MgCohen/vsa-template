@@ -156,7 +156,7 @@ public sealed class ChangesTests {
             File.WriteAllText(deps, Deps("2.0.0"));
             var version = Inputs();
             Directory.CreateDirectory(Path.Combine(root, "Tools", "Definition"));
-            File.WriteAllText(Path.Combine(root, "Tools", "Definition", "ToolsArchitecture.cs"), "class A;");
+            File.WriteAllText(Path.Combine(root, "Tools", "Definition", "ToolsDefinition.cs"), "class A;");
             var folder = Inputs();
 
             Assert.That(new[] { first, dll, version, folder }, Is.Unique);

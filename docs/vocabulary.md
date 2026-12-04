@@ -36,7 +36,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Kind | Meaning | Example |
 |---|---|---|
 | App | The root of the app code. It runs, and its app class is the check entry | `App/`, the root record `App`, `NotesApp`, `EngineApp` |
-| Definition | The root of the definition class of a block, with its records and externals | `Definition/`, the root record `Definition` |
+| Definition root | The root of the definition class of a block, with its records and externals | `Definition/`, the root record `Definition` (alias `DefinitionRoot`) |
 | Pack | A block with one architecture and its kernel | `src/packs/Vsa/`, the record `Pack` |
 | Core | Free base code that each app has, with no layer. It owns the hosts | `src/framework/Kernel/`, the root record `Core`, `Definition<TKernel>` |
 | Kernel root | The layer bases of a pack: the `kernel` part of `Define` | `src/packs/Vsa/Kernel/`, the record `Kernel` |

@@ -241,7 +241,7 @@ Thus no one placement is correct for each file. `RuleBook.For<T>() where T : Con
 
 ## Ownership
 
-A concept that is nested in an `Definition` class belongs to it, at any depth. Only the owner, or an architecture that derives from the owner, can place it.
+A concept that is nested in a `Definition` class belongs to it, at any depth. Only the owner, or a definition that derives from the owner, can place it.
 
 | Form | Owner |
 |---|---|
@@ -252,7 +252,7 @@ A concept that is nested in an `Definition` class belongs to it, at any depth. O
 | `OwnedBy => []` | None, also when nested |
 | A top-level record with no owner | None: shared vocabulary |
 
-The check reads `OwnedBy` first, then the `IOwnedBy<T>` interfaces, then the nesting. An owner that is not an `Definition` is an error. The body of a block adds parts as its home: the nesting architecture and the declared owners of the record. Thus a block with `OwnedBy => []` can still add the concepts of its home in another architecture.
+The check reads `OwnedBy` first, then the `IOwnedBy<T>` interfaces, then the nesting. An owner that is not a `Definition` is an error. The body of a block adds parts as its home: the nesting definition and the declared owners of the record. Thus a block with `OwnedBy => []` can still add the concepts of its home in another definition.
 
 ## Boundary
 
@@ -778,7 +778,7 @@ The table gives the severity in the mode `Error`.
 | `UMP030004` | 00 Run | Error | The engine stops with an exit code that is not 0 and does not report its findings, for example after a crash |
 | `UMP030101` | 01 Build | Error | The build of the root project fails. The check job does not run its other operations |
 | `UMP030301` | 03 Blocks | Error | A block has more than one check entry |
-| `UMP030302` | 03 Blocks | Error | A check entry names a type that does not load or that is not an `Definition` |
+| `UMP030302` | 03 Blocks | Error | A check entry names a type that does not load or that is not a `Definition` |
 | `UMP030303` | 03 Blocks | Error | No check entry is at or above the project, and no `--block` is given. The run stops |
 | `UMP030304` | 03 Blocks | Warning | A folder has a check entry in code and the key `umpire.architecture` in its `.umpireconfig`. The entry in code wins |
 | `UMP030305` | 03 Blocks | Warning | A project of the block has no Umpire package (see "Projects of a block") |
@@ -797,7 +797,7 @@ The table gives the severity in the mode `Error`.
 | `UMP030512` | 05 LoadApp | Error | `Definition/` of the app has source files, and no definition loads from it |
 | `UMP030513` | 05 LoadApp | Warning | A folder `Definition/` below the block folder has source files, and no DLL of the bin has them, for example below a project that the root project does not reference. The definition folder of the block, a folder `Tests/`, the folder of a `*.Tests.csproj`, the ignored folders and a folder with its own `.umpireconfig` and project do not count. The check runs if the definition of the block loads, and not for a used block. `umpire.check.project_checks = false` stops it |
 | `UMP030510` | 05 LoadApp | Error | No app class or no definition of the app loads, because an assembly is not in the bin or the reference folders. The message names each class, the type that did not load and its assembly (at most five) |
-| `UMP030505` | 05 LoadApp | Error | A pack names an architecture, but the block architecture has no constructor that takes it (an old Umpire version) |
+| `UMP030505` | 05 LoadApp | Error | A pack names a definition, but the block definition has no constructor that takes it (an old Umpire version) |
 
 A TOML error in `.umpireconfig` throws in the Blocks operation, and the job gives `UMP030001` with the file, the line and the column. CheckModel (group `08`) gives the rule findings of area `02`. Group `06` has no operation. The console report has no code. If `UMP030301` or `UMP030302` is about the block of the project, the run stops. If it is about an inner block, the run continues.
 

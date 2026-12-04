@@ -37,7 +37,7 @@ public sealed class Composer {
         }
         new Core(arguments).Install(services, types);
         kernel.Install(services, types);
-        var kernelServices = OpenDescriptors.ProjectFacts(services);
+        var kernelServices = OpenDescriptors.Snapshot(services);
         var moduleSettings = new ModuleSettings(settings);
         foreach (var module in types.Modules) {
             module.Install(services, moduleSettings);

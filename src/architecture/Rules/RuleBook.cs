@@ -46,7 +46,7 @@ public sealed class RuleBook {
         throw new InvalidOperationException(
             $"Rules of {scope}: {call}<{Concept.Display(subject)}>() names no part under {scope}. "
             + $"A concept rule has an implicit Under<{scope}>(). "
-            + $"Move the rule to the Rules of the architecture, or name a part of {scope}.");
+            + $"Move the rule to the Rules of the definition, or name a part of {scope}.");
     }
 
     public From For<T>(Depth? depth = null) where T : Concept {

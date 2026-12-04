@@ -6,7 +6,7 @@ namespace Styled.Infrastructure.Migrations
         public const string Text = "This text makes the line longer than the limit of one hundred and twenty characters for each line.";
     }
 
-    public sealed class InitFacts
+    public sealed class InitSnapshot
     {
     }
 }

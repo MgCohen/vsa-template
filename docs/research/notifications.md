@@ -71,7 +71,7 @@ A connector reads the log of the database (the Postgres WAL, the MySQL binlog) a
 
 The common pattern: write the notification to a table, and send `NOTIFY` with no payload or with the position only. The reader wakes on the notify, reads the table after its last position, and also polls at a slow interval in case it missed a notify (for example during a reconnect).
 
-The gap risk: a Postgres sequence gives the position before the commit. Two writers can commit in the other order (position 11 commits before position 10). A reader that has read 11 then skips 10. The fixes: read only below the oldest open transaction (`pg_facts_file_xmin`), or keep a list of missing positions and read them again for some time. SQLite does not have this problem, because only one writer at a time can commit.
+The gap risk: a Postgres sequence gives the position before the commit. Two writers can commit in the other order (position 11 commits before position 10). A reader that has read 11 then skips 10. The fixes: read only below the oldest open transaction (`pg_snapshot_xmin`), or keep a list of missing positions and read them again for some time. SQLite does not have this problem, because only one writer at a time can commit.
 
 ### SQLite
 

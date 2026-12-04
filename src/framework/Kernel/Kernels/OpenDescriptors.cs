@@ -28,7 +28,7 @@ sealed class OpenDescriptors {
         }
     }
 
-    internal static HashSet<ServiceDescriptor> ProjectFacts(IServiceCollection services) =>
+    internal static HashSet<ServiceDescriptor> Snapshot(IServiceCollection services) =>
         new(services, ByReference.Instance);
 
     internal static void Close(

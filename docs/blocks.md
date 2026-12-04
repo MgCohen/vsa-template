@@ -71,7 +71,7 @@ The check entry has five forms. The kinds above give the default form. Each form
 | `.umpireconfig` | `umpire.architecture = "<type>, <assembly>"` |
 
 - Each independent block has exactly one check entry. **Checked** (`UMP030301`).
-- A check entry names a type that loads and that is an `Definition`. **Checked** (`UMP030302`).
+- A check entry names a type that loads and that is a `Definition`. **Checked** (`UMP030302`).
 - An entry in code wins over the key `umpire.architecture` in the same folder. **Checked** (`UMP030304`, a warning).
 - A typed base counts only for a type that is not abstract. **Checked** (`FindBlocks`).
 - The framework definitions (`KernelDefinition`, `MessagesDefinition`, `ApiDefinition`, `ComponentDefinition`, in `src/framework/Kernel/Definition/`) have the folders of the block as parts, no rules and `DefaultPermission = Allow`. `KernelDefinition` and `MessagesDefinition` place the records `Core` and `MessagesComponent` with `InParentFolder()`, so each body is written one time. The same pipeline checks them as each other definition. A run of an app finds them as used blocks.

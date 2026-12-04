@@ -97,7 +97,7 @@ static class DefinitionSearch {
         if (definition.Kernel is not { } kernel) {
             return new Error(LoadAppCodes.OtherKernel,
                 $"The definition {named.FullName} names no kernel, and the app class {app.Type.FullName} names "
-                + $"{app.Kernels[0].FullName}. Inherit Definition<TKernel> or the architecture of the pack.");
+                + $"{app.Kernels[0].FullName}. Inherit Definition<TKernel> or the definition of the pack.");
         }
         var expected = OfKernels(app, definitions) is { Count: > 0 } matches ? matches[0].Kernel : null;
         return kernel == expected || kernel == app.Kernels[0]
@@ -123,7 +123,7 @@ static class DefinitionSearch {
 
     static Error NoDefinitionLoaded(string folder) =>
         new(LoadAppCodes.EmptyDefinitionFolder,
-            $"The folder {DefinitionType.FolderName} of the block {folder} has source files, and no architecture with a PDB "
+            $"The folder {DefinitionType.FolderName} of the block {folder} has source files, and no definition with a PDB "
             + "loads from it. Build the definition project, and give its DLL in the bin or in the folder umpire-definitions of the bin.");
 
     static Error Many(string problem, IReadOnlyList<DefinitionType> found) =>

@@ -65,6 +65,9 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F62 | Names that stay for the package work | 6 | Kept |
 | F63 | Name clashes of the renames | 6 | Aliases and other names |
 | F64 | Field `id` of a part row | 6 | Decided: version 4 |
+| F65 | Switch `UmpireSaveFacts` for a consumer | 6 | Fixed, no build test |
+| F66 | Cost of the inner config walk | 6 | Recorded, cost only |
+| F67 | Hand-over to vsa-unity: old state names | 6 | Hand-over |
 
 ## F1: facts top fields for T1
 
@@ -596,6 +599,30 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Ignored tests:** none.
 - **Fix needs:** none.
 
+## F65: switch `UmpireSaveFacts` for a consumer
+
+- **Break:** the analyzer reads `build_property.UmpireSaveFacts`, but `Umpire.Facts.targets` did not list `UmpireSaveFacts` in `CompilerVisibleProperty`. Thus `-p:UmpireSaveFacts=false` had no effect for a consumer. `UmpireSaveSnapshot` had the same gap before PR 6.
+- **Fix:** `Umpire.Facts.targets` adds `UmpireSaveFacts` to `CompilerVisibleProperty`. When the property is not set, the value is empty, and the analyzer uses the compiler process rule.
+- **Disabled:** none.
+- **Tests:** `AnalyzerTests` sets `build_property.UmpireSaveFacts` in the options of the analyzer. No test runs MSBuild with `-p:UmpireSaveFacts=false`.
+- **Ignored tests:** none.
+- **Fix needs:** a build test that runs a consumer build with `-p:UmpireSaveFacts=false` and finds no new facts file.
+
+## F66: cost of the inner config walk
+
+- **Break:** none. Each read of a stamp walks the full folder tree of the block to find the `.umpireconfig` files (`SourceFiles.ConfigFiles`, F61). The walk skips only output folders, folders that start with `.` or end with `~`, and `artifacts`. It does not skip `node_modules`, `Library/`, `Packages/` or `umpire.check.ignored_folders`.
+- **Effect:** a large block gives a slow stamp read. A `.umpireconfig` in an ignored folder is a stamp input, so a change to it checks the block again. This is a cost only: it never causes a wrong skip.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** use the ignored folders of the block in the walk, or keep the list of inner blocks from the Blocks operation.
+
+## F67: hand-over to vsa-unity: old state names
+
+- **Break:** vsa-unity can read `State/Snapshots/`, `*.snapshot.json` or `build/Umpire.Snapshot.targets`. PR 6 renames them, and the engine does not read the old names (F60).
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** vsa-unity follows the migration list below: `State/Facts/`, `*.facts.json`, `build/Umpire.Facts.targets`, `State/Definitions/` and the new type names.
+
 ## Migration list for consumers
 
 | Old name | New name | Kind |
@@ -613,6 +640,24 @@ The surface compare marked data as old in many runs on main, so the check lowere
 | `IOwnedBy<TArchitecture>`, `ArchitectureTest<TArchitecture>`, `VsaArchitectureTest<TArchitecture>` | `IOwnedBy<TDefinition>`, `ArchitectureTest<TDefinition>`, `VsaArchitectureTest<TDefinition>` | type parameter |
 | `Umpire.CheckModel.AppModel` | `Umpire.CheckModel.Architecture` | type |
 | `Umpire.CheckModel.Snapshot` | `Umpire.CheckModel.ProjectFacts` | type |
+| `Umpire.CheckModel.LoadedSnapshot` (property `Snapshot`) | `Umpire.CheckModel.LoadedFacts` (property `ProjectFacts`) | type |
+| `Umpire.CheckModel.SavedSnapshot` (property `Snapshot`) | `Umpire.CheckModel.SavedFacts` (property `ProjectFacts`) | type |
+| `Umpire.CheckModel.SnapshotProblem` | `Umpire.CheckModel.FactsProblem` | type |
+| `Umpire.CheckModel.SnapshotSet` | `Umpire.CheckModel.FactsSet` | type |
+| `Umpire.CheckModel.SnapshotText` | `Umpire.CheckModel.FactsText` | type |
+| `Umpire.CheckModel.SnapshotCache` | `Umpire.CheckModel.FactsCache` | type |
+| `Umpire.CheckModel.SnapshotTarget` | `Umpire.CheckModel.FactsTarget` | type |
+| `Umpire.CheckModel.SnapshotScope` | `Umpire.CheckModel.FactsScope` | type |
+| `Model.Infrastructure.DllSnapshots` | `Model.Infrastructure.DllProjectFacts` | type |
+| `Blocks.Infrastructure.StateSnapshots` | `Blocks.Infrastructure.StateFacts` | type |
+| `Umpire.CheckModel.Export.ArchitectureFile` | `Umpire.CheckModel.Export.DefinitionFile` | type |
+| `AppModel.Snapshots` | `Architecture.Facts` | property |
+| `CheckModelCommand.Architecture`, `ExportModelResult.Architecture`, `AppInput.Architecture` | `CheckModelCommand.Definition`, `ExportModelResult.Definition`, `AppInput.Definition` | property |
+| `StateLayout.Architectures`, `Snapshots`, `ArchitectureFile`, `SnapshotFile`, `ArchitectureFileName`, `SnapshotFileName` | `StateLayout.Definitions`, `Facts`, `DefinitionFile`, `FactsFile`, `DefinitionFileName`, `FactsFileName` | member |
+| `StateLayout.ArchitecturesFolder`, `SnapshotsFolder`, `ArchitectureExtension`, `SnapshotExtension` | `StateLayout.DefinitionsFolder`, `FactsFolder`, `DefinitionExtension`, `FactsExtension` | constant |
+| `RootConfig.ArchitectureOf` | `RootConfig.DefinitionNameOf` | member |
+| `DataCodes.NoSnapshot`, `DataCodes.OldSnapshot` | `DataCodes.NoFacts`, `DataCodes.OldFacts` (codes `UMP030802`, `UMP030803` stay) | constant |
+| `BlocksCodes.BadArchitecture` | `BlocksCodes.BadDefinition` (code stays) | constant |
 | `State/Architectures/` | `State/Definitions/` | folder |
 | `<FullTypeName>.architecture.json` | `<FullTypeName>.definition.json` | file |
 | `State/Snapshots/` | `State/Facts/` | folder |
@@ -621,13 +666,27 @@ The surface compare marked data as old in many runs on main, so the check lowere
 | `build/Umpire.Snapshot.targets` | `build/Umpire.Facts.targets` | file |
 | `"path"` of a part row in the definition data | `"id"` | JSON field |
 | `umpire.architecture = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa"` | `umpire.architecture = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa"` | config value |
+| `<AssemblyMetadata Include="Umpire.Architecture" Value="<Name>Architecture, <Assembly>" />` | `Value="<Name>Definition, <Assembly>"`: the key stays, a library that sets it changes the type name | assembly metadata |
 | "The snapshot of X is old" | "The facts of X are old" | message |
 | "The snapshot of X is not saved" | "The facts of X are not saved" | message |
 | "No snapshot of X is saved" | "No facts of X are saved" | message |
 | "<state>/Snapshots has no snapshot of the block X" | "<state>/Facts has no facts of the block X" | message |
+| "State/ has no snapshot of the block X" | "State/ has no facts of the block X" | message |
+| "... and its snapshot is in F. ... or remove the snapshot of the old project." | "... and its facts file is in F. ... or remove the facts file of the old project." | message |
 | "the snapshot does not exist" | "the facts file does not exist" | message |
 | "the architecture file has no sources" | "the definition file has no sources" | message |
 | "no architecture of the block X is in State/Architectures" | "no definition of the block X is in State/Definitions" | message |
-| "Inherit Architecture<TKernel>" | "Inherit Definition<TKernel>" | message |
+| "Inherit Architecture<TKernel> or the architecture of the pack." | "Inherit Definition<TKernel> or the definition of the pack." | message |
+| "Add a class that inherits Architecture<TKernel> for this kernel" | "Add a class that inherits Definition<TKernel> for this kernel" | message |
+| "The block architecture X has no public constructor with one Architecture parameter" | "The block definition X has no public constructor with one Definition parameter" | message |
+| "X has no public constructor with one Architecture parameter." | "X has no public constructor with one Definition parameter." | message |
+| "... and no architecture with a PDB loads from it." | "... and no definition with a PDB loads from it." | message |
+| "does not name an architecture: the key umpire.architecture has no value" | "does not name a definition: the key umpire.architecture has no value" | message |
+| "Name the architecture with its full type name and its assembly" | "Name the definition with its full type name and its assembly" | message |
+| "a Block<TArchitecture> type" | "a Block<TDefinition> type" | message |
+| "Only X, or an architecture that derives from it, can place Y." | "Only X, or a definition that derives from it, can place Y." | message |
+| "Move the rule to the Rules of the architecture" | "Move the rule to the Rules of the definition" | message |
+| "The architecture XArchitecture would inherit itself (CS0146)." | "The definition XDefinition would inherit itself (CS0146)." | message |
+| "Adds a pack variant: a kernel that inherits VsaKernel, and an architecture for that kernel." | "Adds a pack variant: a kernel that inherits VsaKernel, and a definition for that kernel." | message |
 | "X does not inherit Umpire.Architecture.Architecture" | "X does not inherit Umpire.Architecture.Definition" | message |
-| "Name an Architecture in OwnedBy or IOwnedBy<T>" | "Name a Definition in OwnedBy or IOwnedBy<T>" | message |
+| "X is not an Architecture. Name an Architecture in OwnedBy or IOwnedBy<T>" | "X is not a Definition. Name a Definition in OwnedBy or IOwnedBy<T>" | message |

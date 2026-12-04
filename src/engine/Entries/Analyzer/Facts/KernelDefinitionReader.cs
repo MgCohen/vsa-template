@@ -9,11 +9,11 @@ static class KernelDefinitionReader {
 
     public static string? Read(Compilation compilation) {
         var entry = compilation.GetTypeByMetadataName(AppEntryType);
-        var architecture = compilation.GetTypeByMetadataName(DefinitionBaseType);
-        if (entry is null || architecture is null || AppKernel(compilation, entry) is not { } kernel) {
+        var definition = compilation.GetTypeByMetadataName(DefinitionBaseType);
+        if (entry is null || definition is null || AppKernel(compilation, entry) is not { } kernel) {
             return null;
         }
-        var found = Definitions(compilation, architecture).ToList();
+        var found = Definitions(compilation, definition).ToList();
         foreach (var current in KernelChain(kernel)) {
             var matches = found.Where(f => SymbolEqualityComparer.Default.Equals(f.Kernel, current)).ToList();
             var roots = matches.Where(m => !matches.Any(other => other != m && Inherits(m.Type, other.Type))).ToList();
@@ -45,23 +45,23 @@ static class KernelDefinitionReader {
         }
     }
 
-    static IEnumerable<DefinitionOfKernel> Definitions(Compilation compilation, INamedTypeSymbol architecture) {
-        var holder = architecture.ContainingAssembly;
+    static IEnumerable<DefinitionOfKernel> Definitions(Compilation compilation, INamedTypeSymbol definition) {
+        var holder = definition.ContainingAssembly;
         var assemblies = new[] { compilation.Assembly }.Concat(compilation.SourceModule.ReferencedAssemblySymbols)
             .Where(a => SymbolEqualityComparer.Default.Equals(a, holder) || a.Modules.Any(m => m.ReferencedAssemblySymbols
                 .Any(r => SymbolEqualityComparer.Default.Equals(r, holder))));
         foreach (var assembly in assemblies) {
             foreach (var type in Symbols.TypesOf(assembly.GlobalNamespace).Where(t => t.TypeKind == TypeKind.Class && !t.IsGenericType)) {
-                if (KernelOf(type, architecture) is { } kernel) {
+                if (KernelOf(type, definition) is { } kernel) {
                     yield return new DefinitionOfKernel(type, kernel);
                 }
             }
         }
     }
 
-    static INamedTypeSymbol? KernelOf(INamedTypeSymbol type, INamedTypeSymbol architecture) {
+    static INamedTypeSymbol? KernelOf(INamedTypeSymbol type, INamedTypeSymbol definition) {
         for (var current = type.BaseType; current is not null; current = current.BaseType) {
-            if (SymbolEqualityComparer.Default.Equals(current.OriginalDefinition, architecture)) {
+            if (SymbolEqualityComparer.Default.Equals(current.OriginalDefinition, definition)) {
                 return current.TypeArguments[0] is INamedTypeSymbol { TypeKind: not TypeKind.TypeParameter } kernel
                     ? kernel.OriginalDefinition
                     : null;

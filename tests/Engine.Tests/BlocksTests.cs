@@ -485,7 +485,7 @@ public sealed class BlocksTests {
         }
     }
 
-    [TestCase("umpire.architecture = \"\"", "does not name an architecture: the key umpire.architecture has no value")]
+    [TestCase("umpire.architecture = \"\"", "does not name a definition: the key umpire.architecture has no value")]
     [TestCase("umpire.architecture = \"Lib.X\"", "names \"Lib.X\", but the name has no assembly")]
     public void A_bad_entry_file_gives_its_reason(string text, string reason) {
         var root = TempFolder.Create();

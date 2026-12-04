@@ -21,8 +21,8 @@ sealed class StateBlock : IDisposable {
 
     public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
-    public string Save(string architecture, DefinitionData data) {
-        var file = Layout.DefinitionFile(architecture);
+    public string Save(string definition, DefinitionData data) {
+        var file = Layout.DefinitionFile(definition);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file, data.Write());
         return file;
@@ -30,11 +30,11 @@ sealed class StateBlock : IDisposable {
 
     public bool Save(ProjectFacts facts) => FactsFile.Save(FactsFileOf(facts.Project), facts with { Block = facts.Block ?? "." });
 
-    public Architecture Load(string architecture, StateInput? input = null) =>
-        StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = architecture });
+    public Architecture Load(string definition, StateInput? input = null) =>
+        StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = definition });
 
-    public Report Check(string architecture, StateInput? input = null) =>
-        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = architecture }, new BlockFolderSource());
+    public Report Check(string definition, StateInput? input = null) =>
+        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = definition }, new BlockFolderSource());
 
     public void Dispose() => TempFolder.Delete(root);
 }

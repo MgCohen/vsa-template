@@ -463,7 +463,7 @@ Umpire uses reflection only in the places below. Each other part gets its types 
 | `RequestConverter`, `RequestNames`, `RequestBinder` (Composition) | `GetProperty`, `GetConstructors`, `ConstructorInfo.Invoke` | Reads the static `Group` and `Name` and the constructor of each request at start, and makes the request from the values of an operation |
 | `CommandLine` (Hosts.Console) | `GetConstructors`, `Invoke` | Binds the command-line values to the constructor of the request |
 | `VsaUnitTest` (Testing.Unit) | `LoadedTypes.Of`, `ClosedBase.Of` | Finds the handler of a command. A request goes through the `LocalHost` of the test app |
-| `AppLoader` (engine console entry) | `AssemblyLoadContext`, `Activator`, `GetProperty` | Creates the one definition type: the app class (then reads its architecture) or the architecture |
+| `AppLoader` (engine console entry) | `AssemblyLoadContext`, `Activator`, `GetProperty` | Creates the one definition type: the app class (then reads its definition) or the definition |
 | `CodeRule` (engine core, CodeCheck) | `GetTypes`, `Activator`, `GetMethod` | Finds the code rule classes in the engine assembly, also in the compiler |
 
 The table does not list the uses that only read metadata, for example `IsAssignableFrom`, `GetInterfaces` and `GetGenericArguments`.
