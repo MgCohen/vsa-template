@@ -61,6 +61,21 @@ public sealed class FactsFileTests {
         Assert.That(read.Unplaced.Select(u => u.Name), Is.EqualTo(new[] { "Sample.Hidden" }));
     }
 
+    [Test]
+    public void A_compiler_made_type_and_its_relations_are_not_in_the_facts_file() {
+        var generated = Samples.Type("<RegexGenerator_g>F00__Version_1", Samples.Use("Note", 4));
+        var user = Samples.Type("Parser", Samples.Use("<RegexGenerator_g>F00__Version_1", 5));
+        var facts = ProjectFacts.Of("Sample", [Samples.File("Data/Parser.cs", user), Samples.File("Data/Regex.g.cs", generated)])
+            with { Unplaced = [new UnplacedType("Sample.<RegexGenerator_g>F00__Version_1+Runner")] };
+
+        var text = facts.Write();
+
+        Assert.Multiple(() => {
+            Assert.That(text, Does.Not.Contain("<"));
+            Assert.That(Names(text), Does.Contain("Sample.Parser"));
+        });
+    }
+
     static ProjectFacts Sample() {
         var content = new TypeContent(
             TypeKind.Class, MemberAccess.Public, false, false, true, false, false, false, false, [],

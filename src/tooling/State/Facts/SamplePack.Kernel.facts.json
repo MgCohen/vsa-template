@@ -26,7 +26,7 @@
       "name":"System.Runtime.CompilerServices.IsExternalInit",
       "assembly":"SamplePack.Kernel",
       "paths":[
-        "C:/Dev/vsa-template.wt/orch-b95018ad/src/packages/Umpire/build/Polyfills~/IsExternalInit.cs"
+        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
       ],
       "tags":[
         "class",

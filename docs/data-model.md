@@ -261,7 +261,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 | `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs` |
 | `types` | `FactsEntry` rows, sorted by name, then by assembly |
 
-Each path in a facts file is relative to the job root: the folder of the root `.umpireconfig`. A file outside the job root keeps its full path. The reader computes the other values of a compile:
+Each path in a facts file is relative to the job root: the folder of the root `.umpireconfig`. A file outside the job root gets a path with `../`, for example a shared build file; only a file on another drive keeps its full path. So a facts file has no path of the clone. The reader computes the other values of a compile:
 
 | Value | Source on read |
 |---|---|

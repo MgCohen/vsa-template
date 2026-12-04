@@ -78,7 +78,9 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Write("Definition/ShopDefinition.cs", Failing);
         var withPdb = Findings(Build());
         var artifacts = Path.Combine(Workspace.Src, "artifacts");
-        foreach (var pdb in Directory.GetFiles(artifacts, "*.pdb", SearchOption.AllDirectories)) {
+        var pdbs = Directory.GetFiles(artifacts, "*.pdb", SearchOption.AllDirectories);
+        Assert.That(pdbs, Is.Not.Empty);
+        foreach (var pdb in pdbs) {
             File.Delete(pdb);
         }
 

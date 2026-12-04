@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Utility;
+
 public static class FactsFile {
     public static bool Save(string file, ProjectFacts facts) => StateFile.Save(file, facts.Write(), touch: true);
 
@@ -17,5 +19,6 @@ public static class FactsFile {
         };
     }
 
-    static string PathOf(string from, string root, string path) => BlockPath.Of(root, BlockPath.In(from, path));
+    static string PathOf(string from, string root, string path) =>
+        RelativePath.Of(root, BlockPath.In(from, path)).Replace(Path.DirectorySeparatorChar, '/');
 }

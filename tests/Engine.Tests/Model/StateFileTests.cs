@@ -83,6 +83,18 @@ public sealed class StateFileTests {
     }
 
     [Test]
+    public void A_file_outside_the_job_root_gets_a_relative_path_and_not_the_path_of_the_clone() {
+        using var temp = new TempState();
+        var shared = Path.Combine(Path.GetDirectoryName(temp.Block)!, "Shared~", "IsExternalInit.cs");
+        var facts = ProjectFacts.Of("Sample", [Samples.File(shared, Samples.Type("IsExternalInit"))]) with { Root = temp.Block };
+
+        temp.State.Save(facts);
+        var text = File.ReadAllText(temp.State.FactsFileOf("Sample"));
+
+        Assert.That(text, Does.Contain("\"../Shared~/IsExternalInit.cs\"").And.Not.Contain(Path.GetDirectoryName(temp.Block)!.Replace(Path.DirectorySeparatorChar, '/')));
+    }
+
+    [Test]
     public void A_facts_file_with_the_same_facts_is_not_written_again() {
         using var temp = new TempState();
         var first = ProjectFacts.Of("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]);

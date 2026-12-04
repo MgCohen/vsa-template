@@ -12,14 +12,14 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 4 |
 | Definition data | 7 |
-| Architecture | 5 |
+| Architecture | 4 |
 | Stamps | 4 |
 | Rules and API | 5 |
 | Docs and tests | 6 |
 
 ### Facts
 
-- F2: write only the direct interfaces in `implements`.
+- F2: keep all interfaces in `implements` until the facts have type parameters (see F2).
 - F3: decide the position of a use finding.
 - F4: give a file to each relation, or search the file of each use finding.
 - F11: add a kind on `use` only if a rule needs it.
@@ -36,8 +36,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 ### Architecture
 
-- F8: merge the library facts of the definition assemblies.
-- F17: resolve an entry of a base concept to its kinds.
 - F42: measure the load time on a large `State/` folder.
 - F68: decide if a used block outside the `State/` scope needs facts, or a finding.
 - F72: hash the facts of the definition project in the definition file, so that the compile sees each change of the definition.
@@ -77,7 +75,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F5 | Member names | 1 | Fixed: version 7, 5 tests ignored |
 | F6 | Generated files | 1 | Test changed |
 | F7 | Freshness of library facts | 1 | Fixed in CR35: facts next to the DLL |
-| F8 | Architecture selection by kernel | 1 | App kernel only |
+| F8 | Architecture selection by kernel | 1 | Fixed: chain from all State facts |
 | F9 | Old facts and surfaces | 1 | Tests removed |
 | F10 | Findings that old data hid | 1 | Fixed: rule restored |
 | F11 | Kinds of uses | 1 | All read as Type |
@@ -86,7 +84,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F14 | Settings part of a module | 2 | Rule added, baseline changed |
 | F15 | Two kinds of TakenBy | 2 | Kept, not decided in PR 4 |
 | F16 | Old definition files in State | 2 | Fixed by F26 |
-| F17 | Rules of a base concept | 2 | Text names the base concept |
+| F17 | Rules of a base concept | 2 | Decided: text as written |
 | F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
 | F19 | Gaps of TakenBy and InSame | 2 | Recorded, not fixed in PR 4 |
 | F20 | Option level `.umpireconfig` | 3 | Not read |
@@ -156,7 +154,8 @@ The items below still need a fix. The full text of each item is in its section.
   - A nested type argument is not in `args`. For `Api : Base<List<InternalDto>>`, the exposure check does not see `InternalDto` (false negative).
   - The type arguments of a deeper base go to the direct `base` relation. For `A : B` and `B : Deep<Hidden>`, the exposure check gives A a "base type" exposure of `Hidden` (false positive).
   - The position of an argument in `TypeShape.Types` can differ from the old position.
-- **Fix needs:** the Architecture (PR 4) merges the types of all facts files. Then `implements` can hold only the direct interfaces, and the chain comes from the merged types.
+- **Open:** a closed interface of a base type needs the type parameters of the base and the positions of the type arguments. For example, `SampleApp : App<SampleKernel>` gets `IAppEntry<SampleKernel>` from `App<TKernel> : IAppEntry<TKernel>`, and the kernel search (`AppKernels`, F8) reads that closed form. The facts have no type parameters, so the merged types cannot make it from direct interfaces. `implements` keeps all interfaces until the facts have the type parameters of a generic type and the position of each type argument of a relation (a design item).
+- **Fix needs:** type parameters in the facts, then only the direct interfaces in `implements`.
 
 ## F3: lines of findings
 
@@ -206,7 +205,8 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** the facts file has no `architecture` field (K14). The check selects the architecture by the Definition/ folder, then by the kernel chain of the app class, then by `umpire.architecture`.
 - **Cause:** the kernel chain comes from the facts (`AppKernels`): the type argument of `IAppEntry<T>` and its base chain. A kernel base outside all loaded facts is not in the chain.
 - **Disabled:** none.
-- **Fix needs:** the Architecture (PR 4) merges the library facts of the definition assemblies. Then the chain is complete.
+- **Fixed:** `AppKernels` finds the kernel in all facts files of `State/`, with the local entry first, so the chain of a kernel in another project is complete. A kernel only in a library is its own chain, and the kernel field of a definition names it. Test: `AppKernelsTests`.
+- **Fix needs:** none.
 
 ## F9: old facts and surfaces
 
@@ -296,7 +296,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** item 4 of the plan.
 - **Disabled:** none. The subjects of the rule are all parts of the kinds of `Module`, so the export gives each part its rule, and the findings stay. Only the rule text changed.
 - **Ignored tests:** none.
-- **Fix needs:** the Architecture (PR 4) resolves an entry of a base concept to its kinds.
+- **Decided:** the rule text names the rule as the code wrote it, on the base concept. The resolve (`DataResolve`) gives the rule to each part of each kind, so each finding is on the right part. A text for each kind is a change of the finding text (design D2).
+- **Fix needs:** none.
 
 ## F18: counts of `HasTypes<object>`
 
