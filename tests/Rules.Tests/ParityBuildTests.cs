@@ -6,7 +6,8 @@ namespace Rules.Tests;
 [Parallelizable(ParallelScope.Self)]
 [Category("Package")]
 public sealed class ParityBuildTests : ShopBuildTests {
-    static readonly Regex RuleFinding = new(@"(?:warning|error) (UMP02\d+: [^\[\r\n]*)", RegexOptions.Compiled);
+    static readonly Regex RuleFinding =
+        new(@"(?<file>[^\s(:]+\.cs)(?:\(\d+,\d+\))?: (?:warning|error) (?<finding>UMP02\d+: [^\[\r\n]*)", RegexOptions.Compiled);
 
     string Engine => Path.Combine(Workspace.Env["NUGET_PACKAGES"], "umpire.engine", LocalFeed.Version, "tools", "net8.0", "umpire-engine.dll");
 
@@ -22,11 +23,13 @@ public sealed class ParityBuildTests : ShopBuildTests {
             "--bin", Path.Combine(Workspace.Src, "artifacts", "bin", "Shop", "debug"));
 
         Assert.Multiple(() => {
-            Assert.That(Findings(compile), Has.Some.StartsWith("UMP020101").And.Some.StartsWith("UMP020202"), compile.Output);
+            Assert.That(Findings(compile), Has.Some.StartsWith("Order.cs UMP020101").And.Some.StartsWith("Clock.cs UMP020202"), compile.Output);
             Assert.That(Findings(job), Is.EqualTo(Findings(compile)), job.Output);
         });
     }
 
     static IReadOnlyList<string> Findings(DotnetResult result) =>
-        [.. RuleFinding.Matches(result.Output).Select(match => match.Groups[1].Value.Trim()).Distinct().Order(StringComparer.Ordinal)];
+        [.. RuleFinding.Matches(result.Output)
+            .Select(match => $"{Path.GetFileName(match.Groups["file"].Value)} {match.Groups["finding"].Value.Trim()}")
+            .Distinct().Order(StringComparer.Ordinal)];
 }

@@ -503,8 +503,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** `DllRun` and `ModelRun` (`tests/Engine.Tests/Model/Parity/`) write the `State/` layout with `StateBlock`. `ModelRun` still gives the folder to the analyzer with the MSBuild property `UmpireCheckState`, which the analyzer does not read.
 - **Cause:** the old layout is removed (F34). `ParityTests` was already ignored ("State/ layout: parity fixture needs a rewrite").
-- **Disabled:** `ParityTests` stays ignored. PR 4 changes the code only so that it compiles.
-- **Ignored tests:** `ParityTests` (all cases, ignored before PR 4).
+- **Ignored tests:** none.
 - **Fixed:** `Rules.Tests/ParityBuildTests` (category `Package`) builds the Shop workspace with code that breaks rules, with the hook off (`-p:UmpireEngine=false`), and runs `jobs check` on the same `State/` and bin. The findings of the type check of the compile and of the job are the same. The old Parity tests are removed (#482).
 - **Fix needs:** none.
 
