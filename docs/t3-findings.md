@@ -12,7 +12,7 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 7 |
 | Definition data | 7 |
-| Architecture | 7 |
+| Architecture | 6 |
 | Stamps | 4 |
 | Rules and API | 6 |
 | Docs and tests | 5 |
@@ -44,7 +44,6 @@ The items below still need a fix. The full text of each item is in its section.
 - F21: give library facts of the definition assemblies in source mode, then remove the bridge.
 - F22: fix F21.
 - F38: fix F21.
-- F41: give a fixed order to equal data levels in `MergedChains`.
 - F42: measure the load time on a large `State/` folder.
 
 ### Stamps
@@ -115,7 +114,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F38 | Concept chains from the merged facts | 4 | Bridge kept in source mode |
 | F39 | Parity runs on the State/ layout | 4 | Compile only, still ignored |
 | F40 | Edge cases of `UMP020207` | 4 | Recorded, 1 test added |
-| F41 | Order of the full-name lookup in `MergedChains` | 4 | Recorded |
+| F41 | Order of the full-name lookup in `MergedChains` | 4 | Fixed: order by assembly |
 | F42 | Full load before the NoFacts step in the analyzer | 4 | Recorded |
 | F43 | No test of the shipped `libraries/` step | 4 | Recorded |
 | F44 | Run stamp and `UMP030201` | 5 | Removed, tests changed |
@@ -515,10 +514,10 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** `MergedChains` finds a concept with no assembly by its full name (`byName`). If two merged types have one full name and the same data level, the first entry stays. The result then depends on the order of the facts files.
 - **Cause:** the lookup replaces an entry only if the new entry has more data (`MergedData`).
-- **Disabled:** none.
-- **Tests:** `MergedChainsTests.Two_facts_files_with_one_full_name_give_the_chain_of_the_assembly_in_each_order` covers a name with an assembly only.
+- **Fixed:** for equal data levels, the lookup keeps the type with the first assembly name in ordinal order.
+- **Tests:** `MergedChainsTests.Two_facts_files_with_one_full_name_give_the_chain_of_the_assembly_in_each_order`, `A_name_with_no_assembly_gives_the_chain_of_the_first_assembly_by_name_in_each_order`.
 - **Ignored tests:** none.
-- **Fix needs:** a fixed order for equal data levels (for example by assembly name), or a finding for two types with one full name.
+- **Fix needs:** none.
 
 ## F42: full load before the NoFacts step in the analyzer
 

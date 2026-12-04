@@ -29,6 +29,17 @@ public sealed class MergedChainsTests {
         });
     }
 
+    [Test]
+    public void A_name_with_no_assembly_gives_the_chain_of_the_first_assembly_by_name_in_each_order() {
+        var facts = new[] { Facts("Second", "Sample.Other"), Facts("First", "Sample.Base") };
+        var name = Concept with { Assembly = "" };
+
+        Assert.Multiple(() => {
+            Assert.That(Chains(facts, null).BasesOf(name), Is.EqualTo(new[] { "Sample.Layer", "Sample.Base" }));
+            Assert.That(Chains([.. facts.Reverse()], null).BasesOf(name), Is.EqualTo(new[] { "Sample.Layer", "Sample.Base" }));
+        });
+    }
+
     static MergedChains Chains(IReadOnlyList<ProjectFacts> facts, IConceptChains? given) =>
         new(TypeMerge.Of(facts.Select(s => LoadedFacts.Of(".", s)), null).Types, _ => null, given);
 
