@@ -1,0 +1,76 @@
+namespace CheckModel.Tests;
+
+using System.Text;
+using Umpire.CheckModel;
+
+public sealed class FactsFileTests {
+    static readonly TypeName Base = new("Kit.Base`1", "Kit");
+    static readonly TypeName Root = new("Kit.Root", "Kit");
+    static readonly TypeName Handler = new("Kit.IHandler`1", "Kit");
+    static readonly TypeName Note = new("Sample.Note", "Sample");
+    static readonly TypeName Store = new("Sample.Store", "Sample");
+    static readonly TypeName Object = new("System.Object", "netstandard");
+
+    [Test]
+    public void Two_writes_of_one_snapshot_give_the_same_bytes_with_lf_and_no_bom() {
+        using var temp = new TempState();
+        var file = temp.State.SnapshotFile("Sample");
+
+        temp.State.Save(Sample());
+        var first = File.ReadAllBytes(file);
+        File.Delete(file);
+        temp.State.Save(Sample());
+        var second = File.ReadAllBytes(file);
+
+        Assert.Multiple(() => {
+            Assert.That(second, Is.EqualTo(first));
+            Assert.That(first.Take(3), Is.Not.EqualTo(Encoding.UTF8.GetPreamble()));
+            Assert.That(Encoding.UTF8.GetString(first), Does.Not.Contain("\r"));
+        });
+    }
+
+    [Test]
+    public void A_type_reference_is_an_index_into_the_sorted_types_list_and_no_entry_has_an_id() {
+        var text = Sample().Write();
+
+        Assert.Multiple(() => {
+            Assert.That(text, Does.Not.Contain("\"id\""));
+            Assert.That(text, Does.Contain("\"version\":5"));
+            Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
+            Assert.That(text, Does.Contain("{\"type\":\"base\",\"target\":0,\"args\":[3]}"));
+        });
+    }
+
+    [Test]
+    public void A_read_gives_the_base_chain_the_interfaces_and_the_type_arguments_back() {
+        var store = SnapshotText.Read(Sample().Write()).Files.Single().Types.Single().Content;
+
+        Assert.Multiple(() => {
+            Assert.That(store.Bases, Is.EqualTo(new[] { Store, Base, Root, Object, Handler }));
+            Assert.That(store.BaseArguments, Is.EqualTo(new[] { Note }));
+            Assert.That(store.AllInterfaces.Select(i => i.Types[0]), Is.EqualTo(new[] { Handler }));
+            Assert.That(store.Base!.Types, Is.EqualTo(new[] { Base, Note }));
+            Assert.That(store.IsSealed, Is.True);
+        });
+    }
+
+    [Test]
+    public void A_type_with_no_file_is_a_local_entry_with_no_path_and_reads_as_unplaced() {
+        var read = SnapshotText.Read((Sample() with { Unplaced = [new UnplacedType("Sample.Hidden")] }).Write());
+
+        Assert.That(read.Unplaced.Select(u => u.Name), Is.EqualTo(new[] { "Sample.Hidden" }));
+    }
+
+    static Snapshot Sample() {
+        var content = new TypeContent(
+            TypeKind.Class, MemberAccess.Public, false, false, true, false, false, false, false, [],
+            [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])], [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])],
+            [Store, Base, Root, Object, Handler], [Note], [], [], [], new TypeShape("Kit.Base`1<Sample.Note>", [Base, Note]));
+        var store = new TypeFacts(Store, new TypeLocation("Sample", 3, 14), content, []);
+        return Snapshot.Of("Sample", [Samples.File("Data/Store.cs", store)]);
+    }
+
+    static IEnumerable<string> Names(string text) => text.Split('\n')
+        .Where(line => line.TrimStart().StartsWith("\"name\":", StringComparison.Ordinal))
+        .Select(line => line.Trim().Substring("\"name\":\"".Length).TrimEnd(',').TrimEnd('"'));
+}

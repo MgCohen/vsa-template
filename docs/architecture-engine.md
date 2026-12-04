@@ -476,15 +476,15 @@ The check model reads the source file and the place of each type from the snapsh
 |---|---|---|
 | 1 | A DLL that an `External` part names (ExportModel, in memory, see "DLL facts") | Types with their PDB source paths |
 | 2 | `libraries/<Assembly>.json` next to the engine DLL. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/` | Library facts, source paths under `/_/` |
-| 3 | The `externals` of the snapshots | The full name and the base types of each external type, with no source path |
+| 3 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
 
-The `externals` leave out the framework assemblies (`System.*`, `Microsoft.*`, `netstandard`, `mscorlib`), and a chain stops at the first framework type. A type with no source path is not placed in a part.
+A type with no source path is not placed in a part.
 
 The Blocks operation reads the PDB of each DLL to find the check entries and the DLLs of a block (`BinReader`). An app DLL with no snapshot is not checked (see "DLL facts").
 
 ### DLL facts
 
-ExportModel reads the type facts of each DLL that an `External` part names, with `DllSource` of the Facts plugin. Reason: the `externals` of a snapshot have no source path, and a kernel body of an Umpire DLL binds by its PDB path. The facts stay in memory for one job (`ExportModelResult.Libraries`). Nothing writes them to `State/`.
+ExportModel reads the type facts of each DLL that an `External` part names, with `DllSource` of the Facts plugin. Reason: an outside type of a facts file has no source path, and a kernel body of an Umpire DLL binds by its PDB path. The facts stay in memory for one job (`ExportModelResult.Libraries`). Nothing writes them to `State/`.
 
 ```mermaid
 flowchart LR
@@ -641,7 +641,7 @@ State/
 | Folder | Contains | Only writer |
 |---|---|---|
 | `Architectures/` | The resolved definition, `sources`, `kernel` | ExportModel of `jobs build` (`ArchitectureFile.Write`) |
-| `Snapshots/` | The type facts, `block`, `projectFile`, `architecture`, `externals` | The analyzer entry, at the end of a compile |
+| `Snapshots/` | The facts of a project (version 5), `block`, `projectFile` | The analyzer entry, at the end of a compile |
 | `Stamps/` | The block stamps and the run stamp | The check, after a clean check |
 
 **The State folder.**

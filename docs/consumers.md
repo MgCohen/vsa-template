@@ -183,7 +183,7 @@ Each project then writes to `artifacts/bin/<Project>/` and `artifacts/obj/<Proje
 
 Keep `State/` in git, the stamps too. `umpire.paths.state` in the root `.umpireconfig` moves the folder (default `State`, relative to that file). See "State files" in [architecture-engine.md](architecture-engine.md).
 
-The external types of the Umpire DLLs come from the `externals` of each snapshot and from `tools/net8.0/libraries/` of the package `Umpire.Engine`, so the check reads no PDB of a package. A root project with more than one target framework (`TargetFrameworks`) needs no other property: each inner build checks its own target.
+The external types of the Umpire DLLs come from the outside entries of each facts file and from `tools/net8.0/libraries/` of the package `Umpire.Engine`, so the check reads no PDB of a package. A root project with more than one target framework (`TargetFrameworks`) needs no other property: each inner build checks its own target.
 
 These settings must be in place before NuGet imports the package files, so a package cannot give them:
 

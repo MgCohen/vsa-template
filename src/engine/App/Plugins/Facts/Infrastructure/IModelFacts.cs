@@ -11,7 +11,5 @@ public interface IModelFacts {
 
     IReadOnlyList<string> Kernels { get; }
 
-    IReadOnlyDictionary<TypeName, IReadOnlyList<TypeName>> ExternalBasesOf(Snapshot full);
-
     Snapshot Full();
 }

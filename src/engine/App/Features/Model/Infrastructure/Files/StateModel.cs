@@ -31,13 +31,12 @@ public static class StateModel {
     static readonly Regex SeverityKey =
         new(@"^umpire\.(?<code>UMP\d+)\.severity$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
-    // The architecture of a block: the architecture field of its snapshots (the analyzer selected it), else selection (a),
+    // The architecture of a block: selection (a), the kernel of the app entry in the facts of its projects (selection (b)),
     // umpire.architecture of the block config, and the architecture that the job loaded (the first build, before the analyzer
     // can read the architecture file).
     public static string? ArchitectureOf(StateFiles state, string block, IReadOnlyList<SavedSnapshot> own, string? loaded) =>
-        own.Select(s => s.Snapshot.Architecture).OfType<string>().Where(name => state.Architecture(name) is not null)
-            .GroupBy(name => name).OrderByDescending(group => group.Count()).Select(group => group.Key).FirstOrDefault()
-        ?? state.ByDefinitionFolder(block)
+        state.ByDefinitionFolder(block)
+        ?? state.ByKernel(AppKernels.Of(own.Select(s => s.Snapshot)))
         ?? Configured(block)
         ?? loaded;
 

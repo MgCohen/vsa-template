@@ -32,18 +32,9 @@ sealed class ProjectTrust {
     HashSet<string> FindOld() {
         var found = Names(snapshots.Libraries.Where(l => !Freshness.IsCurrent(l.Snapshot.Source, app.Block, app.Files)).Select(l => l.Snapshot.Project));
         var saved = snapshots.Saved;
-        var surfaces = snapshots.Own.Concat(saved).Distinct().ToDictionary(
-            s => s.Snapshot.Project, s => new Lazy<string>(() => Surface.Of(s.Snapshot)), StringComparer.OrdinalIgnoreCase);
         var hasNew = saved.Count > 0 && app.Files.HasNewSources(app);
-        foreach (var project in saved) {
-            if (hasNew || Freshness.OldFiles(project, app.Files).Any() || project.Snapshot.References.Any(r =>
-                missing.Contains(r.Name) || surfaces.TryGetValue(r.Name, out var surface) && surface.Value != r.Surface)) {
-                found.Add(project.Snapshot.Project);
-            }
-        }
-        bool Uses(LoadedSnapshot project) => project.Snapshot.References.Any(r => found.Contains(r.Name));
-        while (saved.FirstOrDefault(p => !found.Contains(p.Snapshot.Project) && Uses(p)) is { } next) {
-            found.Add(next.Snapshot.Project);
+        foreach (var project in saved.Where(project => hasNew || Freshness.OldFiles(project, app.Files).Any())) {
+            found.Add(project.Snapshot.Project);
         }
         return found;
     }

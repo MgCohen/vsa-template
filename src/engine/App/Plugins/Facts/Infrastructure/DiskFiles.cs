@@ -45,6 +45,15 @@ public static class DiskFiles {
         }
     }
 
+    public static bool IsNewer(string path, long ticks) {
+        try {
+            var file = new FileInfo(path);
+            return file.Exists && file.LastWriteTimeUtc.Ticks > ticks;
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) {
+            return true;
+        }
+    }
+
     static string FolderHash(string folder) => FileHash.OfText(string.Join("|", Files(folder).OrderBy(f => f, StringComparer.Ordinal)));
 
     static IEnumerable<string> Files(string folder) => Directory.GetFiles(folder, Sources).Select(Path.GetFileName)

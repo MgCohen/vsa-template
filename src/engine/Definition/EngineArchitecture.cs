@@ -22,7 +22,7 @@ public sealed class EngineArchitecture : VsaArchitecture {
         rules.For<Host>().Uses<Contracts.Requests>().And<Domain.Shared>().And<Infrastructure>().Under<Plugin>();
         rules.For<DefinitionRoot>().Uses<EngineLibraries>();
         rules.For<Entries>().Uses<App>(Depth.Self).And<Core>().And<UmpireLibraries>()
-            .And<EngineLibraries>().And<VersionLibraries>();
+            .And<EngineLibraries>().And<VersionLibraries>().And<ConfigLibraries>();
         rules.For<Entries>().Uses<Domain.Shared>().And<Infrastructure>().Under<Plugin>();
         rules.For<Entries>().Uses<Module>(Depth.Self).And<Contracts.Requests>().And<Composition>().And<MessagesParts.Contracts>();
     }

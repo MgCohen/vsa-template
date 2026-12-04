@@ -6,17 +6,6 @@ public sealed class ReferenceTrustTests {
     const string Store = "namespace Sample;\npublic class Store : Base;\n";
 
     [Test]
-    public void A_project_that_did_not_compile_against_the_saved_reference_gives_a_warning() {
-        using var build = Built();
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
-
-        build.Write("Ui/Base.cs", "namespace Sample;\npublic interface IStore;\npublic class Base : IStore;\n");
-        build.Analyze(build.Compile("Ui", "Ui/Base.cs"));
-
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Warning));
-    }
-
-    [Test]
     public void A_changed_method_body_of_the_reference_does_not_lower_the_finding() {
         using var build = Built();
 
@@ -35,24 +24,6 @@ public sealed class ReferenceTrustTests {
         build.Analyze(build.Compile("Ui", "Ui/Base.cs"));
 
         Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
-    }
-
-    [TestCase("[System.Obsolete] private int Hidden() => 2;")]
-    [TestCase("private int Field;")]
-    public void A_private_member_with_an_attribute_does_not_change_the_surface(string member) {
-        using var build = new SampleBuild("Data");
-        var first = SurfaceOf(build, "public partial class Base { public int P { get; private set; } }");
-
-        Assert.That(SurfaceOf(build, $"public partial class Base {{ public int P {{ get; }} {member} }}"), Is.EqualTo(first));
-        Assert.That(SurfaceOf(build, "public partial class Base { public int P { get; set; } }"), Is.Not.EqualTo(first));
-    }
-
-    [Test]
-    public void A_public_member_in_a_part_with_no_file_changes_the_surface() {
-        using var build = new SampleBuild("Data");
-        var first = Surfaces(build, "public partial class Other { public int P => 1; }", "partial ");
-
-        Assert.That(Surfaces(build, "public partial class Other { public string P => null!; }", "partial "), Is.Not.EqualTo(first));
     }
 
     [Test]
@@ -104,14 +75,6 @@ public sealed class ReferenceTrustTests {
     }
 
     [Test]
-    public void A_changed_type_with_no_file_changes_the_surface() {
-        using var build = new SampleBuild("Data");
-        var first = Surfaces(build, "public class Base;");
-
-        Assert.That(Surfaces(build, "public interface IStore; public class Base : IStore;"), Is.Not.EqualTo(first));
-    }
-
-    [Test]
     public void An_excluded_file_does_not_lower_a_count_in_the_analyzer_of_one_project() {
         using var build = new SampleBuild();
         build.Save(Samples.Layers with {
@@ -146,16 +109,6 @@ public sealed class ReferenceTrustTests {
     }
 
     [Test]
-    public void Two_saved_projects_that_reference_each_other_do_not_stop_the_job() {
-        using var build = Built();
-        var ui = build.Saved("Ui");
-        build.SaveSnapshot(ui with { References = [.. ui.References, new ProjectReference("Data", "old")] });
-
-        Assert.That(build.Check().Succeeded, Is.True);
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Warning));
-    }
-
-    [Test]
     public void A_generated_base_with_no_file_does_not_lower_the_finding() {
         using var build = new SampleBuild("Data");
         build.Save(Definition);
@@ -172,17 +125,6 @@ public sealed class ReferenceTrustTests {
         Uses = [new UseRule(false, [Samples.Entry(Samples.Data)], Permission.Allow, [Samples.Entry(Samples.Ui)],
             [new UsePair(1, 0, Access.Public, [], [])])],
     };
-
-    static string SurfaceOf(SampleBuild build, string type) {
-        build.Write("Data/Base.cs", $"namespace Sample;\n{type}\n");
-        return Surface.Of(new UmpireEngine.ProjectFacts(build.Compile("Data", "Data/Base.cs"), build.Block).Declared);
-    }
-
-    static string Surfaces(SampleBuild build, string generated, string modifier = "") {
-        build.Write("obj/Base.cs", $"namespace Sample;\n{generated}\n");
-        build.Write("Data/Other.cs", $"namespace Sample;\npublic {modifier}class Other;\n");
-        return Surface.Of(new UmpireEngine.ProjectFacts(build.Compile("Data", "Data/Other.cs", "obj/Base.cs"), build.Block).Declared);
-    }
 
     static SampleBuild Built() {
         var build = new SampleBuild("Ui", "Data");

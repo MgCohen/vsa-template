@@ -8,14 +8,12 @@ public static class LibraryExport {
 
     public static Snapshot Of(Snapshot project, FileMark? source, Func<string, string>? pathOf = null) {
         var loaded = LoadedSnapshot.Of("", project);
-        var types = project.Files.SelectMany(file => file.Types.Select(type => new LibraryType(
-            type.Name.FullName, (pathOf ?? Same)(loaded.FileOf(file)), type.Location.Line, type.Location.Column,
-            [.. type.Content.Bases.Where(b => b != type.Name)])));
-        return Of(project.Project, source, types);
+        var files = project.Files.Select(file => new FileFacts(
+            (pathOf ?? Same)(loaded.FileOf(file)).Replace('\\', '/'), "", 0, false,
+            [.. file.Types.Select(type => type with { Content = type.Content with { Members = [], MutableMembers = [] }, References = [] })]));
+        return Snapshot.Of(project.Project, files.GroupBy(f => f.Path).Select(g => g.First() with { Types = [.. g.SelectMany(f => f.Types)] }))
+            with { Source = source };
     }
-
-    public static TypeFacts TypeOf(TypeName name, IReadOnlyList<TypeName> bases) =>
-        Facts(name, new LibraryType(name.FullName, "", 0, 0, [.. bases.Where(b => b != name)]));
 
     static string Same(string path) => path;
 
