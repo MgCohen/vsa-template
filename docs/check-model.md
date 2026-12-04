@@ -170,7 +170,7 @@ A check that does not come to its end gives `UMP030801`: a warning in the mode `
 
 ## Compile facts and DLL facts
 
-The model gets the type facts of a project from one of two sources. `tests/Engine.Tests/Model/Parity` compares them on the fixtures and on the blocks of this repository.
+The model gets the type facts of a project from one of two sources. `Rules.Tests/ParityBuildTests` checks that the type check of the compile and the check of the build job give the same findings on one `State/`.
 
 | Source | Made by | Used for |
 |---|---|---|
@@ -189,7 +189,7 @@ The findings of the model rules, the diagnostics of the analyzer and the severit
 | Type only in compiler output | A use | Not a use |
 | Deconstruct of a generic type | Not an exposure | An exposure |
 
-"Type only in compiler output" is the array of a `params` call, the type of a default argument, the result type of an `await` and the `Dispose` call of a `using`. `FactParity` lists each case.
+"Type only in compiler output" is the array of a `params` call, the type of a default argument, the result type of an `await` and the `Dispose` call of a `using`.
 
 ## Limits
 

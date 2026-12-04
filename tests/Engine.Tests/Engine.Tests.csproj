@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Tests of the rule engine app. They run the engine modules in the test process on tests/Fixtures/Notes,
        whose assemblies are in the test output. Model/: the tests of the check model (the data, the files, the rules,
-       the export, the analyzer entry), and its parity with the engine (Model/Parity/ compiles fixtures with the analyzer entry). -->
+       the export, the analyzer entry). The parity of the compile check and the job check is in Rules.Tests (ParityBuildTests). -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>

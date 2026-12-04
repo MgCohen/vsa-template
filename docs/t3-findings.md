@@ -12,10 +12,10 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 4 |
 | Definition data | 7 |
-| Architecture | 4 |
+| Architecture | 3 |
 | Stamps | 4 |
 | Rules and API | 5 |
-| Docs and tests | 6 |
+| Docs and tests | 4 |
 
 ### Facts
 
@@ -57,8 +57,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 ### Docs and tests
 
-- F28: compare by part path in the parity oracle, and add one chain test.
-- F39: rewrite the parity compile with a `.umpireconfig` in each fixture copy.
 - F60: delete the old state folders by hand in each consumer.
 - F67: vsa-unity follows the migration list (hand-over).
 - F69: give the fixtures facts files, then remove the PDB source helper of the tests.
@@ -95,7 +93,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
 | F26 | Old definition files | 3 | Not read |
 | F27 | Resolved definition in tests | 3 | Tests write version 3, fixed in 4 |
-| F28 | Gaps of the parity oracle | 3 | Recorded, no test |
+| F28 | Gaps of the parity oracle | 3 | Closed: oracle removed |
 | F29 | Group key of a match | 3 | Fixed: full types in both |
 | F30 | Concept options from the first part | 3 | Recorded |
 | F31 | Scope filters in the file | 3 | Recorded |
@@ -106,7 +104,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F36 | Partial type in two instances | 4 | Finding `UMP020207` |
 | F37 | Dead code after the Architecture | 4 | Removed, tests changed |
 | F38 | Concept chains from the merged facts | 4 | Fixed: no bridge |
-| F39 | Parity runs on the State/ layout | 4 | Compile only, still ignored |
+| F39 | Parity runs on the State/ layout | 4 | Fixed: new parity test |
 | F40 | Edge cases of `UMP020207` | 4 | Fixed |
 | F41 | Order of the full-name lookup in `MergedChains` | 4 | Fixed: order by assembly |
 | F42 | Full load before the NoFacts step in the analyzer | 4 | Recorded |
@@ -398,7 +396,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** the oracle compares the old export and `DataResolve` by text where the two use different part objects.
 - **Disabled:** none.
 - **Ignored tests:** none. No test compares `MergedChains` or `CompileChains` with `TypeChains` on a real definition.
-- **Fix needs:** a compare by part path for each field above, and one chain test on a fixture definition.
+- **Closed:** the parity oracle (`ParityTests`, `DllRun`, `FactParity`) is removed with the DLL reader of the product (B2). `ParityBuildTests` (F39) compares the findings of two product checks instead.
+- **Fix needs:** none.
 
 ## F29: group key of a match
 
@@ -506,7 +505,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** the old layout is removed (F34). `ParityTests` was already ignored ("State/ layout: parity fixture needs a rewrite").
 - **Disabled:** `ParityTests` stays ignored. PR 4 changes the code only so that it compiles.
 - **Ignored tests:** `ParityTests` (all cases, ignored before PR 4).
-- **Fix needs:** a rewrite of the parity compile: a `.umpireconfig` in a copy of each fixture, so that the analyzer finds its `State/` folder.
+- **Fixed:** `Rules.Tests/ParityBuildTests` (category `Package`) builds the Shop workspace with code that breaks rules, with the hook off (`-p:UmpireEngine=false`), and runs `jobs check` on the same `State/` and bin. The findings of the type check of the compile and of the job are the same. The old Parity tests are removed (#482).
+- **Fix needs:** none.
 
 ## F40: edge cases of `UMP020207`
 
