@@ -2,6 +2,7 @@ namespace Facts.Infrastructure;
 
 using System.Reflection;
 using System.Reflection.Metadata;
+using TypeName = Facts.Domain.Shared.TypeName;
 using Facts.Domain.Shared;
 
 sealed class MetadataNames {

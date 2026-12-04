@@ -36,7 +36,7 @@ Block                    core meaning                                   example
 - A block is not a project. A project of types that only one block uses is a part of that block, for example `src/framework/Kernel/Markers/` or the fixture `Kit`.
 - A module is consumer code and ships with its app. A component is free code that a kernel installs by name. A module is found by the host. That is the difference.
 - There are two kernels. The core (the record `Core`, `src/framework/Kernel/`) has no layer, and it owns the platform hosts (`Hosts/`). `Definition<TKernel>` adds it as a root. The kernel root of a pack (`src/packs/Vsa/Kernel/`) adds the layers of its architecture. `VsaDefinition` writes the layers into the kernel root and places `MessagesComponent`.
-- A block has three forms: source (folders), a DLL with structure (bound by the PDB path) and an opaque DLL (`External`, bound by name).
+- A block has three forms: source (folders), a DLL with structure (bound by the source path in its library facts; today only the Umpire DLLs have them) and an opaque DLL (`External`, bound by name).
 
 ## Two entries
 
@@ -107,7 +107,7 @@ The core and each component have one install point. **Not enforced in 0.1.0.**
 | A block that places itself, directly or through another block, is an error | Checked (`Define` error) |
 | A part that covers the folder of an inner block is an error | Checked (`UMP020401`) |
 | A place folder with no check entry is an error. A place with no folder is the DLL form | Checked (`UMP020402`) |
-| A type of a DLL that an `External` names binds to the body of its placed block by the PDB path. It is a target only | Checked (binding) |
+| A type of a DLL that an `External` names binds to the body of its placed block by the source path in its library facts. It is a target only | Checked (binding) |
 | The block of the type that makes a use decides that use | Checked (binding) |
 | A module with a different style is a new module kind of a pack variant | Not enforced in 0.1.0 |
 | A module is source in its app | Not enforced in 0.1.0 |
@@ -132,7 +132,7 @@ protected override void Define(Part root, Part kernel) {
 }
 ```
 
-In a DLL that an `External` names, the engine reads the source path of each type from the PDB. It finds the folder with the name of the record (`Folder`) whose next folder is a part of the body:
+In a DLL that an `External` names, the engine reads the source path of each type from its library facts (`<Assembly>.facts.json` next to the DLL, or `libraries/` of the engine package). It reads no PDB. It finds the folder with the name of the record (`Folder`) whose next folder is a part of the body:
 
 ```
 /_/packs/Vsa/Kernel/Domain/Entity.cs        -> Kernel/Domain
@@ -141,7 +141,7 @@ In a DLL that an `External` names, the engine reads the source path of each type
 /_/framework/Kernel/Messages/Pipeline/Pipelines.cs -> Core/KernelParts.Messages
 ```
 
-If two placed blocks match one path, the engine gives an error that names both. Give one record a longer `Folder`, for example `"Vsa/Kernel"`. The bundle packages embed their PDB with the source paths under `/_/` (`src/packages/Directory.Build.props`).
+If two placed blocks match one path, the engine gives an error that names both. Give one record a longer `Folder`, for example `"Vsa/Kernel"`. The library facts have the source paths under `/_/`. The bundle packages also embed their PDB with these paths for debuggers (`src/packages/Directory.Build.props`); the engine does not read it.
 
 ## Non-goals
 

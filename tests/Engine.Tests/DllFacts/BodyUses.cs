@@ -2,6 +2,7 @@ namespace Facts.Infrastructure;
 
 using System.Reflection.Emit;
 using System.Reflection.Metadata;
+using TypeName = Facts.Domain.Shared.TypeName;
 using Facts.Domain.Shared;
 using Facts.Domain.Shared.Dll;
 

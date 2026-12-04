@@ -3,6 +3,7 @@ namespace Facts.Infrastructure;
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Reflection.Metadata;
+using TypeName = Facts.Domain.Shared.TypeName;
 
 sealed record IlToken(int Offset, OpCode Code, EntityHandle Handle);
 

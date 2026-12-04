@@ -19,7 +19,7 @@ flowchart LR
 | `Umpire.Architecture` | `src/architecture/` | The definition API and the plain data of its compiled form. No DLL reader |
 | `Umpire.Vsa` | `src/packs/Vsa/Definition/` | `VsaDefinition` and the VSA layers (`Concepts/`). No DLL reader |
 | `Umpire.Engine.Versions` | `src/engine/Versions/` | The version check (`UMP030401`). The engine app and the `umpire` tool bundle it |
-| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL and PDB files, each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, `DllSource` (`DllReader`) for the type facts of an `External` DLL, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the facts files of the compile. Its root project `src/engine/Engine.csproj` is not a package |
+| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL files (no PDB), each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the facts files of the compile. Its root project `src/engine/Engine.csproj` is not a package |
 | Console entry | `src/engine/Entries/Console/` | `net8.0` executable `umpire-engine`: `EngineConsoleHost`, `ConsoleReport`, `HookMismatch` and `DefinitionSource` (`AppLoader`, an `AssemblyLoadContext`). The package `Umpire.Engine` holds it in `tools/net8.0/` |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | `netstandard2.0` Roslyn analyzer `Umpire.Engine.Analyzer`: `EngineAnalyzer`, `CompileHost` (an `AppHost` with a scope for each send), the fact readers of the compile job in `Facts/`. The package `Umpire.Engine` holds it in `analyzers/dotnet/cs/` |
 
@@ -275,9 +275,9 @@ rules.For<Feature>().Uses<Domain.Shared>().InOther<Feature>();
 
 An `External` part is an opaque DLL with no body, for example `Microsoft.Extensions`. It binds the types of a DLL by its name, not by its folder. A type also matches by its namespace. The longest matching name wins. A rule that names an `External` gives it its part: `rules.For<Infrastructure>().Uses<ConfigLibraries>()`. The types of an external DLL are rule targets only: a rule can allow or deny them, and an `External` is never the subject of a rule.
 
-The Umpire DLLs are DLLs with structure. A type in a kernel body (the root `Core`, `MessagesComponent` and the kernel root `Kernel`) binds to that body by its PDB path (see "Binding"). Each other Umpire type, for example a marker, `UmpireConfig` or `VsaDefinition`, binds to the External `UmpireLibraries` (`Assembly => "Umpire"`, in `VsaDefinition`). This applies only to a type with its source outside the block folder: a package DLL, or a library file in `tools/net8.0/libraries/`. A type with its source in the block binds by its folder, also if its assembly name starts with `Umpire`. The module classes, `Host`, the `App` root and the `Definition` root can use `UmpireLibraries`, so the app class can name the pack. Other parts cannot.
+The Umpire DLLs are DLLs with structure. A type in a kernel body (the root `Core`, `MessagesComponent` and the kernel root `Kernel`) binds to that body by its source path in the library facts (see "Binding"). Each other Umpire type, for example a marker, `UmpireConfig` or `VsaDefinition`, binds to the External `UmpireLibraries` (`Assembly => "Umpire"`, in `VsaDefinition`). This applies only to a type with its source outside the block folder: a package DLL, or a library file in `tools/net8.0/libraries/`. A type with its source in the block binds by its folder, also if its assembly name starts with `Umpire`. The module classes, `Host`, the `App` root and the `Definition` root can use `UmpireLibraries`, so the app class can name the pack. Other parts cannot.
 
-The engine binds a DLL type by its PDB path only if an `External` names its assembly. Thus a placed block in a DLL whose name does not start with `Umpire` needs a rule that names an `External` for its assembly. Without it, the types of that DLL have no part, and their uses are allowed. This gate stops a false part for a library with the same folder names, for example `../Shared/Messages/Contracts/`.
+The engine binds a DLL type by its library source path only if an `External` names its assembly. Thus a placed block in a DLL whose name does not start with `Umpire` needs a rule that names an `External` for its assembly, and library facts with source paths next to the DLL. Only the `Umpire.*` projects of this repository and the package `Umpire.Engine` write such facts today, so another DLL binds as one block to its `External` part (decision Q1, F71). Without it, the types of that DLL have no part, and their uses are allowed. This gate stops a false part for a library with the same folder names, for example `../Shared/Messages/Contracts/`.
 
 The definition stops at these shapes:
 
@@ -459,7 +459,7 @@ rules.Type<HttpClient>().OnlyIn<Infrastructure>();       // only Infrastructure 
 |---|---|
 | In a DLL that an `External` part names, with a source outside the block folder that matches the body of a placed block | The body part of that block, for example `/_/packs/Vsa/Kernel/Domain/Entity.cs` → `Kernel/Domain`. A target only. Two matching blocks give an error |
 | In a DLL that an `External` part names, with no matching body path | The `External` part. The longest name wins |
-| In a DLL that no `External` part names | No part. Its uses are allowed. The engine does not read its PDB path |
+| In a DLL that no `External` part names | No part. Its uses are allowed. The engine does not read its source path |
 | Source file at the top of a block folder | The block part, for example the module class → `Feature` |
 | Source file in a part folder | The deepest part that matches the folder. A group instance matches each name |
 | Source file in the block folder (and in a folder alias, if the definition has aliases), in a DLL that an `External` part names | Its part by its folder, as each other source file in the block. The name of the assembly does not select an `External` for a type with its source in the block. A target type with no facts (for example, the facts file of its project is missing) still binds by the name of its assembly, and its findings are warnings (see "Trust" in `docs/check-model.md`) Thus an assembly of the block with a name `Umpire.*`, for example the engine core `Umpire.Engine` or the tool `Umpire.Cli`, is checked |
@@ -474,10 +474,9 @@ The check model reads the source file and the place of each type from the facts 
 
 | Order | Source | Facts |
 |---|---|---|
-| 1 | A DLL that an `External` part names (ExportModel, in memory, see "DLL facts") | Types with their PDB source paths |
-| 2 | `<Assembly>.facts.json` next to the DLL in the bin of the job (`StateInput.Bin`). In source mode, the compile of each `Umpire.*` project under `src/` writes it next to its DLL, and MSBuild copies it with the DLL. The check also reads the facts files of the references of such a file | Library facts, source paths under `/_/` |
-| 3 | `libraries/<Assembly>.json` next to the engine DLL. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/` | Library facts, source paths under `/_/` |
-| 4 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
+| 1 | `<Assembly>.facts.json` next to the DLL in the bin of the job (`StateInput.Bin`). In source mode, the compile of each `Umpire.*` project under `src/` writes it next to its DLL, and MSBuild copies it with the DLL. The check also reads the facts files of the references of such a file | Library facts, source paths under `/_/` |
+| 2 | `libraries/<Assembly>.json` next to the engine DLL. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/` | Library facts, source paths under `/_/` |
+| 3 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
 
 A type with no source path is not placed in a part.
 
@@ -485,31 +484,9 @@ The Blocks operation reads the facts files in `State/Facts/` (Model command `Rea
 
 ### DLL facts
 
-ExportModel reads the type facts of each DLL that an `External` part names, with `DllSource` of the Facts plugin. Reason: an outside type of a facts file has no source path, and a kernel body of an Umpire DLL binds by its PDB path. The facts stay in memory for one job (`ExportModelResult.Libraries`). Nothing writes them to `State/`.
+The engine reads no PDB and no type facts from a DLL. The facts of an `External` DLL come from its library facts (see the order above). A DLL with no library facts binds by its assembly name only (`Places.Outside`): its types have no source path, so they bind to the `External` part, not to the body of a placed block. The engine still loads the metadata of the bin DLLs (`BinReader`, `MetadataLoadContext`) to find the check entries, and it loads the definition DLL to create the definition.
 
-```mermaid
-flowchart LR
-    D["DLL and PDB"] --> R["DllReader: MetadataLoadContext, IL, sequence points"]
-    R --> F["DllFacts (Facts plugin)"]
-    F --> S["DllProjectFacts: library in memory"]
-    S --> M["CheckModel"]
-```
-
-| DLL | Condition | Facts |
-|---|---|---|
-| DLL of an `External` | In the bin, not a project of the block | Library facts in memory, for this job only |
-| DLL of an `External`, not readable | The DLL or its PDB does not read | `UMP030802`, a warning. Uses of its types are not checked |
-| App DLL with no facts file | For example a DLL of a reference folder | None. The check does not check its types |
-
-| Fact | Source |
-|---|---|
-| Type, bases, interfaces, members, attributes, traits | `MetadataLoadContext`. If a base DLL does not resolve, the name of the direct base comes from the metadata |
-| Uses in method bodies | The IL tokens of each method, also of the compiler-made nested types (lambdas, closures, state machines) |
-| File, line and column of a type | The first sequence point of the type in the PDB, as `TypeSources` of `SymbolReader` |
-| Line of a use | The sequence point of the IL instruction |
-| Hash of a file | The SHA-256 checksum of the PDB document. With another algorithm, the file has no hash and is not marked old |
-
-The facts of a DLL follow the IL, not the source: a `nameof`, a constant and an enum value are not a use, and a type only in compiler output is a use. If two DLLs have one type, the DLL that comes first wins: the reference folders come before `--bin`.
+The tests make DLL facts from a DLL and its PDB with the old reader (`tests/Engine.Tests/DllFacts/`: `DllReader`, `SymbolReader`). `Architecture.Tests` and the parity tests use it. No product code calls it.
 
 ## Folder aliases
 

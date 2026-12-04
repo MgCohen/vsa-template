@@ -12,7 +12,7 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 5 |
 | Definition data | 7 |
-| Architecture | 7 |
+| Architecture | 8 |
 | Stamps | 4 |
 | Rules and API | 5 |
 | Docs and tests | 7 |
@@ -44,6 +44,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F38: fix F21.
 - F42: measure the load time on a large `State/` folder.
 - F68: decide if a used block outside the `State/` scope needs facts, or a finding.
+- F71: give library facts to a consumer DLL with structure, or warn when an `External` DLL has no source paths.
 
 ### Stamps
 
@@ -137,6 +138,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F68 | Used blocks with no facts | B2-1 | Not found, not checked |
 | F69 | PDB sources in the tests | B2-1 | Test helper |
 | F70 | Flaky CLI build tests | B2-3 | Passed on a rerun |
+| F71 | Consumer DLLs with structure | B2-4 | One block, by Q1 |
 
 ## F1: facts top fields for T1
 
@@ -714,10 +716,17 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F70: flaky CLI build tests
 
-- **Break:** in one full run of the B2-2 branch, `ANet8AppWithAPackVariantBuilds` and `ScaffoldedAppBuildsAndRuns` (`tests/Cli`) failed in 58 ms and 30 ms, before a build could start. A second run of the two tests passed. The probable cause is a setup race (feed or workspace lock), not a change of B2.
+- **Break:** in one full run of the B2-2 branch, `ANet8AppWithAPackVariantBuilds` and `ScaffoldedAppBuildsAndRuns` (`tests/Cli`) failed in 58 ms and 30 ms, before a build could start. A second run of the two tests passed. In the full run of B2 PR 3, `ADefinitionInTheAppNamesEachLayerWithNoFullName` and `NewAppWithNoModuleBuildsOnlyToArtifactsAndRuns` failed in the same way and passed on a rerun. The probable cause is a setup race (feed or workspace lock), not a change of B2.
 - **Disabled:** none.
 - **Ignored tests:** none.
 - **Fix needs:** find the shared state of the two tests, and make the setup safe in a parallel run.
+
+## F71: consumer DLLs with structure
+
+- **Break:** ExportModel reads no External DLL and no PDB now. A DLL that an `External` names gets source paths only from its library facts: `<Assembly>.facts.json` next to the DLL (the `Umpire.*` projects of this repository) or `libraries/` of the engine package. A consumer DLL with a placed block, for example `Game.Shared.dll` in a reference folder, has neither. Its types bind to the `External` part (`Places.Outside`), so the rules on the body parts of its placed block give no finding.
+- **Disabled:** the body binding of a consumer DLL with structure. This is decision Q1 of the T5 plan: an outside DLL is one block. Before, ExportModel read its PDB, and a PDB that did not read gave `UMP030802`. Now no warning tells that the DLL has no source paths.
+- **Ignored tests:** none.
+- **Fix needs:** a way for a consumer DLL to ship its library facts, or a warning when an `External` DLL loads only with no source path (`FactsSet.Pathless`).
 
 ## Migration list for consumers
 
