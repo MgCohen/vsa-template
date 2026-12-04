@@ -9,6 +9,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="$(RepoRoot)tests/Engine.Tests/Model/StateBlock.cs" Link="StateBlock.cs" />
+    <Compile Include="$(RepoRoot)tests/Engine.Tests/Model/TypeChains.cs" Link="TypeChains.cs" />
     <Compile Include="$(RepoRoot)tests/Engine.Tests/PdbSources.cs" Link="PdbSources.cs" />
     <Compile Include="$(RepoRoot)tests/Engine.Tests/DllFacts/*.cs" Link="DllFacts/%(Filename)%(Extension)" />
   </ItemGroup>

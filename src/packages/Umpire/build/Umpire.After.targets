@@ -67,13 +67,14 @@
     </PropertyGroup>
   </Target>
   <!-- The architecture check reads the definitions from the folder umpire-definitions of the output, and a publish does not
-       copy that folder. It gets each definition DLL, each DLL that only a definition uses, and the definitions of the
-       referenced projects, with no PDB: the check reads no PDB of a definition DLL. The runtime gives the System, Microsoft.Extensions
+       copy that folder. It gets each definition DLL, each DLL that only a definition uses, the facts file next to each of
+       them (source mode), and the definitions of the referenced projects, with no PDB: the check reads no PDB of a definition DLL. The runtime gives the System, Microsoft.Extensions
        and Microsoft.AspNetCore DLLs. -->
   <Target Name="_UmpireCopyDefinitions" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(UmpireTestProject)' != 'true'">
     <PropertyGroup>
       <_UmpireDefinitionsDir>$([MSBuild]::NormalizeDirectory('$(TargetDir)', 'umpire-definitions'))</_UmpireDefinitionsDir>
       <_UmpireDefinitionSources>@(_UmpireDefinition->'%(RootDir)%(Directory)*.dll')</_UmpireDefinitionSources>
+      <_UmpireDefinitionFactsSources>@(_UmpireDefinition->'%(RootDir)%(Directory)*.facts.json')</_UmpireDefinitionFactsSources>
       <_UmpireDefinitionList>$(IntermediateOutputPath)umpire-definitions.$([MSBuild]::StableStringHash('$(_UmpireDefinitionsDir)').ToString('x8')).list</_UmpireDefinitionList>
       <_UmpireReferencedDefinitions>@(_ResolvedProjectReferencePaths->'%(RootDir)%(Directory)umpire-definitions/*.dll')</_UmpireReferencedDefinitions>
       <_UmpirePackDefinitionSources Condition="'$(UmpireFrameworkSourceDir)' != ''">@(_UmpirePackDefinitionOutput->'%(RootDir)%(Directory)*.dll')</_UmpirePackDefinitionSources>
@@ -84,7 +85,7 @@
       <Output TaskParameter="Lines" ItemName="_UmpireDefinitionBefore" />
     </ReadLinesFromFile>
     <ItemGroup>
-      <_UmpireDefinitionCandidate Include="$(_UmpireDefinitionSources);$(_UmpireReferencedDefinitions)" Exclude="$(_UmpireDefinitionsDir)*" />
+      <_UmpireDefinitionCandidate Include="$(_UmpireDefinitionSources);$(_UmpireDefinitionFactsSources);$(_UmpireReferencedDefinitions)" Exclude="$(_UmpireDefinitionsDir)*" />
       <_UmpireDefinitionName Include="@(_UmpireDefinitionCandidate->'%(Filename)%(Extension)')" Source="%(FullPath)"
                              Condition="!$([System.String]::Copy('%(Filename)').StartsWith('System.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.Extensions.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.AspNetCore.'))" />
       <_UmpirePackDefinitionCandidate Include="$(_UmpirePackDefinitionSources)" />

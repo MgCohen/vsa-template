@@ -1,6 +1,7 @@
 namespace CheckModel.Tests;
 
 using Facts.Infrastructure;
+using StateHelpers;
 using Umpire.Architecture;
 using Umpire.CheckModel.Export;
 using Data = Umpire.CheckModel;

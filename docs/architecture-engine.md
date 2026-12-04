@@ -596,7 +596,7 @@ A job is one call of the engine: one request, one input and one report. The word
 | Mode of the type check of the compile | `build_property.UmpireCheckMode` (`CompilerVisibleProperty` in `Umpire.Facts.targets`), else `umpire.check.mode` | One build |
 | Mode | `umpire.check.mode` in `.umpireconfig` | Each run |
 | Mode `Warn` | The default | Each run with no other source |
-| Check on or off | `-p:UmpireCheck=false` | One build |
+| Check on or off | `-p:UmpireCheck=false`: the hook and the type check of the compile (`build_property.UmpireCheck`) | One build |
 
 In the mode `Warn`, each error is a warning, also the codes of the group `00` and of the groups `02` to `05`. The findings of the Build operation (compiler errors and `UMP030101`) stay errors. A mode value that is not valid and a `.umpireconfig` that is not valid TOML give the default mode. An error line fails the build, and a warning line does not.
 

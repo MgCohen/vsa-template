@@ -245,7 +245,7 @@ public static class StateModel {
     static ProjectFacts? LibraryNextTo(string? bin, string block, string assembly) =>
         NextToDll(bin, assembly) is { } file ? ReadLibrary(block, file) : null;
 
-    static ProjectFacts? ReadLibrary(string block, string file) {
+    public static ProjectFacts? ReadLibrary(string block, string file) {
         try {
             return FactsCache.Read(file) with { Source = DiskFiles.Mark(block, file) };
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
@@ -257,8 +257,8 @@ public static class StateModel {
         if (bin is not { Length: > 0 }) {
             return null;
         }
-        var file = Path.Combine(bin, assembly + StateLayout.FactsExtension);
-        return File.Exists(file) ? file : null;
+        var name = assembly + StateLayout.FactsExtension;
+        return new[] { Path.Combine(bin, name), Path.Combine(bin, BinReader.DefinitionsName, name) }.FirstOrDefault(File.Exists);
     }
 
     static string? Shipped(string assembly) {

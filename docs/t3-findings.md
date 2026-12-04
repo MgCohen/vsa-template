@@ -12,7 +12,7 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 5 |
 | Definition data | 7 |
-| Architecture | 8 |
+| Architecture | 5 |
 | Stamps | 4 |
 | Rules and API | 5 |
 | Docs and tests | 7 |
@@ -39,9 +39,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 - F8: merge the library facts of the definition assemblies.
 - F17: resolve an entry of a base concept to its kinds.
-- F21: give library facts of the definition assemblies in source mode, then remove the bridge.
-- F22: fix F21.
-- F38: fix F21.
 - F42: measure the load time on a large `State/` folder.
 - F68: decide if a used block outside the `State/` scope needs facts, or a finding.
 - F71: give library facts to a consumer DLL with structure, or warn when an `External` DLL has no source paths.
@@ -95,8 +92,8 @@ The items below still need a fix. The full text of each item is in its section.
 | F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
 | F19 | Gaps of TakenBy and InSame | 2 | Recorded, not fixed in PR 4 |
 | F20 | Option level `.umpireconfig` | 3 | Not read |
-| F21 | Concepts with no facts | 3 | Bridge first, then merged facts |
-| F22 | Compile check with no concept facts | 3 | Analyzer skips the block, unchanged |
+| F21 | Concepts with no facts | 3 | Fixed: facts next to the DLL, no bridge |
+| F22 | Compile check with no concept facts | 3 | Fixed by F21 |
 | F23 | Matches on the part rows | 3 | Design change |
 | F24 | Order of the rules | 3 | Uses, counts, traits |
 | F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
@@ -112,7 +109,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F35 | Two base types of one type in the facts | 4 | Local entry wins, old-facts finding |
 | F36 | Partial type in two instances | 4 | Finding `UMP020207` |
 | F37 | Dead code after the Architecture | 4 | Removed, tests changed |
-| F38 | Concept chains from the merged facts | 4 | Bridge kept in source mode |
+| F38 | Concept chains from the merged facts | 4 | Fixed: no bridge |
 | F39 | Parity runs on the State/ layout | 4 | Compile only, still ignored |
 | F40 | Edge cases of `UMP020207` | 4 | Fixed |
 | F41 | Order of the full-name lookup in `MergedChains` | 4 | Fixed: order by assembly |
@@ -339,7 +336,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
   - The outside entries of `Engine.Definition` have only the chain of its own types (`VsaDefinition`, `Definition`, `Concept`, `External`), not the chains of `Feature`, `Slice` or `Module`.
 - **Tests:** `LibraryChainTests` (Architecture.Tests) checks rule B (`For<Module>(Depth.Self).HasTypes<Kernels.Module>().Exactly(1)`) with library facts only and no bridge: as State facts of the definition projects (source mode), as library facts written and read as JSON (package mode) and with the pack variant `EcsDefinition`. The test makes the library facts from the DLLs and PDBs of the test output, not from the compile of the package bundles, because the package is not built in process.
 - **Source mode:** each `Umpire.*` project writes `<Assembly>.facts.json` next to its DLL, and the check reads it from the bin of the job (`StateInput.Bin`), also in the concept chains. `SourceLibraryTests` loads the engine block with no DLL read and no bridge: no concept is missing its facts.
-- **Fix needs:** remove `TypeChains`, `ExportModelResult.Chains`, `CheckModelCommand.Chains`, `CompileChains` and `IModelFacts.BasesOf`. The compile check of the analyzer has no bin, so it needs the facts next to the referenced DLLs first.
+- **Fixed:** the check reads no bridge. The build job reads the facts next to the DLLs of its bin (`StateInput.Bin`, also `umpire-definitions/`), and the compile reads the facts next to its references and next to the definition DLL as additional files. `TypeChains` is a test helper of the DLL fixtures. `ExportModelResult.Chains`, `CheckModelCommand.Chains`, `CompileChains` and `IModelFacts.BasesOf` are removed.
+- **Fix needs:** none.
 
 ## F22: compile check with no concept facts
 
@@ -348,7 +346,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** `ModelRun.Load` returns no architecture when `SavedDefinition.NoFacts` is not empty.
 - **Ignored tests:** none.
 - **PR 4:** the analyzer loads the architecture, then skips the block if `Architecture.NoFacts` is not empty. The behavior does not change, because the bridge stays (F21).
-- **Fix needs:** F21.
+- **Fixed:** the compile has the facts of the concepts (F21), so it checks the types of `Umpire.Cli` with no false finding. The skip stays as a guard for a compile with no facts.
+- **Fix needs:** none.
 
 ## F23: matches on the part rows
 
@@ -497,7 +496,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** the chain of a concept comes from `MergedChains`: the bridge first, if the job gives one, because it is exact. Else the base relations of the merged types (all facts of the load and the facts files of the other facts files in `State/`, also of a project that an own project references as a library, for example the definition project of the block), then the library facts that the engine ships. `MergedChains` finds a merged type by full name and assembly first, then by full name only, so the result does not depend on the order of the facts files. The bridge stays (F21).
 - **Tests:** `ArchitectureShapeTests.The_definition_keeps_a_required_type_as_written_and_the_load_adds_its_count`, `The_chains_read_the_facts_of_the_definition_project_that_an_own_project_references`, `MergedChainsTests`, `LibraryChainTests` (F21).
 - **Ignored tests:** none.
-- **Fix needs:** F21.
+- **Fixed:** the chains come from the merged types and the facts next to the DLLs, with no bridge (F21).
+- **Fix needs:** none.
 
 ## F39: parity runs on the State/ layout
 

@@ -20,6 +20,8 @@ sealed class CompileRun {
     const string LibraryProperty = "build_property.UmpireLibrary";
     const string LibraryRootProperty = "build_property.UmpireLibraryRoot";
     const string RequestType = "Umpire.Vsa.Contracts.Requests.IRequest`1";
+    const string LibrariesFolder = "libraries";
+    const string CheckProperty = "build_property.UmpireCheck";
 
     readonly Compilation compilation;
     readonly CompileProject project;
@@ -60,6 +62,8 @@ sealed class CompileRun {
                 ProjectFile = Value(global, ProjectFileProperty),
                 Library = Value(global, LibraryProperty),
                 LibraryRoot = Value(global, LibraryRootProperty),
+                ReferenceFacts = [.. options.AdditionalFiles.Select(file => file.Path).Where(IsFactsFile)],
+                ChecksTypes = !string.Equals(Value(global, CheckProperty), "false", StringComparison.OrdinalIgnoreCase),
             });
         CompileProjects.Add(project, compilation);
         var run = new CompileRun(compilation, project, options, cancellation);
@@ -108,6 +112,10 @@ sealed class CompileRun {
     }
 
     static bool IsError(Diagnostic diagnostic) => diagnostic.DefaultSeverity == DiagnosticSeverity.Error;
+
+    static bool IsFactsFile(string path) => path.EndsWith(StateLayout.FactsExtension, StringComparison.OrdinalIgnoreCase)
+        || (path.EndsWith(".json", StringComparison.OrdinalIgnoreCase)
+            && string.Equals(Path.GetFileName(Path.GetDirectoryName(path)), LibrariesFolder, StringComparison.OrdinalIgnoreCase));
 
     static AdditionalText? ConfigFileOf(AnalyzerOptions options) =>
         options.AdditionalFiles.FirstOrDefault(file =>

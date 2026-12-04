@@ -19,7 +19,8 @@ public static class StampBin {
             .Select(slot => new StampInput($"version|{slot.File}|{slot.Package}", slot.Text ?? ""));
         var folders = DefinitionFolder.WithSource(block.Folder, ignoredFolders)
             .Select(folder => new StampInput("definition folder|" + Relative(root, folder), ""));
-        var facts = (Directory.Exists(bin.Bin) ? Directory.GetFiles(bin.Bin, "*" + StateLayout.FactsExtension) : [])
+        var facts = new[] { bin.Bin, BinReader.DefinitionsFolder(bin.Bin) }.Where(Directory.Exists)
+            .SelectMany(folder => Directory.GetFiles(folder, "*" + StateLayout.FactsExtension))
             .Select(file => new StampInput("facts|" + Relative(bin.Bin, file), FileContent.Hash(file)));
         var own = DefinitionFolder.Of(block.Folder, ignoredFolders);
         return [.. dlls, .. facts, .. slots, .. folders, new StampInput("own definition folder", $"{own.HasSource}|{own.HasProject}")];

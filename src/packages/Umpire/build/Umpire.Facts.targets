@@ -5,8 +5,25 @@
        extras: TargetFramework and TargetFrameworks give the suffix of the file name for a project with two or more target
        frameworks, and MSBuildProjectFullPath gives the field projectFile of the facts file. UmpireSaveFacts=true or false
        selects if a compile writes the facts file. UmpireCheckMode gives the mode of the type check of the compile for one
-       build, and it wins over umpire.check.mode, as in the check after the build. -->
+       build, and it wins over umpire.check.mode, as in the check after the build. UmpireCheck=false stops the type check of the
+       compile too; the compile still saves the facts. -->
   <ItemGroup>
-    <CompilerVisibleProperty Include="TargetFramework;TargetFrameworks;MSBuildProjectFullPath;ProjectDir;DesignTimeBuild;UmpireSaveFacts;UmpireCheckMode" />
+    <CompilerVisibleProperty Include="TargetFramework;TargetFrameworks;MSBuildProjectFullPath;ProjectDir;DesignTimeBuild;UmpireSaveFacts;UmpireCheckMode;UmpireCheck" />
   </ItemGroup>
+  <!-- The facts files next to the referenced DLLs (<Assembly>.facts.json, a related file of each reference) and next to the
+       definition DLL of the app (_UmpireDefinition, with the facts of the DLLs that it references) are additional files of the
+       compile. A package build adds the library facts of the package Umpire.Engine (UmpireEngineDir/libraries/), because the
+       analyzer runs from another folder. The type check of the compile reads them as the facts of these assemblies, for example the base chains of the
+       concepts of the definition. -->
+  <Target Name="_UmpireReferenceFacts" AfterTargets="ResolveAssemblyReferences" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <_UmpireDefinitionFacts>@(_UmpireDefinition->'%(RootDir)%(Directory)*.facts.json')</_UmpireDefinitionFacts>
+    </PropertyGroup>
+    <ItemGroup>
+      <_UmpireReferenceFacts Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.json' and $([System.String]::Copy('%(Filename)').EndsWith('.facts'))" />
+      <_UmpireReferenceFacts Include="$(_UmpireDefinitionFacts)" Condition="'$(_UmpireDefinitionFacts)' != ''" />
+      <_UmpireReferenceFacts Include="$(UmpireEngineDir)libraries/*.json" Condition="'$(UmpireEngineDir)' != ''" />
+      <AdditionalFiles Include="@(_UmpireReferenceFacts)" />
+    </ItemGroup>
+  </Target>
 </Project>

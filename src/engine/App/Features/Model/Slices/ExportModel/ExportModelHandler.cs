@@ -29,11 +29,8 @@ sealed class ExportModelHandler(RunOptions options)
         if (state is not null) {
             DefinitionFile.Write(app.Definition, state.Folder);
         }
-        var resolved = new ResolvedDefinition(app.Definition);
         var setup = Setup(options.References, checkConfig, aliases.BadKeys).ToList();
-        return new ExportModelResult(setup, state?.Folder ?? "", app.Definition.GetType().FullName!) {
-            Chains = TypeChains.Of(resolved),
-        };
+        return new ExportModelResult(setup, state?.Folder ?? "", app.Definition.GetType().FullName!);
     }
 
     internal static IEnumerable<Finding> Setup(IReadOnlyList<string> references, CheckConfig checkConfig, IReadOnlyList<string> badAliases) {
