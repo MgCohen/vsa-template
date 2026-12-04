@@ -327,7 +327,6 @@ public sealed class LoadAppTests {
         var input = (await new LoadAppHandler(new RunOptions(), new DefinitionSource()).HandleAsync(Envelope.For(command, services))).Value;
 
         Assert.That(new ResolvedDefinition(input.Definition).Parts.Where(p => p.IsExternal), Is.Empty);
-        Assert.That(input.Dlls.Select(Path.GetFileNameWithoutExtension), Does.Contain("Umpire.Architecture"));
     }
 
     static bool Same(string a, string b) =>

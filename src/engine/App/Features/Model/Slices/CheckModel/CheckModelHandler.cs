@@ -37,7 +37,6 @@ sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folde
                     InnerBlocks = command.InnerBlocks,
                     IgnoredFolders = options.IgnoredFolders.Count > 0 ? options.IgnoredFolders : null,
                     Definition = command.Definition,
-                    Libraries = command.Libraries ?? [],
                     Bin = command.Bin,
                 }, folders);
             }

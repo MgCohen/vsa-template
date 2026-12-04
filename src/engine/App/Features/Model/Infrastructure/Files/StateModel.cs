@@ -6,8 +6,9 @@ using Facts.Infrastructure;
 using Umpire.Config;
 using Umpire.Utility;
 
-// The input of one check of a block from State/. Projects, InnerBlocks, Definition and Libraries are optional: the build
-// job gives them from its earlier operations, and a check with no compile (--model true) finds them in State/.
+// The input of one check of a block from State/. Projects, InnerBlocks and Definition are optional: the build job gives
+// them from its earlier operations, and a check with no compile (--model true) finds them in State/. Libraries: library
+// facts that a caller gives in memory (the tests).
 public sealed record StateInput(string Block) {
     public CheckMode? Mode { get; init; }
     public IReadOnlyList<string>? Projects { get; init; }

@@ -13,11 +13,11 @@ public sealed class ExportModelTests {
     public async Task The_export_operation_writes_the_architecture_file_and_gives_its_name() {
         using var temp = new TempState();
         File.WriteAllText(Path.Combine(temp.Block, ".umpireconfig"), "umpire.check.mode = \"Error\"\n");
-        var app = new AppInput(new EveryFormDefinition(), Tree(temp.Block), []) {
+        var app = new AppInput(new EveryFormDefinition(), Tree(temp.Block)) {
             Projects = ["Sample"],
         };
 
-        var result = await Send(new ExportModelCommand(app, new BinIndex(temp.Block, [], []), "", ReportMode.Error));
+        var result = await Send(new ExportModelCommand(app, "", ReportMode.Error));
         var architecture = Path.Combine(
             temp.Block, "State", "Definitions", typeof(EveryFormDefinition).FullName + ".definition.json");
 

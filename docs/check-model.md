@@ -25,7 +25,6 @@ flowchart LR
 | ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the definition files in the build job and the check job |
 | CheckModel operation | `src/engine/App/Features/Model/Slices/CheckModel/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
 | CheckTypes operation | `src/engine/App/Features/Model/Slices/CheckTypes/` | The checks of each type in a compile (the compile job) |
-| DLL facts files | `src/engine/App/Features/Model/Infrastructure/DllProjectFacts.cs` | The library facts of an `External` DLL from the DLL facts of the Facts plugin (`DllSource`) |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | The facts from symbols (`Facts/`, `CompileFacts`). It sends the compile job |
 
 The model domain is generic: no part of it knows a slice or a feature. The domain uses no Roslyn and no package, so the compiler can load the engine core for the analyzer. No part is a package.
@@ -36,7 +35,7 @@ A build writes the check state to `State/` at the root of the app (see "State fi
 
 The stages, the records, the versions and the write rules of `State/` are in [data-model.md](data-model.md).
 
-The check config (mode, severities, folder aliases, ignored folders, inner blocks, input files) is not a file. The check makes it from `.umpireconfig` and the project files at each run. The facts of an `External` DLL (`DllProjectFacts`) stay in memory for one job. An app DLL with no facts file is not checked.
+The check config (mode, severities, folder aliases, ignored folders, inner blocks, input files) is not a file. The check makes it from `.umpireconfig` and the project files at each run. The facts of an `External` DLL are its library facts: `<Assembly>.facts.json` next to the DLL, else `libraries/` of the engine. An app DLL with no facts file is not checked.
 
 ### Definition data
 
@@ -176,7 +175,7 @@ The model gets the type facts of a project from one of two sources. `tests/Engin
 | Source | Made by | Used for |
 |---|---|---|
 | Compile facts | The analyzer entry, at the end of each compile | Each project of a build |
-| DLL facts | `DllSource` of the Facts plugin, in ExportModel | Each `External` DLL that is not a project of the block |
+| Library facts | `<Assembly>.facts.json` next to the DLL (`StateInput.Bin`), else `libraries/` of the engine | Each `External` DLL that is not a project of the block |
 
 The findings of the model rules, the diagnostics of the analyzer and the severities are the same on the two sources. The texts are the same. These facts differ:
 

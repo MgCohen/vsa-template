@@ -2,6 +2,7 @@ namespace Facts.Infrastructure;
 
 using System.Collections.Immutable;
 using System.Reflection.Metadata;
+using TypeName = Facts.Domain.Shared.TypeName;
 using Facts.Domain.Shared;
 
 sealed class SignatureNames(MetadataNames names) : ISignatureTypeProvider<IReadOnlyList<TypeName>, object?> {

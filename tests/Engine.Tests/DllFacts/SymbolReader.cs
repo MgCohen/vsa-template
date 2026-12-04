@@ -1,6 +1,7 @@
 namespace Facts.Infrastructure;
 
 using System.Reflection.Metadata;
+using TypeName = Facts.Domain.Shared.TypeName;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using Facts.Domain.Shared;
@@ -205,7 +206,7 @@ sealed class SymbolReader : IDisposable {
     static bool IsRooted(string document) =>
         Path.IsPathRooted(document)
         || document.StartsWith(@"\\", StringComparison.Ordinal)
-        || (document.Length >= 3 && document[1] == ':' && document[2] is '\\' or '/' && PlatformPolyfills.IsAsciiLetter(document[0]));
+        || (document.Length >= 3 && document[1] == ':' && document[2] is '\\' or '/' && char.IsAsciiLetter(document[0]));
 
     string DocumentName(DocumentHandle handle) {
         if (!documentNames.TryGetValue(handle, out var name)) {
