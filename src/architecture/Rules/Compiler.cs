@@ -37,7 +37,7 @@ internal sealed class Compiler {
         }
         UseRules = CompileUseRules();
         Counts = [.. book.Counts.Select(Of), .. Required()];
-        Matches = [.. Parts.SelectMany(p => p.Matches).GroupBy(m => m.ToString()).Select(g => Of(g.Key, [.. g]))];
+        Matches = [.. Parts.SelectMany(p => p.Matches).GroupBy(MatchKey.Of).Select(g => Of(g.First().ToString(), [.. g]))];
         Traits = [.. book.Traits.Select(Of)];
         Places = [.. book.Places.Select(Of)];
         CheckNames();

@@ -14,7 +14,7 @@ The items below still need a fix. The full text of each item is in its section.
 | Definition data | 7 |
 | Architecture | 7 |
 | Stamps | 4 |
-| Rules and API | 7 |
+| Rules and API | 6 |
 | Docs and tests | 5 |
 
 ### Facts
@@ -60,7 +60,6 @@ The items below still need a fix. The full text of each item is in its section.
 - F18: add a `TakenBy` part for the taken types of `HasTypes<object>`, if a definition needs it.
 - F19: use only the base class arguments for the filter, refuse an `InSame` with no match, and report a filter on a part with its own folder.
 - F20: add the level `.umpireconfig` to the option ladder.
-- F29: use the full name as the one group key of a match.
 - F40: name the root instance, use one `UMP020203` rule, and test the missing file cases.
 - F62: rename the packages and assemblies with the package files work.
 
@@ -104,7 +103,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F26 | Old definition files | 3 | Not read |
 | F27 | Resolved definition in tests | 3 | Tests write version 3, fixed in 4 |
 | F28 | Gaps of the parity oracle | 3 | Recorded, no test |
-| F29 | Group key of a match | 3 | Recorded, short names differ |
+| F29 | Group key of a match | 3 | Fixed: full types in both |
 | F30 | Concept options from the first part | 3 | Recorded |
 | F31 | Scope filters in the file | 3 | Recorded |
 | F32 | Missing nullable fields | 3 | Decided: no null in a file |
@@ -397,9 +396,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** `DataResolve` groups the matches by the full `TypeName` of the concept. The `Compiler` groups them by `Match.ToString()`, which has short names. Two concepts with one short name are one group in the `Compiler` and two groups in `DataResolve`.
 - **Cause:** the port uses the full name, the old code uses the text.
-- **Disabled:** none.
-- **Ignored tests:** none.
-- **Fix needs:** one key in the two places. The full name is the correct key.
+- **Fixed:** the `Compiler` groups the matches by `MatchKey`: the concept type of the part, the direction, the taken type and the group type. The text of the first match is the rule text. Test: `MatchTests.Two_concepts_with_one_short_name_are_two_match_groups`.
+- **Fix needs:** none.
 
 ## F30: concept options from the first part
 
