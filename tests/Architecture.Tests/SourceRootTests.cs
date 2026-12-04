@@ -32,7 +32,7 @@ public sealed class SourceRootTests {
 
     [Test]
     public void A_DLL_with_relative_documents_has_source_under_its_block_with_a_source_root() {
-        using var reader = new BinReader(output, new ReadOptions([], project.Root, []));
+        using var reader = Engine.Tests.PdbSources.Reader(output, new ReadOptions([], project.Root, []));
         var dll = reader.Index().Dlls.Single(d => d.Name == "Game.Package");
 
         Assert.That(dll.HasSourceUnder(Path.Combine(project.Root, "Packages", "com.vendor.game")), Is.True);
@@ -40,7 +40,7 @@ public sealed class SourceRootTests {
 
     [Test]
     public void A_relative_document_with_no_source_root_stays_relative_and_outside_the_block() {
-        using var reader = new BinReader(output);
+        using var reader = Engine.Tests.PdbSources.Reader(output);
         var dll = reader.Index().Dlls.Single(d => d.Name == "Game.Package");
 
         Assert.That(dll.Documents, Has.All.StartsWith(@".\"));
@@ -49,7 +49,7 @@ public sealed class SourceRootTests {
 
     [Test]
     public void A_document_in_an_ignored_folder_is_not_source_of_the_block() {
-        using var reader = new BinReader(output, new ReadOptions([], project.Root, ["Cache"]));
+        using var reader = Engine.Tests.PdbSources.Reader(output, new ReadOptions([], project.Root, ["Cache"]));
         var index = reader.Index();
 
         Assert.That(index.AppDlls(project.Root, []).Select(d => d.Name), Is.EqualTo(new[] { "Game.Package" }));

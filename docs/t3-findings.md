@@ -12,10 +12,10 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 7 |
 | Definition data | 7 |
-| Architecture | 6 |
+| Architecture | 7 |
 | Stamps | 4 |
 | Rules and API | 5 |
-| Docs and tests | 5 |
+| Docs and tests | 6 |
 
 ### Facts
 
@@ -45,6 +45,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F22: fix F21.
 - F38: fix F21.
 - F42: measure the load time on a large `State/` folder.
+- F68: decide if a used block outside the `State/` scope needs facts, or a finding.
 
 ### Stamps
 
@@ -68,6 +69,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F43: test the shipped `libraries/` step.
 - F60: delete the old state folders by hand in each consumer.
 - F67: vsa-unity follows the migration list (hand-over).
+- F69: give the fixtures facts files, then remove the PDB source helper of the tests.
 
 ## Overview
 
@@ -133,6 +135,8 @@ The items below still need a fix. The full text of each item is in its section.
 | F65 | Switch `UmpireSaveFacts` for a consumer | 6 | Fixed, build test |
 | F66 | Cost of the inner config walk | 6 | Recorded, cost only |
 | F67 | Hand-over to vsa-unity: old state names | 6 | Hand-over |
+| F68 | Used blocks with no facts | B2-1 | Not found, not checked |
+| F69 | PDB sources in the tests | B2-1 | Test helper |
 
 ## F1: facts top fields for T1
 
@@ -689,6 +693,21 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Ignored tests:** none.
 - **Fix needs:** vsa-unity follows the migration list below: `State/Facts/`, `*.facts.json`, `build/Umpire.Facts.targets`, `State/Definitions/` and the new type names.
 
+
+## F68: used blocks with no facts
+
+- **Break:** the bin read takes the source files of a DLL from the facts files in `State/Facts/`, not from its PDB. Some compiles write no facts file (`FactsScope.SkipReason`): a project outside the scope of the root `.umpireconfig`, a project with no reference to Umpire, and a project with all its source folders in ignored folders (default `Library/`, `Packages/`). The search finds no block for these DLLs. A build with no compile (CoreCompile skipped) after the facts files were deleted also finds no app DLL (`NoAppAssembly` of LoadApp). In this repository, the build of `src/engine/` now finds only `src/engine/` and `src/engine/Versions/`. Before, it also found `src/architecture/`, the framework blocks and `src/packs/Vsa/`.
+- **Disabled:** the load and the definition export of these used blocks. Their model check already did not run: `StateCheck` skips a block with no facts file.
+- **Ignored tests:** none.
+- **Fix needs:** decide if a used block outside the `State/` scope writes facts (a `.umpireconfig`), or gives a finding.
+
+## F69: PDB sources in the tests
+
+- **Break:** most fixtures of `Engine.Tests` and `Architecture.Tests` have no `.umpireconfig`, so their compile writes no facts file. The bin read finds no source file for them. `Notes` has facts: `StateSourcesTests` reads them.
+- **Disabled:** none. `PdbSources` (`tests/Engine.Tests/PdbSources.cs`) reads the PDBs of the test bin and gives the same source data to the bin read. The engine tests register it in place of the bin source. `SourceRootTests` now tests the source root of this helper; PR B2-4 removes the source root.
+- **Ignored tests:** none.
+- **Fix needs:** facts files for the fixtures, then the tests read them and `PdbSources` goes.
+
 ## Migration list for consumers
 
 | Old name | New name | Kind |
@@ -746,7 +765,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 | "Add a class that inherits Architecture<TKernel> for this kernel" | "Add a class that inherits Definition<TKernel> for this kernel" | message |
 | "The block architecture X has no public constructor with one Architecture parameter" | "The block definition X has no public constructor with one Definition parameter" | message |
 | "X has no public constructor with one Architecture parameter." | "X has no public constructor with one Definition parameter." | message |
-| "... and no architecture with a PDB loads from it." | "... and no definition with a PDB loads from it." | message |
+| "... and no architecture with a PDB loads from it." | "... and no definition with a facts file loads from it." | message |
 | "does not name an architecture: the key umpire.architecture has no value" | "does not name a definition: the key umpire.architecture has no value" | message |
 | "Name the architecture with its full type name and its assembly" | "Name the definition with its full type name and its assembly" | message |
 | "a Block<TArchitecture> type" | "a Block<TDefinition> type" | message |

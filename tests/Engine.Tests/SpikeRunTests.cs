@@ -26,7 +26,7 @@ public sealed class SpikeRunTests {
 
     [Test]
     public void Charlie_uses_Alpha_and_Bravo_one_time_each() {
-        using var reader = new BinReader(Bin("Spike.Charlie"));
+        using var reader = PdbSources.Reader(Bin("Spike.Charlie"));
         var index = reader.Index();
 
         var used = UsedBlocks.Of(charlie, [], index.Entries, index);

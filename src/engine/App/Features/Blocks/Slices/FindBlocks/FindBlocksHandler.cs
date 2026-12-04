@@ -4,23 +4,26 @@ using Blocks.Domain.Shared;
 using Blocks.Infrastructure;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
+using Model.Slices.ReadSources;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
 
-sealed class FindBlocksHandler(RunOptions options, IFactSource<BinQuery, BinFacts> bins)
+sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuery, BinFacts> bins)
     : CommandHandler<FindBlocksCommand, FindBlocksResult> {
-    public override Task<Result<FindBlocksResult>> HandleAsync(IEnvelope<FindBlocksCommand> envelope) =>
-        Task.FromResult(Find(envelope.Message));
+    public override async Task<Result<FindBlocksResult>> HandleAsync(IEnvelope<FindBlocksCommand> envelope) {
+        var project = Path.GetFullPath(envelope.Message.Project);
+        var sources = await bus.Publish(new ReadSourcesCommand(project), envelope.Cancellation);
+        return Find(envelope.Message, project, sources.IsSuccess ? sources.Value.Projects : new Dictionary<string, ProjectSources>());
+    }
 
-    Result<FindBlocksResult> Find(FindBlocksCommand command) {
-        var project = Path.GetFullPath(command.Project);
+    Result<FindBlocksResult> Find(FindBlocksCommand command, string project, IReadOnlyDictionary<string, ProjectSources> projects) {
         if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin)) is { } newer) {
             return new Error(BlocksCodes.NewerRuntime, NewerRuntime(newer));
         }
-        var read = new ReadOptions(options.References, options.SourceRoot, options.IgnoredFolders);
+        var read = new ReadOptions(options.References, options.SourceRoot, options.IgnoredFolders) { Projects = projects };
         using var facts = bins.Read(new BinQuery(Path.GetFullPath(command.Bin), read));
         var bin = facts.Index;
         var above = EntryFiles.Above(BlockSearch.IsDeclared(command.Declared) ? Path.GetFullPath(command.Declared) : project);
