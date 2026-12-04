@@ -10,7 +10,7 @@ The items below still need a fix. The full text of each item is in its section.
 
 | Area | Items |
 |---|---|
-| Facts | 6 |
+| Facts | 5 |
 | Definition data | 7 |
 | Architecture | 7 |
 | Stamps | 4 |
@@ -22,7 +22,6 @@ The items below still need a fix. The full text of each item is in its section.
 - F2: write only the direct interfaces in `implements`.
 - F3: decide the position of a use finding.
 - F4: give a file to each relation, or search the file of each use finding.
-- F5: add tag details and a member name on `expose`.
 - F7: decide the place and the freshness rule of the library facts (T5).
 - F11: add a kind on `use` only if a rule needs it.
 
@@ -78,7 +77,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F2 | Base chains in one facts file | 1 | Design change |
 | F3 | Lines of findings | 1 | Text search, 2 tests ignored |
 | F4 | Files of uses | 1 | Binding has all files, 1 test ignored |
-| F5 | Member names | 1 | 17 tests ignored |
+| F5 | Member names | 1 | Fixed: version 7, 5 tests ignored |
 | F6 | Generated files | 1 | Test changed |
 | F7 | Freshness of library facts | 1 | Trusted, fix in T5 |
 | F8 | Architecture selection by kernel | 1 | App kernel only |
@@ -185,7 +184,9 @@ The items below still need a fix. The full text of each item is in its section.
   - `BadAppTests`: `The_bad_app_has_only_the_known_findings`, `The_bad_app_has_only_the_known_exposure_failures`, `A_public_member_that_exposes_a_use_only_part_gives_UMP020102`, `A_public_member_that_implements_no_framework_interface_gives_UMP020102` (5 cases), `The_loader_gives_a_use_inside_compiler_generated_code_to_the_declaring_method` (5 cases).
   - `VsaAppTests.The_VSA_app_gives_the_finding_of_each_case`: the 3 Immutable cases.
   - `RuleTests.The_immutable_trait_reads_a_nested_type_and_names_the_members`.
-- **Fix needs:** the tag details item of the design (a tag holds details, for example the members of `mutable`), and a member name on `expose` if the findings must name the member.
+- **Fixed:** version 7. The tag `mutable` is a tag object with its members (`MutableTag`), and `expose` and `member-attribute` have the field `member`. `RuleTests.The_immutable_trait_reads_a_nested_type_and_names_the_members` and the 3 Immutable cases of `VsaAppTests` run again.
+- **Still ignored:** the 4 exposure tests of `BadAppTests` (5 cases in one of them): `FixtureApps` reads DLL facts, and the DLL reader makes no members. They need the fixture on analyzer facts (B2 removes the DLL reader). `The_loader_gives_a_use_inside_compiler_generated_code_to_the_declaring_method` (5 cases): a `use` relation has no member, because no rule reads the member of a use.
+- **Fix needs:** none in the facts.
 
 ## F6: generated files
 

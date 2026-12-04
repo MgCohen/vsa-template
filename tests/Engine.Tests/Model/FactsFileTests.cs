@@ -35,7 +35,7 @@ public sealed class FactsFileTests {
 
         Assert.Multiple(() => {
             Assert.That(text, Does.Not.Contain("\"id\""));
-            Assert.That(text, Does.Contain("\"version\":6"));
+            Assert.That(text, Does.Contain("\"version\":7"));
             Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
             Assert.That(text, Does.Contain("{\"type\":\"base\",\"target\":0,\"args\":[3]}"));
         });

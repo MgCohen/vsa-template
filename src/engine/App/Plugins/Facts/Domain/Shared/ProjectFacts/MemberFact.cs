@@ -19,4 +19,11 @@ public sealed record MemberFact(
     int Line,
     TypeShape? Type = null,
     MemberAccess? Get = null,
-    MemberAccess? Set = null);
+    MemberAccess? Set = null) {
+    const string Constructor = ".ctor";
+
+    public string Display => Kind is MemberKind.Field or MemberKind.Property or MemberKind.Event
+        ? Name
+        : $"{(Kind == MemberKind.Constructor ? Constructor : Name)}("
+            + $"{string.Join(",", Parameters.Select(p => p.Passing is null ? p.Type.Text : p.Type.Text + "&"))})";
+}

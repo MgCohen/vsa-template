@@ -69,9 +69,9 @@ public sealed class VsaAppTests {
     [TestCase(Shop + "Infrastructure/AuditHubStep.cs", "UMP020301", "Remove AuditHubStep, or move each one to a part where the rule does not apply.")]
     [TestCase(Shop + "Slices/Sell/SellRequest.cs", "UMP020303", "it is not record or abstract")]
     [TestCase(Shop + "Slices/Sell/SellResponse.cs", "UMP020303", "it is not record or abstract")]
-    [TestCase(Shop + "Domain/Shared/Price.cs", "UMP020303", "Price is in Domain.Shared (App/Features/Shop/Domain/Shared), but it is not immutable (Count, Changed, Amount can change)", Ignore = "T3 PR 1: the facts have the tag mutable and no member names (F5). See docs/t3-findings.md.")]
-    [TestCase(Shop + "Domain/Shared/Price.cs", "UMP020303", "Tag is in Domain.Shared (App/Features/Shop/Domain/Shared), but it is not immutable (Text can change)", Ignore = "T3 PR 1: the facts have the tag mutable and no member names (F5). See docs/t3-findings.md.")]
-    [TestCase(Shop + "Domain/Shared/Slot.cs", "UMP020303", "it is not immutable (Index can change)", Ignore = "T3 PR 1: the facts have the tag mutable and no member names (F5). See docs/t3-findings.md.")]
+    [TestCase(Shop + "Domain/Shared/Price.cs", "UMP020303", "Price is in Domain.Shared (App/Features/Shop/Domain/Shared), but it is not immutable (Count, Changed, Amount can change)")]
+    [TestCase(Shop + "Domain/Shared/Price.cs", "UMP020303", "Tag is in Domain.Shared (App/Features/Shop/Domain/Shared), but it is not immutable (Text can change)")]
+    [TestCase(Shop + "Domain/Shared/Slot.cs", "UMP020303", "it is not immutable (Index can change)")]
     public void The_VSA_app_gives_the_finding_of_each_case(string file, string code, string text) {
         Assert.That(Findings, Has.Some.StartsWith(file).And.Contains($"error {code}: ").And.Contains(text));
     }

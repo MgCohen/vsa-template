@@ -7,7 +7,7 @@ sealed class FactsWriter {
     readonly Dictionary<TypeName, List<Pending>> relations = [];
     readonly HashSet<TypeName> local = [];
     readonly Dictionary<TypeName, List<string>> paths = [];
-    readonly Dictionary<TypeName, IReadOnlyList<string>> tags = [];
+    readonly Dictionary<TypeName, IReadOnlyList<ITypeTag>> tags = [];
     readonly HashSet<TypeName> named = [];
     readonly HashSet<TypeName> declared;
 
@@ -49,10 +49,10 @@ sealed class FactsWriter {
     static IReadOnlyList<FactsRelation> Relations(List<Pending> list, Dictionary<TypeName, int> index) {
         var kept = list.Where(r => r.Type != FactsRelation.Use || !list.Any(o => o.Type != FactsRelation.Use && o.Target == r.Target));
         return [.. kept
-            .Select(r => new FactsRelation(r.Type, index[r.Target], [.. r.Args.Select(a => index[a])], r.Access))
+            .Select(r => new FactsRelation(r.Type, index[r.Target], [.. r.Args.Select(a => index[a])], r.Access, r.Member))
             .Distinct(new RelationEquality())
             .OrderBy(r => Order(r.Type)).ThenBy(r => r.Target).ThenBy(r => r.Access, StringComparer.Ordinal)
-            .ThenBy(r => string.Join(",", r.Args), StringComparer.Ordinal)];
+            .ThenBy(r => r.Member, StringComparer.Ordinal).ThenBy(r => string.Join(",", r.Args), StringComparer.Ordinal)];
     }
 
     static int Order(string type) {
@@ -86,7 +86,7 @@ sealed class FactsWriter {
             Add(name, FactsRelation.Implements, shape.Types[0], Args(shape, content));
         }
         foreach (var attribute in placed.SelectMany(p => p.Type.Content.Attributes)) {
-            Add(name, attribute.Member is null ? FactsRelation.Attribute : FactsRelation.MemberAttribute, attribute.Type, []);
+            Add(name, attribute.Member is null ? FactsRelation.Attribute : FactsRelation.MemberAttribute, attribute.Type, [], member: attribute.Member);
             for (var i = 1; i + 1 < attribute.Bases.Count; i++) {
                 Outside(attribute.Bases[i], attribute.Bases[i + 1]);
             }
@@ -99,7 +99,7 @@ sealed class FactsWriter {
                 ? FactsRelation.Public
                 : FactsRelation.Internal;
             foreach (var target in (member.Type?.Types ?? []).Concat(member.Parameters.SelectMany(p => p.Type.Types))) {
-                Add(name, FactsRelation.Expose, target, [], access);
+                Add(name, FactsRelation.Expose, target, [], access, member.Display);
             }
         }
         foreach (var reference in placed.Where(p => !p.File.IsGenerated).SelectMany(p => p.Type.References)) {
@@ -129,7 +129,7 @@ sealed class FactsWriter {
         }
     }
 
-    void Add(TypeName from, string type, TypeName target, IReadOnlyList<TypeName> args, string? access = null) {
+    void Add(TypeName from, string type, TypeName target, IReadOnlyList<TypeName> args, string? access = null, string? member = null) {
         named.Add(from);
         named.Add(target);
         foreach (var arg in args) {
@@ -138,16 +138,16 @@ sealed class FactsWriter {
         if (!relations.TryGetValue(from, out var list)) {
             relations[from] = list = [];
         }
-        list.Add(new Pending(type, target, args, access));
+        list.Add(new Pending(type, target, args, access, member));
     }
 
     sealed record Placed(FileFacts File, TypeFacts Type);
 
-    sealed record Pending(string Type, TypeName Target, IReadOnlyList<TypeName> Args, string? Access);
+    sealed record Pending(string Type, TypeName Target, IReadOnlyList<TypeName> Args, string? Access, string? Member);
 
     sealed class RelationEquality : IEqualityComparer<FactsRelation> {
         public bool Equals(FactsRelation? x, FactsRelation? y) => x is not null && y is not null
-            && x.Type == y.Type && x.Target == y.Target && x.Access == y.Access && x.Args.SequenceEqual(y.Args);
+            && x.Type == y.Type && x.Target == y.Target && x.Access == y.Access && x.Member == y.Member && x.Args.SequenceEqual(y.Args);
 
         public int GetHashCode(FactsRelation obj) => obj.Type.GetHashCode() ^ obj.Target;
     }
