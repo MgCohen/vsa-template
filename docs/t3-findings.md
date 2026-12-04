@@ -11,7 +11,7 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F1 | Facts top fields for T1 | 1 | Kept, remove in T1 |
 | F2 | Base chains in one facts file | 1 | Design change |
 | F3 | Lines of findings | 1 | Text search, 2 tests ignored |
-| F4 | Files of uses | 1 | 1 test ignored |
+| F4 | Files of uses | 1 | Binding has all files, 1 test ignored |
 | F5 | Member names | 1 | 17 tests ignored |
 | F6 | Generated files | 1 | Test changed |
 | F7 | Freshness of library facts | 1 | Trusted, fix in T5 |
@@ -22,25 +22,31 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F12 | Type place rules | 2 | Export writes none, 12 tests ignored |
 | F13 | Text of a match finding | 2 | Text changed, 1 test changed |
 | F14 | Settings part of a module | 2 | Rule added, baseline changed |
-| F15 | Two kinds of TakenBy | 2 | Kept, decide in the Architecture |
+| F15 | Two kinds of TakenBy | 2 | Kept, not decided in PR 4 |
 | F16 | Old architecture files in State | 2 | Delete the files |
 | F17 | Rules of a base concept | 2 | Text names the base concept |
 | F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
-| F19 | Gaps of TakenBy and InSame | 2 | Recorded, no test |
+| F19 | Gaps of TakenBy and InSame | 2 | Recorded, not fixed in PR 4 |
 | F20 | Option level `.umpireconfig` | 3 | Not read |
-| F21 | Concepts with no facts | 3 | Finding, concept matches only itself |
-| F22 | Compile check with no concept facts | 3 | Analyzer skips the block |
+| F21 | Concepts with no facts | 3 | Merged facts first, bridge kept |
+| F22 | Compile check with no concept facts | 3 | Analyzer skips the block, unchanged |
 | F23 | Matches on the part rows | 3 | Design change |
 | F24 | Order of the rules | 3 | Uses, counts, traits |
 | F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
 | F26 | Old architecture files | 3 | Not read |
-| F27 | Resolved definition in tests | 3 | Tests write version 3 |
 | F28 | Gaps of the parity oracle | 3 | Recorded, no test |
 | F29 | Group key of a match | 3 | Recorded, short names differ |
 | F30 | Concept options from the first part | 3 | Recorded |
 | F31 | Scope filters in the file | 3 | Recorded |
 | F32 | Missing nullable fields | 3 | Accepted in all records |
 | F33 | Hashes of the definition files | 3 | Hash not used |
+| F27 | Resolved definition in tests | 3 | Tests write version 3, fixed in 4 |
+| F34 | T1 hand-over done: block.json, BlockSettings and the old layout removed | 4 | Done, tests moved to State/ |
+| F35 | Two base types of one type in the facts | 4 | The load throws |
+| F36 | Partial type in two instances | 4 | Finding `UMP020207` |
+| F37 | Dead code after the Architecture | 4 | Removed, tests changed |
+| F38 | Concept chains from the merged facts | 4 | Bridge kept in source mode |
+| F39 | Parity runs on the State/ layout | 4 | Compile only, still ignored |
 
 ## F1: facts top fields for T1
 
@@ -75,7 +81,8 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 
 - **Break:** a relation has no file. All uses of a partial type are in its first path.
 - **Ignored test:** `AppModelTests.A_partial_type_is_one_type_with_the_facts_of_each_file`.
-- **Fix needs:** the Architecture binds each path of a partial type (the partial types item of the design). A use finding then needs a file search (see F3).
+- **PR 4:** the binding of a partial type has the path of each file (`TypeBinding.Paths`), and a partial type in two instances is a finding (F36). The relations still have no file, so each use is in the first file.
+- **Fix needs:** a file for each relation, or a file search for each use finding (see F3).
 
 ## F5: member names
 
@@ -179,7 +186,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
   - `T` is a runtime type, for example `Kernels.Module`: a binding filter. A type binds to the part when a type that inherits `T` has it as a type argument. The export writes it as `PartDefinition.TakenBy`. The engine `Places` and the framework `PartOf` read it.
 - **Cause:** the plan names `TakenBy<Kernels.Module>()` for the settings part. `Kernels.Module` is not a concept, and the binding must read the types before the parts of the takers are known.
 - **Disabled:** none. `Takes<T>()` (concept) is a check only. It does not change the binding.
-- **Fix needs:** the Architecture (PR 4) decides one meaning for the binding filters `Takes` and `TakenBy`.
+- **PR 4:** no change. The Architecture binds with the same `Places` code, so both meanings stay.
+- **Fix needs:** a decision on one meaning for the binding filters `Takes` and `TakenBy`.
 
 ## F16: old architecture files in State
 
@@ -212,7 +220,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
   - The near-miss text says "by its base type" also for a subject part that binds only by its folder.
   - The framework mirror (`PartOf.IsTaken`) and the export of `PartDefinition.TakenBy` have no direct test.
   - `Levels.CallEach` runs a base level one time, at the first kind. A base-level `Uses` or `Denies` can then come before the rules of another kind, so "the later rule wins" can change. `Module.Rules` has only counts, so no finding changes today.
-- **Fix needs:** the Architecture (PR 4) binds by the merged facts. Then use only the base class arguments for the filter, refuse an `InSame` with no match before it, and report a filter on a part with its own folder.
+- **PR 4:** no change. The merged types (F38) have the base relations, but the binding filter still reads `BaseArguments` of each type.
+- **Fix needs:** use only the base class arguments for the filter, refuse an `InSame` with no match before it, and report a filter on a part with its own folder.
 ## F20: option level `.umpireconfig`
 
 - **Break:** the reader resolves each option on the ladder rule entry, part, concept, architecture, `PartOptions.BuiltIn`. `.umpireconfig` is not a level.
@@ -227,7 +236,12 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** the facts of a definition project have the base chain of its local types only (F2). The facts of `Umpire.Architecture`, `Umpire.Kernels.Definition` and the VSA definition exist only as the library facts of the package. In this repository (source mode), no State folder has them.
 - **Disabled:** the check reads the chains in this order: the facts files in `State/Snapshots/`, the library facts that the engine ships, then the definition that the build job loaded (`TypeChains`, through `ExportModelResult.Chains` and `CheckModelCommand.Chains`) or the compilation of the analyzer (`IModelFacts.BasesOf`). A concept with no chain gives `UMP030802` "no facts of concept X" (`SnapshotProblem` with `IsLibrary`).
 - **Ignored tests:** none. `DefinitionExportTests.A_concept_with_no_facts_is_a_finding_and_matches_only_itself` tests the behavior.
-- **Fix needs:** the Architecture (PR 4) reads the chains from the merged library facts and removes the bridge (the chains of the loaded definition and of the analyzer compilation), or a facts file of the definition project holds the base chain of each concept that it names or places.
+- **PR 4:** the chain of a concept comes first from the base relations of the merged types (F38), then from the library facts that the engine ships, then from the bridge (`StateFiles.Bridge`). The bridge stays, because in source mode no facts file has the chains of the definition concepts:
+  - The engine source build has no `libraries/` folder next to `umpire-engine.dll`. Only the pack of `Umpire.Engine` makes the library facts (`$(ArtifactsPath)/engine-bundle/libraries/`).
+  - `src/engine/State/Snapshots/` has only the facts of the engine projects (`Umpire.Engine`, `Engine.Definition`, `umpire-engine`, `Umpire.Engine.Analyzer`, `Umpire.Engine.Versions`). No State folder has the facts of `Umpire.Architecture`, `Umpire.Kernels.Definition` or `Umpire.Vsa`.
+  - The outside entries of `Engine.Definition` have only the chain of its own types (`VsaArchitecture`, `Architecture`, `Concept`, `External`), not the chains of `Feature`, `Slice` or `Module`.
+- **Tests:** `LibraryChainTests` (Architecture.Tests) checks rule B (`For<Module>(Depth.Self).HasTypes<Kernels.Module>().Exactly(1)`) with library facts only and no bridge: as State facts of the definition projects (source mode), as library facts written and read as JSON (package mode) and with the pack variant `EcsArchitecture`. The test makes the library facts from the DLLs and PDBs of the test output, not from the compile of the package bundles, because the package is not built in process.
+- **Fix needs:** library facts of `Umpire.Architecture`, `Umpire.Kernels.Definition` and `Umpire.Vsa` in source mode, for example a `libraries/` folder in the engine source build, or facts files of the definition projects in `State/`. Then remove `TypeChains`, `ExportModelResult.Chains`, `CheckModelCommand.Chains`, `CompileChains` and `IModelFacts.BasesOf`.
 
 ## F22: compile check with no concept facts
 
@@ -235,7 +249,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** F21. With wrong chains, the compile gave false `UMP020101` errors, for example "Host uses Plugin" (Plugin is a kind of Module).
 - **Disabled:** `ModelRun.Load` returns no app model when `SavedArchitecture.NoFacts` is not empty.
 - **Ignored tests:** none.
-- **Fix needs:** F21. PR 4 removes the bridge of F21, and the analyzer then checks each project again.
+- **PR 4:** the analyzer loads the app model, then skips the block if `AppModel.NoFacts` is not empty. The behavior does not change, because the bridge stays (F21).
+- **Fix needs:** F21.
 
 ## F23: matches on the part rows
 
@@ -255,7 +270,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F25: definition sources
 
-- **Break:** the file has no `sources`. The definition sources of the check (`BlockSettings.DefinitionSources`) are the files of the facts file of the definition project (all its files in `<block>/Definition/`). A file that is newer than the facts file has an unknown hash, so it is old. If the facts file is newer than the architecture file, the architecture file has an old mark too: the analyzer touches the facts file at each compile of the definition, and the architecture file is from an earlier build. `ArchitectureFile.Write` touches a file with the same text, so a build job makes the file current again. With no definition project, the mark is the architecture file, which is always current. Thus the text "the architecture file has no sources" does not occur.
+- **Break:** the file has no `sources`. The definition sources of the check (`BlockSettings.DefinitionSources`, since PR 4 `AppModel.Inputs.Sources`) are the files of the facts file of the definition project (all its files in `<block>/Definition/`). A file that is newer than the facts file has an unknown hash, so it is old. With no definition project, the mark is the architecture file, which is always current. Thus the text "the architecture file has no sources" does not occur.
 - **Cause:** the design removes `sources`.
 - **Disabled:** selection (a) (`StateFiles.ByDefinitionFolder`) selects the architecture whose type is a local type of the definition facts, else the architecture that names a local type (a pack, for example `PackArchitecture` with the kernel concepts of the pack).
 - **Ignored tests:** `TrustTests.A_block_file_with_no_mark_of_the_definition_gives_warnings`.
@@ -276,7 +291,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** version 3 holds the definition as the code wrote it, not the resolved form.
 - **Disabled:** `SampleData` (tests) writes a resolved definition as version 3: full options on each part, the use rules, counts, matches and traits from their entries, and the required counts as `requiredType`. `SampleState` writes the file and a facts file of the definition project with the concepts. `Samples.Layers` is the resolution of `Samples.LayersData`. `FixtureApps`, `ModelRules` and the parity runs use `TypeChains.Resolve` (write version 3, read version 3).
 - **Ignored tests:** none.
-- **Fix needs:** the Architecture (PR 4) replaces the resolved form and `StateFolder`.
+- **PR 4:** `StateFolder` and its `definition.json` are removed (F34). The tests write the architecture file (`ArchitectureFile.Write`, or `SampleState` for a hand-built definition) and load it with `StateModel.Load`. `TypeChains.Resolve` is removed; `DefinitionExportTests` has its own `Resolve`.
+- **Fix needs:** none.
 
 ## F28: gaps of the parity oracle
 
@@ -325,3 +341,71 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** none.
 - **Ignored tests:** none.
 - **Fix needs:** a mark with the write time only, if the hash time is a problem on a large definition.
+
+## F34: T1 hand-over done: block.json, BlockSettings and the old layout removed
+
+- **Break:** the old layout is removed: `StateFolder` (`artifacts/umpire`, `definition.json`, `block.json`, `libraries/`), `BlockSettings`, `SnapshotPlace`, `AppModels`, `SnapshotLoad`, `BlockExport`, `BlockInput` and `StateCheck.Run(StateFolder)`. `AppModel.Settings` is `AppModel.Inputs.Config` (`CheckConfig`) and `AppModel.Inputs.Sources`.
+- **Cause:** the plan of PR 4 (item 5). Only tests used the old layout.
+- **Disabled:** none. `FactsFile.Save` replaces `StateFolder.SaveSnapshot` (the writer of the analyzer). `StateInput.Config` gives a check config for one load (the tests use it for the severities and the folder aliases).
+- **Moved tests:** each test of the old layout uses the `State/` layout through one helper, `StateBlock` (`tests/Engine.Tests/Model/StateBlock.cs`, linked into Architecture.Tests). `TempState`, `FixtureApps`, `CheckedApp`, `ModelRules`, `DllRun` and `ModelRun` (parity) use it.
+- **Removed tests:** `StateFolderTests` (`The_default_folder_is_in_the_intermediate_output_of_the_block`, `One_setting_moves_all_saved_files`, `The_state_folder_is_found_from_a_folder_below_the_block`): the old layout does not exist. `RootConfig` tests (`StateConfigTests`) cover the State folder.
+- **Changed tests:**
+  - `StateFileTests`: the tests of the snapshot writer moved here from `StateFolderTests`. `A_reader_waits_for_a_writer` has the cases `architecture` and `snapshot` (no `block`).
+  - `AppModelTests.A_missing_snapshot_is_a_problem_and_does_not_stop_the_load` names the projects with `StateInput.Projects`.
+  - `AppModelTests.A_bad_snapshot_is_a_problem_and_does_not_stop_the_load` loads with no project list. With the list, the bad file also gives "the snapshot does not exist".
+  - `RuleTests.A_severity_of_the_block_replaces_the_severity_of_the_rule` gives the severity with `StateInput.Config`.
+  - `DefinitionExportTests.The_block_file_has_the_severities_of_the_config` is `The_check_config_has_the_severities_of_the_config_file` (`StateModel.Config`).
+  - `ArchitectureRuleTests.The_engine_reads_the_nearest_config_file_above_the_block_folder` uses `StateModel.Config`.
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F35: two base types of one type in the facts
+
+- **Break:** the app model merges the types of all facts files into one entry for each full name and assembly (`AppModel.MergedTypes`). If two facts files give two different base types for one type, `StateModel.Load` throws `InvalidOperationException`: "<Type> (<Assembly>) has two base types in the facts: <A> in <project> and <B> in <project>. Build the projects again, so that each facts file has the same type." The check job gives `UMP030801` with this text, and the analyzer gives `UMP030801` as a warning.
+- **Cause:** the merge rule of the plan: the entry with more data wins, an empty value takes the other value, two values throw.
+- **Disabled:** the merge compares only the target of the direct base relation. It does not compare the type arguments, the tags or the interfaces, because an outside entry has fewer tags and relations than a local entry.
+- **Tests:** `ArchitectureShapeTests.Two_base_types_of_one_type_in_two_facts_files_stop_the_load` and `A_type_in_two_facts_files_is_one_merged_type_with_the_data_of_both`.
+- **Ignored tests:** none.
+- **Fix needs:** none. A merge of the tags needs a design if a rule reads the merged tags.
+
+## F36: partial type in two instances
+
+- **Break:** a partial type with files in two instances (two parts, or two values of a group, for example two slices) gives `UMP020207` (`RuleCodes.SplitType`, `LocationCheck`): "<Type> has parts in two instances: <a> and <b>. Move the parts to one instance." A generated file and a file outside the block do not count.
+- **Cause:** the partial types item of the plan. Before PR 4, the first file placed the type, and the other files gave no finding.
+- **Disabled:** none. The type keeps the placement of its first file.
+- **Tests:** `ArchitectureShapeTests.A_partial_type_with_parts_in_two_instances_is_a_finding` and `A_generated_part_of_a_partial_type_does_not_count`.
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F37: dead code after the Architecture
+
+- **Break:** PR 4 removes the code that nothing reads after the change:
+  - `Snapshot.MadeAt`, `Snapshot.HasFriends`, `FileFacts.Hash` and `FileFacts.Modified`: the v5 facts file has no such field. The analyzer does not compute a file hash, and `StateFile` compares the full text (no `madeAt` step).
+  - `LibraryType` and `LibraryExport.Of(string, FileMark?, IEnumerable<LibraryType>)`: only `LibraryExportTests` used them.
+  - `DefinitionSources` (Export): only `FixtureApps`, `DllRun` and two tests used it. The definition sources come from the facts of the definition project (F25).
+  - `TypeChains.Resolve`: only tests used it.
+  - `FactsConceptChains`: `MergedChains` replaces it (F38).
+  - `SnapshotProblem.IsState` and the unknown state step of `ProjectTrust`: only `SnapshotLoad` made such a problem.
+  - `SavedArchitecture` holds only the name, the file and the data. The load resolves the data (F38).
+- **Cause:** the added scope of PR 4: remove each old path that the Architecture makes unused.
+- **Removed tests:** `LibraryExportTests.A_library_type_has_its_bases_and_its_outer_type`, `DefinitionExportTests.The_definition_sources_have_each_file_of_the_definition_folder_and_are_unknown_after_the_DLL`, `DefinitionExportTests.The_definition_sources_of_a_pack_have_the_packed_definition`.
+- **Changed tests:** `StateFileTests.A_snapshot_with_the_same_facts_is_not_written_again` writes the same snapshot two times (no `MadeAt`).
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F38: concept chains from the merged facts
+
+- **Break:** the load resolves the definition data (`DataResolve`), not `SavedArchitecture`. The resolve adds the required counts (`DataCounts.Required`) and expands the rules of a base concept. `AppModel.Inputs.Definition` keeps the data as written, and `AppModel.Definition` is the resolved form. `AppModel.NoFacts` lists the concepts with no chain.
+- **Cause:** items 3 and 4 of the plan.
+- **Disabled:** the chain of a concept comes from `MergedChains`: the base relations of the merged types (all facts of the load and the other snapshots in `State/`), then the library facts that the engine ships, then the bridge. The bridge stays (F21).
+- **Tests:** `ArchitectureShapeTests.The_definition_keeps_a_required_type_as_written_and_the_load_adds_its_count`, `LibraryChainTests` (F21).
+- **Ignored tests:** none.
+- **Fix needs:** F21.
+
+## F39: parity runs on the State/ layout
+
+- **Break:** `DllRun` and `ModelRun` (`tests/Engine.Tests/Model/Parity/`) write the `State/` layout with `StateBlock`. `ModelRun` still gives the folder to the analyzer with the MSBuild property `UmpireCheckState`, which the analyzer does not read.
+- **Cause:** the old layout is removed (F34). `ParityTests` was already ignored ("State/ layout: parity fixture needs a rewrite").
+- **Disabled:** `ParityTests` stays ignored. PR 4 changes the code only so that it compiles.
+- **Ignored tests:** `ParityTests` (all cases, ignored before PR 4).
+- **Fix needs:** a rewrite of the parity compile: a `.umpireconfig` in a copy of each fixture, so that the analyzer finds its `State/` folder.
