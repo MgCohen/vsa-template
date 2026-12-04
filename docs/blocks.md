@@ -132,7 +132,7 @@ protected override void Define(Part root, Part kernel) {
 }
 ```
 
-In a DLL that an `External` names, the engine reads the source path of each type from its library facts (`<Assembly>.facts.json` next to the DLL, or `libraries/` of the engine package). It reads no PDB. It finds the folder with the name of the record (`Folder`) whose next folder is a part of the body:
+In a DLL that an `External` names, the engine reads the source path of each type from its library facts (`<Assembly>.facts.json` next to the DLL). It reads no PDB. It finds the folder with the name of the record (`Folder`) whose next folder is a part of the body:
 
 ```
 /_/packs/Vsa/Kernel/Domain/Entity.cs        -> Kernel/Domain

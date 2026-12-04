@@ -123,14 +123,14 @@ public sealed class JobTests {
     }
 
     [Test]
-    public void The_console_entry_names_the_two_jobs() {
+    public void The_console_entry_names_its_jobs() {
         var host = new EngineConsoleHost(["jobs", "check"]);
         try {
             var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
             var names = services.GetRequiredService<IOperationConverter>().Names;
 
-            Assert.That(names, Is.EquivalentTo(new[] { "jobs/build", "jobs/check" }));
+            Assert.That(names, Is.EquivalentTo(new[] { "jobs/build", "jobs/bundle", "jobs/check" }));
         } finally {
             host.Dispose();
         }

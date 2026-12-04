@@ -108,7 +108,7 @@ This table is a guideline. **Not enforced in 0.1.0.**
 ```
 engine CheckModel operation (src/engine/App/Features/Model)
 ├─ facts files of the compile                    analyzer entry: CompileFacts
-├─ facts of an External DLL                      library facts: <Assembly>.facts.json, libraries/
+├─ facts of an External DLL                      library facts: <Assembly>.facts.json next to the DLL
 └─ model rules on the architecture               Model domain: Rules/
 
 ArchitectureTest<T> (a test of a definition, src/packs/Vsa/Tests/Unit)

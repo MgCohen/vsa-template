@@ -29,7 +29,6 @@ public sealed record StateInput(string Block) {
 // The check model of one block, made at each run from State/ and .umpireconfig. No block file and no definition file.
 public static class StateModel {
     const string IgnoredFoldersKey = "umpire.check.ignored_folders";
-    const string LibraryFolder = "libraries";
     const string ExternalRoot = "/_/externals/";
     static readonly char[] ListSeparators = [',', ';'];
     static readonly Regex SeverityKey =
@@ -94,7 +93,8 @@ public static class StateModel {
         var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.ProjectFacts.Project), StringComparer.OrdinalIgnoreCase);
         var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.ProjectFacts.Project));
         var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
-        var resolution = DataResolve.Of(architecture.Data, new MergedChains(merged.Types, assembly => LibraryNextTo(input.Bin, block, assembly) ?? Library(assembly), state.Bridge));
+        var chains = new MergedChains(merged.Types, assembly => LibraryNextTo(input.Bin, block, assembly), state.Bridge);
+        var resolution = DataResolve.Of(architecture.Data, chains);
         problems.AddRange(resolution.NoFacts.Select(concept => new FactsProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
         var inputs = new Inputs(
@@ -183,7 +183,7 @@ public static class StateModel {
         return others;
     }
 
-    // The facts of the other external assemblies: the library file that the engine ships, else the externals of the facts.
+    // The facts of the other external assemblies: the facts file next to the DLL, else the externals of the facts.
     static List<LoadedFacts> Libraries(
         StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names, string? bin) {
         var libraries = new List<LoadedFacts>();
@@ -203,29 +203,12 @@ public static class StateModel {
                 }
                 continue;
             }
-            if (Shipped(assembly) is { } shipped) {
-                try {
-                    libraries.Add(LoadedFacts.Of(block,
-                        FactsCache.Read(shipped) with { Source = DiskFiles.Mark(block, shipped) }));
-                    continue;
-                } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
-                    names.Remove(assembly);
-                }
-            }
             if (externals.TryGetValue(assembly, out var types)) {
                 var file = new FileFacts(ExternalRoot + assembly + ".cs", false, types);
                 libraries.Add(LoadedFacts.Of(block, ProjectFacts.Of(assembly, [file]) with { Source = DiskFiles.Mark(block, state.Folder) }));
             }
         }
         return libraries;
-    }
-
-    public static ProjectFacts? Library(string assembly) {
-        try {
-            return Shipped(assembly) is { } file ? FactsCache.Read(file) : null;
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
-            return null;
-        }
     }
 
     static IReadOnlyList<FileMark> DefinitionSources(StateFiles state, string block, SavedDefinition architecture) {
@@ -262,20 +245,6 @@ public static class StateModel {
         }
         var name = assembly + StateLayout.FactsExtension;
         return new[] { Path.Combine(bin, name), Path.Combine(bin, BinReader.DefinitionsName, name) }.FirstOrDefault(File.Exists);
-    }
-
-    static string? Shipped(string assembly) {
-        var file = LibrariesFolder() is { } folder ? Path.Combine(folder, assembly + ".json") : null;
-        return file is not null && File.Exists(file) ? file : null;
-    }
-
-    public static IReadOnlyList<string> ShippedLibraries() => LibrariesFolder() is { } folder && Directory.Exists(folder)
-        ? [.. Directory.GetFiles(folder, "*.json").OrderBy(file => file, StringComparer.Ordinal)]
-        : [];
-
-    static string? LibrariesFolder() {
-        var folder = Path.GetDirectoryName(typeof(StateModel).Assembly.Location);
-        return folder is null || folder.Length == 0 ? null : Path.Combine(folder, LibraryFolder);
     }
 
     static IEnumerable<FileMark> Inputs(UmpireConfig config, string block) =>

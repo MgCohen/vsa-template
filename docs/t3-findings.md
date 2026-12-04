@@ -10,19 +10,18 @@ The items below still need a fix. The full text of each item is in its section.
 
 | Area | Items |
 |---|---|
-| Facts | 5 |
+| Facts | 4 |
 | Definition data | 7 |
-| Architecture | 6 |
+| Architecture | 5 |
 | Stamps | 4 |
 | Rules and API | 5 |
-| Docs and tests | 7 |
+| Docs and tests | 6 |
 
 ### Facts
 
 - F2: write only the direct interfaces in `implements`.
 - F3: decide the position of a use finding.
 - F4: give a file to each relation, or search the file of each use finding.
-- F7: decide the place and the freshness rule of the library facts (T5).
 - F11: add a kind on `use` only if a rule needs it.
 
 ### Definition data
@@ -41,7 +40,6 @@ The items below still need a fix. The full text of each item is in its section.
 - F17: resolve an entry of a base concept to its kinds.
 - F42: measure the load time on a large `State/` folder.
 - F68: decide if a used block outside the `State/` scope needs facts, or a finding.
-- F71: give library facts to a consumer DLL with structure, or warn when an `External` DLL has no source paths.
 - F72: hash the facts of the definition project in the definition file, so that the compile sees each change of the definition.
 
 ### Stamps
@@ -63,7 +61,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 - F28: compare by part path in the parity oracle, and add one chain test.
 - F39: rewrite the parity compile with a `.umpireconfig` in each fixture copy.
-- F43: test the shipped `libraries/` step.
 - F60: delete the old state folders by hand in each consumer.
 - F67: vsa-unity follows the migration list (hand-over).
 - F69: give the fixtures facts files, then remove the PDB source helper of the tests.
@@ -79,7 +76,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F4 | Files of uses | 1 | Binding has all files, 1 test ignored |
 | F5 | Member names | 1 | Fixed: version 7, 5 tests ignored |
 | F6 | Generated files | 1 | Test changed |
-| F7 | Freshness of library facts | 1 | Trusted, fix in T5 |
+| F7 | Freshness of library facts | 1 | Fixed in CR35: facts next to the DLL |
 | F8 | Architecture selection by kernel | 1 | App kernel only |
 | F9 | Old facts and surfaces | 1 | Tests removed |
 | F10 | Findings that old data hid | 1 | Fixed: rule restored |
@@ -115,7 +112,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F40 | Edge cases of `UMP020207` | 4 | Fixed |
 | F41 | Order of the full-name lookup in `MergedChains` | 4 | Fixed: order by assembly |
 | F42 | Full load before the NoFacts step in the analyzer | 4 | Recorded |
-| F43 | No test of the shipped `libraries/` step | 4 | Recorded |
+| F43 | No test of the shipped `libraries/` step | 4 | Gone in CR35: no `libraries/` |
 | F44 | Run stamp and `UMP030201` | 5 | Removed, tests changed |
 | F45 | One stamp for each checked folder | 5 | Done, tests replaced |
 | F46 | Stamp inputs | 5 | Each input that the check reads |
@@ -136,7 +133,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F68 | Used blocks with no facts | B2-1 | Not found, not checked |
 | F69 | PDB sources in the tests | B2-1 | Test helper |
 | F70 | Flaky CLI build tests | B2-3 | Passed on a rerun |
-| F71 | Consumer DLLs with structure | B2-4 | One block, by Q1 |
+| F71 | Consumer DLLs with structure | B2-4 | By design (CR35): no facts, one block |
 | F72 | Old definition file in the compile | B1 | Write times, gaps recorded |
 
 ## F1: facts top fields for T1
@@ -202,6 +199,7 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** the facts file has no `source` mark. The check cannot see if a library facts file is older than its DLL.
 - **Disabled:** a library with no source mark is current (`Freshness.IsCurrent`). The engine still marks the shipped library files on read.
 - **Fix needs:** T5 (package files): the place of the facts of a DLL, and its freshness rule.
+- **State (CR35):** the facts of each Umpire DLL are next to the DLL: the compile of each `Umpire.*` project writes them, and each bundle package ships `<Bundle>.facts.json` from `src/packages/BundleFacts/`. The stamp hashes the facts files in the bin. No `libraries/` folder.
 
 ## F8: architecture selection by kernel
 
@@ -547,6 +545,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Tests:** none.
 - **Ignored tests:** none.
 - **Fix needs:** a test that copies the library files to a `libraries/` folder next to the engine DLL, or a seam that gives the folder.
+- **State (CR35):** the `libraries/` folder and `UmpireLibraryPass` are gone. `FeedContentTests` checks that each bundle package holds its facts file next to its DLL.
 
 ## F44: run stamp and `UMP030201`
 
@@ -729,6 +728,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** the body binding of a consumer DLL with structure. This is decision Q1 of the T5 plan: an outside DLL is one block. Before, ExportModel read its PDB, and a PDB that did not read gave `UMP030802`. Now no warning tells that the DLL has no source paths.
 - **Ignored tests:** none.
 - **Fix needs:** a way for a consumer DLL to ship its library facts, or a warning when an `External` DLL loads only with no source path (`FactsSet.Pathless`).
+- **State (CR35):** by design. The Umpire packages ship their facts next to each DLL, so their placed blocks bind. A DLL with no facts file binds as one block to its `External` part.
 
 ## F72: old definition file in the compile
 

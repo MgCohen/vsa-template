@@ -5,7 +5,6 @@ using Umpire.Config;
 using Umpire.Utility;
 
 public sealed record StampScope(string Block, string Root, string Folder, StateFiles State, IReadOnlyList<string> JobConfigs) {
-    const string LibraryPrefix = "libraries/";
     const string CarriageReturn = "\r\n";
     const string LineFeed = "\n";
 
@@ -47,11 +46,8 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
     }
 
     IReadOnlyList<StampInput> Facts() {
-        var facts = Files(State.Layout.Facts, StateLayout.FactsExtension)
-            .Select(file => new StampInput(System.IO.Path.GetFileName(file), HashOf(Text(file))));
-        var libraries = StateModel.ShippedLibraries()
-            .Select(file => new StampInput(LibraryPrefix + System.IO.Path.GetFileName(file), HashOf(Text(file))));
-        return [.. facts, .. libraries];
+        return [.. Files(State.Layout.Facts, StateLayout.FactsExtension)
+            .Select(file => new StampInput(System.IO.Path.GetFileName(file), HashOf(Text(file))))];
     }
 
     IReadOnlyList<StampInput> Configs() {

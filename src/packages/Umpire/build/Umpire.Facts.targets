@@ -12,8 +12,8 @@
   </ItemGroup>
   <!-- The facts files next to the referenced DLLs (<Assembly>.facts.json, a related file of each reference) and next to the
        definition DLL of the app (_UmpireDefinition, with the facts of the DLLs that it references) are additional files of the
-       compile. A package build adds the library facts of the package Umpire.Engine (UmpireEngineDir/libraries/), because the
-       analyzer runs from another folder. The type check of the compile reads them as the facts of these assemblies, for example the base chains of the
+       compile. A package build adds the facts next to the DLLs of the Umpire packages (lib/<tfm>/<Assembly>.facts.json) and
+       next to the Umpire DLLs of the engine (UmpireEngineDir), which holds the definition DLLs of the packs. The type check of the compile reads them as the facts of these assemblies, for example the base chains of the
        concepts of the definition. -->
   <Target Name="_UmpireReferenceFacts" AfterTargets="ResolveAssemblyReferences" BeforeTargets="CoreCompile">
     <PropertyGroup>
@@ -22,7 +22,10 @@
     <ItemGroup>
       <_UmpireReferenceFacts Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.json' and $([System.String]::Copy('%(Filename)').EndsWith('.facts'))" />
       <_UmpireReferenceFacts Include="$(_UmpireDefinitionFacts)" Condition="'$(_UmpireDefinitionFacts)' != ''" />
-      <_UmpireReferenceFacts Include="$(UmpireEngineDir)libraries/*.json" Condition="'$(UmpireEngineDir)' != ''" />
+      <_UmpireReferenceFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename).facts.json')"
+                             Condition="$([System.String]::Copy('%(ReferencePath.NuGetPackageId)').StartsWith('Umpire'))" />
+      <_UmpireReferenceFacts Include="$(UmpireEngineDir)*.facts.json" Condition="'$(UmpireEngineDir)' != ''" />
+      <_UmpireReferenceFacts Remove="@(_UmpireReferenceFacts)" Condition="!Exists('%(FullPath)')" />
       <AdditionalFiles Include="@(_UmpireReferenceFacts)" />
     </ItemGroup>
   </Target>

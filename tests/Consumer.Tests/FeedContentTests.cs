@@ -30,6 +30,22 @@ public sealed class FeedContentTests {
             "analyzers/dotnet/cs/Microsoft.Bcl.AsyncInterfaces.dll",
         }));
 
+    [TestCase("Umpire", "netstandard2.0")]
+    [TestCase("Umpire.Vsa", "netstandard2.0")]
+    [TestCase("Umpire.Definition", "netstandard2.0")]
+    [TestCase("Umpire.Vsa.Definition", "netstandard2.0")]
+    [TestCase("Umpire.Web", "net9.0")]
+    [TestCase("Umpire.Console", "net8.0")]
+    [TestCase("Umpire.Binding", "netstandard2.0")]
+    [TestCase("Umpire.Testing", "net8.0")]
+    public void A_bundle_package_holds_the_facts_of_its_DLL_next_to_the_DLL(string package, string target) =>
+        Assert.That(Entries(package),
+            Is.SupersetOf(new[] { $"lib/{target}/{package}.dll", $"lib/{target}/{package}.facts.json" }));
+
+    [Test]
+    public void The_engine_package_holds_no_library_facts() =>
+        Assert.That(Entries("Umpire.Engine"), Has.None.Contains("/libraries/"));
+
     [Test]
     public void The_engine_package_holds_no_DLL_that_the_compiler_gives() =>
         Assert.That(Entries("Umpire.Engine").Where(entry => entry.StartsWith("analyzers/", StringComparison.Ordinal))
