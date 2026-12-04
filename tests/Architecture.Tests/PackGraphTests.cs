@@ -10,7 +10,7 @@ public sealed class PackGraphTests {
 
     [Test]
     public void The_pack_references_each_kernel_layer_of_its_definition() {
-        var named = new ResolvedArchitecture(new VsaArchitecture()).Parts
+        var named = new ResolvedDefinition(new VsaDefinition()).Parts
             .Select(part => part.Assembly)
             .OfType<string>()
             .Where(assembly => assembly.StartsWith("Umpire.", StringComparison.Ordinal))

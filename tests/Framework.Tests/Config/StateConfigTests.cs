@@ -59,9 +59,9 @@ public sealed class StateConfigTests {
 
     [Test]
     public void The_architecture_comes_from_its_config_file() {
-        var settings = Write(Path.Combine(root, "Game"), "umpire.architecture = \"Game.Definition.GameArchitecture\"");
+        var settings = Write(Path.Combine(root, "Game"), "umpire.architecture = \"Game.Definition.GameDefinition\"");
 
-        Assert.That(RootConfig.ArchitectureOf(UmpireConfig.In(settings)), Is.EqualTo("Game.Definition.GameArchitecture"));
+        Assert.That(RootConfig.DefinitionNameOf(UmpireConfig.In(settings)), Is.EqualTo("Game.Definition.GameDefinition"));
     }
 
     [Test]
@@ -77,8 +77,8 @@ public sealed class StateConfigTests {
         var state = Path.Combine(root, "State");
         var layout = new StateLayout(state);
 
-        Assert.That(layout.ArchitectureFile("Notes.Definition.NotesArchitecture"),
-            Is.EqualTo(Path.Combine(state, "Architectures", "Notes.Definition.NotesArchitecture.architecture.json")));
+        Assert.That(layout.ArchitectureFile("Notes.Definition.NotesDefinition"),
+            Is.EqualTo(Path.Combine(state, "Architectures", "Notes.Definition.NotesDefinition.architecture.json")));
         Assert.That(layout.SnapshotFile("Notes", null, null),
             Is.EqualTo(Path.Combine(state, "Snapshots", "Notes.snapshot.json")));
         Assert.That(layout.Stamps, Is.EqualTo(Path.Combine(state, "Stamps")));

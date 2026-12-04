@@ -26,7 +26,7 @@ public static class EntryFiles {
             : [];
 
     public static BlockEntry? Read(string file) {
-        if (!File.Exists(file) || ArchitectureName(file) is not string name) {
+        if (!File.Exists(file) || DefinitionName(file) is not string name) {
             return null;
         }
         var full = DiskPath.Of(file);
@@ -37,7 +37,7 @@ public static class EntryFiles {
         return TypeName.Parse(name) is { } type ? entry with { Type = type } : entry.Names(name, TypeName.NoAssembly);
     }
 
-    static string? ArchitectureName(string file) =>
+    static string? DefinitionName(string file) =>
         UmpireConfig.Find(Path.GetDirectoryName(Path.GetFullPath(file))!).Value(Key);
 
     public static IEnumerable<string> SourceFolders(string folder) =>

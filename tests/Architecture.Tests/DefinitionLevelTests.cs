@@ -2,8 +2,8 @@ namespace EngineCore.Tests;
 
 using Umpire.Architecture;
 
-public class BaseLevelArchitecture : Architecture {
-    protected override void Configure(ArchitectureConfig config) {
+public class BaseLevelDefinition : Definition {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.DefaultPermission = Permission.Deny;
     }
 
@@ -17,7 +17,7 @@ public class BaseLevelArchitecture : Architecture {
     }
 }
 
-public sealed class DerivedLevelArchitecture : BaseLevelArchitecture {
+public sealed class DerivedLevelDefinition : BaseLevelDefinition {
     protected override void Define(Part root, Part kernel) {
         root.Add<Child>();
     }
@@ -28,7 +28,7 @@ public sealed class DerivedLevelArchitecture : BaseLevelArchitecture {
 }
 
 public sealed class DefinitionLevelTests {
-    static readonly ResolvedArchitecture Resolved = new(new DerivedLevelArchitecture());
+    static readonly ResolvedDefinition Resolved = new(new DerivedLevelDefinition());
 
     [Test]
     public void A_derived_definition_keeps_the_parts_of_its_base_with_no_base_call() {

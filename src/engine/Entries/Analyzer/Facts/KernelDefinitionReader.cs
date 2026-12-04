@@ -3,13 +3,13 @@ namespace UmpireEngine;
 using Microsoft.CodeAnalysis;
 using TypeKind = Microsoft.CodeAnalysis.TypeKind;
 
-static class KernelArchitectureReader {
+static class KernelDefinitionReader {
     const string AppEntryType = "Umpire.Kernels.IAppEntry`1";
-    const string ArchitectureType = "Umpire.Kernels.Architecture`1";
+    const string DefinitionBaseType = "Umpire.Kernels.Definition`1";
 
     public static string? Read(Compilation compilation) {
         var entry = compilation.GetTypeByMetadataName(AppEntryType);
-        var architecture = compilation.GetTypeByMetadataName(ArchitectureType);
+        var architecture = compilation.GetTypeByMetadataName(DefinitionBaseType);
         if (entry is null || architecture is null || AppKernel(compilation, entry) is not { } kernel) {
             return null;
         }
@@ -45,7 +45,7 @@ static class KernelArchitectureReader {
         }
     }
 
-    static IEnumerable<KernelDefinition> Architectures(Compilation compilation, INamedTypeSymbol architecture) {
+    static IEnumerable<DefinitionOfKernel> Architectures(Compilation compilation, INamedTypeSymbol architecture) {
         var holder = architecture.ContainingAssembly;
         var assemblies = new[] { compilation.Assembly }.Concat(compilation.SourceModule.ReferencedAssemblySymbols)
             .Where(a => SymbolEqualityComparer.Default.Equals(a, holder) || a.Modules.Any(m => m.ReferencedAssemblySymbols
@@ -53,7 +53,7 @@ static class KernelArchitectureReader {
         foreach (var assembly in assemblies) {
             foreach (var type in Symbols.TypesOf(assembly.GlobalNamespace).Where(t => t.TypeKind == TypeKind.Class && !t.IsGenericType)) {
                 if (KernelOf(type, architecture) is { } kernel) {
-                    yield return new KernelDefinition(type, kernel);
+                    yield return new DefinitionOfKernel(type, kernel);
                 }
             }
         }
@@ -73,5 +73,5 @@ static class KernelArchitectureReader {
     static bool Inherits(INamedTypeSymbol type, INamedTypeSymbol other) =>
         Symbols.BasesOf(type).Any(b => SymbolEqualityComparer.Default.Equals(b.OriginalDefinition, other));
 
-    sealed record KernelDefinition(INamedTypeSymbol Type, INamedTypeSymbol Kernel);
+    sealed record DefinitionOfKernel(INamedTypeSymbol Type, INamedTypeSymbol Kernel);
 }

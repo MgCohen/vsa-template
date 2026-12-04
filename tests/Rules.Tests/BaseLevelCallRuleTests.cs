@@ -10,7 +10,7 @@ public sealed class BaseLevelCallRuleTests {
     public Task A_base_call_in_the_rules_of_a_derived_architecture_fails() => Analyzer.VerifyFormatting(Rule, """
         using Umpire.Architecture;
 
-        public class First : Architecture {
+        public class First : Definition {
             protected override void Define(Part root, Part kernel) { }
         }
 
@@ -37,7 +37,7 @@ public sealed class BaseLevelCallRuleTests {
     public Task A_level_with_no_base_call_passes() => Analyzer.VerifyFormatting(Rule, """
         using Umpire.Architecture;
 
-        public sealed class Only : Architecture {
+        public sealed class Only : Definition {
             protected override void Define(Part root, Part kernel) { }
 
             protected override void Rules(RuleBook rules) { }

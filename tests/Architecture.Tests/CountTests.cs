@@ -1,7 +1,7 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
-using static EngineCore.Tests.CountArchitecture;
+using static EngineCore.Tests.CountDefinition;
 
 public sealed class CountTests {
     static readonly TypeFacts ItemA = Fact("ItemA", "a", typeof(ICounted));
@@ -11,7 +11,7 @@ public sealed class CountTests {
 
     [Test]
     public void A_group_instance_with_fewer_types_than_AtLeast_fails_at_its_first_type() {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>().AtLeast(1));
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>().AtLeast(1));
 
         var results = definition.Counts(ItemA, TagB);
 
@@ -23,7 +23,7 @@ public sealed class CountTests {
 
     [Test]
     public void A_group_instance_with_more_types_than_AtMost_fails() {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>(Depth.Self).AtMost(1));
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(Depth.Self).AtMost(1));
 
         var results = definition.Counts(ItemA, SecondItemA);
 
@@ -34,7 +34,7 @@ public sealed class CountTests {
     [TestCase(Depth.WithChildren, 2)]
     [TestCase(Depth.Self, 1)]
     public void A_count_takes_the_nested_concepts_unless_the_depth_is_Self(Depth? depth, int counted) {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>(depth).Exactly(0));
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(depth).Exactly(0));
 
         var results = definition.Counts(ItemA, SmallA);
 
@@ -44,14 +44,14 @@ public sealed class CountTests {
     [Test]
     public void A_helper_that_follows_its_user_is_not_counted() {
         var helper = Fact("ItemHelper", "a");
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>(Depth.Self).Exactly(1));
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(Depth.Self).Exactly(1));
 
         Assert.That(definition.Counts(Using(ItemA, helper), helper), Is.Empty);
     }
 
     [Test]
     public void Two_kinds_in_one_instance_fail_OfOneKind() {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>().OfOneKind());
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>().OfOneKind());
 
         var results = definition.Counts(ItemA, SmallA);
 
@@ -61,7 +61,7 @@ public sealed class CountTests {
     [Test]
     public void A_part_subject_counts_the_types_that_take_each_of_its_types() {
         var taker = Fact("TagA", "a", typeof(ITagged), ItemA.FullName);
-        var definition = new CountArchitecture(rules => rules.For<Item>().Has<Tag>().Exactly(1));
+        var definition = new CountDefinition(rules => rules.For<Item>().Has<Tag>().Exactly(1));
 
         Assert.Multiple(() => {
             Assert.That(definition.Counts(ItemA, taker), Is.Empty);
@@ -71,14 +71,14 @@ public sealed class CountTests {
 
     [Test]
     public void A_count_takes_only_the_types_in_its_block_folder() {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>().AtLeast(1));
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>().AtLeast(1));
 
         Assert.That(definition.Counts(Outside("ItemOutside")), Is.Empty);
     }
 
     [Test]
     public void A_count_with_no_limit_is_an_error_of_the_definition() {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>());
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>());
 
         Assert.That(() => definition.Counts(ItemA),
             Throws.InvalidOperationException.With.Message.Contains("has no limit. Add AtLeast, AtMost, Exactly or OfOneKind."));
@@ -86,7 +86,7 @@ public sealed class CountTests {
 
     [Test]
     public void Required_at_the_call_site_needs_one_type_of_the_base_in_each_instance() {
-        var definition = new CountArchitecture(parts: box => box.Add<Item>().OfType<ICounted>(required: true).And<Tag>().InParentFolder());
+        var definition = new CountDefinition(parts: box => box.Add<Item>().OfType<ICounted>(required: true).And<Tag>().InParentFolder());
 
         var results = definition.Counts(ItemA, TagB);
 
@@ -95,14 +95,14 @@ public sealed class CountTests {
 
     [Test]
     public void Required_in_Configure_of_the_concept_needs_one_type_in_each_instance() {
-        var definition = new CountArchitecture(parts: box => box.Add<NeededByConcept>().And<Tag>().InParentFolder());
+        var definition = new CountDefinition(parts: box => box.Add<NeededByConcept>().And<Tag>().InParentFolder());
 
         Assert.That(definition.Counts(TagB).Single().Text, Does.Contain("the rule \"NeededByConcept requires INeeded in each Box\""));
     }
 
     [Test]
     public void Required_in_Configure_of_the_architecture_needs_each_base_in_each_instance() {
-        var definition = new CountArchitecture(parts: box => box.Add<Item>().And<Tag>().InParentFolder(), required: true);
+        var definition = new CountDefinition(parts: box => box.Add<Item>().And<Tag>().InParentFolder(), required: true);
 
         var texts = definition.Counts(ItemA, TagB).Select(r => r.Text).ToList();
 
@@ -113,7 +113,7 @@ public sealed class CountTests {
 
     [Test]
     public void Required_false_at_the_call_site_wins_over_the_architecture() {
-        var definition = new CountArchitecture(
+        var definition = new CountDefinition(
             parts: box => box.Add<Item>().OfType<ICounted>(required: false).And<Tag>().InParentFolder(), required: true);
 
         Assert.That(definition.Counts(ItemA, TagB).Select(r => r.Text),
@@ -122,14 +122,14 @@ public sealed class CountTests {
 
     [Test]
     public void With_no_Required_option_a_part_is_allowed_and_not_required() {
-        var definition = new CountArchitecture();
+        var definition = new CountDefinition();
 
         Assert.That(definition.Counts(TagB), Is.Empty);
     }
 
     [Test]
     public void An_abstract_type_is_not_counted() {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>(Depth.Self).Exactly(1));
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(Depth.Self).Exactly(1));
         var abstractItem = Fact("ItemBase", "a", typeof(ICounted)) with { IsAbstract = true };
 
         Assert.That(definition.Counts(ItemA, abstractItem), Is.Empty);
@@ -137,7 +137,7 @@ public sealed class CountTests {
 
     [Test]
     public void A_count_whose_subject_matches_no_part_is_an_error_of_the_definition() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Under<Tag>().Has<Tag>().AtLeast(1));
+        var definition = new CountDefinition(rules => rules.For<Item>().Under<Tag>().Has<Tag>().AtLeast(1));
 
         Assert.That(() => definition.Counts(ItemA),
             Throws.InvalidOperationException.With.Message.Contains("the subject matches no part of the app"));

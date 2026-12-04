@@ -38,9 +38,9 @@ public sealed class ProjectFacts : IModelFacts {
 
     public CurrentProject Current => new(Declared, References);
 
-    public string? KernelArchitecture => KernelArchitectureReader.Read(compilation);
+    public string? KernelDefinition => KernelDefinitionReader.Read(compilation);
 
-    public IReadOnlyList<string> Kernels => KernelArchitectureReader.Kernels(compilation);
+    public IReadOnlyList<string> Kernels => KernelDefinitionReader.Kernels(compilation);
 
     public static Location LocationOf(Compilation compilation, string? file, int lineNumber, int column) {
         var tree = compilation.SyntaxTrees.FirstOrDefault(t => IsOwnFile(compilation, t, file));

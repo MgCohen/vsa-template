@@ -33,7 +33,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
             return error;
         }
         var definition = found.Value;
-        var externals = new ResolvedArchitecture(definition).Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
+        var externals = new ResolvedDefinition(definition).Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
         var dlls = app.Concat(bin.ExternalDlls(externals)).Concat(bin.ReferencedDlls(app, skip)).Distinct().ToList();
         return new AppInput(definition, blocks, [.. dlls.Select(d => d.Path)], BinIndex.Sources(dlls)) {
             Findings = command.IsUsed || !options.ProjectChecks ? [] : Unloaded(root, bin),
@@ -54,7 +54,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
     bool IsSkipped(string? source, string root) =>
         source is not null && DefinitionFolder.IsSkippedSource(root, source, options.IgnoredFolders);
 
-    internal static Result<Architecture> Definition(
+    internal static Result<Definition> Definition(
         BlockTree blocks, IReadOnlyList<BinDll> app, IReadOnlyList<DefinitionType> definitions, IDefinitionLoader loader,
         bool hasDefinitionSource = false) {
         var entry = blocks.Current;
@@ -65,10 +65,10 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         var packed = found.Value == entry.Type ? entry.Packed : null;
         return packed is not null && !loader.TakesPacked(found.Value)
             ? new Error(LoadAppCodes.NoPackedConstructor,
-                $"The block architecture {found.Value.FullName} has no public constructor with one Architecture parameter, "
+                $"The block architecture {found.Value.FullName} has no public constructor with one Definition parameter, "
                 + $"so the engine cannot check the kernel of the pack with {packed.FullName}. "
                 + "Use the same Umpire version for the pack and the engine (see UMP030401).")
-            : loader.CreateArchitecture(found.Value, packed);
+            : loader.CreateDefinition(found.Value, packed);
     }
 
     static string[] Names(string list) => [.. list.Split(',').Select(name => name.Trim()).Where(name => name.Length > 0)];

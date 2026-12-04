@@ -7,7 +7,7 @@ public interface IModelFacts {
 
     CurrentProject Current { get; }
 
-    string? KernelArchitecture { get; }
+    string? KernelDefinition { get; }
 
     IReadOnlyList<string> Kernels { get; }
 

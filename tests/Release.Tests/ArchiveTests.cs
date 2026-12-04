@@ -272,13 +272,13 @@ public sealed class ArchiveTests {
             public sealed class DiceShell : IAppEntry<VsaKernel> { }
             """);
         Directory.CreateDirectory(Path.Combine(app, "Definition"));
-        File.WriteAllText(Path.Combine(app, "Definition", "DiceArchitecture.cs"), """
+        File.WriteAllText(Path.Combine(app, "Definition", "DiceDefinition.cs"), """
             namespace DiceGame.Definition;
 
             using Umpire.Architecture;
             using Umpire.Vsa.Definition;
 
-            public sealed class DiceArchitecture : VsaArchitecture {
+            public sealed class DiceDefinition : VsaDefinition {
                 protected override void Rules(RuleBook rules) => rules.For<Views>().Uses<HostViews>();
             }
 

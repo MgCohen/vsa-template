@@ -7,7 +7,7 @@ using Umpire.Utility;
 
 public static class SharedAssemblies {
     static readonly HashSet<string> Names = new(
-        Closure(typeof(Architecture).Assembly).Concat(Closure(typeof(LoadedTypes).Assembly)),
+        Closure(typeof(Definition).Assembly).Concat(Closure(typeof(LoadedTypes).Assembly)),
         StringComparer.OrdinalIgnoreCase);
 
     public static bool Contains(string name) => Names.Contains(name);

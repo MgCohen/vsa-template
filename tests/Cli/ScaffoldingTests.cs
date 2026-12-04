@@ -114,7 +114,7 @@ public sealed class ScaffoldingTests {
             ("App/Features/SampleModule/Slices/SampleChange/SampleChangeHandler.cs", Command),
             ("App/Features/SampleModule/Slices/SampleChange/SampleChangeResult.cs", Command),
             ("App/Packs/SamplePack/Definition/SamplePack.Definition.csproj", Pack),
-            ("App/Packs/SamplePack/Definition/SamplePackArchitecture.cs", Pack),
+            ("App/Packs/SamplePack/Definition/SamplePackDefinition.cs", Pack),
             ("App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj", Pack),
             ("App/Packs/SamplePack/Kernel/SamplePackKernel.cs", Pack),
             ("App/Plugins/.gitkeep", App),

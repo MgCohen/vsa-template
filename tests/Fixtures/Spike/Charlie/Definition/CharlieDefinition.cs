@@ -5,7 +5,7 @@ using Spike.Bravo.Definition;
 using Umpire.Architecture;
 using static Spike.Charlie.Definition.CharlieParts;
 
-public sealed class CharlieArchitecture : AlphaArchitecture {
+public sealed class CharlieDefinition : AlphaDefinition {
     protected override void Define(Part root, Part kernel) {
         root.Add<C1>();
         root.For<Zulu>().Add<Z3>();

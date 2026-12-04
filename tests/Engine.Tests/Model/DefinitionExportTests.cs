@@ -6,16 +6,16 @@ using Umpire.CheckModel.Export;
 using Data = Umpire.CheckModel;
 
 public sealed class DefinitionExportTests {
-    static readonly Architecture[] definitions = [
-        new EveryFormArchitecture(), new Umpire.Vsa.Definition.VsaArchitecture(),
-        new Umpire.Kernels.PackArchitecture(new Umpire.Vsa.Definition.VsaArchitecture()),
-        new EngineCore.Tests.BadArchitecture(), new PackVariant.Packs.Ecs.Definition.EcsArchitecture(),
-        new UmpireEngine.EngineArchitecture(), new Spike.Charlie.Definition.CharlieArchitecture(),
+    static readonly Definition[] definitions = [
+        new EveryFormDefinition(), new Umpire.Vsa.Definition.VsaDefinition(),
+        new Umpire.Kernels.PackDefinition(new Umpire.Vsa.Definition.VsaDefinition()),
+        new EngineCore.Tests.BadDefinition(), new PackVariant.Packs.Ecs.Definition.EcsDefinition(),
+        new UmpireEngine.EngineDefinition(), new Spike.Charlie.Definition.CharlieDefinition(),
     ];
 
     [TestCaseSource(nameof(definitions))]
-    public void Each_decision_of_the_data_is_the_decision_of_the_definition(Architecture definition) {
-        var resolved = new ResolvedArchitecture(definition);
+    public void Each_decision_of_the_data_is_the_decision_of_the_definition(Definition definition) {
+        var resolved = new ResolvedDefinition(definition);
         var data = Resolve(resolved);
         var parts = Data.Part.All(data);
         var decisions = new Data.Decisions(data, parts);
@@ -38,8 +38,8 @@ public sealed class DefinitionExportTests {
     }
 
     [TestCaseSource(nameof(definitions))]
-    public void The_parts_of_the_data_are_the_parts_of_the_definition(Architecture definition) {
-        var resolved = new ResolvedArchitecture(definition);
+    public void The_parts_of_the_data_are_the_parts_of_the_definition(Definition definition) {
+        var resolved = new ResolvedDefinition(definition);
         var parts = Data.Part.All(Resolve(resolved));
 
         Assert.That(parts.Select(p => $"{p.Name}|{p.Path}|{p.External}|{string.Join(",", p.Types.Select(t => t.FullName))}"),
@@ -47,8 +47,8 @@ public sealed class DefinitionExportTests {
     }
 
     [TestCaseSource(nameof(definitions))]
-    public void Each_statement_of_the_data_has_the_text_of_the_definition(Architecture definition) {
-        var resolved = new ResolvedArchitecture(definition);
+    public void Each_statement_of_the_data_has_the_text_of_the_definition(Definition definition) {
+        var resolved = new ResolvedDefinition(definition);
         var data = Resolve(resolved);
         var compiled = resolved.Compiled;
 
@@ -63,8 +63,8 @@ public sealed class DefinitionExportTests {
     }
 
     [TestCaseSource(nameof(definitions))]
-    public void The_options_of_each_part_of_the_data_are_the_options_of_the_compiler(Architecture definition) {
-        var resolved = new ResolvedArchitecture(definition);
+    public void The_options_of_each_part_of_the_data_are_the_options_of_the_compiler(Definition definition) {
+        var resolved = new ResolvedDefinition(definition);
         var parts = Data.Part.All(Resolve(resolved));
         var compiled = resolved.Compiled;
 
@@ -73,9 +73,9 @@ public sealed class DefinitionExportTests {
     }
 
     [TestCaseSource(nameof(definitions))]
-    public void Two_writes_of_the_data_are_the_same_text(Architecture definition) {
-        var first = DefinitionExport.Of(new ResolvedArchitecture(definition)).Write();
-        var second = DefinitionExport.Of(new ResolvedArchitecture(definition)).Write();
+    public void Two_writes_of_the_data_are_the_same_text(Definition definition) {
+        var first = DefinitionExport.Of(new ResolvedDefinition(definition)).Write();
+        var second = DefinitionExport.Of(new ResolvedDefinition(definition)).Write();
 
         Assert.Multiple(() => {
             Assert.That(second, Is.EqualTo(first));
@@ -85,7 +85,7 @@ public sealed class DefinitionExportTests {
 
     [Test]
     public void A_concept_with_no_facts_is_a_finding_and_matches_only_itself() {
-        var resolved = new ResolvedArchitecture(new Umpire.Vsa.Definition.VsaArchitecture());
+        var resolved = new ResolvedDefinition(new Umpire.Vsa.Definition.VsaDefinition());
 
         var none = Data.DataResolve.Of(DefinitionExport.Of(resolved), new NoChains());
         var all = Data.DataResolve.Of(DefinitionExport.Of(resolved), TypeChains.Of(resolved));
@@ -122,7 +122,7 @@ public sealed class DefinitionExportTests {
         });
     }
 
-    static Data.Definition Resolve(ResolvedArchitecture resolved) =>
+    static Data.Definition Resolve(ResolvedDefinition resolved) =>
         Data.DataResolve.Of(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved)).Definition;
 
     static Data.PartOptions Options(PartOptions options) => new(

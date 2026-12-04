@@ -9,8 +9,8 @@ using KernelParts = Umpire.Kernels.KernelParts;
 using MessagesParts = Umpire.Kernels.MessagesParts;
 using Module = Umpire.Kernels.Blocks.Module;
 
-public sealed class EngineArchitecture : VsaArchitecture {
-    protected override void Configure(ArchitectureConfig config) => config.Roots.Add<Entries>();
+public sealed class EngineDefinition : VsaDefinition {
+    protected override void Configure(DefinitionConfig config) => config.Roots.Add<Entries>();
 
     protected override void Rules(RuleBook rules) {
         rules.For<Contracts.Commands>().And<Handlers.Commands>().And<Infrastructure>().And<Domain.Shared>()

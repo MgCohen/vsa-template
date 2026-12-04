@@ -3,7 +3,8 @@ namespace EngineCore.Tests;
 using Umpire.Architecture;
 using Umpire.Architecture.Blocks;
 using Umpire.Architecture.Traits;
-using static EngineCore.Tests.CountArchitecture;
+using Definition = Umpire.Architecture.Definition;
+using static EngineCore.Tests.CountDefinition;
 
 public sealed class ContentTests {
     static readonly string Mark = typeof(MarkAttribute).FullName!;
@@ -81,14 +82,14 @@ public sealed class ContentTests {
 
     [Test]
     public void A_group_name_rule_on_a_part_with_no_group_stops_the_definition() {
-        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedArchitecture(new NoGroupArchitecture()));
+        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedDefinition(new NoGroupDefinition()));
 
         Assert.That(error!.Message, Does.StartWith("Define: Item has the name rule \"is <group>\", but it is not under a group."));
     }
 
     [Test]
     public void A_trait_rule_fails_each_type_without_the_trait() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are<Static>());
+        var definition = new CountDefinition(rules => rules.For<Item>().Are<Static>());
 
         var results = definition.Traits(Item("Plain"), Item("Tool") with { IsStatic = true });
 
@@ -99,7 +100,7 @@ public sealed class ContentTests {
 
     [Test]
     public void A_trait_chain_needs_each_trait() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are<Sealed>().And<Record>());
+        var definition = new CountDefinition(rules => rules.For<Item>().Are<Sealed>().And<Record>());
 
         var results = definition.Traits(Item("Plain") with { IsSealed = true }, Item("Data") with { IsSealed = true, IsRecord = true });
 
@@ -108,7 +109,7 @@ public sealed class ContentTests {
 
     [Test]
     public void An_or_condition_takes_either_trait() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are(Trait.Static | Trait.Enum));
+        var definition = new CountDefinition(rules => rules.For<Item>().Are(Trait.Static | Trait.Enum));
 
         Assert.Multiple(() => {
             Assert.That(definition.Traits(Item("Color") with { IsEnum = true }), Is.Empty);
@@ -118,7 +119,7 @@ public sealed class ContentTests {
 
     [Test]
     public void A_not_condition_refuses_the_trait() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are(!Trait.Abstract));
+        var definition = new CountDefinition(rules => rules.For<Item>().Are(!Trait.Abstract));
 
         Assert.Multiple(() => {
             Assert.That(definition.Traits(Item("Plain")), Is.Empty);
@@ -128,7 +129,7 @@ public sealed class ContentTests {
 
     [Test]
     public void A_not_condition_names_the_trait_that_the_type_has() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are(!Trait.Abstract));
+        var definition = new CountDefinition(rules => rules.For<Item>().Are(!Trait.Abstract));
 
         Assert.That(definition.Traits(Item("Base") with { IsAbstract = true }).Single().Message, Is.EqualTo(
             "Base is in Item (Boxes/a), but it is abstract, so it breaks the rule \"Item types are not abstract\". "
@@ -143,7 +144,7 @@ public sealed class ContentTests {
 
     [Test]
     public void The_immutable_trait_names_each_member_that_can_change() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are<Immutable>());
+        var definition = new CountDefinition(rules => rules.For<Item>().Are<Immutable>());
 
         var results = definition.Traits(Item("Fixed"), Item("Open") with { MutableMembers = ["Name", "Count"] });
 
@@ -154,7 +155,7 @@ public sealed class ContentTests {
     [TestCase(true)]
     [TestCase(false)]
     public void The_immutable_trait_reads_a_nested_type_unless_another_trait_does_not(bool alone) {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are(alone ? Trait.Immutable : Trait.Immutable & Trait.Sealed));
+        var definition = new CountDefinition(rules => rules.For<Item>().Are(alone ? Trait.Immutable : Trait.Immutable & Trait.Sealed));
         var nested = Item("Inner") with { IsNested = true, MutableMembers = ["Name"] };
 
         Assert.That(definition.Traits(nested), Has.Count.EqualTo(alone ? 1 : 0));
@@ -167,7 +168,7 @@ public sealed class ContentTests {
 
     [Test]
     public void An_interface_is_not_abstract_for_the_trait() {
-        var definition = new CountArchitecture(rules => rules.For<Item>().Are<Abstract>());
+        var definition = new CountDefinition(rules => rules.For<Item>().Are<Abstract>());
 
         Assert.That(definition.Traits(Item("IItem") with { IsAbstract = true, IsInterface = true }), Has.Count.EqualTo(1));
     }
@@ -175,7 +176,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void An_attribute_in_another_part_fails() {
-        var definition = new CountArchitecture(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
+        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
 
         var results = definition.Places(Item("ItemA") with { Attributes = [Mark] }, MarkedTag());
 
@@ -187,7 +188,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void A_type_with_two_places_can_be_in_each_of_them() {
-        var definition = new CountArchitecture(rules => rules.Type<MarkAttribute>().OnlyIn<Item>().And<Tag>());
+        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>().And<Tag>());
 
         Assert.That(definition.Places(Item("ItemA") with { Attributes = [Mark] }, MarkedTag()), Is.Empty);
     }
@@ -195,7 +196,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void Two_place_rules_of_one_type_join_their_places() {
-        var definition = new CountArchitecture(rules => {
+        var definition = new CountDefinition(rules => {
             rules.Type<MarkAttribute>().OnlyIn<Item>();
             rules.Type<MarkAttribute>().OnlyIn<Tag>();
         });
@@ -207,7 +208,7 @@ public sealed class ContentTests {
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void A_use_of_a_type_in_another_part_fails() {
         var used = typeof(System.Text.StringBuilder).FullName!;
-        var definition = new CountArchitecture(rules => rules.Type<System.Text.StringBuilder>().OnlyIn<Item>());
+        var definition = new CountDefinition(rules => rules.Type<System.Text.StringBuilder>().OnlyIn<Item>());
 
         var results = definition.Places(Item("ItemA") with { References = [used] }, Fact("TagA", "a", typeof(ITagged)) with { References = [used] });
 
@@ -219,7 +220,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void A_base_class_is_a_use() {
-        var definition = new CountArchitecture(rules => rules.Type<Tool>().OnlyIn<Item>());
+        var definition = new CountDefinition(rules => rules.Type<Tool>().OnlyIn<Item>());
         var derived = Fact("TagA", "a", typeof(ITagged)) with { Bases = [typeof(ITagged).FullName!, typeof(Tool).FullName!] };
 
         Assert.That(definition.Places(derived), Has.Count.EqualTo(1));
@@ -228,7 +229,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void The_type_itself_is_not_a_use() {
-        var definition = new CountArchitecture(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
+        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
         var declaration = Fact("MarkAttribute", "a", typeof(ITagged)) with { FullName = Mark, Bases = [Mark] };
 
         Assert.That(definition.Places(declaration), Is.Empty);
@@ -237,7 +238,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void A_place_rule_of_a_concept_keeps_the_places_under_the_concept() {
-        var resolved = new ResolvedArchitecture(new ShelfArchitecture());
+        var resolved = new ResolvedDefinition(new ShelfDefinition());
         var onShelf = Marked("ItemA", "Shelves/s/Item");
         var inCrate = Marked("ItemB", "Crates/c/Item");
 
@@ -248,7 +249,7 @@ public sealed class ContentTests {
 
     [Test]
     public void A_place_rule_of_a_concept_refuses_a_place_outside_the_concept() {
-        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedArchitecture(new LooseShelfArchitecture()));
+        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedDefinition(new LooseShelfDefinition()));
 
         Assert.That(error!.Message, Does.StartWith("Rules of ContentTests.LooseShelf: OnlyIn<Tag>() names no part under ContentTests.LooseShelf."));
     }
@@ -256,7 +257,7 @@ public sealed class ContentTests {
     [Test]
     public void The_name_and_trait_checks_do_not_read_a_nested_type() {
         var mode = Item("Mode", "Touch") with { IsEnum = true, IsNested = true };
-        var definition = new CountArchitecture(
+        var definition = new CountDefinition(
             rules => rules.For<Item>().Are<Static>(),
             box => box.Add<Item>().NamedAfterGroup().And<Tag>().InParentFolder());
 
@@ -269,7 +270,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void The_place_check_reads_a_nested_type() {
-        var definition = new CountArchitecture(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
+        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
         var nested = MarkedTag() with { IsNested = true };
 
         Assert.That(definition.Places(nested), Has.Count.EqualTo(1));
@@ -278,7 +279,7 @@ public sealed class ContentTests {
     [Test]
     [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void A_generic_attribute_matches_its_closed_form() {
-        var definition = new CountArchitecture(rules => rules.Type<GroupMarkAttribute<int>>().OnlyIn<Item>());
+        var definition = new CountDefinition(rules => rules.Type<GroupMarkAttribute<int>>().OnlyIn<Item>());
         var tag = Fact("TagA", "a", typeof(ITagged)) with { Attributes = [typeof(GroupMarkAttribute<>).FullName!] };
 
         Assert.That(definition.Places(tag).Single().Message, Does.StartWith("TagA in Tag (Boxes/a) has [GroupMarkAttribute]"));
@@ -286,14 +287,14 @@ public sealed class ContentTests {
 
     [Test]
     public void A_static_class_counts() {
-        var definition = new CountArchitecture(rules => rules.For<Box>().Has<Item>(Depth.Self).AtMost(1));
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(Depth.Self).AtMost(1));
 
         var results = definition.Counts(Item("One") with { IsStatic = true }, Item("Two") with { IsStatic = true });
 
         Assert.That(results.Single().Text, Does.Contain("needs at most 1"));
     }
 
-    static CountArchitecture Named(Func<PartGroup, PartGroup> name) =>
+    static CountDefinition Named(Func<PartGroup, PartGroup> name) =>
         new(parts: box => name(box.Add<Item>()).And<Tag>().InParentFolder());
 
     static TypeFacts Item(string name, string box = "a") => Fact(name, box, typeof(ICounted));
@@ -336,21 +337,21 @@ public sealed class ContentTests {
     static TypeFacts Marked(string name, string folder) =>
         new($"App.{name}", name, "App", new Source($"{BlockFolder}/{folder}/{name}.cs", 1), [], [], [], []) { Attributes = [Mark] };
 
-    sealed class ShelfArchitecture : Architecture {
+    sealed class ShelfDefinition : Definition {
         protected override void Define(Part block, Part kernel) {
             block.AddGroup<Shelf>().Add<Item>();
             block.AddGroup<Crate>().Add<Item>();
         }
     }
 
-    sealed class LooseShelfArchitecture : Architecture {
+    sealed class LooseShelfDefinition : Definition {
         protected override void Define(Part block, Part kernel) {
             block.AddGroup<LooseShelf>().Add<Item>();
             block.AddGroup<Crate>().Add<Tag>();
         }
     }
 
-    sealed class NoGroupArchitecture : Architecture {
+    sealed class NoGroupDefinition : Definition {
         protected override void Define(Part block, Part kernel) {
             block.Add<Item>().NamedAfterGroup();
         }

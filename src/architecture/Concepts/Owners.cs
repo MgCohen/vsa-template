@@ -4,10 +4,10 @@ static class Owners {
     internal static IReadOnlyList<Type> Of(Concept concept) {
         var type = concept.GetType();
         var owners = concept.OwnedBy ?? Declared(type) ?? Nesting(type);
-        foreach (var owner in owners.Where(o => !typeof(Architecture).IsAssignableFrom(o))) {
+        foreach (var owner in owners.Where(o => !typeof(Definition).IsAssignableFrom(o))) {
             throw new InvalidOperationException(
-                $"Define: {Concept.Display(type)} names {owner.Name} as its owner, but {owner.Name} is not an Architecture. "
-                + "Name an Architecture in OwnedBy or IOwnedBy<T>.");
+                $"Define: {Concept.Display(type)} names {owner.Name} as its owner, but {owner.Name} is not a Definition. "
+                + "Name a Definition in OwnedBy or IOwnedBy<T>.");
         }
         return owners;
     }
@@ -30,7 +30,7 @@ static class Owners {
 
     static IReadOnlyList<Type> Nesting(Type type) {
         for (var outer = type.DeclaringType; outer is not null; outer = outer.DeclaringType) {
-            if (typeof(Architecture).IsAssignableFrom(outer)) {
+            if (typeof(Definition).IsAssignableFrom(outer)) {
                 return [outer];
             }
         }

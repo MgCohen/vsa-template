@@ -6,7 +6,7 @@ using Umpire.Vsa.Definition;
 
 public sealed class UmpireTypeBindingTests {
     const string AppFolder = "C:/app";
-    static readonly ResolvedArchitecture Resolved = new(new VsaArchitecture());
+    static readonly ResolvedDefinition Resolved = new(new VsaDefinition());
 
     [Test]
     public void An_Umpire_type_outside_the_kernel_bodies_binds_to_the_Umpire_libraries() {

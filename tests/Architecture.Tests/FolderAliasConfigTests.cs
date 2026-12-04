@@ -41,7 +41,7 @@ public sealed class FolderAliasConfigTests {
     public void The_aliases_of_the_config_file_bind_the_app_folder_through_the_check_step() {
         File.WriteAllText(ConfigFile, AppAliases);
 
-        var check = Check(new VsaArchitecture(), project.Root);
+        var check = Check(new VsaDefinition(), project.Root);
 
         Assert.That(Part("Game.Views.Board", check), Is.EqualTo("Views"));
         Assert.That(Part("Notes.NotesModule", check), Is.EqualTo("App/Feature"));
@@ -51,7 +51,7 @@ public sealed class FolderAliasConfigTests {
     public void An_alias_does_not_apply_to_an_inner_block_with_no_config_file_of_its_own() {
         File.WriteAllText(ConfigFile, AppAliases);
 
-        var check = Check(new VsaArchitecture(), Inner);
+        var check = Check(new VsaDefinition(), Inner);
 
         Assert.That(Part("Lists.ListsModule", check), Is.EqualTo("App/Feature"));
     }
@@ -60,7 +60,7 @@ public sealed class FolderAliasConfigTests {
     public void With_an_alias_a_root_folder_with_no_alias_is_not_read() {
         File.WriteAllText(ConfigFile, AppAliases);
 
-        var check = Check(new VsaArchitecture(), project.Root);
+        var check = Check(new VsaDefinition(), project.Root);
 
         Assert.That(check.PlaceOf("Root.RootModule"), Is.Null);
     }
@@ -69,7 +69,7 @@ public sealed class FolderAliasConfigTests {
     public void The_block_root_key_keeps_the_root_folders() {
         File.WriteAllText(ConfigFile, AppAliases + "\n\"\" = [\"\"]\n\"Source\" = [\"\"]\n");
 
-        var check = Check(new VsaArchitecture(), project.Root);
+        var check = Check(new VsaDefinition(), project.Root);
 
         Assert.That(Part("Root.RootModule", check), Is.EqualTo("App/Feature"));
         Assert.That(Part("Tasks.TasksModule", check), Is.EqualTo("App/Feature"));
@@ -79,7 +79,7 @@ public sealed class FolderAliasConfigTests {
     public void The_aliases_of_the_code_and_of_the_config_file_apply_together() {
         File.WriteAllText(ConfigFile, AppAliases);
 
-        var check = Check(new SourceAliasArchitecture(), project.Root);
+        var check = Check(new SourceAliasDefinition(), project.Root);
 
         Assert.That(Part("Game.Views.Board", check), Is.EqualTo("Views"));
         Assert.That(Part("Tasks.TasksModule", check), Is.EqualTo("App/Feature"));
@@ -89,7 +89,7 @@ public sealed class FolderAliasConfigTests {
     public void An_empty_alias_table_gives_no_alias() {
         File.WriteAllText(ConfigFile, "[umpire.check.folder_aliases]\n");
 
-        var check = Check(new VsaArchitecture(), project.Root);
+        var check = Check(new VsaDefinition(), project.Root);
 
         Assert.That(check.Unmapped.Select(u => u.Name.FullName), Does.Contain("Game.Views.Board"));
     }
@@ -98,7 +98,7 @@ public sealed class FolderAliasConfigTests {
     public void A_value_that_is_not_a_list_gives_the_warning_UMP020206() {
         File.WriteAllText(ConfigFile, "[umpire.check.folder_aliases]\n\"Assets/Game\" = \"App\"\n");
 
-        var warning = Check(new VsaArchitecture(), project.Root).Findings().Single(f => f.Code == "UMP020206");
+        var warning = Check(new VsaDefinition(), project.Root).Findings().Single(f => f.Code == "UMP020206");
 
         Assert.That(warning.Severity, Is.EqualTo(FindingSeverity.Warning));
         Assert.That(warning.Message, Does.StartWith("The folder alias Assets/Game in umpire.check.folder_aliases is not a list"));
@@ -111,14 +111,14 @@ public sealed class FolderAliasConfigTests {
     public void A_folder_of_an_alias_is_normalized(string folder, string normal) =>
         Assert.That(FolderAliasConfig.Normal(folder), Is.EqualTo(normal));
 
-    CheckedApp Check(Architecture definition, string block) => FixtureApps.Load(definition, project.Output, block, ReadOptions.None);
+    CheckedApp Check(Definition definition, string block) => FixtureApps.Load(definition, project.Output, block, ReadOptions.None);
 
     static string Part(string type, CheckedApp check) {
         var part = check.PlaceOf(type)!.Part;
         return part.Parent is { } parent ? $"{parent.Name}/{part.Name}" : part.Name;
     }
 
-    sealed class SourceAliasArchitecture : VsaArchitecture {
-        protected override void Configure(ArchitectureConfig config) => config.FolderAliases.Add(new("Source", ""));
+    sealed class SourceAliasDefinition : VsaDefinition {
+        protected override void Configure(DefinitionConfig config) => config.FolderAliases.Add(new("Source", ""));
     }
 }

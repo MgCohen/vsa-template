@@ -107,10 +107,10 @@ public sealed class CommandTests {
                 .And.Message.Contain("CS0234"));
 
     [Test]
-    public void AddPackWritesTheKernelAndItsArchitecture() {
+    public void AddPackWritesTheKernelAndItsDefinition() {
         var files = FilesAfter(["add", "pack", "Ecs"], app: "Shop");
 
-        Assert.That(files, Is.EquivalentTo(new[] { "App/Packs/Ecs/Definition/EcsArchitecture.cs", "App/Packs/Ecs/Kernel/EcsKernel.cs" }));
+        Assert.That(files, Is.EquivalentTo(new[] { "App/Packs/Ecs/Definition/EcsDefinition.cs", "App/Packs/Ecs/Kernel/EcsKernel.cs" }));
     }
 
     [Test]

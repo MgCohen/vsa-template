@@ -2,9 +2,10 @@ namespace Spike.Bravo.Definition;
 
 using Umpire.Architecture;
 using Umpire.Architecture.Blocks;
+using Definition = Umpire.Architecture.Definition;
 
-public sealed class BravoArchitecture : Architecture {
-    protected override void Configure(ArchitectureConfig config) => config.Defaults.DefaultPermission = Permission.Deny;
+public sealed class BravoDefinition : Definition {
+    protected override void Configure(DefinitionConfig config) => config.Defaults.DefaultPermission = Permission.Deny;
 
     protected override void Define(Part root, Part kernel) {
         root.Add<B1>().And<Zulu>();

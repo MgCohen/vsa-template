@@ -27,7 +27,7 @@ public sealed class SnapshotSaveTests {
     [Test]
     public void The_msbuild_extras_give_the_project_file_and_the_suffix() {
         using var build = Wrong();
-        build.Config("[umpire]\narchitecture = \"Sample.SampleArchitecture\"\n");
+        build.Config("[umpire]\narchitecture = \"Sample.SampleDefinition\"\n");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
         build.Options["build_property.TargetFrameworks"] = "net8.0;net10.0";
         build.Options["build_property.TargetFramework"] = "net8.0";
@@ -46,12 +46,12 @@ public sealed class SnapshotSaveTests {
         using var build = new SampleBuild("App");
         build.Config("[umpire]\narchitecture = \"Sample.Other\"\n");
         build.Write("App/Kernels.cs", "namespace Umpire.Kernels;\npublic interface IAppEntry<TKernel>;\n"
-            + "public abstract class Architecture<TKernel>;\npublic abstract class Kernel;\n");
+            + "public abstract class Definition<TKernel>;\npublic abstract class Kernel;\n");
         build.Write("App/App.cs", "namespace Sample;\npublic class BaseKernel : Umpire.Kernels.Kernel;\n"
             + "public class AppKernel : BaseKernel;\n"
             + "public sealed class SampleApp : Umpire.Kernels.IAppEntry<AppKernel>;\n"
-            + "public class BaseArchitecture : Umpire.Kernels.Architecture<BaseKernel>;\n"
-            + "public class SampleArchitecture : BaseArchitecture;\n");
+            + "public class BaseDefinition : Umpire.Kernels.Definition<BaseKernel>;\n"
+            + "public class SampleDefinition : BaseDefinition;\n");
 
         build.Analyze(build.Compile("App", "App/Kernels.cs", "App/App.cs"));
 

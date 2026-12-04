@@ -11,8 +11,8 @@ using KernelParts = Umpire.Kernels.KernelParts;
 using MessagesParts = Umpire.Kernels.MessagesParts;
 using VsaKernel = Umpire.Vsa.Composition.VsaKernel;
 
-public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> where TKernel : VsaKernel {
-    protected override void Configure(ArchitectureConfig config) {
+public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where TKernel : VsaKernel {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.UseSameConcept = true;
         config.Defaults.Boundary = Boundary.Closed;
         config.Roots.Add<App>("App");

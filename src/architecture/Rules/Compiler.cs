@@ -5,8 +5,8 @@ internal sealed class Compiler {
     readonly RuleBook book;
     readonly Dictionary<Part, PartOptions> partOptions = [];
 
-    internal Compiler(Architecture architecture) {
-        Config = new ArchitectureConfig();
+    internal Compiler(Definition architecture) {
+        Config = new DefinitionConfig();
         architecture.ConfigureAll(Config);
         Options = Config.Defaults.Over(PartOptions.BuiltIn);
         Root = new Part(null, "", null) { Placers = [architecture.GetType()] };
@@ -44,7 +44,7 @@ internal sealed class Compiler {
     }
 
     public RuleBook Book => book;
-    public ArchitectureConfig Config { get; }
+    public DefinitionConfig Config { get; }
     public PartOptions Options { get; }
     public Part Root { get; }
     public IReadOnlyList<Part> Parts { get; }

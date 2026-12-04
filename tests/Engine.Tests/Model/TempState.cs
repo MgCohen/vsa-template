@@ -4,7 +4,7 @@ using StateHelpers;
 using Umpire.CheckModel;
 
 sealed class TempState : IDisposable {
-    public const string Architecture = "Sample.Layers";
+    public const string Definition = "Sample.Layers";
 
     public StateBlock State { get; } = new();
 
@@ -16,11 +16,11 @@ sealed class TempState : IDisposable {
     }
 
     public void Save(Definition definition, params FileFacts[] files) {
-        SampleState.Save(State.Layout.Folder, Architecture, definition);
+        SampleState.Save(State.Layout.Folder, Definition, definition);
         State.Save(Snapshot.Of("Sample", files));
     }
 
-    public AppModel Load(StateInput? input = null) => State.Load(Architecture, (input ?? new StateInput(Block)) with { Mode = input?.Mode ?? CheckMode.Error });
+    public AppModel Load(StateInput? input = null) => State.Load(Definition, (input ?? new StateInput(Block)) with { Mode = input?.Mode ?? CheckMode.Error });
 
     public void Dispose() => State.Dispose();
 }

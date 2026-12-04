@@ -30,13 +30,13 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         };
         var state = StateFiles.Of(block, command.State);
         if (state is not null) {
-            ArchitectureFile.Write(app.Architecture, state.Folder);
+            ArchitectureFile.Write(app.Definition, state.Folder);
         }
         var problems = new List<Finding>();
-        var resolved = new ResolvedArchitecture(app.Architecture);
+        var resolved = new ResolvedDefinition(app.Definition);
         var libraries = ExternalDlls(command, resolved, problems);
         return new ExportModelResult(
-            [.. Setup(options.References, checkConfig, aliases.BadKeys), .. problems], state?.Folder ?? "", app.Architecture.GetType().FullName!) {
+            [.. Setup(options.References, checkConfig, aliases.BadKeys), .. problems], state?.Folder ?? "", app.Definition.GetType().FullName!) {
             Libraries = libraries,
             Chains = TypeChains.Of(resolved),
         };
@@ -44,7 +44,7 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
 
     // The facts of the DLLs that an External of the definition names, with the source paths of their PDB (S4-7): the
     // externals of the snapshots have no source path, so a kernel body of an Umpire DLL does not bind without them.
-    List<Data.Snapshot> ExternalDlls(ExportModelCommand command, ResolvedArchitecture resolved, List<Finding> problems) {
+    List<Data.Snapshot> ExternalDlls(ExportModelCommand command, ResolvedDefinition resolved, List<Finding> problems) {
         var block = command.App.Blocks.Current.Folder;
         var projects = new HashSet<string>(command.App.Projects, StringComparer.OrdinalIgnoreCase);
         var externals = resolved.Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();

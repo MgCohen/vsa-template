@@ -12,7 +12,7 @@ using UmpireEngine;
 namespace Engine.Tests;
 
 public sealed class LoadAppTests {
-    const string VsaArchitecture = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa";
+    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa";
 
     [Test]
     public void The_definition_of_a_pack_entry_has_the_kernel_of_the_pack_architecture() {
@@ -22,13 +22,13 @@ public sealed class LoadAppTests {
 
         var definition = LoadAppHandler.Definition(new BlockTree(entry, []), [], [], new AppLoader(AppContext.BaseDirectory));
 
-        Assert.That(new ResolvedArchitecture(definition.Value).Parts.Select(p => p.Path),
+        Assert.That(new ResolvedDefinition(definition.Value).Parts.Select(p => p.Path),
             Does.Contain("Kernel/Domain").And.Contain("Kernel/Handlers/Commands"));
     }
 
     [Test]
     public void A_pack_entry_with_a_block_architecture_that_cannot_take_it_gives_UMP030505() {
-        var vsa = TypeName.Parse(VsaArchitecture);
+        var vsa = TypeName.Parse(VsaDefinition);
         var entry = new BlockEntry(Path.GetFullPath("C:/a"), EntryForm.Definition, vsa, "C:/a/Definition/Pack.cs", Packed: vsa);
 
         var definition = LoadAppHandler.Definition(new BlockTree(entry, []), [], [], new AppLoader(AppContext.BaseDirectory));
@@ -38,7 +38,7 @@ public sealed class LoadAppTests {
 
     [Test]
     public void The_definition_in_the_Definition_folder_of_the_block_wins_over_the_definition_of_the_kernel() {
-        Assert.That(Find([Vsa, Own()]).Value.FullName, Is.EqualTo("A.MyArchitecture"));
+        Assert.That(Find([Vsa, Own()]).Value.FullName, Is.EqualTo("A.MyDefinition"));
     }
 
     [Test]
@@ -67,7 +67,7 @@ public sealed class LoadAppTests {
 
         Assert.That(error.Code, Is.EqualTo("UMP030507"));
         Assert.That(error.Message, Does.Contain("A.App").And.Contain(VsaKernel.FullName)
-            .And.Contain("A.MyArchitecture").And.Contain(OwnKernel.FullName));
+            .And.Contain("A.MyDefinition").And.Contain(OwnKernel.FullName));
     }
 
     [Test]
@@ -89,7 +89,7 @@ public sealed class LoadAppTests {
     public void Two_definitions_in_the_Definition_folder_give_UMP030508() {
         var second = Own() with { Type = new("A.Second", "A") };
 
-        Assert.That(Find([Vsa, Own(), second]).Error!.Message, Does.Contain("A.MyArchitecture, A.Second"));
+        Assert.That(Find([Vsa, Own(), second]).Error!.Message, Does.Contain("A.MyDefinition, A.Second"));
         Assert.That(Find([Vsa, Own(), second]).Error!.Code, Is.EqualTo("UMP030508"));
     }
 
@@ -114,18 +114,18 @@ public sealed class LoadAppTests {
 
     [Test]
     public void A_definition_of_the_block_outside_the_Definition_folder_gives_UMP030511() {
-        var stray = Stray("A.ShopArchitecture", "C:/a/App/Host/ShopArchitecture.cs", VsaKernel);
+        var stray = Stray("A.ShopDefinition", "C:/a/App/Host/ShopDefinition.cs", VsaKernel);
 
         var error = Find([Vsa, stray]).Error!;
 
         Assert.That(error.Code, Is.EqualTo("UMP030511"));
-        Assert.That(error.Message, Does.Contain("A.ShopArchitecture"));
+        Assert.That(error.Message, Does.Contain("A.ShopDefinition"));
     }
 
     [Test]
     public void A_base_of_the_used_definition_is_not_ignored() {
         var stray = Stray("A.Base", "C:/a/App/Base.cs", VsaKernel);
-        var own = Own() with { Bases = ["A.Base", Vsa.Type.FullName], Source = Path.GetFullPath("C:/a/Definition/MyArchitecture.cs") };
+        var own = Own() with { Bases = ["A.Base", Vsa.Type.FullName], Source = Path.GetFullPath("C:/a/Definition/MyDefinition.cs") };
 
         Assert.That(Find([Vsa, stray, own]).Value, Is.EqualTo(own.Type));
     }
@@ -134,7 +134,7 @@ public sealed class LoadAppTests {
     [TestCase(false, null)]
     public void The_definition_of_an_inner_pack_is_ignored_only_if_it_names_a_kernel_of_the_app(bool appKernel, string? code) {
         var folder = Path.GetFullPath("C:/a/App/Packs/X");
-        var pack = Stray("X.XArchitecture", "C:/a/App/Packs/X/Definition/XArchitecture.cs", appKernel ? VsaKernel : OwnKernel);
+        var pack = Stray("X.XDefinition", "C:/a/App/Packs/X/Definition/XDefinition.cs", appKernel ? VsaKernel : OwnKernel);
         var entry = new BlockEntry(folder, EntryForm.Definition, new("A.PackCheck", "A"), folder, Packed: pack.Type);
 
         Assert.That(Find([Vsa, pack], inner: [entry]).Error?.Code, Is.EqualTo(code));
@@ -143,21 +143,21 @@ public sealed class LoadAppTests {
     [Test]
     public void The_definition_of_a_base_pack_is_not_ignored() {
         var folder = Path.GetFullPath("C:/a/App/Packs/X");
-        var basePack = Stray("X.XArchitecture", "C:/a/App/Packs/X/Definition/XArchitecture.cs", VsaKernel);
+        var basePack = Stray("X.XDefinition", "C:/a/App/Packs/X/Definition/XDefinition.cs", VsaKernel);
         var entry = new BlockEntry(folder, EntryForm.Definition, new("A.PackCheck", "A"), folder, Packed: basePack.Type);
-        var pack = new DefinitionType(new("Y.YArchitecture", "Y"), Path.GetFullPath("C:/y"), OwnKernel, []);
+        var pack = new DefinitionType(new("Y.YDefinition", "Y"), Path.GetFullPath("C:/y"), OwnKernel, []);
 
         Assert.That(Find([basePack, pack], OwnKernel, VsaKernel, inner: [entry]).Value, Is.EqualTo(pack.Type));
     }
 
-    [TestCase("Rules", "Definition", "C:/a/Rules/MyArchitecture.cs", true)]
+    [TestCase("Rules", "Definition", "C:/a/Rules/MyDefinition.cs", true)]
     [TestCase("Rules", "Definition", "C:/a/App/Boot.cs", false)]
     [TestCase("Game", "", "C:/a/Game/Boot.cs", false)]
-    [TestCase("Game", "", "C:/a/Game/Definition/MyArchitecture.cs", true)]
+    [TestCase("Game", "", "C:/a/Game/Definition/MyDefinition.cs", true)]
     public void A_folder_alias_gives_the_block_of_a_definition_that_did_not_load(string folder, string target, string source, bool isDefinition) {
         var block = Path.GetFullPath("C:/a");
         var aliases = new FolderAliasConfig([new Umpire.Architecture.FolderAlias(folder, target)], []);
-        var type = new UnloadedType(new("A.MyArchitecture", "A"), Path.GetFullPath(source), "X.Base", "X");
+        var type = new UnloadedType(new("A.MyDefinition", "A"), Path.GetFullPath(source), "X.Base", "X");
 
         var found = type.In(f => aliases.DefinitionBlock(block, f), s => aliases.BlockOfAliasedSource(block, s));
 
@@ -168,7 +168,7 @@ public sealed class LoadAppTests {
     [TestCase(EntryForm.App)]
     [TestCase(EntryForm.Definition)]
     public void The_definition_of_an_inner_block_with_its_own_entry_is_not_ignored(EntryForm form) {
-        var inner = Stray("T.ToolArchitecture", "C:/a/Tools/Definition/ToolArchitecture.cs", VsaKernel);
+        var inner = Stray("T.ToolDefinition", "C:/a/Tools/Definition/ToolDefinition.cs", VsaKernel);
         var folder = Path.GetFullPath("C:/a/Tools");
         var entry = new BlockEntry(folder, form, inner.Type, folder, Packed: form == EntryForm.Definition ? inner.Type : null) {
             HasProject = true,
@@ -186,7 +186,7 @@ public sealed class LoadAppTests {
     [Test]
     public void A_definition_that_did_not_load_stops_the_search_at_a_base_kernel() {
         var app = new AppClass(new("A.App", "A"), "A.cs", [OwnKernel], [VsaKernel], []);
-        var dll = Unloaded("C:/a/App/Packs/Ecs/Definition/EcsArchitecture.cs") with { AppClasses = [app] };
+        var dll = Unloaded("C:/a/App/Packs/Ecs/Definition/EcsDefinition.cs") with { AppClasses = [app] };
 
         var error = DefinitionSearch.Find(App, [dll], [Vsa]).Error!;
 
@@ -203,12 +203,12 @@ public sealed class LoadAppTests {
 
     static TypeName OwnKernel => new("A.MyKernel", "A");
 
-    static DefinitionType Vsa => new(TypeName.Parse(VsaArchitecture)!, Path.GetFullPath("C:/vsa"), VsaKernel, []);
+    static DefinitionType Vsa => new(TypeName.Parse(VsaDefinition)!, Path.GetFullPath("C:/vsa"), VsaKernel, []);
 
     static BlockEntry App => new(Path.GetFullPath("C:/a"), EntryForm.App, null, "C:/a");
 
     static DefinitionType Own(TypeName? kernel = null) =>
-        new(new("A.MyArchitecture", "A"), Path.GetFullPath("C:/a"), kernel ?? VsaKernel, [Vsa.Type.FullName]);
+        new(new("A.MyDefinition", "A"), Path.GetFullPath("C:/a"), kernel ?? VsaKernel, [Vsa.Type.FullName]);
 
     static Result<TypeName> Find(
         IReadOnlyList<DefinitionType> definitions, TypeName? kernel = null, TypeName? kernelBase = null, BlockEntry? entry = null,
@@ -229,7 +229,7 @@ public sealed class LoadAppTests {
     [Test]
     public void A_definition_that_cannot_load_gives_UMP030510() {
         var app = new AppClass(new("A.App", "A"), "A.cs", [VsaKernel], [], []);
-        var dll = Unloaded("C:/a/Definition/MyArchitecture.cs") with { AppClasses = [app] };
+        var dll = Unloaded("C:/a/Definition/MyDefinition.cs") with { AppClasses = [app] };
 
         Assert.That(DefinitionSearch.Find(App, [dll], [Vsa]).Error!.Code, Is.EqualTo("UMP030510"));
     }
@@ -237,14 +237,14 @@ public sealed class LoadAppTests {
     [Test]
     public void A_definition_that_cannot_load_is_not_hidden_by_its_base() {
         var app = new AppClass(new("A.App", "A"), "A.cs", [VsaKernel], [], []);
-        var dll = Unloaded("C:/a/Definition/MyArchitecture.cs") with { AppClasses = [app] };
+        var dll = Unloaded("C:/a/Definition/MyDefinition.cs") with { AppClasses = [app] };
 
         Assert.That(DefinitionSearch.Find(App, [dll], [Vsa, Own()]).Error!.Code, Is.EqualTo("UMP030510"));
     }
 
     [Test]
     public void A_definition_of_the_block_in_a_dll_that_is_not_an_app_dll_is_not_ignored() {
-        var stray = Stray("T.TestArchitecture", "C:/a/App/TestArchitecture.cs", VsaKernel) with { Type = new("T.TestArchitecture", "T") };
+        var stray = Stray("T.TestDefinition", "C:/a/App/TestDefinition.cs", VsaKernel) with { Type = new("T.TestDefinition", "T") };
 
         Assert.That(Find([Vsa, stray]).Value, Is.EqualTo(Vsa.Type));
     }
@@ -258,7 +258,7 @@ public sealed class LoadAppTests {
     }
 
     [TestCase("ShellApp.Host.GameLauncher", "Umpire.Kernels", "ShellApp.dll", "Umpire.Kernels.IAppEntry`1")]
-    [TestCase("UmpireEngine.EngineArchitecture", "Umpire.Vsa", "Engine.Definition.dll", "Umpire.Vsa.Definition.VsaArchitecture")]
+    [TestCase("UmpireEngine.EngineDefinition", "Umpire.Vsa", "Engine.Definition.dll", "Umpire.Vsa.Definition.VsaDefinition")]
     public void The_bin_names_the_type_and_the_assembly_that_did_not_load(
         string type, string assembly, string dll, string missing) {
         var bin = TempFolder.Create();
@@ -306,7 +306,7 @@ public sealed class LoadAppTests {
     [Test]
     public void A_definition_of_an_inner_pack_that_cannot_load_does_not_stop_the_app() {
         var app = new AppClass(new("A.App", "A"), "A.cs", [VsaKernel], [], []);
-        var dll = Unloaded("C:/a/App/Packs/Ecs/Definition/EcsArchitecture.cs") with { AppClasses = [app] };
+        var dll = Unloaded("C:/a/App/Packs/Ecs/Definition/EcsDefinition.cs") with { AppClasses = [app] };
 
         Assert.That(DefinitionSearch.Find(App, [dll], [Vsa]).Value, Is.EqualTo(Vsa.Type));
     }
@@ -326,7 +326,7 @@ public sealed class LoadAppTests {
 
         var input = (await new LoadAppHandler(new RunOptions(), new DefinitionSource()).HandleAsync(Envelope.For(command, services))).Value;
 
-        Assert.That(new ResolvedArchitecture(input.Architecture).Parts.Where(p => p.IsExternal), Is.Empty);
+        Assert.That(new ResolvedDefinition(input.Definition).Parts.Where(p => p.IsExternal), Is.Empty);
         Assert.That(input.Dlls.Select(Path.GetFileNameWithoutExtension), Does.Contain("Umpire.Architecture"));
     }
 

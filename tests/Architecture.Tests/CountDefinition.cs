@@ -34,8 +34,8 @@ public record NeededByConcept : Concept {
     public override IReadOnlyList<Type> OfTypes => [typeof(INeeded)];
 }
 
-public sealed class CountArchitecture(Action<RuleBook>? rules = null, Action<PartGroup>? parts = null, bool? required = null)
-    : Architecture {
+public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<PartGroup>? parts = null, bool? required = null)
+    : Definition {
     public const string BlockFolder = "C:/count-app/App";
     public const string OutsideFolder = "C:/count-app/Other";
 
@@ -44,17 +44,17 @@ public sealed class CountArchitecture(Action<RuleBook>? rules = null, Action<Par
     public IReadOnlyList<ModelRules.RuleFinding> Matches(params TypeFacts[] types) => ModelRules.Matches(this, BlockFolder, types);
 
     public IReadOnlyList<ContentResult> Names(params TypeFacts[] types) {
-        var resolved = new ResolvedArchitecture(this);
+        var resolved = new ResolvedDefinition(this);
         return resolved.Names(resolved.Place(types, BlockFolder));
     }
 
     public IReadOnlyList<ContentResult> Traits(params TypeFacts[] types) {
-        var resolved = new ResolvedArchitecture(this);
+        var resolved = new ResolvedDefinition(this);
         return resolved.Traits(resolved.Place(types, BlockFolder));
     }
 
     public IReadOnlyList<ContentResult> Places(params TypeFacts[] types) {
-        var resolved = new ResolvedArchitecture(this);
+        var resolved = new ResolvedDefinition(this);
         return resolved.Places(resolved.Place(types, BlockFolder));
     }
 
@@ -67,7 +67,7 @@ public sealed class CountArchitecture(Action<RuleBook>? rules = null, Action<Par
 
     public static TypeFacts Using(TypeFacts user, TypeFacts helper) => user with { Mentions = [helper.FullName] };
 
-    protected override void Configure(ArchitectureConfig config) {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.Required = required;
     }
 

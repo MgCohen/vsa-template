@@ -33,10 +33,10 @@ public class VisibilityShapes {
     }
 }
 
-public sealed class AccessArchitecture<TTarget>(Access options, Access? method) : Architecture where TTarget : Concept, new() {
-    public Access UserAccess => new ResolvedArchitecture(this).UseRules.Single(p => p.From.Is(typeof(User)) && p.To.Is(typeof(TTarget))).Access;
+public sealed class AccessDefinition<TTarget>(Access options, Access? method) : Definition where TTarget : Concept, new() {
+    public Access UserAccess => new ResolvedDefinition(this).UseRules.Single(p => p.From.Is(typeof(User)) && p.To.Is(typeof(TTarget))).Access;
 
-    protected override void Configure(ArchitectureConfig config) {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.Access = options;
     }
 
@@ -79,7 +79,7 @@ public sealed class AccessTests {
 
     [Test]
     public void With_no_other_access_the_options_decide() {
-        Assert.That(new AccessArchitecture<OpenTarget>(Access.Internal, null).UserAccess, Is.EqualTo(Access.Internal));
+        Assert.That(new AccessDefinition<OpenTarget>(Access.Internal, null).UserAccess, Is.EqualTo(Access.Internal));
     }
 
     [Test]
@@ -89,11 +89,11 @@ public sealed class AccessTests {
 
     [Test]
     public void The_layer_body_wins_over_the_options() {
-        Assert.That(new AccessArchitecture<ClosedTarget>(Access.Public, null).UserAccess, Is.EqualTo(Access.Internal));
+        Assert.That(new AccessDefinition<ClosedTarget>(Access.Public, null).UserAccess, Is.EqualTo(Access.Internal));
     }
 
     [Test]
     public void The_method_parameter_wins_over_the_layer_body() {
-        Assert.That(new AccessArchitecture<ClosedTarget>(Access.Internal, Access.Public).UserAccess, Is.EqualTo(Access.Public));
+        Assert.That(new AccessDefinition<ClosedTarget>(Access.Internal, Access.Public).UserAccess, Is.EqualTo(Access.Public));
     }
 }

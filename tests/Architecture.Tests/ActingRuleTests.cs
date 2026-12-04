@@ -15,7 +15,7 @@ public sealed class ActingRuleTests {
 
     [Test]
     public void The_decision_takes_its_permission_from_the_acting_rule() {
-        var resolved = new ResolvedArchitecture(new TighteningTop());
+        var resolved = new ResolvedDefinition(new TighteningTop());
         var user = resolved.Parts.Single(p => p.Concept is TopUser);
         var target = resolved.Parts.Single(p => p.Concept is TopTarget);
         var none = new Dictionary<string, string>();
@@ -25,8 +25,8 @@ public sealed class ActingRuleTests {
         Assert.That(decision.Permission, Is.EqualTo(resolved.ActingRule(user, none, target, none)!.Permission));
     }
 
-    static Permission Decide(Architecture architecture) {
-        var resolved = new ResolvedArchitecture(architecture);
+    static Permission Decide(Definition architecture) {
+        var resolved = new ResolvedDefinition(architecture);
         var user = resolved.Parts.Single(p => p.Concept is TopUser);
         var target = resolved.Parts.Single(p => p.Concept is TopTarget);
         var none = new Dictionary<string, string>();
@@ -37,7 +37,7 @@ public sealed class ActingRuleTests {
 
     public sealed record TopTarget : Concept;
 
-    public class AllowingBase : Architecture {
+    public class AllowingBase : Definition {
         protected override void Define(Part root, Part kernel) => root.Add<TopUser>().And<TopTarget>();
 
         protected override void Rules(RuleBook rules) => rules.For<TopUser>().Uses<TopTarget>();
@@ -47,8 +47,8 @@ public sealed class ActingRuleTests {
         protected override void Rules(RuleBook rules) => rules.For<TopUser>().Denies<TopTarget>();
     }
 
-    public class DenyingBase : Architecture {
-        protected override void Configure(ArchitectureConfig config) => config.Defaults.DefaultPermission = Permission.Allow;
+    public class DenyingBase : Definition {
+        protected override void Configure(DefinitionConfig config) => config.Defaults.DefaultPermission = Permission.Allow;
 
         protected override void Define(Part root, Part kernel) => root.Add<TopUser>().And<TopTarget>();
 

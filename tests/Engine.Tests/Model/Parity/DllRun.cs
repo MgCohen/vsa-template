@@ -22,7 +22,7 @@ sealed class DllRun : IDisposable {
     readonly Lazy<Data.AppModel> model;
 
     DllRun(
-        Architecture definition, BlockTree blocks, IReadOnlyList<BinDll> app, IReadOnlyList<BinDll> dlls,
+        Definition definition, BlockTree blocks, IReadOnlyList<BinDll> app, IReadOnlyList<BinDll> dlls,
         IReadOnlyList<string> ignored, IReadOnlyList<FolderAlias> aliases, IReadOnlyList<string> resolve) {
         Definition = definition;
         Blocks = blocks;
@@ -35,17 +35,17 @@ sealed class DllRun : IDisposable {
         var source = new DllSource();
         Libraries = [.. source.Read(new DllQuery([.. Others.Where(dll => dll.Types.Count > 0).Select(dll => dll.Path)], resolve))
             .Select(dll => LibraryExport.Of(DllSnapshots.Of([dll], Block)[0], DiskFiles.Mark(Block, dll.Path)))];
-        State = new StateBlock(Block) { Bridge = TypeChains.Of(new ResolvedArchitecture(definition)) };
+        State = new StateBlock(Block) { Bridge = TypeChains.Of(new ResolvedDefinition(definition)) };
         foreach (var snapshot in DllSnapshots.Of(source.Read(new DllQuery([.. app.Select(dll => dll.Path)], resolve)), Block)) {
             State.Save(snapshot);
         }
         ArchitectureFile.Write(definition, State.Layout.Folder);
-        model = new(() => State.Load(ArchitectureName, Input([.. app.Select(dll => dll.Name)])));
+        model = new(() => State.Load(DefinitionName, Input([.. app.Select(dll => dll.Name)])));
     }
 
-    public string ArchitectureName => Definition.GetType().FullName!;
+    public string DefinitionName => Definition.GetType().FullName!;
 
-    public Architecture Definition { get; }
+    public Definition Definition { get; }
     public BlockTree Blocks { get; }
     public IReadOnlyList<BinDll> App { get; }
     public IReadOnlyList<BinDll> Others { get; }
@@ -59,7 +59,7 @@ sealed class DllRun : IDisposable {
     public string Block => Blocks.Current.Folder;
 
     public static DllRun Of(
-        Architecture definition, string bin, string block, IReadOnlyList<string>? ignored = null, IReadOnlyList<FolderAlias>? aliases = null) =>
+        Definition definition, string bin, string block, IReadOnlyList<string>? ignored = null, IReadOnlyList<FolderAlias>? aliases = null) =>
         Of(bin, new BlockTree(new BlockEntry(block, EntryForm.App, null, block), []), (_, _) => definition, ignored ?? [], aliases ?? []);
 
     public static DllRun Of(string bin, string project) {
@@ -74,7 +74,7 @@ sealed class DllRun : IDisposable {
     }
 
     public IReadOnlyList<Finding> Findings() =>
-        [.. State.Check(ArchitectureName, Input([.. App.Select(dll => dll.Name)])).Findings.Select(CheckModelHandler.Converted)];
+        [.. State.Check(DefinitionName, Input([.. App.Select(dll => dll.Name)])).Findings.Select(CheckModelHandler.Converted)];
 
     public Data.StateInput Input(IReadOnlyList<string> projects) => new(Block) {
         Mode = Data.CheckMode.Error,
@@ -106,13 +106,13 @@ sealed class DllRun : IDisposable {
         || File.ReadAllText(project).Contains($"<AssemblyName>{name}</AssemblyName>", StringComparison.Ordinal);
 
     static DllRun Of(
-        string bin, BlockTree tree, Func<IReadOnlyList<BinDll>, AppLoader, Architecture> define,
+        string bin, BlockTree tree, Func<IReadOnlyList<BinDll>, AppLoader, Definition> define,
         IReadOnlyList<string> ignored, IReadOnlyList<FolderAlias> aliases) {
         using var reader = new BinReader(bin, new ReadOptions([], null, ignored));
         var index = reader.Index();
         var app = index.AppDlls(tree.Current.Folder, []);
         var definition = define(app, new AppLoader(bin));
-        var externals = new ResolvedArchitecture(definition).Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
+        var externals = new ResolvedDefinition(definition).Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
         return new DllRun(
             definition, tree, app, [.. app.Concat(index.ExternalDlls(externals)).Concat(index.ReferencedDlls(app, [])).Distinct()],
             ignored, aliases, [.. index.Dlls.Select(dll => dll.Path)]);

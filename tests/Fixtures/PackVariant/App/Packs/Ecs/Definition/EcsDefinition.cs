@@ -6,7 +6,7 @@ using Umpire.Architecture;
 using Umpire.Kernels.Blocks;
 using Umpire.Vsa.Definition;
 
-public sealed class EcsArchitecture : VsaArchitecture<EcsKernel> {
+public sealed class EcsDefinition : VsaDefinition<EcsKernel> {
     protected override void Define(Part root, Part kernel) {
         var ecs = root.AddGroup<EcsFeature>();
         ecs.Add<Components>();

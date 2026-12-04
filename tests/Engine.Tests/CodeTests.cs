@@ -71,7 +71,7 @@ public sealed class CodeTests {
         Assert.Multiple(() => {
             Assert.That(OperationCode.Of<CheckVersionsCommand>(1), Is.EqualTo(VersionCheck.Code));
             Assert.That(BlocksCodes.TwoEntries, Is.EqualTo("UMP030301"));
-            Assert.That(BlocksCodes.BadArchitecture, Is.EqualTo("UMP030302"));
+            Assert.That(BlocksCodes.BadDefinition, Is.EqualTo("UMP030302"));
             Assert.That(BlocksCodes.NoBlock, Is.EqualTo("UMP030303"));
             Assert.That(BlocksCodes.CodeWins, Is.EqualTo("UMP030304"));
             Assert.That(BlocksCodes.NoUmpirePackage, Is.EqualTo("UMP030305"));
@@ -105,7 +105,7 @@ public sealed class CodeTests {
     public void Each_engine_code_is_different() {
         string[] codes = [
             VersionCheck.Code, RunCodes.CouldNotRun, RunCodes.Skipped, RunCodes.NoEngine, RunCodes.EngineCrash, BuildCodes.Failed, ChangesCodes.BlockSame,
-            BlocksCodes.TwoEntries, BlocksCodes.BadArchitecture, BlocksCodes.NoBlock,
+            BlocksCodes.TwoEntries, BlocksCodes.BadDefinition, BlocksCodes.NoBlock,
             BlocksCodes.CodeWins, BlocksCodes.NoUmpirePackage, BlocksCodes.NoConfigFile,
             LoadAppCodes.NoAppAssembly, LoadAppCodes.NoAppClass, LoadAppCodes.ManyAppClasses,
             LoadAppCodes.NoPackedConstructor, LoadAppCodes.ManyKernels,

@@ -8,7 +8,7 @@ using Operations.Domain.Shared;
 using Umpire.Messages.Contracts;
 
 static class BlockSearch {
-    public const string Example = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition";
+    public const string Example = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition";
 
     const int ShownTypes = 5;
 
@@ -43,7 +43,7 @@ static class BlockSearch {
 
     public static string NoBlock(string project) =>
         $"No check entry is in {Full(project)} or in a folder above it. "
-        + "Add an app class, a definition in a Definition folder, a Block<TArchitecture> type, the AssemblyMetadata \"Umpire.Architecture\" "
+        + "Add an app class, a definition in a Definition folder, a Block<TDefinition> type, the AssemblyMetadata \"Umpire.Architecture\" "
         + $"or the key {EntryFiles.Key} in a {EntryFiles.Name} file, "
         + "or give the block folder with --block (MSBuild property UmpireBlock).";
 
@@ -80,7 +80,7 @@ static class BlockSearch {
 
     static IReadOnlyList<Finding> Problems(IReadOnlyList<BlockEntry> entries) => [
         .. entries.GroupBy(e => e.Folder, StringComparer.OrdinalIgnoreCase).Select(TwoEntries).OfType<Finding>(),
-        .. entries.Where(e => e.Problem is not null).Select(BadArchitecture)];
+        .. entries.Where(e => e.Problem is not null).Select(BadDefinition)];
 
     static Finding? TwoEntries(IGrouping<string, BlockEntry> block) {
         var entries = block.GroupBy(e => e.Key).Select(g => g.First()).ToList();
@@ -98,8 +98,8 @@ static class BlockSearch {
 
     static bool IsCodeIn(BlockEntry entry, string folder) => entry.Form != EntryForm.File && Same(entry.Folder, folder);
 
-    static Finding BadArchitecture(BlockEntry entry) =>
-        Error(BlocksCodes.BadArchitecture, entry.Source,
+    static Finding BadDefinition(BlockEntry entry) =>
+        Error(BlocksCodes.BadDefinition, entry.Source,
             $"{Capital(entry.ToString())} {entry.Problem}. "
             + $"Name the architecture with its full type name and its assembly, for example \"{Example}\".");
 

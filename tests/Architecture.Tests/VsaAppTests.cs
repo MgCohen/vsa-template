@@ -8,7 +8,7 @@ public sealed class VsaAppTests {
     const string Shop = "VsaApp/App/Features/Shop/";
 
     static readonly Lazy<CheckedApp> VsaMap =
-        new(() => FixtureApps.Load(new VsaArchitecture(), AppContext.BaseDirectory, FixtureApps.Block("VsaApp")));
+        new(() => FixtureApps.Load(new VsaDefinition(), AppContext.BaseDirectory, FixtureApps.Block("VsaApp")));
 
     static readonly string[] Known = [
         "VsaApp/App/Host/LeakyHost.cs(7): error UMP020101",

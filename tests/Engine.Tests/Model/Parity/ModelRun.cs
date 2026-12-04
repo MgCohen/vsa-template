@@ -44,9 +44,9 @@ sealed partial class ModelRun : IDisposable {
 
     public Data.StateInput Input { get; }
 
-    public Data.AppModel Model => State.Load(engine.ArchitectureName, Input);
+    public Data.AppModel Model => State.Load(engine.DefinitionName, Input);
 
-    public Data.Report Check() => State.Check(engine.ArchitectureName, Input);
+    public Data.Report Check() => State.Check(engine.DefinitionName, Input);
 
     public List<Data.Finding> Diagnostics { get; } = [];
 
@@ -73,7 +73,7 @@ sealed partial class ModelRun : IDisposable {
     private static partial Regex DiagnosticLine();
 
     StateBlock NewState() {
-        var state = new StateBlock(engine.Block) { Bridge = TypeChains.Of(new ResolvedArchitecture(engine.Definition)) };
+        var state = new StateBlock(engine.Block) { Bridge = TypeChains.Of(new ResolvedDefinition(engine.Definition)) };
         states.Add(state);
         return state;
     }

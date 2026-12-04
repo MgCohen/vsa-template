@@ -54,7 +54,7 @@ public sealed class EmbeddedPdbTests {
         var source = BinReader.Sources([VsaBundle])["Umpire.Vsa.Contracts.Requests.IResponse"];
         var type = new TypeFacts("Umpire.Vsa.Contracts.Requests.IResponse", "IResponse", "Umpire.Vsa", source, [], [], [], []);
 
-        var bound = new ResolvedArchitecture(new VsaArchitecture()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
+        var bound = new ResolvedDefinition(new VsaDefinition()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
 
         Assert.That(bound?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Contracts.Requests", "Contracts", "Kernel", "(root)" }));
     }

@@ -10,7 +10,7 @@ using Umpire.Vsa.Contracts.Requests;
 using UmpireEngine;
 
 public sealed class ModelJobTests {
-    const string Name = "Sample.Definition.LayersArchitecture";
+    const string Name = "Sample.Definition.LayersDefinition";
     static readonly FileFacts screen = Samples.File("Ui/Screen.cs", Samples.Type("Screen"));
     static readonly FileFacts store = Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12)));
 

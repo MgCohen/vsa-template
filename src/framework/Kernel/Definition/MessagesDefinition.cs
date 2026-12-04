@@ -2,12 +2,12 @@ namespace Umpire.Kernels;
 
 using Umpire.Architecture;
 
-sealed class KernelArchitecture : Architecture {
-    protected override void Configure(ArchitectureConfig config) {
+sealed class MessagesDefinition : Definition {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.DefaultPermission = Permission.Allow;
     }
 
     protected override void Define(Part root, Part kernel) {
-        root.Add<Blocks.Core>().InParentFolder();
+        root.Add<MessagesComponent>().InParentFolder();
     }
 }

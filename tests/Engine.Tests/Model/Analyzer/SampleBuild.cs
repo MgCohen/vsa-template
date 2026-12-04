@@ -13,7 +13,7 @@ using UmpireEngine;
 // A block in a temp folder with the State/ layout: .umpireconfig names the architecture, State/Architectures/ holds its
 // file, and the analyzer writes State/Snapshots/.
 sealed class SampleBuild : IDisposable {
-    public const string ArchitectureName = "Sample.Layers";
+    public const string DefinitionName = "Sample.Layers";
     const string CodeFindings = "UMP01";
     const string UmpireConfigFile = ".umpireconfig";
 
@@ -34,7 +34,7 @@ sealed class SampleBuild : IDisposable {
 
     public string Block => temp.Block;
     public StateLayout Layout => new(Path.Combine(Block, "State"));
-    public string DefinitionFile => Layout.ArchitectureFile(ArchitectureName);
+    public string DefinitionFile => Layout.ArchitectureFile(DefinitionName);
     public string[] SnapshotFiles => Directory.Exists(Layout.Snapshots)
         ? [.. Directory.GetFiles(Layout.Snapshots).Where(f => f != SnapshotFile(SampleState.DefinitionProject))]
         : [];
@@ -50,8 +50,8 @@ sealed class SampleBuild : IDisposable {
     }
 
     public void Save(Definition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<string>? sources = null) {
-        Config($"umpire.architecture = \"{ArchitectureName}\"\numpire.check.mode = \"{mode}\"\n");
-        SampleState.Save(Layout.Folder, ArchitectureName, definition, sources);
+        Config($"umpire.architecture = \"{DefinitionName}\"\numpire.check.mode = \"{mode}\"\n");
+        SampleState.Save(Layout.Folder, DefinitionName, definition, sources);
     }
 
     public void SaveSnapshot(Snapshot snapshot) =>

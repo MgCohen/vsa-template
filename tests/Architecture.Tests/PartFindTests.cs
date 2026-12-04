@@ -49,7 +49,7 @@ public sealed class PartFindTests {
 
     [Test]
     public void ExtendedBy_adds_the_rules_of_the_block_one_time() {
-        var resolved = new ResolvedArchitecture(new InlineArchitecture(root => {
+        var resolved = new ResolvedDefinition(new InlineDefinition(root => {
             root.AddGroup<Shelf>().Add<Drawer>();
             root.Add<Desk>().Add<Drawer>();
             root.For<Drawer>().ExtendedBy<Audited>();
@@ -65,7 +65,7 @@ public sealed class PartFindTests {
     public void Two_Add_calls_of_one_concept_fold_into_one_part() {
         Part? first = null;
         Part? second = null;
-        _ = new ResolvedArchitecture(new InlineArchitecture(root => {
+        _ = new ResolvedDefinition(new InlineDefinition(root => {
             first = root.Add<Desk>();
             second = root.Add<Desk>();
         }));
@@ -108,7 +108,7 @@ public sealed class PartFindTests {
 
     [Test]
     public void ExtendedBy_on_two_targets_adds_the_rules_for_each_target() {
-        var resolved = new ResolvedArchitecture(new InlineArchitecture(root => {
+        var resolved = new ResolvedDefinition(new InlineDefinition(root => {
             root.Add<Desk>().Add<Drawer>();
             root.AddGroup<Shelf>().Add<Drawer>();
             root.For<Desk>().ExtendedBy<Audited>();
@@ -134,7 +134,7 @@ public sealed class PartFindTests {
 
     [Test]
     public void ExtendedBy_two_times_adds_the_rules_of_the_body_one_time() {
-        var resolved = new ResolvedArchitecture(new InlineArchitecture(root => {
+        var resolved = new ResolvedDefinition(new InlineDefinition(root => {
             root.Add<Desk>().Add<Drawer>();
             root.For<Desk>().ExtendedBy<Audited>();
             root.For<Desk>().ExtendedBy<Audited>();
@@ -192,7 +192,7 @@ public sealed class PartFindTests {
     }
 
     static List<string> Paths(Action<Part> define) =>
-        [.. new ResolvedArchitecture(new InlineArchitecture(define)).Parts.Select(p => p.Path)];
+        [.. new ResolvedDefinition(new InlineDefinition(define)).Parts.Select(p => p.Path)];
 
     public sealed record Shelf : Concept {
         public override string Folder => "Shelves";

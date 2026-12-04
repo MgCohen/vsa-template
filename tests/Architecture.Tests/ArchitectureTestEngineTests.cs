@@ -7,11 +7,11 @@ using Umpire.CheckModel;
 using Umpire.Vsa.Definition;
 using testing::Umpire.Architecture;
 
-public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaArchitecture> {
+public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition> {
     static readonly string Block = FixtureApps.Block("VsaApp");
 
     static readonly Lazy<CheckedApp> Check =
-        new(() => FixtureApps.Load(new VsaArchitecture(), AppContext.BaseDirectory, Block));
+        new(() => FixtureApps.Load(new VsaDefinition(), AppContext.BaseDirectory, Block));
 
     static readonly Assembly App = Assembly.Load("VsaApp");
 

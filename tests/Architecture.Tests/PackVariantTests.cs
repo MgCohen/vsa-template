@@ -7,14 +7,14 @@ using Umpire.Kernels.Blocks;
 using Umpire.Vsa.Definition;
 
 public sealed class PackVariantTests {
-    static readonly EcsArchitecture Definition = new();
-    static readonly ResolvedArchitecture Resolved = new(Definition);
+    static readonly EcsDefinition Definition = new();
+    static readonly ResolvedDefinition Resolved = new(Definition);
 
     [Test]
     public void The_variant_keeps_each_decision_of_the_VSA_architecture() {
         var variant = VsaDecisionsTests.Decisions(Resolved).ToHashSet();
 
-        Assert.That(VsaDecisionsTests.Decisions(new ResolvedArchitecture(new VsaArchitecture())).Where(d => !variant.Contains(d)), Is.Empty);
+        Assert.That(VsaDecisionsTests.Decisions(new ResolvedDefinition(new VsaDefinition())).Where(d => !variant.Contains(d)), Is.Empty);
     }
 
     [Test]

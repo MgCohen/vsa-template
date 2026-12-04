@@ -4,10 +4,10 @@ using Umpire.Architecture;
 using Umpire.Kernels;
 using Umpire.Vsa.Definition;
 
-public sealed class PackArchitectureTests {
+public sealed class PackDefinitionTests {
     const string PackFolder = "C:/packs/Sample";
 
-    [TestCase("Definition/SampleArchitecture.cs")]
+    [TestCase("Definition/SampleDefinition.cs")]
     [TestCase("Kernel/Hosting/SampleHost.cs")]
     [TestCase("Tests/Unit/SampleTests.cs")]
     public void The_three_pack_folders_are_parts(string file) {
@@ -25,23 +25,23 @@ public sealed class PackArchitectureTests {
 
     [Test]
     public void A_pack_with_no_architecture_fails_the_count() {
-        var counts = ModelRules.Counts(new PackArchitecture(), PackFolder, Fact("Kernel/SampleHost.cs", "SampleHost"));
+        var counts = ModelRules.Counts(new PackDefinition(), PackFolder, Fact("Kernel/SampleHost.cs", "SampleHost"));
 
         Assert.That(counts, Has.Count.EqualTo(1));
     }
 
     [Test]
     public void A_pack_with_code_only_in_its_kernel_fails_the_count() {
-        var definition = new PackArchitecture(new Umpire.Vsa.Definition.VsaArchitecture());
+        var definition = new PackDefinition(new Umpire.Vsa.Definition.VsaDefinition());
 
         var counts = ModelRules.Counts(definition, PackFolder, Fact("Kernel/Domain/Entity.cs", "Entity"));
 
-        Assert.That(counts.Select(c => c.Text), Has.Some.Contains("types of Architecture"));
+        Assert.That(counts.Select(c => c.Text), Has.Some.Contains("types of Definition"));
     }
 
     [Test]
     public void A_pack_with_its_architecture_passes_the_count() {
-        Assert.That(ModelRules.Counts(new PackArchitecture(), PackFolder, Definition()), Is.Empty);
+        Assert.That(ModelRules.Counts(new PackDefinition(), PackFolder, Definition()), Is.Empty);
     }
 
     [Test]
@@ -74,13 +74,13 @@ public sealed class PackArchitectureTests {
         Assert.That(denied, Is.Empty);
     }
 
-    static ResolvedArchitecture WithKernel() => new(new PackArchitecture(new VsaArchitecture()));
+    static ResolvedDefinition WithKernel() => new(new PackDefinition(new VsaDefinition()));
 
-    static Bindings Place(params TypeFacts[] types) => new ResolvedArchitecture(new PackArchitecture()).Place(types, PackFolder);
+    static Bindings Place(params TypeFacts[] types) => new ResolvedDefinition(new PackDefinition()).Place(types, PackFolder);
 
     static TypeFacts Definition() =>
-        new("Sample.Definition.SampleArchitecture", "SampleArchitecture", "Sample.Definition",
-            new Source($"{PackFolder}/Definition/SampleArchitecture.cs", 1), [typeof(Architecture).FullName!], [], [], []);
+        new("Sample.Definition.SampleDefinition", "SampleDefinition", "Sample.Definition",
+            new Source($"{PackFolder}/Definition/SampleDefinition.cs", 1), [typeof(Definition).FullName!], [], [], []);
 
     static TypeFacts Fact(string file, string name) =>
         new($"Sample.{name}", name, "Sample", new Source($"{PackFolder}/{file}", 1), [], [], [], []);

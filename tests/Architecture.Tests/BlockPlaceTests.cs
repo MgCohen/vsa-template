@@ -17,7 +17,7 @@ public sealed record ToolKit : Umpire.Architecture.Blocks.Block {
     protected override void Define(Part part) => part.Add<Item>();
 }
 
-public sealed class PlaceArchitecture : Architecture {
+public sealed class PlaceDefinition : Definition {
     protected override void Define(Part block, Part kernel) {
         var box = block.AddGroup<Box>();
         box.Add<Item>().InParentFolder();
@@ -113,17 +113,17 @@ public sealed class BlockPlaceTests {
     [Test]
     public void A_place_with_no_block_is_a_problem() {
         Directory.CreateDirectory(Path.Combine(block, "Tools"));
-        Assert.That(Empty(new PlaceArchitecture(), []), Is.EqualTo(new[] { "Tools" }));
+        Assert.That(Empty(new PlaceDefinition(), []), Is.EqualTo(new[] { "Tools" }));
     }
 
     [Test]
     public void A_place_with_no_folder_and_no_body_is_a_problem() {
-        Assert.That(Empty(new PlaceArchitecture(), []), Is.EqualTo(new[] { "Tools" }));
+        Assert.That(Empty(new PlaceDefinition(), []), Is.EqualTo(new[] { "Tools" }));
     }
 
     [Test]
     public void A_place_of_a_block_with_a_body_and_no_folder_is_the_DLL_form_and_no_problem() {
-        Assert.That(Empty(new BodyPlaceArchitecture(), []), Is.Empty);
+        Assert.That(Empty(new BodyPlaceDefinition(), []), Is.Empty);
     }
 
     [Test]
@@ -132,17 +132,17 @@ public sealed class BlockPlaceTests {
             Directory.CreateDirectory(Path.Combine(block, "Packs", folder));
         }
 
-        Assert.That(Empty(new PlaceArchitecture(), Inner("Tools", "Packs/Alpha")), Is.EqualTo(new[] { "Packs/Beta" }));
+        Assert.That(Empty(new PlaceDefinition(), Inner("Tools", "Packs/Alpha")), Is.EqualTo(new[] { "Packs/Beta" }));
     }
 
     [Test]
     public void A_block_place_takes_no_parts() {
-        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedArchitecture(new PlaceWithChild()));
+        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedDefinition(new PlaceWithChild()));
 
         Assert.That(error!.Message, Does.Contain("Tool is the place of another block"));
     }
 
-    static ResolvedArchitecture Resolved() => new(new PlaceArchitecture());
+    static ResolvedDefinition Resolved() => new(new PlaceDefinition());
 
     Bindings Place(TypeFacts[] types, IReadOnlyList<string> inner) => Resolved().Place(types, block, inner);
 
@@ -152,18 +152,18 @@ public sealed class BlockPlaceTests {
     static string PartOf(ModelRules.RuleFinding finding) => finding.Text.Split(' ')[0];
 
     IReadOnlyList<ModelRules.RuleFinding> Covered(params string[] inner) =>
-        [.. ModelRules.BlockPlaces(new PlaceArchitecture(), block, Inner(inner)).Where(f => f.Code == Model.RuleCodes.CoveredBlock)];
+        [.. ModelRules.BlockPlaces(new PlaceDefinition(), block, Inner(inner)).Where(f => f.Code == Model.RuleCodes.CoveredBlock)];
 
-    IReadOnlyList<string?> Empty(Architecture definition, IReadOnlyList<string> inner) =>
+    IReadOnlyList<string?> Empty(Definition definition, IReadOnlyList<string> inner) =>
         [.. ModelRules.BlockPlaces(definition, block, inner).Where(f => f.Code == Model.RuleCodes.EmptyBlockPlace).Select(f => f.File)];
 
     IReadOnlyList<string> Inner(params string[] folders) => [.. folders.Select(f => Path.Combine(block, f))];
 
-    sealed class PlaceWithChild : Architecture {
+    sealed class PlaceWithChild : Definition {
         protected override void Define(Part block, Part kernel) => block.AddBlock<Tool>().Add<Item>();
     }
 
-    sealed class BodyPlaceArchitecture : Architecture {
+    sealed class BodyPlaceDefinition : Definition {
         protected override void Define(Part block, Part kernel) => block.AddBlock<ToolKit>();
     }
 }

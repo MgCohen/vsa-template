@@ -5,7 +5,7 @@ using Facts.Domain.Shared.Compile;
 sealed class BaseLevelCallRule : KernelRule {
     static readonly string[] Levels = ["Configure", "Define", "Rules"];
 
-    static readonly string[] DefinitionBases = ["Umpire.Architecture.Architecture", "Umpire.Architecture.Blocks.Block", "Umpire.Architecture.Concept"];
+    static readonly string[] DefinitionBases = ["Umpire.Architecture.Definition", "Umpire.Architecture.Blocks.Block", "Umpire.Architecture.Concept"];
 
     public override int Number => 7;
 

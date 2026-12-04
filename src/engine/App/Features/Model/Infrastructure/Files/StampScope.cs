@@ -44,8 +44,8 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
 
     string Definition(string? loaded) {
         try {
-            var name = StateModel.ArchitectureOf(State, Block, StateModel.OwnOf(State, Block), loaded);
-            return name is not null && State.Architecture(name) is { } architecture ? HashOf(Text(architecture.File)) : "";
+            var name = StateModel.DefinitionNameOf(State, Block, StateModel.OwnOf(State, Block), loaded);
+            return name is not null && State.Definition(name) is { } definition ? HashOf(Text(definition.File)) : "";
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return Guid.NewGuid().ToString();
         }

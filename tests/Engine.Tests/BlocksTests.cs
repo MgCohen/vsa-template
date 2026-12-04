@@ -10,8 +10,8 @@ using UmpireEngine;
 namespace Engine.Tests;
 
 public sealed class BlocksTests {
-    const string PackArchitecture = "Umpire.Kernels.PackArchitecture, Umpire.Kernels.Definition";
-    const string VsaArchitecture = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa";
+    const string PackDefinition = "Umpire.Kernels.PackDefinition, Umpire.Kernels.Definition";
+    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa";
     static readonly BinIndex NoBin = new("", [], []);
     static readonly string Fixture = Repo.Path("tests", "Fixtures", "Blocks");
     static BinIndex? index;
@@ -39,7 +39,7 @@ public sealed class BlocksTests {
         var entry = Entries.Single(e => Same(e.Folder, Path.Combine(Fixture, "App", "Packs", pack)));
 
         Assert.That(entry.Form, Is.EqualTo(EntryForm.Definition));
-        Assert.That(entry.Type, Is.EqualTo(TypeName.Parse(PackArchitecture)));
+        Assert.That(entry.Type, Is.EqualTo(TypeName.Parse(PackDefinition)));
     }
 
     [Test]
@@ -50,8 +50,8 @@ public sealed class BlocksTests {
         Assert.That(EntriesIn(Path.Combine(app, "App", "Packs", "Ecs")), Is.EqualTo(new[] { EntryForm.Definition }));
     }
 
-    [TestCase("src/packs/Vsa", "Umpire.Vsa.Definition.VsaArchitecture")]
-    [TestCase("tests/Fixtures/PackVariant/App/Packs/Ecs", "PackVariant.Packs.Ecs.Definition.EcsArchitecture")]
+    [TestCase("src/packs/Vsa", "Umpire.Vsa.Definition.VsaDefinition")]
+    [TestCase("tests/Fixtures/PackVariant/App/Packs/Ecs", "PackVariant.Packs.Ecs.Definition.EcsDefinition")]
     public void A_pack_entry_names_the_architecture_of_the_pack(string folder, string architecture) {
         var packed = Entries.Where(e => Same(e.Folder, Repo.Path(folder.Split('/'))) && e.Packed is not null)
             .Select(e => e.Packed!.FullName).Distinct();
@@ -62,7 +62,7 @@ public sealed class BlocksTests {
     [Test]
     public void A_definition_in_an_app_block_is_no_second_check_entry() {
         var result = BlockSearch.Find(
-            "C:/a", Path.GetFullPath("C:/a"), [Entry("C:/a", EntryForm.App), Pack("C:/a", "A.MyArchitecture")], NoBin);
+            "C:/a", Path.GetFullPath("C:/a"), [Entry("C:/a", EntryForm.App), Pack("C:/a", "A.MyDefinition")], NoBin);
 
         Assert.That(result.Value.Blocks.Current.Form, Is.EqualTo(EntryForm.App));
         Assert.That(result.Value.Findings, Is.Empty);
@@ -70,9 +70,9 @@ public sealed class BlocksTests {
 
     [Test]
     public void A_definition_with_no_app_class_is_a_pack() {
-        var result = BlockSearch.Find("C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", "A.MyArchitecture")], NoBin);
+        var result = BlockSearch.Find("C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", "A.MyDefinition")], NoBin);
 
-        Assert.That(result.Value.Blocks.Current.Packed, Is.EqualTo(new TypeName("A.MyArchitecture", "A")));
+        Assert.That(result.Value.Blocks.Current.Packed, Is.EqualTo(new TypeName("A.MyDefinition", "A")));
     }
 
     [Test]
@@ -88,7 +88,7 @@ public sealed class BlocksTests {
     [Test]
     public void A_definition_and_a_check_entry_of_another_architecture_give_UMP030301() {
         var result = BlockSearch.Find(
-            "C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", "A.MyArchitecture"), Entry("C:/a", EntryForm.Metadata)], NoBin);
+            "C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", "A.MyDefinition"), Entry("C:/a", EntryForm.Metadata)], NoBin);
 
         Assert.That(result.Error!.Code, Is.EqualTo("UMP030301"));
     }
@@ -96,7 +96,7 @@ public sealed class BlocksTests {
     [TestCase(EntryForm.Metadata, 0)]
     [TestCase(EntryForm.File, 1)]
     public void The_definition_of_an_app_block_wins_over_a_check_entry(EntryForm form, int warnings) {
-        BlockEntry[] entries = [Entry("C:/a", EntryForm.App), Pack("C:/a", "A.MyArchitecture"), Entry("C:/a", form)];
+        BlockEntry[] entries = [Entry("C:/a", EntryForm.App), Pack("C:/a", "A.MyDefinition"), Entry("C:/a", form)];
 
         var result = BlockSearch.Find("C:/a", Path.GetFullPath("C:/a"), entries, NoBin);
 
@@ -106,7 +106,7 @@ public sealed class BlocksTests {
 
     [Test]
     public void A_definition_with_no_kernel_of_an_app_block_wins_over_a_check_entry() {
-        var definition = new DefinitionType(new TypeName("A.MyArchitecture", "A"), Path.GetFullPath("C:/a"), null, []);
+        var definition = new DefinitionType(new TypeName("A.MyDefinition", "A"), Path.GetFullPath("C:/a"), null, []);
         var dll = new BinDll("A.dll", "A", false, [], [], [], []) { Definitions = [definition] };
 
         var result = BlockSearch.Find("C:/a", Path.GetFullPath("C:/a"),
@@ -123,7 +123,7 @@ public sealed class BlocksTests {
         var dll = new BinDll("A.dll", "A", false, [], [], [], [app]);
         var entry = new BlockEntry(Path.GetFullPath(entryFolder), EntryForm.App, app.Type, source) { HasProject = !isApp };
 
-        var result = BlockSearch.Find("C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", "A.MyArchitecture"), entry],
+        var result = BlockSearch.Find("C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", "A.MyDefinition"), entry],
             new BinIndex("", [dll], []));
 
         Assert.That(result.Value.Blocks.Current.Form, Is.EqualTo(isApp ? EntryForm.App : EntryForm.Definition));
@@ -133,8 +133,8 @@ public sealed class BlocksTests {
     public void A_folder_alias_of_the_Definition_folder_gives_its_definitions_to_the_block() {
         var block = Path.GetFullPath("C:/a");
         var aliases = new FolderAliasConfig([new Umpire.Architecture.FolderAlias("Assets/Rules", "Definition")], []);
-        var definition = new DefinitionType(new TypeName("A.MyArchitecture", "A"), null, null, []) {
-            Source = Path.Combine(block, "Assets", "Rules", "MyArchitecture.cs"),
+        var definition = new DefinitionType(new TypeName("A.MyDefinition", "A"), null, null, []) {
+            Source = Path.Combine(block, "Assets", "Rules", "MyDefinition.cs"),
         };
         var dll = new BinDll("A.dll", "A", false, [], [], [], []) { Definitions = [definition] };
 
@@ -166,11 +166,11 @@ public sealed class BlocksTests {
 
             using var reader = new BinReader(bin);
             var found = reader.Index().Definitions.Single(d => d.Type.Assembly == "Engine.Definition");
-            var created = new AppLoader(bin).CreateArchitecture(found.Type);
+            var created = new AppLoader(bin).CreateDefinition(found.Type);
 
             Assert.That(found.Folder, Is.EqualTo(Repo.Path("src", "engine")));
             Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
-            Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineArchitecture).FullName));
+            Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineDefinition).FullName));
         } finally {
             TempFolder.Delete(bin);
         }
@@ -181,10 +181,10 @@ public sealed class BlocksTests {
         var block = Path.GetFullPath("C:/a");
         var aliases = new FolderAliasConfig([new Umpire.Architecture.FolderAlias("Assets/Game", "")], []);
         var game = Path.Combine(block, "Assets", "Game");
-        var definition = new DefinitionType(new TypeName("A.MyArchitecture", "A"), game, null, []);
+        var definition = new DefinitionType(new TypeName("A.MyDefinition", "A"), game, null, []);
         var dll = new BinDll("A.dll", "A", false, [], [], [], []) { Definitions = [definition] };
 
-        var bin = new BinIndex("", [dll], [Pack(game, "A.MyArchitecture")])
+        var bin = new BinIndex("", [dll], [Pack(game, "A.MyDefinition")])
             .WithDefinitionFolders(folder => aliases.DefinitionBlock(block, folder), source => aliases.BlockOfAliasedSource(block, source));
 
         Assert.That(bin.Definitions.Single().Folder, Is.EqualTo(block));
@@ -196,7 +196,7 @@ public sealed class BlocksTests {
         var entry = Entries.Single(e => Same(e.Folder, Path.Combine(Fixture, "App", "Lib")));
 
         Assert.That(entry.Form, Is.EqualTo(EntryForm.Metadata));
-        Assert.That(entry.Type, Is.EqualTo(TypeName.Parse(VsaArchitecture)));
+        Assert.That(entry.Type, Is.EqualTo(TypeName.Parse(VsaDefinition)));
         Assert.That(entry.Source, Does.EndWith("Lib.csproj"));
     }
 
@@ -209,12 +209,12 @@ public sealed class BlocksTests {
     public void The_VSA_pack_has_one_check_entry() {
         var vsa = Entries.Where(e => Same(e.Folder, Repo.Path("src", "packs", "Vsa"))).ToList();
 
-        Assert.That(vsa.Select(e => e.Key).Distinct(), Is.EqualTo(new[] { $"Definition: {VsaArchitecture}" }));
+        Assert.That(vsa.Select(e => e.Key).Distinct(), Is.EqualTo(new[] { $"Definition: {VsaDefinition}" }));
     }
 
     [TestCase("Lib.Missing, Umpire.Vsa", "Umpire.Vsa has no type Lib.Missing")]
-    [TestCase("Umpire.Kernels.Kernel, Umpire.Kernels", "does not inherit Umpire.Architecture.Architecture")]
-    [TestCase("Some.Architecture, Some.Missing", "the build output has no assembly Some.Missing")]
+    [TestCase("Umpire.Kernels.Kernel, Umpire.Kernels", "does not inherit Umpire.Architecture.Definition")]
+    [TestCase("Some.Definition, Some.Missing", "the build output has no assembly Some.Missing")]
     public void A_bad_architecture_name_gives_its_reason(string name, string reason) {
         using var reader = new BinReader(AppContext.BaseDirectory);
 
@@ -223,14 +223,14 @@ public sealed class BlocksTests {
 
     [Test]
     public void A_name_with_no_assembly_is_no_type_name() {
-        Assert.That(TypeName.Parse("Umpire.Vsa.Definition.VsaArchitecture"), Is.Null);
+        Assert.That(TypeName.Parse("Umpire.Vsa.Definition.VsaDefinition"), Is.Null);
     }
 
     [Test]
     public void A_good_architecture_name_gives_no_problem() {
         using var reader = new BinReader(AppContext.BaseDirectory);
 
-        Assert.That(reader.Problem(TypeName.Parse(VsaArchitecture)!), Is.Null);
+        Assert.That(reader.Problem(TypeName.Parse(VsaDefinition)!), Is.Null);
     }
 
     [Test]
@@ -436,7 +436,7 @@ public sealed class BlocksTests {
     public void An_architecture_with_no_empty_constructor_gives_its_reason() {
         using var reader = new BinReader(AppContext.BaseDirectory);
 
-        Assert.That(reader.Problem(new TypeName(typeof(NamedArchitecture).FullName!, "Engine.Tests")),
+        Assert.That(reader.Problem(new TypeName(typeof(NamedDefinition).FullName!, "Engine.Tests")),
             Does.Contain("has no public constructor with no parameters"));
     }
 
@@ -447,7 +447,7 @@ public sealed class BlocksTests {
         var result = BlockSearch.Find("C:/a", Path.GetFullPath("C:/a"), [Entry("C:/a", EntryForm.App), bad], NoBin);
 
         Assert.That(result.Value.Findings.Single().Code, Is.EqualTo("UMP030302"));
-        Assert.That(result.Value.Findings.Single().Message, Does.Contain("for example \"Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition\""));
+        Assert.That(result.Value.Findings.Single().Message, Does.Contain("for example \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition\""));
     }
 
     [Test]
@@ -473,13 +473,13 @@ public sealed class BlocksTests {
         try {
             foreach (var folder in new[] { "Tools", "bin", "obj", "artifacts", Path.Combine("Tools", "obj") }) {
                 Directory.CreateDirectory(Path.Combine(root, folder));
-                File.WriteAllText(Path.Combine(root, folder, EntryFiles.Name), $"umpire.architecture = \"{VsaArchitecture}\"");
+                File.WriteAllText(Path.Combine(root, folder, EntryFiles.Name), $"umpire.architecture = \"{VsaDefinition}\"");
             }
 
             var found = EntryFiles.Below(root);
 
             Assert.That(found.Select(f => f.Folder), Is.EqualTo(new[] { Path.Combine(Path.GetFullPath(root), "Tools") }));
-            Assert.That(found.Single().Type, Is.EqualTo(TypeName.Parse(VsaArchitecture)));
+            Assert.That(found.Single().Type, Is.EqualTo(TypeName.Parse(VsaDefinition)));
         } finally {
             TempFolder.Delete(root);
         }
@@ -501,7 +501,7 @@ public sealed class BlocksTests {
 
     [TestCase("")]
     [TestCase("umpire.UMP010101.max = 140")]
-    [TestCase("[Tools]\numpire.architecture = \"Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa\"")]
+    [TestCase("[Tools]\numpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"")]
     public void An_umpireconfig_file_with_no_top_level_architecture_key_is_no_entry(string text) {
         var root = TempFolder.Create();
         try {
@@ -520,7 +520,7 @@ public sealed class BlocksTests {
         var entry = EntryFiles.Read(Path.Combine(Fixture, "App", "Tools", EntryFiles.Name))!;
 
         Assert.That(entry.Form, Is.EqualTo(EntryForm.File));
-        Assert.That(entry.Type, Is.EqualTo(TypeName.Parse(VsaArchitecture)));
+        Assert.That(entry.Type, Is.EqualTo(TypeName.Parse(VsaDefinition)));
     }
 
     [Test]
@@ -567,7 +567,7 @@ public sealed class BlocksTests {
         var root = TempFolder.Create();
         try {
             var file = Path.Combine(root, EntryFiles.Name);
-            File.WriteAllText(file, $"umpire.architecture = \"{VsaArchitecture}\"");
+            File.WriteAllText(file, $"umpire.architecture = \"{VsaDefinition}\"");
 
             Assert.That(EntryFiles.Read(file.ToUpperInvariant()), Is.EqualTo(EntryFiles.Read(file.ToLowerInvariant())));
         } finally {
@@ -587,11 +587,11 @@ public sealed class BlocksTests {
     }
 
     static BlockEntry Pack(string folder, string architecture, string assembly = "A") =>
-        new(Path.GetFullPath(folder), EntryForm.Definition, TypeName.Parse(PackArchitecture),
-            Path.Combine(Path.GetFullPath(folder), "Definition", "MyArchitecture.cs"), Packed: new TypeName(architecture, assembly));
+        new(Path.GetFullPath(folder), EntryForm.Definition, TypeName.Parse(PackDefinition),
+            Path.Combine(Path.GetFullPath(folder), "Definition", "MyDefinition.cs"), Packed: new TypeName(architecture, assembly));
 
     static BlockEntry Entry(string folder, EntryForm form) =>
-        new(Path.GetFullPath(folder), form, form == EntryForm.App ? null : TypeName.Parse(VsaArchitecture),
+        new(Path.GetFullPath(folder), form, form == EntryForm.App ? null : TypeName.Parse(VsaDefinition),
             Path.Combine(Path.GetFullPath(folder), form.ToString()));
 
     static IReadOnlyList<EntryForm> EntriesIn(string folder) => [.. Entries.Where(e => Same(e.Folder, folder)).Select(e => e.Form).Distinct()];

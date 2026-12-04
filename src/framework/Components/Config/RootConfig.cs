@@ -53,7 +53,7 @@ public sealed class RootConfig {
     }
 
     public static string ReadText(string file) => File.ReadAllText(file);
-    public static string? ArchitectureOf(UmpireConfig config) =>
+    public static string? DefinitionNameOf(UmpireConfig config) =>
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;
 
     static bool IsSameOrUnder(string folder, string path) =>

@@ -10,10 +10,10 @@ public sealed class BinReader : IDisposable {
     public const string RootKey = "Umpire.Root";
     const string BlockBase = "Umpire.Architecture.Block`1";
     public const string DefinitionsName = "umpire-definitions";
-    const string PackArchitecture = "Umpire.Kernels.PackArchitecture";
-    const string KernelArchitectureBase = "Umpire.Kernels.Architecture`1";
+    const string PackDefinition = "Umpire.Kernels.PackDefinition";
+    const string KernelDefinitionBase = "Umpire.Kernels.Definition`1";
     const string UmpirePrefix = "Umpire";
-    const string ArchitectureBase = "Umpire.Architecture.Architecture";
+    const string DefinitionBase = "Umpire.Architecture.Definition";
     const string MetadataAttribute = "System.Reflection.AssemblyMetadataAttribute";
 
     readonly string bin;
@@ -94,8 +94,8 @@ public sealed class BinReader : IDisposable {
         if (type is null) {
             return $"{name.Assembly} has no type {name.FullName}";
         }
-        if (Base(type, ArchitectureBase) is null) {
-            return $"{name.FullName} does not inherit {ArchitectureBase}";
+        if (Base(type, DefinitionBase) is null) {
+            return $"{name.FullName} does not inherit {DefinitionBase}";
         }
         if (type.IsAbstract) {
             return $"{name.FullName} is abstract";
@@ -142,17 +142,17 @@ public sealed class BinReader : IDisposable {
     }
 
     static ReadDefinition? DefinitionOf(Type type, Dictionary<string, Source> sources) {
-        if (Base(type, ArchitectureBase) is null) {
+        if (Base(type, DefinitionBase) is null) {
             return null;
         }
         var file = sources.TryGetValue(type.FullName!, out var source) ? Path.GetFullPath(source.File) : null;
         var folder = file is null ? null : DefinitionType.BlockFolder(file);
-        var kernelBase = Base(type, KernelArchitectureBase);
+        var kernelBase = Base(type, KernelDefinitionBase);
         var kernel = kernelBase is null ? null : Name(kernelBase.GetGenericArguments()[0]);
         var entry = kernelBase is null || folder is null
             ? null
             : new BlockEntry(
-                folder, EntryForm.Definition, Name(kernelBase) with { FullName = PackArchitecture }, file!, Packed: Name(type)) { HasProject = HasProject(folder) };
+                folder, EntryForm.Definition, Name(kernelBase) with { FullName = PackDefinition }, file!, Packed: Name(type)) { HasProject = HasProject(folder) };
         var blockFolder = folder is null ? null : DiskPath.Of(folder);
         return new ReadDefinition(new DefinitionType(Name(type), blockFolder, kernel, BaseNames(type)) { Source = file }, entry);
     }

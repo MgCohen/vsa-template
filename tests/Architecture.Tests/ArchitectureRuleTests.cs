@@ -77,6 +77,6 @@ public sealed class ArchitectureRuleTests {
         .Where(f => f.IsLiteral).Select(f => (string)f.GetValue(null)!).Order(StringComparer.Ordinal)];
 
     static IReadOnlyList<Finding> Bad(params string[] lines) =>
-        FixtureApps.Load(new BadArchitecture(), AppContext.BaseDirectory, FixtureApps.Block("BadApp"),
+        FixtureApps.Load(new BadDefinition(), AppContext.BaseDirectory, FixtureApps.Block("BadApp"),
             config: UmpireConfig.Parse(string.Join("\n", lines)).Values()).Findings();
 }

@@ -84,7 +84,7 @@ public sealed class StateFiles {
         return null;
     }
 
-    public SavedArchitecture? Architecture(string fullTypeName) =>
+    public SavedArchitecture? Definition(string fullTypeName) =>
         Architectures.FirstOrDefault(a => a.Name == fullTypeName);
 
     // The clean step: deletes each snapshot file whose project file does not exist. It returns the deleted files.

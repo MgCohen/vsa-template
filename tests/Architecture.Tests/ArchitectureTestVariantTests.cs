@@ -7,7 +7,7 @@ using PackVariant.Packs.Ecs.Definition;
 using Umpire.Architecture;
 using testing::Umpire.Architecture;
 
-public sealed class ArchitectureTestVariantTests : ArchitectureTest<EcsArchitecture> {
+public sealed class ArchitectureTestVariantTests : ArchitectureTest<EcsDefinition> {
     [Test]
     public void A_system_binds_to_the_systems_of_its_module() {
         var place = At<DamageSystem>("App/EcsFeatures/Combat/Systems");

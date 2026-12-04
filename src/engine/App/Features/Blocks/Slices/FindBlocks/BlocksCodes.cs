@@ -4,7 +4,7 @@ using Operations.Domain.Shared;
 
 public static class BlocksCodes {
     public static readonly string TwoEntries = OperationCode.Of<FindBlocksCommand>(1);
-    public static readonly string BadArchitecture = OperationCode.Of<FindBlocksCommand>(2);
+    public static readonly string BadDefinition = OperationCode.Of<FindBlocksCommand>(2);
     public static readonly string NoBlock = OperationCode.Of<FindBlocksCommand>(3);
     public static readonly string CodeWins = OperationCode.Of<FindBlocksCommand>(4);
     public static readonly string NoUmpirePackage = OperationCode.Of<FindBlocksCommand>(5);

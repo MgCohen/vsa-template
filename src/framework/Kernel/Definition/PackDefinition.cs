@@ -4,16 +4,16 @@ using Umpire.Architecture;
 using DefinitionRoot = Umpire.Architecture.Blocks.Definition;
 using KernelBlock = Umpire.Architecture.Blocks.Kernel;
 
-public sealed class PackArchitecture : Architecture {
-    readonly Architecture? packed;
+public sealed class PackDefinition : Definition {
+    readonly Definition? packed;
 
-    internal override Architecture? Packed => packed;
+    internal override Definition? Packed => packed;
 
-    public PackArchitecture() { }
+    public PackDefinition() { }
 
-    public PackArchitecture(Architecture packed) => this.packed = packed;
+    public PackDefinition(Definition packed) => this.packed = packed;
 
-    protected override void Configure(ArchitectureConfig config) {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.UseSameConcept = true;
     }
 
@@ -29,7 +29,7 @@ public sealed class PackArchitecture : Architecture {
     }
 
     protected override void Rules(RuleBook rules) {
-        rules.For<DefinitionRoot>().HasTypes<Architecture>().AtLeast(1);
+        rules.For<DefinitionRoot>().HasTypes<Definition>().AtLeast(1);
         rules.For<DefinitionRoot>().Uses<KernelBlock>();
         rules.For<PackParts.Tests>().Uses<DefinitionRoot>().And<KernelBlock>();
         if (packed is not null) {

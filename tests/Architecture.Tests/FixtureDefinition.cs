@@ -3,6 +3,7 @@ namespace EngineCore.Tests;
 using Kit;
 using Umpire.Architecture;
 using Umpire.Architecture.Blocks;
+using Definition = Umpire.Architecture.Definition;
 
 public record KitLayer : External {
     public override string Folder => "Kit";
@@ -50,8 +51,8 @@ public record Handlers : Concept {
     }
 }
 
-public abstract class FixtureArchitecture : Architecture {
-    protected override void Configure(ArchitectureConfig config) {
+public abstract class FixtureDefinition : Definition {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.DefaultPermission = Permission.Deny;
         config.Defaults.Boundary = Boundary.Closed;
     }
@@ -80,6 +81,6 @@ public abstract class FixtureArchitecture : Architecture {
     }
 }
 
-public sealed class GoodArchitecture : FixtureArchitecture;
+public sealed class GoodDefinition : FixtureDefinition;
 
-public sealed class BadArchitecture : FixtureArchitecture;
+public sealed class BadDefinition : FixtureDefinition;

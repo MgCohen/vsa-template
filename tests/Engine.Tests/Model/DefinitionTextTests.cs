@@ -13,7 +13,7 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void The_data_of_each_form_is_the_same_text_after_a_read() {
-        var text = ArchitectureFile.Of(new EveryFormArchitecture()).Write();
+        var text = ArchitectureFile.Of(new EveryFormDefinition()).Write();
 
         Assert.That(DefinitionData.Read(text).Write(), Is.EqualTo(text));
     }
@@ -27,7 +27,7 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void A_tag_with_no_data_is_a_word_and_a_tag_with_data_is_an_object() {
-        var text = ArchitectureFile.Of(new EveryFormArchitecture()).Write();
+        var text = ArchitectureFile.Of(new EveryFormDefinition()).Write();
 
         Assert.That(text, Does.Contain("\"sameConcept\"").And.Contain("\"closed\"")
             .And.Contain("{\"type\":\"under\",\"concept\":").And.Contain("{\"type\":\"atLeast\",\"value\":1}"));

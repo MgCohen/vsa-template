@@ -1,14 +1,14 @@
 namespace Umpire.Architecture;
 
-public sealed class ResolvedArchitecture {
+public sealed class ResolvedDefinition {
     readonly IReadOnlyList<Part> externalParts;
     readonly IReadOnlyDictionary<Part, PartOptions> partOptions;
     readonly IReadOnlyList<TraitStatement> traits;
     readonly IReadOnlyList<PlaceStatement> places;
 
-    public ResolvedArchitecture(Architecture architecture) {
+    public ResolvedDefinition(Definition architecture) {
         var compiled = new Compiler(architecture);
-        Architecture = architecture;
+        Definition = architecture;
         Compiled = compiled;
         Config = compiled.Config;
         Options = compiled.Options;
@@ -21,8 +21,8 @@ public sealed class ResolvedArchitecture {
         externalParts = [.. Parts.Where(p => p.IsExternal)];
     }
 
-    public Architecture Architecture { get; }
-    public ArchitectureConfig Config { get; }
+    public Definition Definition { get; }
+    public DefinitionConfig Config { get; }
     public PartOptions Options { get; }
     public Part Root { get; }
     public IReadOnlyList<Part> Parts { get; }

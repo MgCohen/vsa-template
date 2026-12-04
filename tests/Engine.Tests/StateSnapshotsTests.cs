@@ -54,7 +54,7 @@ public sealed class StateSnapshotsTests {
         File.WriteAllText(Path.Combine(block, ".umpireconfig"), "");
         File.WriteAllText(Path.Combine(block, "Game.csproj"), "<Project />");
         Directory.CreateDirectory(Path.Combine(block, "Definition"));
-        File.WriteAllText(Path.Combine(block, "Definition", "GameArchitecture.cs"), "class GameArchitecture;");
+        File.WriteAllText(Path.Combine(block, "Definition", "GameDefinition.cs"), "class GameDefinition;");
         File.WriteAllText(Path.Combine(block, "Definition", "Game.Definition.asmdef"), "{}");
         return block;
     }

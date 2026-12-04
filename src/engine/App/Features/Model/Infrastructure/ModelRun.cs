@@ -143,9 +143,9 @@ public sealed class ModelRun {
     // The selection order (decision 5): (a) the Definition/ folder of the block, (b) the kernel chain of the app class matched to
     // the kernel field of the architecture files (on the first build, before the files exist, the architecture of the same
     // kernel in the referenced assemblies), (c) umpire.architecture.
-    static string? ArchitectureOf(SnapshotTarget place, IModelFacts facts) {
+    static string? DefinitionNameOf(SnapshotTarget place, IModelFacts facts) {
         var state = StateFiles.At(place.StateFolder, RootOf(place));
-        return place.ArchitectureOf(state.ByDefinitionFolder(place.BlockFolder), state.ByKernel(facts.Kernels) ?? facts.KernelArchitecture);
+        return place.DefinitionNameOf(state.ByDefinitionFolder(place.BlockFolder), state.ByKernel(facts.Kernels) ?? facts.KernelDefinition);
     }
 
     static string RootOf(SnapshotTarget place) => RootConfig.Find(place.BlockFolder)?.Folder ?? place.BlockFolder;
@@ -166,7 +166,7 @@ public sealed class ModelRun {
             return null;
         }
         var facts = read.Value;
-        if (ArchitectureOf(target, facts) is not { } name || state.Architecture(name) is null) {
+        if (DefinitionNameOf(target, facts) is not { } name || state.Definition(name) is null) {
             return null;
         }
         var app = StateModel.Load(state, new StateInput(block) {

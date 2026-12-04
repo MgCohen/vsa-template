@@ -3,21 +3,21 @@ namespace Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
 public sealed class DefinitionExport {
-    const string KernelArchitecture = "Umpire.Kernels.Architecture`1";
+    const string KernelDefinition = "Umpire.Kernels.Definition`1";
 
-    readonly Api.ResolvedArchitecture resolved;
+    readonly Api.ResolvedDefinition resolved;
     readonly Dictionary<Type, int> types = [];
     readonly Dictionary<Api.Part, string> paths = [];
 
-    DefinitionExport(Api.ResolvedArchitecture resolved) {
+    DefinitionExport(Api.ResolvedDefinition resolved) {
         this.resolved = resolved;
     }
 
-    public static DefinitionData Of(Api.ResolvedArchitecture resolved) => new DefinitionExport(resolved).Make();
+    public static DefinitionData Of(Api.ResolvedDefinition resolved) => new DefinitionExport(resolved).Make();
 
     public static Type? KernelOf(Type type) {
         for (var current = type; current is not null; current = current.BaseType) {
-            if (current.IsGenericType && current.GetGenericTypeDefinition().FullName == KernelArchitecture) {
+            if (current.IsGenericType && current.GetGenericTypeDefinition().FullName == KernelDefinition) {
                 return current.GetGenericArguments()[0];
             }
         }
@@ -34,7 +34,7 @@ public sealed class DefinitionExport {
     DefinitionData Make() {
         var compiled = resolved.Compiled;
         var parts = resolved.Root.Walk().Skip(1).ToList();
-        var kernel = KernelOf(resolved.Architecture.GetType());
+        var kernel = KernelOf(resolved.Definition.GetType());
         Collect(parts, kernel);
         var rows = parts.Select(Row).ToList();
         var rules = compiled.Book.Rules.Select(Use)
@@ -42,7 +42,7 @@ public sealed class DefinitionExport {
             .Concat(compiled.Book.Traits.Select(Trait));
         return new DefinitionData(
             DefinitionData.CurrentVersion,
-            types[resolved.Architecture.GetType()],
+            types[resolved.Definition.GetType()],
             kernel is null ? null : types[kernel],
             ModifierOptions.Of(resolved.Config.Defaults),
             [.. types.Keys.OrderBy(t => types[t]).Select(TypeRow)],
@@ -53,7 +53,7 @@ public sealed class DefinitionExport {
 
     void Collect(IReadOnlyList<Api.Part> parts, Type? kernel) {
         var book = resolved.Compiled.Book;
-        var all = new HashSet<Type> { resolved.Architecture.GetType() };
+        var all = new HashSet<Type> { resolved.Definition.GetType() };
         if (kernel is not null) {
             all.Add(kernel);
         }

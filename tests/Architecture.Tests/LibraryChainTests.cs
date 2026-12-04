@@ -18,38 +18,38 @@ public sealed class LibraryChainTests {
 
     [Test]
     public void A_module_count_of_a_feature_is_checked_with_the_library_facts_in_State() {
-        using var state = Block(new VsaArchitecture(), "App/Features/Notes/Domain/Note.cs");
+        using var state = Block(new VsaDefinition(), "App/Features/Notes/Domain/Note.cs");
         foreach (var library in libraries.Value) {
             state.Save(library with { Block = "libraries/" + library.Project });
         }
 
-        Assert.That(ModuleCounts(state, new VsaArchitecture(), []), Has.Some.Contains("Notes"));
+        Assert.That(ModuleCounts(state, new VsaDefinition(), []), Has.Some.Contains("Notes"));
     }
 
     [Test]
     public void A_module_count_of_a_feature_is_checked_with_the_library_facts_of_the_package() {
-        using var state = Block(new VsaArchitecture(), "App/Features/Notes/Domain/Note.cs");
+        using var state = Block(new VsaDefinition(), "App/Features/Notes/Domain/Note.cs");
         var shipped = libraries.Value.Select(library => Model.SnapshotText.Read(library.Write())).ToList();
 
-        Assert.That(ModuleCounts(state, new VsaArchitecture(), shipped), Has.Some.Contains("Notes"));
+        Assert.That(ModuleCounts(state, new VsaDefinition(), shipped), Has.Some.Contains("Notes"));
     }
 
     [Test]
     public void A_module_count_of_a_pack_variant_is_checked_with_the_library_facts() {
-        using var state = Block(new EcsArchitecture(), "App/EcsFeatures/Combat/Components/Health.cs");
+        using var state = Block(new EcsDefinition(), "App/EcsFeatures/Combat/Components/Health.cs");
         var shipped = libraries.Value.Select(library => Model.SnapshotText.Read(library.Write())).ToList();
 
-        Assert.That(ModuleCounts(state, new EcsArchitecture(), shipped), Has.Some.Contains("Combat"));
+        Assert.That(ModuleCounts(state, new EcsDefinition(), shipped), Has.Some.Contains("Combat"));
     }
 
     [Test]
     public void A_module_count_of_a_feature_is_not_checked_with_no_facts_of_its_concept() {
-        using var state = Block(new VsaArchitecture(), "App/Features/Notes/Domain/Note.cs");
+        using var state = Block(new VsaDefinition(), "App/Features/Notes/Domain/Note.cs");
 
-        Assert.That(ModuleCounts(state, new VsaArchitecture(), []), Is.Empty);
+        Assert.That(ModuleCounts(state, new VsaDefinition(), []), Is.Empty);
     }
 
-    static StateBlock Block(Architecture definition, string path) {
+    static StateBlock Block(Definition definition, string path) {
         var state = new StateBlock();
         ArchitectureFile.Write(definition, state.Layout.Folder);
         var name = new Model.TypeName("App." + Path.GetFileNameWithoutExtension(path), Project);
@@ -60,7 +60,7 @@ public sealed class LibraryChainTests {
         return state;
     }
 
-    static IReadOnlyList<string> ModuleCounts(StateBlock state, Architecture definition, IReadOnlyList<Model.Snapshot> shipped) {
+    static IReadOnlyList<string> ModuleCounts(StateBlock state, Definition definition, IReadOnlyList<Model.Snapshot> shipped) {
         var input = new Model.StateInput(state.Block) { Mode = Model.CheckMode.Error, Projects = [Project], Libraries = shipped };
         var app = state.Load(definition.GetType().FullName!, input);
         var report = new Model.Report();

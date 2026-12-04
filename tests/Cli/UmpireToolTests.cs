@@ -128,14 +128,14 @@ public sealed class UmpireToolTests {
             </Project>
 
             """);
-        File.WriteAllText(Path.Combine(definition, "ShopArchitecture.cs"), """
+        File.WriteAllText(Path.Combine(definition, "ShopDefinition.cs"), """
             namespace Shop.Host;
 
             using Umpire.Architecture;
             using Umpire.Architecture.Blocks;
             using Umpire.Vsa.Definition;
 
-            public sealed class ShopArchitecture : VsaArchitecture {
+            public sealed class ShopDefinition : VsaDefinition {
                 protected override void Rules(RuleBook rules) {
                     rules.For<Host>().Uses<Composition>().And<Kernel>();
                     rules.For<Views>().Uses<Presenters>();

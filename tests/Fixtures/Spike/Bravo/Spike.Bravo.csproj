@@ -6,6 +6,6 @@
     <UmpireDefinitionProject>true</UmpireDefinitionProject>
   </PropertyGroup>
   <ItemGroup>
-    <AssemblyMetadata Include="Umpire.Architecture" Value="Spike.Bravo.Definition.BravoArchitecture, Spike.Bravo" />
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Spike.Bravo.Definition.BravoDefinition, Spike.Bravo" />
   </ItemGroup>
 </Project>

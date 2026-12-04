@@ -5,14 +5,14 @@ using Facts.Infrastructure;
 using Umpire.Config;
 using Umpire.Utility;
 
-// The input of one check of a block from State/. Projects, InnerBlocks, Architecture and Libraries are optional: the build
+// The input of one check of a block from State/. Projects, InnerBlocks, Definition and Libraries are optional: the build
 // job gives them from its earlier operations, and a check with no compile (--model true) finds them in State/.
 public sealed record StateInput(string Block) {
     public CheckMode? Mode { get; init; }
     public IReadOnlyList<string>? Projects { get; init; }
     public IReadOnlyList<string>? InnerBlocks { get; init; }
     public IReadOnlyList<string>? IgnoredFolders { get; init; }
-    public string? Architecture { get; init; }
+    public string? Definition { get; init; }
     public IReadOnlyList<Snapshot> Libraries { get; init; } = [];
     public string? Target { get; init; }
     public CurrentProject? Current { get; init; }
@@ -35,7 +35,7 @@ public static class StateModel {
     // The architecture of a block: selection (a), the kernel of the app entry in the facts of its projects (selection (b)),
     // umpire.architecture of the block config, and the architecture that the job loaded (the first build, before the analyzer
     // can read the architecture file).
-    public static string? ArchitectureOf(StateFiles state, string block, IReadOnlyList<SavedSnapshot> own, string? loaded) =>
+    public static string? DefinitionNameOf(StateFiles state, string block, IReadOnlyList<SavedSnapshot> own, string? loaded) =>
         state.ByDefinitionFolder(block)
         ?? state.ByKernel(AppKernels.Of(own.Select(s => s.Snapshot)))
         ?? Configured(block)
@@ -51,11 +51,11 @@ public static class StateModel {
     public static AppModel Load(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
         var own = OwnOf(state, block, input.Projects);
-        var name = (input.Selected is { } selected && state.Architecture(selected) is not null ? selected : null)
-            ?? ArchitectureOf(state, block, own, input.Architecture)
+        var name = (input.Selected is { } selected && state.Definition(selected) is not null ? selected : null)
+            ?? DefinitionNameOf(state, block, own, input.Definition)
             ?? throw new InvalidOperationException(
                 $"no architecture of the block {block} is in {state.Layout.Architectures}. Build the block, or set {RootConfig.ArchitectureKey}");
-        var architecture = state.Architecture(name)
+        var architecture = state.Definition(name)
             ?? throw new InvalidOperationException($"{state.Layout.ArchitectureFile(name)} does not exist. Build the block again");
         var problems = new List<SnapshotProblem>(state.Problems);
         var current = input.Current?.Snapshot;
@@ -124,7 +124,7 @@ public static class StateModel {
 
     static string? Configured(string block) {
         try {
-            return RootConfig.ArchitectureOf(UmpireConfig.Find(block));
+            return RootConfig.DefinitionNameOf(UmpireConfig.Find(block));
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return null;
         }

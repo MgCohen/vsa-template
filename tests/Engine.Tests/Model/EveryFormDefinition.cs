@@ -3,9 +3,10 @@ namespace CheckModel.Tests;
 using Umpire.Architecture;
 using Umpire.Architecture.Blocks;
 using Umpire.Architecture.Traits;
+using Definition = Umpire.Architecture.Definition;
 
-public sealed class EveryFormArchitecture : Architecture {
-    protected override void Configure(ArchitectureConfig config) {
+public sealed class EveryFormDefinition : Definition {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.UseSameConcept = true;
         config.FolderAliases.Add(new FolderAlias("Assets", ""));
     }

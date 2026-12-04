@@ -17,12 +17,13 @@ using Umpire.Config;
 using Model = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 using FolderAlias = Umpire.Architecture.FolderAlias;
+using Definition = Umpire.Architecture.Definition;
 
 static class FixtureApps {
     public static readonly string Root = FixtureRoot();
 
-    static readonly Lazy<CheckedApp> GoodMap = new(() => Load(new GoodArchitecture(), AppContext.BaseDirectory, Block("GoodApp")));
-    static readonly Lazy<CheckedApp> BadMap = new(() => Load(new BadArchitecture(), AppContext.BaseDirectory, Block("BadApp")));
+    static readonly Lazy<CheckedApp> GoodMap = new(() => Load(new GoodDefinition(), AppContext.BaseDirectory, Block("GoodApp")));
+    static readonly Lazy<CheckedApp> BadMap = new(() => Load(new BadDefinition(), AppContext.BaseDirectory, Block("BadApp")));
 
     public static CheckedApp Good => GoodMap.Value;
 
@@ -31,9 +32,9 @@ static class FixtureApps {
     public static string Block(string app) => Path.Combine(Root, app);
 
     public static CheckedApp Load(
-        Architecture definition, string bin, string blockFolder, ReadOptions? options = null, IReadOnlyList<FolderAlias>? aliases = null,
+        Definition definition, string bin, string blockFolder, ReadOptions? options = null, IReadOnlyList<FolderAlias>? aliases = null,
         IEnumerable<KeyValuePair<string, string>>? config = null) {
-        var resolved = new ResolvedArchitecture(definition);
+        var resolved = new ResolvedDefinition(definition);
         var externals = resolved.Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
         using var reader = new BinReader(bin, options);
         var index = reader.Index();
