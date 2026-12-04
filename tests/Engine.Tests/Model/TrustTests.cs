@@ -67,7 +67,8 @@ public sealed class TrustTests {
         build.Write("Data/Helper.cs", "namespace Sample;\npublic class Helper;\n");
         build.Write("Data/User.cs", "namespace Sample;\npublic interface IUser;\npublic class User : IUser;\n");
         build.Analyze(build.Compile("Second", "Data/User.cs"));
-        build.Write("Data/User.cs", "namespace Sample;\npublic interface IUser;\npublic class User : IUser { }\n");
+        var user = build.Write("Data/User.cs", "namespace Sample;\npublic interface IUser;\npublic class User : IUser { }\n");
+        File.SetLastWriteTimeUtc(user, File.GetLastWriteTimeUtc(build.FactsFileOf("Second")).AddSeconds(2));
 
         var diagnostics = build.Analyze(build.Compile("First", "Data/Helper.cs"));
 
