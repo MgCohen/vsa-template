@@ -52,14 +52,15 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             return [];
         }
         var tree = blocks.Value.Blocks;
-        var stamp = await bus.Publish(new FindBlockStampCommand(tree.Current), ct);
+        var run = $"used={find.IsUsed}|skip={job.Skip}";
+        var stamp = await bus.Publish(new FindBlockStampCommand(tree.Current, blocks.Value.Bin, run), ct);
         if (stamp.IsSuccess && stamp.Value.Same) {
             return tree.Used;
         }
         var before = log.Findings.Count;
         await Check(job, find, blocks.Value, ct);
-        if (stamp.IsSuccess && log.OnlyInfoSince(before)) {
-            await bus.Publish(new WriteBlockStampCommand(tree.Current), ct);
+        if (stamp.IsSuccess && stamp.Value.Inputs is { } inputs && log.OnlyInfoSince(before)) {
+            await bus.Publish(new WriteBlockStampCommand(tree.Current, inputs), ct);
         }
         return tree.Used;
     }

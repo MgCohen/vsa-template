@@ -1,18 +1,36 @@
 namespace Umpire.CheckModel;
 
+using System.Text;
 using Umpire.Utility;
 
 public static class StampFiles {
     public const string Extension = ".stamp";
     const string RootName = "root";
     const string RootPath = ".";
+    const char Separator = '/';
+    const char NameSeparator = '.';
+    const char Replacement = '_';
+    const string HashSeparator = "-";
+    const int HashLength = 8;
+    const string NotInNames = "<>:\"|?*\\";
 
-    public static string PathOf(string root, string block) {
-        var relative = RelativePath.Of(root, block).Replace('\\', '/').TrimEnd('/');
-        return relative.Length == 0 ? RootPath : relative;
-    }
+    public static string PathOf(string root, string block) =>
+        RelativePath.Of(root, block).Replace('\\', Separator).TrimEnd(Separator);
 
-    public static string FileName(string path) => (path == RootPath ? RootName : path.Replace('/', '.')) + Extension;
+    public static string FileName(string path) => path == RootPath ? RootName + Extension
+        : IsPlain(path) ? Dotted(path) + Extension
+        : Dotted(path) + HashSeparator + ShortHash(path) + Extension;
+
+    static bool IsPlain(string path) =>
+        path != RootName && path.All(c => char.IsLetterOrDigit(c) || c == Separator || c == Replacement || c == '-' || c == ' ');
+
+    static string Dotted(string path) =>
+        new string(path.Select(c => c == Separator ? NameSeparator : IsNameChar(c) ? c : Replacement).ToArray());
+
+    static bool IsNameChar(char c) => !char.IsControl(c) && NotInNames.IndexOf(c) < 0;
+
+    static string ShortHash(string path) =>
+        PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(path)).Substring(0, HashLength).ToLowerInvariant();
 
     public static StampRecord? Read(string file) {
         try {

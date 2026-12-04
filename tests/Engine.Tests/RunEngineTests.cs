@@ -354,10 +354,11 @@ public sealed class RunEngineTests {
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(),
     ];
 
-    // The block stamp files of a block: State/Stamps/ of its root config, else artifacts/umpire-checks of the block.
     internal static string[] BlockStampFiles(string block) {
-        var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.BlockStamps(block);
-        return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + Umpire.CheckModel.StampFiles.Extension) : [];
+        var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.Stamps;
+        return folder is not null && Directory.Exists(folder)
+            ? Directory.GetFiles(folder, "*" + Umpire.CheckModel.StampFiles.Extension)
+            : [];
     }
 
     // Deletes only the stamp files, never a folder: the stamp folder can be State/Stamps/ or the block folder of an old layout.

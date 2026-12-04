@@ -53,11 +53,13 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F43 | No test of the shipped `libraries/` step | 4 | Recorded |
 | F44 | Run stamp and `UMP030201` | 5 | Removed, tests changed |
 | F45 | One stamp for each checked folder | 5 | Done, tests replaced |
-| F46 | Stamp inputs with no DLL content | 5 | Package change does not stop the skip |
+| F46 | Stamp inputs | 5 | Each input that the check reads |
 | F47 | Target of the stamp | 5 | Decided: check entry of the block |
-| F48 | Architecture file of the stamp | 5 | Same selection for read and write |
-| F49 | Stamp names of used blocks outside the root | 5 | `..` segments kept |
+| F48 | Architecture file of the stamp | 5 | Definition DLLs hashed, only the file read again |
+| F49 | Stamp names and the job root | 5 | Job root, names with no collision |
 | F50 | Stamp reads in the Model module | 5 | Two Model commands |
+| F52 | Cost of the stamp inputs | 5 | More checks again, by design |
+| F53 | Source files with no compile | 5 | Recorded |
 
 ## F1: facts top fields for T1
 
@@ -472,7 +474,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F45: one stamp for each checked folder
 
-- **Break:** the block stamp file is `State/Stamps/<path>.stamp`, with the folder path relative to the root config folder (`/` becomes `.`, the root folder is `root.stamp`). The file is one JSON object `{"path","value"}` that `StampFiles.Write` writes with `StateFile.Save`. `BlockHash.View`, `BlockHash`, `BlockDlls` and the old `BlockStamp` are removed. Before the compare, the Changes operation deletes each stamp whose folder does not exist (`StampFiles.Clean`).
+- **Break:** the block stamp file is `State/Stamps/<path>.stamp`, with the folder path relative to the job root (see F49). The file is one JSON object `{"path","value"}` that `StampFiles.Write` writes with `StateFile.Save`. `BlockHash.View`, `BlockHash`, `BlockDlls` and the old `BlockStamp` are removed. Before the compare, the Changes operation deletes each stamp whose folder does not exist (`StampFiles.Clean`).
 - **Cause:** items 1, 3 and 4 of the plan. The old file name was a hash of a view, so old files stayed in `State/Stamps/`.
 - **Disabled:** none. Old stamp files with a hash name have no `path` field. The read gives no stamp for them, and the clean step does not delete them. Delete them by hand.
 - **Removed tests:** `BlockStampTests.The_block_hash_reads_the_content_of_a_dll_and_not_its_bin`, `A_change_in_the_dll_of_the_definition_or_a_shared_dll_changes_the_block_hash`, `The_dlls_of_an_app_block_have_the_kernel_definition_and_its_references` (no DLL input).
@@ -480,14 +482,17 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Ignored tests:** none.
 - **Fix needs:** none.
 
-## F46: stamp inputs with no DLL content
+## F46: stamp inputs
 
-- **Break:** the value is the SHA-256 hash of the engine build, the text of the architecture file, the text of each snapshot file of the block (sorted by name), the text of the root and block `.umpireconfig` and the target. CRLF counts as LF. The DLL files, the mode, the outer `--block` and the other run options are not inputs. A change in a referenced package with no change to the facts does not stop the skip. A change of `--skip`, `--references`, `--ignored-folders` or `--project-checks` on the command line does not stop the skip either.
-- **Cause:** item 2 of the plan.
-- **Disabled:** none.
-- **Tests:** `ChangesTests.A_change_of_each_input_changes_the_value`, `Another_mode_does_not_stop_the_skip`, `The_inputs_have_the_definition_data_the_facts_and_the_config_of_the_block`, `A_change_in_the_umpireconfig_file_changes_the_inputs`.
+- **Rule:** the stamp hashes each input that the check of the block reads. A false skip (the findings change, and the hash does not) is a bug. A false check again is only a cost (F52).
+- **Inputs:** the engine (the entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine), the run (used block or not, `--skip`, references, source root, ignored folders, project checks), the check entry, the architecture file, all facts files in `State/Snapshots/` with no `root` value and the shipped `libraries/*.json`, the `.umpireconfig` files of the block and of the job folder, and the bin inputs: the content of the app DLLs of the block, of each bin DLL with a definition type or the check entry assembly, and of each DLL in `umpire-definitions/`, the Umpire versions of the project files and of `*.deps.json`, and the definition folders with source below the block. CRLF counts as LF. A file that cannot be read gives a new random value.
+- **Paths:** the facts hash has no `root` value, and each config name and path is relative to the job root, so a stamp in git matches in another clone, worktree or CI.
+- **No State folder:** no skip and no stamp write. The old fallback folder `artifacts/umpire-checks/` is removed. `SpikeRunTests` (a fixture with no `.umpireconfig`) now expects no stamp and no `UMP030202`.
+- **Race:** the write keeps the inputs that the compare read, and reads again only the architecture file. So a facts file that a parallel compile writes during the check gives a check again at the next run.
+- **Not inputs:** the mode and the outer `--block`.
+- **Tests:** `ChangesTests.A_change_of_each_input_changes_the_value`, `The_line_ends_of_a_file_do_not_change_the_hash`, `The_root_field_of_a_facts_file_does_not_change_the_hash_and_the_types_do`, `A_change_in_the_facts_of_another_block_changes_the_inputs`, `A_change_in_an_umpireconfig_file_of_the_job_changes_the_inputs_and_its_name_is_relative`, `A_change_in_a_definition_dll_a_definition_folder_or_the_umpire_version_changes_the_inputs`, `The_engine_build_has_each_umpire_dll_next_to_the_engine`, `With_no_state_folder_there_is_no_stamp_folder_and_no_root`, `Another_mode_does_not_stop_the_skip`. The race has no test in process. `DefinitionBuildTests.The_definition_of_a_nested_root_project_is_not_a_definition_of_the_outer_project` covers a new definition folder in a build.
 - **Ignored tests:** none.
-- **Fix needs:** a decision if the library facts of a package (`tools/net8.0/libraries/` or the DLL facts of an `External`) are an input.
+- **Fix needs:** none.
 
 ## F47: target of the stamp
 
@@ -500,24 +505,40 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F48: architecture file of the stamp
 
-- **Break:** before the check, the job does not know the architecture of an app block. Both the skip step and the write select the file with `StateModel.ArchitectureOf` (definition folder, kernel, `umpire.architecture`, else the definition type of the check entry). The write reads the inputs again after ExportModel, so the value has the file as the check read it.
-- **Cause:** item 3 of the plan.
-- **Disabled:** none. If the selection finds no file, the definition input is empty, and the next run compares the same empty input.
+- **Rule:** the architecture file is an output of the last check, so a change of the definition in another block does not reach it before the check. The stamp therefore also hashes the definition inputs: the facts of the definition projects (all facts files, F46) and the content of the definition DLLs that the job loads (the check entry assembly, each bin DLL with a definition type and `umpire-definitions/*.dll`).
+- **Selection:** the compare and the write select the file with `StateModel.ArchitectureOf` (definition folder, kernel, `umpire.architecture`, else the definition type of the check entry). The write reads only this file again after ExportModel, so the value has the file as the check wrote it.
+- **Disabled:** none. If the selection finds no file, the definition input is empty.
 - **Ignored tests:** none.
 - **Fix needs:** none.
 
-## F49: stamp names of used blocks outside the root
+## F49: stamp names and the job root
 
-- **Break:** a used block outside the root config folder keeps the `..` segments in its path. For example, the run of `src/engine` writes `../packs/Vsa` as `...packs.Vsa.stamp` in `src/engine/State/Stamps/`.
-- **Cause:** item 1 of the plan names the path relative to the root config folder.
-- **Disabled:** none.
+- **Rule:** all stamp paths use the job root: the folder of the root config of the job folder, else the folder above `State/`. A used block with its own root config gets its path from the job root too, so two blocks cannot both be `root.stamp`, and the clean step resolves each path against the job root.
+- **Names:** a path with only letters, digits, `_`, `-`, spaces and `/` gives a name with `.` for each `/`, for example `src.engine.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, the folder name `root`) also gets `-` and 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp`. A character that a file name cannot have becomes `_`. The compare uses the saved `path` and `value`.
+- **Tests:** `BlockStampTests.A_dot_in_a_folder_name_and_a_slash_give_two_stamp_names`, `A_path_outside_the_root_or_named_root_gives_a_plain_file_name_that_is_not_root_stamp`, `A_used_block_with_its_own_root_config_gets_the_path_from_the_root_of_the_job`.
 - **Ignored tests:** none.
-- **Fix needs:** a decision on the name of a folder outside the root.
+- **Fix needs:** none.
 
 ## F50: stamp reads in the Model module
 
-- **Break:** the stamp code of the Changes module cannot use the State files of the Model module (`UMP020101`). The Model module has the commands `ReadStampCommand` (`StampState`: the file, the path, the saved stamp and the input texts) and `SaveStampCommand`, with `StampScope` and `StampFiles` in `Model/Infrastructure/Files/`. `StampRecord`, `StampText` and `StampState` are in `Model/Domain/Shared/` with the namespace `Umpire.CheckModel`, because `JsonReader` reads only the records of that namespace.
+- **Break:** the stamp code of the Changes module cannot use the State files of the Model module (`UMP020101`). The Model module has the commands `ReadStampCommand` (`StampState`: the file, the path, the saved stamp and the input hashes) and `SaveStampCommand`, with `StampScope` and `StampFiles` in `Model/Infrastructure/Files/`. `StampRecord`, `StampInput` and `StampState` are in `Model/Domain/Shared/` with the namespace `Umpire.CheckModel`, because `JsonReader` reads only the records of that namespace.
 - **Cause:** the VSA rules of the engine definition.
 - **Disabled:** none.
 - **Ignored tests:** none.
 - **Fix needs:** none.
+
+## F52: cost of the stamp inputs
+
+- **Break:** the stamp hashes all facts files in `State/Snapshots/`, so each compile in the root that changes a facts file checks each block again at the next run. The DLL content and the used flag are inputs, so two bins with other DLLs of a block, or a root run and a used run of one block, do not share a stamp.
+- **Cause:** correctness before speed (F46). The check merges the facts of all blocks (`StateModel.Load`: own, other, library and rest facts).
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a list of the facts files that the load of a block reads. Then hash only these files.
+
+## F53: source files with no compile
+
+- **Break:** the stamp does not hash the source files and the project files of the block. The check compares them with the facts (old facts). A run of `jobs build` with no compile after a source change can skip a block.
+- **Cause:** the build hook always runs after the compile, and the compile writes new facts. Only a manual `jobs build` with no build has this case.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision if the stamp hashes the source file marks (cost) or if `jobs build` always checks old facts.

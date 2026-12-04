@@ -14,14 +14,14 @@ public sealed class SpikeRunTests {
     static readonly string[] blocks = [alpha, bravo, charlie];
 
     [Test]
-    public async Task One_run_at_Charlie_checks_each_spike_block_and_writes_one_stamp_for_each() {
+    public async Task One_run_at_Charlie_checks_each_spike_block_and_with_no_state_folder_writes_no_stamp() {
         DeleteStamps();
 
         var result = await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
 
         Assert.That(result.Lines, Has.None.Contains(": error ").And.None.Contains(": warning "),
             string.Join(Environment.NewLine, result.Lines));
-        Assert.That(blocks.Select(b => Stamps(b).Length), Is.EqualTo(new[] { 1, 1, 1 }));
+        Assert.That(blocks.Select(b => Stamps(b).Length), Is.EqualTo(new[] { 0, 0, 0 }));
     }
 
     [Test]
@@ -36,14 +36,13 @@ public sealed class SpikeRunTests {
     }
 
     [Test]
-    public async Task A_run_at_Alpha_after_the_run_at_Charlie_skips_Alpha_and_Bravo() {
+    public async Task A_run_at_Alpha_after_the_run_at_Charlie_with_no_state_folder_skips_no_block() {
         DeleteStamps();
         await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
 
         var lower = await RunEngineTests.Run(project: alpha, bin: Bin("Spike.Alpha"));
 
-        Assert.That(lower.Lines.Where(l => l.Contains("UMP030202")),
-            Has.One.Contains(alpha + " ").And.One.Contains(bravo + " "), string.Join(Environment.NewLine, lower.Lines));
+        Assert.That(lower.Lines, Has.None.Contains("UMP030202"), string.Join(Environment.NewLine, lower.Lines));
     }
 
     static string Bin(string project) => Path.Combine(spike, "artifacts", "bin", project, Configuration());

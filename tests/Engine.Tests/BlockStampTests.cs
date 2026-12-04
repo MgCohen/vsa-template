@@ -100,8 +100,50 @@ public sealed class BlockStampTests {
         }
     }
 
+    [Test]
+    public void A_dot_in_a_folder_name_and_a_slash_give_two_stamp_names() {
+        var dotted = StampFiles.FileName("src/Umpire.Vsa");
+        var nested = StampFiles.FileName("src/Umpire/Vsa");
+
+        Assert.That(nested, Is.EqualTo("src.Umpire.Vsa.stamp"));
+        Assert.That(dotted, Is.Not.EqualTo(nested));
+        Assert.That(dotted, Does.StartWith("src.Umpire.Vsa-").And.EndWith(".stamp"));
+    }
+
+    [TestCase("D:/Work/App")]
+    [TestCase("../packs/Vsa")]
+    [TestCase("root")]
+    public void A_path_outside_the_root_or_named_root_gives_a_plain_file_name_that_is_not_root_stamp(string path) {
+        var name = StampFiles.FileName(path);
+
+        Assert.That(name, Does.Not.Contain(":").And.Not.Contain("/").And.Not.Contain("\\"));
+        Assert.That(name, Is.Not.EqualTo("root.stamp"));
+        Assert.That(name, Does.EndWith(StampFiles.Extension));
+    }
+
+    [Test]
+    public void A_used_block_with_its_own_root_config_gets_the_path_from_the_root_of_the_job() {
+        var top = TempFolder.Create();
+        try {
+            var root = Directory.CreateDirectory(Path.Combine(top, "app")).FullName;
+            var used = Directory.CreateDirectory(Path.Combine(top, "packs", "Vsa")).FullName;
+            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
+            File.WriteAllText(Path.Combine(used, ".umpireconfig"), "");
+            var scope = Scope(root, used);
+            StampFiles.Write(scope.File, new StampRecord(scope.Path, "value"));
+
+            var removed = StampFiles.Clean(scope.Folder, scope.Root);
+
+            Assert.That(scope.Path, Is.EqualTo("../packs/Vsa"));
+            Assert.That(Path.GetFileName(scope.File), Is.Not.EqualTo("root.stamp"));
+            Assert.That(removed, Is.Empty);
+        } finally {
+            TempFolder.Delete(top);
+        }
+    }
+
     static StampScope Scope(string root, string block) =>
-        StampScope.Of(block, Path.Combine(root, "State"), Stamps(root, ""));
+        StampScope.Of(block, Path.Combine(root, "State"), Stamps(root, ""), root, []);
 
     static string Stamps(string root, string name) => Path.Combine(root, "State", "Stamps", name);
 

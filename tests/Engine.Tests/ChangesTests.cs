@@ -1,7 +1,11 @@
 using Changes.Domain.Shared;
+using Changes.Infrastructure;
+using Facts.Domain.Shared;
 using Operations.Domain.Shared;
+using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.CheckModel;
+using Umpire.Config;
 
 namespace Engine.Tests;
 
@@ -9,8 +13,8 @@ namespace Engine.Tests;
 public sealed class ChangesTests {
     static readonly string notes = Repo.Path("tests", "Fixtures", "Notes");
     static readonly StampInputs inputs = new(
-        "engine", "definition", [new StampText("A.snapshot.json", "facts")], [new StampText(".umpireconfig", "config")],
-        "App");
+        "engine", "run", "App", "definition", [new StampInput("A.snapshot.json", "facts")],
+        [new StampInput(".umpireconfig", "config")], [new StampInput("dll|A.dll", "dll")]);
 
     [SetUp]
     public void Delete() => RunEngineTests.DeleteBlockStamps(notes);
@@ -42,49 +46,131 @@ public sealed class ChangesTests {
         string[] values = [
             inputs.Value(),
             (inputs with { Engine = "other" }).Value(),
-            (inputs with { Definition = "other" }).Value(),
-            (inputs with { Facts = [new StampText("A.snapshot.json", "other")] }).Value(),
-            (inputs with { Configs = [new StampText(".umpireconfig", "other")] }).Value(),
+            (inputs with { Run = "other" }).Value(),
             (inputs with { Target = "Definition: Other" }).Value(),
+            (inputs with { Definition = "other" }).Value(),
+            (inputs with { Facts = [new StampInput("A.snapshot.json", "other")] }).Value(),
+            (inputs with { Configs = [new StampInput(".umpireconfig", "other")] }).Value(),
+            (inputs with { Bin = [new StampInput("dll|A.dll", "other")] }).Value(),
         ];
 
         Assert.That(values, Is.Unique);
     }
 
     [Test]
-    public void The_line_ends_of_a_file_do_not_change_the_value() =>
-        Assert.That(
-            (inputs with { Definition = "a\r\nb" }).Value(), Is.EqualTo((inputs with { Definition = "a\nb" }).Value()));
+    public void The_line_ends_of_a_file_do_not_change_the_hash() =>
+        Assert.That(StampScope.HashOf("a\r\nb"), Is.EqualTo(StampScope.HashOf("a\nb")));
+
+    [Test]
+    public void The_root_field_of_a_facts_file_does_not_change_the_hash_and_the_types_do() {
+        var one = StampScope.FactsHashOf("{\n  \"root\":\"C:\\\\one\\\\app\",\n  \"types\":[]\n}\n");
+        var other = StampScope.FactsHashOf("{\n  \"root\":\"/home/ci/app\",\n  \"types\":[]\n}\n");
+        var changed = StampScope.FactsHashOf("{\n  \"root\":\"/home/ci/app\",\n  \"types\":[1]\n}\n");
+
+        Assert.That(other, Is.EqualTo(one));
+        Assert.That(changed, Is.Not.EqualTo(one));
+    }
 
     [Test]
     public async Task The_inputs_have_the_definition_data_the_facts_and_the_config_of_the_block() {
         await RunEngineTests.Run(project: notes);
+        var read = Scope(notes, RootConfig.Find(notes)!.Folder).Read(null);
 
-        var state = Scope(notes).Read(null);
-
-        Assert.That(state.Definition, Does.Contain("\"version\""));
-        Assert.That(state.Facts.Select(f => f.Name), Has.Some.EqualTo("Notes.snapshot.json"));
-        Assert.That(state.Configs.Select(c => c.Name), Is.EqualTo(new[] { ".umpireconfig" }));
+        Assert.That(read.Definition, Has.Length.EqualTo(64));
+        Assert.That(read.Facts.Select(f => f.Name), Has.Some.EqualTo("Notes.snapshot.json"));
+        Assert.That(read.Configs.Select(c => c.Name), Is.EqualTo(new[] { ".umpireconfig" }));
     }
 
     [Test]
-    public void A_change_in_the_umpireconfig_file_changes_the_inputs() {
-        var block = TempFolder.Create();
+    public void A_change_in_the_facts_of_another_block_changes_the_inputs() {
+        var root = TempFolder.Create();
         try {
-            var config = Path.Combine(block, ".umpireconfig");
-            File.WriteAllText(config, "umpire.check.mode = \"Warn\"\n");
-            var before = Scope(block).Read(null).Configs;
+            var block = Directory.CreateDirectory(Path.Combine(root, "App")).FullName;
+            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
+            var snapshots = Directory.CreateDirectory(Path.Combine(root, "State", "Snapshots")).FullName;
+            var other = Path.Combine(snapshots, "Other.snapshot.json");
+            File.WriteAllText(other, "{\"block\":\"Other\",\"types\":[]}");
+            var before = Scope(block, root).Read(null).Facts;
 
-            File.WriteAllText(config, "umpire.check.mode = \"Error\"\n");
+            File.WriteAllText(other, "{\"block\":\"Other\",\"types\":[1]}");
 
-            Assert.That(Scope(block).Read(null).Configs.Single().Text, Is.Not.EqualTo(before.Single().Text));
+            Assert.That(Scope(block, root).Read(null).Facts, Is.Not.EqualTo(before));
         } finally {
-            TempFolder.Delete(block);
+            TempFolder.Delete(root);
         }
     }
 
-    static StampScope Scope(string block) {
-        var state = Umpire.Config.RootConfig.StateFolderOf(block, null);
-        return StampScope.Of(block, state, Path.Combine(state ?? block, "Stamps"));
+    [Test]
+    public void A_change_in_an_umpireconfig_file_of_the_job_changes_the_inputs_and_its_name_is_relative() {
+        var root = TempFolder.Create();
+        try {
+            var block = Directory.CreateDirectory(Path.Combine(root, "packs", "Vsa")).FullName;
+            var job = Directory.CreateDirectory(Path.Combine(root, "app")).FullName;
+            var config = Path.Combine(job, ".umpireconfig");
+            File.WriteAllText(config, "umpire.check.ignored_folders = \"A\"\n");
+            var before = Scope(block, job, config).Read(null).Configs;
+
+            File.WriteAllText(config, "umpire.check.ignored_folders = \"B\"\n");
+            var after = Scope(block, job, config).Read(null).Configs;
+
+            Assert.That(after, Is.Not.EqualTo(before));
+            Assert.That(after.Select(c => c.Name), Is.EqualTo(new[] { ".umpireconfig" }));
+        } finally {
+            TempFolder.Delete(root);
+        }
+    }
+
+    [Test]
+    public void A_change_in_a_definition_dll_a_definition_folder_or_the_umpire_version_changes_the_inputs() {
+        var root = TempFolder.Create();
+        try {
+            var bin = Directory.CreateDirectory(Path.Combine(root, "bin")).FullName;
+            var definitions = Directory.CreateDirectory(Path.Combine(bin, "umpire-definitions")).FullName;
+            var deps = Path.Combine(bin, "App.deps.json");
+            var block = new BlockEntry(root, EntryForm.App, null, root);
+            var index = new BinIndex(bin, [], []);
+            File.WriteAllText(Path.Combine(definitions, "Pack.Definition.dll"), "v1");
+            File.WriteAllText(deps, Deps("1.0.0"));
+            var first = Inputs();
+
+            File.WriteAllText(Path.Combine(definitions, "Pack.Definition.dll"), "v2");
+            var dll = Inputs();
+            File.WriteAllText(deps, Deps("2.0.0"));
+            var version = Inputs();
+            Directory.CreateDirectory(Path.Combine(root, "Tools", "Definition"));
+            File.WriteAllText(Path.Combine(root, "Tools", "Definition", "ToolsArchitecture.cs"), "class A;");
+            var folder = Inputs();
+
+            Assert.That(new[] { first, dll, version, folder }, Is.Unique);
+
+            string Inputs() =>
+                string.Join(";", StampBin.Of(block, index, root, []).Select(input => input.Name + "=" + input.Hash));
+        } finally {
+            TempFolder.Delete(root);
+        }
+    }
+
+    [Test]
+    public void The_engine_build_has_each_umpire_dll_next_to_the_engine() =>
+        Assert.That(
+            Changes.Infrastructure.EngineBuild.Id(),
+            Does.Contain("Umpire.Engine.dll=").And.Contain("Umpire.Kernels.Definition.dll=")
+                .And.Contain("Umpire.Architecture.dll="));
+
+    [Test]
+    public void With_no_state_folder_there_is_no_stamp_folder_and_no_root() {
+        var options = new RunOptions();
+
+        Assert.That(options.Stamps, Is.Null);
+        Assert.That(options.Root, Is.Null);
+        Assert.That(StampScope.NoState(notes).HasState, Is.False);
+    }
+
+    static string Deps(string version) =>
+        $"{{\"libraries\":{{\"Umpire/{version}\":{{\"type\":\"package\"}}}}}}";
+
+    static StampScope Scope(string block, string root, params string[] jobConfigs) {
+        var state = Path.Combine(root, "State");
+        return StampScope.Of(block, state, Path.Combine(state, "Stamps"), root, jobConfigs);
     }
 }
