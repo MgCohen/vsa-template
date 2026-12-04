@@ -4,8 +4,9 @@
        .umpireconfig additional file and the assembly name, so it needs no MSBuild property. These properties are optional
        extras: TargetFramework and TargetFrameworks give the suffix of the file name for a project with two or more target
        frameworks, and MSBuildProjectFullPath gives the field projectFile of the facts file. UmpireSaveFacts=true or false
-       selects if a compile writes the facts file. -->
+       selects if a compile writes the facts file. UmpireCheckMode gives the mode of the type check of the compile for one
+       build, and it wins over umpire.check.mode, as in the check after the build. -->
   <ItemGroup>
-    <CompilerVisibleProperty Include="TargetFramework;TargetFrameworks;MSBuildProjectFullPath;ProjectDir;DesignTimeBuild;UmpireSaveFacts" />
+    <CompilerVisibleProperty Include="TargetFramework;TargetFrameworks;MSBuildProjectFullPath;ProjectDir;DesignTimeBuild;UmpireSaveFacts;UmpireCheckMode" />
   </ItemGroup>
 </Project>

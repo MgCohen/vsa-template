@@ -10,12 +10,12 @@ The items below still need a fix. The full text of each item is in its section.
 
 | Area | Items |
 |---|---|
-| Facts | 8 |
-| Definition data | 8 |
+| Facts | 7 |
+| Definition data | 7 |
 | Architecture | 7 |
-| Stamps | 3 |
+| Stamps | 4 |
 | Rules and API | 8 |
-| Docs and tests | 4 |
+| Docs and tests | 5 |
 
 ### Facts
 
@@ -26,13 +26,11 @@ The items below still need a fix. The full text of each item is in its section.
 - F5: add tag details and a member name on `expose`.
 - F7: decide the place and the freshness rule of the library facts (T5).
 - F11: add a kind on `use` only if a rule needs it.
-- F32: decide if the facts records need a strict read.
 
 ### Definition data
 
 - F12: design the type place rules, then restore the export.
 - F15: decide one meaning for `Takes` and `TakenBy`.
-- F16: rewrite or ignore a definition file of an old shape.
 - F23: keep the match on the part, or give a selection a part path.
 - F24: use one statement list in the rule book, if the code order is necessary.
 - F25: decide if a definition from a package needs a mark.
@@ -73,7 +71,6 @@ The items below still need a fix. The full text of each item is in its section.
 - F39: rewrite the parity compile with a `.umpireconfig` in each fixture copy.
 - F43: test the shipped `libraries/` step.
 - F60: delete the old state folders by hand in each consumer.
-- F65: add a build test for `-p:UmpireSaveFacts=false` in a consumer build.
 - F67: vsa-unity follows the migration list (hand-over).
 
 ## Overview
@@ -95,7 +92,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F13 | Text of a match finding | 2 | Text changed, 1 test changed |
 | F14 | Settings part of a module | 2 | Rule added, baseline changed |
 | F15 | Two kinds of TakenBy | 2 | Kept, not decided in PR 4 |
-| F16 | Old definition files in State | 2 | Delete the files |
+| F16 | Old definition files in State | 2 | Fixed by F26 |
 | F17 | Rules of a base concept | 2 | Text names the base concept |
 | F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
 | F19 | Gaps of TakenBy and InSame | 2 | Recorded, not fixed in PR 4 |
@@ -111,7 +108,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F29 | Group key of a match | 3 | Recorded, short names differ |
 | F30 | Concept options from the first part | 3 | Recorded |
 | F31 | Scope filters in the file | 3 | Recorded |
-| F32 | Missing nullable fields | 3 | Accepted in all records |
+| F32 | Missing nullable fields | 3 | Decided: no null in a file |
 | F33 | Hashes of the definition files | 3 | Hash not used |
 | F34 | T1 hand-over done: block.json, BlockSettings and the old layout removed | 4 | Done, tests moved to State/ |
 | F35 | Two base types of one type in the facts | 4 | Local entry wins, old-facts finding |
@@ -137,7 +134,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F62 | Names that stay for the package work | 6 | Kept |
 | F63 | Name clashes of the renames | 6 | Aliases and other names |
 | F64 | Field `id` of a part row | 6 | Decided: version 4 |
-| F65 | Switch `UmpireSaveFacts` for a consumer | 6 | Fixed, no build test |
+| F65 | Switch `UmpireSaveFacts` for a consumer | 6 | Fixed, build test |
 | F66 | Cost of the inner config walk | 6 | Recorded, cost only |
 | F67 | Hand-over to vsa-unity: old state names | 6 | Hand-over |
 
@@ -286,8 +283,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** the build stops with `UMP030801`: an old `State/Definitions/*.definition.json` has the field `bodyFolder`, but `PartDefinition` does not have it.
 - **Cause:** `PartDefinition` has no `BodyFolder` and has the field `TakenBy`. The check reads all definition files of the state folder before the build writes them again. The format number of the definition (2) stays.
-- **Disabled:** none. Delete the `State/Definitions` folders of a local clone one time.
-- **Fix needs:** the reader rewrites or ignores an definition file of an old shape, or the format number changes with each shape change.
+- **Fixed:** the reader does not read a definition file of another version (F26), and the version changes with each shape change (F64). The next build writes the file again.
+- **Fix needs:** none.
 
 ## F17: rules of a base concept
 
@@ -423,9 +420,9 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** `RecordField` accepts a missing field for each record parameter with a nullable value type. This applies to all records that `JsonReader` reads, also the records of the facts files. A facts file with a missing nullable field reads as null and gives no error.
 - **Cause:** version 3 leaves out `kernel`, `takenBy` and the group of a name pattern when they have no value.
-- **Disabled:** none.
+- **Decision:** a missing nullable field reads as null. Each writer leaves out a `null` (rule 3 of "Versions and stable write" in `docs/data-model.md`), so a missing nullable field is the normal form of a file. A reader fails on an unknown field and on a missing field that is not nullable.
 - **Ignored tests:** none.
-- **Fix needs:** a decision if the facts records need a strict read.
+- **Fix needs:** none.
 
 ## F33: hashes of the definition files
 
@@ -676,9 +673,9 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Break:** the analyzer reads `build_property.UmpireSaveFacts`, but `Umpire.Facts.targets` did not list `UmpireSaveFacts` in `CompilerVisibleProperty`. Thus `-p:UmpireSaveFacts=false` had no effect for a consumer. `UmpireSaveSnapshot` had the same gap before PR 6.
 - **Fix:** `Umpire.Facts.targets` adds `UmpireSaveFacts` to `CompilerVisibleProperty`. When the property is not set, the value is empty, and the analyzer uses the compiler process rule.
 - **Disabled:** none.
-- **Tests:** `AnalyzerTests` sets `build_property.UmpireSaveFacts` in the options of the analyzer. No test runs MSBuild with `-p:UmpireSaveFacts=false`.
+- **Tests:** `AnalyzerTests` sets `build_property.UmpireSaveFacts` in the options of the analyzer. `FactsBuildTests.A_build_with_UmpireSaveFacts_false_writes_no_facts_file` runs a consumer build with `-p:UmpireSaveFacts=false` and finds no facts file.
 - **Ignored tests:** none.
-- **Fix needs:** a build test that runs a consumer build with `-p:UmpireSaveFacts=false` and finds no new facts file.
+- **Fix needs:** none.
 
 ## F66: cost of the inner config walk
 
