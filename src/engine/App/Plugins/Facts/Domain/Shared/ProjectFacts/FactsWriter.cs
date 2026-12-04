@@ -19,11 +19,12 @@ sealed class FactsWriter {
     public static string Write(ProjectFacts facts) => JsonWriter.Write(new FactsWriter(facts).Document());
 
     FactsDocument Document() {
-        var byName = facts.Files.SelectMany(file => file.Types.Select(type => new Placed(file, type))).GroupBy(p => p.Type.Name);
+        var byName = facts.Files.SelectMany(file => file.Types.Where(type => !IsCompilerMade(type.Name)).Select(type => new Placed(file, type)))
+            .GroupBy(p => p.Type.Name);
         foreach (var type in byName) {
             Local(type.Key, [.. type]);
         }
-        foreach (var unplaced in facts.Unplaced.Select(u => new TypeName(u.Name, facts.Project)).Where(n => !local.Contains(n))) {
+        foreach (var unplaced in facts.Unplaced.Select(u => new TypeName(u.Name, facts.Project)).Where(n => !local.Contains(n) && !IsCompilerMade(n))) {
             local.Add(unplaced);
             named.Add(unplaced);
         }
@@ -110,6 +111,8 @@ sealed class FactsWriter {
         }
     }
 
+    static bool IsCompilerMade(TypeName name) => name.FullName.IndexOf(CompilerName, StringComparison.Ordinal) >= 0;
+
     static bool IsExposed(MemberFact member, TypeName owner) =>
         !member.IsImplicit && !member.Name.StartsWith(CompilerName, StringComparison.Ordinal)
         && member.Implements.All(i => i.Assembly == owner.Assembly);
@@ -130,6 +133,9 @@ sealed class FactsWriter {
     }
 
     void Add(TypeName from, string type, TypeName target, IReadOnlyList<TypeName> args, string? access = null, string? member = null) {
+        if (IsCompilerMade(from) || IsCompilerMade(target) || args.Any(IsCompilerMade)) {
+            return;
+        }
         named.Add(from);
         named.Add(target);
         foreach (var arg in args) {

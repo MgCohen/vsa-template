@@ -7,7 +7,7 @@ public static class AppKernels {
         var all = facts.ToList();
         var lookup = known is null ? all : [.. all, .. known];
         var types = lookup.SelectMany(s => s.Files.SelectMany(f => f.Types)).Concat(lookup.SelectMany(s => s.Externals ?? []))
-            .GroupBy(t => t.Name.FullName, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
+            .GroupBy(t => t.Name).ToDictionary(g => g.Key, g => g.First());
         var kernel = all.SelectMany(s => s.Files.SelectMany(f => f.Types))
             .Where(t => t.Content is { Kind: TypeKind.Class, IsAbstract: false })
             .SelectMany(t => t.Content.AllInterfaces)
@@ -15,7 +15,7 @@ public static class AppKernels {
         if (kernel is null) {
             return [];
         }
-        return types.TryGetValue(kernel.FullName, out var kernelType)
+        return types.TryGetValue(kernel, out var kernelType)
             ? [.. kernelType.Content.Bases.Where(b => !kernelType.Content.AllInterfaces.Any(i => i.Types[0] == b) && b.FullName != "System.Object").Select(b => b.FullName)]
             : [kernel.FullName];
     }

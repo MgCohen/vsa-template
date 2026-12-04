@@ -154,7 +154,7 @@ The items below still need a fix. The full text of each item is in its section.
   - A nested type argument is not in `args`. For `Api : Base<List<InternalDto>>`, the exposure check does not see `InternalDto` (false negative).
   - The type arguments of a deeper base go to the direct `base` relation. For `A : B` and `B : Deep<Hidden>`, the exposure check gives A a "base type" exposure of `Hidden` (false positive).
   - The position of an argument in `TypeShape.Types` can differ from the old position.
-- **Open:** a closed interface of a base type needs the type parameters of the base. For example, `SampleApp : App<SampleKernel>` gets `IAppEntry<SampleKernel>` from `App<TKernel> : IAppEntry<TKernel>`, and the kernel search (`AppKernels`, F8) reads that closed form. The facts have no type parameters, so the merged types cannot make it from direct interfaces. `implements` keeps all interfaces until the facts have the type parameters of a generic type and the type arguments of each base relation (a design item).
+- **Open:** a closed interface of a base type needs the type parameters of the base and the positions of the type arguments. For example, `SampleApp : App<SampleKernel>` gets `IAppEntry<SampleKernel>` from `App<TKernel> : IAppEntry<TKernel>`, and the kernel search (`AppKernels`, F8) reads that closed form. The facts have no type parameters, so the merged types cannot make it from direct interfaces. `implements` keeps all interfaces until the facts have the type parameters of a generic type and the position of each type argument of a relation (a design item).
 - **Fix needs:** type parameters in the facts, then only the direct interfaces in `implements`.
 
 ## F3: lines of findings
