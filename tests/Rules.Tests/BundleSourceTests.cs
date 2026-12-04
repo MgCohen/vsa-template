@@ -6,6 +6,8 @@ namespace Rules.Tests;
 [Category("Build")]
 [Parallelizable(ParallelScope.Self)]
 public sealed class BundleSourceTests {
+    const string BundleFactsProject = "src/packages/BundleFacts/BundleFacts.csproj";
+
     static readonly string[] RuntimeProjects = [
         "src/framework/Kernel/Markers/Umpire.Markers.csproj",
         "src/framework/Components/Config/Umpire.Config.csproj",
@@ -81,6 +83,39 @@ public sealed class BundleSourceTests {
 
         Assert.That(inMoreThanOne, Is.Empty);
     }
+
+    [Test]
+    public void The_bundle_facts_project_lists_the_runtime_projects_of_each_bundle() {
+        var result = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path(BundleFactsProject), "-getItem:_UmpireBundleProject",
+            "-nodeReuse:false").EnsureSuccess();
+        var json = JsonDocument.Parse(result.Output[result.Output.IndexOf('{')..]);
+        var listed = json.RootElement.GetProperty("Items").GetProperty("_UmpireBundleProject").EnumerateArray()
+            .Select(item => $"{item.GetProperty("Bundle").GetString()}|{Relative(item.GetProperty("FullPath").GetString()!)}");
+        var expected = Bundles().SelectMany(bundle => ((string[])bundle.Arguments[1]!)
+            .Select(project => $"{bundle.ArgDisplayNames![0]}|{project}"));
+
+        Assert.That(listed, Is.EquivalentTo(expected));
+    }
+
+    [Test]
+    public void The_bundle_facts_files_are_the_merge_of_the_facts_of_the_runtime_projects() {
+        var list = Directory.GetFiles(Repo.Path("artifacts", "obj", "BundleFacts"), "bundle-facts.list",
+                SearchOption.AllDirectories)
+            .OrderByDescending(File.GetLastWriteTimeUtc).First();
+        var folder = TempFolder.Create();
+        try {
+            var written = Umpire.CheckModel.Export.BundleFactsFiles.Write(list, folder);
+
+            foreach (var file in written) {
+                var committed = Repo.Path("src", "packages", "BundleFacts", Path.GetFileName(file));
+                Assert.That(File.ReadAllText(committed), Is.EqualTo(File.ReadAllText(file)), Path.GetFileName(file));
+            }
+        } finally {
+            TempFolder.Delete(folder);
+        }
+    }
+
+    static string Relative(string path) => Path.GetRelativePath(Repo.Root, path).Replace('\\', '/');
 
     static IEnumerable<string> SourceFiles(string project) {
         var result = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path(project), "-getItem:Compile", "-p:TargetFramework=net10.0",

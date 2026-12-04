@@ -66,6 +66,18 @@
       <_UmpireAddedReferencesRestored>true</_UmpireAddedReferencesRestored>
     </PropertyGroup>
   </Target>
+  <!-- The facts of each Umpire DLL (CR35): each Umpire package holds <Assembly>.facts.json next to its DLL in lib/<tfm>/.
+       The architecture check reads it next to the DLL in the output, so the build copies it from the package folder. -->
+  <Target Name="_UmpireCopyBundleFacts" AfterTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <_UmpireBundleFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename).facts.json')"
+                          Condition="$([System.String]::Copy('%(ReferencePath.NuGetPackageId)').StartsWith('Umpire'))" />
+      <_UmpireBundleFacts Remove="@(_UmpireBundleFacts)" Condition="!Exists('%(FullPath)')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_UmpireBundleFacts)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
   <!-- The architecture check reads the definitions from the folder umpire-definitions of the output, and a publish does not
        copy that folder. It gets each definition DLL, each DLL that only a definition uses, the facts file next to each of
        them (source mode), and the definitions of the referenced projects, with no PDB: the check reads no PDB of a definition DLL. The runtime gives the System, Microsoft.Extensions
@@ -89,6 +101,8 @@
       <_UmpireDefinitionName Include="@(_UmpireDefinitionCandidate->'%(Filename)%(Extension)')" Source="%(FullPath)"
                              Condition="!$([System.String]::Copy('%(Filename)').StartsWith('System.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.Extensions.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.AspNetCore.'))" />
       <_UmpirePackDefinitionCandidate Include="$(_UmpirePackDefinitionSources)" />
+      <_UmpirePackDefinitionCandidate Include="@(_UmpirePackDefinitionCandidate->'%(RootDir)%(Directory)%(Filename).facts.json')" />
+      <_UmpirePackDefinitionCandidate Remove="@(_UmpirePackDefinitionCandidate)" Condition="!Exists('%(FullPath)')" />
       <_UmpirePackDefinitionName Include="@(_UmpirePackDefinitionCandidate->'%(Filename)%(Extension)')" Source="%(FullPath)"
                                  Condition="!$([System.String]::Copy('%(Filename)').StartsWith('System.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.Extensions.')) and !$([System.String]::Copy('%(Filename)').StartsWith('Microsoft.AspNetCore.'))" />
       <_UmpirePackDefinitionName Remove="@(_UmpireDefinitionName)" />

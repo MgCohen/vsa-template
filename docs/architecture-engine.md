@@ -275,7 +275,7 @@ rules.For<Feature>().Uses<Domain.Shared>().InOther<Feature>();
 
 An `External` part is an opaque DLL with no body, for example `Microsoft.Extensions`. It binds the types of a DLL by its name, not by its folder. A type also matches by its namespace. The longest matching name wins. A rule that names an `External` gives it its part: `rules.For<Infrastructure>().Uses<ConfigLibraries>()`. The types of an external DLL are rule targets only: a rule can allow or deny them, and an `External` is never the subject of a rule.
 
-The Umpire DLLs are DLLs with structure. A type in a kernel body (the root `Core`, `MessagesComponent` and the kernel root `Kernel`) binds to that body by its source path in the library facts (see "Binding"). Each other Umpire type, for example a marker, `UmpireConfig` or `VsaDefinition`, binds to the External `UmpireLibraries` (`Assembly => "Umpire"`, in `VsaDefinition`). This applies only to a type with its source outside the block folder: a package DLL, or a library file in `tools/net8.0/libraries/`. A type with its source in the block binds by its folder, also if its assembly name starts with `Umpire`. The module classes, `Host`, the `App` root and the `Definition` root can use `UmpireLibraries`, so the app class can name the pack. Other parts cannot.
+The Umpire DLLs are DLLs with structure. A type in a kernel body (the root `Core`, `MessagesComponent` and the kernel root `Kernel`) binds to that body by its source path in the library facts (see "Binding"). Each other Umpire type, for example a marker, `UmpireConfig` or `VsaDefinition`, binds to the External `UmpireLibraries` (`Assembly => "Umpire"`, in `VsaDefinition`). This applies only to a type with its source outside the block folder: a package DLL with its facts file, or a DLL of a project reference. A type with its source in the block binds by its folder, also if its assembly name starts with `Umpire`. The module classes, `Host`, the `App` root and the `Definition` root can use `UmpireLibraries`, so the app class can name the pack. Other parts cannot.
 
 The engine binds a DLL type by its library source path only if an `External` names its assembly. Thus a placed block in a DLL whose name does not start with `Umpire` needs a rule that names an `External` for its assembly, and library facts with source paths next to the DLL. Only the `Umpire.*` projects of this repository and the package `Umpire.Engine` write such facts today, so another DLL binds as one block to its `External` part (decision Q1, F71). Without it, the types of that DLL have no part, and their uses are allowed. This gate stops a false part for a library with the same folder names, for example `../Shared/Messages/Contracts/`.
 
@@ -475,8 +475,7 @@ The check model reads the source file and the place of each type from the facts 
 | Order | Source | Facts |
 |---|---|---|
 | 1 | `<Assembly>.facts.json` next to the DLL in the bin of the job (`StateInput.Bin`). In source mode, the compile of each `Umpire.*` project under `src/` writes it next to its DLL, and MSBuild copies it with the DLL. The check also reads the facts files of the references of such a file | Library facts, source paths under `/_/` |
-| 2 | `libraries/<Assembly>.json` next to the engine DLL. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/` | Library facts, source paths under `/_/` |
-| 3 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
+| 2 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
 
 A type with no source path is not placed in a part.
 
@@ -612,7 +611,7 @@ The Changes operation runs for each block, after Blocks. It makes the SHA-256 ha
 | Run | Used block or not, `--skip`, the references (relative to the job root), the ignored folders, the project checks |
 | Target | The check entry of the block (`BlockEntry.Key`, for example `App` or `Definition: <type>`) |
 | Definition data | The hash of the definition file in `State/Definitions/` that the check uses (`StateModel.DefinitionNameOf`) |
-| Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name. Also each shipped library file (`libraries/*.json` next to the engine) |
+| Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name. |
 | Config | The root and the nearest `.umpireconfig` of the block, each `.umpireconfig` below the block (inner blocks), and the nearest and the root `.umpireconfig` of the job folder. The name is the path relative to the job root |
 | Bin | The content hash of the app DLLs of the block, of each bin DLL with a definition type or with the assembly of the check entry, and of each DLL in `<bin>/umpire-definitions/`. The Umpire package versions of the project files and of `*.deps.json` in the bin. The definition folders with source below the block and the own definition folder |
 

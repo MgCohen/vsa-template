@@ -35,7 +35,7 @@ A build writes the check state to `State/` at the root of the app (see "State fi
 
 The stages, the records, the versions and the write rules of `State/` are in [data-model.md](data-model.md).
 
-The check config (mode, severities, folder aliases, ignored folders, inner blocks, input files) is not a file. The check makes it from `.umpireconfig` and the project files at each run. The facts of an `External` DLL are its library facts: `<Assembly>.facts.json` next to the DLL, else `libraries/` of the engine. An app DLL with no facts file is not checked.
+The check config (mode, severities, folder aliases, ignored folders, inner blocks, input files) is not a file. The check makes it from `.umpireconfig` and the project files at each run. The facts of an `External` DLL are its library facts: `<Assembly>.facts.json` next to the DLL. An app DLL with no facts file is not checked.
 
 ### Definition data
 
@@ -143,7 +143,7 @@ An editor compile reads `State/` of the last build (`ModelRun.Load`):
 
 The analyzer finds `.umpireconfig` with a search up from the source folders of the compile. It needs no MSBuild property, so it works in Unity too. The MSBuild values `TargetFrameworks` and `MSBuildProjectFullPath` are optional extras: the first gives the TFM suffix, the second gives `projectFile`.
 
-The package build runs the compile job on the source of each shipped Umpire DLL (`UmpireLibraryPass` in `src/packages/Engine/Umpire.Engine.csproj`). With `UmpireLibrary`, the compile saves the library facts of the DLL, with the source paths under `/_/`. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/`.
+In source mode, the compile of each `Umpire.*` project saves its facts next to its DLL (`UmpireLibrary`), with the source paths under `/_/`. The project `src/packages/BundleFacts/` runs the job `jobs bundle` after these projects: it merges their facts into one `<Bundle>.facts.json` for each bundle DLL, in that folder, and the files are in git. Each bundle package ships its file next to its DLL (`lib/<tfm>/`), and the build of a consumer copies it into the bin (`_UmpireCopyBundleFacts`). No bundle compiles twice.
 
 | Code | Meaning |
 |---|---|
@@ -175,7 +175,7 @@ The model gets the type facts of a project from one of two sources. `tests/Engin
 | Source | Made by | Used for |
 |---|---|---|
 | Compile facts | The analyzer entry, at the end of each compile | Each project of a build |
-| Library facts | `<Assembly>.facts.json` next to the DLL (`StateInput.Bin`), else `libraries/` of the engine | Each `External` DLL that is not a project of the block |
+| Library facts | `<Assembly>.facts.json` next to the DLL (`StateInput.Bin`) | Each `External` DLL that is not a project of the block |
 
 The findings of the model rules, the diagnostics of the analyzer and the severities are the same on the two sources. The texts are the same. These facts differ:
 

@@ -1,0 +1,18 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))" />
+  <!-- Each bundle packs the facts of its DLL (BundleFacts/<Assembly>.facts.json, CR35) next to the DLL, in lib/<tfm>/. -->
+  <PropertyGroup>
+    <_UmpireBundleFactsFile>$(MSBuildThisFileDirectory)BundleFacts/$(AssemblyName).facts.json</_UmpireBundleFactsFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsPackable)' != 'false' and Exists('$(_UmpireBundleFactsFile)')">
+    <None Include="$(_UmpireBundleFactsFile)" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
+  </ItemGroup>
+  <!-- The bundle output also holds the file next to the DLL, so each project that references the bundle (the engine of the
+       package Umpire.Engine) copies it with the DLL (AllowedReferenceRelatedFileExtensions). -->
+  <Target Name="_UmpireCopyBundleFactsToOutput" AfterTargets="CopyFilesToOutputDirectory"
+          Condition="'$(IsPackable)' != 'false' and Exists('$(_UmpireBundleFactsFile)')">
+    <Copy SourceFiles="$(_UmpireBundleFactsFile)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
+</Project>
