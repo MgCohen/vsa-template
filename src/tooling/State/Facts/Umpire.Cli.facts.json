@@ -27,12 +27,12 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"use","target":188},
-        {"type":"use","target":189},
-        {"type":"use","target":206},
-        {"type":"use","target":217},
-        {"type":"use","target":218},
-        {"type":"use","target":228}
+        {"type":"use","target":172},
+        {"type":"use","target":173},
+        {"type":"use","target":190},
+        {"type":"use","target":201},
+        {"type":"use","target":202},
+        {"type":"use","target":212}
       ]
     },
     {
@@ -115,7 +115,7 @@
       "name":"System.Enum",
       "assembly":"System.Runtime",
       "relations":[
-        {"type":"base","target":98}
+        {"type":"base","target":82}
       ]
     },
     {
@@ -302,86 +302,6 @@
       "assembly":"System.Text.RegularExpressions"
     },
     {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__PackageVersion_1",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__PackageVersion_1+RunnerFactory",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__PackageVersion_1+RunnerFactory+Runner",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__PascalCase_2",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__PascalCase_2+RunnerFactory",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__PascalCase_2+RunnerFactory+Runner",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__RootSdk_3",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__RootSdk_3+RunnerFactory",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__RootSdk_3+RunnerFactory+Runner",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__SourceReference_4",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__SourceReference_4+RunnerFactory",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__SourceReference_4+RunnerFactory+Runner",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__Switch_0",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__Switch_0+RunnerFactory",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__Switch_0+RunnerFactory+Runner",
-      "assembly":"Umpire.Cli"
-    },
-    {
-      "local":true,
-      "name":"System.Text.RegularExpressions.Generated.<RegexGenerator_g>FD05B087DE36F6143BEC70E34872B87090B1AAFB6E626FECB6168DB336DD7D05F__Utilities",
-      "assembly":"Umpire.Cli"
-    },
-    {
       "name":"System.Text.RegularExpressions.GeneratedRegexAttribute",
       "assembly":"System.Text.RegularExpressions",
       "relations":[
@@ -513,7 +433,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":227}
+        {"type":"base","target":211}
       ]
     },
     {
@@ -531,7 +451,7 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[115]},
+        {"type":"implements","target":32,"args":[99]},
         {"type":"expose","target":13,"access":"public","member":"CheckArguments(System.String,System.String)"},
         {"type":"expose","target":59,"access":"internal","member":"DefaultRollForward"},
         {"type":"expose","target":59,"access":"internal","member":"EngineFile"},
@@ -552,9 +472,9 @@
         {"type":"expose","target":59,"access":"public","member":"RollForward"},
         {"type":"expose","target":64,"access":"internal","member":"Parse(System.String,System.String)"},
         {"type":"expose","target":64,"access":"internal","member":"Value(System.Text.Json.JsonElement,System.String)"},
-        {"type":"expose","target":99,"access":"internal","member":"EnsureFound()"},
-        {"type":"expose","target":115,"access":"internal","member":"FromProperties(System.String,System.String)"},
-        {"type":"expose","target":115,"access":"public","member":"Of(System.String,System.String)"},
+        {"type":"expose","target":83,"access":"internal","member":"EnsureFound()"},
+        {"type":"expose","target":99,"access":"internal","member":"FromProperties(System.String,System.String)"},
+        {"type":"expose","target":99,"access":"public","member":"Of(System.String,System.String)"},
         {"type":"use","target":14},
         {"type":"use","target":24},
         {"type":"use","target":25},
@@ -566,10 +486,10 @@
         {"type":"use","target":45},
         {"type":"use","target":63},
         {"type":"use","target":65},
-        {"type":"use","target":197},
-        {"type":"use","target":200},
-        {"type":"use","target":204},
-        {"type":"use","target":205}
+        {"type":"use","target":181},
+        {"type":"use","target":184},
+        {"type":"use","target":188},
+        {"type":"use","target":189}
       ]
     },
     {
@@ -585,23 +505,23 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[117,118]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[117]},
+        {"type":"base","target":185,"args":[101,102]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[101]},
         {"type":"expose","target":59,"access":"internal","member":"configurations"},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":117,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":118,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":101,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":102,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"},
         {"type":"use","target":20},
         {"type":"use","target":43},
         {"type":"use","target":45},
         {"type":"use","target":57},
         {"type":"use","target":60},
-        {"type":"use","target":115},
-        {"type":"use","target":197},
-        {"type":"use","target":200},
-        {"type":"use","target":204}
+        {"type":"use","target":99},
+        {"type":"use","target":181},
+        {"type":"use","target":184},
+        {"type":"use","target":188}
       ]
     },
     {
@@ -619,22 +539,22 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[117]},
-        {"type":"implements","target":191,"args":[118]},
-        {"type":"implements","target":192,"args":[117,118]},
-        {"type":"implements","target":236,"args":[118]},
-        {"type":"implements","target":240,"args":[118]},
+        {"type":"implements","target":32,"args":[101]},
+        {"type":"implements","target":175,"args":[102]},
+        {"type":"implements","target":176,"args":[101,102]},
+        {"type":"implements","target":220,"args":[102]},
+        {"type":"implements","target":224,"args":[102]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Configuration"},
         {"type":"expose","target":59,"access":"public","member":"Mode"},
-        {"type":"expose","target":117,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":196,"access":"public","member":"ConfigurationOption"},
-        {"type":"expose","target":196,"access":"public","member":"ModeOption"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":101,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":180,"access":"public","member":"ConfigurationOption"},
+        {"type":"expose","target":180,"access":"public","member":"ModeOption"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":118},
-        {"type":"use","target":195}
+        {"type":"use","target":102},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -651,13 +571,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[118]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[102]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":118}
+        {"type":"use","target":102}
       ]
     },
     {
@@ -673,20 +593,20 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[121,122]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[121]},
+        {"type":"base","target":185,"args":[105,106]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[105]},
         {"type":"expose","target":6,"access":"internal","member":"Report(System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Checks.Slices.Test.TestHandler+TestRun>,System.Boolean)"},
         {"type":"expose","target":13,"access":"internal","member":"Report(System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Checks.Slices.Test.TestHandler+TestRun>,System.Boolean)"},
         {"type":"expose","target":13,"access":"internal","member":"TestProjects(System.String)"},
         {"type":"expose","target":43,"access":"internal","member":"Report(System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Checks.Slices.Test.TestHandler+TestRun>,System.Boolean)"},
         {"type":"expose","target":59,"access":"internal","member":"TestProjectEnd"},
         {"type":"expose","target":59,"access":"internal","member":"TestProjects(System.String)"},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":120,"access":"internal","member":"Report(System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Checks.Slices.Test.TestHandler+TestRun>,System.Boolean)"},
-        {"type":"expose","target":121,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":122,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":104,"access":"internal","member":"Report(System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Checks.Slices.Test.TestHandler+TestRun>,System.Boolean)"},
+        {"type":"expose","target":105,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":106,"access":"public","member":"Run(Umpire.Cli.Features.Checks.Slices.Test.TestRequest,System.Threading.CancellationToken)"},
         {"type":"use","target":10},
         {"type":"use","target":11},
         {"type":"use","target":16},
@@ -694,11 +614,11 @@
         {"type":"use","target":45},
         {"type":"use","target":57},
         {"type":"use","target":61},
-        {"type":"use","target":197},
-        {"type":"use","target":200},
-        {"type":"use","target":202},
-        {"type":"use","target":204},
-        {"type":"use","target":213}
+        {"type":"use","target":181},
+        {"type":"use","target":184},
+        {"type":"use","target":186},
+        {"type":"use","target":188},
+        {"type":"use","target":197}
       ]
     },
     {
@@ -716,12 +636,12 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[120]},
+        {"type":"implements","target":32,"args":[104]},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.String,System.Int32)"},
         {"type":"expose","target":43,"access":"public","member":"ExitCode"},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String,System.Int32)"},
         {"type":"expose","target":59,"access":"public","member":"Project"},
-        {"type":"use","target":120}
+        {"type":"use","target":104}
       ]
     },
     {
@@ -739,20 +659,20 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[121]},
-        {"type":"implements","target":191,"args":[122]},
-        {"type":"implements","target":192,"args":[121,122]},
-        {"type":"implements","target":236,"args":[122]},
-        {"type":"implements","target":240,"args":[122]},
+        {"type":"implements","target":32,"args":[105]},
+        {"type":"implements","target":175,"args":[106]},
+        {"type":"implements","target":176,"args":[105,106]},
+        {"type":"implements","target":220,"args":[106]},
+        {"type":"implements","target":224,"args":[106]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Configuration"},
-        {"type":"expose","target":121,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":196,"access":"public","member":"ConfigurationOption"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":105,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":180,"access":"public","member":"ConfigurationOption"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":122},
-        {"type":"use","target":195}
+        {"type":"use","target":106},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -769,13 +689,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[122]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[106]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":122}
+        {"type":"use","target":106}
       ]
     },
     {
@@ -794,20 +714,20 @@
         {"type":"base","target":47},
         {"type":"expose","target":43,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Domain.AddKind,System.String,System.String,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Domain.AddKind,System.String,System.String,System.String)"},
-        {"type":"expose","target":124,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Domain.AddKind,System.String,System.String,System.String)"},
+        {"type":"expose","target":108,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Domain.AddKind,System.String,System.String,System.String)"},
         {"type":"use","target":8},
         {"type":"use","target":13},
         {"type":"use","target":20},
         {"type":"use","target":27},
-        {"type":"use","target":125},
-        {"type":"use","target":126},
-        {"type":"use","target":127},
-        {"type":"use","target":128},
-        {"type":"use","target":148},
-        {"type":"use","target":197},
-        {"type":"use","target":199},
-        {"type":"use","target":200},
-        {"type":"use","target":215}
+        {"type":"use","target":109},
+        {"type":"use","target":110},
+        {"type":"use","target":111},
+        {"type":"use","target":112},
+        {"type":"use","target":132},
+        {"type":"use","target":181},
+        {"type":"use","target":183},
+        {"type":"use","target":184},
+        {"type":"use","target":199}
       ]
     },
     {
@@ -825,7 +745,7 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[124]},
+        {"type":"implements","target":32,"args":[108]},
         {"type":"expose","target":6,"access":"public","member":".ctor(System.String,System.String,Umpire.Cli.Features.Scaffold.Domain.TemplateGroup,System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Func`2<System.String,System.String>)"},
         {"type":"expose","target":6,"access":"public","member":"InModule"},
         {"type":"expose","target":6,"access":"public","member":"IsModule"},
@@ -845,23 +765,23 @@
         {"type":"expose","target":59,"access":"public","member":"SampleName"},
         {"type":"expose","target":59,"access":"public","member":"Shown"},
         {"type":"expose","target":59,"access":"public","member":"Suffixes"},
-        {"type":"expose","target":99,"access":"public","member":"EnsureFree(System.String,System.String)"},
-        {"type":"expose","target":124,"access":"public","member":"All"},
-        {"type":"expose","target":124,"access":"public","member":"Command"},
-        {"type":"expose","target":124,"access":"public","member":"Module"},
-        {"type":"expose","target":124,"access":"public","member":"Pack"},
-        {"type":"expose","target":124,"access":"public","member":"Plugin"},
-        {"type":"expose","target":124,"access":"public","member":"Request"},
-        {"type":"expose","target":147,"access":"public","member":".ctor(System.String,System.String,Umpire.Cli.Features.Scaffold.Domain.TemplateGroup,System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Func`2<System.String,System.String>)"},
-        {"type":"expose","target":147,"access":"public","member":"Template"},
+        {"type":"expose","target":83,"access":"public","member":"EnsureFree(System.String,System.String)"},
+        {"type":"expose","target":108,"access":"public","member":"All"},
+        {"type":"expose","target":108,"access":"public","member":"Command"},
+        {"type":"expose","target":108,"access":"public","member":"Module"},
+        {"type":"expose","target":108,"access":"public","member":"Pack"},
+        {"type":"expose","target":108,"access":"public","member":"Plugin"},
+        {"type":"expose","target":108,"access":"public","member":"Request"},
+        {"type":"expose","target":131,"access":"public","member":".ctor(System.String,System.String,Umpire.Cli.Features.Scaffold.Domain.TemplateGroup,System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Func`2<System.String,System.String>)"},
+        {"type":"expose","target":131,"access":"public","member":"Template"},
         {"type":"use","target":10},
         {"type":"use","target":34},
         {"type":"use","target":38},
         {"type":"use","target":45},
-        {"type":"use","target":127},
-        {"type":"use","target":148},
-        {"type":"use","target":197},
-        {"type":"use","target":200}
+        {"type":"use","target":111},
+        {"type":"use","target":132},
+        {"type":"use","target":181},
+        {"type":"use","target":184}
       ]
     },
     {
@@ -885,17 +805,17 @@
         {"type":"expose","target":59,"access":"public","member":"Above(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"On(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Overrides(System.String)"},
-        {"type":"expose","target":89,"access":"internal","member":"PackageVersion()"},
-        {"type":"expose","target":89,"access":"internal","member":"Switch()"},
-        {"type":"member-attribute","target":85,"member":"PackageVersion"},
-        {"type":"member-attribute","target":85,"member":"Switch"},
+        {"type":"expose","target":73,"access":"internal","member":"PackageVersion()"},
+        {"type":"expose","target":73,"access":"internal","member":"Switch()"},
+        {"type":"member-attribute","target":69,"member":"PackageVersion"},
+        {"type":"member-attribute","target":69,"member":"Switch"},
         {"type":"use","target":10},
         {"type":"use","target":35},
         {"type":"use","target":36},
         {"type":"use","target":37},
         {"type":"use","target":38},
         {"type":"use","target":45},
-        {"type":"use","target":90}
+        {"type":"use","target":74}
       ]
     },
     {
@@ -918,8 +838,8 @@
         {"type":"use","target":38},
         {"type":"use","target":45},
         {"type":"use","target":61},
-        {"type":"use","target":127},
-        {"type":"use","target":200}
+        {"type":"use","target":111},
+        {"type":"use","target":184}
       ]
     },
     {
@@ -942,8 +862,8 @@
         {"type":"expose","target":59,"access":"internal","member":"templateSampleNames"},
         {"type":"expose","target":59,"access":"public","member":"Check(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":59,"access":"public","member":"Kebab(System.String)"},
-        {"type":"expose","target":89,"access":"internal","member":"PascalCase()"},
-        {"type":"member-attribute","target":85,"member":"PascalCase"},
+        {"type":"expose","target":73,"access":"internal","member":"PascalCase()"},
+        {"type":"member-attribute","target":69,"member":"PascalCase"},
         {"type":"use","target":6},
         {"type":"use","target":7},
         {"type":"use","target":10},
@@ -952,9 +872,9 @@
         {"type":"use","target":43},
         {"type":"use","target":46},
         {"type":"use","target":61},
-        {"type":"use","target":91},
-        {"type":"use","target":148},
-        {"type":"use","target":200}
+        {"type":"use","target":75},
+        {"type":"use","target":132},
+        {"type":"use","target":184}
       ]
     },
     {
@@ -973,13 +893,13 @@
         {"type":"base","target":47},
         {"type":"expose","target":13,"access":"public","member":"Write(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Write(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.String)"},
-        {"type":"expose","target":99,"access":"public","member":"Write(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.String)"},
-        {"type":"expose","target":215,"access":"public","member":"Write(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.String)"},
+        {"type":"expose","target":83,"access":"public","member":"Write(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.String)"},
+        {"type":"expose","target":199,"access":"public","member":"Write(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.String)"},
         {"type":"use","target":10},
         {"type":"use","target":20},
         {"type":"use","target":25},
-        {"type":"use","target":200},
-        {"type":"use","target":214}
+        {"type":"use","target":184},
+        {"type":"use","target":198}
       ]
     },
     {
@@ -1016,27 +936,27 @@
         {"type":"expose","target":59,"access":"public","member":"FileName"},
         {"type":"expose","target":59,"access":"public","member":"HasFeeds(System.Xml.Linq.XDocument,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":59,"access":"public","member":"Write(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":106,"access":"internal","member":"Feeds(System.Xml.Linq.XDocument)"},
-        {"type":"expose","target":106,"access":"internal","member":"UmpireFeed(System.Xml.Linq.XDocument)"},
-        {"type":"expose","target":106,"access":"public","member":"AddFeeds(System.String,System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":106,"access":"public","member":"HasFeeds(System.Xml.Linq.XDocument,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":107,"access":"internal","member":"Feeds(System.Xml.Linq.XDocument)"},
-        {"type":"expose","target":107,"access":"internal","member":"SourceFeeds(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.HashSet`1<System.String>)"},
-        {"type":"expose","target":107,"access":"internal","member":"UmpireFeed(System.Xml.Linq.XDocument)"},
-        {"type":"expose","target":107,"access":"internal","member":"Values(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XElement>)"},
+        {"type":"expose","target":90,"access":"internal","member":"Feeds(System.Xml.Linq.XDocument)"},
+        {"type":"expose","target":90,"access":"internal","member":"UmpireFeed(System.Xml.Linq.XDocument)"},
+        {"type":"expose","target":90,"access":"public","member":"AddFeeds(System.String,System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
+        {"type":"expose","target":90,"access":"public","member":"HasFeeds(System.Xml.Linq.XDocument,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
+        {"type":"expose","target":91,"access":"internal","member":"Feeds(System.Xml.Linq.XDocument)"},
+        {"type":"expose","target":91,"access":"internal","member":"SourceFeeds(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.HashSet`1<System.String>)"},
+        {"type":"expose","target":91,"access":"internal","member":"UmpireFeed(System.Xml.Linq.XDocument)"},
+        {"type":"expose","target":91,"access":"internal","member":"Values(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XElement>)"},
         {"type":"use","target":11},
         {"type":"use","target":38},
         {"type":"use","target":43},
         {"type":"use","target":45},
         {"type":"use","target":60},
-        {"type":"use","target":101},
-        {"type":"use","target":103},
-        {"type":"use","target":104},
-        {"type":"use","target":105},
-        {"type":"use","target":108},
-        {"type":"use","target":109},
-        {"type":"use","target":110},
-        {"type":"use","target":146}
+        {"type":"use","target":85},
+        {"type":"use","target":87},
+        {"type":"use","target":88},
+        {"type":"use","target":89},
+        {"type":"use","target":92},
+        {"type":"use","target":93},
+        {"type":"use","target":94},
+        {"type":"use","target":130}
       ]
     },
     {
@@ -1090,10 +1010,10 @@
         {"type":"expose","target":59,"access":"public","member":"RootProject"},
         {"type":"expose","target":59,"access":"public","member":"Sources"},
         {"type":"expose","target":59,"access":"public","member":"Version"},
-        {"type":"expose","target":99,"access":"public","member":"Add(Umpire.Files.TextFile)"},
-        {"type":"expose","target":215,"access":"internal","member":"planned"},
-        {"type":"expose","target":215,"access":"public","member":"Add(Umpire.Files.TextFile)"},
-        {"type":"expose","target":215,"access":"public","member":"Planned"},
+        {"type":"expose","target":83,"access":"public","member":"Add(Umpire.Files.TextFile)"},
+        {"type":"expose","target":199,"access":"internal","member":"planned"},
+        {"type":"expose","target":199,"access":"public","member":"Add(Umpire.Files.TextFile)"},
+        {"type":"expose","target":199,"access":"public","member":"Planned"},
         {"type":"use","target":34},
         {"type":"use","target":35},
         {"type":"use","target":36},
@@ -1123,20 +1043,20 @@
         {"type":"expose","target":13,"access":"public","member":"Tasks"},
         {"type":"expose","target":59,"access":"internal","member":"Shown(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupResult)"},
         {"type":"expose","target":59,"access":"public","member":"ByHand"},
-        {"type":"expose","target":99,"access":"public","member":"Show()"},
-        {"type":"expose","target":99,"access":"public","member":"Write()"},
-        {"type":"expose","target":131,"access":"public","member":".ctor(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Scaffold.Domain.Setup.TaskResult>)"},
-        {"type":"expose","target":133,"access":"internal","member":"Shown(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupResult)"},
-        {"type":"expose","target":139,"access":"public","member":".ctor(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Scaffold.Domain.Setup.TaskResult>)"},
-        {"type":"expose","target":139,"access":"public","member":"Tasks"},
-        {"type":"expose","target":215,"access":"public","member":"Files"},
+        {"type":"expose","target":83,"access":"public","member":"Show()"},
+        {"type":"expose","target":83,"access":"public","member":"Write()"},
+        {"type":"expose","target":115,"access":"public","member":".ctor(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Scaffold.Domain.Setup.TaskResult>)"},
+        {"type":"expose","target":117,"access":"internal","member":"Shown(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupResult)"},
+        {"type":"expose","target":123,"access":"public","member":".ctor(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Features.Scaffold.Domain.Setup.TaskResult>)"},
+        {"type":"expose","target":123,"access":"public","member":"Tasks"},
+        {"type":"expose","target":199,"access":"public","member":"Files"},
         {"type":"use","target":10},
         {"type":"use","target":20},
         {"type":"use","target":43},
         {"type":"use","target":45},
-        {"type":"use","target":134},
-        {"type":"use","target":135},
-        {"type":"use","target":136}
+        {"type":"use","target":118},
+        {"type":"use","target":119},
+        {"type":"use","target":120}
       ]
     },
     {
@@ -1154,8 +1074,8 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[133]},
-        {"type":"use","target":133}
+        {"type":"implements","target":32,"args":[117]},
+        {"type":"use","target":117}
       ]
     },
     {
@@ -1172,12 +1092,12 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":133},
-        {"type":"implements","target":32,"args":[133]},
-        {"type":"implements","target":32,"args":[134]},
+        {"type":"base","target":117},
+        {"type":"implements","target":32,"args":[117]},
+        {"type":"implements","target":32,"args":[118]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Message"},
-        {"type":"use","target":134}
+        {"type":"use","target":118}
       ]
     },
     {
@@ -1194,12 +1114,12 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":133},
-        {"type":"implements","target":32,"args":[133]},
-        {"type":"implements","target":32,"args":[135]},
-        {"type":"expose","target":215,"access":"public","member":".ctor(Umpire.Files.TextFile)"},
-        {"type":"expose","target":215,"access":"public","member":"File"},
-        {"type":"use","target":135}
+        {"type":"base","target":117},
+        {"type":"implements","target":32,"args":[117]},
+        {"type":"implements","target":32,"args":[119]},
+        {"type":"expose","target":199,"access":"public","member":".ctor(Umpire.Files.TextFile)"},
+        {"type":"expose","target":199,"access":"public","member":"File"},
+        {"type":"use","target":119}
       ]
     },
     {
@@ -1216,10 +1136,10 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":133},
-        {"type":"implements","target":32,"args":[133]},
-        {"type":"implements","target":32,"args":[136]},
-        {"type":"use","target":136}
+        {"type":"base","target":117},
+        {"type":"implements","target":32,"args":[117]},
+        {"type":"implements","target":32,"args":[120]},
+        {"type":"use","target":120}
       ]
     },
     {
@@ -1237,8 +1157,8 @@
       "relations":[
         {"type":"base","target":47},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":133,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"}
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":117,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"}
       ]
     },
     {
@@ -1256,20 +1176,20 @@
       "relations":[
         {"type":"base","target":47},
         {"type":"expose","target":13,"access":"public","member":"Default"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":132,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":137,"access":"public","member":"Default"},
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":116,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":121,"access":"public","member":"Default"},
         {"type":"use","target":10},
         {"type":"use","target":16},
-        {"type":"use","target":133},
-        {"type":"use","target":135},
-        {"type":"use","target":139},
-        {"type":"use","target":140},
-        {"type":"use","target":141},
-        {"type":"use","target":142},
-        {"type":"use","target":143},
-        {"type":"use","target":144},
-        {"type":"use","target":145}
+        {"type":"use","target":117},
+        {"type":"use","target":119},
+        {"type":"use","target":123},
+        {"type":"use","target":124},
+        {"type":"use","target":125},
+        {"type":"use","target":126},
+        {"type":"use","target":127},
+        {"type":"use","target":128},
+        {"type":"use","target":129}
       ]
     },
     {
@@ -1287,12 +1207,12 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[139]},
+        {"type":"implements","target":32,"args":[123]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String,Umpire.Cli.Features.Scaffold.Domain.Setup.SetupResult)"},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":133,"access":"public","member":".ctor(System.String,Umpire.Cli.Features.Scaffold.Domain.Setup.SetupResult)"},
-        {"type":"expose","target":133,"access":"public","member":"Result"},
-        {"type":"use","target":139}
+        {"type":"expose","target":117,"access":"public","member":".ctor(System.String,Umpire.Cli.Features.Scaffold.Domain.Setup.SetupResult)"},
+        {"type":"expose","target":117,"access":"public","member":"Result"},
+        {"type":"use","target":123}
       ]
     },
     {
@@ -1308,15 +1228,15 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":137},
+        {"type":"base","target":121},
         {"type":"expose","target":59,"access":"internal","member":"FileName"},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":133,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"use","target":135},
-        {"type":"use","target":136},
-        {"type":"use","target":148},
-        {"type":"use","target":215}
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":117,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"use","target":119},
+        {"type":"use","target":120},
+        {"type":"use","target":132},
+        {"type":"use","target":199}
       ]
     },
     {
@@ -1332,20 +1252,20 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":137},
+        {"type":"base","target":121},
         {"type":"expose","target":59,"access":"internal","member":"FileName"},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":133,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":117,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
         {"type":"use","target":9},
         {"type":"use","target":16},
         {"type":"use","target":45},
         {"type":"use","target":60},
         {"type":"use","target":62},
-        {"type":"use","target":135},
-        {"type":"use","target":136},
-        {"type":"use","target":148},
-        {"type":"use","target":215}
+        {"type":"use","target":119},
+        {"type":"use","target":120},
+        {"type":"use","target":132},
+        {"type":"use","target":199}
       ]
     },
     {
@@ -1361,20 +1281,20 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":137},
+        {"type":"base","target":121},
         {"type":"expose","target":59,"access":"internal","member":"FileName"},
         {"type":"expose","target":59,"access":"internal","member":"SdksKey"},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":133,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":117,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
         {"type":"use","target":15},
         {"type":"use","target":45},
         {"type":"use","target":66},
         {"type":"use","target":67},
-        {"type":"use","target":130},
-        {"type":"use","target":134},
-        {"type":"use","target":136},
-        {"type":"use","target":213}
+        {"type":"use","target":114},
+        {"type":"use","target":118},
+        {"type":"use","target":120},
+        {"type":"use","target":197}
       ]
     },
     {
@@ -1390,21 +1310,21 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":137},
+        {"type":"base","target":121},
         {"type":"expose","target":59,"access":"internal","member":"ByHandFeed"},
         {"type":"expose","target":59,"access":"internal","member":"Clear"},
         {"type":"expose","target":59,"access":"internal","member":"FileName"},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":133,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"use","target":106},
-        {"type":"use","target":129},
-        {"type":"use","target":134},
-        {"type":"use","target":135},
-        {"type":"use","target":136},
-        {"type":"use","target":146},
-        {"type":"use","target":148},
-        {"type":"use","target":215}
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":117,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"use","target":90},
+        {"type":"use","target":113},
+        {"type":"use","target":118},
+        {"type":"use","target":119},
+        {"type":"use","target":120},
+        {"type":"use","target":130},
+        {"type":"use","target":132},
+        {"type":"use","target":199}
       ]
     },
     {
@@ -1420,14 +1340,14 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":137},
+        {"type":"base","target":121},
         {"type":"expose","target":43,"access":"internal","member":"Projects(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
         {"type":"expose","target":59,"access":"internal","member":"FileName"},
         {"type":"expose","target":59,"access":"internal","member":"notSource"},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":131,"access":"internal","member":"Projects(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":133,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":115,"access":"internal","member":"Projects(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":117,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
         {"type":"use","target":10},
         {"type":"use","target":34},
         {"type":"use","target":38},
@@ -1436,11 +1356,11 @@
         {"type":"use","target":46},
         {"type":"use","target":60},
         {"type":"use","target":61},
-        {"type":"use","target":135},
-        {"type":"use","target":136},
-        {"type":"use","target":148},
-        {"type":"use","target":207},
-        {"type":"use","target":215}
+        {"type":"use","target":119},
+        {"type":"use","target":120},
+        {"type":"use","target":132},
+        {"type":"use","target":191},
+        {"type":"use","target":199}
       ]
     },
     {
@@ -1457,7 +1377,7 @@
         "partial"
       ],
       "relations":[
-        {"type":"base","target":137},
+        {"type":"base","target":121},
         {"type":"expose","target":6,"access":"internal","member":"IsRemovedSdkElement(System.Xml.Linq.XElement)"},
         {"type":"expose","target":6,"access":"internal","member":"IsTarget(System.Xml.Linq.XElement)"},
         {"type":"expose","target":6,"access":"internal","member":"MissingPackages(System.Xml.Linq.XElement,System.Boolean)"},
@@ -1477,18 +1397,18 @@
         {"type":"expose","target":59,"access":"internal","member":"WithPackages(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Xml.Linq.XElement,System.String,System.Boolean)"},
         {"type":"expose","target":59,"access":"internal","member":"centralFiles"},
         {"type":"expose","target":59,"access":"public","member":"Id"},
-        {"type":"expose","target":89,"access":"internal","member":"RootSdk()"},
-        {"type":"expose","target":107,"access":"internal","member":"GeneralSettings()"},
-        {"type":"expose","target":107,"access":"internal","member":"IsRemovedSdkElement(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":107,"access":"internal","member":"IsTarget(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":107,"access":"internal","member":"MissingPackages(System.Xml.Linq.XElement,System.Boolean)"},
-        {"type":"expose","target":107,"access":"internal","member":"Reference(System.String,System.String,System.Boolean)"},
-        {"type":"expose","target":107,"access":"internal","member":"WithPackages(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Xml.Linq.XElement,System.String,System.Boolean)"},
-        {"type":"expose","target":131,"access":"internal","member":"UsesCentralVersions(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":131,"access":"internal","member":"WithPackages(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Xml.Linq.XElement,System.String,System.Boolean)"},
-        {"type":"expose","target":131,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"expose","target":133,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
-        {"type":"member-attribute","target":85,"member":"RootSdk"},
+        {"type":"expose","target":73,"access":"internal","member":"RootSdk()"},
+        {"type":"expose","target":91,"access":"internal","member":"GeneralSettings()"},
+        {"type":"expose","target":91,"access":"internal","member":"IsRemovedSdkElement(System.Xml.Linq.XElement)"},
+        {"type":"expose","target":91,"access":"internal","member":"IsTarget(System.Xml.Linq.XElement)"},
+        {"type":"expose","target":91,"access":"internal","member":"MissingPackages(System.Xml.Linq.XElement,System.Boolean)"},
+        {"type":"expose","target":91,"access":"internal","member":"Reference(System.String,System.String,System.Boolean)"},
+        {"type":"expose","target":91,"access":"internal","member":"WithPackages(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Xml.Linq.XElement,System.String,System.Boolean)"},
+        {"type":"expose","target":115,"access":"internal","member":"UsesCentralVersions(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":115,"access":"internal","member":"WithPackages(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext,System.Xml.Linq.XElement,System.String,System.Boolean)"},
+        {"type":"expose","target":115,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"expose","target":117,"access":"public","member":"Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"},
+        {"type":"member-attribute","target":69,"member":"RootSdk"},
         {"type":"use","target":4},
         {"type":"use","target":9},
         {"type":"use","target":16},
@@ -1499,20 +1419,20 @@
         {"type":"use","target":61},
         {"type":"use","target":62},
         {"type":"use","target":68},
-        {"type":"use","target":86},
+        {"type":"use","target":70},
+        {"type":"use","target":71},
+        {"type":"use","target":72},
         {"type":"use","target":87},
         {"type":"use","target":88},
-        {"type":"use","target":103},
-        {"type":"use","target":104},
-        {"type":"use","target":106},
-        {"type":"use","target":108},
-        {"type":"use","target":125},
-        {"type":"use","target":134},
-        {"type":"use","target":135},
-        {"type":"use","target":136},
-        {"type":"use","target":146},
-        {"type":"use","target":213},
-        {"type":"use","target":215}
+        {"type":"use","target":90},
+        {"type":"use","target":92},
+        {"type":"use","target":109},
+        {"type":"use","target":118},
+        {"type":"use","target":119},
+        {"type":"use","target":120},
+        {"type":"use","target":130},
+        {"type":"use","target":197},
+        {"type":"use","target":199}
       ]
     },
     {
@@ -1537,23 +1457,23 @@
         {"type":"expose","target":59,"access":"public","member":"Indent(System.String,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Lines(System.Xml.Linq.XElement,System.String,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Parse(System.String)"},
-        {"type":"expose","target":89,"access":"internal","member":"OpenTag(System.String)"},
-        {"type":"expose","target":89,"access":"internal","member":"childIndent"},
-        {"type":"expose","target":106,"access":"public","member":"Parse(System.String)"},
-        {"type":"expose","target":107,"access":"public","member":"Lines(System.Xml.Linq.XElement,System.String,System.String)"},
+        {"type":"expose","target":73,"access":"internal","member":"OpenTag(System.String)"},
+        {"type":"expose","target":73,"access":"internal","member":"childIndent"},
+        {"type":"expose","target":90,"access":"public","member":"Parse(System.String)"},
+        {"type":"expose","target":91,"access":"public","member":"Lines(System.Xml.Linq.XElement,System.String,System.String)"},
         {"type":"use","target":42},
         {"type":"use","target":43},
         {"type":"use","target":61},
         {"type":"use","target":68},
+        {"type":"use","target":70},
+        {"type":"use","target":71},
+        {"type":"use","target":72},
+        {"type":"use","target":75},
+        {"type":"use","target":84},
         {"type":"use","target":86},
-        {"type":"use","target":87},
-        {"type":"use","target":88},
-        {"type":"use","target":91},
-        {"type":"use","target":100},
-        {"type":"use","target":102},
-        {"type":"use","target":111},
-        {"type":"use","target":112},
-        {"type":"use","target":113}
+        {"type":"use","target":95},
+        {"type":"use","target":96},
+        {"type":"use","target":97}
       ]
     },
     {
@@ -1574,13 +1494,13 @@
         {"type":"implements","target":30},
         {"type":"implements","target":33},
         {"type":"implements","target":41},
-        {"type":"expose","target":147,"access":"public","member":"App"},
-        {"type":"expose","target":147,"access":"public","member":"Command"},
-        {"type":"expose","target":147,"access":"public","member":"Module"},
-        {"type":"expose","target":147,"access":"public","member":"Pack"},
-        {"type":"expose","target":147,"access":"public","member":"Plugin"},
-        {"type":"expose","target":147,"access":"public","member":"Request"},
-        {"type":"expose","target":147,"access":"public","member":"Setup"}
+        {"type":"expose","target":131,"access":"public","member":"App"},
+        {"type":"expose","target":131,"access":"public","member":"Command"},
+        {"type":"expose","target":131,"access":"public","member":"Module"},
+        {"type":"expose","target":131,"access":"public","member":"Pack"},
+        {"type":"expose","target":131,"access":"public","member":"Plugin"},
+        {"type":"expose","target":131,"access":"public","member":"Request"},
+        {"type":"expose","target":131,"access":"public","member":"Setup"}
       ]
     },
     {
@@ -1626,12 +1546,12 @@
         {"type":"expose","target":59,"access":"public","member":"Request"},
         {"type":"expose","target":59,"access":"public","member":"SetupFile(System.String,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"VersionToken"},
-        {"type":"expose","target":89,"access":"internal","member":"SourceReference()"},
-        {"type":"expose","target":147,"access":"public","member":"Files(Umpire.Cli.Features.Scaffold.Domain.TemplateGroup,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.String)"},
-        {"type":"expose","target":147,"access":"public","member":"GroupOf(System.String)"},
-        {"type":"expose","target":215,"access":"public","member":"Files(Umpire.Cli.Features.Scaffold.Domain.TemplateGroup,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.String)"},
-        {"type":"expose","target":215,"access":"public","member":"WithCentralVersions(System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.Boolean)"},
-        {"type":"member-attribute","target":85,"member":"SourceReference"},
+        {"type":"expose","target":73,"access":"internal","member":"SourceReference()"},
+        {"type":"expose","target":131,"access":"public","member":"Files(Umpire.Cli.Features.Scaffold.Domain.TemplateGroup,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.String)"},
+        {"type":"expose","target":131,"access":"public","member":"GroupOf(System.String)"},
+        {"type":"expose","target":199,"access":"public","member":"Files(Umpire.Cli.Features.Scaffold.Domain.TemplateGroup,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.String)"},
+        {"type":"expose","target":199,"access":"public","member":"WithCentralVersions(System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.Boolean)"},
+        {"type":"member-attribute","target":69,"member":"SourceReference"},
         {"type":"use","target":8},
         {"type":"use","target":16},
         {"type":"use","target":38},
@@ -1643,13 +1563,13 @@
         {"type":"use","target":60},
         {"type":"use","target":61},
         {"type":"use","target":68},
-        {"type":"use","target":87},
-        {"type":"use","target":88},
-        {"type":"use","target":97},
-        {"type":"use","target":125},
-        {"type":"use","target":127},
-        {"type":"use","target":199},
-        {"type":"use","target":200}
+        {"type":"use","target":71},
+        {"type":"use","target":72},
+        {"type":"use","target":81},
+        {"type":"use","target":109},
+        {"type":"use","target":111},
+        {"type":"use","target":183},
+        {"type":"use","target":184}
       ]
     },
     {
@@ -1665,7 +1585,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":227}
+        {"type":"base","target":211}
       ]
     },
     {
@@ -1681,16 +1601,16 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[151,152]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[151]},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":151,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":152,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
-        {"type":"use","target":94},
-        {"type":"use","target":123},
-        {"type":"use","target":124}
+        {"type":"base","target":185,"args":[135,136]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[135]},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":135,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":136,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest,System.Threading.CancellationToken)"},
+        {"type":"use","target":78},
+        {"type":"use","target":107},
+        {"type":"use","target":108}
       ]
     },
     {
@@ -1708,21 +1628,21 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[151]},
-        {"type":"implements","target":192,"args":[151,152]},
-        {"type":"implements","target":236,"args":[152]},
-        {"type":"implements","target":240,"args":[152]},
+        {"type":"implements","target":32,"args":[135]},
+        {"type":"implements","target":176,"args":[135,136]},
+        {"type":"implements","target":220,"args":[136]},
+        {"type":"implements","target":224,"args":[136]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"MissingModule"},
         {"type":"expose","target":59,"access":"public","member":"Module"},
         {"type":"expose","target":59,"access":"public","member":"Name"},
-        {"type":"expose","target":151,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":196,"access":"public","member":"ModuleOption"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":135,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":180,"access":"public","member":"ModuleOption"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":152},
-        {"type":"use","target":195}
+        {"type":"use","target":136},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -1739,13 +1659,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[152]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[136]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":152}
+        {"type":"use","target":136}
       ]
     },
     {
@@ -1761,16 +1681,16 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[154,155]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[154]},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":154,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":155,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
-        {"type":"use","target":94},
-        {"type":"use","target":123},
-        {"type":"use","target":124}
+        {"type":"base","target":185,"args":[138,139]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[138]},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":138,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":139,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest,System.Threading.CancellationToken)"},
+        {"type":"use","target":78},
+        {"type":"use","target":107},
+        {"type":"use","target":108}
       ]
     },
     {
@@ -1788,18 +1708,18 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[154]},
-        {"type":"implements","target":192,"args":[154,155]},
-        {"type":"implements","target":236,"args":[155]},
-        {"type":"implements","target":240,"args":[155]},
+        {"type":"implements","target":32,"args":[138]},
+        {"type":"implements","target":176,"args":[138,139]},
+        {"type":"implements","target":220,"args":[139]},
+        {"type":"implements","target":224,"args":[139]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Name"},
-        {"type":"expose","target":154,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":138,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":155},
-        {"type":"use","target":195}
+        {"type":"use","target":139},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -1816,13 +1736,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[155]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[139]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":155}
+        {"type":"use","target":139}
       ]
     },
     {
@@ -1838,16 +1758,16 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[157,158]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[157]},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":157,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":158,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
-        {"type":"use","target":94},
-        {"type":"use","target":123},
-        {"type":"use","target":124}
+        {"type":"base","target":185,"args":[141,142]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[141]},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":141,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":142,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest,System.Threading.CancellationToken)"},
+        {"type":"use","target":78},
+        {"type":"use","target":107},
+        {"type":"use","target":108}
       ]
     },
     {
@@ -1865,18 +1785,18 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[157]},
-        {"type":"implements","target":192,"args":[157,158]},
-        {"type":"implements","target":236,"args":[158]},
-        {"type":"implements","target":240,"args":[158]},
+        {"type":"implements","target":32,"args":[141]},
+        {"type":"implements","target":176,"args":[141,142]},
+        {"type":"implements","target":220,"args":[142]},
+        {"type":"implements","target":224,"args":[142]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Name"},
-        {"type":"expose","target":157,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":141,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":158},
-        {"type":"use","target":195}
+        {"type":"use","target":142},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -1893,13 +1813,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[158]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[142]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":158}
+        {"type":"use","target":142}
       ]
     },
     {
@@ -1915,16 +1835,16 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[160,161]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[160]},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":160,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":161,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
-        {"type":"use","target":94},
-        {"type":"use","target":123},
-        {"type":"use","target":124}
+        {"type":"base","target":185,"args":[144,145]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[144]},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":144,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":145,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest,System.Threading.CancellationToken)"},
+        {"type":"use","target":78},
+        {"type":"use","target":107},
+        {"type":"use","target":108}
       ]
     },
     {
@@ -1942,18 +1862,18 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[160]},
-        {"type":"implements","target":192,"args":[160,161]},
-        {"type":"implements","target":236,"args":[161]},
-        {"type":"implements","target":240,"args":[161]},
+        {"type":"implements","target":32,"args":[144]},
+        {"type":"implements","target":176,"args":[144,145]},
+        {"type":"implements","target":220,"args":[145]},
+        {"type":"implements","target":224,"args":[145]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Name"},
-        {"type":"expose","target":160,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":144,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":161},
-        {"type":"use","target":195}
+        {"type":"use","target":145},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -1970,13 +1890,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[161]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[145]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":161}
+        {"type":"use","target":145}
       ]
     },
     {
@@ -1992,16 +1912,16 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[163,164]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[163]},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":163,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":164,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
-        {"type":"use","target":94},
-        {"type":"use","target":123},
-        {"type":"use","target":124}
+        {"type":"base","target":185,"args":[147,148]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[147]},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":147,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":148,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest,System.Threading.CancellationToken)"},
+        {"type":"use","target":78},
+        {"type":"use","target":107},
+        {"type":"use","target":108}
       ]
     },
     {
@@ -2019,21 +1939,21 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[163]},
-        {"type":"implements","target":192,"args":[163,164]},
-        {"type":"implements","target":236,"args":[164]},
-        {"type":"implements","target":240,"args":[164]},
+        {"type":"implements","target":32,"args":[147]},
+        {"type":"implements","target":176,"args":[147,148]},
+        {"type":"implements","target":220,"args":[148]},
+        {"type":"implements","target":224,"args":[148]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"MissingModule"},
         {"type":"expose","target":59,"access":"public","member":"Module"},
         {"type":"expose","target":59,"access":"public","member":"Name"},
-        {"type":"expose","target":163,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":196,"access":"public","member":"ModuleOption"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":147,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":180,"access":"public","member":"ModuleOption"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":164},
-        {"type":"use","target":195}
+        {"type":"use","target":148},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -2050,13 +1970,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[164]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[148]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":164}
+        {"type":"use","target":148}
       ]
     },
     {
@@ -2072,30 +1992,30 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[166,167]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[166]},
+        {"type":"base","target":185,"args":[150,151]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[150]},
         {"type":"expose","target":6,"access":"internal","member":"CheckOnly(System.String)"},
         {"type":"expose","target":43,"access":"internal","member":"Init(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest)"},
         {"type":"expose","target":59,"access":"internal","member":"CheckOnly(System.String)"},
         {"type":"expose","target":59,"access":"internal","member":"Next(System.String)"},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":99,"access":"internal","member":"ShowByHand(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupPlan)"},
-        {"type":"expose","target":132,"access":"internal","member":"ShowByHand(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupPlan)"},
-        {"type":"expose","target":166,"access":"internal","member":"Init(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest)"},
-        {"type":"expose","target":166,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":167,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":83,"access":"internal","member":"ShowByHand(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupPlan)"},
+        {"type":"expose","target":116,"access":"internal","member":"ShowByHand(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupPlan)"},
+        {"type":"expose","target":150,"access":"internal","member":"Init(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest)"},
+        {"type":"expose","target":150,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":151,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest,System.Threading.CancellationToken)"},
         {"type":"use","target":10},
         {"type":"use","target":20},
         {"type":"use","target":24},
         {"type":"use","target":34},
-        {"type":"use","target":94},
-        {"type":"use","target":131},
-        {"type":"use","target":138},
-        {"type":"use","target":197},
-        {"type":"use","target":199},
-        {"type":"use","target":200}
+        {"type":"use","target":78},
+        {"type":"use","target":115},
+        {"type":"use","target":122},
+        {"type":"use","target":181},
+        {"type":"use","target":183},
+        {"type":"use","target":184}
       ]
     },
     {
@@ -2113,22 +2033,22 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[166]},
-        {"type":"implements","target":192,"args":[166,167]},
-        {"type":"implements","target":236,"args":[167]},
-        {"type":"implements","target":240,"args":[167]},
+        {"type":"implements","target":32,"args":[150]},
+        {"type":"implements","target":176,"args":[150,151]},
+        {"type":"implements","target":220,"args":[151]},
+        {"type":"implements","target":224,"args":[151]},
         {"type":"expose","target":13,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
         {"type":"expose","target":13,"access":"public","member":"Sources"},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Check"},
         {"type":"expose","target":59,"access":"public","member":"Sources"},
-        {"type":"expose","target":166,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":196,"access":"public","member":"CheckOption"},
-        {"type":"expose","target":196,"access":"public","member":"Source"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"use","target":167},
-        {"type":"use","target":195}
+        {"type":"expose","target":150,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":180,"access":"public","member":"CheckOption"},
+        {"type":"expose","target":180,"access":"public","member":"Source"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"use","target":151},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -2145,13 +2065,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[167]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[151]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":167}
+        {"type":"use","target":151}
       ]
     },
     {
@@ -2167,9 +2087,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[169,170]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[169]},
+        {"type":"base","target":185,"args":[153,154]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[153]},
         {"type":"expose","target":6,"access":"internal","member":"Context(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.Boolean)"},
         {"type":"expose","target":13,"access":"internal","member":"Context(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.Boolean)"},
         {"type":"expose","target":13,"access":"internal","member":"Files(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
@@ -2177,26 +2097,26 @@
         {"type":"expose","target":59,"access":"internal","member":"Context(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.Boolean)"},
         {"type":"expose","target":59,"access":"internal","member":"Files(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
         {"type":"expose","target":59,"access":"internal","member":"Plan(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":131,"access":"internal","member":"Context(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.Boolean)"},
-        {"type":"expose","target":132,"access":"internal","member":"Plan(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
-        {"type":"expose","target":169,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":170,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":215,"access":"internal","member":"Files(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":115,"access":"internal","member":"Context(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.Boolean)"},
+        {"type":"expose","target":116,"access":"internal","member":"Plan(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
+        {"type":"expose","target":153,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":154,"access":"public","member":"Run(Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":199,"access":"internal","member":"Files(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"},
         {"type":"use","target":8},
         {"type":"use","target":10},
         {"type":"use","target":20},
         {"type":"use","target":24},
         {"type":"use","target":38},
-        {"type":"use","target":94},
-        {"type":"use","target":125},
-        {"type":"use","target":127},
-        {"type":"use","target":128},
-        {"type":"use","target":138},
-        {"type":"use","target":147},
-        {"type":"use","target":148},
-        {"type":"use","target":199}
+        {"type":"use","target":78},
+        {"type":"use","target":109},
+        {"type":"use","target":111},
+        {"type":"use","target":112},
+        {"type":"use","target":122},
+        {"type":"use","target":131},
+        {"type":"use","target":132},
+        {"type":"use","target":183}
       ]
     },
     {
@@ -2214,21 +2134,21 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[169]},
-        {"type":"implements","target":192,"args":[169,170]},
-        {"type":"implements","target":236,"args":[170]},
-        {"type":"implements","target":240,"args":[170]},
+        {"type":"implements","target":32,"args":[153]},
+        {"type":"implements","target":176,"args":[153,154]},
+        {"type":"implements","target":220,"args":[154]},
+        {"type":"implements","target":224,"args":[154]},
         {"type":"expose","target":13,"access":"public","member":".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":13,"access":"public","member":"Sources"},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":59,"access":"public","member":"Name"},
         {"type":"expose","target":59,"access":"public","member":"Sources"},
-        {"type":"expose","target":169,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":196,"access":"public","member":"Source"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"use","target":170},
-        {"type":"use","target":195}
+        {"type":"expose","target":153,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":180,"access":"public","member":"Source"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"use","target":154},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -2245,13 +2165,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[170]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[154]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":170}
+        {"type":"use","target":154}
       ]
     },
     {
@@ -2267,24 +2187,24 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[172,173]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[172]},
+        {"type":"base","target":185,"args":[156,157]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[156]},
         {"type":"expose","target":13,"access":"internal","member":"Usage(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
         {"type":"expose","target":59,"access":"internal","member":"Usage(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":172,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":173,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":194,"access":"internal","member":"Usage(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":156,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":157,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Help.HelpRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":178,"access":"internal","member":"Usage(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
         {"type":"use","target":10},
         {"type":"use","target":16},
         {"type":"use","target":20},
         {"type":"use","target":24},
         {"type":"use","target":43},
         {"type":"use","target":45},
-        {"type":"use","target":94},
-        {"type":"use","target":200}
+        {"type":"use","target":78},
+        {"type":"use","target":184}
       ]
     },
     {
@@ -2302,21 +2222,21 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[172]},
-        {"type":"implements","target":192,"args":[172,173]},
-        {"type":"implements","target":236,"args":[173]},
-        {"type":"implements","target":240,"args":[173]},
+        {"type":"implements","target":32,"args":[156]},
+        {"type":"implements","target":176,"args":[156,157]},
+        {"type":"implements","target":220,"args":[157]},
+        {"type":"implements","target":224,"args":[157]},
         {"type":"expose","target":13,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
         {"type":"expose","target":13,"access":"public","member":"Args"},
         {"type":"expose","target":13,"access":"public","member":"Commands"},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
         {"type":"expose","target":59,"access":"public","member":"Args"},
-        {"type":"expose","target":172,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
-        {"type":"expose","target":194,"access":"public","member":"Commands"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"use","target":173}
+        {"type":"expose","target":156,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
+        {"type":"expose","target":178,"access":"public","member":"Commands"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"use","target":157}
       ]
     },
     {
@@ -2333,13 +2253,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[173]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[157]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":173}
+        {"type":"use","target":157}
       ]
     },
     {
@@ -2355,16 +2275,16 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[175,176]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[175]},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":175,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":176,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
+        {"type":"base","target":185,"args":[159,160]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[159]},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":159,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":160,"access":"public","member":"Run(Umpire.Cli.Features.Tool.Slices.Version.VersionRequest,System.Threading.CancellationToken)"},
         {"type":"use","target":20},
-        {"type":"use","target":94},
-        {"type":"use","target":199}
+        {"type":"use","target":78},
+        {"type":"use","target":183}
       ]
     },
     {
@@ -2382,16 +2302,16 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[175]},
-        {"type":"implements","target":192,"args":[175,176]},
-        {"type":"implements","target":236,"args":[176]},
-        {"type":"implements","target":240,"args":[176]},
-        {"type":"expose","target":175,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"implements","target":32,"args":[159]},
+        {"type":"implements","target":176,"args":[159,160]},
+        {"type":"implements","target":220,"args":[160]},
+        {"type":"implements","target":224,"args":[160]},
+        {"type":"expose","target":159,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
         {"type":"use","target":59},
-        {"type":"use","target":176}
+        {"type":"use","target":160}
       ]
     },
     {
@@ -2408,13 +2328,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[176]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[160]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":176}
+        {"type":"use","target":160}
       ]
     },
     {
@@ -2430,7 +2350,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":227}
+        {"type":"base","target":211}
       ]
     },
     {
@@ -2446,27 +2366,27 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[179,180]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[179]},
+        {"type":"base","target":185,"args":[163,164]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[163]},
         {"type":"expose","target":13,"access":"internal","member":"Slots(System.String)"},
         {"type":"expose","target":59,"access":"internal","member":"Slots(System.String)"},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":179,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":180,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":212,"access":"internal","member":"Slots(System.String)"},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":163,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":164,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":196,"access":"internal","member":"Slots(System.String)"},
         {"type":"use","target":10},
         {"type":"use","target":20},
         {"type":"use","target":43},
         {"type":"use","target":45},
-        {"type":"use","target":94},
-        {"type":"use","target":197},
-        {"type":"use","target":199},
-        {"type":"use","target":200},
-        {"type":"use","target":210},
-        {"type":"use","target":211},
-        {"type":"use","target":213}
+        {"type":"use","target":78},
+        {"type":"use","target":181},
+        {"type":"use","target":183},
+        {"type":"use","target":184},
+        {"type":"use","target":194},
+        {"type":"use","target":195},
+        {"type":"use","target":197}
       ]
     },
     {
@@ -2484,16 +2404,16 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[179]},
-        {"type":"implements","target":192,"args":[179,180]},
-        {"type":"implements","target":236,"args":[180]},
-        {"type":"implements","target":240,"args":[180]},
-        {"type":"expose","target":179,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"implements","target":32,"args":[163]},
+        {"type":"implements","target":176,"args":[163,164]},
+        {"type":"implements","target":220,"args":[164]},
+        {"type":"implements","target":224,"args":[164]},
+        {"type":"expose","target":163,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
         {"type":"use","target":59},
-        {"type":"use","target":180}
+        {"type":"use","target":164}
       ]
     },
     {
@@ -2510,13 +2430,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[180]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[164]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":180}
+        {"type":"use","target":164}
       ]
     },
     {
@@ -2532,26 +2452,26 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":201,"args":[182,183]},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235,"args":[182]},
+        {"type":"base","target":185,"args":[166,167]},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219,"args":[166]},
         {"type":"expose","target":13,"access":"internal","member":"SetVersion(System.String,System.String)"},
         {"type":"expose","target":59,"access":"internal","member":"SetVersion(System.String,System.String)"},
-        {"type":"expose","target":92,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":182,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":183,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":76,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":166,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":167,"access":"public","member":"Run(Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest,System.Threading.CancellationToken)"},
         {"type":"use","target":10},
         {"type":"use","target":11},
         {"type":"use","target":16},
         {"type":"use","target":20},
         {"type":"use","target":43},
-        {"type":"use","target":94},
-        {"type":"use","target":197},
-        {"type":"use","target":199},
-        {"type":"use","target":200},
-        {"type":"use","target":211},
-        {"type":"use","target":213}
+        {"type":"use","target":78},
+        {"type":"use","target":181},
+        {"type":"use","target":183},
+        {"type":"use","target":184},
+        {"type":"use","target":195},
+        {"type":"use","target":197}
       ]
     },
     {
@@ -2569,19 +2489,19 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[182]},
-        {"type":"implements","target":192,"args":[182,183]},
-        {"type":"implements","target":236,"args":[183]},
-        {"type":"implements","target":240,"args":[183]},
+        {"type":"implements","target":32,"args":[166]},
+        {"type":"implements","target":176,"args":[166,167]},
+        {"type":"implements","target":220,"args":[167]},
+        {"type":"implements","target":224,"args":[167]},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Version"},
+        {"type":"expose","target":166,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":180,"access":"public","member":"VersionOption"},
         {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":196,"access":"public","member":"VersionOption"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
         {"type":"use","target":13},
-        {"type":"use","target":183},
-        {"type":"use","target":195}
+        {"type":"use","target":167},
+        {"type":"use","target":179}
       ]
     },
     {
@@ -2598,13 +2518,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":193},
-        {"type":"implements","target":32,"args":[183]},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"base","target":177},
+        {"type":"implements","target":32,"args":[167]},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":183}
+        {"type":"use","target":167}
       ]
     },
     {
@@ -2620,7 +2540,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":227}
+        {"type":"base","target":211}
       ]
     },
     {
@@ -2661,18 +2581,18 @@
         {"type":"expose","target":59,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":59,"access":"public","member":"Request(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":59,"access":"public","member":"Select(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":97,"access":"internal","member":"IsToolRequest(System.Type)"},
-        {"type":"expose","target":97,"access":"public","member":"Accepts(System.Type)"},
-        {"type":"expose","target":97,"access":"public","member":"Of(System.Collections.Generic.IReadOnlyList`1<System.Type>)"},
-        {"type":"expose","target":185,"access":"public","member":"Of(System.Collections.Generic.IReadOnlyList`1<System.Type>)"},
-        {"type":"expose","target":186,"access":"internal","member":".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Host.ToolCommands+ToolCommand>)"},
-        {"type":"expose","target":186,"access":"internal","member":"Find(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":186,"access":"internal","member":"all"},
-        {"type":"expose","target":194,"access":"internal","member":"KeyOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"},
-        {"type":"expose","target":194,"access":"public","member":"Forms"},
-        {"type":"expose","target":194,"access":"public","member":"Select(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":229,"access":"public","member":"LineOf(Umpire.Kernels.Operation)"},
-        {"type":"expose","target":229,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
+        {"type":"expose","target":81,"access":"internal","member":"IsToolRequest(System.Type)"},
+        {"type":"expose","target":81,"access":"public","member":"Accepts(System.Type)"},
+        {"type":"expose","target":81,"access":"public","member":"Of(System.Collections.Generic.IReadOnlyList`1<System.Type>)"},
+        {"type":"expose","target":169,"access":"public","member":"Of(System.Collections.Generic.IReadOnlyList`1<System.Type>)"},
+        {"type":"expose","target":170,"access":"internal","member":".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Host.ToolCommands+ToolCommand>)"},
+        {"type":"expose","target":170,"access":"internal","member":"Find(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
+        {"type":"expose","target":170,"access":"internal","member":"all"},
+        {"type":"expose","target":178,"access":"internal","member":"KeyOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"},
+        {"type":"expose","target":178,"access":"public","member":"Forms"},
+        {"type":"expose","target":178,"access":"public","member":"Select(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
+        {"type":"expose","target":213,"access":"public","member":"LineOf(Umpire.Kernels.Operation)"},
+        {"type":"expose","target":213,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"use","target":8},
         {"type":"use","target":15},
         {"type":"use","target":27},
@@ -2680,9 +2600,9 @@
         {"type":"use","target":43},
         {"type":"use","target":44},
         {"type":"use","target":45},
-        {"type":"use","target":191},
-        {"type":"use","target":192},
-        {"type":"use","target":198}
+        {"type":"use","target":175},
+        {"type":"use","target":176},
+        {"type":"use","target":182}
       ]
     },
     {
@@ -2700,7 +2620,7 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[186]},
+        {"type":"implements","target":32,"args":[170]},
         {"type":"expose","target":27,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
         {"type":"expose","target":27,"access":"public","member":"Create"},
         {"type":"expose","target":47,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
@@ -2708,19 +2628,19 @@
         {"type":"expose","target":53,"access":"internal","member":"Target(System.Reflection.InterfaceMapping,System.String)"},
         {"type":"expose","target":55,"access":"internal","member":"Target(System.Reflection.InterfaceMapping,System.String)"},
         {"type":"expose","target":59,"access":"internal","member":"Target(System.Reflection.InterfaceMapping,System.String)"},
-        {"type":"expose","target":97,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
-        {"type":"expose","target":97,"access":"public","member":"Of(System.Type)"},
-        {"type":"expose","target":97,"access":"public","member":"Request"},
-        {"type":"expose","target":186,"access":"public","member":"Of(System.Type)"},
-        {"type":"expose","target":194,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
-        {"type":"expose","target":198,"access":"public","member":"Create"},
+        {"type":"expose","target":81,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
+        {"type":"expose","target":81,"access":"public","member":"Of(System.Type)"},
+        {"type":"expose","target":81,"access":"public","member":"Request"},
+        {"type":"expose","target":170,"access":"public","member":"Of(System.Type)"},
+        {"type":"expose","target":178,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"},
+        {"type":"expose","target":182,"access":"public","member":"Create"},
         {"type":"use","target":4},
         {"type":"use","target":26},
         {"type":"use","target":45},
         {"type":"use","target":54},
-        {"type":"use","target":192}
+        {"type":"use","target":176}
       ]
     },
     {
@@ -2737,15 +2657,15 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":226},
-        {"type":"expose","target":185,"access":"public","member":".ctor(Umpire.Cli.Host.ToolCommands)"},
+        {"type":"implements","target":210},
+        {"type":"expose","target":169,"access":"public","member":".ctor(Umpire.Cli.Host.ToolCommands)"},
         {"type":"use","target":11},
         {"type":"use","target":25},
-        {"type":"use","target":97},
-        {"type":"use","target":200},
-        {"type":"use","target":229},
-        {"type":"use","target":230},
-        {"type":"use","target":237}
+        {"type":"use","target":81},
+        {"type":"use","target":184},
+        {"type":"use","target":213},
+        {"type":"use","target":214},
+        {"type":"use","target":221}
       ]
     },
     {
@@ -2762,7 +2682,7 @@
         {"type":"mutable","members":["line","commands"]}
       ],
       "relations":[
-        {"type":"base","target":216},
+        {"type":"base","target":200},
         {"type":"implements","target":31},
         {"type":"expose","target":1,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
         {"type":"expose","target":1,"access":"public","member":"CreateServices()"},
@@ -2772,18 +2692,18 @@
         {"type":"expose","target":59,"access":"internal","member":"line"},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.String[])"},
         {"type":"expose","target":59,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"},
-        {"type":"expose","target":99,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
-        {"type":"expose","target":185,"access":"internal","member":"commands"},
-        {"type":"expose","target":220,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
-        {"type":"expose","target":223,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"},
-        {"type":"expose","target":229,"access":"public","member":"CancelsOnSignal(Umpire.Kernels.Operation)"},
-        {"type":"expose","target":229,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"},
+        {"type":"expose","target":83,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
+        {"type":"expose","target":169,"access":"internal","member":"commands"},
+        {"type":"expose","target":204,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
+        {"type":"expose","target":207,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"},
+        {"type":"expose","target":213,"access":"public","member":"CancelsOnSignal(Umpire.Kernels.Operation)"},
+        {"type":"expose","target":213,"access":"public","member":"OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"},
         {"type":"use","target":0},
         {"type":"use","target":2},
-        {"type":"use","target":97},
-        {"type":"use","target":187},
-        {"type":"use","target":219},
-        {"type":"use","target":226}
+        {"type":"use","target":81},
+        {"type":"use","target":171},
+        {"type":"use","target":203},
+        {"type":"use","target":210}
       ]
     },
     {
@@ -2800,12 +2720,12 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"expose","target":222,"access":"public","member":"All()"},
-        {"type":"use","target":114},
-        {"type":"use","target":149},
-        {"type":"use","target":177},
-        {"type":"use","target":184},
-        {"type":"use","target":190}
+        {"type":"expose","target":206,"access":"public","member":"All()"},
+        {"type":"use","target":98},
+        {"type":"use","target":133},
+        {"type":"use","target":161},
+        {"type":"use","target":168},
+        {"type":"use","target":174}
       ]
     },
     {
@@ -2821,7 +2741,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":238}
+        {"type":"base","target":222}
       ]
     },
     {
@@ -2837,9 +2757,9 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":236},
-        {"type":"implements","target":240},
-        {"type":"use","target":241}
+        {"type":"implements","target":220},
+        {"type":"implements","target":224},
+        {"type":"use","target":225}
       ]
     },
     {
@@ -2855,11 +2775,11 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":236},
-        {"type":"implements","target":240},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":198,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
-        {"type":"use","target":241}
+        {"type":"implements","target":220},
+        {"type":"implements","target":224},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":182,"access":"public","member":"From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"},
+        {"type":"use","target":225}
       ]
     },
     {
@@ -2877,11 +2797,11 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[193]},
-        {"type":"implements","target":233},
-        {"type":"implements","target":241},
+        {"type":"implements","target":32,"args":[177]},
+        {"type":"implements","target":217},
+        {"type":"implements","target":225},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32)"},
-        {"type":"use","target":193}
+        {"type":"use","target":177}
       ]
     },
     {
@@ -2899,7 +2819,7 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[194]},
+        {"type":"implements","target":32,"args":[178]},
         {"type":"expose","target":6,"access":"public","member":"Listed"},
         {"type":"expose","target":6,"access":"public","member":"Selects(System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":6,"access":"public","member":"TakesName"},
@@ -2919,12 +2839,12 @@
         {"type":"expose","target":59,"access":"public","member":"Summary"},
         {"type":"expose","target":59,"access":"public","member":"Usage"},
         {"type":"expose","target":59,"access":"public","member":"Words"},
-        {"type":"expose","target":196,"access":"public","member":"Missing(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption)"},
-        {"type":"expose","target":196,"access":"public","member":"Options"},
+        {"type":"expose","target":180,"access":"public","member":"Missing(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption)"},
+        {"type":"expose","target":180,"access":"public","member":"Options"},
         {"type":"use","target":11},
         {"type":"use","target":42},
         {"type":"use","target":45},
-        {"type":"use","target":194}
+        {"type":"use","target":178}
       ]
     },
     {
@@ -2954,20 +2874,20 @@
         {"type":"expose","target":59,"access":"public","member":"Name"},
         {"type":"expose","target":59,"access":"public","member":"Parse(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":59,"access":"public","member":"Value(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption)"},
-        {"type":"expose","target":194,"access":"internal","member":".ctor(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.String,System.Collections.Generic.Dictionary`2<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption,System.Collections.Generic.List`1<System.String>>)"},
-        {"type":"expose","target":194,"access":"internal","member":"form"},
-        {"type":"expose","target":194,"access":"public","member":"Form"},
-        {"type":"expose","target":194,"access":"public","member":"Parse(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":195,"access":"public","member":"Parse(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":196,"access":"internal","member":".ctor(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.String,System.Collections.Generic.Dictionary`2<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption,System.Collections.Generic.List`1<System.String>>)"},
-        {"type":"expose","target":196,"access":"internal","member":"values"},
-        {"type":"expose","target":196,"access":"public","member":"All(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption)"},
-        {"type":"expose","target":196,"access":"public","member":"Value(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption)"},
+        {"type":"expose","target":178,"access":"internal","member":".ctor(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.String,System.Collections.Generic.Dictionary`2<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption,System.Collections.Generic.List`1<System.String>>)"},
+        {"type":"expose","target":178,"access":"internal","member":"form"},
+        {"type":"expose","target":178,"access":"public","member":"Form"},
+        {"type":"expose","target":178,"access":"public","member":"Parse(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
+        {"type":"expose","target":179,"access":"public","member":"Parse(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
+        {"type":"expose","target":180,"access":"internal","member":".ctor(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.String,System.Collections.Generic.Dictionary`2<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption,System.Collections.Generic.List`1<System.String>>)"},
+        {"type":"expose","target":180,"access":"internal","member":"values"},
+        {"type":"expose","target":180,"access":"public","member":"All(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption)"},
+        {"type":"expose","target":180,"access":"public","member":"Value(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption)"},
         {"type":"use","target":11},
         {"type":"use","target":43},
         {"type":"use","target":44},
         {"type":"use","target":45},
-        {"type":"use","target":200}
+        {"type":"use","target":184}
       ]
     },
     {
@@ -2985,7 +2905,7 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[196]},
+        {"type":"implements","target":32,"args":[180]},
         {"type":"expose","target":6,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.Boolean,System.Boolean)"},
         {"type":"expose","target":6,"access":"public","member":"Many"},
         {"type":"expose","target":6,"access":"public","member":"Required"},
@@ -2995,7 +2915,7 @@
         {"type":"expose","target":59,"access":"public","member":"Names"},
         {"type":"expose","target":59,"access":"public","member":"Usage"},
         {"type":"expose","target":59,"access":"public","member":"Value"},
-        {"type":"use","target":196}
+        {"type":"use","target":180}
       ]
     },
     {
@@ -3019,8 +2939,8 @@
         {"type":"use","target":34},
         {"type":"use","target":38},
         {"type":"use","target":43},
-        {"type":"use","target":200},
-        {"type":"use","target":208}
+        {"type":"use","target":184},
+        {"type":"use","target":192}
       ]
     },
     {
@@ -3038,19 +2958,19 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[198]},
+        {"type":"implements","target":32,"args":[182]},
         {"type":"expose","target":13,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
         {"type":"expose","target":13,"access":"public","member":"Args"},
         {"type":"expose","target":13,"access":"public","member":"Commands"},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
         {"type":"expose","target":59,"access":"public","member":"Args"},
-        {"type":"expose","target":194,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
-        {"type":"expose","target":194,"access":"public","member":"Commands"},
-        {"type":"expose","target":194,"access":"public","member":"Input(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"},
-        {"type":"expose","target":195,"access":"public","member":"Input(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"},
+        {"type":"expose","target":178,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"},
+        {"type":"expose","target":178,"access":"public","member":"Commands"},
+        {"type":"expose","target":178,"access":"public","member":"Input(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"},
+        {"type":"expose","target":179,"access":"public","member":"Input(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"},
         {"type":"use","target":11},
         {"type":"use","target":45},
-        {"type":"use","target":198}
+        {"type":"use","target":182}
       ]
     },
     {
@@ -3074,9 +2994,9 @@
         {"type":"use","target":45},
         {"type":"use","target":51},
         {"type":"use","target":52},
-        {"type":"use","target":97},
-        {"type":"use","target":200},
-        {"type":"use","target":209}
+        {"type":"use","target":81},
+        {"type":"use","target":184},
+        {"type":"use","target":193}
       ]
     },
     {
@@ -3111,22 +3031,22 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":242},
-        {"type":"implements","target":234},
-        {"type":"implements","target":235},
-        {"type":"expose","target":92,"access":"public","member":"Run(TRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"},
-        {"type":"expose","target":95,"access":"public","member":"Run(TRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":232,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"},
-        {"type":"expose","target":237,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"},
+        {"type":"base","target":226},
+        {"type":"implements","target":218},
+        {"type":"implements","target":219},
+        {"type":"expose","target":76,"access":"public","member":"Run(TRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"},
+        {"type":"expose","target":79,"access":"public","member":"Run(TRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":216,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"},
+        {"type":"expose","target":221,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"},
         {"type":"use","target":25},
         {"type":"use","target":49},
         {"type":"use","target":57},
-        {"type":"use","target":193},
-        {"type":"use","target":200},
-        {"type":"use","target":230},
-        {"type":"use","target":231},
-        {"type":"use","target":240}
+        {"type":"use","target":177},
+        {"type":"use","target":184},
+        {"type":"use","target":214},
+        {"type":"use","target":215},
+        {"type":"use","target":224}
       ]
     },
     {
@@ -3149,18 +3069,18 @@
         {"type":"expose","target":43,"access":"public","member":"StoppedExitCode"},
         {"type":"expose","target":43,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
         {"type":"expose","target":59,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
-        {"type":"expose","target":92,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
-        {"type":"expose","target":94,"access":"internal","member":"Stop(System.Diagnostics.Process,System.TimeSpan)"},
-        {"type":"expose","target":95,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
-        {"type":"expose","target":96,"access":"internal","member":"Stop(System.Diagnostics.Process,System.TimeSpan)"},
-        {"type":"expose","target":96,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
+        {"type":"expose","target":76,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
+        {"type":"expose","target":78,"access":"internal","member":"Stop(System.Diagnostics.Process,System.TimeSpan)"},
+        {"type":"expose","target":79,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
+        {"type":"expose","target":80,"access":"internal","member":"Stop(System.Diagnostics.Process,System.TimeSpan)"},
+        {"type":"expose","target":80,"access":"public","member":"Stream(System.Diagnostics.ProcessStartInfo,System.Collections.Generic.IReadOnlyList`1<System.String>,System.TimeSpan,System.Threading.CancellationToken)"},
         {"type":"use","target":10},
         {"type":"use","target":18},
         {"type":"use","target":44},
         {"type":"use","target":49},
         {"type":"use","target":56},
-        {"type":"use","target":93},
-        {"type":"use","target":203}
+        {"type":"use","target":77},
+        {"type":"use","target":187}
       ]
     },
     {
@@ -3178,7 +3098,7 @@
       "relations":[
         {"type":"base","target":47},
         {"type":"expose","target":21,"access":"public","member":"Terminate(System.Diagnostics.Process)"},
-        {"type":"expose","target":99,"access":"public","member":"Terminate(System.Diagnostics.Process)"},
+        {"type":"expose","target":83,"access":"public","member":"Terminate(System.Diagnostics.Process)"},
         {"type":"use","target":18},
         {"type":"use","target":19},
         {"type":"use","target":22},
@@ -3208,16 +3128,16 @@
         {"type":"expose","target":43,"access":"public","member":"Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"},
         {"type":"expose","target":59,"access":"public","member":"Run(System.String,System.String[])"},
         {"type":"expose","target":59,"access":"public","member":"Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"},
-        {"type":"expose","target":92,"access":"public","member":"Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"},
-        {"type":"expose","target":95,"access":"public","member":"Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"},
-        {"type":"expose","target":96,"access":"public","member":"StopTime"},
-        {"type":"expose","target":205,"access":"public","member":"Run(System.String,System.String[])"},
+        {"type":"expose","target":76,"access":"public","member":"Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"},
+        {"type":"expose","target":79,"access":"public","member":"Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"},
+        {"type":"expose","target":80,"access":"public","member":"StopTime"},
+        {"type":"expose","target":189,"access":"public","member":"Run(System.String,System.String[])"},
         {"type":"use","target":17},
         {"type":"use","target":18},
         {"type":"use","target":21},
         {"type":"use","target":22},
         {"type":"use","target":40},
-        {"type":"use","target":202}
+        {"type":"use","target":186}
       ]
     },
     {
@@ -3235,12 +3155,12 @@
       ],
       "relations":[
         {"type":"base","target":47},
-        {"type":"implements","target":32,"args":[205]},
+        {"type":"implements","target":32,"args":[189]},
         {"type":"expose","target":43,"access":"public","member":".ctor(System.Int32,System.String)"},
         {"type":"expose","target":43,"access":"public","member":"ExitCode"},
         {"type":"expose","target":59,"access":"public","member":".ctor(System.Int32,System.String)"},
         {"type":"expose","target":59,"access":"public","member":"Output"},
-        {"type":"use","target":205}
+        {"type":"use","target":189}
       ]
     },
     {
@@ -3256,10 +3176,10 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":221,"args":[239]},
-        {"type":"implements","target":224},
-        {"type":"implements","target":225,"args":[239]},
-        {"type":"use","target":239}
+        {"type":"base","target":205,"args":[223]},
+        {"type":"implements","target":208},
+        {"type":"implements","target":209,"args":[223]},
+        {"type":"use","target":223}
       ]
     },
     {
@@ -3302,7 +3222,7 @@
       "name":"Umpire.Hosts.Console.ConsoleHost",
       "assembly":"Umpire.Hosts.Console",
       "relations":[
-        {"type":"base","target":219}
+        {"type":"base","target":203}
       ]
     },
     {
@@ -3331,7 +3251,7 @@
       "name":"Umpire.Kernels.App`1",
       "assembly":"Umpire.Kernels",
       "relations":[
-        {"type":"base","target":217}
+        {"type":"base","target":201}
       ]
     },
     {
@@ -3405,7 +3325,7 @@
       "name":"Umpire.Vsa.Composition.Plugin",
       "assembly":"Umpire.Vsa.Composition",
       "relations":[
-        {"type":"base","target":227}
+        {"type":"base","target":211}
       ]
     },
     {

@@ -6360,7 +6360,7 @@
       "name":"System.Runtime.CompilerServices.IsExternalInit",
       "assembly":"Umpire.Engine",
       "paths":[
-        "C:/Dev/vsa-template.wt/orch-b95018ad/src/packages/Umpire/build/Polyfills~/IsExternalInit.cs"
+        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
       ],
       "tags":[
         "class",
@@ -6714,17 +6714,16 @@
       ],
       "relations":[
         {"type":"base","target":258},
-        {"type":"expose","target":195,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
-        {"type":"expose","target":200,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
+        {"type":"expose","target":195,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>,System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
+        {"type":"expose","target":200,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>,System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
         {"type":"expose","target":306,"access":"internal","member":"AppEntryType"},
-        {"type":"expose","target":306,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
-        {"type":"expose","target":512,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
+        {"type":"expose","target":306,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>,System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
+        {"type":"expose","target":512,"access":"public","member":"Of(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>,System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ProjectFacts>)"},
         {"type":"use","target":190},
         {"type":"use","target":198},
         {"type":"use","target":203},
         {"type":"use","target":250},
         {"type":"use","target":251},
-        {"type":"use","target":307},
         {"type":"use","target":449},
         {"type":"use","target":556},
         {"type":"use","target":557},
@@ -8968,11 +8967,13 @@
         {"type":"expose","target":512,"access":"public","member":"Save(System.String,Umpire.CheckModel.ProjectFacts,System.String)"},
         {"type":"expose","target":512,"access":"public","member":"SaveLibrary(System.String,Umpire.CheckModel.ProjectFacts)"},
         {"type":"use","target":200},
+        {"type":"use","target":242},
         {"type":"use","target":250},
         {"type":"use","target":307},
         {"type":"use","target":385},
         {"type":"use","target":449},
-        {"type":"use","target":541}
+        {"type":"use","target":541},
+        {"type":"use","target":610}
       ]
     },
     {
@@ -9366,6 +9367,7 @@
       ],
       "relations":[
         {"type":"base","target":258},
+        {"type":"expose","target":186,"access":"internal","member":"IsCompilerMade(Umpire.CheckModel.TypeName)"},
         {"type":"expose","target":186,"access":"internal","member":"IsExposed(Umpire.CheckModel.MemberFact,Umpire.CheckModel.TypeName)"},
         {"type":"expose","target":190,"access":"internal","member":"Entry(Umpire.CheckModel.TypeName,System.Collections.Generic.Dictionary`2<Umpire.CheckModel.TypeName,System.Int32>)"},
         {"type":"expose","target":190,"access":"internal","member":"Relations(System.Collections.Generic.List`1<Umpire.CheckModel.FactsWriter+Pending>,System.Collections.Generic.Dictionary`2<Umpire.CheckModel.TypeName,System.Int32>)"},
@@ -9412,6 +9414,7 @@
         {"type":"expose","target":562,"access":"internal","member":"Add(Umpire.CheckModel.TypeName,System.String,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.String,System.String)"},
         {"type":"expose","target":562,"access":"internal","member":"Args(Umpire.CheckModel.TypeShape,Umpire.CheckModel.TypeContent)"},
         {"type":"expose","target":562,"access":"internal","member":"Entry(Umpire.CheckModel.TypeName,System.Collections.Generic.Dictionary`2<Umpire.CheckModel.TypeName,System.Int32>)"},
+        {"type":"expose","target":562,"access":"internal","member":"IsCompilerMade(Umpire.CheckModel.TypeName)"},
         {"type":"expose","target":562,"access":"internal","member":"IsExposed(Umpire.CheckModel.MemberFact,Umpire.CheckModel.TypeName)"},
         {"type":"expose","target":562,"access":"internal","member":"Local(Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsWriter+Placed>)"},
         {"type":"expose","target":562,"access":"internal","member":"Outside(Umpire.CheckModel.TypeName,Umpire.CheckModel.TypeName)"},
