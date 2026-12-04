@@ -74,6 +74,23 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     }
 
     [Test]
+    public void A_build_with_no_pdb_gives_the_same_findings_as_a_build_with_pdb() {
+        Write("Definition/ShopDefinition.cs", Failing);
+        var withPdb = Findings(Build());
+        var artifacts = Path.Combine(Workspace.Src, "artifacts");
+        foreach (var pdb in Directory.GetFiles(artifacts, "*.pdb", SearchOption.AllDirectories)) {
+            File.Delete(pdb);
+        }
+
+        var build = Build("-p:DebugType=none", "--no-incremental");
+
+        var bin = Path.Combine(Workspace.Src, "artifacts", "bin");
+        Assert.That(Directory.GetFiles(bin, "*.pdb", SearchOption.AllDirectories), Is.Empty);
+        Assert.That(withPdb, Has.Some.StartsWith("UMP020301"));
+        Assert.That(Findings(build), Is.EqualTo(withPdb));
+    }
+
+    [Test]
     public void The_definitions_folder_has_no_pdb() {
         Build().EnsureSuccess();
 
@@ -235,6 +252,12 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         Assert.That(Build().Output, Does.Not.Contain("UMP030513"));
     }
+
+    static IReadOnlyList<string> Findings(DotnetResult build) =>
+        [.. System.Text.RegularExpressions.Regex.Matches(build.Output, @"(?:warning|error) (UMP\d+: [^\[\r\n]*)")
+            .Select(match => match.Groups[1].Value.Trim())
+            .Where(line => !line.StartsWith("UMP030202", StringComparison.Ordinal))
+            .Distinct().Order(StringComparer.Ordinal)];
 
     IReadOnlyList<string> Definitions(string pattern) =>
         [.. Directory.GetFiles(Path.Combine(Workspace.Src, "artifacts", "bin"), pattern, SearchOption.AllDirectories)
