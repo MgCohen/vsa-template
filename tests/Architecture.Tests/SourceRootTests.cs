@@ -24,7 +24,7 @@ public sealed class SourceRootTests {
 
     [Test]
     public void A_relative_document_resolves_against_the_source_root() {
-        var sources = BinReader.Sources([Path.Combine(output, "Game.Package.dll")], project.Root);
+        var sources = Engine.Tests.PdbSources.Sources([Path.Combine(output, "Game.Package.dll")], project.Root);
 
         Assert.That(sources["Game.Host.GameHost"].File,
             Is.EqualTo(Path.Combine(project.Root, "Packages", "com.vendor.game", "App", "Host", "GameHost.cs")));

@@ -46,17 +46,6 @@ public sealed class BinReader : IDisposable {
             .SelectMany(folder => Directory.GetFiles(folder, "*.dll"))
             .DistinctBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
 
-    public static IReadOnlyDictionary<string, Source> Sources(IEnumerable<string> files, string? sourceRoot = null) {
-        var sources = new Dictionary<string, Source>();
-        foreach (var file in files) {
-            using var symbols = new SymbolReader(file, sourceRoot);
-            foreach (var type in symbols.TypeSources()) {
-                sources.TryAdd(type.FullName, type.Source);
-            }
-        }
-        return sources;
-    }
-
     public static string? SourceFolder(IEnumerable<Source> sources) {
         var files = sources.Select(s => Path.GetFullPath(s.File)).ToList();
         if (CommonFolder(files) is not { } all) {

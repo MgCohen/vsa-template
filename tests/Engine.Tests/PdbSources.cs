@@ -3,6 +3,7 @@ namespace Engine.Tests;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
+using Umpire.Architecture;
 using Umpire.Kernels;
 
 static class PdbSources {
@@ -10,7 +11,7 @@ static class PdbSources {
         var found = new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);
         foreach (var dll in BinReader.ReferencesFirst(bin, options?.References ?? [])) {
             try {
-                using var symbols = new SymbolReader(dll, options?.SourceRoot);
+                using var symbols = new SymbolReader(WithPdb(bin, dll), options?.SourceRoot);
                 if (symbols.HasSymbols) {
                     found.TryAdd(Path.GetFileNameWithoutExtension(dll), new ProjectSources(symbols.Documents(), [.. symbols.TypeSources()]));
                 }
@@ -19,6 +20,22 @@ static class PdbSources {
             }
         }
         return found;
+    }
+
+    public static IReadOnlyDictionary<string, Source> Sources(IEnumerable<string> files, string? sourceRoot = null) {
+        var sources = new Dictionary<string, Source>();
+        foreach (var file in files) {
+            using var symbols = new SymbolReader(file, sourceRoot);
+            foreach (var type in symbols.TypeSources()) {
+                sources.TryAdd(type.FullName, type.Source);
+            }
+        }
+        return sources;
+    }
+
+    static string WithPdb(string bin, string dll) {
+        var copy = Path.Combine(bin, Path.GetFileName(dll));
+        return File.Exists(Path.ChangeExtension(dll, ".pdb")) || !File.Exists(Path.ChangeExtension(copy, ".pdb")) ? dll : copy;
     }
 
     public static ReadOptions Options(string bin, ReadOptions? options = null) {

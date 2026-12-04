@@ -74,15 +74,10 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     }
 
     [Test]
-    public void A_definition_with_an_embedded_pdb_leaves_no_stale_pdb() {
-        Build().EnsureSuccess();
-        Write("Definition/Shop.Definition.csproj",
-            "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><DebugType>embedded</DebugType></PropertyGroup>"
-            + "<ItemGroup><PackageReference Include=\"Umpire.Vsa.Definition\" PrivateAssets=\"all\" /></ItemGroup></Project>");
-
+    public void The_definitions_folder_has_no_pdb() {
         Build().EnsureSuccess();
 
-        Assert.That(Definitions("Shop.Definition.pdb"), Is.Empty);
+        Assert.That(Definitions("*.pdb"), Is.Empty);
         Assert.That(Definitions("Shop.Definition.dll"), Is.Not.Empty);
     }
 

@@ -12,7 +12,7 @@ public sealed class EmbeddedPdbTests {
 
     [Test]
     public void The_shipped_assembly_gives_the_source_path_of_each_type_under_the_mapped_root() {
-        var sources = BinReader.Sources([VsaBundle]);
+        var sources = Engine.Tests.PdbSources.Sources([VsaBundle]);
 
         Assert.That(sources["Umpire.Vsa.Contracts.Requests.IResponse"].File,
             Does.StartWith("/_/packs/Vsa/Kernel/Contracts/Requests/"));
@@ -20,21 +20,21 @@ public sealed class EmbeddedPdbTests {
 
     [Test]
     public void A_record_with_no_body_in_the_shipped_definition_assembly_has_its_source_path() {
-        var sources = BinReader.Sources([DefinitionBundle]);
+        var sources = Engine.Tests.PdbSources.Sources([DefinitionBundle]);
 
         Assert.That(sources["Umpire.Architecture.Blocks.Definition"].File, Does.StartWith("/_/architecture/Concepts/Blocks/"));
     }
 
     [Test]
     public void The_shipped_runtime_assembly_holds_no_definition_type() {
-        var sources = BinReader.Sources([Bundle]);
+        var sources = Engine.Tests.PdbSources.Sources([Bundle]);
 
         Assert.That(sources.Values.Select(source => source.File), Has.None.Matches<string>(IsDefinitionSource));
     }
 
     [Test]
     public void The_shipped_core_assembly_holds_no_VSA_type() {
-        var sources = BinReader.Sources([Bundle]);
+        var sources = Engine.Tests.PdbSources.Sources([Bundle]);
 
         Assert.That(sources.Keys, Has.None.StartsWith("Umpire.Vsa."));
         Assert.That(sources.Values.Select(source => source.File), Has.None.StartsWith("/_/packs/"));
@@ -42,7 +42,7 @@ public sealed class EmbeddedPdbTests {
 
     [Test]
     public void The_shipped_VSA_assembly_holds_only_the_VSA_kernel() {
-        var files = BinReader.Sources([VsaBundle]).Values.Select(source => source.File)
+        var files = Engine.Tests.PdbSources.Sources([VsaBundle]).Values.Select(source => source.File)
             .Where(file => !file.StartsWith("/_/packages/Umpire/build/Polyfills~/", StringComparison.Ordinal)).ToList();
 
         Assert.That(files, Is.Not.Empty.And.All.StartsWith("/_/packs/Vsa/Kernel/"));
@@ -51,7 +51,7 @@ public sealed class EmbeddedPdbTests {
 
     [Test]
     public void A_type_of_the_shipped_assembly_binds_to_the_body_of_its_kernel_block() {
-        var source = BinReader.Sources([VsaBundle])["Umpire.Vsa.Contracts.Requests.IResponse"];
+        var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Contracts.Requests.IResponse"];
         var type = new TypeFacts("Umpire.Vsa.Contracts.Requests.IResponse", "IResponse", "Umpire.Vsa", source, [], [], [], []);
 
         var bound = new ResolvedDefinition(new VsaDefinition()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);

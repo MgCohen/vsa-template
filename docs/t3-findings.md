@@ -15,7 +15,7 @@ The items below still need a fix. The full text of each item is in its section.
 | Architecture | 7 |
 | Stamps | 4 |
 | Rules and API | 5 |
-| Docs and tests | 6 |
+| Docs and tests | 7 |
 
 ### Facts
 
@@ -70,6 +70,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F60: delete the old state folders by hand in each consumer.
 - F67: vsa-unity follows the migration list (hand-over).
 - F69: give the fixtures facts files, then remove the PDB source helper of the tests.
+- F70: find why two CLI build tests sometimes fail in less than 60 ms.
 
 ## Overview
 
@@ -137,6 +138,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F67 | Hand-over to vsa-unity: old state names | 6 | Hand-over |
 | F68 | Used blocks with no facts | B2-1 | Not found, not checked |
 | F69 | PDB sources in the tests | B2-1 | Test helper |
+| F70 | Flaky CLI build tests | B2-3 | Passed on a rerun |
 
 ## F1: facts top fields for T1
 
@@ -707,6 +709,13 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** none. `PdbSources` (`tests/Engine.Tests/PdbSources.cs`) reads the PDBs of the test bin and gives the same source data to the bin read. The engine tests register it in place of the bin source. `SourceRootTests` now tests the source root of this helper; PR B2-4 removes the source root.
 - **Ignored tests:** none.
 - **Fix needs:** facts files for the fixtures, then the tests read them and `PdbSources` goes.
+
+## F70: flaky CLI build tests
+
+- **Break:** in one full run of the B2-2 branch, `ANet8AppWithAPackVariantBuilds` and `ScaffoldedAppBuildsAndRuns` (`tests/Cli`) failed in 58 ms and 30 ms, before a build could start. A second run of the two tests passed. The probable cause is a setup race (feed or workspace lock), not a change of B2.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** find the shared state of the two tests, and make the setup safe in a parallel run.
 
 ## Migration list for consumers
 
