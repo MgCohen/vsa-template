@@ -3,13 +3,13 @@ namespace Umpire.CheckModel;
 using Umpire.Config;
 using Umpire.Utility;
 
-// The State/ folder of one root config. The check reads only these files: State/Architectures/ and State/Snapshots/.
-// The paths in the snapshots (block, projectFile) and in the architecture files (sources) are relative to Root.
+// The State/ folder of one root config. The check reads only these files: State/Definitions/ and State/Snapshots/.
+// The paths in the snapshots (block, projectFile) and in the definition files (sources) are relative to Root.
 public sealed class StateFiles {
     const string DefinitionFolder = "Definition";
 
     readonly Lazy<IReadOnlyList<SavedSnapshot>> snapshots;
-    readonly Lazy<IReadOnlyList<SavedArchitecture>> architectures;
+    readonly Lazy<IReadOnlyList<SavedDefinition>> definitions;
     readonly List<SnapshotProblem> problems = [];
 
     StateFiles(string folder, string root, IConceptChains? bridge) {
@@ -17,7 +17,7 @@ public sealed class StateFiles {
         Root = BlockPath.Full(root);
         Bridge = bridge;
         snapshots = new(() => ReadSnapshots());
-        architectures = new(() => ReadArchitectures());
+        definitions = new(() => ReadDefinitions());
     }
 
     public StateLayout Layout { get; }
@@ -31,7 +31,7 @@ public sealed class StateFiles {
     // The snapshots whose project file exists. A snapshot with no projectFile (a test, an old file) is kept.
     public IReadOnlyList<SavedSnapshot> Snapshots => snapshots.Value;
 
-    public IReadOnlyList<SavedArchitecture> Architectures => architectures.Value;
+    public IReadOnlyList<SavedDefinition> Definitions => definitions.Value;
 
     public IReadOnlyList<SnapshotProblem> Problems {
         get {
@@ -69,14 +69,14 @@ public sealed class StateFiles {
             return null;
         }
         var local = new HashSet<string>(definition.Snapshot.Files.SelectMany(f => f.Types).Select(t => t.Name.FullName), StringComparer.Ordinal);
-        var named = Architectures.Where(a => local.Contains(a.Data.NameType.FullName)).ToList();
-        return Only(named.Count > 0 ? named : [.. Architectures.Where(a => a.Data.Types.Any(t => local.Contains(t.Name)))]);
+        var named = Definitions.Where(a => local.Contains(a.Data.NameType.FullName)).ToList();
+        return Only(named.Count > 0 ? named : [.. Definitions.Where(a => a.Data.Types.Any(t => local.Contains(t.Name)))]);
     }
 
-    // Selection (b): the first kernel of the chain (most derived first) that the kernel field of one architecture file names.
+    // Selection (b): the first kernel of the chain (most derived first) that the kernel field of one definition file names.
     public string? ByKernel(IEnumerable<string> kernels) {
         foreach (var kernel in kernels) {
-            var found = Architectures.Where(a => a.Data.KernelName == kernel).ToList();
+            var found = Definitions.Where(a => a.Data.KernelName == kernel).ToList();
             if (found.Count > 0) {
                 return Only(found);
             }
@@ -84,8 +84,8 @@ public sealed class StateFiles {
         return null;
     }
 
-    public SavedArchitecture? Definition(string fullTypeName) =>
-        Architectures.FirstOrDefault(a => a.Name == fullTypeName);
+    public SavedDefinition? Definition(string fullTypeName) =>
+        Definitions.FirstOrDefault(a => a.Name == fullTypeName);
 
     // The clean step: deletes each snapshot file whose project file does not exist. It returns the deleted files.
     public IReadOnlyList<string> Clean() {
@@ -103,7 +103,7 @@ public sealed class StateFiles {
         return removed;
     }
 
-    static string? Only(List<SavedArchitecture> found) => found.Count == 1 ? found[0].Name : null;
+    static string? Only(List<SavedDefinition> found) => found.Count == 1 ? found[0].Name : null;
 
     static bool IsSame(string one, string other) =>
         string.Equals(BlockPath.Full(one), BlockPath.Full(other), RelativePath.Comparison);
@@ -129,16 +129,16 @@ public sealed class StateFiles {
         return found;
     }
 
-    List<SavedArchitecture> ReadArchitectures() {
-        var found = new List<SavedArchitecture>();
-        foreach (var file in Files(Layout.Architectures, StateLayout.ArchitectureExtension)) {
+    List<SavedDefinition> ReadDefinitions() {
+        var found = new List<SavedDefinition>();
+        foreach (var file in Files(Layout.Definitions, StateLayout.DefinitionExtension)) {
             try {
-                var name = Path.GetFileName(file).Substring(0, Path.GetFileName(file).Length - StateLayout.ArchitectureExtension.Length);
+                var name = Path.GetFileName(file).Substring(0, Path.GetFileName(file).Length - StateLayout.DefinitionExtension.Length);
                 var text = StateFile.Read(file);
                 if (!DefinitionData.IsCurrent(text)) {
                     continue;
                 }
-                found.Add(new SavedArchitecture(name, file, DefinitionData.Read(text)));
+                found.Add(new SavedDefinition(name, file, DefinitionData.Read(text)));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
             } catch (FormatException e) {
@@ -155,4 +155,4 @@ public sealed class StateFiles {
 
 public sealed record SavedSnapshot(string File, Snapshot Snapshot, LoadedSnapshot Loaded);
 
-public sealed record SavedArchitecture(string Name, string File, DefinitionData Data);
+public sealed record SavedDefinition(string Name, string File, DefinitionData Data);

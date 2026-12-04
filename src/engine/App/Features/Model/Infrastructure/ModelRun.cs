@@ -141,7 +141,7 @@ public sealed class ModelRun {
         : null;
 
     // The selection order (decision 5): (a) the Definition/ folder of the block, (b) the kernel chain of the app class matched to
-    // the kernel field of the architecture files (on the first build, before the files exist, the architecture of the same
+    // the kernel field of the definition files (on the first build, before the files exist, the architecture of the same
     // kernel in the referenced assemblies), (c) umpire.architecture.
     static string? DefinitionNameOf(SnapshotTarget place, IModelFacts facts) {
         var state = StateFiles.At(place.StateFolder, RootOf(place));
@@ -153,7 +153,7 @@ public sealed class ModelRun {
     // The type checks of the compile: the definition and the other snapshots come from State/. A project with a project file
     // outside the block folder is not checked (no project file, for example Unity: checked): State/ does not tell which other project is in an inner block. The
     // compile reads no DLL, so it does not check a use of an external type with no source path (IgnoresUnknown). A block with
-    // no architecture file yet (the first build) is not checked: the compile only saves the snapshot.
+    // no definition file yet (the first build) is not checked: the compile only saves the snapshot.
     static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, SnapshotTarget target, List<Finding> notices) {
         var block = target.BlockFolder;
         if (target.ProjectFile is { } file
@@ -162,7 +162,7 @@ public sealed class ModelRun {
         }
         var read = new Lazy<IModelFacts>(() => source.Read(new ModelQuery(project, block)));
         var state = StateFiles.At(target.StateFolder, RootOf(target), new CompileChains(() => read.Value));
-        if (state.Architectures.Count == 0) {
+        if (state.Definitions.Count == 0) {
             return null;
         }
         var facts = read.Value;

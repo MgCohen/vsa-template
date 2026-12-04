@@ -5,17 +5,17 @@ using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Vsa.Definition;
 
-public sealed class ArchitectureFileTests {
+public sealed class DefinitionFileTests {
     [Test]
     public void The_file_has_the_full_type_name_the_parts_and_the_kernel_and_no_sources() {
         using var root = new TempRoot();
 
-        var file = ArchitectureFile.Write(new VsaDefinition(), root.State);
+        var file = DefinitionFile.Write(new VsaDefinition(), root.State);
 
         var text = File.ReadAllText(file);
         var saved = DefinitionData.Read(text);
         Assert.Multiple(() => {
-            Assert.That(file, Is.EqualTo(Path.Combine(root.State, "Architectures", "Umpire.Vsa.Definition.VsaDefinition.architecture.json")));
+            Assert.That(file, Is.EqualTo(Path.Combine(root.State, "Definitions", "Umpire.Vsa.Definition.VsaDefinition.definition.json")));
             Assert.That(saved.Version, Is.EqualTo(DefinitionData.CurrentVersion));
             Assert.That(saved.NameType.FullName, Is.EqualTo("Umpire.Vsa.Definition.VsaDefinition"));
             Assert.That(saved.Parts, Is.Not.Empty);
@@ -28,10 +28,10 @@ public sealed class ArchitectureFileTests {
     public void Two_writes_give_the_same_bytes_with_LF_and_no_BOM() {
         using var root = new TempRoot();
 
-        var file = ArchitectureFile.Write(new VsaDefinition(), root.State);
+        var file = DefinitionFile.Write(new VsaDefinition(), root.State);
         var first = File.ReadAllBytes(file);
         File.Delete(file);
-        ArchitectureFile.Write(new VsaDefinition(), root.State);
+        DefinitionFile.Write(new VsaDefinition(), root.State);
         var second = File.ReadAllBytes(file);
 
         Assert.Multiple(() => {
@@ -44,14 +44,14 @@ public sealed class ArchitectureFileTests {
 
     [Test]
     public void The_types_are_sorted_by_name_then_assembly() {
-        var types = ArchitectureFile.Of(new VsaDefinition()).Types;
+        var types = DefinitionFile.Of(new VsaDefinition()).Types;
 
         Assert.That(types, Is.EqualTo(types.OrderBy(t => t.Name, StringComparer.Ordinal).ThenBy(t => t.Assembly, StringComparer.Ordinal)));
     }
 
     [Test]
     public void An_architecture_with_no_kernel_has_no_kernel_field() {
-        var text = ArchitectureFile.Of(new EveryFormDefinition()).Write();
+        var text = DefinitionFile.Of(new EveryFormDefinition()).Write();
 
         Assert.That(text, Does.Not.Contain("\"kernel\""));
     }

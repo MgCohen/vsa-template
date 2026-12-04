@@ -77,8 +77,8 @@ public sealed class StateConfigTests {
         var state = Path.Combine(root, "State");
         var layout = new StateLayout(state);
 
-        Assert.That(layout.ArchitectureFile("Notes.Definition.NotesDefinition"),
-            Is.EqualTo(Path.Combine(state, "Architectures", "Notes.Definition.NotesDefinition.architecture.json")));
+        Assert.That(layout.DefinitionFile("Notes.Definition.NotesDefinition"),
+            Is.EqualTo(Path.Combine(state, "Definitions", "Notes.Definition.NotesDefinition.definition.json")));
         Assert.That(layout.SnapshotFile("Notes", null, null),
             Is.EqualTo(Path.Combine(state, "Snapshots", "Notes.snapshot.json")));
         Assert.That(layout.Stamps, Is.EqualTo(Path.Combine(state, "Stamps")));

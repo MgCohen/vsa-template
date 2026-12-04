@@ -28,7 +28,7 @@ public sealed class Trust {
     public bool IsAllSure => isAllSure.Value;
 
     public string? BlockProblem => IsBlockCurrent ? null
-        : app.Inputs.Sources.Files.Count == 0 ? "the architecture file has no sources"
+        : app.Inputs.Sources.Files.Count == 0 ? "the definition file has no sources"
         : $"these files changed: {string.Join(", ", OldInputs.Select(mark => mark.Path))}";
 
     public bool IsSure(string project) => projects.IsSure(project);

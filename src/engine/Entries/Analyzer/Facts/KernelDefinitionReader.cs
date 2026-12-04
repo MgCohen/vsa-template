@@ -13,7 +13,7 @@ static class KernelDefinitionReader {
         if (entry is null || architecture is null || AppKernel(compilation, entry) is not { } kernel) {
             return null;
         }
-        var found = Architectures(compilation, architecture).ToList();
+        var found = Definitions(compilation, architecture).ToList();
         foreach (var current in KernelChain(kernel)) {
             var matches = found.Where(f => SymbolEqualityComparer.Default.Equals(f.Kernel, current)).ToList();
             var roots = matches.Where(m => !matches.Any(other => other != m && Inherits(m.Type, other.Type))).ToList();
@@ -25,7 +25,7 @@ static class KernelDefinitionReader {
     }
 
     // The kernel chain of the app class, most derived first: selection (b) matches it to the kernel field of the
-    // architecture files in State/Architectures/ (U-2, P-3).
+    // definition files in State/Definitions/ (U-2, P-3).
     public static IReadOnlyList<string> Kernels(Compilation compilation) =>
         compilation.GetTypeByMetadataName(AppEntryType) is { } entry && AppKernel(compilation, entry) is { } kernel
             ? [.. KernelChain(kernel).Select(type => Symbols.NameOf(type).FullName)]
@@ -45,7 +45,7 @@ static class KernelDefinitionReader {
         }
     }
 
-    static IEnumerable<DefinitionOfKernel> Architectures(Compilation compilation, INamedTypeSymbol architecture) {
+    static IEnumerable<DefinitionOfKernel> Definitions(Compilation compilation, INamedTypeSymbol architecture) {
         var holder = architecture.ContainingAssembly;
         var assemblies = new[] { compilation.Assembly }.Concat(compilation.SourceModule.ReferencedAssemblySymbols)
             .Where(a => SymbolEqualityComparer.Default.Equals(a, holder) || a.Modules.Any(m => m.ReferencedAssemblySymbols

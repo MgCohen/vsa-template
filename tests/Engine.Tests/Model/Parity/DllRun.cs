@@ -39,7 +39,7 @@ sealed class DllRun : IDisposable {
         foreach (var snapshot in DllSnapshots.Of(source.Read(new DllQuery([.. app.Select(dll => dll.Path)], resolve)), Block)) {
             State.Save(snapshot);
         }
-        ArchitectureFile.Write(definition, State.Layout.Folder);
+        DefinitionFile.Write(definition, State.Layout.Folder);
         model = new(() => State.Load(DefinitionName, Input([.. app.Select(dll => dll.Name)])));
     }
 

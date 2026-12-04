@@ -106,7 +106,7 @@ public sealed class TrustTests {
     }
 
     [Test]
-    [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the architecture file, so the marks are never empty (F25). See docs/t3-findings.md.")]
+    [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the definition file, so the marks are never empty (F25). See docs/t3-findings.md.")]
     public void A_block_file_with_no_mark_of_the_definition_gives_warnings() {
         using var build = Wrong();
         build.Save(Samples.Layers, sources: []);

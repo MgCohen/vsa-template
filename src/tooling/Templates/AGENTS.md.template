@@ -45,7 +45,7 @@ The rule engine checks each type against the VSA definition. The package `Umpire
 
 All build output goes to `artifacts/` in the app folder, the folder of `.umpireconfig`. No `bin/` or `obj/` folder is next to the code. To get a clean build, delete `artifacts/`.
 
-The architecture check writes its state to `State/` in the folder of `.umpireconfig`: `Architectures/`, `Snapshots/` and `Stamps/`. The build writes these files. Do not edit them. Keep `State/` in git. To check a block again, delete its stamp in `State/Stamps/`.
+The architecture check writes its state to `State/` in the folder of `.umpireconfig`: `Definitions/`, `Snapshots/` and `Stamps/`. The build writes these files. Do not edit them. Keep `State/` in git. To check a block again, delete its stamp in `State/Stamps/`.
 
 The Umpire packages come from GitHub Packages. Set `GITHUB_TOKEN` before a restore, for example to the output of `gh auth token`.
 

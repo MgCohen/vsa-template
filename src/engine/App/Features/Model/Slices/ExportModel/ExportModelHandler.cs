@@ -30,7 +30,7 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         };
         var state = StateFiles.Of(block, command.State);
         if (state is not null) {
-            ArchitectureFile.Write(app.Definition, state.Folder);
+            DefinitionFile.Write(app.Definition, state.Folder);
         }
         var problems = new List<Finding>();
         var resolved = new ResolvedDefinition(app.Definition);

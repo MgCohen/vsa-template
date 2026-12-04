@@ -19,7 +19,7 @@ public sealed class ExportModelTests {
 
         var result = await Send(new ExportModelCommand(app, new BinIndex(temp.Block, [], []), "", ReportMode.Error));
         var architecture = Path.Combine(
-            temp.Block, "State", "Architectures", typeof(EveryFormDefinition).FullName + ".architecture.json");
+            temp.Block, "State", "Definitions", typeof(EveryFormDefinition).FullName + ".definition.json");
 
         Assert.Multiple(() => {
             Assert.That(result.IsSuccess, Is.True);

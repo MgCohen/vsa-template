@@ -33,7 +33,7 @@ public static class ModelRules {
         try {
             var actual = Directory.Exists(block) ? block : Directory.CreateDirectory(Path.Combine(root, "block")).FullName;
             using var state = new StateBlock(actual) { Bridge = TypeChains.Of(new ResolvedDefinition(definition)) };
-            ArchitectureFile.Write(definition, state.Layout.Folder);
+            DefinitionFile.Write(definition, state.Layout.Folder);
             state.Save(Model.Snapshot.Of(Project, types.Select(type => FileOf(block, type))));
             var app = state.Load(definition.GetType().FullName!, new Model.StateInput(actual) {
                 Mode = Model.CheckMode.Error,

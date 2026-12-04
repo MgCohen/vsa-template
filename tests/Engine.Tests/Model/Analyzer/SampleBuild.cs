@@ -10,7 +10,7 @@ using Umpire.CheckModel;
 using Umpire.Config;
 using UmpireEngine;
 
-// A block in a temp folder with the State/ layout: .umpireconfig names the architecture, State/Architectures/ holds its
+// A block in a temp folder with the State/ layout: .umpireconfig names the architecture, State/Definitions/ holds its
 // file, and the analyzer writes State/Snapshots/.
 sealed class SampleBuild : IDisposable {
     public const string DefinitionName = "Sample.Layers";
@@ -34,7 +34,7 @@ sealed class SampleBuild : IDisposable {
 
     public string Block => temp.Block;
     public StateLayout Layout => new(Path.Combine(Block, "State"));
-    public string DefinitionFile => Layout.ArchitectureFile(DefinitionName);
+    public string DefinitionFile => Layout.DefinitionFile(DefinitionName);
     public string[] SnapshotFiles => Directory.Exists(Layout.Snapshots)
         ? [.. Directory.GetFiles(Layout.Snapshots).Where(f => f != SnapshotFile(SampleState.DefinitionProject))]
         : [];

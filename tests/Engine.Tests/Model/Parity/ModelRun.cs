@@ -26,7 +26,7 @@ sealed partial class ModelRun : IDisposable {
         Input = engine.Input([.. engine.App.Select(dll => dll.Name).Except(otherProjects)]);
         var others = otherProjects.Length == 0 ? [] : new[] { NewState() };
         foreach (var state in states) {
-            ArchitectureFile.Write(engine.Definition, state.Layout.Folder);
+            DefinitionFile.Write(engine.Definition, state.Layout.Folder);
         }
         var compiles = InBuildOrder(engine.App)
             .Select(dll => new ProjectCompile(

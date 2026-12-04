@@ -22,7 +22,7 @@ sealed class StateBlock : IDisposable {
     public string SnapshotFile(string project) => Layout.SnapshotFile(project, null, null);
 
     public string Save(string architecture, DefinitionData data) {
-        var file = Layout.ArchitectureFile(architecture);
+        var file = Layout.DefinitionFile(architecture);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file, data.Write());
         return file;

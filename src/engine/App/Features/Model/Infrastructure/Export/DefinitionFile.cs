@@ -3,9 +3,9 @@ namespace Umpire.CheckModel.Export;
 using Umpire.Config;
 using Api = Umpire.Architecture;
 
-public static class ArchitectureFile {
+public static class DefinitionFile {
     public static string Write(Api.Definition architecture, string stateFolder) {
-        var file = new StateLayout(Path.GetFullPath(stateFolder)).ArchitectureFile(architecture.GetType().FullName!);
+        var file = new StateLayout(Path.GetFullPath(stateFolder)).DefinitionFile(architecture.GetType().FullName!);
         StateFile.Save(file, Of(architecture).Write(), touch: true);
         return file;
     }

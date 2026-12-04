@@ -17,7 +17,7 @@ static class SampleState {
         var files = (sources ?? [NoSuchSource]).Select((path, i) => new FileFacts(path, false, i == 0 ? concepts : [])).ToList();
         var facts = layout.SnapshotFile(DefinitionProject, null, null);
         FactsFile.Save(facts, Snapshot.Of(DefinitionProject, files) with { Block = "." });
-        var file = layout.ArchitectureFile(name);
+        var file = layout.DefinitionFile(name);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file, data.Write());
         File.SetLastWriteTimeUtc(file, File.GetLastWriteTimeUtc(facts).AddSeconds(1));

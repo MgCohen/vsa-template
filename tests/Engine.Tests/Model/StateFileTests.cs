@@ -43,7 +43,7 @@ public sealed class StateFileTests {
     public void A_reader_waits_for_a_writer(string name) {
         using var temp = new TempState();
         temp.Save(Samples.Layers);
-        var file = name == "architecture" ? temp.State.Layout.ArchitectureFile(TempState.Definition) : temp.State.SnapshotFile("Sample");
+        var file = name == "architecture" ? temp.State.Layout.DefinitionFile(TempState.Definition) : temp.State.SnapshotFile("Sample");
         var writer = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
         File.SetLastWriteTimeUtc(writer.SafeFileHandle, DateTime.UtcNow.AddSeconds(1));
         _ = Task.Delay(200).ContinueWith(_ => writer.Dispose(), TaskScheduler.Default);

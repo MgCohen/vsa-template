@@ -1,10 +1,10 @@
 namespace Umpire.Config;
 
 public sealed class StateLayout {
-    public const string ArchitecturesFolder = "Architectures";
+    public const string DefinitionsFolder = "Definitions";
     public const string SnapshotsFolder = "Snapshots";
     public const string StampsFolder = "Stamps";
-    public const string ArchitectureExtension = ".architecture.json";
+    public const string DefinitionExtension = ".definition.json";
     public const string SnapshotExtension = ".snapshot.json";
     const char FrameworkSeparator = ';';
 
@@ -14,21 +14,21 @@ public sealed class StateLayout {
 
     public string Folder { get; }
 
-    public string Architectures => Path.Combine(Folder, ArchitecturesFolder);
+    public string Definitions => Path.Combine(Folder, DefinitionsFolder);
 
     public string Snapshots => Path.Combine(Folder, SnapshotsFolder);
 
     public string Stamps => Path.Combine(Folder, StampsFolder);
 
-    public static string ArchitectureFileName(string fullTypeName) => fullTypeName + ArchitectureExtension;
+    public static string DefinitionFileName(string fullTypeName) => fullTypeName + DefinitionExtension;
 
     public static string SnapshotFileName(string assembly, string? targetFrameworks, string? targetFramework) =>
         FrameworkCount(targetFrameworks) > 1 && targetFramework is { Length: > 0 } framework
             ? assembly + "." + framework.Trim() + SnapshotExtension
             : assembly + SnapshotExtension;
 
-    public string ArchitectureFile(string fullTypeName) =>
-        Path.Combine(Architectures, ArchitectureFileName(fullTypeName));
+    public string DefinitionFile(string fullTypeName) =>
+        Path.Combine(Definitions, DefinitionFileName(fullTypeName));
 
     public string SnapshotFile(string assembly, string? targetFrameworks, string? targetFramework) =>
         Path.Combine(Snapshots, SnapshotFileName(assembly, targetFrameworks, targetFramework));

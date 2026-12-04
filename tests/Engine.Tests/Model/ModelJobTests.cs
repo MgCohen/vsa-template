@@ -42,7 +42,7 @@ public sealed class ModelJobTests {
     public async Task A_changed_rule_is_found_with_no_compile() {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen);
-        SaveArchitecture(temp.Block, Samples.Layers with { Parts = [Samples.Part(Samples.Data, "Data"), Samples.Part(Samples.Ui, "Screens")] });
+        SaveDefinition(temp.Block, Samples.Layers with { Parts = [Samples.Part(Samples.Data, "Data"), Samples.Part(Samples.Ui, "Screens")] });
 
         Assert.That((await Run(temp.Block)).Lines, Has.Some.Contains("error UMP020202: Screen is in a folder"));
     }
@@ -115,7 +115,7 @@ public sealed class ModelJobTests {
         Assert.That((await Run(temp.Block)).ExitCode, Is.Zero);
     }
 
-    // The State/ files of the block: the architecture file and one snapshot (block "."), as the build writes them.
+    // The State/ files of the block: the definition file and one snapshot (block "."), as the build writes them.
     static void Save(TempState temp, Definition definition, params FileFacts[] files) =>
         Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
 
@@ -124,12 +124,12 @@ public sealed class ModelJobTests {
         if (!File.Exists(config)) {
             File.WriteAllText(config, $"umpire.check.mode = \"Error\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
         }
-        SaveArchitecture(temp.Block, definition, state);
+        SaveDefinition(temp.Block, definition, state);
         SaveSnapshot(new StateLayout(state).SnapshotFile("Sample", null, null),
             Snapshot.Of("Sample", files) with { Block = ".", Root = temp.Block });
     }
 
-    static void SaveArchitecture(string block, Definition definition, string? state = null) {
+    static void SaveDefinition(string block, Definition definition, string? state = null) {
         SampleState.Save(state ?? Path.Combine(block, RootConfig.DefaultStatePath), Name, definition);
     }
 

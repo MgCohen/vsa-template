@@ -34,7 +34,7 @@ public static class StateModel {
 
     // The architecture of a block: selection (a), the kernel of the app entry in the facts of its projects (selection (b)),
     // umpire.architecture of the block config, and the architecture that the job loaded (the first build, before the analyzer
-    // can read the architecture file).
+    // can read the definition file).
     public static string? DefinitionNameOf(StateFiles state, string block, IReadOnlyList<SavedSnapshot> own, string? loaded) =>
         state.ByDefinitionFolder(block)
         ?? state.ByKernel(AppKernels.Of(own.Select(s => s.Snapshot)))
@@ -54,9 +54,9 @@ public static class StateModel {
         var name = (input.Selected is { } selected && state.Definition(selected) is not null ? selected : null)
             ?? DefinitionNameOf(state, block, own, input.Definition)
             ?? throw new InvalidOperationException(
-                $"no architecture of the block {block} is in {state.Layout.Architectures}. Build the block, or set {RootConfig.ArchitectureKey}");
+                $"no definition of the block {block} is in {state.Layout.Definitions}. Build the block, or set {RootConfig.ArchitectureKey}");
         var architecture = state.Definition(name)
-            ?? throw new InvalidOperationException($"{state.Layout.ArchitectureFile(name)} does not exist. Build the block again");
+            ?? throw new InvalidOperationException($"{state.Layout.DefinitionFile(name)} does not exist. Build the block again");
         var problems = new List<SnapshotProblem>(state.Problems);
         var current = input.Current?.Snapshot;
         var loadedOwn = new List<LoadedSnapshot>();
@@ -202,7 +202,7 @@ public static class StateModel {
         }
     }
 
-    static IReadOnlyList<FileMark> DefinitionSources(StateFiles state, string block, SavedArchitecture architecture) {
+    static IReadOnlyList<FileMark> DefinitionSources(StateFiles state, string block, SavedDefinition architecture) {
         if (state.DefinitionOf(block) is not { } definition) {
             return [DiskFiles.Mark(block, architecture.File)];
         }

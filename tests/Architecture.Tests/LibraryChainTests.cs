@@ -51,7 +51,7 @@ public sealed class LibraryChainTests {
 
     static StateBlock Block(Definition definition, string path) {
         var state = new StateBlock();
-        ArchitectureFile.Write(definition, state.Layout.Folder);
+        DefinitionFile.Write(definition, state.Layout.Folder);
         var name = new Model.TypeName("App." + Path.GetFileNameWithoutExtension(path), Project);
         var content = new Model.TypeContent(
             Model.TypeKind.Class, Model.MemberAccess.Public, false, false, true, false, false, false, false, [], [], [], [name], [], [], [], []);
