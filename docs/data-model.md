@@ -1,6 +1,6 @@
 # Data model
 
-The check reads the files in `State/` and the library facts, and makes one Architecture in memory from them. Each file has one writer, one version and a stable text, so two writes of the same data give the same bytes. This document gives each stage, each record with a real example, and the rules for a new fact.
+The check reads the files in `State/` and the library facts, and makes one Architecture in memory from them. Each file has one writer, one version and a stable text. Two writes of the same data give the same bytes. This document gives each stage, each record with a real example, and the rules for a fact to add.
 
 The checks that read this data are in [check-model.md](check-model.md). The open gaps are in [t3-findings.md](t3-findings.md).
 
@@ -15,8 +15,10 @@ flowchart LR
     F -->|loads| A
     L -->|loads| A
     A -->|gives| R["Model rules"]
-    D -->|hashes| T["Stamps/*.stamp"]
-    F -->|hashes| T
+    D -->|inputs| T["Stamps/*.stamp"]
+    F -->|inputs| T
+    L -->|inputs| T
+    G["Configs, DLLs, engine"] -->|inputs| T
 ```
 
 | Stage | File | Writer | Time of write | Readers |
@@ -26,15 +28,24 @@ flowchart LR
 | Facts file | `State/Facts/<Assembly>.facts.json` | Analyzer entry (`FactsFile.Save`) | End of each compile | `StateModel.Load`, `StampScope` |
 | Library facts | `tools/net8.0/libraries/<Assembly>.json` of `Umpire.Engine` | Package build (`UmpireLibraryPass`) | Each package build | `StateModel.Load`, `StampScope` |
 | Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckTypes`, `Trust` |
-| Stamp | `State/Stamps/<path>.stamp` | Changes (`WriteBlockStamp`) | After a clean check | Changes (`FindBlockStamp`) |
+| Stamp | `State/Stamps/<dotted path>.stamp` | Changes (`WriteBlockStamp`) | After a clean check | Changes (`FindBlockStamp`) |
 
-A facts file name gets a `.<tfm>` suffix only for a project with two or more target frameworks. A library facts file has the shape of a facts file.
+A facts file name gets a `.<tfm>` suffix only for a project with two or more target frameworks. A library facts file has the shape of a facts file. A stamp name is the block path with `.` in place of `/`, for example `src.engine.stamp`. If the path is not plain, the name also gets `-<hash8>`. The stamp of the job root is `root.stamp`.
 
 ## Records
 
 ### Definition data
 
-`DefinitionData` holds the definition as the code wrote it. Each other field names a type by its index in `types`. Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`.
+`DefinitionData` holds the definition as the code wrote it. These fields are type indexes into `types`:
+
+- `name` and `kernel` of the definition.
+- `concept`, `types`, `takenBy` and `namePattern.group` of a part.
+- `concept` of a selection entry, a filter, a `count` verb and a `match` verb.
+- `of` of a `countTypes` verb and of a `requiredType` or `notRequiredType` modifier.
+
+The other fields, for example `version`, `modifiers`, `folderAliases` and `id`, are not type indexes. Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`.
+
+The examples show one value on each line. The writer puts a tag object, and each item below level 4, on one line, with no space after the colon.
 
 ```json
 {
@@ -173,8 +184,11 @@ A facts file name gets a `.<tfm>` suffix only for a project with two or more tar
 }
 ```
 
+### Tags
+
 | Tag | Role interface | Words |
 |---|---|---|
+| Part tag | `IPartTag` | `group`, `block`, `block-place`, `kernel-root` |
 | Modifier | `IModifier` | `allow`, `deny`, `open`, `closed`, `self`, `internal`, `other` and more |
 | Part filter | `IPartFilter` | `under` (`concept`) |
 | Pair filter | `IPairFilter` | `in` (`concept`, `modifiers`) |
@@ -184,13 +198,13 @@ A facts file name gets a `.<tfm>` suffix only for a project with two or more tar
 
 ### Facts file
 
-`FactsDocument` holds the types of one compile. Example: `State/Facts/Engine.Definition.facts.json`, one local entry.
+`FactsDocument` holds the types of one compile. Example: `State/Facts/Engine.Definition.facts.json`. The example shows one local entry, and the relations are shortened. Thus some `target` values point to entries that the example does not show.
 
 ```json
 {
   "version": 5,
   "project": "Engine.Definition",
-  "root": "C:\\Dev\\vsa-template.wt\\t3-pr7\\src\\engine\\Definition",
+  "root": "C:\\Repos\\App\\src\\engine\\Definition",
   "block": ".",
   "projectFile": "Definition/Engine.Definition.csproj",
   "target": "net8.0",
@@ -274,8 +288,8 @@ A facts file name gets a `.<tfm>` suffix only for a project with two or more tar
 | `target` | The check entry of the block |
 | `definition` | The hash of the definition data file |
 | `facts` | `StampInput` (`name`, `hash`) of each facts file and each library file |
-| `config` | `StampInput` of each `.umpireconfig` of the job, of the block and below it |
-| `bin` | `StampInput` of the definition DLLs, app DLLs and Umpire versions |
+| `config` | `StampInput` of the root config, the nearest config of the block, the job configs and each config below the block |
+| `bin` | `StampInput` of the definition DLLs, app DLLs, Umpire versions, the definition folders of the block and its own definition folder |
 
 `StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. The hash of a facts file ignores its `root` field.
 
@@ -292,8 +306,8 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 | Member | Contains |
 |---|---|
 | `Inputs` | The source files, the check config, the definition data, the facts files as read |
-| `MergedTypes` | One `MergedType` for each full name and assembly, from all facts files |
-| `Definition` | The resolved definition: counts added, base concept rules expanded |
+| `MergedTypes` | One `MergedType` for each full name and assembly, from all facts files and the types of the definition data |
+| `Definition` | The resolved definition: counts added. A rule of a base concept applies to the parts of its derived concepts (see F17) |
 | `Map.Bindings` | One `TypeBinding` for each type in the block |
 | `Map.Instances`, `Map.GroupInstances` | Computed from the bindings |
 
@@ -315,7 +329,7 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 - Each file has one writer. Two writers of one file are forbidden.
 - A file holds the source data, not the result of a rule. The definition data has no use pairs and no generated counts.
 
-## New field or new tag
+## Field or tag
 
 | The fact is | Use | Example |
 |---|---|---|
@@ -334,7 +348,7 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 | Definition data | `version` | 4 (`DefinitionData.CurrentVersion`) | Refuses the file. The next build writes it again |
 | Facts file | `version` | 5 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
 | Library facts | `version` | 5 | Refuses the file |
-| Stamp | None | `StampRecord` (`path`, `value`) | Ignores the stamp. The block is checked |
+| Stamp | None | `StampRecord` (`path`, `value`) | Ignores the stamp. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.
 
@@ -342,6 +356,6 @@ Each writer obeys these rules:
 
 1. Write the fields in the order of the record.
 2. Sort each list, or keep the order of the code (parts, rules).
-3. Leave out a `null`, a `false` and an empty list.
+3. Do not write a `null`, a `false` or an empty list.
 4. Write LF line ends and no BOM.
 5. Save with `StateFile.Save`. It writes only if the text is different, under a lock, with a temporary file.

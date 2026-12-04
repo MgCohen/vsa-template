@@ -60,7 +60,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F10: find why the Pack count does not see the `Definition/` types, then restore the rule.
 - F14: decide which parts can use the settings of a module.
 - F18: add a `TakenBy` part for the taken types of `HasTypes<object>`, if a definition needs it.
-- F19: use only the base class arguments for the filter, and refuse an `InSame` with no match.
+- F19: use only the base class arguments for the filter, refuse an `InSame` with no match, and report a filter on a part with its own folder.
 - F20: add the level `.umpireconfig` to the option ladder.
 - F29: use the full name as the one group key of a match.
 - F40: name the root instance, use one `UMP020203` rule, and test the missing file cases.
