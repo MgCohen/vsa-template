@@ -238,7 +238,8 @@ public static class StateModel {
         var sources = files
             .Select(file => File.GetLastWriteTimeUtc(file) > written ? Old(block, file) : DiskFiles.Mark(block, file))
             .OrderBy(mark => mark.Path, StringComparer.Ordinal);
-        var changed = files.Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max();
+        var project = definition.ProjectFacts.ProjectFile is { Length: > 0 } file ? [state.FullPath(file)] : Array.Empty<string>();
+        var changed = files.Concat(project).Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max();
         return changed > File.GetLastWriteTimeUtc(architecture.File) ? [.. sources, Old(block, architecture.File)] : [.. sources];
     }
 

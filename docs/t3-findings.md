@@ -12,7 +12,7 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 5 |
 | Definition data | 7 |
-| Architecture | 5 |
+| Architecture | 6 |
 | Stamps | 4 |
 | Rules and API | 5 |
 | Docs and tests | 7 |
@@ -42,6 +42,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F42: measure the load time on a large `State/` folder.
 - F68: decide if a used block outside the `State/` scope needs facts, or a finding.
 - F71: give library facts to a consumer DLL with structure, or warn when an `External` DLL has no source paths.
+- F72: hash the facts of the definition project in the definition file, so that the compile sees each change of the definition.
 
 ### Stamps
 
@@ -136,6 +137,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F69 | PDB sources in the tests | B2-1 | Test helper |
 | F70 | Flaky CLI build tests | B2-3 | Passed on a rerun |
 | F71 | Consumer DLLs with structure | B2-4 | One block, by Q1 |
+| F72 | Old definition file in the compile | B1 | Write times, gaps recorded |
 
 ## F1: facts top fields for T1
 
@@ -727,6 +729,14 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** the body binding of a consumer DLL with structure. This is decision Q1 of the T5 plan: an outside DLL is one block. Before, ExportModel read its PDB, and a PDB that did not read gave `UMP030802`. Now no warning tells that the DLL has no source paths.
 - **Ignored tests:** none.
 - **Fix needs:** a way for a consumer DLL to ship its library facts, or a warning when an `External` DLL loads only with no source path (`FactsSet.Pathless`).
+
+## F72: old definition file in the compile
+
+- **Break:** the analyzer touches each facts file at each compile, so the facts file of the definition project is newer than the definition file after each rebuild. The check marked the definition file old (`UMP030803`) for that reason, also with no change.
+- **Fixed in part:** the definition file is old only when a source file or the project file of the definition project is newer than it (`StateModel.DefinitionSources`). A rebuild with no change gives no `UMP030803`.
+- **Gaps:** a deleted or moved source file (a move keeps the write time) and a change in a referenced project or a package change the definition, but no file is newer. The compile then reads the old definition file until the build job writes it again, and its findings stay errors.
+- **Tests:** `TrustTests.A_definition_source_newer_than_the_definition_file_gives_warnings_and_a_rebuild_with_no_change_does_not`.
+- **Fix needs:** a hash of the facts text of the definition project in the definition file (a field of the definition data, version 5), compared on read.
 
 ## Migration list for consumers
 
