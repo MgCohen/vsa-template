@@ -34,13 +34,13 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F24 | Order of the rules | 3 | Uses, counts, traits |
 | F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
 | F26 | Old architecture files | 3 | Not read |
+| F27 | Resolved definition in tests | 3 | Tests write version 3, fixed in 4 |
 | F28 | Gaps of the parity oracle | 3 | Recorded, no test |
 | F29 | Group key of a match | 3 | Recorded, short names differ |
 | F30 | Concept options from the first part | 3 | Recorded |
 | F31 | Scope filters in the file | 3 | Recorded |
 | F32 | Missing nullable fields | 3 | Accepted in all records |
 | F33 | Hashes of the definition files | 3 | Hash not used |
-| F27 | Resolved definition in tests | 3 | Tests write version 3, fixed in 4 |
 | F34 | T1 hand-over done: block.json, BlockSettings and the old layout removed | 4 | Done, tests moved to State/ |
 | F35 | Two base types of one type in the facts | 4 | The load throws |
 | F36 | Partial type in two instances | 4 | Finding `UMP020207` |
