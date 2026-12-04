@@ -223,7 +223,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Pack rule:** `src/framework/Kernel/Definition/Pack.cs` has `rules.For<Pack>().HasTypes<Definition>().AtLeast(1)`.
 - **Cause:** the build job leaves each definition assembly out of its project list (`LoadAppHandler`). So `StateModel.OwnOf` left out the facts of `SamplePack.Definition`, and the Pack instance had 0 types of Definition.
-- **Fixed:** `StateModel.OwnOf` keeps the facts file of a project whose folder is a `Definition` folder below the block, also when the job does not name it. The definition project of the block itself stays out. Test: `ArchitectureShapeTests.A_definition_project_below_the_block_is_own_also_when_the_job_does_not_name_it`.
+- **Fixed:** `StateModel.OwnOf` keeps the facts file of a project whose folder is a `Definition` folder below the block, also when the job does not name it. The definition project of the block itself, a `Definition` folder below a `Tests` folder and a `Definition` folder in an ignored folder stay out. Test: `ArchitectureShapeTests.A_definition_project_below_the_block_is_own_also_when_the_job_does_not_name_it`.
 - **Fix needs:** none.
 
 ## F11: kinds of uses

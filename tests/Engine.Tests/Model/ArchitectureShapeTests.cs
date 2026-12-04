@@ -180,14 +180,16 @@ public sealed class ArchitectureShapeTests {
         temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         temp.State.Save(Inner("Pack.Definition", "Definition", "PackDefinition"));
         temp.State.Save(Inner("Pack.Kernel", "Kernel", "PackKernel"));
+        temp.State.Save(Inner("Test.Definition", "Tests/Definition", "TestDefinition"));
+        temp.State.Save(Inner("Draft.Definition", "Draft/Definition", "DraftDefinition"));
 
-        var app = temp.Load(new StateInput(temp.Block) { Projects = ["Sample"] });
+        var app = temp.Load(new StateInput(temp.Block) { Projects = ["Sample"], IgnoredFolders = ["Packs/Pack/Draft"] });
 
         Assert.That(app.Types.Select(t => t.Project).Distinct().Order(), Is.EqualTo(new[] { "Pack.Definition", "Sample" }));
 
         ProjectFacts Inner(string project, string folder, string type) =>
             ProjectFacts.Of(project, [Samples.File(type + ".cs", Samples.Type(type))]) with {
-                Root = Path.Combine(temp.Block, "Packs", "Pack", folder),
+                Root = Path.Combine([temp.Block, "Packs", "Pack", .. folder.Split('/')]),
             };
     }
 
