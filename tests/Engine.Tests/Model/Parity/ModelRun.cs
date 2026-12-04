@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Facts.Domain.Shared;
+using StateHelpers;
 using Umpire.Architecture;
 using Umpire.CheckModel.Export;
 using Data = Umpire.CheckModel;
@@ -17,23 +18,15 @@ sealed partial class ModelRun : IDisposable {
         Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
 
     readonly DllRun engine;
-    readonly List<Data.StateFolder> states = [];
+    readonly List<StateBlock> states = [];
 
     public ModelRun(DllRun engine, params string[] otherProjects) {
         this.engine = engine;
         State = NewState();
-        var own = engine.App.Select(dll => dll.Name).Except(otherProjects).ToList();
+        Input = engine.Input([.. engine.App.Select(dll => dll.Name).Except(otherProjects)]);
         var others = otherProjects.Length == 0 ? [] : new[] { NewState() };
-        var definition = TypeChains.Resolve(new ResolvedArchitecture(engine.Definition));
-        var input = engine.Input(own) with { OtherStates = others };
-        State.Save(definition, BlockExport.Of(State, input) with { Mode = Data.CheckMode.Error });
-        foreach (var other in others) {
-            other.Save(definition, BlockExport.Of(other, input with { Projects = otherProjects, OtherStates = [] }) with { Mode = Data.CheckMode.Error });
-        }
-        foreach (var library in engine.Libraries) {
-            foreach (var state in states) {
-                state.SaveLibrary(library);
-            }
+        foreach (var state in states) {
+            ArchitectureFile.Write(engine.Definition, state.Layout.Folder);
         }
         var compiles = InBuildOrder(engine.App)
             .Select(dll => new ProjectCompile(
@@ -47,13 +40,19 @@ sealed partial class ModelRun : IDisposable {
         }
     }
 
-    public Data.StateFolder State { get; }
+    public StateBlock State { get; }
+
+    public Data.StateInput Input { get; }
+
+    public Data.AppModel Model => State.Load(engine.ArchitectureName, Input);
+
+    public Data.Report Check() => State.Check(engine.ArchitectureName, Input);
 
     public List<Data.Finding> Diagnostics { get; } = [];
 
     public void Dispose() {
         foreach (var state in states) {
-            TempFolder.Delete(state.Folder);
+            state.Dispose();
         }
     }
 
@@ -73,8 +72,8 @@ sealed partial class ModelRun : IDisposable {
         RegexOptions.Multiline)]
     private static partial Regex DiagnosticLine();
 
-    Data.StateFolder NewState() {
-        var state = Data.StateFolder.At(TempFolder.Create());
+    StateBlock NewState() {
+        var state = new StateBlock(engine.Block) { Bridge = TypeChains.Of(new ResolvedArchitecture(engine.Definition)) };
         states.Add(state);
         return state;
     }
@@ -88,7 +87,7 @@ sealed partial class ModelRun : IDisposable {
                 new XAttribute("ContinueOnError", "true"),
                 new XAttribute("Properties",
                     $"IntermediateOutputPath={Path.Combine(folder, index.ToString(CultureInfo.InvariantCulture))}/obj/;"
-                    + $"UmpireCheckState={compile.State.Folder}")));
+                    + $"UmpireCheckState={compile.State.Layout.Folder}")));
             var traversal = Path.Combine(folder, "compile.proj");
             new XDocument(new XElement("Project", new XElement("Target", new XAttribute("Name", "Build"), calls))).Save(traversal);
             var result = Dotnet.Run(Repo.Root, null,
@@ -112,5 +111,5 @@ sealed partial class ModelRun : IDisposable {
             m.Groups["text"].Value, m.Groups["file"].Value, int.Parse(m.Groups["line"].Value), int.Parse(m.Groups["column"].Value))).Distinct());
     }
 
-    sealed record ProjectCompile(string Project, string Name, Data.StateFolder State);
+    sealed record ProjectCompile(string Project, string Name, StateBlock State);
 }

@@ -13,9 +13,6 @@ public sealed class TypeChains : IConceptChains {
 
     public static TypeChains Of(Api.ResolvedArchitecture resolved) => new(resolved.Parts.Select(p => p.Concept!.GetType()));
 
-    public static Definition Resolve(Api.ResolvedArchitecture resolved) =>
-        DataResolve.Of(DefinitionData.Read(DefinitionExport.Of(resolved).Write()), Of(resolved)).Definition;
-
     public IReadOnlyList<string>? BasesOf(TypeName concept) => chains.TryGetValue(concept.FullName, out var bases) ? bases : null;
 
     static IEnumerable<string> Bases(Type type) {

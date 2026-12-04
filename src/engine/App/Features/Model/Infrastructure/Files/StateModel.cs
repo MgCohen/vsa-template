@@ -17,6 +17,7 @@ public sealed record StateInput(string Block) {
     public string? Target { get; init; }
     public CurrentProject? Current { get; init; }
     public string? Selected { get; init; }
+    public CheckConfig? Config { get; init; }
 
     // The compile check: no DLL facts, so a type with no source path is not placed, and a use of an unknown type is not checked.
     public bool IgnoresUnknown { get; init; }
@@ -56,7 +57,7 @@ public static class StateModel {
                 $"no architecture of the block {block} is in {state.Layout.Architectures}. Build the block, or set {RootConfig.ArchitectureKey}");
         var architecture = state.Architecture(name)
             ?? throw new InvalidOperationException($"{state.Layout.ArchitectureFile(name)} does not exist. Build the block again");
-        var problems = new List<SnapshotProblem>(state.Problems.Concat(architecture.Problems));
+        var problems = new List<SnapshotProblem>(state.Problems);
         var current = input.Current?.Snapshot;
         var loadedOwn = new List<LoadedSnapshot>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -73,40 +74,42 @@ public static class StateModel {
         var others = Others(state, block, loadedOwn, names, input.Target);
         var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedSnapshot.Of(block, l)).ToList();
         libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names));
-        var settings = Settings(state, input, block, architecture, own, others) with {
-            Projects = [.. loadedOwn.Select(s => s.Snapshot.Project)],
-            Libraries = [.. libraries.Select(l => l.Snapshot.Project)],
-        };
+        var facts = new List<LoadedSnapshot>([.. loadedOwn, .. others, .. libraries]);
+        var rest = RestOf(state, names, input.Target);
+        facts.AddRange(rest);
+        var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.Snapshot.Project), StringComparer.OrdinalIgnoreCase);
+        var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.Snapshot.Project));
+        var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
+        var resolution = DataResolve.Of(architecture.Data, new MergedChains(merged.Types, Library, state.Bridge));
+        problems.AddRange(resolution.NoFacts.Select(concept => new SnapshotProblem(
+            concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
+        var inputs = new Inputs(
+            new Sources(DefinitionSources(state, block, architecture)), Config(input, block, state), architecture.Data, facts);
         var set = new SnapshotSet(current, loadedOwn, others, libraries, problems) {
             Pathless = [.. libraries.Where(l => l.Snapshot.Files.All(f => f.Path.StartsWith(ExternalRoot, StringComparison.Ordinal)))
                 .Select(l => l.Snapshot.Project)],
             IgnoresUnknown = input.IgnoresUnknown,
         };
-        return new AppModel(architecture.Definition, settings, block, set, input.Current, true, DiskState.Instance);
+        return new AppModel(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
     }
 
-    // The block settings at each run: the mode, the severities, the folder aliases and the ignored folders from .umpireconfig,
-    // the projects and the targets from the snapshots, and the definition sources from the facts of the definition project.
-    public static BlockSettings Settings(
-        StateFiles state, StateInput input, string block, SavedArchitecture architecture, IReadOnlyList<SavedSnapshot> own,
-        IReadOnlyList<LoadedSnapshot> others) {
+    public static CheckConfig Config(StateInput input, string block, StateFiles state) {
+        if (input.Config is { } given) {
+            return given with {
+                Mode = input.Mode ?? given.Mode,
+                InnerBlocks = input.InnerBlocks is { } blocks ? [.. blocks.Select(folder => Relative(block, folder))] : given.InnerBlocks,
+                IgnoredFolders = input.IgnoredFolders ?? given.IgnoredFolders,
+            };
+        }
         var config = UmpireConfig.Find(block);
         var inner = input.InnerBlocks ?? InnerOf(state, block);
-        return new BlockSettings(
-            BlockSettings.CurrentFormat,
-            block,
+        return new CheckConfig(
             input.Mode ?? CheckModes.Of(config.Value(CheckModes.Key)),
-            "",
-            [.. own.Select(s => s.Snapshot.Project).Distinct(StringComparer.OrdinalIgnoreCase)],
-            [],
-            [.. inner.Select(folder => Relative(block, folder))],
-            [.. others.Select(o => o.Root).Distinct(StringComparer.OrdinalIgnoreCase)],
-            input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
-            [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
-            DefinitionSources(state, block, architecture),
-            [.. Inputs(config, block)],
             Severities(config.Values()),
-            [.. own.Select(s => new SnapshotPlace(s.Snapshot.Project, s.File, s.Snapshot.Target))]);
+            [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
+            input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
+            [.. inner.Select(folder => Relative(block, folder))],
+            [.. Inputs(config, block)]);
     }
 
     public static Dictionary<string, string> Severities(IEnumerable<KeyValuePair<string, string>> config) {
@@ -126,6 +129,15 @@ public static class StateModel {
             return null;
         }
     }
+
+    static List<LoadedSnapshot> RestOf(StateFiles state, HashSet<string> loaded, string? target) => [.. state.Snapshots
+        .Where(s => !loaded.Contains(s.Snapshot.Project)).GroupBy(s => s.Snapshot.Project, StringComparer.OrdinalIgnoreCase)
+        .Select(project => OfTarget(project, target).Loaded)];
+
+    static string SourceOf(LoadedSnapshot loaded, StateFiles state) =>
+        state.Snapshots.FirstOrDefault(s => ReferenceEquals(s.Snapshot, loaded.Snapshot)) is { } saved ? $"{loaded.Snapshot.Project} ({saved.File})"
+        : loaded.Snapshot.Source is { Path.Length: > 0 } mark ? $"{loaded.Snapshot.Project} ({mark.Path})"
+        : loaded.Snapshot.Project;
 
     static SavedSnapshot OfTarget(IEnumerable<SavedSnapshot> project, string? target) {
         var all = project.ToList();
@@ -175,7 +187,7 @@ public static class StateModel {
                 }
             }
             if (externals.TryGetValue(assembly, out var types)) {
-                var file = new FileFacts(ExternalRoot + assembly + ".cs", "", 0, false, types);
+                var file = new FileFacts(ExternalRoot + assembly + ".cs", false, types);
                 libraries.Add(LoadedSnapshot.Of(block, Snapshot.Of(assembly, [file]) with { Source = DiskFiles.Mark(block, state.Folder) }));
             }
         }

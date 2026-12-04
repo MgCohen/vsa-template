@@ -19,9 +19,9 @@ flowchart LR
 | Part | Folder | Contains |
 |---|---|---|
 | Snapshot facts | `src/engine/App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot, `TypeName`, `FileMark`, `BlockPath`, the v5 file records (`FactsDocument`, `FactsEntry`, `FactsRelation`, `FactsTags`) and the JSON writer (`FactsWriter`): the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
-| Model domain | `src/engine/App/Features/Model/Domain/` | The definition data, the block settings, the app model, the report, the JSON reader (`SnapshotText.Read`) and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the app model asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
-| State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the app model of a block from `State/` and `.umpireconfig`), `StateFile`, `SnapshotTarget` (with `SnapshotScope`), `SnapshotCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) and `StateCheck` (it loads the state and runs `ModelCheck` for each target). `StateFolder`, `AppModels` and `SnapshotLoad` read and write only the fixture format of the unit tests. `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
-| Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The architecture file and the block settings. Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`), the writer of the architecture file (`ArchitectureFile`, public) and the block settings (`BlockExport`, `BlockInput`) are in `Infrastructure/` |
+| Model domain | `src/engine/App/Features/Model/Domain/` | The definition data, the check config (`CheckConfig`), the app model, the report, the JSON reader (`SnapshotText.Read`) and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the app model asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
+| State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the app model of a block from `State/` and `.umpireconfig`), `StateFile`, `SnapshotTarget` (with `SnapshotScope`), `SnapshotCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) `StateCheck` (it loads the state and runs `ModelCheck` for each target) and `FactsFile` (the writer of a facts file). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
+| Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The architecture file and the library facts (`LibraryExport`). Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`, `TypeChains`) and the writer of the architecture file (`ArchitectureFile`, public) are in `Infrastructure/` |
 | ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the architecture files in the build job and the check job |
 | CheckModel operation | `src/engine/App/Features/Model/Slices/CheckModel/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
 | CheckTypes operation | `src/engine/App/Features/Model/Slices/CheckTypes/` | The checks of each type in a compile (the compile job) |
@@ -40,7 +40,7 @@ A build writes the check state to `State/` at the root of the app (see "State fi
 | `Snapshots/<Assembly>.snapshot.json` | The facts of a project (version 5): `types`, and the top fields `project`, `root`, `block`, `projectFile`, `target`, `notCompiled` | The analyzer, at the end of a compile |
 | `Stamps/` | The block stamps and the run stamp | The check |
 
-The block settings (block folder, projects, inner blocks, severities, mode, marks) are not a file. The check makes them from `.umpireconfig` and the project files at each run. The facts of an `External` DLL (`DllSnapshots`) stay in memory for one job. An app DLL with no snapshot is not checked.
+The check config (mode, severities, folder aliases, ignored folders, inner blocks, input files) is not a file. The check makes it from `.umpireconfig` and the project files at each run. The facts of an `External` DLL (`DllSnapshots`) stay in memory for one job. An app DLL with no snapshot is not checked.
 
 A writer does not write a file again if only its date is different. A writer leaves out an empty list and a value that is false. A reader fails on an unknown field, another missing field or another format.
 
@@ -107,11 +107,46 @@ The facts of a type are complete: a check reads a source file only to find the l
 
 ## App model and model rules
 
-`StateModel.Load(state, input)` joins the architecture file and the snapshots, and nothing saves the result. A type gets its part from its file. A type with no part of its own in a shared folder gets the part of the type that uses it.
+`StateModel.Load(state, input)` makes the app model (`AppModel`) of one block. Nothing saves the result.
+
+```mermaid
+flowchart LR
+    I["Inputs: Sources, Config, Definition, Facts"] --> T[merged Types]
+    T --> C[concept chains]
+    I --> R[resolved definition]
+    C --> R
+    R --> P[placement of each type]
+    T --> P
+    P --> M["Map: Bindings"]
+    M --> N[instances and group instances]
+```
+
+| Member | Contains |
+|---|---|
+| `Inputs.Sources` | The source files of the definition project (`Sources.Files`, file marks). With no definition project: the architecture file |
+| `Inputs.Config` | The check config of `.umpireconfig` as read (`CheckConfig`): mode, severities, folder aliases, ignored folders, inner blocks, input files. `StateInput.Config` replaces it for one load |
+| `Inputs.Definition` | The definition data of the architecture file, as the code wrote it |
+| `Inputs.Facts` | The facts files as read: the own snapshots, the referenced snapshots of other blocks, the library facts and the other snapshots in `State/` |
+| `MergedTypes` | One entry (`MergedType`) for each full name and assembly, from all facts files and the types of the definition data |
+| `Definition` | The resolved definition |
+| `Map.Bindings` | One `TypeBinding` for each type in the block: the part, the type and the files that placed it (no generated file, no file outside the block) |
+| `Map.Instances`, `Map.GroupInstances` | The instances (a part and its group values) and the group instances. The map computes them from the bindings |
+
+Merge rule of the types:
+
+| Case | Result |
+|---|---|
+| One entry has more data (files, then relations, then a name only) | That entry wins |
+| A field is empty in one entry and has a value in the other | The merged entry has the value |
+| The base type has two different values | The load throws `InvalidOperationException`, and the check stops with the message. Build the projects again |
+
+The load resolves the definition data. It adds the required counts (`DataCounts.Required`) and expands each rule of a base concept to the parts of its sub concepts. The chain of a concept comes first from the bridge (`StateFiles.Bridge`, see F21 in [t3-findings.md](t3-findings.md)), if the job gives one, because it is exact. Else it comes from the base relations of the merged types, then from the library facts that the engine ships. The merged types are found by full name and assembly first, then by full name only. A concept with no chain matches only itself and gives `UMP030802`.
+
+A type gets its part from its file. A partial type is one type with one binding. If the files of a partial type are in two instances, `LocationCheck` gives `UMP020207`. A type with no part of its own in a shared folder gets the part of the type that uses it. The findings are in the report of the check run, not in the app model.
 
 | Model rule | Findings |
 |---|---|
-| `LocationCheck` | `UMP020201`, `UMP020202` |
+| `LocationCheck` | `UMP020201`, `UMP020202`, `UMP020207` |
 | `ContentCheck` | `UMP020204`, `UMP020303` |
 | `ReferenceCheck` | `UMP020101`, `UMP020102`, `UMP020301`, `UMP020302`, `UMP020304` |
 | `BlockPlaceCheck` | `UMP020401`, `UMP020402`, all types only. It gets the folders of each block place and of each inner block from the fact source `BlockFolderSource` (`BlockFolders`), so it reads no folder |
@@ -125,7 +160,7 @@ A finding is an error only if each fact that decides it is current (`Trust`). If
 
 | Finding | Facts that decide it |
 |---|---|
-| Each finding | The architecture file and the block settings |
+| Each finding | The architecture file and the check config |
 | Place, name, trait, type place | The projects of the type, of its bases, of the types that share its folder |
 | Use | The same, for the type and the used type |
 | Exposure | Also the types of the bases and of the members |
@@ -139,7 +174,7 @@ A saved project is current if no source file of the project is newer than its fa
 | Snapshot | The write time of the facts file |
 | Library | The hash and the time of its DLL or of its library file |
 | Architecture file | The source files of the definition project: the facts file with all its files in `<block>/Definition/`. A file that is newer than that facts file is not current. The architecture file is not current if that facts file is newer. With no definition project: the architecture file |
-| Block settings | The input files (`.umpireconfig`, the project and config files). The check makes these marks at each run, so they are always current |
+| Check config | The input files (`.umpireconfig`, the project and config files). The check makes these marks at each run, so they are always current |
 
 A changed definition file is not current (`UMP030803`). Thus the compile of a changed definition has no architecture error and does not stop the job that writes the files. A count in the analyzer is a warning if the block has many projects, because a file that is not compiled is in no snapshot.
 

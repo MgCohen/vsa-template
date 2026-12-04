@@ -16,12 +16,10 @@ public static class DllSnapshots {
     }
 
     static Snapshot Of(DllFacts dll, IReadOnlyList<DllType> types, string block) {
-        var hashes = dll.Files.Where(f => Path.IsPathRooted(f.Path)).GroupBy(f => BlockPath.Full(f.Path), StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.First().Hash, StringComparer.OrdinalIgnoreCase);
+        var sources = dll.Files.Where(f => Path.IsPathRooted(f.Path)).Select(f => BlockPath.Full(f.Path));
         var entries = types.SelectMany(Entries).ToLookup(e => BlockPath.Full(e.File), StringComparer.OrdinalIgnoreCase);
-        var paths = hashes.Keys.Concat(entries.Select(e => e.Key)).Distinct(StringComparer.OrdinalIgnoreCase);
-        var files = paths.Select(file => new FileFacts(
-            BlockPath.Of(block, file), hashes.TryGetValue(file, out var hash) ? hash : "", 0, false, [.. entries[file].Select(e => e.Facts)]));
+        var paths = sources.Concat(entries.Select(e => e.Key)).Distinct(StringComparer.OrdinalIgnoreCase);
+        var files = paths.Select(file => new FileFacts(BlockPath.Of(block, file), false, [.. entries[file].Select(e => e.Facts)]));
         return Snapshot.Of(Path.GetFileNameWithoutExtension(dll.Path), files);
     }
 

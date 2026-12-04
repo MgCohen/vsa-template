@@ -16,11 +16,6 @@ static class Samples {
 
     public static Definition Layers => DataResolve.Of(LayersData, new SelfChains()).Definition;
 
-    public static BlockSettings Settings(params string[] projects) => BlockSettings.Of("../..", projects) with {
-        Mode = CheckMode.Error,
-        DefinitionSources = [new FileMark("NoSuchSource.cs", "", 0)],
-    };
-
     public static TypeName Concept(string name) => new($"Sample.Definition.{name}", "Sample.Definition");
 
     public static TypeName Name(string name) => new($"Sample.{name}", "Sample");
@@ -42,5 +37,5 @@ static class Samples {
 
     public static ReferenceFact Use(string name, int line) => new(Name(name), ReferenceKind.Create, line, 9, "Run()", ".ctor");
 
-    public static FileFacts File(string path, params TypeFacts[] types) => new(path, "", 0, false, types);
+    public static FileFacts File(string path, params TypeFacts[] types) => new(path, false, types);
 }

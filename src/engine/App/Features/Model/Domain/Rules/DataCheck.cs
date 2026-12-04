@@ -18,10 +18,18 @@ public static class DataCheck {
             Add(report, DataCodes.OldSnapshot,
                 Text(library), null);
         }
+        foreach (var conflict in app.BaseConflicts) {
+            Add(report, DataCodes.OldSnapshot, Text(conflict), null);
+        }
         if (BlockText(app) is { } text) {
             Add(report, DataCodes.OldSnapshot, text, null);
         }
     }
+
+    public static string Text(BaseConflict conflict) =>
+        $"The facts of {conflict.Type.FullName} ({conflict.Type.Assembly}) have two base types: {conflict.Kept.FullName} in "
+        + $"{conflict.KeptSource} and {conflict.Other.FullName} in {conflict.OtherSource}. The check uses {conflict.Kept.FullName}. "
+        + $"One facts file is old. {Fix}";
 
     public static string? BlockText(AppModel app) => app.Trust.BlockProblem is { } problem
         ? $"The definition or the block file is old: {problem}. Each finding is a warning. Write the files again."

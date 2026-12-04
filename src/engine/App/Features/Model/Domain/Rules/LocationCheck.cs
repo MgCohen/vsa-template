@@ -6,6 +6,10 @@ public static class LocationCheck {
             if (type.PlaceProblem is { } problem) {
                 Rules.Add(app, report, RuleCodes.WrongType, problem, type, app.Trust.IsSure(type));
             }
+            if (type.SplitInstances.Count > 1) {
+                Rules.Add(app, report, RuleCodes.SplitType, $"{type.Name.Name} has parts in {CountOf(type.SplitInstances)} instances: "
+                    + $"{string.Join(" and ", type.SplitInstances)}. Move the parts to one instance.", type, app.Trust.IsSure(type));
+            }
             if (type.IsUnmapped) {
                 Rules.Add(app, report, RuleCodes.UnmappedType, $"{type.Name.Name} is in a folder that the definition does not have. "
                     + "Move it to a part, or add the folder in Define.", type, app.Trust.IsSure(type));
@@ -15,6 +19,8 @@ public static class LocationCheck {
             }
         }
     }
+
+    static string CountOf(IReadOnlyList<string> instances) => instances.Count == 2 ? "two" : $"{instances.Count}";
 
     static bool IsWrong(AppType type, Placement placement) => Rules.IsChecked(placement) && !placement.FollowsUser
         && placement.Part.Types.Count > 0 && !placement.Part.Types.Any(type.Is);

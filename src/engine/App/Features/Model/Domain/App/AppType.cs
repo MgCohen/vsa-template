@@ -26,6 +26,7 @@ public sealed class AppType {
     public Placement? Placement { get; internal set; }
     public string? PlaceProblem { get; internal set; }
     public bool IsUnmapped { get; internal set; }
+    public IReadOnlyList<string> SplitInstances { get; internal set; } = [];
 
     public bool Is(TypeName type) => Content.Bases.Any(b => b.FullName == type.FullName);
 

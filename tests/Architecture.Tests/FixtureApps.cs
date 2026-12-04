@@ -9,6 +9,7 @@ using Model.Infrastructure;
 using Model.Slices.CheckModel;
 using Model.Slices.ExportModel;
 using Operations.Domain.Shared;
+using StateHelpers;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
@@ -38,33 +39,32 @@ static class FixtureApps {
         var index = reader.Index();
         var app = index.AppDlls(blockFolder, []);
         var named = index.ExternalDlls(externals).Except(app).ToList();
-        var all = app.Concat(named).Concat(index.ReferencedDlls(app, [])).Distinct().ToList();
         var source = new DllSource();
         var resolve = index.Dlls.Select(d => d.Path).ToList();
         var facts = source.Read(new DllQuery([.. app.Select(d => d.Path)], resolve, options?.SourceRoot));
-        var state = StateFolder.At(TempFolder.Create());
+        var state = new StateBlock(blockFolder) { Bridge = TypeChains.Of(resolved) };
         foreach (var snapshot in DllSnapshots.Of(facts, blockFolder)) {
             state.Save(snapshot);
         }
         var libraries = source.Read(new DllQuery([.. named.Select(d => d.Path)], resolve, options?.SourceRoot))
             .Select(dll => LibraryExport.Of(DllSnapshots.Of([dll], blockFolder)[0], DiskFiles.Mark(blockFolder, dll.Path))).ToList();
-        foreach (var library in libraries) {
-            state.SaveLibrary(library);
-        }
+        ArchitectureFile.Write(definition, state.Layout.Folder);
         var file = UmpireConfig.Find(blockFolder);
         var configured = FolderAliasConfig.Of(file, blockFolder);
-        var input = new BlockInput(blockFolder, [.. app.Select(d => d.Name)]) {
-            Libraries = [.. libraries.Select(l => l.Project)],
-            IgnoredFolders = options?.IgnoredFolders ?? [],
+        var checkConfig = Model.CheckConfig.Of(Model.CheckMode.Error) with {
+            Severities = Model.StateModel.Severities(config ?? file.Values()),
             FolderAliases = [.. configured.Aliases.Concat(aliases ?? []).Select(a => new Model.FolderAlias(a.Folder, a.As))],
-            DefinitionSources = DefinitionSources.Of(resolved, blockFolder, BinIndex.Sources(all).ToDictionary(s => s.Key, s => s.Value.File)),
-            InputFiles = [.. file.FilePath is { } path ? new[] { path } : []],
-            Config = config ?? file.Values(),
+            IgnoredFolders = options?.IgnoredFolders ?? [],
         };
-        var settings = BlockExport.Of(state, input) with { Mode = Model.CheckMode.Error };
-        state.Save(TypeChains.Resolve(resolved), settings);
-        var setup = ExportModelHandler.Setup(options?.References ?? [], settings, configured.BadKeys).ToList();
-        return new CheckedApp(state, facts, setup);
+        var input = new Model.StateInput(blockFolder) {
+            Mode = Model.CheckMode.Error,
+            Projects = [.. app.Select(d => d.Name)],
+            Libraries = libraries,
+            Config = checkConfig,
+            Selected = definition.GetType().FullName,
+        };
+        var setup = ExportModelHandler.Setup(options?.References ?? [], checkConfig, configured.BadKeys).ToList();
+        return new CheckedApp(state, input, facts, setup);
     }
 
     public static string Line(Finding finding) {

@@ -22,8 +22,8 @@ public static class SourceFiles {
             app.Loaded.SelectMany(s => s.Snapshot.Files.Select(s.FileOf)), StringComparer.OrdinalIgnoreCase);
         var known = new HashSet<string>(
             compiled.Concat(app.Saved.SelectMany(s => s.Snapshot.NotCompiled.Select(f => BlockPath.In(s.Root, f))))
-                .Concat(app.Settings.DefinitionSources.Select(m => BlockPath.In(app.Block, m.Path))), StringComparer.OrdinalIgnoreCase);
-        var configs = new HashSet<string>(app.Settings.Inputs.Select(m => BlockPath.In(app.Block, m.Path)), StringComparer.OrdinalIgnoreCase);
+                .Concat(app.Inputs.Sources.Files.Select(m => BlockPath.In(app.Block, m.Path))), StringComparer.OrdinalIgnoreCase);
+        var configs = new HashSet<string>(app.Inputs.Config.Inputs.Select(m => BlockPath.In(app.Block, m.Path)), StringComparer.OrdinalIgnoreCase);
         try {
             return app.Saved.Count > 0 && Folders(app.Block, folder => !app.IsIgnored(Path.Combine(folder, ProjectFile)) && !IsOfOtherProject(folder, app))
                     .SelectMany(folder => Patterns.SelectMany(p => Directory.GetFiles(folder, p)))

@@ -12,6 +12,7 @@ using Model.Infrastructure;
 using Model.Slices.CheckModel;
 using Umpire.Architecture;
 using Umpire.CheckModel.Export;
+using StateHelpers;
 using Umpire.Config;
 using UmpireEngine;
 using Data = Umpire.CheckModel;
@@ -34,17 +35,15 @@ sealed class DllRun : IDisposable {
         var source = new DllSource();
         Libraries = [.. source.Read(new DllQuery([.. Others.Where(dll => dll.Types.Count > 0).Select(dll => dll.Path)], resolve))
             .Select(dll => LibraryExport.Of(DllSnapshots.Of([dll], Block)[0], DiskFiles.Mark(Block, dll.Path)))];
-        State = Data.StateFolder.At(TempFolder.Create());
+        State = new StateBlock(Block) { Bridge = TypeChains.Of(new ResolvedArchitecture(definition)) };
         foreach (var snapshot in DllSnapshots.Of(source.Read(new DllQuery([.. app.Select(dll => dll.Path)], resolve)), Block)) {
             State.Save(snapshot);
         }
-        foreach (var library in Libraries) {
-            State.SaveLibrary(library);
-        }
-        State.Save(TypeChains.Resolve(new ResolvedArchitecture(definition)), BlockExport.Of(State, Input([.. app.Select(dll => dll.Name)]))
-            with { Mode = Data.CheckMode.Error });
-        model = new(() => Data.AppModels.Load(State));
+        ArchitectureFile.Write(definition, State.Layout.Folder);
+        model = new(() => State.Load(ArchitectureName, Input([.. app.Select(dll => dll.Name)])));
     }
+
+    public string ArchitectureName => Definition.GetType().FullName!;
 
     public Architecture Definition { get; }
     public BlockTree Blocks { get; }
@@ -55,7 +54,7 @@ sealed class DllRun : IDisposable {
     public IReadOnlyList<FolderAlias> Aliases { get; }
     public UmpireConfig Config { get; }
     public IReadOnlyList<Data.Snapshot> Libraries { get; }
-    public Data.StateFolder State { get; }
+    public StateBlock State { get; }
     public Data.AppModel Model => model.Value;
     public string Block => Blocks.Current.Folder;
 
@@ -74,22 +73,22 @@ sealed class DllRun : IDisposable {
         return Of(bin, tree, (app, loader) => LoadAppHandler.Definition(tree, app, index.Definitions, loader, hasSource).Value, [], []);
     }
 
-    public IReadOnlyList<Finding> Findings() => [.. Data.StateCheck.Run(State).Findings.Select(CheckModelHandler.Converted)];
+    public IReadOnlyList<Finding> Findings() =>
+        [.. State.Check(ArchitectureName, Input([.. App.Select(dll => dll.Name)])).Findings.Select(CheckModelHandler.Converted)];
 
-    public BlockInput Input(IReadOnlyList<string> projects) {
-        var resolved = new ResolvedArchitecture(Definition);
-        return new BlockInput(Block, projects) {
-            Libraries = [.. Libraries.Select(library => library.Project)],
-            InnerBlocks = Blocks.InnerFolders,
-            IgnoredFolders = IgnoredFolders,
+    public Data.StateInput Input(IReadOnlyList<string> projects) => new(Block) {
+        Mode = Data.CheckMode.Error,
+        Projects = projects,
+        Libraries = Libraries,
+        Config = Data.CheckConfig.Of(Data.CheckMode.Error) with {
+            Severities = Data.StateModel.Severities(Config.Values()),
             FolderAliases = [.. Aliases.Select(a => new Data.FolderAlias(a.Folder, a.As))],
-            DefinitionSources = DefinitionSources.Of(resolved, Block, Sources.ToDictionary(s => s.Key, s => s.Value.File)),
-            InputFiles = [.. Config.FilePath is { } config ? new[] { config } : [], .. App.Select(dll => ProjectOf(Block, dll.Name)).Distinct()],
-            Config = Config.Values(),
-        };
-    }
+            IgnoredFolders = IgnoredFolders,
+            InnerBlocks = [.. Blocks.InnerFolders.Select(inner => Path.GetRelativePath(Block, inner).Replace(Path.DirectorySeparatorChar, '/'))],
+        },
+    };
 
-    public void Dispose() => TempFolder.Delete(State.Folder);
+    public void Dispose() => State.Dispose();
 
     public static string ProjectOf(string block, string name) {
         if (Directory.GetFiles(block, "*.csproj", SearchOption.AllDirectories).FirstOrDefault(file => Builds(file, name)) is { } own) {

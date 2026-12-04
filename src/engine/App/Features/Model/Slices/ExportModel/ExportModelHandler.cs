@@ -25,8 +25,7 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         var block = app.Blocks.Current.Folder;
         var config = UmpireConfig.Find(block);
         var aliases = FolderAliasConfig.Of(config, block);
-        var settings = BlockSettings.Of(block) with {
-            Mode = command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn,
+        var checkConfig = CheckConfig.Of(command.Mode == ReportMode.Error ? Data.CheckMode.Error : Data.CheckMode.Warn) with {
             Severities = StateModel.Severities(config.Values()),
         };
         var state = StateFiles.Of(block, command.State);
@@ -37,7 +36,7 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         var resolved = new ResolvedArchitecture(app.Architecture);
         var libraries = ExternalDlls(command, resolved, problems);
         return new ExportModelResult(
-            [.. Setup(options.References, settings, aliases.BadKeys), .. problems], state?.Folder ?? "", app.Architecture.GetType().FullName!) {
+            [.. Setup(options.References, checkConfig, aliases.BadKeys), .. problems], state?.Folder ?? "", app.Architecture.GetType().FullName!) {
             Libraries = libraries,
             Chains = TypeChains.Of(resolved),
         };
@@ -66,7 +65,7 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
             .Select(dll => LibraryExport.Of(DllSnapshots.Of([read[dll]], block)[0], DiskFiles.Mark(block, dll)))];
     }
 
-    internal static IEnumerable<Finding> Setup(IReadOnlyList<string> references, BlockSettings settings, IReadOnlyList<string> badAliases) {
+    internal static IEnumerable<Finding> Setup(IReadOnlyList<string> references, CheckConfig checkConfig, IReadOnlyList<string> badAliases) {
         var found = references.Where(folder => !Directory.Exists(folder)).Select(folder => new Finding(
             RuleCodes.MissingReference, FindingSeverity.Warning,
             $"The reference folder {folder} does not exist, so the checks do not read its DLLs. "
@@ -75,7 +74,7 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
                 $"The folder alias {key} in {FolderAliasConfig.Key} is not a list of folders, so the checks do not use it. "
                 + $"Write it as \"{key}\" = [\"\", \"App\"], with quotes on the key.")));
         foreach (var finding in found) {
-            if (settings.SeverityOf(finding.Code, Data.Severity.Warning) is { } severity) {
+            if (checkConfig.SeverityOf(finding.Code, Data.Severity.Warning) is { } severity) {
                 yield return finding with { Severity = SeverityOf(severity) };
             }
         }

@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Facts.Infrastructure;
+using StateHelpers;
 using Umpire.Architecture;
 using Umpire.CheckModel.Export;
 using Umpire.Utility;
@@ -28,19 +29,17 @@ public static class ModelRules {
     static IReadOnlyList<RuleFinding> Run(
         Architecture definition, string block, IReadOnlyList<TypeFacts> types, IReadOnlyList<string> innerBlocks,
         Action<Model.AppModel, Model.Report> check) {
-        var exported = TypeChains.Resolve(new ResolvedArchitecture(definition));
         var root = Directory.CreateTempSubdirectory("umpire-rules-").FullName;
         try {
             var actual = Directory.Exists(block) ? block : Directory.CreateDirectory(Path.Combine(root, "block")).FullName;
-            var state = Model.StateFolder.At(Path.Combine(root, "state"));
-            var settings = Model.BlockSettings.Of(actual, Project) with {
-                Mode = Model.CheckMode.Error,
-                DefinitionSources = [new Model.FileMark("NoSuchSource.cs", "", 0)],
-                InnerBlocks = [.. innerBlocks.Select(inner => Relative(block, inner))],
-            };
-            state.Save(settings);
+            using var state = new StateBlock(actual) { Bridge = TypeChains.Of(new ResolvedArchitecture(definition)) };
+            ArchitectureFile.Write(definition, state.Layout.Folder);
             state.Save(Model.Snapshot.Of(Project, types.Select(type => FileOf(block, type))));
-            var app = Model.AppModels.Load(exported, state);
+            var app = state.Load(definition.GetType().FullName!, new Model.StateInput(actual) {
+                Mode = Model.CheckMode.Error,
+                Projects = [Project],
+                InnerBlocks = innerBlocks,
+            });
             var report = new Model.Report();
             check(app, report);
             return [.. report.Findings.Select(f =>
@@ -61,7 +60,7 @@ public static class ModelRules {
             .Select(mention => new Model.ReferenceFact(new Model.TypeName(mention, type.Assembly), Model.ReferenceKind.Create, 1, 1))
             .ToList();
         var location = new Model.TypeLocation(name.Namespace, type.Source.Line, 1);
-        return new Model.FileFacts(file, "", 0, false, [new Model.TypeFacts(name, location, content, references)]);
+        return new Model.FileFacts(file, false, [new Model.TypeFacts(name, location, content, references)]);
     }
 
     static string Relative(string block, string file) => RelativePath.Of(block, file).Replace('\\', '/');

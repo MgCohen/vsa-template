@@ -65,10 +65,12 @@ public sealed class ModelRun {
         var app = run.App;
         var referenced = project.References;
         var findings = new List<Finding>();
-        findings.AddRange(app.Problems.Where(p => p.IsState || p.IsLibrary || referenced.Contains(p.Project)).Select(p => Data(DataCodes.NoSnapshot, DataCheck.Text(p))));
+        findings.AddRange(app.Problems.Where(p => p.IsLibrary || referenced.Contains(p.Project)).Select(p => Data(DataCodes.NoSnapshot, DataCheck.Text(p))));
         findings.AddRange(app.Trust.OldLibraries.Select(library => Data(DataCodes.OldSnapshot, DataCheck.Text(library))));
         findings.AddRange(app.Saved.Select(s => s.Snapshot.Project).Where(p => referenced.Contains(p) && !app.Trust.IsSure(p))
             .Select(p => Data(DataCodes.OldSnapshot, DataCheck.OldText(p))));
+        findings.AddRange(app.BaseConflicts.Where(c => c.Type.Assembly == project.Name || referenced.Contains(c.Type.Assembly))
+            .Select(c => Data(DataCodes.OldSnapshot, DataCheck.Text(c))));
         if (DataCheck.BlockText(app) is { } text) {
             findings.Add(Data(DataCodes.OldSnapshot, text));
         }
@@ -110,7 +112,7 @@ public sealed class ModelRun {
             }
             var full = Full(facts, folder, notCompiled);
             if (project.Model.Library is { Length: > 0 } library) {
-                StateFolder.SaveSnapshot(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
+                FactsFile.Save(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
             }
             return target is null ? [] : SaveTo(target, full);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
@@ -125,7 +127,7 @@ public sealed class ModelRun {
                 $"The snapshot of {project.Name} is not saved: the project {other} has the same assembly name, and its snapshot is "
                 + $"in {place.File}. Give {place.ProjectFile} another assembly name, or remove the snapshot of the old project.")];
         }
-        StateFolder.SaveSnapshot(place.File, full with { Block = place.Block, ProjectFile = place.ProjectFile });
+        FactsFile.Save(place.File, full with { Block = place.Block, ProjectFile = place.ProjectFile });
         return [];
     }
 
@@ -164,13 +166,7 @@ public sealed class ModelRun {
             return null;
         }
         var facts = read.Value;
-        if (ArchitectureOf(target, facts) is not { } name || state.Architecture(name) is not { } architecture) {
-            return null;
-        }
-        if (architecture.NoFacts.Count > 0) {
-            notices.Add(new Finding(DataCodes.NotInScope, Severity.Info,
-                $"The compile does not check the types of {project.Name}: the compile has no facts of the concepts of {name} "
-                + $"({string.Join(", ", architecture.NoFacts.Select(t => t.FullName))}). The build job checks them."));
+        if (ArchitectureOf(target, facts) is not { } name || state.Architecture(name) is null) {
             return null;
         }
         var app = StateModel.Load(state, new StateInput(block) {
@@ -180,6 +176,12 @@ public sealed class ModelRun {
             Current = facts.Current,
             IgnoresUnknown = true,
         });
+        if (app.NoFacts.Count > 0) {
+            notices.Add(new Finding(DataCodes.NotInScope, Severity.Info,
+                $"The compile does not check the types of {project.Name}: the compile has no facts of the concepts of {name} "
+                + $"({string.Join(", ", app.NoFacts.Select(t => t.FullName))}). The build job checks them."));
+            return null;
+        }
         return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block, SnapshotScope.IgnoredFolders(block)) : []);
     }
     static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IReadOnlyList<string> ignored) {
@@ -204,7 +206,7 @@ public sealed class ModelRun {
     static Finding Data(string code, string text) => new(code, Severity.Warning, text);
 
     static Severity SeverityOf(AppModel app, Finding finding) =>
-        finding is { Code: RuleCodes.Count, Severity: Severity.Error } && (app.Settings.Projects.Count > 1 || app.Settings.OtherStates.Count > 0)
+        finding is { Code: RuleCodes.Count, Severity: Severity.Error } && app.HasOthers
             ? Severity.Warning
             : finding.Severity;
 
