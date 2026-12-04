@@ -79,6 +79,17 @@ public sealed class MatchTests {
     }
 
     [Test]
+    public void TakenBy_InSame_fails_at_each_taker_in_another_instance() {
+        var definition = With(item => item.TakenBy<Tag>().InSame<Box>(), add: box => box.Add<Item>());
+        var tagA = Fact("TagA", "a", typeof(ITagged), ItemA.FullName);
+        var tagB = Fact("TagB", "b", typeof(ITagged), ItemA.FullName);
+
+        var result = definition.Matches(ItemA, tagA, tagB).Single();
+
+        Assert.That(result.Text, Does.StartWith("ItemA in Item (Boxes/a) is taken by TagB in Tag (Boxes/b): "));
+    }
+
+    [Test]
     public void TakenBy_of_a_runtime_type_binds_the_taken_type_to_the_part() {
         var definition = new CountArchitecture(
             rules => rules.For<Box>(Depth.Self).HasTypes<object>().AtMost(1),

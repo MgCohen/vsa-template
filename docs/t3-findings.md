@@ -25,6 +25,8 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F15 | Two kinds of TakenBy | 2 | Kept, decide in the Architecture |
 | F16 | Old architecture files in State | 2 | Delete the files |
 | F17 | Rules of a base concept | 2 | Text names the base concept |
+| F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
+| F19 | Gaps of TakenBy and InSame | 2 | Recorded, no test |
 
 ## F1: facts top fields for T1
 
@@ -148,7 +150,10 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** the settings type of `Module<TSettings>` binds to the part `Module.Settings`, not to the module part. A use of the settings type is a use of another part. The exposure check (`UMP020102`) found `SettledModule` exposes `SettledSettings` with Public access.
 - **Cause:** `Module.Define` adds `Settings` in the module folder with `TakenBy<Kernels.Module>()`. The VSA rule `For<Feature>(Depth.Self).Uses<Feature>(Access.Internal)` allows Internal at most.
-- **Disabled:** none. `VsaArchitecture` has the rule `For<Module>(Depth.Self).Uses<Module.Settings>(Access.Public).InSame<Module>()`.
+- **Disabled:** none. `VsaArchitecture` has three rules for the settings part:
+  - `For<Module>(Depth.Self).Uses<Module.Settings>(Access.Public).InSame<Module>()`
+  - `For<Module.Settings>().Uses<Kernel>().And<MessagesComponent>().And<KernelParts.Messages>().And<UmpireLibraries>()`: the uses of the module top.
+  - `For<Module.Settings>().Uses<Module>(Access.Internal).InSame<Module>()`: the settings type can use each part of its own module.
 - **Changed test:** the baseline `VsaDecisions.txt` has 269 rows for `Module.Settings`. No row of other parts changed. `VsaAppTests.A_settings_module_with_a_nested_type_and_a_lambda_gives_no_count_finding` also expects `SettledSettings` in `Module.Settings`.
 - **Open:** the rules of the other parts (for example `Infrastructure`, `Host`) give their own decisions for `Module.Settings`. A review of these decisions is necessary.
 - **Fix needs:** a decision about which parts can use the settings of a module.
@@ -176,3 +181,21 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** none. The subjects of the rule are all parts of the kinds of `Module`, so the export gives each part its rule, and the findings stay. Only the rule text changed.
 - **Ignored tests:** none.
 - **Fix needs:** the Architecture (PR 4) resolves an entry of a base concept to its kinds.
+
+## F18: counts of `HasTypes<object>`
+
+- **Break:** the compiler has no `SkipTaken`. Each `HasTypes<object>()` count also counts a type that another type of the set takes as a type argument. Examples: `EveryFormArchitecture` `For<Slice>().HasTypes<object>().AtMost(9)`, the Shop test `For<App>(Depth.Self).HasTypes<object>().AtLeast(9)`.
+- **Cause:** only the module settings type moves to its own part (`Module.Settings`). Other taken types stay in their part.
+- **Disabled:** none. No test and no repository block gives another finding.
+- **Fix needs:** if a definition needs it, a `TakenBy` part for the taken types of that count.
+
+## F19: gaps of TakenBy and InSame
+
+- **Break:** the review of PR 2 found these gaps. No test covers them.
+  - The `TakenBy<Kernels.Module>` binding filter reads `BaseArguments`, which also holds the type arguments of the interfaces. With `NotesModule : Module<NotesSettings>, IHandler<NoteAdded>`, `NoteAdded` in the module folder binds to `Module.Settings`. The set of taken types is for the whole app.
+  - `InSame<T>()` attaches to the last match of the part. `Add<X>().Takes<A>().TakenBy<Kernels.Module>().InSame<Slice>()` puts the group on `Takes<A>` with no error. `TakenBy<T>()` has no constraint on `T`, and a second `TakenBy` of a runtime type replaces the first.
+  - A `TakenBy` binding filter has an effect only on a part in the folder of its parent (`InParentFolder`). On a part with its own folder, nothing reports that the filter does nothing.
+  - The near-miss text says "by its base type" also for a subject part that binds only by its folder.
+  - The framework mirror (`PartOf.IsTaken`) and the export of `PartDefinition.TakenBy` have no direct test.
+  - `Levels.CallEach` runs a base level one time, at the first kind. A base-level `Uses` or `Denies` can then come before the rules of another kind, so "the later rule wins" can change. `Module.Rules` has only counts, so no finding changes today.
+- **Fix needs:** the Architecture (PR 4) binds by the merged facts. Then use only the base class arguments for the filter, refuse an `InSame` with no match before it, and report a filter on a part with its own folder.
