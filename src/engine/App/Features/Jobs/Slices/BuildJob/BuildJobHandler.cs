@@ -66,7 +66,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             var projects = found.ProjectsToCheck(find.IsUsed, app.Value.Projects);
             await bus.Publish(new CheckModelCommand(
                 tree.Current.Folder, export.Value.State, job.Mode, projects, tree.InnerFolders, export.Value.Definition,
-                export.Value.Libraries, export.Value.Chains), ct);
+                export.Value.Libraries, export.Value.Chains, job.Bin), ct);
         } else {
             log.Skip<CheckModelCommand, CheckModelResult>();
         }

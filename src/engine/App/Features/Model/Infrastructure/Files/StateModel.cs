@@ -17,6 +17,7 @@ public sealed record StateInput(string Block) {
     public IReadOnlyList<ProjectFacts> Libraries { get; init; } = [];
     public string? Target { get; init; }
     public CurrentProject? Current { get; init; }
+    public string? Bin { get; init; }
     public string? Selected { get; init; }
     public CheckConfig? Config { get; init; }
 
@@ -85,14 +86,14 @@ public static class StateModel {
         }
         var others = Others(state, block, loadedOwn, names, input.Target);
         var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedFacts.Of(block, l)).ToList();
-        libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names));
+        libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names, input.Bin));
         var facts = new List<LoadedFacts>([.. loadedOwn, .. others, .. libraries]);
         var rest = RestOf(state, names, input.Target);
         facts.AddRange(rest);
         var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.ProjectFacts.Project), StringComparer.OrdinalIgnoreCase);
         var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.ProjectFacts.Project));
         var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
-        var resolution = DataResolve.Of(architecture.Data, new MergedChains(merged.Types, Library, state.Bridge));
+        var resolution = DataResolve.Of(architecture.Data, new MergedChains(merged.Types, assembly => LibraryNextTo(input.Bin, block, assembly) ?? Library(assembly), state.Bridge));
         problems.AddRange(resolution.NoFacts.Select(concept => new FactsProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
         var inputs = new Inputs(
@@ -182,13 +183,25 @@ public static class StateModel {
     }
 
     // The facts of the other external assemblies: the library file that the engine ships, else the externals of the facts.
-    static List<LoadedFacts> Libraries(StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names) {
+    static List<LoadedFacts> Libraries(
+        StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names, string? bin) {
         var libraries = new List<LoadedFacts>();
         var externals = loaded.SelectMany(s => s.ProjectFacts.Externals ?? []).GroupBy(t => t.Name.Assembly, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.GroupBy(t => t.Name).Select(t => t.First()).ToList(), StringComparer.OrdinalIgnoreCase);
-        var assemblies = loaded.SelectMany(s => s.ProjectFacts.References.Select(r => r.Name)).Concat(externals.Keys)
-            .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n, StringComparer.Ordinal).ToList();
-        foreach (var assembly in assemblies.Where(names.Add)) {
+        var assemblies = new Queue<string>(loaded.SelectMany(s => s.ProjectFacts.References.Select(r => r.Name)).Concat(externals.Keys)
+            .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n, StringComparer.Ordinal));
+        while (assemblies.Count > 0) {
+            var assembly = assemblies.Dequeue();
+            if (!names.Add(assembly)) {
+                continue;
+            }
+            if (NextToDll(bin, assembly) is { } local && ReadLibrary(block, local) is { } facts) {
+                libraries.Add(LoadedFacts.Of(block, facts));
+                foreach (var reference in facts.References.Select(r => r.Name).Where(name => !names.Contains(name))) {
+                    assemblies.Enqueue(reference);
+                }
+                continue;
+            }
             if (Shipped(assembly) is { } shipped) {
                 try {
                     libraries.Add(LoadedFacts.Of(block,
@@ -227,6 +240,25 @@ public static class StateModel {
     }
 
     static FileMark Old(string block, string file) => DiskFiles.Mark(block, file) with { Hash = FileMark.Unknown, Modified = 0 };
+
+    static ProjectFacts? LibraryNextTo(string? bin, string block, string assembly) =>
+        NextToDll(bin, assembly) is { } file ? ReadLibrary(block, file) : null;
+
+    static ProjectFacts? ReadLibrary(string block, string file) {
+        try {
+            return FactsCache.Read(file) with { Source = DiskFiles.Mark(block, file) };
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
+            return null;
+        }
+    }
+
+    static string? NextToDll(string? bin, string assembly) {
+        if (bin is not { Length: > 0 }) {
+            return null;
+        }
+        var file = Path.Combine(bin, assembly + StateLayout.FactsExtension);
+        return File.Exists(file) ? file : null;
+    }
 
     static string? Shipped(string assembly) {
         var file = LibrariesFolder() is { } folder ? Path.Combine(folder, assembly + ".json") : null;
