@@ -22,11 +22,10 @@ sealed class SymbolReader : IDisposable {
     readonly MetadataReader? pdbOrNull;
     readonly Lazy<IReadOnlyList<string>> sourceFiles;
     readonly Lazy<IReadOnlyList<string>> sourceFolders;
-    readonly string? sourceRoot;
     readonly Dictionary<DocumentHandle, string> documentNames = [];
     readonly Dictionary<string, ILookup<string, string>> flatHints = [];
 
-    public SymbolReader(string dll, string? sourceRoot = null) {
+    public SymbolReader(string dll) {
         image = new PEReader(File.OpenRead(dll));
         try {
             if (!image.HasMetadata) {
@@ -41,17 +40,11 @@ sealed class SymbolReader : IDisposable {
         pdbOrNull = symbols?.GetMetadataReader();
         sourceFiles = new(() => [.. Documents().Where(file => !IsGenerated(file))]);
         sourceFolders = new(SourceFoldersAndParents);
-        this.sourceRoot = sourceRoot;
     }
 
     public bool HasSymbols => pdbOrNull is not null;
 
     MetadataReader pdb => pdbOrNull!;
-
-    public static string Resolve(string? sourceRoot, string document) =>
-        sourceRoot is null || IsRooted(document)
-            ? document
-            : Path.GetFullPath(Path.Combine(sourceRoot, document.Replace('\\', Path.DirectorySeparatorChar)));
 
     public IReadOnlyList<string> References() =>
         [.. metadata.AssemblyReferences.Select(r => metadata.GetString(metadata.GetAssemblyReference(r).Name))];
@@ -203,14 +196,9 @@ sealed class SymbolReader : IDisposable {
             ? ""
             : BitConverter.ToString(pdb.GetBlobBytes(document.Hash)).Replace("-", "").ToLowerInvariant();
 
-    static bool IsRooted(string document) =>
-        Path.IsPathRooted(document)
-        || document.StartsWith(@"\\", StringComparison.Ordinal)
-        || (document.Length >= 3 && document[1] == ':' && document[2] is '\\' or '/' && char.IsAsciiLetter(document[0]));
-
     string DocumentName(DocumentHandle handle) {
         if (!documentNames.TryGetValue(handle, out var name)) {
-            name = Resolve(sourceRoot, pdb.GetString(pdb.GetDocument(handle).Name));
+            name = pdb.GetString(pdb.GetDocument(handle).Name);
             documentNames[handle] = name;
         }
         return name;

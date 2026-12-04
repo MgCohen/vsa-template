@@ -73,7 +73,7 @@ public sealed class LibraryChainTests {
         var bin = AppContext.BaseDirectory;
         var resolve = Directory.GetFiles(bin, "*.dll").ToList();
         var dlls = DefinitionAssemblies.Select(name => Path.Combine(bin, name + ".dll")).ToList();
-        var facts = new DllSource().Read(new DllQuery(dlls, resolve, null));
+        var facts = new DllSource().Read(new DllQuery(dlls, resolve));
         return [.. facts.Select(dll => LibraryExport.Of(DllProjectFacts.Of([dll], bin)[0], null))];
     }
 }

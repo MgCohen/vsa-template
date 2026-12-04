@@ -29,7 +29,7 @@ public sealed class ReferenceFoldersTests {
         project.Compile("Game.Modules", project.Output, module, note, tasks);
         FolderAlias[] aliases = [new("Assets/Game", ""), new("Assets/Game", "App"), new("Source", "")];
         map = FixtureApps.Load(
-            new VsaDefinition(), project.Output, project.Root, new ReadOptions([Scripts, Missing], null, ["Cache"]), aliases);
+            new VsaDefinition(), project.Output, project.Root, new ReadOptions([Scripts, Missing], ["Cache"]), aliases);
     }
 
     [OneTimeTearDown]
@@ -79,7 +79,7 @@ public sealed class ReferenceFoldersTests {
 
     [Test]
     public void With_no_folder_aliases_a_view_in_an_app_folder_is_unmapped() {
-        var plain = FixtureApps.Load(new VsaDefinition(), project.Output, project.Root, new ReadOptions([Scripts], null, ["Cache"]));
+        var plain = FixtureApps.Load(new VsaDefinition(), project.Output, project.Root, new ReadOptions([Scripts], ["Cache"]));
 
         Assert.That(plain.Unmapped.Select(u => u.Name.FullName), Does.Contain("Game.Views.Board"));
     }

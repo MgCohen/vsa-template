@@ -13,7 +13,7 @@ static class PdbSources {
         var found = new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);
         foreach (var dll in BinReader.ReferencesFirst(bin, options?.References ?? [])) {
             try {
-                using var symbols = new SymbolReader(WithPdb(bin, dll), options?.SourceRoot);
+                using var symbols = new SymbolReader(WithPdb(bin, dll));
                 if (symbols.HasSymbols) {
                     var sources = new ProjectSources(symbols.Documents(), [.. symbols.TypeSources()]);
                     found.TryAdd(Path.GetFileNameWithoutExtension(dll), sources);
@@ -25,10 +25,10 @@ static class PdbSources {
         return found;
     }
 
-    public static IReadOnlyDictionary<string, Source> Sources(IEnumerable<string> files, string? sourceRoot = null) {
+    public static IReadOnlyDictionary<string, Source> Sources(IEnumerable<string> files) {
         var sources = new Dictionary<string, Source>();
         foreach (var file in files) {
-            using var symbols = new SymbolReader(file, sourceRoot);
+            using var symbols = new SymbolReader(file);
             foreach (var type in symbols.TypeSources()) {
                 sources.TryAdd(type.FullName, type.Source);
             }

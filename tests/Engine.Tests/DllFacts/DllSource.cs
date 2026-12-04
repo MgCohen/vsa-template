@@ -7,7 +7,7 @@ public sealed class DllSource : IFactSource<DllQuery, IReadOnlyList<DllFacts>> {
         if (query.Dlls.Count == 0) {
             return [];
         }
-        using var reader = new DllReader(query.Dlls.Concat(query.Resolve), query.SourceRoot);
+        using var reader = new DllReader(query.Dlls.Concat(query.Resolve));
         return [.. query.Dlls.Select(reader.Read).OfType<DllFacts>()];
     }
 }

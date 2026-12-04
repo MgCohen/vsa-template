@@ -31,9 +31,6 @@ sealed class ProjectFolder : IDisposable {
     public void Compile(string assemblyName, string outputFolder, params string[] sources) =>
         Emit(assemblyName, outputFolder, sources, path => path);
 
-    public void CompileWithRelativeDocuments(string assemblyName, string outputFolder, params string[] sources) =>
-        Emit(assemblyName, outputFolder, sources, path => @".\" + Path.GetRelativePath(Root, path).Replace('/', '\\'));
-
     void Emit(string assemblyName, string outputFolder, string[] sources, Func<string, string> documentName) {
         Directory.CreateDirectory(outputFolder);
         var trees = sources.Select(path => CSharpSyntaxTree.ParseText(

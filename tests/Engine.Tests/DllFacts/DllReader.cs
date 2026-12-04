@@ -9,10 +9,8 @@ sealed class DllReader : IDisposable {
     const string ModuleType = "<Module>";
 
     readonly MetadataLoadContext context;
-    readonly string? sourceRoot;
 
-    public DllReader(IEnumerable<string> resolve, string? sourceRoot) {
-        this.sourceRoot = sourceRoot;
+    public DllReader(IEnumerable<string> resolve) {
         var shared = SharedFrameworks.Folders().SelectMany(folder => Directory.GetFiles(folder, "*.dll"));
         var given = resolve.Where(File.Exists).ToList();
         var siblings = given.Select(Path.GetDirectoryName).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)
@@ -24,7 +22,7 @@ sealed class DllReader : IDisposable {
     public DllFacts? Read(string dll) {
         SymbolReader symbols;
         try {
-            symbols = new SymbolReader(dll, sourceRoot);
+            symbols = new SymbolReader(dll);
         } catch (Exception e) when (IsLoadProblem(e)) {
             return null;
         }

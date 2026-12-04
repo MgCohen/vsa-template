@@ -9,7 +9,6 @@ public static class StampRun {
     public static string Of(string run, string root, RunOptions options) => string.Join("|", [
         run,
         string.Join(ListSeparator, options.References.Select(folder => Relative(root, folder))),
-        options.SourceRoot is { } source ? Relative(root, source) : "",
         string.Join(ListSeparator, options.IgnoredFolders),
         options.ProjectChecks.ToString(),
     ]);

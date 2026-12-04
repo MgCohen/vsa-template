@@ -11,7 +11,6 @@ public abstract record JobRequest<TReport>(
     string Skip = "",
     bool FailFast = false,
     string References = "",
-    string SourceRoot = "",
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
     string State = "")

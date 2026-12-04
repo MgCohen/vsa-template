@@ -3,9 +3,8 @@ namespace Operations.Infrastructure;
 using Umpire.Config;
 
 public sealed record CheckSettings(
-    IReadOnlyList<string> References, string? SourceRoot, IReadOnlyList<string> IgnoredFolders, bool ProjectChecks, string? State = null) {
+    IReadOnlyList<string> References, IReadOnlyList<string> IgnoredFolders, bool ProjectChecks, string? State = null) {
     public const string ReferencesKey = "umpire.check.references";
-    public const string SourceRootKey = "umpire.check.source_root";
     public const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     public const string ProjectChecksKey = "umpire.check.project_checks";
     static readonly char[] ListSeparators = [',', ';'];
@@ -16,14 +15,13 @@ public sealed record CheckSettings(
     public IReadOnlyList<string> Configs { get; init; } = [];
 
     public static CheckSettings Of(
-        string folder, string references, string sourceRoot, string ignoredFolders, bool? projectChecks) {
+        string folder, string references, string ignoredFolders, bool? projectChecks) {
         var config = Config(folder);
         var root = config.FilePath is { } file ? Path.GetDirectoryName(file)! : Path.GetFullPath(folder);
         var given = Folders(references, Directory.GetCurrentDirectory());
         var ignored = List(ignoredFolders);
         return new CheckSettings(
             given.Count > 0 ? given : Folders(config.Value(ReferencesKey), root),
-            RootOfSources(sourceRoot, config.Value(SourceRootKey), root),
             ignored.Length > 0 ? ignored : List(config.Value(IgnoredFoldersKey)),
             projectChecks ?? IsOn(config.Value(ProjectChecksKey)),
             ConfiguredState(folder)) {
@@ -43,11 +41,6 @@ public sealed record CheckSettings(
     }
 
     static bool IsOn(string? value) => !Off.Contains(value ?? "", StringComparer.OrdinalIgnoreCase);
-
-    static string? RootOfSources(string given, string? configured, string root) =>
-        given.Length > 0 ? Path.GetFullPath(given)
-            : configured is { Length: > 0 } ? Path.GetFullPath(Path.Combine(root, configured))
-            : null;
 
     static IReadOnlyList<string> Folders(string? list, string root) =>
         [.. List(list).Select(folder => Path.GetFullPath(Path.Combine(root, folder)))];

@@ -14,10 +14,9 @@ public sealed record BuildJobRequest(
     string Skip = "",
     bool FailFast = false,
     string References = "",
-    string SourceRoot = "",
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
     string State = "")
-    : JobRequest<BuildJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State) {
+    : JobRequest<BuildJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State) {
     public static string Name => "build";
 }

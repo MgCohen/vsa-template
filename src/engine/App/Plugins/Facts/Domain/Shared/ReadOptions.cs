@@ -1,10 +1,10 @@
 namespace Facts.Domain.Shared;
 
 public sealed record ReadOptions(
-    IReadOnlyList<string> References, string? SourceRoot, IReadOnlyList<string> IgnoredFolders) {
+    IReadOnlyList<string> References, IReadOnlyList<string> IgnoredFolders) {
     const string CurrentFolder = "./";
 
-    public static ReadOptions None { get; } = new([], null, []);
+    public static ReadOptions None { get; } = new([], []);
 
     public IReadOnlyDictionary<string, ProjectSources> Projects { get; init; } =
         new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);

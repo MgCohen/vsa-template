@@ -569,7 +569,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 ## F46: stamp inputs
 
 - **Rule:** the stamp hashes each input that the check of the block reads. A false skip (the findings change, and the hash does not) is a bug. A false check again is only a cost (F52).
-- **Inputs:** the engine (the entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine), the run (used block or not, `--skip`, references, source root, ignored folders, project checks), the check entry, the definition file, all facts files in `State/Facts/` with no `root` value and the shipped `libraries/*.json`, the `.umpireconfig` files of the block, below the block (F61) and of the job folder, and the bin inputs: the content of the app DLLs of the block, of each bin DLL with a definition type or the check entry assembly, and of each DLL in `umpire-definitions/`, the Umpire versions of the project files and of `*.deps.json`, and the definition folders with source below the block. CRLF counts as LF. A file that cannot be read gives a new random value.
+- **Inputs:** the engine (the entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine), the run (used block or not, `--skip`, references, ignored folders, project checks), the check entry, the definition file, all facts files in `State/Facts/` with no `root` value and the shipped `libraries/*.json`, the `.umpireconfig` files of the block, below the block (F61) and of the job folder, and the bin inputs: the content of the app DLLs of the block, of each bin DLL with a definition type or the check entry assembly, and of each DLL in `umpire-definitions/`, the Umpire versions of the project files and of `*.deps.json`, and the definition folders with source below the block. CRLF counts as LF. A file that cannot be read gives a new random value.
 - **Paths:** the facts hash has no `root` value, and each config name and path is relative to the job root, so a stamp in git matches in another clone, worktree or CI.
 - **No State folder:** no skip and no stamp write. The old fallback folder `artifacts/umpire-checks/` is removed. `SpikeRunTests` (a fixture with no `.umpireconfig`) now expects no stamp and no `UMP030202`.
 - **Race:** the write keeps the inputs that the compare read, and reads again only the definition file. So a facts file that a parallel compile writes during the check gives a check again at the next run.
@@ -710,7 +710,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 ## F69: PDB sources in the tests
 
 - **Break:** most fixtures of `Engine.Tests` and `Architecture.Tests` have no `.umpireconfig`, so their compile writes no facts file. The bin read finds no source file for them. `Notes` has facts: `StateSourcesTests` reads them.
-- **Disabled:** none. `PdbSources` (`tests/Engine.Tests/PdbSources.cs`) reads the PDBs of the test bin and gives the same source data to the bin read. The engine tests register it in place of the bin source. `SourceRootTests` now tests the source root of this helper; PR B2-4 removes the source root.
+- **Disabled:** none. `PdbSources` (`tests/Engine.Tests/PdbSources.cs`) reads the PDBs of the test bin and gives the same source data to the bin read. The engine tests register it in place of the bin source. `SourceRootTests` went with the source root (PR B2-5).
 - **Ignored tests:** none.
 - **Fix needs:** facts files for the fixtures, then the tests read them and `PdbSources` goes.
 
