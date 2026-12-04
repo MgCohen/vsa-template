@@ -7,8 +7,6 @@ using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
 
-// The source files of each project and the file of each of its types, from the facts files in State/Facts/. The bin read
-// uses them to find the DLLs of a block and its entries, with no PDB. A folder with no State/ gives no projects.
 sealed class ReadSourcesHandler(RunOptions options) : CommandHandler<ReadSourcesCommand, SourceIndex> {
     public override Task<Result<SourceIndex>> HandleAsync(IEnvelope<ReadSourcesCommand> envelope) =>
         Task.FromResult<Result<SourceIndex>>(new SourceIndex(Of(StateFiles.Of(envelope.Message.Folder, options.State))));
@@ -19,7 +17,7 @@ sealed class ReadSourcesHandler(RunOptions options) : CommandHandler<ReadSources
             return found;
         }
         foreach (var project in state.Facts.GroupBy(s => s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)) {
-            var files = project
+            var files = project.OrderByDescending(s => s.ProjectFacts.Written)
                 .SelectMany(s => s.ProjectFacts.Files.Where(f => !f.IsGenerated).Select(f => new SourceFile(s.Loaded.FileOf(f), f)))
                 .ToList();
             found[project.Key] = new ProjectSources(

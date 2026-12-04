@@ -696,15 +696,15 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F68: used blocks with no facts
 
-- **Break:** the bin read takes the source files of a DLL from the facts files in `State/Facts/`, not from its PDB. A project outside the scope of the root `.umpireconfig` writes no facts file. Thus the search finds no used block for it. In this repository, the build of `src/engine/` now finds only `src/engine/` and `src/engine/Versions/`. Before, it also found `src/architecture/`, the framework blocks and `src/packs/Vsa/`.
+- **Break:** the bin read takes the source files of a DLL from the facts files in `State/Facts/`, not from its PDB. Some compiles write no facts file (`FactsScope.SkipReason`): a project outside the scope of the root `.umpireconfig`, a project with no reference to Umpire, and a project with all its source folders in ignored folders (default `Library/`, `Packages/`). The search finds no block for these DLLs. A build with no compile (CoreCompile skipped) after the facts files were deleted also finds no app DLL (`NoAppAssembly` of LoadApp). In this repository, the build of `src/engine/` now finds only `src/engine/` and `src/engine/Versions/`. Before, it also found `src/architecture/`, the framework blocks and `src/packs/Vsa/`.
 - **Disabled:** the load and the definition export of these used blocks. Their model check already did not run: `StateCheck` skips a block with no facts file.
 - **Ignored tests:** none.
 - **Fix needs:** decide if a used block outside the `State/` scope writes facts (a `.umpireconfig`), or gives a finding.
 
 ## F69: PDB sources in the tests
 
-- **Break:** the fixtures of `Engine.Tests` and `Architecture.Tests` have no `.umpireconfig`, so their compile writes no facts file. The bin read finds no source file for them.
-- **Disabled:** none. `PdbSources` (`tests/Engine.Tests/PdbSources.cs`) reads the PDBs of the test bin and gives the same source data to the bin read. Only the tests read a PDB.
+- **Break:** most fixtures of `Engine.Tests` and `Architecture.Tests` have no `.umpireconfig`, so their compile writes no facts file. The bin read finds no source file for them. `Notes` has facts: `StateSourcesTests` reads them.
+- **Disabled:** none. `PdbSources` (`tests/Engine.Tests/PdbSources.cs`) reads the PDBs of the test bin and gives the same source data to the bin read. The engine tests register it in place of the bin source. `SourceRootTests` now tests the source root of this helper; PR B2-4 removes the source root.
 - **Ignored tests:** none.
 - **Fix needs:** facts files for the fixtures, then the tests read them and `PdbSources` goes.
 
@@ -765,7 +765,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 | "Add a class that inherits Architecture<TKernel> for this kernel" | "Add a class that inherits Definition<TKernel> for this kernel" | message |
 | "The block architecture X has no public constructor with one Architecture parameter" | "The block definition X has no public constructor with one Definition parameter" | message |
 | "X has no public constructor with one Architecture parameter." | "X has no public constructor with one Definition parameter." | message |
-| "... and no architecture with a PDB loads from it." | "... and no definition with a PDB loads from it." | message |
+| "... and no architecture with a PDB loads from it." | "... and no definition with a facts file loads from it." | message |
 | "does not name an architecture: the key umpire.architecture has no value" | "does not name a definition: the key umpire.architecture has no value" | message |
 | "Name the architecture with its full type name and its assembly" | "Name the definition with its full type name and its assembly" | message |
 | "a Block<TArchitecture> type" | "a Block<TDefinition> type" | message |

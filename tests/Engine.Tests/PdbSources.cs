@@ -5,8 +5,6 @@ using Facts.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 
-// The fixtures of these tests have no .umpireconfig, so their compile writes no facts file. The tests give the bin read the
-// same source data from the PDB of each DLL. Only the tests read a PDB; the engine reads the facts files in State/Facts/.
 static class PdbSources {
     public static IReadOnlyDictionary<string, ProjectSources> Of(string bin, ReadOptions? options = null) {
         var found = new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);

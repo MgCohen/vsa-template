@@ -23,8 +23,9 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         var skip = Names(command.Skip);
         var app = bin.AppDlls(root, skip);
         if (app.Count == 0) {
-            return new Error(LoadAppCodes.NoAppAssembly, $"No assembly in {bin.Bin} has source files under the block folder {root}. "
-                + "Build the host project of the app, and give its output folder to --bin.");
+            return new Error(LoadAppCodes.NoAppAssembly, $"No assembly in {bin.Bin} has source files under the block folder {root} in its facts file in State/Facts/. "
+                + "Build the projects of the block with the Umpire analyzer, so that each compile writes its facts file, "
+                + "and give the output folder of the host project to --bin.");
         }
         var searched = app.Select(dll => dll with { Unloaded = [.. dll.Unloaded.Where(u => !IsSkipped(u.Source, root))] }).ToList();
         var found = Definition(blocks, searched, [.. bin.Definitions.Where(d => !IsSkipped(d.Source, root))], loader,

@@ -480,7 +480,7 @@ The check model reads the source file and the place of each type from the facts 
 
 A type with no source path is not placed in a part.
 
-The Blocks operation reads the PDB of each DLL to find the check entries and the DLLs of a block (`BinReader`). An app DLL with no facts file is not checked (see "DLL facts").
+The Blocks operation reads the facts files in `State/Facts/` (Model command `ReadSources`) and the metadata of each DLL to find the check entries and the DLLs of a block (`BinReader`). It reads no PDB. A DLL with no facts file is in no block.
 
 ### DLL facts
 
@@ -731,7 +731,7 @@ The hook gives `--project`. It gives `--block` only if the MSBuild property `Ump
 |---|---|
 | Block folder | `--block` (MSBuild `UmpireBlock`), else the folder of the nearest check entry at or above `--project` (see "Blocks and check entries") |
 | Versions | Each Umpire version slot of the block folder and of the host output (see "One version") |
-| App DLLs | Each DLL of the host output with PDB source files under the block folder |
+| App DLLs | Each DLL of the host output whose facts file has source files under the block folder |
 | External DLLs | Each DLL of the host output whose name an `External` part names |
 | Referenced DLLs | Each DLL that an app DLL references, also a shared framework DLL (#293) |
 | Definition | See "Find the definition" |
