@@ -311,7 +311,7 @@ The clean step of the check deletes a facts file whose project file does not exi
 | `definition` | The hash of the definition data file |
 | `facts` | `StampInput` (`name`, `hash`) of each facts file and each library file |
 | `config` | `StampInput` of the root config, the nearest config of the block, the job configs and each config below the block |
-| `bin` | `StampInput` of the definition DLLs, app DLLs, Umpire versions, the definition folders of the block and its own definition folder |
+| `bin` | `StampInput` of the definition DLLs, app DLLs, the `*.facts.json` files in the bin, Umpire versions, the definition folders of the block and its own definition folder |
 
 `StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. A facts file has no full path of the job root, so its hash is the same in each clone.
 
