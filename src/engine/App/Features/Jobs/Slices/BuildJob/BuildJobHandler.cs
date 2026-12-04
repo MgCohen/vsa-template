@@ -20,7 +20,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
         options.FailFast = job.FailFast;
         options.Apply(
-            CheckSettings.Of(job.Folder, job.References, job.SourceRoot, job.IgnoredFolders, job.ProjectChecks));
+            CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));
         options.Use(job.State, job.Bin);
         await Check(job, envelope.Cancellation);
         return new BuildJobReport(job.Mode!.Value, [.. log.Findings]);

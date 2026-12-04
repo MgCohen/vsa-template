@@ -12,11 +12,10 @@ public sealed record CheckJobRequest(
     string Skip = "",
     bool FailFast = false,
     string References = "",
-    string SourceRoot = "",
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
     bool Model = false,
     string State = "")
-    : JobRequest<CheckJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, SourceRoot, IgnoredFolders, ProjectChecks, State) {
+    : JobRequest<CheckJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State) {
     public static string Name => "check";
 }

@@ -520,7 +520,6 @@ The engine knows no host build system. A host that compiles the app in its own w
 | Key | Flag | Default | Effect |
 |---|---|---|---|
 | `umpire.check.references` | `--references` | None | More folders of DLLs. The engine reads them as it reads `--bin`: a DLL with source files under the block is app code, and each DLL resolves the types of the others |
-| `umpire.check.source_root` | `--sourceroot` | None | The root of a relative source path in a PDB. With no root, a relative path stays relative and is not under the block |
 | `umpire.check.ignored_folders` | `--ignoredfolders` | None | Folders of the block (relative paths) that hold no app code, for example a package cache. The change check does not read them |
 | `umpire.check.project_checks` | `--projectchecks` | `true` | `false` stops the project checks (`UMP030305`, `UMP030306`), for example for project files that the host writes |
 
@@ -610,7 +609,7 @@ The Changes operation runs for each block, after Blocks. It makes the SHA-256 ha
 | Input | Value |
 |---|---|
 | Engine | The entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine |
-| Run | Used block or not, `--skip`, the references and the source root (relative to the job root), the ignored folders, the project checks |
+| Run | Used block or not, `--skip`, the references (relative to the job root), the ignored folders, the project checks |
 | Target | The check entry of the block (`BlockEntry.Key`, for example `App` or `Definition: <type>`) |
 | Definition data | The hash of the definition file in `State/Definitions/` that the check uses (`StateModel.DefinitionNameOf`) |
 | Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name. Also each shipped library file (`libraries/*.json` next to the engine) |

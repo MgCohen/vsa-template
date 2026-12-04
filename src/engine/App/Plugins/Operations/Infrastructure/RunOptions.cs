@@ -7,8 +7,6 @@ public sealed class RunOptions {
 
     public IReadOnlyList<string> References { get; set; } = [];
 
-    public string? SourceRoot { get; set; }
-
     public IReadOnlyList<string> IgnoredFolders { get; set; } = [];
 
     public bool ProjectChecks { get; set; } = true;
@@ -25,7 +23,6 @@ public sealed class RunOptions {
 
     public void Apply(CheckSettings settings) {
         References = settings.References;
-        SourceRoot = settings.SourceRoot;
         IgnoredFolders = settings.IgnoredFolders;
         ProjectChecks = settings.ProjectChecks;
         ConfiguredState = settings.State;

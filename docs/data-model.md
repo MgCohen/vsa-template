@@ -306,7 +306,7 @@ The clean step of the check deletes a facts file whose project file does not exi
 | Input line | Source |
 |---|---|
 | `engine` | The entry module and the hash of each `Umpire*.dll` of the engine |
-| `run` | The job, the references, the source root, the ignored folders, the project checks |
+| `run` | The job, the references, the ignored folders, the project checks |
 | `target` | The check entry of the block |
 | `definition` | The hash of the definition data file |
 | `facts` | `StampInput` (`name`, `hash`) of each facts file and each library file |

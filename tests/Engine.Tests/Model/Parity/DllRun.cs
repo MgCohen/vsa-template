@@ -106,7 +106,7 @@ sealed class DllRun : IDisposable {
     static DllRun Of(
         string bin, BlockTree tree, Func<IReadOnlyList<BinDll>, AppLoader, Definition> define,
         IReadOnlyList<string> ignored, IReadOnlyList<FolderAlias> aliases) {
-        using var reader = Engine.Tests.PdbSources.Reader(bin, new ReadOptions([], null, ignored));
+        using var reader = Engine.Tests.PdbSources.Reader(bin, new ReadOptions([], ignored));
         var index = reader.Index();
         var app = index.AppDlls(tree.Current.Folder, []);
         var definition = define(app, new AppLoader(bin));
