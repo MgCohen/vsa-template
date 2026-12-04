@@ -233,11 +233,14 @@ public static class StateModel {
             return [DiskFiles.Mark(block, architecture.File)];
         }
         var written = File.GetLastWriteTimeUtc(definition.File);
-        var sources = definition.ProjectFacts.Files.Where(f => !f.IsGenerated).Select(definition.Loaded.FileOf)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
+        var files = definition.ProjectFacts.Files.Where(f => !f.IsGenerated).Select(definition.Loaded.FileOf)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var sources = files
             .Select(file => File.GetLastWriteTimeUtc(file) > written ? Old(block, file) : DiskFiles.Mark(block, file))
             .OrderBy(mark => mark.Path, StringComparer.Ordinal);
-        return written > File.GetLastWriteTimeUtc(architecture.File) ? [.. sources, Old(block, architecture.File)] : [.. sources];
+        var project = definition.ProjectFacts.ProjectFile is { Length: > 0 } file ? [state.FullPath(file)] : Array.Empty<string>();
+        var changed = files.Concat(project).Select(File.GetLastWriteTimeUtc).DefaultIfEmpty(DateTime.MinValue).Max();
+        return changed > File.GetLastWriteTimeUtc(architecture.File) ? [.. sources, Old(block, architecture.File)] : [.. sources];
     }
 
     static FileMark Old(string block, string file) => DiskFiles.Mark(block, file) with { Hash = FileMark.Unknown, Modified = 0 };
