@@ -49,7 +49,7 @@ public sealed class CompileJobTests {
         Assert.That(report.Value.Findings, Is.Empty);
         Assert.That(codes, Is.Unique);
         Assert.That(codes, Does.Contain(new LineLengthRule().Id).And.Contain("UMP010001").And.Contain(RuleCodes.EmptyBlockPlace)
-            .And.Contain(DataCodes.OldSnapshot));
+            .And.Contain(DataCodes.OldFacts));
         Assert.That(report.Value.Codes.Where(c => c.IsCodeRule).Select(c => c.Code), Is.EquivalentTo(CodeRule.All.Select(r => r.Id)));
     }
 

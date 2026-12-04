@@ -11,8 +11,8 @@ using BlockFolders = Umpire.Architecture.BlockFolders;
 using CheckMode = Umpire.CheckModel.CheckMode;
 using ModelFinding = Umpire.CheckModel.Finding;
 
-// The check reads only State/: the definition files and the snapshots. It makes the block settings from .umpireconfig at
-// each run. First it deletes each snapshot whose project file does not exist (the clean step).
+// The check reads only State/: the definition files and the facts. It makes the block settings from .umpireconfig at
+// each run. First it deletes each facts file whose project file does not exist (the clean step).
 sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folders, RunOptions options)
     : CommandHandler<CheckModelCommand, CheckModelResult> {
     public override Task<Result<CheckModelResult>> HandleAsync(IEnvelope<CheckModelCommand> envelope) =>

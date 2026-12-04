@@ -3,7 +3,7 @@ namespace Umpire.CheckModel;
 sealed class FactsWriter {
     const string CompilerName = "<";
 
-    readonly Snapshot snapshot;
+    readonly ProjectFacts facts;
     readonly Dictionary<TypeName, List<Pending>> relations = [];
     readonly HashSet<TypeName> local = [];
     readonly Dictionary<TypeName, List<string>> paths = [];
@@ -11,19 +11,19 @@ sealed class FactsWriter {
     readonly HashSet<TypeName> named = [];
     readonly HashSet<TypeName> declared;
 
-    FactsWriter(Snapshot snapshot) {
-        this.snapshot = snapshot;
-        declared = [.. snapshot.Files.SelectMany(f => f.Types.Select(t => t.Name))];
+    FactsWriter(ProjectFacts facts) {
+        this.facts = facts;
+        declared = [.. facts.Files.SelectMany(f => f.Types.Select(t => t.Name))];
     }
 
-    public static string Write(Snapshot snapshot) => JsonWriter.Write(new FactsWriter(snapshot).Document());
+    public static string Write(ProjectFacts facts) => JsonWriter.Write(new FactsWriter(facts).Document());
 
     FactsDocument Document() {
-        var byName = snapshot.Files.SelectMany(file => file.Types.Select(type => new Placed(file, type))).GroupBy(p => p.Type.Name);
+        var byName = facts.Files.SelectMany(file => file.Types.Select(type => new Placed(file, type))).GroupBy(p => p.Type.Name);
         foreach (var type in byName) {
             Local(type.Key, [.. type]);
         }
-        foreach (var unplaced in snapshot.Unplaced.Select(u => new TypeName(u.Name, snapshot.Project)).Where(n => !local.Contains(n))) {
+        foreach (var unplaced in facts.Unplaced.Select(u => new TypeName(u.Name, facts.Project)).Where(n => !local.Contains(n))) {
             local.Add(unplaced);
             named.Add(unplaced);
         }
@@ -33,9 +33,9 @@ sealed class FactsWriter {
             index[order[i]] = i;
         }
         return new FactsDocument(
-            Snapshot.CurrentFormat, snapshot.Project, snapshot.Root, snapshot.Block, snapshot.ProjectFile, snapshot.Target,
-            snapshot.NotCompiled,
-            [.. snapshot.Files.Where(f => !f.IsGenerated && f.Types.Count == 0).Select(f => f.Path).Distinct().OrderBy(p => p, StringComparer.Ordinal)],
+            ProjectFacts.CurrentFormat, facts.Project, facts.Root, facts.Block, facts.ProjectFile, facts.Target,
+            facts.NotCompiled,
+            [.. facts.Files.Where(f => !f.IsGenerated && f.Types.Count == 0).Select(f => f.Path).Distinct().OrderBy(p => p, StringComparer.Ordinal)],
             [.. order.Select(name => Entry(name, index))]);
     }
 

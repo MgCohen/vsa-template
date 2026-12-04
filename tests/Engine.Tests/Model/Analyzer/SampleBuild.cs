@@ -11,7 +11,7 @@ using Umpire.Config;
 using UmpireEngine;
 
 // A block in a temp folder with the State/ layout: .umpireconfig names the architecture, State/Definitions/ holds its
-// file, and the analyzer writes State/Snapshots/.
+// file, and the analyzer writes State/Facts/.
 sealed class SampleBuild : IDisposable {
     public const string DefinitionName = "Sample.Layers";
     const string CodeFindings = "UMP01";
@@ -22,7 +22,7 @@ sealed class SampleBuild : IDisposable {
             .Where(f => Path.GetFileName(f).StartsWith("System.", StringComparison.Ordinal) || Path.GetFileName(f) is "netstandard.dll")
             .Select(f => MetadataReference.CreateFromFile(f))];
 
-    // P-6: the analyzer saves a snapshot only for a compilation that references an Umpire assembly.
+    // P-6: the analyzer saves a facts file only for a compilation that references an Umpire assembly.
     static readonly MetadataReference umpire = CSharpCompilation.Create("Umpire").ToMetadataReference();
 
     readonly TempState temp = new();
@@ -35,10 +35,10 @@ sealed class SampleBuild : IDisposable {
     public string Block => temp.Block;
     public StateLayout Layout => new(Path.Combine(Block, "State"));
     public string DefinitionFile => Layout.DefinitionFile(DefinitionName);
-    public string[] SnapshotFiles => Directory.Exists(Layout.Snapshots)
-        ? [.. Directory.GetFiles(Layout.Snapshots).Where(f => f != SnapshotFile(SampleState.DefinitionProject))]
+    public string[] FactsFiles => Directory.Exists(Layout.Facts)
+        ? [.. Directory.GetFiles(Layout.Facts).Where(f => f != FactsFileOf(SampleState.DefinitionProject))]
         : [];
-    public Dictionary<string, string> Options { get; } = new() { ["build_property.UmpireSaveSnapshot"] = "true" };
+    public Dictionary<string, string> Options { get; } = new() { ["build_property.UmpireSaveFacts"] = "true" };
     public List<AdditionalText> AdditionalFiles { get; } = [];
 
     public string Config(string text) {
@@ -54,10 +54,10 @@ sealed class SampleBuild : IDisposable {
         SampleState.Save(Layout.Folder, DefinitionName, definition, sources);
     }
 
-    public void SaveSnapshot(Snapshot snapshot) =>
-        FactsFile.Save(SnapshotFile(snapshot.Project), snapshot with { Block = snapshot.Block ?? "." });
+    public void SaveFacts(ProjectFacts facts) =>
+        FactsFile.Save(FactsFileOf(facts.Project), facts with { Block = facts.Block ?? "." });
 
-    public string SnapshotFile(string project) => Layout.SnapshotFile(project, null, null);
+    public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
     public Report Check(CheckMode? mode = null) =>
         StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, new BlockFolderSource());
@@ -97,7 +97,7 @@ sealed class SampleBuild : IDisposable {
         return [.. diagnostics.Where(d => !d.Id.StartsWith(CodeFindings, StringComparison.Ordinal))];
     }
 
-    public Snapshot Saved(string project = "Sample") => SnapshotText.Read(File.ReadAllText(SnapshotFile(project)));
+    public ProjectFacts Saved(string project = "Sample") => FactsText.Read(File.ReadAllText(FactsFileOf(project)));
 
     public void Dispose() => temp.Dispose();
 

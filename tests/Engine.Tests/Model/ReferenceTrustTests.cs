@@ -48,7 +48,7 @@ public sealed class ReferenceTrustTests {
     }
 
     [Test]
-    public void A_new_file_of_a_nested_project_with_no_snapshot_does_not_lower_a_finding() {
+    public void A_new_file_of_a_nested_project_with_no_facts_file_does_not_lower_a_finding() {
         using var build = new SampleBuild("Ui", "Data");
         build.Options["build_property.ProjectDir"] = build.Block;
         build.Write("Tests/Tests.csproj", "");

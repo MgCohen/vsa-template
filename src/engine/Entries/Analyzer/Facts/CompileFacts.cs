@@ -5,14 +5,14 @@ using Microsoft.CodeAnalysis.Text;
 using Facts.Infrastructure;
 using Umpire.CheckModel;
 
-public sealed class ProjectFacts : IModelFacts {
+public sealed class CompileFacts : IModelFacts {
     readonly Compilation compilation;
     readonly string block;
     readonly SourcePlaces places;
     readonly string? folder;
     readonly Dictionary<TypeName, Lazy<IReadOnlyList<AppReference>>> references = [];
 
-    public ProjectFacts(Compilation compilation, string block, string? projectFolder = null) {
+    public CompileFacts(Compilation compilation, string block, string? projectFolder = null) {
         this.compilation = compilation;
         this.block = block;
         folder = projectFolder ?? FolderOf(compilation, block);
@@ -23,7 +23,7 @@ public sealed class ProjectFacts : IModelFacts {
             references[Symbols.NameOf(type)] = new(() => ReferenceReader.Read(type, places, tree => compilation.GetSemanticModel(tree)));
         }
         var byFile = types.ToLookup(t => t.File, t => t.Facts);
-        Declared = Snapshot.Of(Name, [.. Trees().Select(tree => FactsOf(tree, byFile))]) with {
+        Declared = ProjectFacts.Of(Name, [.. Trees().Select(tree => FactsOf(tree, byFile))]) with {
             References = [.. compilation.ReferencedAssemblyNames.Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal)
                 .Select(name => new ProjectReference(name))],
             Unplaced = [.. Unplaced(types).OrderBy(u => u.Name, StringComparer.Ordinal)],
@@ -34,7 +34,7 @@ public sealed class ProjectFacts : IModelFacts {
 
     public string? Folder => folder;
 
-    public Snapshot Declared { get; }
+    public ProjectFacts Declared { get; }
 
     public CurrentProject Current => new(Declared, References);
 
@@ -61,7 +61,7 @@ public sealed class ProjectFacts : IModelFacts {
         return bases.Count == 0 ? null : bases;
     }
 
-    public Snapshot Full() => Declared with {
+    public ProjectFacts Full() => Declared with {
         Files = [.. Declared.Files.Select(file => file with {
             Types = [.. file.Types.Select(type => type with {
                 References = [.. References(type.Name).Where(r => BlockPath.Of(block, r.File) == file.Path).Select(r => r.Fact)],

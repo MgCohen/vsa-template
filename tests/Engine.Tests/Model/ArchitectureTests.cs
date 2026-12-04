@@ -12,7 +12,7 @@ public sealed class ArchitectureTests {
     }
 
     [Test]
-    public void A_missing_snapshot_is_a_problem_and_does_not_stop_the_load() {
+    public void A_missing_facts_file_is_a_problem_and_does_not_stop_the_load() {
         using var temp = new TempState();
         temp.Save(Samples.Layers);
 
@@ -23,19 +23,19 @@ public sealed class ArchitectureTests {
 
     [TestCase("{")]
     [TestCase("{\"format\":2}")]
-    public void A_bad_snapshot_is_a_problem_and_does_not_stop_the_load(string text) {
+    public void A_bad_facts_file_is_a_problem_and_does_not_stop_the_load(string text) {
         using var temp = new TempState();
         temp.Save(Samples.Layers);
-        File.WriteAllText(temp.State.SnapshotFile("Sample"), text);
+        File.WriteAllText(temp.State.FactsFileOf("Sample"), text);
 
         Assert.That(temp.Load().Problems, Has.Count.EqualTo(1));
     }
 
     [Test]
-    public void The_snapshot_of_the_caller_replaces_the_saved_one() {
+    public void The_facts_file_of_the_caller_replaces_the_saved_one() {
         using var temp = new TempState();
         temp.Load(Samples.Layers, Samples.File("Ui/Old.cs", Samples.Type("Old")));
-        var current = Snapshot.Of("Sample", [Samples.File("Ui/New.cs", Samples.Type("New"))]);
+        var current = ProjectFacts.Of("Sample", [Samples.File("Ui/New.cs", Samples.Type("New"))]);
 
         var app = temp.Load(new StateInput(temp.Block) { Current = new CurrentProject(current, _ => []) });
 

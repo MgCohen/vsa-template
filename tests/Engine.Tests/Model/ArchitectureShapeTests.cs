@@ -74,7 +74,7 @@ public sealed class ArchitectureShapeTests {
         var outside = WithBase("Base") with { Content = WithBase("Base").Content with { Bases = [Samples.Name("Screen"), Samples.Name("Base")] } };
         temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
-        var app = temp.Load(new StateInput(temp.Block) { Libraries = [Snapshot.Of("Other", []) with { Externals = [outside] }] });
+        var app = temp.Load(new StateInput(temp.Block) { Libraries = [ProjectFacts.Of("Other", []) with { Externals = [outside] }] });
 
         var merged = app.MergedTypes.Single(t => t.Name == Samples.Name("Screen"));
         Assert.Multiple(() => {
@@ -86,12 +86,12 @@ public sealed class ArchitectureShapeTests {
 
     [Test]
     public void Two_outside_entries_of_one_type_merge_their_values() {
-        var withBase = Snapshot.Of("First", []) with { Externals = [WithBase("Base")] };
-        var withBases = Snapshot.Of("Second", []) with {
+        var withBase = ProjectFacts.Of("First", []) with { Externals = [WithBase("Base")] };
+        var withBases = ProjectFacts.Of("Second", []) with {
             Externals = [Samples.Type("Screen") with { Content = Samples.Type("Screen").Content with { Bases = [Samples.Name("Screen"), Samples.Name("IScreen")] } }],
         };
 
-        var merged = TypeMerge.Of([LoadedSnapshot.Of(".", withBase), LoadedSnapshot.Of(".", withBases)], null).Types.Single();
+        var merged = TypeMerge.Of([LoadedFacts.Of(".", withBase), LoadedFacts.Of(".", withBases)], null).Types.Single();
 
         Assert.Multiple(() => {
             Assert.That(merged.Data, Is.EqualTo(MergedData.Relations));
@@ -105,24 +105,24 @@ public sealed class ArchitectureShapeTests {
         using var temp = new TempState();
         var report = new Report();
         temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", WithBase("NewBase")));
-        var other = Snapshot.Of("Other", []) with { Externals = [WithBase("OldBase")] };
+        var other = ProjectFacts.Of("Other", []) with { Externals = [WithBase("OldBase")] };
 
         var app = temp.Load(new StateInput(temp.Block) { Libraries = [other] });
         DataCheck.Run(app, report);
 
         Assert.Multiple(() => {
             Assert.That(app.MergedTypes.Single(t => t.Name == Samples.Name("Screen")).Base, Is.EqualTo(Samples.Name("NewBase")));
-            Assert.That(report.Findings.Where(f => f.Code == DataCodes.OldSnapshot).Select(f => f.Text), Has.One.Contains(
+            Assert.That(report.Findings.Where(f => f.Code == DataCodes.OldFacts).Select(f => f.Text), Has.One.Contains(
                 "have two base types: Sample.NewBase in Sample (").And.One.Contains("and Sample.OldBase in Other. The check uses Sample.NewBase."));
         });
     }
 
     [Test]
     public void Two_old_bases_in_outside_entries_are_an_old_facts_finding_and_do_not_stop_the_load() {
-        var first = Snapshot.Of("First", []) with { Externals = [WithBase("OldBase")] };
-        var second = Snapshot.Of("Second", []) with { Externals = [WithBase("NewBase")] };
+        var first = ProjectFacts.Of("First", []) with { Externals = [WithBase("OldBase")] };
+        var second = ProjectFacts.Of("Second", []) with { Externals = [WithBase("NewBase")] };
 
-        var merged = TypeMerge.Of([LoadedSnapshot.Of(".", first), LoadedSnapshot.Of(".", second)], null);
+        var merged = TypeMerge.Of([LoadedFacts.Of(".", first), LoadedFacts.Of(".", second)], null);
 
         Assert.That(merged.Conflicts.Single(), Is.EqualTo(new BaseConflict(Samples.Name("Screen"), Samples.Name("OldBase"), "First", Samples.Name("NewBase"), "Second")));
     }
@@ -131,7 +131,7 @@ public sealed class ArchitectureShapeTests {
     public void The_chains_read_the_facts_of_the_definition_project_that_an_own_project_references() {
         using var temp = new TempState();
         temp.Save(Samples.Layers);
-        temp.State.Save(Snapshot.Of("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]) with {
+        temp.State.Save(ProjectFacts.Of("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]) with {
             References = [new ProjectReference(SampleState.DefinitionProject)],
         });
 

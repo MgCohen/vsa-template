@@ -9,9 +9,9 @@ sealed class FactParity(Data.Architecture dll, Data.Architecture app) {
     static readonly string[] onlyInIntermediateLanguage = [
         "CodeCheck.Slices.CheckCode.CodeRun -> Operations.Domain.Shared.FindingSeverity",
         "Facts.Infrastructure.DllMemberReader -> Facts.Domain.Shared.Dll.DllAccess",
-        "Model.Infrastructure.DllSnapshots -> Facts.Domain.Shared.Dll.DllMemberKind",
-        "Model.Infrastructure.DllSnapshots -> Facts.Domain.Shared.Dll.DllTypeKind",
-        "Model.Infrastructure.DllSnapshots -> Facts.Domain.Shared.Dll.DllUseKind",
+        "Model.Infrastructure.DllProjectFacts -> Facts.Domain.Shared.Dll.DllMemberKind",
+        "Model.Infrastructure.DllProjectFacts -> Facts.Domain.Shared.Dll.DllTypeKind",
+        "Model.Infrastructure.DllProjectFacts -> Facts.Domain.Shared.Dll.DllUseKind",
         "Notes.Features.Notebook.Slices.CreateNote.CreateNoteHandler -> Umpire.Messages.Contracts.Unit",
         "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteHandler -> Umpire.Messages.Contracts.Unit",
         "ShellApp.Host.Launcher`1+LauncherApp -> Umpire.Kernels.Kernel",

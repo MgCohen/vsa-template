@@ -14,15 +14,15 @@ sealed class FactsReader {
         types = document.Types ?? [];
     }
 
-    public static Snapshot Read(FactsDocument document) => new FactsReader(document).Snapshot();
+    public static ProjectFacts Read(FactsDocument document) => new FactsReader(document).ProjectFacts();
 
-    Snapshot Snapshot() {
+    ProjectFacts ProjectFacts() {
         var local = types.Where(t => t.Local).ToList();
         var files = local.SelectMany(type => type.Paths.Select((path, i) => new Placed(path, Facts(type, i == 0))))
             .GroupBy(p => p.Path, StringComparer.Ordinal)
             .Select(file => new FileFacts(file.Key, false, [.. file.Select(p => p.Type)]))
             .Concat((document.FilesWithNoType ?? []).Select(path => new FileFacts(path, false, [])));
-        return CheckModel.Snapshot.Of(document.Project, files) with {
+        return CheckModel.ProjectFacts.Of(document.Project, files) with {
             References = [.. types.Where(t => !t.Local).Select(t => t.Assembly).Distinct(StringComparer.Ordinal)
                 .OrderBy(a => a, StringComparer.Ordinal).Select(a => new ProjectReference(a))],
             Unplaced = [.. local.Where(t => t.Paths.Count == 0).Select(t => new UnplacedType(t.Name))],

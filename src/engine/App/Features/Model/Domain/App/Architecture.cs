@@ -13,7 +13,7 @@ public sealed class Architecture {
     readonly bool ignoresUnknown;
 
     internal Architecture(
-        Inputs inputs, MergedFacts merged, DataResolution resolution, string block, SnapshotSet snapshots,
+        Inputs inputs, MergedFacts merged, DataResolution resolution, string block, FactsSet facts,
         CurrentProject? current, IFileState files) {
         Inputs = inputs;
         MergedTypes = merged.Types;
@@ -25,14 +25,14 @@ public sealed class Architecture {
         var config = inputs.Config;
         Parts = Part.All(Definition);
         Decisions = new Decisions(Definition, Parts);
-        Snapshots = snapshots.Own;
-        Problems = snapshots.Problems;
+        Facts = facts.Own;
+        Problems = facts.Problems;
         InnerBlocks = [.. config.InnerBlocks.Select(folder => BlockPath.In(block, folder))];
         paths = new FolderPaths(block, [.. Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders);
         places = new Places(Parts, paths, InnerBlocks);
-        Known = [.. snapshots.All.SelectMany(snapshot => TypesOf(snapshot, current))];
-        pathless = new HashSet<string>(snapshots.Pathless, StringComparer.OrdinalIgnoreCase);
-        ignoresUnknown = snapshots.IgnoresUnknown;
+        Known = [.. facts.All.SelectMany(facts => TypesOf(facts, current))];
+        pathless = new HashSet<string>(facts.Pathless, StringComparer.OrdinalIgnoreCase);
+        ignoresUnknown = facts.IgnoresUnknown;
         places.ReadTakers(Known);
         foreach (var type in Known) {
             places.Place(type);
@@ -45,12 +45,12 @@ public sealed class Architecture {
             }
         }
         helpers = new HelperPlaces(Known);
-        Saved = snapshots.Saved;
-        Loaded = snapshots.All;
-        HasOthers = snapshots.Own.Count > 1 || snapshots.All.Count > snapshots.Own.Count + snapshots.Libraries.Count;
+        Saved = facts.Saved;
+        Loaded = facts.All;
+        HasOthers = facts.Own.Count > 1 || facts.All.Count > facts.Own.Count + facts.Libraries.Count;
         Types = [.. Known.Where(t => t.IsUnmapped || t.Placement is { IsExternal: false })];
         Map = new Map(Bindings(), name => byType.TryGetValue(name, out var type) ? helpers.Of(type) : null);
-        Trust = new Trust(this, snapshots, helpers);
+        Trust = new Trust(this, facts, helpers);
     }
 
     public Inputs Inputs { get; }
@@ -63,14 +63,14 @@ public sealed class Architecture {
     public string Block { get; }
     public IReadOnlyList<Part> Parts { get; }
     public Decisions Decisions { get; }
-    public IReadOnlyList<LoadedSnapshot> Snapshots { get; }
-    public IReadOnlyList<SnapshotProblem> Problems { get; }
+    public IReadOnlyList<LoadedFacts> Facts { get; }
+    public IReadOnlyList<FactsProblem> Problems { get; }
     public IReadOnlyList<string> InnerBlocks { get; }
     public IReadOnlyList<AppType> Types { get; }
     public Trust Trust { get; }
     public IFileState Files { get; }
-    public IReadOnlyList<LoadedSnapshot> Saved { get; }
-    public IReadOnlyList<LoadedSnapshot> Loaded { get; }
+    public IReadOnlyList<LoadedFacts> Saved { get; }
+    public IReadOnlyList<LoadedFacts> Loaded { get; }
 
     IReadOnlyList<AppType> Known { get; }
 
@@ -109,12 +109,12 @@ public sealed class Architecture {
         return bindings;
     }
 
-    static IEnumerable<AppType> TypesOf(LoadedSnapshot loaded, CurrentProject? current) {
-        var isCurrent = ReferenceEquals(loaded.Snapshot, current?.Snapshot);
-        return loaded.Snapshot.Files
+    static IEnumerable<AppType> TypesOf(LoadedFacts loaded, CurrentProject? current) {
+        var isCurrent = ReferenceEquals(loaded.ProjectFacts, current?.ProjectFacts);
+        return loaded.ProjectFacts.Files
             .SelectMany(file => file.Types.Select(facts => new TypeFile(loaded.FileOf(file), facts, file.IsGenerated)))
             .GroupBy(file => file.Facts.Name)
             .Select(group => new AppType(
-                loaded.Snapshot.Project, [.. group], isCurrent ? () => current!.References(group.Key) : null));
+                loaded.ProjectFacts.Project, [.. group], isCurrent ? () => current!.References(group.Key) : null));
     }
 }

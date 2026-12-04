@@ -13,7 +13,7 @@ public sealed record StateInput(string Block) {
     public IReadOnlyList<string>? InnerBlocks { get; init; }
     public IReadOnlyList<string>? IgnoredFolders { get; init; }
     public string? Definition { get; init; }
-    public IReadOnlyList<Snapshot> Libraries { get; init; } = [];
+    public IReadOnlyList<ProjectFacts> Libraries { get; init; } = [];
     public string? Target { get; init; }
     public CurrentProject? Current { get; init; }
     public string? Selected { get; init; }
@@ -35,17 +35,17 @@ public static class StateModel {
     // The architecture of a block: selection (a), the kernel of the app entry in the facts of its projects (selection (b)),
     // umpire.architecture of the block config, and the architecture that the job loaded (the first build, before the analyzer
     // can read the definition file).
-    public static string? DefinitionNameOf(StateFiles state, string block, IReadOnlyList<SavedSnapshot> own, string? loaded) =>
+    public static string? DefinitionNameOf(StateFiles state, string block, IReadOnlyList<SavedFacts> own, string? loaded) =>
         state.ByDefinitionFolder(block)
-        ?? state.ByKernel(AppKernels.Of(own.Select(s => s.Snapshot)))
+        ?? state.ByKernel(AppKernels.Of(own.Select(s => s.ProjectFacts)))
         ?? Configured(block)
         ?? loaded;
 
-    // The snapshots of the block, with no snapshot of its definition project.
-    public static IReadOnlyList<SavedSnapshot> OwnOf(StateFiles state, string block, IReadOnlyList<string>? projects = null) {
+    // The facts files of the block, with no facts file of its definition project.
+    public static IReadOnlyList<SavedFacts> OwnOf(StateFiles state, string block, IReadOnlyList<string>? projects = null) {
         var definition = state.DefinitionOf(block);
-        var own = state.SnapshotsOf(block).Where(s => !ReferenceEquals(s, definition));
-        return projects is null ? [.. own] : [.. own.Where(s => projects.Contains(s.Snapshot.Project, StringComparer.OrdinalIgnoreCase))];
+        var own = state.FactsOf(block).Where(s => !ReferenceEquals(s, definition));
+        return projects is null ? [.. own] : [.. own.Where(s => projects.Contains(s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase))];
     }
 
     public static Architecture Load(StateFiles state, StateInput input) {
@@ -57,37 +57,37 @@ public static class StateModel {
                 $"no definition of the block {block} is in {state.Layout.Definitions}. Build the block, or set {RootConfig.ArchitectureKey}");
         var architecture = state.Definition(name)
             ?? throw new InvalidOperationException($"{state.Layout.DefinitionFile(name)} does not exist. Build the block again");
-        var problems = new List<SnapshotProblem>(state.Problems);
-        var current = input.Current?.Snapshot;
-        var loadedOwn = new List<LoadedSnapshot>();
+        var problems = new List<FactsProblem>(state.Problems);
+        var current = input.Current?.ProjectFacts;
+        var loadedOwn = new List<LoadedFacts>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (current is not null) {
             names.Add(current.Project);
-            loadedOwn.Add(LoadedSnapshot.Of(block, current));
+            loadedOwn.Add(LoadedFacts.Of(block, current));
         }
-        foreach (var project in own.GroupBy(s => s.Snapshot.Project, StringComparer.OrdinalIgnoreCase).Where(g => names.Add(g.Key))) {
+        foreach (var project in own.GroupBy(s => s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase).Where(g => names.Add(g.Key))) {
             loadedOwn.Add(OfTarget(project, input.Target).Loaded);
         }
         foreach (var missing in (input.Projects ?? []).Where(names.Add)) {
-            problems.Add(new SnapshotProblem(missing, state.Layout.SnapshotFile(missing, null, null), "the snapshot does not exist"));
+            problems.Add(new FactsProblem(missing, state.Layout.FactsFile(missing, null, null), "the facts file does not exist"));
         }
         var others = Others(state, block, loadedOwn, names, input.Target);
-        var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedSnapshot.Of(block, l)).ToList();
+        var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedFacts.Of(block, l)).ToList();
         libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names));
-        var facts = new List<LoadedSnapshot>([.. loadedOwn, .. others, .. libraries]);
+        var facts = new List<LoadedFacts>([.. loadedOwn, .. others, .. libraries]);
         var rest = RestOf(state, names, input.Target);
         facts.AddRange(rest);
-        var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.Snapshot.Project), StringComparer.OrdinalIgnoreCase);
-        var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.Snapshot.Project));
+        var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.ProjectFacts.Project), StringComparer.OrdinalIgnoreCase);
+        var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.ProjectFacts.Project));
         var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
         var resolution = DataResolve.Of(architecture.Data, new MergedChains(merged.Types, Library, state.Bridge));
-        problems.AddRange(resolution.NoFacts.Select(concept => new SnapshotProblem(
+        problems.AddRange(resolution.NoFacts.Select(concept => new FactsProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
         var inputs = new Inputs(
             new Sources(DefinitionSources(state, block, architecture)), Config(input, block, state), architecture.Data, facts);
-        var set = new SnapshotSet(current, loadedOwn, others, libraries, problems) {
-            Pathless = [.. libraries.Where(l => l.Snapshot.Files.All(f => f.Path.StartsWith(ExternalRoot, StringComparison.Ordinal)))
-                .Select(l => l.Snapshot.Project)],
+        var set = new FactsSet(current, loadedOwn, others, libraries, problems) {
+            Pathless = [.. libraries.Where(l => l.ProjectFacts.Files.All(f => f.Path.StartsWith(ExternalRoot, StringComparison.Ordinal)))
+                .Select(l => l.ProjectFacts.Project)],
             IgnoresUnknown = input.IgnoresUnknown,
         };
         return new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
@@ -130,36 +130,36 @@ public static class StateModel {
         }
     }
 
-    static List<LoadedSnapshot> RestOf(StateFiles state, HashSet<string> loaded, string? target) => [.. state.Snapshots
-        .Where(s => !loaded.Contains(s.Snapshot.Project)).GroupBy(s => s.Snapshot.Project, StringComparer.OrdinalIgnoreCase)
+    static List<LoadedFacts> RestOf(StateFiles state, HashSet<string> loaded, string? target) => [.. state.Facts
+        .Where(s => !loaded.Contains(s.ProjectFacts.Project)).GroupBy(s => s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)
         .Select(project => OfTarget(project, target).Loaded)];
 
-    static string SourceOf(LoadedSnapshot loaded, StateFiles state) =>
-        state.Snapshots.FirstOrDefault(s => ReferenceEquals(s.Snapshot, loaded.Snapshot)) is { } saved ? $"{loaded.Snapshot.Project} ({saved.File})"
-        : loaded.Snapshot.Source is { Path.Length: > 0 } mark ? $"{loaded.Snapshot.Project} ({mark.Path})"
-        : loaded.Snapshot.Project;
+    static string SourceOf(LoadedFacts loaded, StateFiles state) =>
+        state.Facts.FirstOrDefault(s => ReferenceEquals(s.ProjectFacts, loaded.ProjectFacts)) is { } saved ? $"{loaded.ProjectFacts.Project} ({saved.File})"
+        : loaded.ProjectFacts.Source is { Path.Length: > 0 } mark ? $"{loaded.ProjectFacts.Project} ({mark.Path})"
+        : loaded.ProjectFacts.Project;
 
-    static SavedSnapshot OfTarget(IEnumerable<SavedSnapshot> project, string? target) {
+    static SavedFacts OfTarget(IEnumerable<SavedFacts> project, string? target) {
         var all = project.ToList();
-        return all.FirstOrDefault(s => target is not null && string.Equals(s.Snapshot.Target, target, StringComparison.OrdinalIgnoreCase))
+        return all.FirstOrDefault(s => target is not null && string.Equals(s.ProjectFacts.Target, target, StringComparison.OrdinalIgnoreCase))
             ?? all[0];
     }
 
-    // The inner blocks with no value from the job: the blocks of other snapshots under this block.
-    static IReadOnlyList<string> InnerOf(StateFiles state, string block) => [.. state.Snapshots.Select(state.BlockOf)
+    // The inner blocks with no value from the job: the blocks of other facts files under this block.
+    static IReadOnlyList<string> InnerOf(StateFiles state, string block) => [.. state.Facts.Select(state.BlockOf)
         .Where(folder => !string.Equals(BlockPath.Full(folder), block, RelativePath.Comparison) && BlockPath.IsUnder(block, folder))
         .Distinct(StringComparer.OrdinalIgnoreCase)];
 
-    // The snapshots of other blocks that the own projects reference, also through other references.
-    static List<LoadedSnapshot> Others(
-        StateFiles state, string block, IReadOnlyList<LoadedSnapshot> own, HashSet<string> names, string? target) {
-        var byProject = state.Snapshots.Where(s => !string.Equals(state.BlockOf(s), block, RelativePath.Comparison))
-            .GroupBy(s => s.Snapshot.Project, StringComparer.OrdinalIgnoreCase)
+    // The facts files of other blocks that the own projects reference, also through other references.
+    static List<LoadedFacts> Others(
+        StateFiles state, string block, IReadOnlyList<LoadedFacts> own, HashSet<string> names, string? target) {
+        var byProject = state.Facts.Where(s => !string.Equals(state.BlockOf(s), block, RelativePath.Comparison))
+            .GroupBy(s => s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => OfTarget(g, target), StringComparer.OrdinalIgnoreCase);
-        var others = new List<LoadedSnapshot>();
-        var next = new Queue<LoadedSnapshot>(own);
+        var others = new List<LoadedFacts>();
+        var next = new Queue<LoadedFacts>(own);
         while (next.Count > 0) {
-            foreach (var reference in next.Dequeue().Snapshot.References) {
+            foreach (var reference in next.Dequeue().ProjectFacts.References) {
                 if (byProject.TryGetValue(reference.Name, out var other) && names.Add(reference.Name)) {
                     others.Add(other.Loaded);
                     next.Enqueue(other.Loaded);
@@ -169,18 +169,18 @@ public static class StateModel {
         return others;
     }
 
-    // The facts of the other external assemblies: the library file that the engine ships, else the externals of the snapshots.
-    static List<LoadedSnapshot> Libraries(StateFiles state, string block, IReadOnlyList<LoadedSnapshot> loaded, HashSet<string> names) {
-        var libraries = new List<LoadedSnapshot>();
-        var externals = loaded.SelectMany(s => s.Snapshot.Externals ?? []).GroupBy(t => t.Name.Assembly, StringComparer.OrdinalIgnoreCase)
+    // The facts of the other external assemblies: the library file that the engine ships, else the externals of the facts.
+    static List<LoadedFacts> Libraries(StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names) {
+        var libraries = new List<LoadedFacts>();
+        var externals = loaded.SelectMany(s => s.ProjectFacts.Externals ?? []).GroupBy(t => t.Name.Assembly, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.GroupBy(t => t.Name).Select(t => t.First()).ToList(), StringComparer.OrdinalIgnoreCase);
-        var assemblies = loaded.SelectMany(s => s.Snapshot.References.Select(r => r.Name)).Concat(externals.Keys)
+        var assemblies = loaded.SelectMany(s => s.ProjectFacts.References.Select(r => r.Name)).Concat(externals.Keys)
             .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n, StringComparer.Ordinal).ToList();
         foreach (var assembly in assemblies.Where(names.Add)) {
             if (Shipped(assembly) is { } shipped) {
                 try {
-                    libraries.Add(LoadedSnapshot.Of(block,
-                        SnapshotText.Read(StateFile.Read(shipped)) with { Source = DiskFiles.Mark(block, shipped) }));
+                    libraries.Add(LoadedFacts.Of(block,
+                        FactsText.Read(StateFile.Read(shipped)) with { Source = DiskFiles.Mark(block, shipped) }));
                     continue;
                 } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
                     names.Remove(assembly);
@@ -188,15 +188,15 @@ public static class StateModel {
             }
             if (externals.TryGetValue(assembly, out var types)) {
                 var file = new FileFacts(ExternalRoot + assembly + ".cs", false, types);
-                libraries.Add(LoadedSnapshot.Of(block, Snapshot.Of(assembly, [file]) with { Source = DiskFiles.Mark(block, state.Folder) }));
+                libraries.Add(LoadedFacts.Of(block, ProjectFacts.Of(assembly, [file]) with { Source = DiskFiles.Mark(block, state.Folder) }));
             }
         }
         return libraries;
     }
 
-    public static Snapshot? Library(string assembly) {
+    public static ProjectFacts? Library(string assembly) {
         try {
-            return Shipped(assembly) is { } file ? SnapshotCache.Read(file) : null;
+            return Shipped(assembly) is { } file ? FactsCache.Read(file) : null;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return null;
         }
@@ -207,7 +207,7 @@ public static class StateModel {
             return [DiskFiles.Mark(block, architecture.File)];
         }
         var written = File.GetLastWriteTimeUtc(definition.File);
-        var sources = definition.Snapshot.Files.Where(f => !f.IsGenerated).Select(definition.Loaded.FileOf)
+        var sources = definition.ProjectFacts.Files.Where(f => !f.IsGenerated).Select(definition.Loaded.FileOf)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .Select(file => File.GetLastWriteTimeUtc(file) > written ? Old(block, file) : DiskFiles.Mark(block, file))
             .OrderBy(mark => mark.Path, StringComparer.Ordinal);

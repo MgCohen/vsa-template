@@ -1,9 +1,9 @@
 <Project>
-  <!-- The snapshot of each compile. The analyzer entry of the engine saves the facts of the types of the project at the end of
-       a compile in State/Snapshots/ of the root .umpireconfig. The analyzer finds that folder and the file name from the
+  <!-- The facts file of each compile. The analyzer entry of the engine saves the facts of the types of the project at the end of
+       a compile in State/Facts/ of the root .umpireconfig. The analyzer finds that folder and the file name from the
        .umpireconfig additional file and the assembly name, so it needs no MSBuild property. These properties are optional
        extras: TargetFramework and TargetFrameworks give the suffix of the file name for a project with two or more target
-       frameworks, and MSBuildProjectFullPath gives the field projectFile of the snapshot. -->
+       frameworks, and MSBuildProjectFullPath gives the field projectFile of the facts file. -->
   <ItemGroup>
     <CompilerVisibleProperty Include="TargetFramework;TargetFrameworks;MSBuildProjectFullPath;ProjectDir;DesignTimeBuild" />
   </ItemGroup>

@@ -52,11 +52,11 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
     }
 
     IReadOnlyList<StampInput> Facts() {
-        var snapshots = Files(State.Layout.Snapshots, StateLayout.SnapshotExtension)
+        var facts = Files(State.Layout.Facts, StateLayout.FactsExtension)
             .Select(file => new StampInput(System.IO.Path.GetFileName(file), FactsHashOf(Text(file))));
         var libraries = StateModel.ShippedLibraries()
             .Select(file => new StampInput(LibraryPrefix + System.IO.Path.GetFileName(file), HashOf(Text(file))));
-        return [.. snapshots, .. libraries];
+        return [.. facts, .. libraries];
     }
 
     IReadOnlyList<StampInput> Configs() {

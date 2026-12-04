@@ -11,17 +11,17 @@ public sealed class Trust {
     readonly Lazy<bool> isAllSure;
     readonly ConcurrentDictionary<AppType, bool> sure = new();
 
-    internal Trust(Architecture app, SnapshotSet snapshots, HelperPlaces helpers) {
+    internal Trust(Architecture app, FactsSet facts, HelperPlaces helpers) {
         this.app = app;
         this.helpers = helpers;
-        projects = new ProjectTrust(app, snapshots);
-        OldLibraries = [.. snapshots.Libraries.Where(l => !Freshness.IsCurrent(l.Snapshot.Source, app.Block, app.Files))];
+        projects = new ProjectTrust(app, facts);
+        OldLibraries = [.. facts.Libraries.Where(l => !Freshness.IsCurrent(l.ProjectFacts.Source, app.Block, app.Files))];
         hasMissingProject = app.Problems.Any(p => !p.IsLibrary);
         isBlockCurrent = new(() => app.Inputs.Sources.Files.Count > 0 && OldInputs.Count == 0);
         isAllSure = new(() => projects.AreAllSure);
     }
 
-    public IReadOnlyList<LoadedSnapshot> OldLibraries { get; }
+    public IReadOnlyList<LoadedFacts> OldLibraries { get; }
     public IReadOnlyList<FileMark> OldInputs =>
         [.. app.Inputs.Sources.Files.Concat(app.Inputs.Config.Inputs).Where(mark => !app.Files.IsCurrent(mark, app.Block))];
     public bool IsBlockCurrent => isBlockCurrent.Value;

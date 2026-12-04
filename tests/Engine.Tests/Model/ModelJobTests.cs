@@ -48,7 +48,7 @@ public sealed class ModelJobTests {
     }
 
     [Test]
-    public async Task An_old_snapshot_is_a_warning() {
+    public async Task An_old_facts_file_is_a_warning() {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen);
         var source = Path.Combine(temp.Block, screen.Path);
@@ -62,11 +62,11 @@ public sealed class ModelJobTests {
     }
 
     [Test]
-    public async Task A_snapshot_of_a_project_that_does_not_exist_is_ignored_and_deleted() {
+    public async Task A_facts_file_of_a_project_that_does_not_exist_is_ignored_and_deleted() {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen, store);
-        var file = SnapshotFile(temp.Block);
-        SaveSnapshot(file, Snapshot.Of("Sample", [screen, store]) with { Block = ".", ProjectFile = "Gone/Sample.csproj" });
+        var file = FactsFileOf(temp.Block);
+        SaveFacts(file, ProjectFacts.Of("Sample", [screen, store]) with { Block = ".", ProjectFile = "Gone/Sample.csproj" });
 
         var result = await Run(temp.Block);
 
@@ -115,7 +115,7 @@ public sealed class ModelJobTests {
         Assert.That((await Run(temp.Block)).ExitCode, Is.Zero);
     }
 
-    // The State/ files of the block: the definition file and one snapshot (block "."), as the build writes them.
+    // The State/ files of the block: the definition file and one facts file (block "."), as the build writes them.
     static void Save(TempState temp, Definition definition, params FileFacts[] files) =>
         Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
 
@@ -125,18 +125,18 @@ public sealed class ModelJobTests {
             File.WriteAllText(config, $"umpire.check.mode = \"Error\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
         }
         SaveDefinition(temp.Block, definition, state);
-        SaveSnapshot(new StateLayout(state).SnapshotFile("Sample", null, null),
-            Snapshot.Of("Sample", files) with { Block = ".", Root = temp.Block });
+        SaveFacts(new StateLayout(state).FactsFile("Sample", null, null),
+            ProjectFacts.Of("Sample", files) with { Block = ".", Root = temp.Block });
     }
 
     static void SaveDefinition(string block, Definition definition, string? state = null) {
         SampleState.Save(state ?? Path.Combine(block, RootConfig.DefaultStatePath), Name, definition);
     }
 
-    static void SaveSnapshot(string file, Snapshot snapshot) => FactsFile.Save(file, snapshot);
+    static void SaveFacts(string file, ProjectFacts facts) => FactsFile.Save(file, facts);
 
-    static string SnapshotFile(string block) =>
-        new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).SnapshotFile("Sample", null, null);
+    static string FactsFileOf(string block) =>
+        new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).FactsFile("Sample", null, null);
     static async Task<ConsoleOutput> Run(string block, string state = "", ReportMode? mode = null) {
         using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
         await using var scope = host.Services.CreateAsyncScope();

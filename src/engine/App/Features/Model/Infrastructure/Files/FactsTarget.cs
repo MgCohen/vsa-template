@@ -5,10 +5,10 @@ using Umpire.Config;
 using Umpire.Utility;
 
 // The block root is the folder of the nearest .umpireconfig (P-5).
-public sealed record SnapshotTarget(
+public sealed record FactsTarget(
     string File, string Block, string? ProjectFile, string? ConfiguredDefinition, string BlockFolder, string StateFolder,
     string RootFolder = "") {
-    public static SnapshotTarget? Of(CompileProject project) {
+    public static FactsTarget? Of(CompileProject project) {
         if (project.ConfigPath is not { Length: > 0 } config
             || Path.GetDirectoryName(Path.GetFullPath(config)) is not { } folder
             || RootConfig.Find(folder) is not { } root) {
@@ -16,11 +16,11 @@ public sealed record SnapshotTarget(
         }
         var nearest = UmpireConfig.In(folder);
         var model = project.Model;
-        if (SnapshotScope.SkipReason(project, folder) is not null) {
+        if (FactsScope.SkipReason(project, folder) is not null) {
             return null;
         }
-        return new SnapshotTarget(
-            new StateLayout(root.StateFolder).SnapshotFile(project.Name, model.TargetFrameworks, model.Target),
+        return new FactsTarget(
+            new StateLayout(root.StateFolder).FactsFile(project.Name, model.TargetFrameworks, model.Target),
             Relative(root.Folder, folder),
             model.ProjectFile is { Length: > 0 } file ? Relative(root.Folder, file) : null,
             RootConfig.DefinitionNameOf(nearest),
@@ -32,14 +32,14 @@ public sealed record SnapshotTarget(
     public string? DefinitionNameOf(string? fromDefinitionFolder, string? fromKernel) =>
         fromDefinitionFolder ?? fromKernel ?? ConfiguredDefinition;
 
-    // A saved project file that no longer exists marks a stale snapshot (a moved or renamed project): the analyzer writes over it,
+    // A saved project file that no longer exists marks a stale facts file (a moved or renamed project): the analyzer writes over it,
     // as the clean step would delete it.
     public string? OtherProjectFile() {
         if (ProjectFile is null || !System.IO.File.Exists(File)) {
             return null;
         }
         try {
-            return SnapshotText.Read(StateFile.Read(File)).ProjectFile is { } saved
+            return FactsText.Read(StateFile.Read(File)).ProjectFile is { } saved
                 && !string.Equals(saved, ProjectFile, RelativePath.Comparison)
                 && (RootFolder.Length == 0 || System.IO.File.Exists(Path.Combine(RootFolder, saved)))
                 ? saved
@@ -52,11 +52,11 @@ public sealed record SnapshotTarget(
     static string Relative(string root, string path) => RelativePath.Of(root, path).Replace('\\', '/');
 }
 
-// P-6: the analyzer writes a snapshot only for a compilation that is or references an Umpire assembly, and only if a source
+// P-6: the analyzer writes a facts file only for a compilation that is or references an Umpire assembly, and only if a source
 // folder is outside the ignored folders of the block (umpire.check.ignored_folders, and Library/ and Packages/ of Unity): a
 // compilation with all its sources there is a package. Unity adds generated files under Library/ to each compilation, so one
-// ignored folder does not skip it. The notCompiled list of a snapshot also leaves out the files in the ignored folders.
-public static class SnapshotScope {
+// ignored folder does not skip it. The notCompiled list of a facts file also leaves out the files in the ignored folders.
+public static class FactsScope {
     const string UmpireAssembly = "Umpire";
     const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     static readonly string[] Defaults = ["Library", "Packages"];
@@ -64,7 +64,7 @@ public static class SnapshotScope {
 
     public static bool UsesUmpire(CompileProject project) => IsUmpire(project.Name) || project.References.Any(IsUmpire);
 
-    // Null if the compile saves the snapshot of the project, else the reason (UMP030807).
+    // Null if the compile saves the facts file of the project, else the reason (UMP030807).
     public static string? SkipReason(CompileProject project, string block) {
         if (!UsesUmpire(project)) {
             return $"{project.Name} is not an Umpire compilation: it is not and does not reference an Umpire assembly";

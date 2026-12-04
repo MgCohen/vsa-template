@@ -94,7 +94,7 @@ sealed partial class ModelRun : IDisposable {
                 "msbuild", traversal, "-nologo", $"-p:Configuration={configuration}", "-p:BuildProjectReferences=false", "-p:UmpireCheck=false", "-p:ProduceReferenceAssembly=false",
                 $"-p:CustomAfterMicrosoftCommonTargets={Repo.Path("tests", "Engine.Tests", "Model", "Parity", "Inject.targets")}");
             foreach (var compile in compiles) {
-                Assert.That(compile.State.SnapshotFile(compile.Name), Does.Exist, result.Output);
+                Assert.That(compile.State.FactsFileOf(compile.Name), Does.Exist, result.Output);
             }
             return result.Output;
         } finally {
@@ -103,7 +103,7 @@ sealed partial class ModelRun : IDisposable {
     }
 
     void Read(string output) {
-        string[] codes = ["AD0001", Data.DataCodes.NoModel, Data.DataCodes.NoSnapshot, Data.DataCodes.OldSnapshot, Data.DataCodes.NotSaved];
+        string[] codes = ["AD0001", Data.DataCodes.NoModel, Data.DataCodes.NoFacts, Data.DataCodes.OldFacts, Data.DataCodes.NotSaved];
         Assert.That(codes.Where(code => output.Contains(code)), Is.Empty, output);
         Diagnostics.AddRange(DiagnosticLine().Matches(output).Select(m => new Data.Finding(
             m.Groups["code"].Value,

@@ -44,11 +44,11 @@ static class FixtureApps {
         var resolve = index.Dlls.Select(d => d.Path).ToList();
         var facts = source.Read(new DllQuery([.. app.Select(d => d.Path)], resolve, options?.SourceRoot));
         var state = new StateBlock(blockFolder) { Bridge = TypeChains.Of(resolved) };
-        foreach (var snapshot in DllSnapshots.Of(facts, blockFolder)) {
-            state.Save(snapshot);
+        foreach (var projectFacts in DllProjectFacts.Of(facts, blockFolder)) {
+            state.Save(projectFacts);
         }
         var libraries = source.Read(new DllQuery([.. named.Select(d => d.Path)], resolve, options?.SourceRoot))
-            .Select(dll => LibraryExport.Of(DllSnapshots.Of([dll], blockFolder)[0], DiskFiles.Mark(blockFolder, dll.Path))).ToList();
+            .Select(dll => LibraryExport.Of(DllProjectFacts.Of([dll], blockFolder)[0], DiskFiles.Mark(blockFolder, dll.Path))).ToList();
         DefinitionFile.Write(definition, state.Layout.Folder);
         var file = UmpireConfig.Find(blockFolder);
         var configured = FolderAliasConfig.Of(file, blockFolder);

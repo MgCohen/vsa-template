@@ -3,25 +3,25 @@ namespace Blocks.Infrastructure;
 using System.Text.RegularExpressions;
 using Umpire.Config;
 
-// The snapshots of one block in State/Snapshots/: the analyzer wrote them, so they name the projects of the block. A block
-// with snapshots needs no .csproj (Unity writes only IDE project files). This reads only the top fields "block" and "root",
-// not the whole snapshot.
-public sealed class StateSnapshots {
+// The facts files of one block in State/Facts/: the analyzer wrote them, so they name the projects of the block. A block
+// with facts files needs no .csproj (Unity writes only IDE project files). This reads only the top fields "block" and "root",
+// not the whole facts.
+public sealed class StateFacts {
     const string DefinitionFolder = "Definition";
     static readonly Regex BlockField = new("\"block\"\\s*:\\s*\"(?<value>(?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
     static readonly Regex RootField = new("\"root\"\\s*:\\s*\"(?<value>(?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
 
     readonly IReadOnlyList<SavedRoot> saved;
 
-    StateSnapshots(IReadOnlyList<SavedRoot> saved) => this.saved = saved;
+    StateFacts(IReadOnlyList<SavedRoot> saved) => this.saved = saved;
 
-    // The project folders (snapshot roots) of the snapshots of the block.
+    // The project folders (facts file roots) of the facts files of the block.
     public IReadOnlyList<string> Roots => [.. saved.Select(s => s.Root)];
 
     public bool HasAny => saved.Count > 0;
 
-    // True if a snapshot of the block has its project folder in <block>/Definition/ (P-4: the definition assembly), and
-    // the analyzer wrote it after the last change of a source file there. An older snapshot is left from a project that is
+    // True if a facts file of the block has its project folder in <block>/Definition/ (P-4: the definition assembly), and
+    // the analyzer wrote it after the last change of a source file there. An older facts file is left from a project that is
     // gone or did not compile again, so it does not cover the folder.
     public bool CoversDefinition(string block) {
         var folder = Full(Path.Combine(block, DefinitionFolder));
@@ -29,16 +29,16 @@ public sealed class StateSnapshots {
         return saved.Any(s => IsAtOrUnder(Full(s.Root), folder) && s.Written >= changed);
     }
 
-    public static StateSnapshots Of(string block) {
+    public static StateFacts Of(string block) {
         try {
             var config = RootConfig.Find(block);
             var layout = config is null ? null : new StateLayout(config.StateFolder);
-            if (config is null || layout is null || !Directory.Exists(layout.Snapshots)) {
-                return new StateSnapshots([]);
+            if (config is null || layout is null || !Directory.Exists(layout.Facts)) {
+                return new StateFacts([]);
             }
             var full = Full(block);
             var roots = new List<SavedRoot>();
-            foreach (var file in Directory.GetFiles(layout.Snapshots, "*" + StateLayout.SnapshotExtension)) {
+            foreach (var file in Directory.GetFiles(layout.Facts, "*" + StateLayout.FactsExtension)) {
                 var text = File.ReadAllText(file);
                 var relative = Value(BlockField, text);
                 var owner = relative is { Length: > 0 } ? Full(Path.Combine(config.Folder, relative)) : Full(config.Folder);
@@ -46,9 +46,9 @@ public sealed class StateSnapshots {
                     roots.Add(new SavedRoot(Value(RootField, text) is { Length: > 0 } root ? root : full, File.GetLastWriteTimeUtc(file)));
                 }
             }
-            return new StateSnapshots(roots);
+            return new StateFacts(roots);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
-            return new StateSnapshots([]);
+            return new StateFacts([]);
         }
     }
 

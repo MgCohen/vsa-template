@@ -20,7 +20,7 @@ public sealed class AttributeTests {
     public void The_facts_have_the_attribute(string type) {
         using var build = new SampleBuild();
         build.Write("Ui/S.cs", $"namespace Sample;\npublic class MarkAttribute : System.Attribute;\npublic {type}\n");
-        var facts = new ProjectFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).Full();
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).Full();
 
         var content = facts.Files.Single().Types.Single(t => t.Name.Name.StartsWith('S')).Content;
 

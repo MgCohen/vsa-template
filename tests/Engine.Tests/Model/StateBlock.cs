@@ -19,7 +19,7 @@ sealed class StateBlock : IDisposable {
     public IConceptChains? Bridge { get; set; }
     public StateFiles Files => StateFiles.At(Layout.Folder, Block, Bridge);
 
-    public string SnapshotFile(string project) => Layout.SnapshotFile(project, null, null);
+    public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
     public string Save(string architecture, DefinitionData data) {
         var file = Layout.DefinitionFile(architecture);
@@ -28,7 +28,7 @@ sealed class StateBlock : IDisposable {
         return file;
     }
 
-    public bool Save(Snapshot snapshot) => FactsFile.Save(SnapshotFile(snapshot.Project), snapshot with { Block = snapshot.Block ?? "." });
+    public bool Save(ProjectFacts facts) => FactsFile.Save(FactsFileOf(facts.Project), facts with { Block = facts.Block ?? "." });
 
     public Architecture Load(string architecture, StateInput? input = null) =>
         StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = architecture });

@@ -13,7 +13,7 @@ namespace Engine.Tests;
 public sealed class ChangesTests {
     static readonly string notes = Repo.Path("tests", "Fixtures", "Notes");
     static readonly StampInputs inputs = new(
-        "engine", "run", "App", "definition", [new StampInput("A.snapshot.json", "facts")],
+        "engine", "run", "App", "definition", [new StampInput("A.facts.json", "facts")],
         [new StampInput(".umpireconfig", "config")], [new StampInput("dll|A.dll", "dll")]);
 
     [SetUp]
@@ -49,7 +49,7 @@ public sealed class ChangesTests {
             (inputs with { Run = "other" }).Value(),
             (inputs with { Target = "Definition: Other" }).Value(),
             (inputs with { Definition = "other" }).Value(),
-            (inputs with { Facts = [new StampInput("A.snapshot.json", "other")] }).Value(),
+            (inputs with { Facts = [new StampInput("A.facts.json", "other")] }).Value(),
             (inputs with { Configs = [new StampInput(".umpireconfig", "other")] }).Value(),
             (inputs with { Bin = [new StampInput("dll|A.dll", "other")] }).Value(),
         ];
@@ -77,7 +77,7 @@ public sealed class ChangesTests {
         var read = Scope(notes, RootConfig.Find(notes)!.Folder).Read(null);
 
         Assert.That(read.Definition, Has.Length.EqualTo(64));
-        Assert.That(read.Facts.Select(f => f.Name), Has.Some.EqualTo("Notes.snapshot.json"));
+        Assert.That(read.Facts.Select(f => f.Name), Has.Some.EqualTo("Notes.facts.json"));
         Assert.That(read.Configs.Select(c => c.Name), Is.EqualTo(new[] { ".umpireconfig" }));
     }
 
@@ -87,8 +87,8 @@ public sealed class ChangesTests {
         try {
             var block = Directory.CreateDirectory(Path.Combine(root, "App")).FullName;
             File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
-            var snapshots = Directory.CreateDirectory(Path.Combine(root, "State", "Snapshots")).FullName;
-            var other = Path.Combine(snapshots, "Other.snapshot.json");
+            var facts = Directory.CreateDirectory(Path.Combine(root, "State", "Facts")).FullName;
+            var other = Path.Combine(facts, "Other.facts.json");
             File.WriteAllText(other, "{\"block\":\"Other\",\"types\":[]}");
             var before = Scope(block, root).Read(null).Facts;
 

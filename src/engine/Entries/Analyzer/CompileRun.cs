@@ -168,7 +168,7 @@ sealed class CompileRun {
             return Location.None;
         }
         if (finding.Length is not { } length || !trees.TryGetValue(file, out var tree)) {
-            return ProjectFacts.LocationOf(compilation, file, finding.Line ?? 1, finding.Column ?? 1);
+            return CompileFacts.LocationOf(compilation, file, finding.Line ?? 1, finding.Column ?? 1);
         }
         var text = tree.GetText();
         var start = text.Lines[(finding.Line ?? 1) - 1].Start + (finding.Column ?? 1) - 1;

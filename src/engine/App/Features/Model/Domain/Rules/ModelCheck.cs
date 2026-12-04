@@ -5,7 +5,7 @@ using BlockFolders = Umpire.Architecture.BlockFolders;
 public static class ModelCheck {
     public static void Run(Architecture app, BlockFolders folders, Report report) {
         report.Describe("definition", app.Definition.Name);
-        report.Describe("projects", string.Join(", ", app.Snapshots.Select(s => s.Snapshot.Project)));
+        report.Describe("projects", string.Join(", ", app.Facts.Select(s => s.ProjectFacts.Project)));
         report.Describe("types", app.Types.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
         DataCheck.Run(app, report);
         LocationCheck.Run(app, app.Types, report);

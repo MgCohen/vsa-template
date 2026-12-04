@@ -34,10 +34,10 @@ sealed class DllRun : IDisposable {
         Aliases = [.. FolderAliasConfig.Of(Config, blocks.Current.Folder).Aliases, .. aliases];
         var source = new DllSource();
         Libraries = [.. source.Read(new DllQuery([.. Others.Where(dll => dll.Types.Count > 0).Select(dll => dll.Path)], resolve))
-            .Select(dll => LibraryExport.Of(DllSnapshots.Of([dll], Block)[0], DiskFiles.Mark(Block, dll.Path)))];
+            .Select(dll => LibraryExport.Of(DllProjectFacts.Of([dll], Block)[0], DiskFiles.Mark(Block, dll.Path)))];
         State = new StateBlock(Block) { Bridge = TypeChains.Of(new ResolvedDefinition(definition)) };
-        foreach (var snapshot in DllSnapshots.Of(source.Read(new DllQuery([.. app.Select(dll => dll.Path)], resolve)), Block)) {
-            State.Save(snapshot);
+        foreach (var facts in DllProjectFacts.Of(source.Read(new DllQuery([.. app.Select(dll => dll.Path)], resolve)), Block)) {
+            State.Save(facts);
         }
         DefinitionFile.Write(definition, State.Layout.Folder);
         model = new(() => State.Load(DefinitionName, Input([.. app.Select(dll => dll.Name)])));
@@ -53,7 +53,7 @@ sealed class DllRun : IDisposable {
     public IReadOnlyList<string> IgnoredFolders { get; }
     public IReadOnlyList<FolderAlias> Aliases { get; }
     public UmpireConfig Config { get; }
-    public IReadOnlyList<Data.Snapshot> Libraries { get; }
+    public IReadOnlyList<Data.ProjectFacts> Libraries { get; }
     public StateBlock State { get; }
     public Data.Architecture Architecture => model.Value;
     public string Block => Blocks.Current.Folder;

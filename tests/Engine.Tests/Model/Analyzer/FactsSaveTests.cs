@@ -3,9 +3,9 @@ namespace CheckModel.Tests;
 using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
 
-public sealed class SnapshotSaveTests {
+public sealed class FactsSaveTests {
     [Test]
-    public void A_compile_with_an_umpireconfig_saves_its_snapshot_in_the_state_folder_with_no_msbuild_property() {
+    public void A_compile_with_an_umpireconfig_saves_its_facts_file_in_the_state_folder_with_no_msbuild_property() {
         using var build = Wrong();
         build.Config("");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store : Screen, System.IDisposable {\n"
@@ -13,9 +13,9 @@ public sealed class SnapshotSaveTests {
 
         build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
 
-        var saved = Saved(build, "Data.snapshot.json");
+        var saved = Saved(build, "Data.facts.json");
         Assert.Multiple(() => {
-            Assert.That(saved.Format, Is.EqualTo(Snapshot.CurrentFormat));
+            Assert.That(saved.Format, Is.EqualTo(ProjectFacts.CurrentFormat));
             Assert.That(saved.Block, Is.EqualTo("."));
             Assert.That(saved.ProjectFile, Is.Null);
             Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Store.cs" }));
@@ -34,7 +34,7 @@ public sealed class SnapshotSaveTests {
 
         build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
 
-        var saved = Saved(build, "Data.net8.0.snapshot.json");
+        var saved = Saved(build, "Data.net8.0.facts.json");
         Assert.Multiple(() => {
             Assert.That(saved.ProjectFile, Is.EqualTo("Data/Data.csproj"));
             Assert.That(saved.Target, Is.EqualTo("net8.0"));
@@ -55,16 +55,16 @@ public sealed class SnapshotSaveTests {
 
         build.Analyze(build.Compile("App", "App/Kernels.cs", "App/App.cs"));
 
-        var saved = Saved(build, "App.snapshot.json");
+        var saved = Saved(build, "App.facts.json");
         Assert.That(AppKernels.Of([saved]), Is.EqualTo(new[] { "Sample.AppKernel", "Sample.BaseKernel", "Umpire.Kernels.Kernel" }));
     }
 
     [Test]
-    public void A_snapshot_of_another_project_with_the_same_assembly_name_stops_the_save_with_an_error() {
+    public void A_facts_file_of_another_project_with_the_same_assembly_name_stops_the_save_with_an_error() {
         using var build = Wrong();
         build.Config("");
-        var file = SnapshotFile(build, "Data.snapshot.json");
-        FactsFile.Save(file, Snapshot.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        var file = FactsFileOf(build, "Data.facts.json");
+        FactsFile.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -74,23 +74,23 @@ public sealed class SnapshotSaveTests {
         Assert.Multiple(() => {
             var same = diagnostics.Single(d => d.Id == DataCodes.SameAssembly);
             Assert.That(same.Severity, Is.EqualTo(DiagnosticSeverity.Error));
-            Assert.That(SnapshotText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Other/Data.csproj"));
+            Assert.That(FactsText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Other/Data.csproj"));
         });
     }
 
     [Test]
-    public void A_snapshot_of_a_project_that_no_longer_exists_is_written_over() {
+    public void A_facts_file_of_a_project_that_no_longer_exists_is_written_over() {
         using var build = Wrong();
         build.Config("");
-        var file = SnapshotFile(build, "Data.snapshot.json");
-        FactsFile.Save(file, Snapshot.Of("Data", []) with { ProjectFile = "Moved/Data.csproj" });
+        var file = FactsFileOf(build, "Data.facts.json");
+        FactsFile.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Moved/Data.csproj" });
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
 
         Assert.Multiple(() => {
             Assert.That(diagnostics.Any(d => d.Id == DataCodes.SameAssembly), Is.False);
-            Assert.That(SnapshotText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Data/Data.csproj"));
+            Assert.That(FactsText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Data/Data.csproj"));
         });
     }
 
@@ -98,9 +98,9 @@ public sealed class SnapshotSaveTests {
     public void A_finding_that_two_targets_give_is_in_the_report_one_time() {
         using var build = Wrong();
         var data = build.Saved("Data");
-        File.Delete(build.SnapshotFile("Data"));
-        FactsFile.Save(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
-        FactsFile.Save(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
+        File.Delete(build.FactsFileOf("Data"));
+        FactsFile.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
+        FactsFile.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
 
         var report = build.Check();
 
@@ -111,7 +111,7 @@ public sealed class SnapshotSaveTests {
     }
 
     [Test]
-    public void A_compile_with_no_Umpire_reference_or_with_a_source_in_an_ignored_folder_saves_no_snapshot() {
+    public void A_compile_with_no_Umpire_reference_or_with_a_source_in_an_ignored_folder_saves_no_facts_file() {
         using var build = new SampleBuild();
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Library/PackageCache/Kit.cs", "namespace Kit;\npublic class Tool;\n");
@@ -127,15 +127,15 @@ public sealed class SnapshotSaveTests {
         build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
         Assert.Multiple(() => {
-            Assert.That(build.SnapshotFiles.Select(Path.GetFileName), Is.EqualTo(new[] { "Sample.snapshot.json" }));
+            Assert.That(build.FactsFiles.Select(Path.GetFileName), Is.EqualTo(new[] { "Sample.facts.json" }));
             Assert.That(build.Saved().NotCompiled, Is.Empty);
         });
     }
 
-    static string SnapshotFile(SampleBuild build, string name) => Path.Combine(build.Block, "State", "Snapshots", name);
+    static string FactsFileOf(SampleBuild build, string name) => Path.Combine(build.Block, "State", "Facts", name);
 
-    static Snapshot Saved(SampleBuild build, string name) =>
-        SnapshotText.Read(File.ReadAllText(SnapshotFile(build, name)));
+    static ProjectFacts Saved(SampleBuild build, string name) =>
+        FactsText.Read(File.ReadAllText(FactsFileOf(build, name)));
 
     static SampleBuild Wrong() {
         var build = new SampleBuild("Ui", "Data");

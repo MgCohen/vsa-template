@@ -16,8 +16,8 @@ public sealed class GeneratedFileTests {
         var path = generated.Replace("{block}", build.Block);
         var compilation = build.Compile("Sample", "Data/Store.cs")
             .AddSyntaxTrees(CSharpSyntaxTree.ParseText("namespace Sample;\npartial class Store;\n", path: path));
-        var facts = new ProjectFacts(compilation, build.Block, build.Block);
-        build.SaveSnapshot(facts.Full());
+        var facts = new CompileFacts(compilation, build.Block, build.Block);
+        build.SaveFacts(facts.Full());
 
         var type = StateModel.Load(StateFiles.Of(build.Block)!, new StateInput(build.Block)).Types.Single();
 

@@ -14,7 +14,7 @@
                       ReferenceOutputAssembly="false" PrivateAssets="all" AdditionalProperties="UmpireAnalyzerBuild=true" />
   </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory)src/packages/SourceMode/Umpire.EngineAnalyzer.targets" Condition="'$(UsingUmpireBuild)' != 'true'" />
-  <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Snapshot.targets" Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Facts.targets" Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true'" />
 
   <!-- The library pass of a bundle (UmpireLibraryPass, src/packages/Engine/Umpire.Engine.csproj). The bundles have no analyzer, because
        the analyzer entry builds on them. This pass compiles a bundle again with the analyzer entry from UmpireLibraryAnalyzer. The

@@ -17,7 +17,7 @@ sealed class TempState : IDisposable {
 
     public void Save(Definition definition, params FileFacts[] files) {
         SampleState.Save(State.Layout.Folder, Definition, definition);
-        State.Save(Snapshot.Of("Sample", files));
+        State.Save(ProjectFacts.Of("Sample", files));
     }
 
     public Architecture Load(StateInput? input = null) => State.Load(Definition, (input ?? new StateInput(Block)) with { Mode = input?.Mode ?? CheckMode.Error });

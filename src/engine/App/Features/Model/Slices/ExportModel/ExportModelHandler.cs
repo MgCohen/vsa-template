@@ -43,8 +43,8 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
     }
 
     // The facts of the DLLs that an External of the definition names, with the source paths of their PDB (S4-7): the
-    // externals of the snapshots have no source path, so a kernel body of an Umpire DLL does not bind without them.
-    List<Data.Snapshot> ExternalDlls(ExportModelCommand command, ResolvedDefinition resolved, List<Finding> problems) {
+    // externals of the facts files have no source path, so a kernel body of an Umpire DLL does not bind without them.
+    List<Data.ProjectFacts> ExternalDlls(ExportModelCommand command, ResolvedDefinition resolved, List<Finding> problems) {
         var block = command.App.Blocks.Current.Folder;
         var projects = new HashSet<string>(command.App.Projects, StringComparer.OrdinalIgnoreCase);
         var externals = resolved.Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
@@ -57,12 +57,12 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         var read = dlls.Read(new DllQuery(named, [.. command.Bin.Dlls.Select(d => d.Path)], options.SourceRoot))
             .ToDictionary(facts => facts.Path, StringComparer.OrdinalIgnoreCase);
         foreach (var dll in named.Where(dll => !read.ContainsKey(dll))) {
-            problems.Add(new Finding(DataCodes.NoSnapshot, FindingSeverity.Warning,
+            problems.Add(new Finding(DataCodes.NoFacts, FindingSeverity.Warning,
                 $"The check has no facts of the types of {bin[dll].Name}: the DLL {dll} or its PDB cannot be read. A use of these types is "
                 + "not checked. Build the project again, for example with dotnet build --no-incremental."));
         }
         return [.. named.Where(read.ContainsKey)
-            .Select(dll => LibraryExport.Of(DllSnapshots.Of([read[dll]], block)[0], DiskFiles.Mark(block, dll)))];
+            .Select(dll => LibraryExport.Of(DllProjectFacts.Of([read[dll]], block)[0], DiskFiles.Mark(block, dll)))];
     }
 
     internal static IEnumerable<Finding> Setup(IReadOnlyList<string> references, CheckConfig checkConfig, IReadOnlyList<string> badAliases) {

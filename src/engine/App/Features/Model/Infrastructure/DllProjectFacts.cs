@@ -4,23 +4,23 @@ using Facts.Domain.Shared.Dll;
 using Umpire.CheckModel;
 using DllName = Facts.Domain.Shared.TypeName;
 
-public static class DllSnapshots {
-    public static IReadOnlyList<Snapshot> Of(IReadOnlyList<DllFacts> dlls, string block) {
+public static class DllProjectFacts {
+    public static IReadOnlyList<ProjectFacts> Of(IReadOnlyList<DllFacts> dlls, string block) {
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        var snapshots = new List<Snapshot>();
+        var facts = new List<ProjectFacts>();
         foreach (var dll in dlls) {
             var types = dll.Types.Where(t => Path.IsPathRooted(t.Source.File) && seen.Add(t.Name.FullName)).ToList();
-            snapshots.Add(Of(dll, types, block));
+            facts.Add(Of(dll, types, block));
         }
-        return snapshots;
+        return facts;
     }
 
-    static Snapshot Of(DllFacts dll, IReadOnlyList<DllType> types, string block) {
+    static ProjectFacts Of(DllFacts dll, IReadOnlyList<DllType> types, string block) {
         var sources = dll.Files.Where(f => Path.IsPathRooted(f.Path)).Select(f => BlockPath.Full(f.Path));
         var entries = types.SelectMany(Entries).ToLookup(e => BlockPath.Full(e.File), StringComparer.OrdinalIgnoreCase);
         var paths = sources.Concat(entries.Select(e => e.Key)).Distinct(StringComparer.OrdinalIgnoreCase);
         var files = paths.Select(file => new FileFacts(BlockPath.Of(block, file), false, [.. entries[file].Select(e => e.Facts)]));
-        return Snapshot.Of(Path.GetFileNameWithoutExtension(dll.Path), files);
+        return ProjectFacts.Of(Path.GetFileNameWithoutExtension(dll.Path), files);
     }
 
     static IEnumerable<Entry> Entries(DllType type) {
