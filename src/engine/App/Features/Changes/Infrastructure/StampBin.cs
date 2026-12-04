@@ -3,6 +3,7 @@ namespace Changes.Infrastructure;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Umpire.CheckModel;
+using Umpire.Config;
 using Umpire.Engine.Versions;
 using Umpire.Utility;
 
@@ -18,8 +19,10 @@ public static class StampBin {
             .Select(slot => new StampInput($"version|{slot.File}|{slot.Package}", slot.Text ?? ""));
         var folders = DefinitionFolder.WithSource(block.Folder, ignoredFolders)
             .Select(folder => new StampInput("definition folder|" + Relative(root, folder), ""));
+        var facts = (Directory.Exists(bin.Bin) ? Directory.GetFiles(bin.Bin, "*" + StateLayout.FactsExtension) : [])
+            .Select(file => new StampInput("facts|" + Relative(bin.Bin, file), FileContent.Hash(file)));
         var own = DefinitionFolder.Of(block.Folder, ignoredFolders);
-        return [.. dlls, .. slots, .. folders, new StampInput("own definition folder", $"{own.HasSource}|{own.HasProject}")];
+        return [.. dlls, .. facts, .. slots, .. folders, new StampInput("own definition folder", $"{own.HasSource}|{own.HasProject}")];
     }
 
     static string[] Files(string folder) => Directory.Exists(folder) ? Directory.GetFiles(folder, "*.dll") : [];

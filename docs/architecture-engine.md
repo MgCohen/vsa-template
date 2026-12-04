@@ -475,8 +475,9 @@ The check model reads the source file and the place of each type from the facts 
 | Order | Source | Facts |
 |---|---|---|
 | 1 | A DLL that an `External` part names (ExportModel, in memory, see "DLL facts") | Types with their PDB source paths |
-| 2 | `libraries/<Assembly>.json` next to the engine DLL. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/` | Library facts, source paths under `/_/` |
-| 3 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
+| 2 | `<Assembly>.facts.json` next to the DLL in the bin of the job (`StateInput.Bin`). In source mode, the compile of each `Umpire.*` project under `src/` writes it next to its DLL, and MSBuild copies it with the DLL. The check also reads the facts files of the references of such a file | Library facts, source paths under `/_/` |
+| 3 | `libraries/<Assembly>.json` next to the engine DLL. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/` | Library facts, source paths under `/_/` |
+| 4 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
 
 A type with no source path is not placed in a part.
 

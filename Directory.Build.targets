@@ -16,6 +16,26 @@
   <Import Project="$(MSBuildThisFileDirectory)src/packages/SourceMode/Umpire.EngineAnalyzer.targets" Condition="'$(UsingUmpireBuild)' != 'true'" />
   <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Facts.targets" Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true'" />
 
+  <!-- The facts of each Umpire DLL in source mode (CR35, step 2): the compile job saves <Assembly>.facts.json next to the DLL, with the
+       source paths under /_/ as in the library facts of the package. MSBuild copies the file with the DLL into each bin that references
+       it, and the check reads it there, so a check in source mode reads no PDB. -->
+  <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true' and '$(UmpireLibraryPass)' != 'true' and '$(UmpireLibrary)' == '' and $(AssemblyName.StartsWith('Umpire.')) and !$(AssemblyName.StartsWith('Umpire.Engine')) and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src'))">
+    <UmpireLibrary>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(OutDir)', '$(AssemblyName).facts.json'))</UmpireLibrary>
+    <UmpireLibraryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', 'src'))</UmpireLibraryRoot>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UmpireLibrary)' != '' and '$(UmpireLibraryPass)' != 'true'">
+    <CompilerVisibleProperty Include="UmpireLibrary;UmpireLibraryRoot" />
+  </ItemGroup>
+  <Target Name="_UmpireLibraryFileWrites" AfterTargets="CoreCompile" Condition="'$(UmpireLibrary)' != '' and '$(UmpireLibraryPass)' != 'true'">
+    <ItemGroup>
+      <FileWrites Include="$(UmpireLibrary)" />
+    </ItemGroup>
+  </Target>
+  <PropertyGroup>
+    <AllowedReferenceRelatedFileExtensions Condition="'$(AllowedReferenceRelatedFileExtensions)' == ''">.pdb;.xml;.pri;.dll.config;.exe.config</AllowedReferenceRelatedFileExtensions>
+    <AllowedReferenceRelatedFileExtensions>$(AllowedReferenceRelatedFileExtensions);.facts.json</AllowedReferenceRelatedFileExtensions>
+  </PropertyGroup>
+
   <!-- The library pass of a bundle (UmpireLibraryPass, src/packages/Engine/Umpire.Engine.csproj). The bundles have no analyzer, because
        the analyzer entry builds on them. This pass compiles a bundle again with the analyzer entry from UmpireLibraryAnalyzer. The
        compile job saves the facts of the shipped DLL in UmpireLibraryFolder, with the source paths under /_/ as in the PDB of the

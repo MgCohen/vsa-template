@@ -27,6 +27,7 @@ flowchart LR
 | Definition data | `State/Definitions/<FullTypeName>.definition.json` | ExportModel (`DefinitionFile.Write`) | Each `jobs build` | `StateModel.Load`, `StampScope` |
 | Facts file | `State/Facts/<Assembly>.facts.json` | Analyzer entry (`FactsFile.Save`) | End of each compile | `StateModel.Load`, `StampScope` |
 | Library facts | `tools/net8.0/libraries/<Assembly>.json` of `Umpire.Engine` | Package build (`UmpireLibraryPass`) | Each package build | `StateModel.Load`, `StampScope` |
+| Facts next to a DLL | `<bin>/<Assembly>.facts.json`, next to each Umpire DLL in source mode. MSBuild copies it with the DLL (`AllowedReferenceRelatedFileExtensions`) | Analyzer of each `Umpire.*` project under `src/` (`UmpireLibrary`, `Directory.Build.targets`) | Each compile of the project | `StateModel.Load` (`StateInput.Bin`) |
 | Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckTypes`, `Trust` |
 | Stamp | `State/Stamps/<dotted path>.stamp` | Changes (`WriteBlockStamp`) | After a clean check | Changes (`FindBlockStamp`) |
 
@@ -310,7 +311,7 @@ The clean step of the check deletes a facts file whose project file does not exi
 | `definition` | The hash of the definition data file |
 | `facts` | `StampInput` (`name`, `hash`) of each facts file and each library file |
 | `config` | `StampInput` of the root config, the nearest config of the block, the job configs and each config below the block |
-| `bin` | `StampInput` of the definition DLLs, app DLLs, Umpire versions, the definition folders of the block and its own definition folder |
+| `bin` | `StampInput` of the definition DLLs, app DLLs, the `*.facts.json` files in the bin, Umpire versions, the definition folders of the block and its own definition folder |
 
 `StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. A facts file has no full path of the job root, so its hash is the same in each clone.
 
