@@ -4,12 +4,12 @@ using System.Text.RegularExpressions;
 using Umpire.Config;
 
 // The facts files of one block in State/Facts/: the analyzer wrote them, so they name the projects of the block. A block
-// with facts files needs no .csproj (Unity writes only IDE project files). This reads only the top fields "block" and "root",
-// not the whole facts.
+// with facts files needs no .csproj (Unity writes only IDE project files). This reads only the field "projectFile" and the first
+// path, not the whole facts. The paths are relative to the folder of the root config.
 public sealed class StateFacts {
     const string DefinitionFolder = "Definition";
-    static readonly Regex BlockField = new("\"block\"\\s*:\\s*\"(?<value>(?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
-    static readonly Regex RootField = new("\"root\"\\s*:\\s*\"(?<value>(?:[^\"\\\\]|\\\\.)*)\"", RegexOptions.Compiled);
+    static readonly Regex ProjectFileField = new(@"""projectFile""\s*:\s*""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
+    static readonly Regex FirstPath = new(@"""paths""\s*:\s*\[\s*""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
 
     readonly IReadOnlyList<SavedRoot> saved;
 
@@ -40,10 +40,10 @@ public sealed class StateFacts {
             var roots = new List<SavedRoot>();
             foreach (var file in Directory.GetFiles(layout.Facts, "*" + StateLayout.FactsExtension)) {
                 var text = File.ReadAllText(file);
-                var relative = Value(BlockField, text);
-                var owner = relative is { Length: > 0 } ? Full(Path.Combine(config.Folder, relative)) : Full(config.Folder);
+                var folder = FolderOf(config.Folder, text);
+                var owner = Full(Path.Combine(config.Folder, RootConfig.BlockOf(config.Folder, folder)));
                 if (string.Equals(owner, full, StringComparison.OrdinalIgnoreCase)) {
-                    roots.Add(new SavedRoot(Value(RootField, text) is { Length: > 0 } root ? root : full, File.GetLastWriteTimeUtc(file)));
+                    roots.Add(new SavedRoot(folder, File.GetLastWriteTimeUtc(file)));
                 }
             }
             return new StateFacts(roots);
@@ -51,6 +51,11 @@ public sealed class StateFacts {
             return new StateFacts([]);
         }
     }
+
+    static string FolderOf(string root, string text) =>
+        (Value(ProjectFileField, text) ?? Value(FirstPath, text)) is { Length: > 0 } path
+            ? Full(Path.GetDirectoryName(Path.Combine(root, path)) ?? root)
+            : Full(root);
 
     static DateTime LastSourceChange(string folder) => !Directory.Exists(folder) ? DateTime.MinValue
         : Directory.EnumerateFiles(folder, "*.cs", SearchOption.AllDirectories).Select(File.GetLastWriteTimeUtc)

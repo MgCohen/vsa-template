@@ -8,13 +8,18 @@ sealed class FactsReader {
 
     readonly FactsDocument document;
     readonly IReadOnlyList<FactsEntry> types;
+    readonly string project;
+    readonly string? target;
 
-    FactsReader(FactsDocument document) {
+    FactsReader(FactsDocument document, string project, string? target) {
         this.document = document;
+        this.project = project;
+        this.target = target;
         types = document.Types ?? [];
     }
 
-    public static ProjectFacts Read(FactsDocument document) => new FactsReader(document).ProjectFacts();
+    public static ProjectFacts Read(FactsDocument document, string project, string? target) =>
+        new FactsReader(document, project, target).ProjectFacts();
 
     ProjectFacts ProjectFacts() {
         var local = types.Where(t => t.Local).ToList();
@@ -22,15 +27,13 @@ sealed class FactsReader {
             .GroupBy(p => p.Path, StringComparer.Ordinal)
             .Select(file => new FileFacts(file.Key, false, [.. file.Select(p => p.Type)]))
             .Concat((document.FilesWithNoType ?? []).Select(path => new FileFacts(path, false, [])));
-        return CheckModel.ProjectFacts.Of(document.Project, files) with {
+        return CheckModel.ProjectFacts.Of(project, files) with {
             References = [.. types.Where(t => !t.Local).Select(t => t.Assembly).Distinct(StringComparer.Ordinal)
                 .OrderBy(a => a, StringComparer.Ordinal).Select(a => new ProjectReference(a))],
             Unplaced = [.. local.Where(t => t.Paths.Count == 0).Select(t => new UnplacedType(t.Name))],
             NotCompiled = document.NotCompiled ?? [],
-            Root = document.Root,
-            Block = document.Block,
             ProjectFile = document.ProjectFile,
-            Target = document.Target,
+            Target = target,
             Externals = [.. types.Where(t => !t.Local && t.Relations.Count > 0 && !IsFramework(t.Assembly)).Select(t => Facts(t, true))],
         };
     }

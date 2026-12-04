@@ -28,7 +28,7 @@ sealed class StateBlock : IDisposable {
         return file;
     }
 
-    public bool Save(ProjectFacts facts) => FactsFile.Save(FactsFileOf(facts.Project), facts with { Block = facts.Block ?? "." });
+    public bool Save(ProjectFacts facts) => FactsFile.Save(FactsFileOf(facts.Project), facts, Block);
 
     public Architecture Load(string definition, StateInput? input = null) =>
         StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = definition });

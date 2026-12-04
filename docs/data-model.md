@@ -202,19 +202,15 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 ```json
 {
-  "version": 5,
-  "project": "Engine.Definition",
-  "root": "C:\\Repos\\App\\src\\engine\\Definition",
-  "block": ".",
+  "version": 6,
   "projectFile": "Definition/Engine.Definition.csproj",
-  "target": "net8.0",
   "types": [
     {
       "local": true,
       "name": "UmpireEngine.ConfigLibraries",
       "assembly": "Engine.Definition",
       "paths": [
-        "ConfigLibraries.cs"
+        "Definition/ConfigLibraries.cs"
       ],
       "tags": [
         "class",
@@ -250,17 +246,31 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 | Field | Contains |
 |---|---|
-| `version` | 5 |
-| `project`, `root`, `block`, `projectFile`, `target` | The project, its folder, the block path, the project file, the TFM |
+| `version` | 6 |
+| `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
 | `notCompiled` | Source files of the project folder that the compile does not read |
 | `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs` |
 | `types` | `FactsEntry` rows, sorted by name, then by assembly |
+
+Each path in a facts file is relative to the job root: the folder of the root `.umpireconfig`. A file outside the job root keeps its full path. The reader computes the other values of a compile:
+
+| Value | Source on read |
+|---|---|
+| Project | The file name, `<Project>.facts.json` or `<Project>.<tfm>.facts.json` |
+| Target | The `<tfm>` suffix of the file name, if it has one |
+| Project folder | The folder of `projectFile`, else the folder of the first written path |
+| Block | The nearest folder with a `.umpireconfig`, from the project folder up to the job root |
+
+The agreed shape has only `version` and `types`. `projectFile` and `notCompiled` stay for these reasons:
+
+- `projectFile`: the clean step deletes a facts file whose project file does not exist, and the analyzer finds two projects with one assembly name.
+- `notCompiled`: a reader that lists the files of the project folder cannot tell a file that the compile excluded from a file that is new after the compile. The check of old facts needs the list.
 
 | Entry field | Contains |
 |---|---|
 | `local` | `true` for a type of this compile. Absent for an outside type |
 | `name`, `assembly` | The full metadata name and the assembly |
-| `paths` | The written source files, relative to `root` |
+| `paths` | The written source files, relative to the job root |
 | `tags` | Kind, access, then `abstract`, `static`, `sealed`, `record`, `partial`, `readonly`, `ref`, `mutable` |
 | `relations` | `FactsRelation` rows |
 
@@ -291,7 +301,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 | `config` | `StampInput` of the root config, the nearest config of the block, the job configs and each config below the block |
 | `bin` | `StampInput` of the definition DLLs, app DLLs, Umpire versions, the definition folders of the block and its own definition folder |
 
-`StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. The hash of a facts file ignores its `root` field.
+`StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. A facts file has no full path of the job root, so its hash is the same in each clone.
 
 ### Architecture
 
@@ -346,8 +356,8 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
 | Definition data | `version` | 4 (`DefinitionData.CurrentVersion`) | Refuses the file. The next build writes it again |
-| Facts file | `version` | 5 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
-| Library facts | `version` | 5 | Refuses the file |
+| Facts file | `version` | 6 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
+| Library facts | `version` | 6 | Refuses the file |
 | Stamp | None | `StampRecord` (`path`, `value`) | Ignores the stamp. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.

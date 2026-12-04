@@ -44,8 +44,11 @@ public sealed class StateFiles {
     public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
         var root = RootConfig.Find(block);
         var folder = given is { Length: > 0 } ? Path.GetFullPath(given) : root?.StateFolder;
-        return folder is null ? null : new StateFiles(folder, RootOf(root, folder), chains);
+        return folder is null ? null : new StateFiles(folder, RootOf(OwnerOf(folder) ?? root, folder), chains);
     }
+
+    static RootConfig? OwnerOf(string folder) =>
+        Path.GetDirectoryName(folder) is { } parent && RootConfig.Find(parent) is { } owner && IsSame(owner.StateFolder, folder) ? owner : null;
 
     public static StateFiles At(string folder, string root, IConceptChains? chains = null) => new(folder, root, chains);
 
@@ -116,18 +119,25 @@ public sealed class StateFiles {
         var found = new List<SavedFacts>();
         foreach (var file in Files(Layout.Facts, StateLayout.FactsExtension)) {
             try {
-                var facts = FactsCache.Read(file);
-                if (facts.ProjectFile is { Length: > 0 } project && !File.Exists(FullPath(project))) {
+                var read = FactsCache.Read(file);
+                if (read.ProjectFile is { Length: > 0 } project && !File.Exists(FullPath(project))) {
                     continue;
                 }
-                var block = facts.Block is { Length: > 0 } relative ? FullPath(relative) : Root;
-                found.Add(new SavedFacts(file, facts, LoadedFacts.Of(block, facts)));
+                var folder = FolderOf(read);
+                var facts = read with { Root = Root, Folder = folder, Block = RootConfig.BlockOf(Root, folder) };
+                found.Add(new SavedFacts(file, facts, LoadedFacts.Of(Root, facts)));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
                 problems.Add(new FactsProblem(Path.GetFileName(file), file, e.Message));
             }
         }
         return found;
     }
+
+    string FolderOf(ProjectFacts facts) =>
+        facts.ProjectFile is { Length: > 0 } project ? Path.GetDirectoryName(FullPath(project))!
+        : facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path).OrderBy(p => p, StringComparer.Ordinal).FirstOrDefault() is { } path
+            ? Path.GetDirectoryName(FullPath(path))!
+        : Root;
 
     List<SavedDefinition> ReadDefinitions() {
         var found = new List<SavedDefinition>();

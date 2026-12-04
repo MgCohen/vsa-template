@@ -127,7 +127,7 @@ public sealed class ModelRun {
                 $"The facts of {project.Name} are not saved: the project {other} has the same assembly name, and its facts file is "
                 + $"in {place.File}. Give {place.ProjectFile} another assembly name, or remove the facts file of the old project.")];
         }
-        FactsFile.Save(place.File, full with { Block = place.Block, ProjectFile = place.ProjectFile });
+        FactsFile.Save(place.File, full with { ProjectFile = place.ProjectFile }, place.RootFolder);
         return [];
     }
 

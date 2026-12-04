@@ -10,7 +10,7 @@ The items below still need a fix. The full text of each item is in its section.
 
 | Area | Items |
 |---|---|
-| Facts | 7 |
+| Facts | 6 |
 | Definition data | 7 |
 | Architecture | 7 |
 | Stamps | 4 |
@@ -19,7 +19,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 ### Facts
 
-- F1: compute the T1 top fields on read, then remove them from `FactsDocument`.
 - F2: write only the direct interfaces in `implements`.
 - F3: decide the position of a use finding.
 - F4: give a file to each relation, or search the file of each use finding.
@@ -75,7 +74,7 @@ The items below still need a fix. The full text of each item is in its section.
 
 | ID | Area | PR | State |
 |---|---|---|---|
-| F1 | Facts top fields for T1 | 1 | Kept, remove in T1 |
+| F1 | Facts top fields for T1 | 1 | Fixed: version 6 |
 | F2 | Base chains in one facts file | 1 | Design change |
 | F3 | Lines of findings | 1 | Text search, 2 tests ignored |
 | F4 | Files of uses | 1 | Binding has all files, 1 test ignored |
@@ -144,7 +143,8 @@ The items below still need a fix. The full text of each item is in its section.
 - **Cause:** T1 code reads them: `StateFacts` (regex on `block` and `root`), `StateFiles`, `FactsTarget`, `SourceFiles.HasNew`.
 - **Disabled:** none. The fields stay as they were.
 - **`filesWithNoType`:** the compiled source files with no type, for example `global using` files and `AssemblyInfo.cs`. Without them, `SourceFiles.HasNew` finds a "new" file at each run, and the check marks all facts as old.
-- **Fix needs:** T1 computes the block and the root on read, and finds the project file and the target from the file name. Then remove the six fields from `FactsDocument`. Keep a list of the compiled files, or let the check compare the files of the project with the paths of its types and `filesWithNoType`.
+- **Fixed:** version 6 has the top fields `projectFile`, `notCompiled` and `filesWithNoType`, and all paths are relative to the job root. The reader computes the project and the target from the file name, the project folder from `projectFile` or the first path, and the block from the nearest `.umpireconfig`. The reasons for `projectFile` and `notCompiled` are in `docs/data-model.md`.
+- **Fix needs:** none.
 
 ## F2: base chains in one facts file
 

@@ -97,7 +97,12 @@ sealed class SampleBuild : IDisposable {
         return [.. diagnostics.Where(d => !d.Id.StartsWith(CodeFindings, StringComparison.Ordinal))];
     }
 
-    public ProjectFacts Saved(string project = "Sample") => FactsText.Read(File.ReadAllText(FactsFileOf(project)));
+    public ProjectFacts Saved(string project = "Sample") => Read(FactsFileOf(project));
+
+    public static ProjectFacts Read(string file) {
+        var name = StateLayout.PartsOf(file);
+        return FactsText.Read(File.ReadAllText(file), name.Project, name.Target);
+    }
 
     public void Dispose() => temp.Dispose();
 

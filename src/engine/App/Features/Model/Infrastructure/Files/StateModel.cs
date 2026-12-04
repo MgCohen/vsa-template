@@ -192,7 +192,7 @@ public static class StateModel {
             if (Shipped(assembly) is { } shipped) {
                 try {
                     libraries.Add(LoadedFacts.Of(block,
-                        FactsText.Read(StateFile.Read(shipped)) with { Source = DiskFiles.Mark(block, shipped) }));
+                        FactsCache.Read(shipped) with { Source = DiskFiles.Mark(block, shipped) }));
                     continue;
                 } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
                     names.Remove(assembly);

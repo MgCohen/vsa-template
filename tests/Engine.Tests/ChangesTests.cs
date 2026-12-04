@@ -62,16 +62,6 @@ public sealed class ChangesTests {
         Assert.That(StampScope.HashOf("a\r\nb"), Is.EqualTo(StampScope.HashOf("a\nb")));
 
     [Test]
-    public void The_root_field_of_a_facts_file_does_not_change_the_hash_and_the_types_do() {
-        var one = StampScope.FactsHashOf("{\n  \"root\":\"C:\\\\one\\\\app\",\n  \"types\":[]\n}\n");
-        var other = StampScope.FactsHashOf("{\n  \"root\":\"/home/ci/app\",\n  \"types\":[]\n}\n");
-        var changed = StampScope.FactsHashOf("{\n  \"root\":\"/home/ci/app\",\n  \"types\":[1]\n}\n");
-
-        Assert.That(other, Is.EqualTo(one));
-        Assert.That(changed, Is.Not.EqualTo(one));
-    }
-
-    [Test]
     public async Task The_inputs_have_the_definition_data_the_facts_and_the_config_of_the_block() {
         await RunEngineTests.Run(project: notes);
         var read = Scope(notes, RootConfig.Find(notes)!.Folder).Read(null);

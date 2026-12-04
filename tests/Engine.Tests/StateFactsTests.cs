@@ -61,8 +61,14 @@ public sealed class StateFactsTests {
 
     static void ProjectFacts(string block, string project, string root, string relativeBlock = ".") {
         var folder = Directory.CreateDirectory(Path.Combine(block, "State", "Facts")).FullName;
+        if (relativeBlock != ".") {
+            Directory.CreateDirectory(Path.Combine(block, relativeBlock));
+            File.WriteAllText(Path.Combine(block, relativeBlock, ".umpireconfig"), "");
+        }
+        var path = Path.GetRelativePath(block, Path.Combine(root, "Type.cs")).Replace(Path.DirectorySeparatorChar, '/');
         var text = JsonSerializer.Serialize(new Dictionary<string, object> {
-            ["format"] = 4, ["project"] = project, ["files"] = Array.Empty<object>(), ["root"] = root, ["block"] = relativeBlock,
+            ["version"] = 6,
+            ["types"] = new[] { new Dictionary<string, object> { ["local"] = true, ["name"] = "Type", ["assembly"] = project, ["paths"] = new[] { path } } },
         });
         File.WriteAllText(Path.Combine(folder, project + ".facts.json"), text);
     }

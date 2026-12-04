@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
@@ -12,6 +14,40 @@ public sealed class StateFileTests {
         Assert.That(() => temp.State.Save(ProjectFacts.Of("Sample", [Samples.File("Ui/Screen.cs")])),
             Throws.InstanceOf<UnauthorizedAccessException>().Or.InstanceOf<IOException>());
         Assert.That(Directory.GetFiles(Path.GetDirectoryName(file)!), Is.Empty);
+    }
+
+    [Test]
+    public void A_given_state_folder_of_another_root_gives_its_own_root() {
+        var folder = TempFolder.Create();
+        try {
+            var job = Directory.CreateDirectory(Path.Combine(folder, "Job")).FullName;
+            var other = Directory.CreateDirectory(Path.Combine(folder, "Other")).FullName;
+            File.WriteAllText(Path.Combine(job, ".umpireconfig"), "");
+            File.WriteAllText(Path.Combine(other, ".umpireconfig"), "");
+
+            var state = StateFiles.Of(other, Path.Combine(job, "State"))!;
+
+            Assert.That(state.Root, Is.EqualTo(job));
+        } finally {
+            TempFolder.Delete(folder);
+        }
+    }
+
+    [Test]
+    public void A_facts_file_has_paths_relative_to_the_job_root_and_no_root_field() {
+        using var temp = new TempState();
+        var facts = ProjectFacts.Of("Sample", [Samples.File("Screen.cs", Samples.Type("Screen"))]) with {
+            Root = Path.Combine(temp.Block, "Ui"),
+            ProjectFile = "Ui/Sample.csproj",
+        };
+
+        temp.State.Save(facts);
+        var text = File.ReadAllText(temp.State.FactsFileOf("Sample"));
+
+        Assert.Multiple(() => {
+            Assert.That(text, Does.Contain("\"Ui/Screen.cs\"").And.Not.Contain("\"Screen.cs\""));
+            Assert.That(text, Does.Not.Contain("\"root\"").And.Not.Contain("\"block\"").And.Not.Contain("\"project\""));
+        });
     }
 
     [Test]

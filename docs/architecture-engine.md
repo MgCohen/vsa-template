@@ -635,7 +635,7 @@ The Changes operation runs for each block, after Blocks. It makes the SHA-256 ha
 | Run | Used block or not, `--skip`, the references and the source root (relative to the job root), the ignored folders, the project checks |
 | Target | The check entry of the block (`BlockEntry.Key`, for example `App` or `Definition: <type>`) |
 | Definition data | The hash of the definition file in `State/Definitions/` that the check uses (`StateModel.DefinitionNameOf`) |
-| Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name, with no `root` value. Also each shipped library file (`libraries/*.json` next to the engine) |
+| Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name. Also each shipped library file (`libraries/*.json` next to the engine) |
 | Config | The root and the nearest `.umpireconfig` of the block, each `.umpireconfig` below the block (inner blocks), and the nearest and the root `.umpireconfig` of the job folder. The name is the path relative to the job root |
 | Bin | The content hash of the app DLLs of the block, of each bin DLL with a definition type or with the assembly of the check entry, and of each DLL in `<bin>/umpire-definitions/`. The Umpire package versions of the project files and of `*.deps.json` in the bin. The definition folders with source below the block and the own definition folder |
 
@@ -655,7 +655,7 @@ State/
 | Folder | Contains | Only writer |
 |---|---|---|
 | `Definitions/` | The definition data (version 4), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
-| `Facts/` | The facts of a project (version 5), `block`, `projectFile` | The analyzer entry, at the end of a compile |
+| `Facts/` | The facts of a project (version 6), `projectFile`, paths relative to the job root | The analyzer entry, at the end of a compile |
 | `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
 
 **The State folder.**

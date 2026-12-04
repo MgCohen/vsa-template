@@ -16,9 +16,8 @@ public sealed class FactsSaveTests {
         var saved = Saved(build, "Data.facts.json");
         Assert.Multiple(() => {
             Assert.That(saved.Format, Is.EqualTo(ProjectFacts.CurrentFormat));
-            Assert.That(saved.Block, Is.EqualTo("."));
             Assert.That(saved.ProjectFile, Is.Null);
-            Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Store.cs" }));
+            Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs" }));
             var screen = saved.Externals!.Single(t => t.Name.FullName == "Sample.Screen");
             Assert.That(screen.Content.Bases.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen", "System.Object" }));
         });
@@ -134,8 +133,7 @@ public sealed class FactsSaveTests {
 
     static string FactsFileOf(SampleBuild build, string name) => Path.Combine(build.Block, "State", "Facts", name);
 
-    static ProjectFacts Saved(SampleBuild build, string name) =>
-        FactsText.Read(File.ReadAllText(FactsFileOf(build, name)));
+    static ProjectFacts Saved(SampleBuild build, string name) => SampleBuild.Read(FactsFileOf(build, name));
 
     static SampleBuild Wrong() {
         var build = new SampleBuild("Ui", "Data");
