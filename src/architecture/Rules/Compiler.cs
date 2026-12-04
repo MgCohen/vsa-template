@@ -5,14 +5,14 @@ internal sealed class Compiler {
     readonly RuleBook book;
     readonly Dictionary<Part, PartOptions> partOptions = [];
 
-    internal Compiler(Definition architecture) {
+    internal Compiler(Definition definition) {
         Config = new DefinitionConfig();
-        architecture.ConfigureAll(Config);
+        definition.ConfigureAll(Config);
         Options = Config.Defaults.Over(PartOptions.BuiltIn);
-        Root = new Part(null, "", null) { Placers = [architecture.GetType()] };
+        Root = new Part(null, "", null) { Placers = [definition.GetType()] };
         var roots = Config.Roots.Places.Select(place => Root.AddRoot(place.Record, place.Folder)).ToList();
         var kernel = Root.AddKernelRoot();
-        architecture.DefineRoots(roots.FirstOrDefault(r => r.Concept is Blocks.App) ?? Root, kernel);
+        definition.DefineRoots(roots.FirstOrDefault(r => r.Concept is Blocks.App) ?? Root, kernel);
         if (kernel.Children.Count == 0) {
             Root.Remove(kernel);
         }
@@ -30,7 +30,7 @@ internal sealed class Compiler {
         foreach (var extension in Root.Extensions.GroupBy(e => new ExtensionKey(e.Body.GetType(), e.Target, string.Join(",", e.Under))).Select(g => g.First())) {
             extension.Body.AddRules(book.Of(extension.Target, extension.Under));
         }
-        architecture.AddRules(book);
+        definition.AddRules(book);
         Parts = [.. Parts, .. RuleExternals()];
         foreach (var part in Parts.Where(p => !partOptions.ContainsKey(p))) {
             partOptions[part] = part.Options.Over(Options);

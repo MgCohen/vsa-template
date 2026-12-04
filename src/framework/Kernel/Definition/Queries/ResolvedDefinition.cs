@@ -6,9 +6,9 @@ public sealed class ResolvedDefinition {
     readonly IReadOnlyList<TraitStatement> traits;
     readonly IReadOnlyList<PlaceStatement> places;
 
-    public ResolvedDefinition(Definition architecture) {
-        var compiled = new Compiler(architecture);
-        Definition = architecture;
+    public ResolvedDefinition(Definition definition) {
+        var compiled = new Compiler(definition);
+        Definition = definition;
         Compiled = compiled;
         Config = compiled.Config;
         Options = compiled.Options;
