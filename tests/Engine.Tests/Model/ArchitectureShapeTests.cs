@@ -32,6 +32,40 @@ public sealed class ArchitectureShapeTests {
     }
 
     [Test]
+    public void A_part_at_the_root_of_the_block_names_the_root_instance() {
+        using var temp = new TempState();
+        var report = new Report();
+        var app = temp.Load(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+        app.Types[0].SplitInstances = ["", "Ui"];
+
+        LocationCheck.Run(app, app.Types, report);
+
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text),
+            Is.EqualTo(new[] { "Screen has parts in two instances: the block root and Ui. Move the parts to one instance." }));
+    }
+
+    [Test]
+    public void The_place_problem_of_each_file_of_a_type_stays_once() {
+        using var temp = new TempState();
+        var type = temp.Load(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen"))).Types[0];
+
+        type.AddPlaceProblem("First file.");
+        type.AddPlaceProblem("Second file.");
+        type.AddPlaceProblem("First file.");
+
+        Assert.That(type.PlaceProblem, Is.EqualTo("First file. Second file."));
+    }
+
+    [TestCase("../Other/Screen.Part.cs")]
+    [TestCase("Draft/Screen.Part.cs")]
+    [TestCase("Inner/Screen.Part.cs")]
+    public void A_part_outside_the_block_in_an_ignored_folder_or_in_an_inner_block_does_not_count(string other) {
+        var input = new StateInput("") { IgnoredFolders = ["Draft"], InnerBlocks = ["Inner"] };
+
+        Assert.That(SplitTexts(input, "Ui/Screen.cs", other), Is.Empty);
+    }
+
+    [Test]
     public void A_partial_type_with_all_parts_in_one_instance_is_not_a_finding() {
         using var temp = new TempState();
         var report = new Report();
@@ -170,6 +204,17 @@ public sealed class ArchitectureShapeTests {
             Assert.That(app.Inputs.Definition.Rules.Where(r => r.Verb is CountVerb or CountTypesVerb), Is.Empty);
             Assert.That(app.Definition.Counts.Select(c => c.Counted.Type), Is.EqualTo(new[] { Samples.Name("IScreen") }));
         });
+    }
+
+    static IReadOnlyList<string> SplitTexts(StateInput input, params string[] files) {
+        using var temp = new TempState();
+        var report = new Report();
+        temp.Save(Samples.Layers, [.. files.Select(file => Samples.File(file, Samples.Type("Screen")))]);
+        var app = temp.Load(input with { Block = temp.Block });
+
+        LocationCheck.Run(app, app.Types, report);
+
+        return [.. report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text)];
     }
 
     static TypeFacts WithBase(string name) => Samples.Type("Screen") with {

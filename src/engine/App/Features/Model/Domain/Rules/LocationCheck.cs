@@ -8,7 +8,7 @@ public static class LocationCheck {
             }
             if (type.SplitInstances.Count > 1) {
                 Rules.Add(app, report, RuleCodes.SplitType, $"{type.Name.Name} has parts in {CountOf(type.SplitInstances)} instances: "
-                    + $"{string.Join(" and ", type.SplitInstances)}. Move the parts to one instance.", type, app.Trust.IsSure(type));
+                    + $"{string.Join(" and ", type.SplitInstances.Select(NameOf))}. Move the parts to one instance.", type, app.Trust.IsSure(type));
             }
             if (type.IsUnmapped) {
                 Rules.Add(app, report, RuleCodes.UnmappedType, $"{type.Name.Name} is in a folder that the definition does not have. "
@@ -19,6 +19,8 @@ public static class LocationCheck {
             }
         }
     }
+
+    static string NameOf(string instance) => instance.Length == 0 ? "the block root" : instance;
 
     static string CountOf(IReadOnlyList<string> instances) => instances.Count == 2 ? "two" : $"{instances.Count}";
 

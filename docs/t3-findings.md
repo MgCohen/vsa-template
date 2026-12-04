@@ -14,7 +14,7 @@ The items below still need a fix. The full text of each item is in its section.
 | Definition data | 7 |
 | Architecture | 6 |
 | Stamps | 4 |
-| Rules and API | 6 |
+| Rules and API | 5 |
 | Docs and tests | 5 |
 
 ### Facts
@@ -59,7 +59,6 @@ The items below still need a fix. The full text of each item is in its section.
 - F18: add a `TakenBy` part for the taken types of `HasTypes<object>`, if a definition needs it.
 - F19: use only the base class arguments for the filter, refuse an `InSame` with no match, and report a filter on a part with its own folder.
 - F20: add the level `.umpireconfig` to the option ladder.
-- F40: name the root instance, use one `UMP020203` rule, and test the missing file cases.
 - F62: rename the packages and assemblies with the package files work.
 
 ### Docs and tests
@@ -113,7 +112,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F37 | Dead code after the Architecture | 4 | Removed, tests changed |
 | F38 | Concept chains from the merged facts | 4 | Bridge kept in source mode |
 | F39 | Parity runs on the State/ layout | 4 | Compile only, still ignored |
-| F40 | Edge cases of `UMP020207` | 4 | Recorded, 1 test added |
+| F40 | Edge cases of `UMP020207` | 4 | Fixed |
 | F41 | Order of the full-name lookup in `MergedChains` | 4 | Fixed: order by assembly |
 | F42 | Full load before the NoFacts step in the analyzer | 4 | Recorded |
 | F43 | No test of the shipped `libraries/` step | 4 | Recorded |
@@ -505,10 +504,10 @@ The surface compare marked data as old in many runs on main, so the check lowere
   - `InBlock` can set `PlaceProblem` (`UMP020203`) from the second file of a partial type only.
   - A checked-in generated partial file outside the output folders counts as a part. Only a file that the compiler marks as generated does not count.
 - **Cause:** the check reads the placement of each source file of the type. It does not compare the files with the output folders.
-- **Disabled:** none.
-- **Tests:** `ArchitectureShapeTests.A_partial_type_with_all_parts_in_one_instance_is_not_a_finding`. No test has a file outside the block, a file in an ignored folder or a file in an inner block.
+- **Fixed:** the finding text names the root instance "the block root". `AppType.AddPlaceProblem` keeps the place problem of each file of a type once, so the problem of one file does not replace the problem of another file.
+- **Tests:** `ArchitectureShapeTests.A_partial_type_with_all_parts_in_one_instance_is_not_a_finding`, `A_part_at_the_root_of_the_block_names_the_root_instance`, `The_place_problem_of_each_file_of_a_type_stays_once`, `A_part_outside_the_block_in_an_ignored_folder_or_in_an_inner_block_does_not_count` (3 cases).
 - **Ignored tests:** none.
-- **Fix needs:** a name for the root instance in the text, one `UMP020203` rule for all files of a type, and tests for the three missing file cases.
+- **Fix needs:** none.
 
 ## F41: order of the full-name lookup in `MergedChains`
 
