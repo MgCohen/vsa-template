@@ -169,7 +169,7 @@ public sealed class ModelRun {
             return null;
         }
         var read = new Lazy<IModelFacts>(() => source.Read(new ModelQuery(project, block)));
-        var state = StateFiles.At(target.StateFolder, RootOf(target), new CompileChains(() => read.Value));
+        var state = StateFiles.At(target.StateFolder, RootOf(target));
         if (state.Definitions.Count == 0) {
             return null;
         }
@@ -183,6 +183,7 @@ public sealed class ModelRun {
             Target = project.Model.Target,
             Current = facts.Current,
             IgnoresUnknown = true,
+            Libraries = ReferenceFacts(project, block),
         });
         if (app.NoFacts.Count > 0) {
             notices.Add(new Finding(DataCodes.NotInScope, Severity.Info,
@@ -210,6 +211,9 @@ public sealed class ModelRun {
             Target = project.Model.Target,
         };
     }
+
+    static IReadOnlyList<ProjectFacts> ReferenceFacts(CompileProject project, string block) => [.. project.Model.ReferenceFacts
+        .Select(file => StateModel.ReadLibrary(block, file)).OfType<ProjectFacts>()];
 
     static Finding Data(string code, string text) => new(code, Severity.Warning, text);
 

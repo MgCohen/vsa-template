@@ -53,14 +53,6 @@ public sealed class CompileFacts : IModelFacts {
 
     public IReadOnlyList<AppReference> References(TypeName type) => references.TryGetValue(type, out var found) ? found.Value : [];
 
-    public IReadOnlyList<string>? BasesOf(string fullName) {
-        var bases = new List<string>();
-        for (var type = compilation.GetTypeByMetadataName(fullName); type is not null; type = type.BaseType) {
-            bases.Add(Symbols.NameOf(type).FullName);
-        }
-        return bases.Count == 0 ? null : bases;
-    }
-
     public ProjectFacts Full() => Declared with {
         Files = [.. Declared.Files.Select(file => file with {
             Types = [.. file.Types.Select(type => type with {

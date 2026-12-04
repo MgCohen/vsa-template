@@ -10,4 +10,6 @@ public sealed record ModelSettings(string? ProjectFolder, string? Mode, IReadOnl
     public string? Library { get; init; }
 
     public string? LibraryRoot { get; init; }
+
+    public IReadOnlyList<string> ReferenceFacts { get; init; } = [];
 }

@@ -1,5 +1,6 @@
-namespace Umpire.CheckModel.Export;
+namespace StateHelpers;
 
+using Umpire.CheckModel;
 using Api = Umpire.Architecture;
 
 public sealed class TypeChains : IConceptChains {

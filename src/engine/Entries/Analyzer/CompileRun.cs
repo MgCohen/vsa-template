@@ -60,6 +60,8 @@ sealed class CompileRun {
                 ProjectFile = Value(global, ProjectFileProperty),
                 Library = Value(global, LibraryProperty),
                 LibraryRoot = Value(global, LibraryRootProperty),
+                ReferenceFacts = [.. options.AdditionalFiles.Select(file => file.Path)
+                    .Where(path => path.EndsWith(StateLayout.FactsExtension, StringComparison.OrdinalIgnoreCase))],
             });
         CompileProjects.Add(project, compilation);
         var run = new CompileRun(compilation, project, options, cancellation);
