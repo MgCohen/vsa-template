@@ -616,6 +616,7 @@ A job is one call of the engine: one request, one input and one report. The word
 | Value | Source | Scope |
 |---|---|---|
 | Mode (`Error` or `Warn`) | `--mode`, from `-p:UmpireCheckMode` in the hook | One run |
+| Mode of the type check of the compile | `build_property.UmpireCheckMode` (`CompilerVisibleProperty` in `Umpire.Facts.targets`), else `umpire.check.mode` | One build |
 | Mode | `umpire.check.mode` in `.umpireconfig` | Each run |
 | Mode `Warn` | The default | Each run with no other source |
 | Check on or off | `-p:UmpireCheck=false` | One build |

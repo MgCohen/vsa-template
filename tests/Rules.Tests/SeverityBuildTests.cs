@@ -21,8 +21,13 @@ public sealed class SeverityBuildTests : ShopBuildTests {
 
         Fails(BuildWithNoRestore(), "error UMP020301");
         Fails(BuildWithNoRestore("-warnaserror"), "error UMP020301");
-        // Not checked now: -p:UmpireCheckMode=Warn does not override umpire.check.mode in the type check of the compile
-        // since the State/ layout (PR #468). The compile must get UmpireCheckMode first; see the open items of #468.
+        Passes(BuildWithNoRestore("-p:UmpireCheckMode=Warn"), "warning UMP020301");
+        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020301");
+
+        Write(".umpireconfig", "umpire.check.mode = \"Warn\"\n");
+
+        Passes(BuildWithNoRestore(), "warning UMP020301");
+        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020301");
     }
 
     [Test]
