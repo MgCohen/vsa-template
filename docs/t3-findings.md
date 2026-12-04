@@ -28,7 +28,7 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
 | F19 | Gaps of TakenBy and InSame | 2 | Recorded, not fixed in PR 4 |
 | F20 | Option level `.umpireconfig` | 3 | Not read |
-| F21 | Concepts with no facts | 3 | Merged facts first, bridge kept |
+| F21 | Concepts with no facts | 3 | Bridge first, then merged facts |
 | F22 | Compile check with no concept facts | 3 | Analyzer skips the block, unchanged |
 | F23 | Matches on the part rows | 3 | Design change |
 | F24 | Order of the rules | 3 | Uses, counts, traits |
@@ -234,9 +234,9 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** the reader gets the base types of a concept from `IConceptChains`. With no chain, the concept matches only itself, so a rule of its base concept does not apply to its parts.
 - **Cause:** the facts of a definition project have the base chain of its local types only (F2). The facts of `Umpire.Architecture`, `Umpire.Kernels.Definition` and the VSA definition exist only as the library facts of the package. In this repository (source mode), no State folder has them.
-- **Disabled:** the check reads the chains in this order: the facts files in `State/Snapshots/`, the library facts that the engine ships, then the definition that the build job loaded (`TypeChains`, through `ExportModelResult.Chains` and `CheckModelCommand.Chains`) or the compilation of the analyzer (`IModelFacts.BasesOf`). A concept with no chain gives `UMP030802` "no facts of concept X" (`SnapshotProblem` with `IsLibrary`).
+- **Disabled:** the check reads the chains in this order: the definition that the build job loaded (`TypeChains`, through `ExportModelResult.Chains` and `CheckModelCommand.Chains`) or the compilation of the analyzer (`IModelFacts.BasesOf`), if the job gives one, because it is exact. Then the facts files in `State/Snapshots/`, then the library facts that the engine ships. A concept with no chain gives `UMP030802` "no facts of concept X" (`SnapshotProblem` with `IsLibrary`).
 - **Ignored tests:** none. `DefinitionExportTests.A_concept_with_no_facts_is_a_finding_and_matches_only_itself` tests the behavior.
-- **PR 4:** the chain of a concept comes first from the base relations of the merged types (F38), then from the library facts that the engine ships, then from the bridge (`StateFiles.Bridge`). The bridge stays, because in source mode no facts file has the chains of the definition concepts:
+- **PR 4:** the chain of a concept comes first from the bridge (`StateFiles.Bridge`), if the job gives one, because it is exact. Else it comes from the base relations of the merged types (F38), then from the library facts that the engine ships. The bridge stays, because in source mode no facts file has the chains of the definition concepts:
   - The engine source build has no `libraries/` folder next to `umpire-engine.dll`. Only the pack of `Umpire.Engine` makes the library facts (`$(ArtifactsPath)/engine-bundle/libraries/`).
   - `src/engine/State/Snapshots/` has only the facts of the engine projects (`Umpire.Engine`, `Engine.Definition`, `umpire-engine`, `Umpire.Engine.Analyzer`, `Umpire.Engine.Versions`). No State folder has the facts of `Umpire.Architecture`, `Umpire.Kernels.Definition` or `Umpire.Vsa`.
   - The outside entries of `Engine.Definition` have only the chain of its own types (`VsaArchitecture`, `Architecture`, `Concept`, `External`), not the chains of `Feature`, `Slice` or `Module`.
@@ -299,7 +299,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Break:** the parity tests compare some parts of the resolved definition only as text or as a count. These are the count subjects, the counted parts, the groups of the required counts, the match subjects, the taken parts, the group parts of a match, the trait subjects, the part position of a `NameRule` and `IsApp`. A wrong part with the same text or the same count is not found.
 - **Cause:** the oracle compares the old export and `DataResolve` by text where the two use different part objects.
 - **Disabled:** none.
-- **Ignored tests:** none. No test compares `FactsConceptChains` or `CompileChains` with `TypeChains` on a real definition.
+- **Ignored tests:** none. No test compares `MergedChains` or `CompileChains` with `TypeChains` on a real definition.
 - **Fix needs:** a compare by part path for each field above, and one chain test on a fixture definition.
 
 ## F29: group key of a match
@@ -384,7 +384,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
   - `LibraryType` and `LibraryExport.Of(string, FileMark?, IEnumerable<LibraryType>)`: only `LibraryExportTests` used them.
   - `DefinitionSources` (Export): only `FixtureApps`, `DllRun` and two tests used it. The definition sources come from the facts of the definition project (F25).
   - `TypeChains.Resolve`: only tests used it.
-  - `FactsConceptChains`: `MergedChains` replaces it (F38).
+  - `FactsConceptChains`: `MergedChains` replaces it and keeps its order rule and its keys (F38). `MergedChainsTests` replaces `FactsConceptChainsTests`. The two format error cases of `DefinitionData.Read` move to `ArchitectureFileTests`.
   - `SnapshotProblem.IsState` and the unknown state step of `ProjectTrust`: only `SnapshotLoad` made such a problem.
   - `SavedArchitecture` holds only the name, the file and the data. The load resolves the data (F38).
 - **Cause:** the added scope of PR 4: remove each old path that the Architecture makes unused.
@@ -397,8 +397,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** the load resolves the definition data (`DataResolve`), not `SavedArchitecture`. The resolve adds the required counts (`DataCounts.Required`) and expands the rules of a base concept. `AppModel.Inputs.Definition` keeps the data as written, and `AppModel.Definition` is the resolved form. `AppModel.NoFacts` lists the concepts with no chain.
 - **Cause:** items 3 and 4 of the plan.
-- **Disabled:** the chain of a concept comes from `MergedChains`: the base relations of the merged types (all facts of the load and the other snapshots in `State/`), then the library facts that the engine ships, then the bridge. The bridge stays (F21).
-- **Tests:** `ArchitectureShapeTests.The_definition_keeps_a_required_type_as_written_and_the_load_adds_its_count`, `LibraryChainTests` (F21).
+- **Disabled:** the chain of a concept comes from `MergedChains`: the bridge first, if the job gives one, because it is exact. Else the base relations of the merged types (all facts of the load and the other snapshots in `State/`), then the library facts that the engine ships. `MergedChains` finds a merged type by full name and assembly first, then by full name only, so the result does not depend on the order of the facts files. The bridge stays (F21).
+- **Tests:** `ArchitectureShapeTests.The_definition_keeps_a_required_type_as_written_and_the_load_adds_its_count`, `MergedChainsTests`, `LibraryChainTests` (F21).
 - **Ignored tests:** none.
 - **Fix needs:** F21.
 

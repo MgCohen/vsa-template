@@ -140,7 +140,7 @@ Merge rule of the types:
 | A field is empty in one entry and has a value in the other | The merged entry has the value |
 | The base type has two different values | The load throws `InvalidOperationException`, and the check stops with the message. Build the projects again |
 
-The load resolves the definition data. It adds the required counts (`DataCounts.Required`) and expands each rule of a base concept to the parts of its sub concepts. The chain of a concept comes from the base relations of the merged types. If the merged types do not have the concept, the chain comes from the library facts that the engine ships, then from the bridge (`StateFiles.Bridge`, see F21 in [t3-findings.md](t3-findings.md)). A concept with no chain matches only itself and gives `UMP030802`.
+The load resolves the definition data. It adds the required counts (`DataCounts.Required`) and expands each rule of a base concept to the parts of its sub concepts. The chain of a concept comes first from the bridge (`StateFiles.Bridge`, see F21 in [t3-findings.md](t3-findings.md)), if the job gives one, because it is exact. Else it comes from the base relations of the merged types, then from the library facts that the engine ships. The merged types are found by full name and assembly first, then by full name only. A concept with no chain matches only itself and gives `UMP030802`.
 
 A type gets its part from its file. A partial type is one type with one binding. If the files of a partial type are in two instances, `LocationCheck` gives `UMP020207`. A type with no part of its own in a shared folder gets the part of the type that uses it. The findings are in the report of the check run, not in the app model.
 
@@ -173,7 +173,7 @@ A saved project is current if no source file of the project is newer than its fa
 |---|---|
 | Snapshot | The write time of the facts file |
 | Library | The hash and the time of its DLL or of its library file |
-| Architecture file | The source files of the definition project: the facts file with all its files in `<block>/Definition/`. A file that is newer than that facts file is not current. With no definition project: the architecture file |
+| Architecture file | The source files of the definition project: the facts file with all its files in `<block>/Definition/`. A file that is newer than that facts file is not current. The architecture file is not current if that facts file is newer. With no definition project: the architecture file |
 | Check config | The input files (`.umpireconfig`, the project and config files). The check makes these marks at each run, so they are always current |
 
 A changed definition file is not current (`UMP030803`). Thus the compile of a changed definition has no architecture error and does not stop the job that writes the files. A count in the analyzer is a warning if the block has many projects, because a file that is not compiled is in no snapshot.

@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using System.Text.RegularExpressions;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Vsa.Definition;
@@ -53,6 +54,17 @@ public sealed class ArchitectureFileTests {
         var text = ArchitectureFile.Of(new EveryFormArchitecture()).Write();
 
         Assert.That(text, Does.Not.Contain("\"kernel\""));
+    }
+
+    [TestCase("\"concept\":1", "\"concept\":99", "type index 99")]
+    [TestCase("\"path\":\"Ui\"", "\"path\":\"Missing:Ui\"", "parent path Missing")]
+    public void A_bad_architecture_file_gives_a_format_error(string from, string to, string text) {
+        var file = SampleData.Of(Samples.Layers).Write();
+        Assert.That(file, Does.Contain(from));
+
+        var error = Assert.Throws<FormatException>(() => DefinitionData.Read(new Regex(Regex.Escape(from)).Replace(file, to, 1)));
+
+        Assert.That(error!.Message, Does.Contain(text));
     }
 
     sealed class TempRoot : IDisposable {
