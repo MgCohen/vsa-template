@@ -20,7 +20,7 @@ public sealed class LibraryChainTests {
     public void A_module_count_of_a_feature_is_checked_with_the_library_facts_in_State() {
         using var state = Block(new VsaDefinition(), "App/Features/Notes/Domain/Note.cs");
         foreach (var library in libraries.Value) {
-            state.Save(library with { Block = "libraries/" + library.Project });
+            state.Save(library);
         }
 
         Assert.That(ModuleCounts(state, new VsaDefinition(), []), Has.Some.Contains("Notes"));

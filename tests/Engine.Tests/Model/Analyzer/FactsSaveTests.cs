@@ -24,7 +24,7 @@ public sealed class FactsSaveTests {
     }
 
     [Test]
-    public void The_msbuild_extras_give_the_project_file_and_the_suffix() {
+    public void The_msbuild_extras_give_the_suffix_and_the_target() {
         using var build = Wrong();
         build.Config("[umpire]\narchitecture = \"Sample.SampleDefinition\"\n");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -35,7 +35,7 @@ public sealed class FactsSaveTests {
 
         var saved = Saved(build, "Data.net8.0.facts.json");
         Assert.Multiple(() => {
-            Assert.That(saved.ProjectFile, Is.EqualTo("Data/Data.csproj"));
+            Assert.That(saved.ProjectFile, Is.Null);
             Assert.That(saved.Target, Is.EqualTo("net8.0"));
         });
     }
@@ -63,9 +63,9 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        FactsFile.Save(file, ProjectFacts.Of("Data", [new FileFacts("Other/Data.cs", false, [])]));
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
-        File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
+        File.WriteAllText(Path.Combine(build.Block, "Other", "Data.cs"), "");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
@@ -73,7 +73,7 @@ public sealed class FactsSaveTests {
         Assert.Multiple(() => {
             var same = diagnostics.Single(d => d.Id == DataCodes.SameAssembly);
             Assert.That(same.Severity, Is.EqualTo(DiagnosticSeverity.Error));
-            Assert.That(FactsText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Other/Data.csproj"));
+            Assert.That(Saved(build, "Data.facts.json").Files.Select(f => f.Path), Is.EqualTo(new[] { "Other/Data.cs" }));
         });
     }
 
@@ -82,14 +82,14 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Moved/Data.csproj" });
+        FactsFile.Save(file, ProjectFacts.Of("Data", [new FileFacts("Moved/Data.cs", false, [])]));
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
 
         Assert.Multiple(() => {
             Assert.That(diagnostics.Any(d => d.Id == DataCodes.SameAssembly), Is.False);
-            Assert.That(FactsText.Read(File.ReadAllText(file)).ProjectFile, Is.EqualTo("Data/Data.csproj"));
+            Assert.That(Saved(build, "Data.facts.json").Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs" }));
         });
     }
 

@@ -203,7 +203,6 @@ The examples show one value on each line. The writer puts a tag object and each 
 ```json
 {
   "version": 6,
-  "projectFile": "Definition/Engine.Definition.csproj",
   "types": [
     {
       "local": true,
@@ -247,7 +246,6 @@ The examples show one value on each line. The writer puts a tag object and each 
 | Field | Contains |
 |---|---|
 | `version` | 6 |
-| `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
 | `notCompiled` | Source files of the project folder that the compile does not read |
 | `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs` |
 | `types` | `FactsEntry` rows, sorted by name, then by assembly |
@@ -258,13 +256,12 @@ Each path in a facts file is relative to the job root: the folder of the root `.
 |---|---|
 | Project | The file name, `<Project>.facts.json` or `<Project>.<tfm>.facts.json` |
 | Target | The `<tfm>` suffix of the file name, if it has one |
-| Project folder | The folder of `projectFile`, else the folder of the first written path |
+| Project folder | The common folder of the written paths. A path outside the job root or in a shared build folder (a name that ends with `~`) does not count |
 | Block | The nearest folder with a `.umpireconfig`, from the project folder up to the job root |
 
-The agreed shape has only `version` and `types`. `projectFile` and `notCompiled` stay for these reasons:
+The agreed shape has only `version` and `types`. `notCompiled` stays: a reader that lists the files of the project folder cannot tell a file that the compile excluded from a file that is new after the compile. The check of old facts needs the list. A list of the compiled files has the same problem.
 
-- `projectFile`: the clean step deletes a facts file whose project file does not exist, and the analyzer finds two projects with one assembly name.
-- `notCompiled`: a reader that lists the files of the project folder cannot tell a file that the compile excluded from a file that is new after the compile. The check of old facts needs the list.
+The clean step of the check deletes a facts file whose project folder does not exist, and a facts file whose path a newer facts file of another project has (an assembly that got a new name). The analyzer does not save the facts of a project if a facts file with the same assembly name has no path of this compile and one of its source files still exists.
 
 | Entry field | Contains |
 |---|---|

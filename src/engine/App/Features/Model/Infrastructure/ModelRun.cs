@@ -122,12 +122,13 @@ public sealed class ModelRun {
     }
 
     IReadOnlyList<Finding> SaveTo(FactsTarget place, ProjectFacts full) {
-        if (place.OtherProjectFile() is { } other) {
+        var saved = place.RootFolder.Length == 0 ? full : FactsFile.RelativeTo(full, place.RootFolder);
+        if (place.OtherProject(saved) is { } other) {
             return [new Finding(DataCodes.SameAssembly, Severity.Error,
-                $"The facts of {project.Name} are not saved: the project {other} has the same assembly name, and its facts file is "
-                + $"in {place.File}. Give {place.ProjectFile} another assembly name, or remove the facts file of the old project.")];
+                $"The facts of {project.Name} are not saved: the project in {other} has the same assembly name, and its facts file is "
+                + $"in {place.File}. Give {place.ProjectFile ?? project.Name} another assembly name, or remove the facts file of the old project.")];
         }
-        FactsFile.Save(place.File, full with { ProjectFile = place.ProjectFile }, place.RootFolder);
+        FactsFile.Save(place.File, saved);
         return [];
     }
 

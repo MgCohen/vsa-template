@@ -32,7 +32,6 @@ sealed class FactsReader {
                 .OrderBy(a => a, StringComparer.Ordinal).Select(a => new ProjectReference(a))],
             Unplaced = [.. local.Where(t => t.Paths.Count == 0).Select(t => new UnplacedType(t.Name))],
             NotCompiled = document.NotCompiled ?? [],
-            ProjectFile = document.ProjectFile,
             Target = target,
             Externals = [.. types.Where(t => !t.Local && t.Relations.Count > 0 && !IsFramework(t.Assembly)).Select(t => Facts(t, true))],
         };

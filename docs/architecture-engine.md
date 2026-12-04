@@ -655,7 +655,7 @@ State/
 | Folder | Contains | Only writer |
 |---|---|---|
 | `Definitions/` | The definition data (version 4), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
-| `Facts/` | The facts of a project (version 6), `projectFile`, paths relative to the job root | The analyzer entry, at the end of a compile |
+| `Facts/` | The facts of a project (version 6), paths relative to the job root | The analyzer entry, at the end of a compile |
 | `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
 
 **The State folder.**
@@ -702,10 +702,11 @@ The check (`StateModel.DefinitionNameOf`) finds the architecture of a block in t
 
 | Case | Result |
 |---|---|
-| Two projects have the same assembly name (a facts file with another `projectFile` exists) | `UMP030806`, an error. The analyzer does not write the facts file |
-| The `projectFile` of a facts file does not exist | The check ignores the facts file. The clean step deletes it |
+| Two projects have the same assembly name (the facts file has no path of this compile, and one of its source files exists) | `UMP030806`, an error. The analyzer does not write the facts file |
+| The project folder of a facts file does not exist | The clean step deletes the facts file |
+| A newer facts file of another project has a path of the facts file (a new assembly name) | The clean step deletes the older facts file |
 
-The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. A facts file with no `projectFile` (Unity) is not deleted.
+The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. The project folder is the common folder of the written paths.
 
 **State in git.**
 

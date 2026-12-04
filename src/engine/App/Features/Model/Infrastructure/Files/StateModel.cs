@@ -55,7 +55,7 @@ public static class StateModel {
 
     static bool IsInnerDefinition(SavedFacts saved, string block, IReadOnlyList<string> ignoredFolders) {
         var folder = BlockPath.Full(saved.ProjectFacts.Folder ?? saved.Loaded.Root);
-        return DefinitionType.IsFolderName(Path.GetFileName(folder)) && BlockPath.IsUnder(block, Path.GetDirectoryName(folder)!)
+        return DefinitionType.BlockFolder(Path.Combine(folder, DefinitionType.FolderName)) is { } owner && BlockPath.IsUnder(block, owner)
             && !DefinitionFolder.IsSkippedSource(block, folder, ignoredFolders);
     }
 

@@ -4,12 +4,12 @@ using System.Text.RegularExpressions;
 using Umpire.Config;
 
 // The facts files of one block in State/Facts/: the analyzer wrote them, so they name the projects of the block. A block
-// with facts files needs no .csproj (Unity writes only IDE project files). This reads only the field "projectFile" and the first
-// path, not the whole facts. The paths are relative to the folder of the root config.
+// with facts files needs no .csproj (Unity writes only IDE project files). This reads only the paths, not the whole facts. The paths
+// are relative to the folder of the root config, and their common folder is the project folder.
 public sealed class StateFacts {
     const string DefinitionFolder = "Definition";
-    static readonly Regex ProjectFileField = new(@"""projectFile""\s*:\s*""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
-    static readonly Regex FirstPath = new(@"""paths""\s*:\s*\[\s*""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
+    static readonly Regex PathsField = new(@"""paths""\s*:\s*\[(?<list>[^\]]*)\]", RegexOptions.Compiled);
+    static readonly Regex Text = new(@"""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
 
     readonly IReadOnlyList<SavedRoot> saved;
 
@@ -52,17 +52,15 @@ public sealed class StateFacts {
         }
     }
 
-    static string FolderOf(string root, string text) =>
-        (Value(ProjectFileField, text) ?? Value(FirstPath, text)) is { Length: > 0 } path
-            ? Full(Path.GetDirectoryName(Path.Combine(root, path)) ?? root)
-            : Full(root);
+    static string FolderOf(string root, string text) => Full(Path.Combine(root, FactsPaths.FolderOf(PathsIn(text))));
+
+    static IEnumerable<string> PathsIn(string text) => PathsField.Matches(text).Cast<Match>()
+        .SelectMany(list => Text.Matches(list.Groups["list"].Value).Cast<Match>())
+        .Select(path => Regex.Unescape(path.Groups["value"].Value));
 
     static DateTime LastSourceChange(string folder) => !Directory.Exists(folder) ? DateTime.MinValue
         : Directory.EnumerateFiles(folder, "*.cs", SearchOption.AllDirectories).Select(File.GetLastWriteTimeUtc)
             .DefaultIfEmpty(DateTime.MinValue).Max();
-
-    static string? Value(Regex field, string text) =>
-        field.Match(text) is { Success: true } match ? Regex.Unescape(match.Groups["value"].Value) : null;
 
     static string Full(string path) =>
         Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
