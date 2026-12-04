@@ -2,7 +2,7 @@ namespace CheckModel.Tests;
 
 using Data = Umpire.CheckModel;
 
-sealed class FactParity(Data.AppModel dll, Data.AppModel app) {
+sealed class FactParity(Data.Architecture dll, Data.Architecture app) {
     const string Program = "Program";
     const string Deconstruct = "Deconstruct(";
 
@@ -17,7 +17,7 @@ sealed class FactParity(Data.AppModel dll, Data.AppModel app) {
         "ShellApp.Host.Launcher`1+LauncherApp -> Umpire.Kernels.Kernel",
         "Umpire.Architecture.PlaceLimit -> Umpire.Architecture.Access",
         "Umpire.Architecture.PlaceLimit -> Umpire.Architecture.Boundary",
-        "Umpire.CheckModel.AppModel -> Umpire.CheckModel.AppReference",
+        "Umpire.CheckModel.Architecture -> Umpire.CheckModel.AppReference",
         "Umpire.CheckModel.Export.DefinitionExport -> Umpire.Architecture.FilterKind",
         "VsaApp.Host.FixedHost -> Umpire.Kernels.Module",
     ];

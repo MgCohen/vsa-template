@@ -30,7 +30,7 @@ sealed class StateBlock : IDisposable {
 
     public bool Save(Snapshot snapshot) => FactsFile.Save(SnapshotFile(snapshot.Project), snapshot with { Block = snapshot.Block ?? "." });
 
-    public AppModel Load(string architecture, StateInput? input = null) =>
+    public Architecture Load(string architecture, StateInput? input = null) =>
         StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = architecture });
 
     public Report Check(string architecture, StateInput? input = null) =>

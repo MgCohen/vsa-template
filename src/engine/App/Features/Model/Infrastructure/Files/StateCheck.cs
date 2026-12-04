@@ -36,6 +36,6 @@ public static class StateCheck {
         }
         return report;
     }
-    static void Run(AppModel app, IFactSource<BlockFolderQuery, BlockFolders> folders, Report report) =>
+    static void Run(Architecture app, IFactSource<BlockFolderQuery, BlockFolders> folders, Report report) =>
         ModelCheck.Run(app, folders.Read(new BlockFolderQuery(app.Block, BlockPlaceCheck.Patterns(app))), report);
 }

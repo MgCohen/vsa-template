@@ -19,7 +19,7 @@ using Data = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class DllRun : IDisposable {
-    readonly Lazy<Data.AppModel> model;
+    readonly Lazy<Data.Architecture> model;
 
     DllRun(
         Definition definition, BlockTree blocks, IReadOnlyList<BinDll> app, IReadOnlyList<BinDll> dlls,
@@ -55,7 +55,7 @@ sealed class DllRun : IDisposable {
     public UmpireConfig Config { get; }
     public IReadOnlyList<Data.Snapshot> Libraries { get; }
     public StateBlock State { get; }
-    public Data.AppModel Model => model.Value;
+    public Data.Architecture Architecture => model.Value;
     public string Block => Blocks.Current.Folder;
 
     public static DllRun Of(

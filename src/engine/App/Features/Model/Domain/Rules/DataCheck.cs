@@ -3,7 +3,7 @@ namespace Umpire.CheckModel;
 public static class DataCheck {
     const string Fix = "Build the project again, for example with dotnet build --no-incremental.";
 
-    public static void Run(AppModel app, Report report) {
+    public static void Run(Architecture app, Report report) {
         foreach (var problem in app.Problems) {
             Add(report, DataCodes.NoSnapshot, Text(problem), null);
         }
@@ -31,7 +31,7 @@ public static class DataCheck {
         + $"{conflict.KeptSource} and {conflict.Other.FullName} in {conflict.OtherSource}. The check uses {conflict.Kept.FullName}. "
         + $"One facts file is old. {Fix}";
 
-    public static string? BlockText(AppModel app) => app.Trust.BlockProblem is { } problem
+    public static string? BlockText(Architecture app) => app.Trust.BlockProblem is { } problem
         ? $"The definition or the block file is old: {problem}. Each finding is a warning. Write the files again."
         : null;
 

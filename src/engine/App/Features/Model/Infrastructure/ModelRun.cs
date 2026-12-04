@@ -46,14 +46,14 @@ public sealed class ModelRun {
     }
 
     public IReadOnlyList<Finding> Check(TypeName name) {
-        if (loaded is not { } run || run.App.Find(name) is not { } type || type.Project != project.Name) {
+        if (loaded is not { } run || run.Architecture.Find(name) is not { } type || type.Project != project.Name) {
             return [];
         }
         var report = new Report();
-        LocationCheck.Run(run.App, [type], report);
-        ContentCheck.Run(run.App, [type], report);
-        ReferenceCheck.Run(run.App, [type], report);
-        return [.. report.Findings.Select(finding => finding with { Severity = SeverityOf(run.App, finding) })];
+        LocationCheck.Run(run.Architecture, [type], report);
+        ContentCheck.Run(run.Architecture, [type], report);
+        ReferenceCheck.Run(run.Architecture, [type], report);
+        return [.. report.Findings.Select(finding => finding with { Severity = SeverityOf(run.Architecture, finding) })];
     }
 
     public IReadOnlyList<Finding> End(bool hasErrors) {
@@ -62,7 +62,7 @@ public sealed class ModelRun {
                 ? [.. Notices, .. Save()]
                 : Notices;
         }
-        var app = run.App;
+        var app = run.Architecture;
         var referenced = project.References;
         var findings = new List<Finding>();
         findings.AddRange(app.Problems.Where(p => p.IsLibrary || referenced.Contains(p.Project)).Select(p => Data(DataCodes.NoSnapshot, DataCheck.Text(p))));
@@ -205,17 +205,17 @@ public sealed class ModelRun {
 
     static Finding Data(string code, string text) => new(code, Severity.Warning, text);
 
-    static Severity SeverityOf(AppModel app, Finding finding) =>
+    static Severity SeverityOf(Architecture app, Finding finding) =>
         finding is { Code: RuleCodes.Count, Severity: Severity.Error } && app.HasOthers
             ? Severity.Warning
             : finding.Severity;
 
-    sealed class Loaded(string block, IModelFacts facts, AppModel app, IReadOnlyList<string>? notCompiled) {
+    sealed class Loaded(string block, IModelFacts facts, Architecture app, IReadOnlyList<string>? notCompiled) {
         public string Block { get; } = block;
 
         public IModelFacts Facts { get; } = facts;
 
-        public AppModel App { get; } = app;
+        public Architecture Architecture { get; } = app;
 
         public IReadOnlyList<string>? NotCompiled { get; } = notCompiled;
     }

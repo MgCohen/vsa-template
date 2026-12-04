@@ -2,7 +2,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
-public sealed class AppModelTests {
+public sealed class ArchitectureTests {
     [Test]
     public void A_type_gets_its_part_from_its_folder() {
         using var temp = new TempState();

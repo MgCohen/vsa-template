@@ -96,7 +96,7 @@ public sealed class VsaAppTests {
     [TestCase("TitleCheck", "Handlers.Requests")]
     [TestCase("ShortTitleCheck", "Handlers.Requests")]
     public void A_type_in_a_slice_binds_to_its_part(string type, string part) {
-        var placement = VsaMap.Value.Model.PlacementOf(VsaMap.Value.Named(type))!;
+        var placement = VsaMap.Value.Architecture.PlacementOf(VsaMap.Value.Named(type))!;
 
         Assert.That(placement.Part.Name, Is.EqualTo(part));
     }

@@ -18,7 +18,7 @@ public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition
     [Test]
     public void The_base_binds_each_type_of_the_VSA_fixture_to_the_part_of_the_engine() {
         var placed = Check.Value.Types.Where(t => t.Project == "VsaApp" && !t.IsUnmapped)
-            .Select(t => new Placed(t, Check.Value.Model.PlacementOf(t)!)).ToList();
+            .Select(t => new Placed(t, Check.Value.Architecture.PlacementOf(t)!)).ToList();
 
         var differences = placed
             .Select(p => new Difference(p.Type.Name.FullName, p.Placement.Part.Name, BasePart(p.Type)))

@@ -44,7 +44,7 @@ sealed partial class ModelRun : IDisposable {
 
     public Data.StateInput Input { get; }
 
-    public Data.AppModel Model => State.Load(engine.DefinitionName, Input);
+    public Data.Architecture Architecture => State.Load(engine.DefinitionName, Input);
 
     public Data.Report Check() => State.Check(engine.DefinitionName, Input);
 

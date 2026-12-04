@@ -3,20 +3,20 @@ namespace Umpire.CheckModel;
 using BlockFolders = Umpire.Architecture.BlockFolders;
 
 public static class BlockPlaceCheck {
-    public static IReadOnlyList<string> Patterns(AppModel app) =>
+    public static IReadOnlyList<string> Patterns(Architecture app) =>
         [.. app.Parts.Where(p => !p.IsExternal && p.IsBlockPlace).Select(p => p.Path).Concat(Inner(app)).Distinct(StringComparer.Ordinal)];
 
-    public static void Run(AppModel app, BlockFolders folders, Report report) {
+    public static void Run(Architecture app, BlockFolders folders, Report report) {
         var inner = Inner(app);
         var parts = app.Parts.Where(p => !p.IsExternal && (p.HasFolder || p.IsGroup)).ToList();
         Covered(app, parts, inner, folders, report);
         Empty(app, parts, inner, folders, report);
     }
 
-    static IReadOnlyList<string> Inner(AppModel app) => [.. app.InnerBlocks.Where(folder => BlockPath.IsUnder(app.Block, folder))
+    static IReadOnlyList<string> Inner(Architecture app) => [.. app.InnerBlocks.Where(folder => BlockPath.IsUnder(app.Block, folder))
         .Select(folder => BlockPath.Of(app.Block, folder))];
 
-    static void Covered(AppModel app, IReadOnlyList<Part> parts, IReadOnlyList<string> inner, BlockFolders folders, Report report) {
+    static void Covered(Architecture app, IReadOnlyList<Part> parts, IReadOnlyList<string> inner, BlockFolders folders, Report report) {
         foreach (var folder in inner.Where(f => !inner.Any(o => f.StartsWith(o + "/", StringComparison.OrdinalIgnoreCase)))) {
             var segments = folder.Split('/');
             if (CoveringPart(parts, segments) is { } part) {
@@ -30,7 +30,7 @@ public static class BlockPlaceCheck {
         }
     }
 
-    static void Empty(AppModel app, IReadOnlyList<Part> parts, IReadOnlyList<string> inner, BlockFolders folders, Report report) {
+    static void Empty(Architecture app, IReadOnlyList<Part> parts, IReadOnlyList<string> inner, BlockFolders folders, Report report) {
         foreach (var place in parts.Where(p => p.IsBlockPlace)) {
             var hasDllForm = !place.IsGroup && place.IsBlock && place.Children.Count > 0;
             var found = folders.Folders.Where(f => f.Pattern == place.Path && !inner.Contains(f.Folder, StringComparer.OrdinalIgnoreCase));

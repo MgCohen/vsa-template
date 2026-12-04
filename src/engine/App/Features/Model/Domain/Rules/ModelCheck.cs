@@ -3,7 +3,7 @@ namespace Umpire.CheckModel;
 using BlockFolders = Umpire.Architecture.BlockFolders;
 
 public static class ModelCheck {
-    public static void Run(AppModel app, BlockFolders folders, Report report) {
+    public static void Run(Architecture app, BlockFolders folders, Report report) {
         report.Describe("definition", app.Definition.Name);
         report.Describe("projects", string.Join(", ", app.Snapshots.Select(s => s.Snapshot.Project)));
         report.Describe("types", app.Types.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));

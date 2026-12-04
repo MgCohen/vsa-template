@@ -1,7 +1,7 @@
 namespace Umpire.CheckModel;
 
 static class MatchCheck {
-    public static void Run(AppModel app, AppType type, Placement subject, Report report) {
+    public static void Run(Architecture app, AppType type, Placement subject, Report report) {
         if (subject.FollowsUser || type.Content.IsAbstract || type.Content.IsStatic) {
             return;
         }
@@ -14,7 +14,7 @@ static class MatchCheck {
         }
     }
 
-    static void Check(AppModel app, MatchRule rule, AppType type, Placement subject, Report report) {
+    static void Check(Architecture app, MatchRule rule, AppType type, Placement subject, Report report) {
         var isSure = app.Trust.IsSure(type) && app.Trust.AreSure(type.Content.BaseArguments);
         var taken = type.Content.BaseArguments.Select(app.TargetOf).OfType<Target>()
             .Where(t => !t.Placement.IsExternal && rule.TakenParts.Contains(t.Placement.Part.Position)).Distinct().ToList();
@@ -37,7 +37,7 @@ static class MatchCheck {
         }
     }
 
-    static void CheckTakers(AppModel app, MatchRule rule, AppType type, Placement subject, Report report) {
+    static void CheckTakers(Architecture app, MatchRule rule, AppType type, Placement subject, Report report) {
         var takers = app.Types
             .Where(t => t.Content.BaseArguments.Any(a => a.FullName == type.Name.FullName))
             .Where(t => app.PlacementOf(t) is { IsExternal: false } placement && rule.TakenParts.Contains(placement.Part.Position))

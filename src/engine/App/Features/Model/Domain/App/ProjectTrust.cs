@@ -1,14 +1,14 @@
 namespace Umpire.CheckModel;
 
 sealed class ProjectTrust {
-    readonly AppModel app;
+    readonly Architecture app;
     readonly SnapshotSet snapshots;
     readonly HashSet<string> missing;
     readonly HashSet<string> known;
     readonly HashSet<TypeName> unplaced;
     readonly Lazy<HashSet<string>> old;
 
-    public ProjectTrust(AppModel app, SnapshotSet snapshots) {
+    public ProjectTrust(Architecture app, SnapshotSet snapshots) {
         this.app = app;
         this.snapshots = snapshots;
         missing = Names(snapshots.Problems.Select(p => p.Project));

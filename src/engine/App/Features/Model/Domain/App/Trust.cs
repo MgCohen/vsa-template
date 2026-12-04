@@ -3,7 +3,7 @@ namespace Umpire.CheckModel;
 using System.Collections.Concurrent;
 
 public sealed class Trust {
-    readonly AppModel app;
+    readonly Architecture app;
     readonly HelperPlaces helpers;
     readonly ProjectTrust projects;
     readonly bool hasMissingProject;
@@ -11,7 +11,7 @@ public sealed class Trust {
     readonly Lazy<bool> isAllSure;
     readonly ConcurrentDictionary<AppType, bool> sure = new();
 
-    internal Trust(AppModel app, SnapshotSet snapshots, HelperPlaces helpers) {
+    internal Trust(Architecture app, SnapshotSet snapshots, HelperPlaces helpers) {
         this.app = app;
         this.helpers = helpers;
         projects = new ProjectTrust(app, snapshots);

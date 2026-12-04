@@ -10,7 +10,7 @@ sealed class TempState : IDisposable {
 
     public string Block => State.Block;
 
-    public AppModel Load(Definition definition, params FileFacts[] files) {
+    public Architecture Load(Definition definition, params FileFacts[] files) {
         Save(definition, files);
         return Load();
     }
@@ -20,7 +20,7 @@ sealed class TempState : IDisposable {
         State.Save(Snapshot.Of("Sample", files));
     }
 
-    public AppModel Load(StateInput? input = null) => State.Load(Definition, (input ?? new StateInput(Block)) with { Mode = input?.Mode ?? CheckMode.Error });
+    public Architecture Load(StateInput? input = null) => State.Load(Definition, (input ?? new StateInput(Block)) with { Mode = input?.Mode ?? CheckMode.Error });
 
     public void Dispose() => State.Dispose();
 }

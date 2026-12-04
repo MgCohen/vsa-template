@@ -1,7 +1,7 @@
 namespace Umpire.CheckModel;
 
 public static class ContentCheck {
-    public static void Run(AppModel app, IReadOnlyList<AppType> types, Report report) {
+    public static void Run(Architecture app, IReadOnlyList<AppType> types, Report report) {
         foreach (var type in types) {
             if (app.PlacementOf(type) is not { FollowsUser: false } placement || !Rules.IsChecked(placement)) {
                 continue;
@@ -13,7 +13,7 @@ public static class ContentCheck {
         }
     }
 
-    static void Name(AppModel app, AppType type, Placement placement, Report report) {
+    static void Name(Architecture app, AppType type, Placement placement, Report report) {
         if (placement.Part.NameRule is not { } rule) {
             return;
         }
@@ -25,7 +25,7 @@ public static class ContentCheck {
         }
     }
 
-    static void Traits(AppModel app, AppType type, Placement placement, Report report) {
+    static void Traits(Architecture app, AppType type, Placement placement, Report report) {
         foreach (var rule in app.Definition.Traits.Where(r => r.Parts.Contains(placement.Part.Position)
             && (!type.IsNested || r.Condition.ReadsNestedTypes))) {
             var fit = new TraitFit(type.Content);

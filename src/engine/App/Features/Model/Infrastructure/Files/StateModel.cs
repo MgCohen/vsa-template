@@ -48,7 +48,7 @@ public static class StateModel {
         return projects is null ? [.. own] : [.. own.Where(s => projects.Contains(s.Snapshot.Project, StringComparer.OrdinalIgnoreCase))];
     }
 
-    public static AppModel Load(StateFiles state, StateInput input) {
+    public static Architecture Load(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
         var own = OwnOf(state, block, input.Projects);
         var name = (input.Selected is { } selected && state.Definition(selected) is not null ? selected : null)
@@ -90,7 +90,7 @@ public static class StateModel {
                 .Select(l => l.Snapshot.Project)],
             IgnoresUnknown = input.IgnoresUnknown,
         };
-        return new AppModel(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
+        return new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
     }
 
     public static CheckConfig Config(StateInput input, string block, StateFiles state) {

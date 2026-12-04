@@ -3,7 +3,7 @@ namespace Umpire.CheckModel;
 public static class ReferenceCheck {
     const string RootType = "System.Object";
 
-    public static void Run(AppModel app, IReadOnlyList<AppType> types, Report report) {
+    public static void Run(Architecture app, IReadOnlyList<AppType> types, Report report) {
         foreach (var type in types) {
             if (app.PlacementOf(type) is { } placement && Rules.IsChecked(placement)) {
                 DeniedUses(app, type, placement, report);
@@ -17,7 +17,7 @@ public static class ReferenceCheck {
         CountCheck.Run(app, types, report);
     }
 
-    static void DeniedUses(AppModel app, AppType type, Placement from, Report report) {
+    static void DeniedUses(Architecture app, AppType type, Placement from, Report report) {
         foreach (var use in Uses(type)) {
             if (Other(app, from, use.Key) is not { } to) {
                 continue;
@@ -38,7 +38,7 @@ public static class ReferenceCheck {
         }
     }
 
-    static void WideExposures(AppModel app, AppType type, Placement from, Report report) {
+    static void WideExposures(Architecture app, AppType type, Placement from, Report report) {
         foreach (var exposure in Exposure.Of(app, type)) {
             if (Other(app, from, exposure.Target) is not { } to) {
                 continue;
@@ -55,7 +55,7 @@ public static class ReferenceCheck {
         }
     }
 
-    static void TypePlaces(AppModel app, AppType type, Placement at, Report report) {
+    static void TypePlaces(Architecture app, AppType type, Placement at, Report report) {
         foreach (var kept in app.Definition.Places.GroupBy(rule => rule.Type)) {
             var rule = kept.First();
             if (kept.Any(r => r.Parts.Contains(at.Part.Position)) || type.Name.FullName == kept.Key.FullName || !Uses(type, rule)) {
@@ -96,6 +96,6 @@ public static class ReferenceCheck {
         type.Content.Attributes.Any(a => a.Bases.Any(b => b.FullName == rule.Type.FullName))
         || !rule.IsAttribute && (type.Is(rule.Type) || type.Mentions(rule.Type.FullName));
 
-    static Target? Other(AppModel app, Placement from, TypeName target) =>
+    static Target? Other(Architecture app, Placement from, TypeName target) =>
         app.TargetOf(target) is { } to && !to.Placement.IsSameInstance(from) ? to : null;
 }

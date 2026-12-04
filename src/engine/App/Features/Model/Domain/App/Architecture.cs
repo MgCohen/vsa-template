@@ -2,7 +2,7 @@ namespace Umpire.CheckModel;
 
 using System.Collections.Concurrent;
 
-public sealed class AppModel {
+public sealed class Architecture {
     readonly ConcurrentDictionary<object, Lazy<object>> once = new();
     readonly Dictionary<string, AppType> byName = new(StringComparer.Ordinal);
     readonly Dictionary<TypeName, AppType> byType = [];
@@ -12,7 +12,7 @@ public sealed class AppModel {
     readonly HashSet<string> pathless;
     readonly bool ignoresUnknown;
 
-    internal AppModel(
+    internal Architecture(
         Inputs inputs, MergedFacts merged, DataResolution resolution, string block, SnapshotSet snapshots,
         CurrentProject? current, IFileState files) {
         Inputs = inputs;
