@@ -23,7 +23,10 @@ sealed class ReadSourcesHandler(RunOptions options) : CommandHandler<ReadSources
             found[project.Key] = new ProjectSources(
                 [.. files.Select(f => f.Path).Distinct(StringComparer.OrdinalIgnoreCase)],
                 [.. files.SelectMany(f => f.Facts.Types.Select(t => new TypeSource(t.Name.FullName, new Source(f.Path, Math.Max(t.Location.Line, 1)))))
-                    .GroupBy(t => t.FullName, StringComparer.Ordinal).Select(g => g.First())]);
+                    .GroupBy(t => t.FullName, StringComparer.Ordinal).Select(g => g.First())]) {
+                ProjectFile = project.OrderByDescending(s => s.ProjectFacts.Written)
+                    .Select(s => s.ProjectFacts.ProjectFile).FirstOrDefault(f => f is { Length: > 0 }) is { } file ? state.FullPath(file) : null,
+            };
         }
         return found;
     }
