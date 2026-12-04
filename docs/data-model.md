@@ -204,6 +204,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 ```json
 {
   "version": 7,
+  "projectFile": "Definition/Engine.Definition.csproj",
   "types": [
     {
       "local": true,
