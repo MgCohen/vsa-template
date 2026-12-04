@@ -123,7 +123,7 @@ public sealed class ModelRun {
 
     void SaveLibrary(ProjectFacts full) {
         if (project.Model.Library is { Length: > 0 } library) {
-            FactsFile.Save(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
+            FactsFile.SaveLibrary(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
         }
     }
 
@@ -164,6 +164,9 @@ public sealed class ModelRun {
     // no definition file yet (the first build) is not checked: the compile only saves the facts.
     static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, FactsTarget target, List<Finding> notices) {
         var block = target.BlockFolder;
+        if (!project.Model.ChecksTypes) {
+            return null;
+        }
         if (target.ProjectFile is { } file
             && !string.Equals(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), BlockPath.Full(block), StringComparison.OrdinalIgnoreCase)) {
             return null;
