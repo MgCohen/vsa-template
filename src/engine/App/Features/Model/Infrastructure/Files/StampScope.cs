@@ -62,10 +62,19 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
     IReadOnlyList<StampInput> Configs() {
         var files = new[] { RootConfig.Find(Block)?.Config.FilePath, UmpireConfig.Find(Block).FilePath }
             .Concat(JobConfigs)
+            .Concat(InnerConfigs())
             .OfType<string>()
             .Select(System.IO.Path.GetFullPath)
             .Distinct(StringComparer.OrdinalIgnoreCase);
         return [.. files.Select(file => new StampInput(RelativePath.Of(Root, file).Replace('\\', '/'), HashOf(Text(file))))];
+    }
+
+    IReadOnlyList<string> InnerConfigs() {
+        try {
+            return Directory.Exists(Block) ? [.. SourceFiles.ConfigFiles(Block)] : [];
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+            return [Guid.NewGuid().ToString()];
+        }
     }
 
     static IEnumerable<string> Files(string folder, string extension) => Directory.Exists(folder)

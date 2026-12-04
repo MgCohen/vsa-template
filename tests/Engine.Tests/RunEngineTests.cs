@@ -170,7 +170,6 @@ public sealed class RunEngineTests {
         using var notes = FixtureLock.Take("Notes");
         var store = Path.Combine(Notes, "App", "Features", "Notebook", "Infrastructure", "Store");
         Directory.CreateDirectory(store);
-        DeleteBlockStamps(Notes);
         try {
             File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
 
@@ -190,7 +189,6 @@ public sealed class RunEngineTests {
         var config = Path.Combine(Notes, ".umpireconfig");
         var original = File.ReadAllText(config);
         Directory.CreateDirectory(store);
-        DeleteBlockStamps(Notes);
         try {
             File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
             File.WriteAllText(config, original + "umpire.UMP020401.severity = \"none\"\n");

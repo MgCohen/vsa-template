@@ -121,6 +121,24 @@ public sealed class ChangesTests {
     }
 
     [Test]
+    public void A_new_umpireconfig_file_of_an_inner_block_changes_the_inputs() {
+        var root = TempFolder.Create();
+        try {
+            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
+            var inner = Directory.CreateDirectory(Path.Combine(root, "App", "Store")).FullName;
+            var before = Scope(root, root).Read(null).Configs;
+
+            File.WriteAllText(Path.Combine(inner, ".umpireconfig"), "umpire.architecture = \"A, B\"\n");
+            var after = Scope(root, root).Read(null).Configs;
+
+            Assert.That(after, Is.Not.EqualTo(before));
+            Assert.That(after.Select(c => c.Name), Is.EquivalentTo(new[] { ".umpireconfig", "App/Store/.umpireconfig" }));
+        } finally {
+            TempFolder.Delete(root);
+        }
+    }
+
+    [Test]
     public void A_change_in_a_definition_dll_a_definition_folder_or_the_umpire_version_changes_the_inputs() {
         var root = TempFolder.Create();
         try {
