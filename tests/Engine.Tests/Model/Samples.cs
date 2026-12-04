@@ -25,7 +25,7 @@ static class Samples {
     public static RuleEntry Entry(TypeName concept) => new(concept, []);
 
     public static PartDefinition Part(TypeName concept, string folder, params PartDefinition[] children) =>
-        new(concept, folder, false, false, false, false, false, Deny, [], children, folder);
+        new(concept, false, false, false, false, false, Deny, [], children, folder);
 
     public static TypeFacts Type(string name, params ReferenceFact[] references) => new(
         Name(name), new TypeLocation("Sample", 3, 14),

@@ -79,7 +79,7 @@ public sealed class ReferenceTrustTests {
         using var build = new SampleBuild();
         build.Save(Samples.Layers with {
             Counts = [new CountRule(
-                [Samples.Entry(Samples.Data)], [1], false, true, false, false, new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
+                [Samples.Entry(Samples.Data)], [1], false, true, false, new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
         });
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store;\n");
         build.Write("Data/Excluded.cs", "class Excluded;");

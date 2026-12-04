@@ -84,7 +84,7 @@ The concept records are in `Definition/`, next to the architecture:
 
 ```csharp
 public record EcsFeature : Module {
-    public override string GroupFolder => "EcsFeatures";
+    public override string Folder => "EcsFeatures";
 }
 public record Components : Layer;
 public record Systems : Layer;

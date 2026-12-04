@@ -31,7 +31,7 @@ The model has three levels:
 
 | Level | Members | Role |
 |---|---|---|
-| `Concept` | `Folder`, `GroupFolder`, `OwnedBy`, `Configure(PartOptions defaults)`, `OfTypes`, `NameStartsWith`, `NameEndsWith` | A name for a part, with data only. No body |
+| `Concept` | `Folder` (for a group concept: the folder of its instances), `OwnedBy`, `Configure(PartOptions defaults)`, `OfTypes`, `NameStartsWith`, `NameEndsWith` | A name for a part, with data only. No body |
 | `Block : Concept` | Adds `Define(Part part)` and `Rules(RuleBook rules)` | A concept with a body: its child parts and its rules |
 | `Architecture` | `Configure(ArchitectureConfig config)`, `Define(Part root, Part kernel)`, `Rules` | The root of one check. It is not a concept |
 
@@ -39,7 +39,7 @@ The block kinds of `blocks.md` are records. `Umpire.Architecture.Blocks` has `Bl
 
 ```csharp
 public record Feature : Module {
-    public override string GroupFolder => "Features";
+    public override string Folder => "Features";
 
     protected override void Define(Part part) {
         part.Add<Domain>().Add<Domain.Shared>();
@@ -89,7 +89,7 @@ public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> whe
 | `OfType<T>(required)` | Each type of the part must be assignable to `T`. `required: true` also needs one type of `T` in each instance (see "Required") |
 | `NameStartsWith`, `NameEndsWith`, `NamedAfterGroup` | The name of each type of the part (see "Content of a part") |
 | `Uses<T>()`, `Denies<T>()` | A rule (type `Rule`). A later rule wins |
-| `Has<T>()`, `Takes<T>()` | A count (type `Count`) or a match (type `Match`). See "Counts and matches" |
+| `Has<T>()` | A count (type `Count`). See "Counts and matches". A match is a part declaration in `Define`: `Takes<T>()`, `TakenBy<T>()` |
 | `Are(Trait)`, `Are<T>()`, `Type<T>().OnlyIn<P>()` | The traits of each type of a part, and the parts that can use a type. See "Content of a part" |
 | `Under<T>()`, `InSame<T>()`, `InOther<T>()` | Filters: the place of the source or the target. A filter applies to each entry before it in the chain |
 
@@ -335,7 +335,7 @@ The first access that is set wins:
 |---|---|---|---|
 | Use | `For<S>().Uses<T>()`, `Denies<T>()` | A type of `S` uses a type of `T`, and the decision is `Deny` | `UMP020101` |
 | Count | `For<S>().Has<T>()` or `For<S>().HasTypes<T>()` with `AtLeast(n)`, `AtMost(n)`, `Exactly(n)`, `OfOneKind()` | The number of types is not in the limit, or the types are in more than one part | `UMP020301` |
-| Match | `For<S>().Takes<T>()`, optional `InSame<G>()` | A type of `S` has no type argument in `T`, or the argument is in another instance of `G` | `UMP020302` |
+| Match | In `Define`: `part.Add<S>().Takes<T>()` or `.TakenBy<T>()`, optional `InSame<G>()` | A type of `S` has no type argument in `T` (with `TakenBy`: no type of `T` has it as a type argument), or the other type is in another instance of `G`. `TakenBy<T>()` with a runtime type `T` is a binding filter: a type binds to the part when a type that inherits `T` has it as a type argument | `UMP020302` |
 
 `Has<T>()` has two meanings. The subject `S` selects the meaning:
 
@@ -352,7 +352,7 @@ The rules of a count:
 - A count with no limit stops the definition: "has no limit. Add AtLeast, AtMost, Exactly or OfOneKind."
 - The finding is at the first type of the instance (by file, then line), or at the type of the subject.
 
-`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`TypeFacts.BaseArguments`), so a handler that inherits a middle base matches. An abstract subject type is not checked. For example, `rules.For<Handlers.Requests>().Under<Feature>().Takes<Contracts.Requests>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so use `Under<T>()` to select the subjects.
+`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`TypeFacts.BaseArguments`), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
 
 ```text
 error UMP020301: Slice App/Features/Notebook/Slices/Draft has 0 Handlers types: the rule "Slice has Handlers at least 1" needs at least 1. Add one, or move the other types to another part.

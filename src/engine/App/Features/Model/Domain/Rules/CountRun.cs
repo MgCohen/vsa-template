@@ -54,10 +54,7 @@ sealed class CountRun {
     }
 
     List<PlacedType> Counted(IEnumerable<PlacedType> types) {
-        var all = types.ToList();
-        var taken = new HashSet<string>(rule.SkipsTaken ? all.SelectMany(t => t.Type.Content.BaseArguments).Select(a => a.FullName) : []);
-        return [.. all.Where(t => !t.Placement.FollowsUser && !t.Type.Content.IsAbstract && !t.Type.IsNested
-            && !taken.Contains(t.Type.Name.FullName) && IsCounted(t))];
+        return [.. types.Where(t => !t.Placement.FollowsUser && !t.Type.Content.IsAbstract && !t.Type.IsNested && IsCounted(t))];
     }
 
     bool IsCounted(PlacedType type) =>

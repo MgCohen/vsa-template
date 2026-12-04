@@ -28,12 +28,6 @@ public sealed class From : Chain<From> {
         return count;
     }
 
-    public Match Takes<T>() where T : Concept {
-        var match = new Match(Subjects(), typeof(T));
-        book.Matches.Add(match);
-        return match;
-    }
-
     public TraitRule Are(Trait condition) {
         var rule = new TraitRule(Subjects(), condition);
         book.Traits.Add(rule);

@@ -4,7 +4,7 @@ using Umpire.Architecture;
 using Umpire.Kernels.Blocks;
 
 public record Plugin : Module {
-    public override string GroupFolder => "Plugins";
+    public override string Folder => "Plugins";
 
     protected override void Rules(RuleBook rules) => rules.For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().AtLeast(1);
 

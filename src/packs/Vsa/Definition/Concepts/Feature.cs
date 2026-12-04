@@ -4,7 +4,7 @@ using Umpire.Architecture;
 using Umpire.Kernels.Blocks;
 
 public record Feature : Module {
-    public override string GroupFolder => "Features";
+    public override string Folder => "Features";
 
     protected override void Rules(RuleBook rules) => rules.For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0);
 

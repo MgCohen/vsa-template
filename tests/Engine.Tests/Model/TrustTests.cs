@@ -14,7 +14,7 @@ public sealed class TrustTests {
 
     static Definition Counted => Samples.Layers with {
         Counts = [new CountRule(
-            [Samples.Entry(Samples.Data)], [1], false, true, false, false,
+            [Samples.Entry(Samples.Data)], [1], false, true, false,
             new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
     };
 

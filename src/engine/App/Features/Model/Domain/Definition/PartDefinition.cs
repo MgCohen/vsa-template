@@ -2,7 +2,6 @@ namespace Umpire.CheckModel;
 
 public sealed record PartDefinition(
     TypeName Concept,
-    string BodyFolder,
     bool IsGroup,
     bool IsBlockPlace,
     bool IsKernelRoot,
@@ -13,4 +12,5 @@ public sealed record PartDefinition(
     IReadOnlyList<PartDefinition> Children,
     string? Folder = null,
     string? External = null,
-    NameRule? Name = null);
+    NameRule? Name = null,
+    TypeName? TakenBy = null);

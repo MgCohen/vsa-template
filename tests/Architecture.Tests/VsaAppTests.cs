@@ -105,6 +105,7 @@ public sealed class VsaAppTests {
     public void A_settings_module_with_a_nested_type_and_a_lambda_gives_no_count_finding() {
         Assert.Multiple(() => {
             Assert.That(VsaMap.Value.PlaceOf("VsaApp.Features.Settled.SettledModule")?.Part.Name, Is.EqualTo("Feature"));
+            Assert.That(VsaMap.Value.PlaceOf("VsaApp.Features.Settled.SettledSettings")?.Part.Name, Is.EqualTo("Module.Settings"));
             Assert.That(Findings, Has.None.Contains("Features/Settled/"));
         });
     }

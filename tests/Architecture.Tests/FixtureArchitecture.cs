@@ -10,11 +10,11 @@ public record KitLayer : External {
 }
 
 public record Feature : Concept {
-    public override string GroupFolder => "Features";
+    public override string Folder => "Features";
 }
 
 public record Slice : Concept {
-    public override string GroupFolder => "Slices";
+    public override string Folder => "Slices";
 }
 
 public record Domain : Concept;

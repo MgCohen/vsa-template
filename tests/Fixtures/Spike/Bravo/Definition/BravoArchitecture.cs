@@ -18,7 +18,7 @@ public sealed class BravoArchitecture : Architecture {
     public sealed record B1 : Concept;
 
     public sealed record Plugin : Block {
-        public override string GroupFolder => "Plugins";
+        public override string Folder => "Plugins";
 
         public override IReadOnlyList<Type>? OwnedBy => [];
 
