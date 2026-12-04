@@ -24,13 +24,17 @@ public sealed class AppType {
     public bool IsNested => entries[0].Location.DeclaringType is not null;
 
     public Placement? Placement { get; internal set; }
-    public string? PlaceProblem { get; internal set; }
+    public string? PlaceProblem { get; private set; }
     public bool IsUnmapped { get; internal set; }
     public IReadOnlyList<string> SplitInstances { get; internal set; } = [];
 
     public bool Is(TypeName type) => Content.Bases.Any(b => b.FullName == type.FullName);
 
     public bool Mentions(string fullName) => References.Any(r => r.Fact.Target.FullName == fullName);
+
+    internal void AddPlaceProblem(string problem) => PlaceProblem = PlaceProblem is null ? problem
+        : PlaceProblem.IndexOf(problem, StringComparison.Ordinal) >= 0 ? PlaceProblem
+        : $"{PlaceProblem} {problem}";
 
     static TypeContent Merged(IReadOnlyList<TypeFacts> entries) => entries.Count == 1
         ? entries[0].Content

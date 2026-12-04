@@ -10,7 +10,8 @@ sealed class MergedChains : IConceptChains {
     public MergedChains(IReadOnlyList<MergedType> types, Func<string, ProjectFacts?> library, IConceptChains? bridge) {
         foreach (var type in types.Where(t => t.Data != MergedData.Name)) {
             byType[type.Name] = type;
-            if (!byName.TryGetValue(type.Name.FullName, out var known) || type.Data > known.Data) {
+            if (!byName.TryGetValue(type.Name.FullName, out var known) || type.Data > known.Data
+                || (type.Data == known.Data && string.CompareOrdinal(type.Name.Assembly, known.Name.Assembly) < 0)) {
                 byName[type.Name.FullName] = type;
             }
         }

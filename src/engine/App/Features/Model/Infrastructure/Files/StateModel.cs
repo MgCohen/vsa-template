@@ -1,6 +1,7 @@
 namespace Umpire.CheckModel;
 
 using System.Text.RegularExpressions;
+using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Umpire.Config;
 using Umpire.Utility;
@@ -42,15 +43,26 @@ public static class StateModel {
         ?? loaded;
 
     // The facts files of the block, with no facts file of its definition project.
-    public static IReadOnlyList<SavedFacts> OwnOf(StateFiles state, string block, IReadOnlyList<string>? projects = null) {
+    public static IReadOnlyList<SavedFacts> OwnOf(
+        StateFiles state, string block, IReadOnlyList<string>? projects = null, IReadOnlyList<string>? ignoredFolders = null) {
         var definition = state.DefinitionOf(block);
         var own = state.FactsOf(block).Where(s => !ReferenceEquals(s, definition));
-        return projects is null ? [.. own] : [.. own.Where(s => projects.Contains(s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase))];
+        return projects is null
+            ? [.. own]
+            : [.. own.Where(s => projects.Contains(s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)
+                || IsInnerDefinition(s, block, ignoredFolders ?? []))];
+    }
+
+    static bool IsInnerDefinition(SavedFacts saved, string block, IReadOnlyList<string> ignoredFolders) {
+        var folder = BlockPath.Full(saved.Loaded.Root);
+        return DefinitionType.IsFolderName(Path.GetFileName(folder)) && BlockPath.IsUnder(block, Path.GetDirectoryName(folder)!)
+            && !DefinitionFolder.IsSkippedSource(block, folder, ignoredFolders);
     }
 
     public static Architecture Load(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
-        var own = OwnOf(state, block, input.Projects);
+        var config = Config(input, block, state);
+        var own = OwnOf(state, block, input.Projects, config.IgnoredFolders);
         var name = (input.Selected is { } selected && state.Definition(selected) is not null ? selected : null)
             ?? DefinitionNameOf(state, block, own, input.Definition)
             ?? throw new InvalidOperationException(
@@ -84,7 +96,7 @@ public static class StateModel {
         problems.AddRange(resolution.NoFacts.Select(concept => new FactsProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
         var inputs = new Inputs(
-            new Sources(DefinitionSources(state, block, architecture)), Config(input, block, state), architecture.Data, facts);
+            new Sources(DefinitionSources(state, block, architecture)), config, architecture.Data, facts);
         var set = new FactsSet(current, loadedOwn, others, libraries, problems) {
             Pathless = [.. libraries.Where(l => l.ProjectFacts.Files.All(f => f.Path.StartsWith(ExternalRoot, StringComparison.Ordinal)))
                 .Select(l => l.ProjectFacts.Project)],

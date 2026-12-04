@@ -90,8 +90,8 @@ sealed class Places {
     Part? Shared(IReadOnlyList<Part> inFolder, AppType type) {
         var shared = inFolder.Where(p => p.Types.Any(type.Is) || IsTaken(p, type)).ToList();
         if (shared.Count > 1) {
-            type.PlaceProblem = $"{type.Name.FullName} matches {string.Join(" and ", shared.Select(p => p.Name))}, which share one folder. "
-                + "Give each part a different type.";
+            type.AddPlaceProblem($"{type.Name.FullName} matches {string.Join(" and ", shared.Select(p => p.Name))}, which share one folder. "
+                + "Give each part a different type.");
         }
         return shared.FirstOrDefault();
     }
@@ -128,9 +128,9 @@ sealed class Places {
         var found = dllPlaces.SelectMany(place => RootsOf(place, segments).Select(rest => new PlacedRoot(place, rest))).ToList();
         var places = found.Select(f => f.Place).Distinct().ToList();
         if (places.Count > 1) {
-            type.PlaceProblem = $"{type.Name.FullName} ({type.File}) is in the folders of {string.Join(" and ", places.Select(p => p.Name))}. "
+            type.AddPlaceProblem($"{type.Name.FullName} ({type.File}) is in the folders of {string.Join(" and ", places.Select(p => p.Name))}. "
                 + "The check looked in the source paths of a DLL and found two block roots. "
-                + "Give one block record a longer Folder, for example \"Vsa/Kernel\".";
+                + "Give one block record a longer Folder, for example \"Vsa/Kernel\".");
         }
         if (found.Count == 0) {
             return null;

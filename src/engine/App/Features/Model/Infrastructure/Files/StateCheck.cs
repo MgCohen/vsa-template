@@ -10,7 +10,8 @@ public static class StateCheck {
         var report = new Report();
         report.Describe("state", state.Folder);
         try {
-            var own = StateModel.OwnOf(state, input.Block, input.Projects);
+            var ignored = StateModel.Config(input, BlockPath.Full(input.Block), state).IgnoredFolders;
+            var own = StateModel.OwnOf(state, input.Block, input.Projects, ignored);
             if (own.Count == 0 && input.Projects is null) {
                 report.Fail($"{state.Layout.Facts} has no facts of the block {input.Block}. Build the block first");
                 return report;

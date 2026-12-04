@@ -119,6 +119,19 @@ public sealed class MatchTests {
             Throws.InvalidOperationException.With.Message.Contains("follows no Takes or TakenBy"));
     }
 
+    [Test]
+    public void Two_concepts_with_one_short_name_are_two_match_groups() {
+        var definition = new CountDefinition(parts: box => {
+            box.Add<Item>().InParentFolder();
+            box.Add<Tag>().Takes<Item>();
+            box.Add<Others.Tag>().Takes<Item>();
+        });
+
+        var matches = new Compiler(definition).Matches;
+
+        Assert.That(matches.Select(m => m.Subjects.Single().Concept?.GetType()), Is.EquivalentTo(new[] { typeof(Tag), typeof(Others.Tag) }));
+    }
+
     static CountDefinition With(Action<PartGroup> declare, Func<PartGroup, PartGroup>? add = null) => new(parts: box => {
         box.Add<Item>().And<Item.Small>().And<Tag>().InParentFolder();
         declare((add ?? (group => group.Add<Tag>()))(box));
