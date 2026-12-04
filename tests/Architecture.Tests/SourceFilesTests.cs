@@ -25,7 +25,7 @@ public sealed class SourceFilesTests {
             namespace Validation { [Microsoft.CodeAnalysis.Embedded] internal sealed class ValidatableTypeAttribute : System.Attribute { } }
             """);
         project.Compile("Host", project.Output, page, info, flat, home, embedded);
-        sources = BinReader.Sources([Path.Combine(project.Output, "Host.dll")]);
+        sources = Engine.Tests.PdbSources.Sources([Path.Combine(project.Output, "Host.dll")]);
     }
 
     [OneTimeTearDown]

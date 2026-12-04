@@ -7,14 +7,6 @@ public sealed record BinIndex(string Bin, IReadOnlyList<BinDll> Dlls, IReadOnlyL
 
     public IReadOnlyList<DefinitionType> Definitions => [.. Dlls.SelectMany(d => d.Definitions)];
 
-    public static IReadOnlyDictionary<string, Source> Sources(IEnumerable<BinDll> dlls) {
-        var sources = new Dictionary<string, Source>();
-        foreach (var type in dlls.SelectMany(d => d.Types)) {
-            sources.TryAdd(type.FullName, type.Source);
-        }
-        return sources;
-    }
-
     public BinIndex WithDefinitionFolders(
         Func<string, string> folderOf, Func<string, string?> blockOfAliasedSource) => this with {
         Dlls = [.. Dlls.Select(dll => dll with {

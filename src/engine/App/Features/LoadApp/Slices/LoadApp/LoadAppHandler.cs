@@ -36,7 +36,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         var definition = found.Value;
         var externals = new ResolvedDefinition(definition).Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
         var dlls = app.Concat(bin.ExternalDlls(externals)).Concat(bin.ReferencedDlls(app, skip)).Distinct().ToList();
-        return new AppInput(definition, blocks, [.. dlls.Select(d => d.Path)], BinIndex.Sources(dlls)) {
+        return new AppInput(definition, blocks, [.. dlls.Select(d => d.Path)]) {
             Findings = command.IsUsed || !options.ProjectChecks ? [] : Unloaded(root, bin),
             // A definition assembly is not a required project: the check reads the definition facts file of the block apart
             // (StateModel.DefinitionOf), and StateModel.OwnOf adds a definition project below the block if it wrote facts.

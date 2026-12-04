@@ -28,7 +28,6 @@ sealed class DllRun : IDisposable {
         Blocks = blocks;
         App = app;
         Others = [.. dlls.Except(app)];
-        Sources = BinIndex.Sources(dlls);
         IgnoredFolders = ignored;
         Config = UmpireConfig.Find(blocks.Current.Folder);
         Aliases = [.. FolderAliasConfig.Of(Config, blocks.Current.Folder).Aliases, .. aliases];
@@ -49,7 +48,6 @@ sealed class DllRun : IDisposable {
     public BlockTree Blocks { get; }
     public IReadOnlyList<BinDll> App { get; }
     public IReadOnlyList<BinDll> Others { get; }
-    public IReadOnlyDictionary<string, Source> Sources { get; }
     public IReadOnlyList<string> IgnoredFolders { get; }
     public IReadOnlyList<FolderAlias> Aliases { get; }
     public UmpireConfig Config { get; }
