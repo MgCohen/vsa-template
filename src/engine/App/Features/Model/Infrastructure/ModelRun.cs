@@ -38,7 +38,7 @@ public sealed class ModelRun {
             var loaded = target is null ? null : Load(project, source, target, notices);
             return loaded is null && SavesOnly(project.Model, target)
                 ? new ModelRun(project, null, notices, source, target)
-                : new ModelRun(project, loaded, [], source, target);
+                : new ModelRun(project, loaded, notices, source, target);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
             return new ModelRun(project, null, [new Finding(DataCodes.NoModel, Severity.Warning, $"The check model cannot load: {e.Message}")]);

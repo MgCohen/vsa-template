@@ -62,8 +62,6 @@ public sealed class StateFiles {
             && s.Snapshot.Files.All(file => BlockPath.IsUnder(folder, s.Loaded.FileOf(file))));
     }
 
-    // Selection (a): the block has a Definition/ folder, and the facts of its definition project have the architecture type,
-    // else one of the types of the architecture.
     public string? ByDefinitionFolder(string block) {
         var folder = Path.Combine(BlockPath.Full(block), DefinitionFolder);
         if (!Directory.Exists(folder) || DefinitionOf(block) is not { } definition) {

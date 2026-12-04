@@ -77,16 +77,32 @@ public sealed class TrustTests {
     [Test]
     public void An_old_definition_file_gives_warnings() {
         using var build = Wrong();
-        build.Write("Definition/Layers.cs", "first");
+        var source = build.Write("Definition/Layers.cs", "first");
         build.Save(Samples.Layers, sources: ["Definition/Layers.cs"]);
+        var facts = File.GetLastWriteTimeUtc(build.SnapshotFile(SampleState.DefinitionProject));
+        File.SetLastWriteTimeUtc(source, facts.AddSeconds(-2));
         Assert.That(build.Check().HasErrors, Is.True);
 
         build.Write("Definition/Layers.cs", "second");
+        File.SetLastWriteTimeUtc(source, facts.AddSeconds(2));
         var report = build.Check();
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
         Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot).And.Member(DataCodes.NotComplete));
         Assert.That(report.IsComplete, Is.False);
+    }
+
+    [Test]
+    public void An_architecture_file_older_than_the_definition_facts_gives_warnings() {
+        using var build = Wrong();
+        Assert.That(build.Check().HasErrors, Is.True);
+        var facts = build.SnapshotFile(SampleState.DefinitionProject);
+        File.SetLastWriteTimeUtc(facts, File.GetLastWriteTimeUtc(build.DefinitionFile).AddSeconds(2));
+
+        var report = build.Check();
+
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot));
     }
 
     [Test]

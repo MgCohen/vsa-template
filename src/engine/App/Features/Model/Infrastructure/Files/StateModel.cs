@@ -182,7 +182,6 @@ public static class StateModel {
         return libraries;
     }
 
-    // The library facts of an assembly that the engine ships, for the concept chains of a definition.
     public static Snapshot? Library(string assembly) {
         try {
             return Shipped(assembly) is { } file ? SnapshotCache.Read(file) : null;
@@ -191,20 +190,19 @@ public static class StateModel {
         }
     }
 
-    // The source files of the definition project (all its files are in <block>/Definition/). A file that changed after the
-    // facts file has an unknown hash. With no definition project, the architecture file.
     static IReadOnlyList<FileMark> DefinitionSources(StateFiles state, string block, SavedArchitecture architecture) {
         if (state.DefinitionOf(block) is not { } definition) {
             return [DiskFiles.Mark(block, architecture.File)];
         }
         var written = File.GetLastWriteTimeUtc(definition.File);
-        return [.. definition.Snapshot.Files.Where(f => !f.IsGenerated).Select(definition.Loaded.FileOf)
+        var sources = definition.Snapshot.Files.Where(f => !f.IsGenerated).Select(definition.Loaded.FileOf)
             .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Select(file => File.GetLastWriteTimeUtc(file) > written
-                ? DiskFiles.Mark(block, file) with { Hash = FileMark.Unknown, Modified = 0 }
-                : DiskFiles.Mark(block, file))
-            .OrderBy(mark => mark.Path, StringComparer.Ordinal)];
+            .Select(file => File.GetLastWriteTimeUtc(file) > written ? Old(block, file) : DiskFiles.Mark(block, file))
+            .OrderBy(mark => mark.Path, StringComparer.Ordinal);
+        return written > File.GetLastWriteTimeUtc(architecture.File) ? [.. sources, Old(block, architecture.File)] : [.. sources];
     }
+
+    static FileMark Old(string block, string file) => DiskFiles.Mark(block, file) with { Hash = FileMark.Unknown, Modified = 0 };
 
     static string? Shipped(string assembly) {
         var folder = Path.GetDirectoryName(typeof(StateModel).Assembly.Location);

@@ -15,7 +15,6 @@ using Umpire.Vsa.Handlers.Commands;
 using Data = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
-// The one writer of State/Architectures/: the definition data of the definition that LoadApp loaded.
 sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadOnlyList<DllFacts>> dlls)
     : CommandHandler<ExportModelCommand, ExportModelResult> {
     public override Task<Result<ExportModelResult>> HandleAsync(IEnvelope<ExportModelCommand> envelope) =>

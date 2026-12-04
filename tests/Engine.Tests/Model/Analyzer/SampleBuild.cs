@@ -49,8 +49,6 @@ sealed class SampleBuild : IDisposable {
         return file;
     }
 
-    // The definition data goes to State/Architectures/, the facts of its concepts to the snapshot of the definition project,
-    // and the mode to .umpireconfig. The default definition source is a file that does not exist, so the findings are sure.
     public void Save(Definition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<string>? sources = null) {
         Config($"umpire.architecture = \"{ArchitectureName}\"\numpire.check.mode = \"{mode}\"\n");
         SampleState.Save(Layout.Folder, ArchitectureName, definition, sources);

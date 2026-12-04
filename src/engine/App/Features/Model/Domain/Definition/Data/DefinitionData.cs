@@ -25,7 +25,7 @@ public sealed record DefinitionData(
     public static DefinitionData Read(string text) {
         var data = JsonReader.Read<DefinitionData>(text);
         return data.Version == CurrentVersion
-            ? data
+            ? DataIndexCheck.Run(data)
             : throw new FormatException($"The definition data has the version {data.Version}. This tool reads {CurrentVersion}.");
     }
 }

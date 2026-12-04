@@ -35,6 +35,12 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
 | F26 | Old architecture files | 3 | Not read |
 | F27 | Resolved definition in tests | 3 | Tests write version 3 |
+| F28 | Gaps of the parity oracle | 3 | Recorded, no test |
+| F29 | Group key of a match | 3 | Recorded, short names differ |
+| F30 | Concept options from the first part | 3 | Recorded |
+| F31 | Scope filters in the file | 3 | Recorded |
+| F32 | Missing nullable fields | 3 | Accepted in all records |
+| F33 | Hashes of the definition files | 3 | Hash not used |
 
 ## F1: facts top fields for T1
 
@@ -249,11 +255,11 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F25: definition sources
 
-- **Break:** the file has no `sources`. The definition sources of the check (`BlockSettings.DefinitionSources`) are the files of the facts file of the definition project (all its files in `<block>/Definition/`). A file that is newer than the facts file has an unknown hash, so it is old. With no definition project, the mark is the architecture file, which is always current. Thus the text "the architecture file has no sources" does not occur.
+- **Break:** the file has no `sources`. The definition sources of the check (`BlockSettings.DefinitionSources`) are the files of the facts file of the definition project (all its files in `<block>/Definition/`). A file that is newer than the facts file has an unknown hash, so it is old. If the facts file is newer than the architecture file, the architecture file has an old mark too: the analyzer touches the facts file at each compile of the definition, and the architecture file is from an earlier build. `ArchitectureFile.Write` touches a file with the same text, so a build job makes the file current again. With no definition project, the mark is the architecture file, which is always current. Thus the text "the architecture file has no sources" does not occur.
 - **Cause:** the design removes `sources`.
 - **Disabled:** selection (a) (`StateFiles.ByDefinitionFolder`) selects the architecture whose type is a local type of the definition facts, else the architecture that names a local type (a pack, for example `PackArchitecture` with the kernel concepts of the pack).
 - **Ignored tests:** `TrustTests.A_block_file_with_no_mark_of_the_definition_gives_warnings`.
-- **Changed tests:** `TrustTests.An_old_definition_file_gives_warnings` writes the definition file before the facts file of the definition project.
+- **Changed tests:** `TrustTests.An_old_definition_file_gives_warnings` sets the write time of the definition file explicitly, before and after the facts file. `SampleState` writes the facts file first, then the architecture file one second later.
 - **Fix needs:** a decision if a definition from a package needs a mark (the old mark was the definition DLL).
 
 ## F26: old architecture files
@@ -272,3 +278,50 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Ignored tests:** none.
 - **Fix needs:** the Architecture (PR 4) replaces the resolved form and `StateFolder`.
 
+## F28: gaps of the parity oracle
+
+- **Break:** the parity tests compare some parts of the resolved definition only as text or as a count. These are the count subjects, the counted parts, the groups of the required counts, the match subjects, the taken parts, the group parts of a match, the trait subjects, the part position of a `NameRule` and `IsApp`. A wrong part with the same text or the same count is not found.
+- **Cause:** the oracle compares the old export and `DataResolve` by text where the two use different part objects.
+- **Disabled:** none.
+- **Ignored tests:** none. No test compares `FactsConceptChains` or `CompileChains` with `TypeChains` on a real definition.
+- **Fix needs:** a compare by part path for each field above, and one chain test on a fixture definition.
+
+## F29: group key of a match
+
+- **Break:** `DataResolve` groups the matches by the full `TypeName` of the concept. The `Compiler` groups them by `Match.ToString()`, which has short names. Two concepts with one short name are one group in the `Compiler` and two groups in `DataResolve`.
+- **Cause:** the port uses the full name, the old code uses the text.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** one key in the two places. The full name is the correct key.
+
+## F30: concept options from the first part
+
+- **Break:** `DefinitionExport` writes the modifiers of a concept from the first part of each concept type. A `Configure` that reads the state of the instance can give other options to other parts of the same type. The other parts then get the options of the first part.
+- **Cause:** version 3 keeps the concept options once for each type.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a rule that `Configure` reads no instance state, or the options of each part on its row.
+
+## F31: scope filters in the file
+
+- **Break:** the rules of the file hold the `Under<Scope>` filters that `RuleBook.InScope` adds. The file holds the rules after this step, not the rules as the code wrote them.
+- **Cause:** the export reads the rule book after `InScope`.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision if the file keeps the scope as a filter or as a field of the scope.
+
+## F32: missing nullable fields
+
+- **Break:** `RecordField` accepts a missing field for each record parameter with a nullable value type. This applies to all records that `JsonReader` reads, also the records of the facts files. A facts file with a missing nullable field reads as null and gives no error.
+- **Cause:** version 3 leaves out `kernel`, `takenBy` and the group of a name pattern when they have no value.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision if the facts records need a strict read.
+
+## F33: hashes of the definition files
+
+- **Break:** `DiskFiles.Mark` makes the hash of each definition source file at each run. The check does not read this hash. A source that is newer than the facts file gets an unknown hash. Each other source has the write time of the same run, so `IsCurrent` stops at the write time.
+- **Cause:** `DefinitionSources` uses the general mark of a file.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a mark with the write time only, if the hash time is a problem on a large definition.

@@ -138,7 +138,7 @@ A saved project is current if no source file of the project is newer than its fa
 |---|---|
 | Snapshot | The write time of the facts file |
 | Library | The hash and the time of its DLL or of its library file |
-| Architecture file | The source files of the definition project: the facts file with all its files in `<block>/Definition/`. A file that is newer than that facts file is not current. With no definition project: the architecture file |
+| Architecture file | The source files of the definition project: the facts file with all its files in `<block>/Definition/`. A file that is newer than that facts file is not current. The architecture file is not current if that facts file is newer. With no definition project: the architecture file |
 | Block settings | The input files (`.umpireconfig`, the project and config files). The check makes these marks at each run, so they are always current |
 
 A changed definition file is not current (`UMP030803`). Thus the compile of a changed definition has no architecture error and does not stop the job that writes the files. A count in the analyzer is a warning if the block has many projects, because a file that is not compiled is in no snapshot.
