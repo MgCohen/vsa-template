@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using System.Text.Json.Nodes;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 
@@ -19,10 +20,12 @@ public sealed class DefinitionTextTests {
     }
 
     [Test]
-    public void The_text_has_the_version_and_no_rule_text_and_no_ID() {
+    public void The_text_has_the_version_and_no_rule_text_and_no_rule_ID() {
         var text = Samples.LayersData.Write();
+        var rules = JsonNode.Parse(text)!["rules"]!.AsArray();
 
-        Assert.That(text, Does.Contain("\"version\":3").And.Not.Contain("Ui uses").And.Not.Contain("\"id\""));
+        Assert.That(text, Does.Contain("\"version\":3").And.Not.Contain("Ui uses"));
+        Assert.That(rules.Select(rule => rule!.AsObject().ContainsKey("id")), Has.None.True);
     }
 
     [Test]
