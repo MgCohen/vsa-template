@@ -1,7 +1,7 @@
 using System.Reflection;
 using Blocks.Slices.FindBlocks;
 using Build.Slices.BuildApp;
-using Changes.Slices.FindChanges;
+using Changes.Slices.FindBlockStamp;
 using LoadApp.Slices.LoadApp;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
@@ -29,7 +29,7 @@ public sealed class CodeTests {
     public void The_groups_follow_the_order_of_the_operations() {
         Assert.Multiple(() => {
             Assert.That(BuildAppCommand.Group, Is.EqualTo(1));
-            Assert.That(FindChangesCommand.Group, Is.EqualTo(2));
+            Assert.That(FindBlockStampCommand.Group, Is.EqualTo(2));
             Assert.That(FindBlocksCommand.Group, Is.EqualTo(3));
             Assert.That(CheckVersionsCommand.Group, Is.EqualTo(4));
             Assert.That(LoadAppCommand.Group, Is.EqualTo(5));
@@ -78,7 +78,6 @@ public sealed class CodeTests {
             Assert.That(BlocksCodes.NoConfigFile, Is.EqualTo("UMP030306"));
             Assert.That(BlocksCodes.NewerRuntime, Is.EqualTo("UMP030307"));
             Assert.That(BuildCodes.Failed, Is.EqualTo("UMP030101"));
-            Assert.That(ChangesCodes.Same, Is.EqualTo("UMP030201"));
             Assert.That(ChangesCodes.BlockSame, Is.EqualTo("UMP030202"));
             Assert.That(RunCodes.CouldNotRun, Is.EqualTo("UMP030001"));
             Assert.That(RunCodes.Skipped, Is.EqualTo("UMP030002"));
@@ -105,7 +104,7 @@ public sealed class CodeTests {
     [Test]
     public void Each_engine_code_is_different() {
         string[] codes = [
-            VersionCheck.Code, RunCodes.CouldNotRun, RunCodes.Skipped, RunCodes.NoEngine, RunCodes.EngineCrash, BuildCodes.Failed, ChangesCodes.Same,
+            VersionCheck.Code, RunCodes.CouldNotRun, RunCodes.Skipped, RunCodes.NoEngine, RunCodes.EngineCrash, BuildCodes.Failed, ChangesCodes.BlockSame,
             BlocksCodes.TwoEntries, BlocksCodes.BadArchitecture, BlocksCodes.NoBlock,
             BlocksCodes.CodeWins, BlocksCodes.NoUmpirePackage, BlocksCodes.NoConfigFile,
             LoadAppCodes.NoAppAssembly, LoadAppCodes.NoAppClass, LoadAppCodes.ManyAppClasses,

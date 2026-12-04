@@ -179,7 +179,7 @@ Each project then writes to `artifacts/bin/<Project>/` and `artifacts/obj/<Proje
 |---|---|---|
 | `<Assembly>.snapshot.json` | `State/Snapshots/` | The type facts of the compile of one assembly |
 | `<FullTypeName>.architecture.json` | `State/Architectures/` | The resolved definition of one architecture |
-| Stamps | `State/Stamps/` | The check stamp of each block and the run stamp |
+| Stamps | `State/Stamps/` | The check stamp of each checked folder |
 
 Keep `State/` in git, the stamps too. `umpire.paths.state` in the root `.umpireconfig` moves the folder (default `State`, relative to that file). See "State files" in [architecture-engine.md](architecture-engine.md).
 

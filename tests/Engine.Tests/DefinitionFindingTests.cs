@@ -7,7 +7,12 @@ public sealed class DefinitionFindingTests {
     string bin = null!;
 
     [SetUp]
-    public void Create() => bin = TempFolder.Create();
+    public void Create() {
+        bin = TempFolder.Create();
+        foreach (var block in Directory.GetDirectories(Blocks, "*", SearchOption.AllDirectories).Prepend(Blocks)) {
+            RunEngineTests.DeleteBlockStamps(block);
+        }
+    }
 
     [TearDown]
     public void Delete() => TempFolder.Delete(bin);

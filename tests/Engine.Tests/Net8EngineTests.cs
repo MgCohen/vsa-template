@@ -21,7 +21,7 @@ public sealed class Net8EngineTests {
                 "--project", Repo.Path("src", "engine"), "--block", Repo.Path("src", "engine"), "--bin", bin);
 
             Assert.That(run.ExitCode, Is.EqualTo(0), run.Output);
-            Assert.That(run.Output, Does.Contain("umpire-engine: 0 errors").And.Not.Contain("UMP030201")
+            Assert.That(run.Output, Does.Contain("umpire-engine: 0 errors")
                 .And.Not.Contain($"The block {Repo.Path("src", "engine")} did not change"), run.Output);
         } finally {
             TempFolder.Delete(bin);

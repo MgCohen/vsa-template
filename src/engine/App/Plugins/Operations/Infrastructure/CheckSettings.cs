@@ -11,6 +11,10 @@ public sealed record CheckSettings(
     static readonly char[] ListSeparators = [',', ';'];
     static readonly string[] Off = ["false", "0", "no", "off"];
 
+    public string? Root { get; init; }
+
+    public IReadOnlyList<string> Configs { get; init; } = [];
+
     public static CheckSettings Of(
         string folder, string references, string sourceRoot, string ignoredFolders, bool? projectChecks) {
         var config = Config(folder);
@@ -22,12 +26,17 @@ public sealed record CheckSettings(
             RootOfSources(sourceRoot, config.Value(SourceRootKey), root),
             ignored.Length > 0 ? ignored : List(config.Value(IgnoredFoldersKey)),
             projectChecks ?? IsOn(config.Value(ProjectChecksKey)),
-            ConfiguredState(folder));
+            ConfiguredState(folder)) {
+            Root = RootOf(folder)?.Folder,
+            Configs = [.. new[] { config.FilePath, RootOf(folder)?.Config.FilePath }.OfType<string>()],
+        };
     }
 
-    static string? ConfiguredState(string folder) {
+    static string? ConfiguredState(string folder) => RootOf(folder)?.StateFolder;
+
+    static RootConfig? RootOf(string folder) {
         try {
-            return RootConfig.Find(folder)?.StateFolder;
+            return RootConfig.Find(folder);
         } catch (Exception e) when (e is not OperationCanceledException) {
             return null;
         }

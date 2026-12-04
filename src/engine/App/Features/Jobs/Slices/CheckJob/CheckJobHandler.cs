@@ -3,9 +3,8 @@ namespace Jobs.Slices.CheckJob;
 using Blocks.Domain.Shared;
 using Blocks.Slices.FindBlocks;
 using Build.Slices.BuildApp;
-using Changes.Slices.FindChanges;
+using Changes.Slices.FindBlockStamp;
 using Changes.Slices.WriteBlockStamp;
-using Changes.Slices.WriteStamp;
 using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
 using Model.Slices.CheckModel;
@@ -41,17 +40,9 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
     }
 
     async Task Check(CheckJobRequest job, CancellationToken ct) {
-        var changes = await bus.Publish(new FindChangesCommand(job.Folder, job.Bin, Inputs(job)), ct);
-        if (changes.IsSuccess && changes.Value.Same) {
-            return;
-        }
-        var before = log.Findings.Count;
         var used = await Block(job, new FindBlocksCommand(job.Project.Length > 0 ? job.Project : job.Folder, job.Bin, job.Block), ct);
         foreach (var folder in used) {
             await Block(job, new FindBlocksCommand(folder, job.Bin, "", IsUsed: true), ct);
-        }
-        if (changes.IsSuccess && log.OnlyInfoSince(before)) {
-            await bus.Publish(new WriteStampCommand(job.Bin, changes.Value.Hash), ct);
         }
     }
 
@@ -61,18 +52,15 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             return [];
         }
         var tree = blocks.Value.Blocks;
-        var findStamp = new FindBlockStampCommand(tree.Current, blocks.Value.Bin, Inputs(job));
-        var stamp = await bus.Publish(findStamp, ct);
-        if (stamp.IsSuccess) {
-            log.Add(stamp.Value.Findings);
-        }
+        var run = $"used={find.IsUsed}|skip={job.Skip}";
+        var stamp = await bus.Publish(new FindBlockStampCommand(tree.Current, blocks.Value.Bin, run), ct);
         if (stamp.IsSuccess && stamp.Value.Same) {
             return tree.Used;
         }
         var before = log.Findings.Count;
         await Check(job, find, blocks.Value, ct);
-        if (stamp.IsSuccess && log.OnlyInfoSince(before)) {
-            await bus.Publish(new WriteBlockStampCommand(stamp.Value.File, stamp.Value.Hash), ct);
+        if (stamp.IsSuccess && stamp.Value.Inputs is { } inputs && log.OnlyInfoSince(before)) {
+            await bus.Publish(new WriteBlockStampCommand(tree.Current, inputs), ct);
         }
         return tree.Used;
     }
@@ -95,6 +83,4 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             log.Skip<CheckModelCommand, CheckModelResult>();
         }
     }
-
-    string Inputs(CheckJobRequest job) => options.Inputs(job.Mode, job.Skip, job.Block);
 }

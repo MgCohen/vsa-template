@@ -53,7 +53,7 @@ public sealed partial class NotesConsumerTests {
             workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", "-nodeReuse:false", .. args]);
 
         var again = Build().EnsureSuccess();
-        Assert.That(again.Output, Does.Contain("UMP030201"), "A build with no change runs the check again.");
+        Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
 
         var probe = Path.Combine(Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Host")).FullName, "Probe.cs");
         File.WriteAllText(probe, """

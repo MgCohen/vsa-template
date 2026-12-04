@@ -217,9 +217,17 @@ public static class StateModel {
     static FileMark Old(string block, string file) => DiskFiles.Mark(block, file) with { Hash = FileMark.Unknown, Modified = 0 };
 
     static string? Shipped(string assembly) {
-        var folder = Path.GetDirectoryName(typeof(StateModel).Assembly.Location);
-        var file = folder is null || folder.Length == 0 ? null : Path.Combine(folder, LibraryFolder, assembly + ".json");
+        var file = LibrariesFolder() is { } folder ? Path.Combine(folder, assembly + ".json") : null;
         return file is not null && File.Exists(file) ? file : null;
+    }
+
+    public static IReadOnlyList<string> ShippedLibraries() => LibrariesFolder() is { } folder && Directory.Exists(folder)
+        ? [.. Directory.GetFiles(folder, "*.json").OrderBy(file => file, StringComparer.Ordinal)]
+        : [];
+
+    static string? LibrariesFolder() {
+        var folder = Path.GetDirectoryName(typeof(StateModel).Assembly.Location);
+        return folder is null || folder.Length == 0 ? null : Path.Combine(folder, LibraryFolder);
     }
 
     static IEnumerable<FileMark> Inputs(UmpireConfig config, string block) =>
