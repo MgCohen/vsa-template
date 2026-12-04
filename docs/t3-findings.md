@@ -221,7 +221,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** the facts of a definition project have the base chain of its local types only (F2). The facts of `Umpire.Architecture`, `Umpire.Kernels.Definition` and the VSA definition exist only as the library facts of the package. In this repository (source mode), no State folder has them.
 - **Disabled:** the check reads the chains in this order: the facts files in `State/Snapshots/`, the library facts that the engine ships, then the definition that the build job loaded (`TypeChains`, through `ExportModelResult.Chains` and `CheckModelCommand.Chains`) or the compilation of the analyzer (`IModelFacts.BasesOf`). A concept with no chain gives `UMP030802` "no facts of concept X" (`SnapshotProblem` with `IsLibrary`).
 - **Ignored tests:** none. `DefinitionExportTests.A_concept_with_no_facts_is_a_finding_and_matches_only_itself` tests the behavior.
-- **Fix needs:** the Architecture (PR 4) merges the facts of all assemblies, or a facts file of the definition project holds the base chain of each concept that it names or places.
+- **Fix needs:** the Architecture (PR 4) reads the chains from the merged library facts and removes the bridge (the chains of the loaded definition and of the analyzer compilation), or a facts file of the definition project holds the base chain of each concept that it names or places.
 
 ## F22: compile check with no concept facts
 
@@ -229,7 +229,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** F21. With wrong chains, the compile gave false `UMP020101` errors, for example "Host uses Plugin" (Plugin is a kind of Module).
 - **Disabled:** `ModelRun.Load` returns no app model when `SavedArchitecture.NoFacts` is not empty.
 - **Ignored tests:** none.
-- **Fix needs:** F21.
+- **Fix needs:** F21. PR 4 removes the bridge of F21, and the analyzer then checks each project again.
 
 ## F23: matches on the part rows
 
