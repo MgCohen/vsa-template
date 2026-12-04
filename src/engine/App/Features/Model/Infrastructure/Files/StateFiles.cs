@@ -91,8 +91,8 @@ public sealed class StateFiles {
         Definitions.FirstOrDefault(a => a.Name == fullTypeName);
 
     // The clean step: deletes each facts file whose project file does not exist (with no project file, whose project folder does not
-    // exist), and each facts file that a newer facts file of another project covers (an assembly that got a new name). It returns the
-    // deleted files.
+    // exist). It also deletes a facts file that a newer facts file of another project covers (an assembly that got a new name): one
+    // project file, or with no project files one shared path. It returns the deleted files.
     public IReadOnlyList<string> Clean() {
         var saved = new List<CleanEntry>();
         foreach (var file in Files(Layout.Facts, StateLayout.FactsExtension)) {
@@ -149,7 +149,9 @@ public sealed class StateFiles {
 
     static bool IsCovered(CleanEntry entry, IReadOnlyList<CleanEntry> all) => all.Any(other =>
         other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)
-        && other.Paths.Intersect(entry.Paths, StringComparer.OrdinalIgnoreCase).Any());
+        && (other.ProjectFile is { Length: > 0 } project && entry.ProjectFile is { Length: > 0 } old
+            ? string.Equals(project, old, RelativePath.Comparison)
+            : other.ProjectFile is null && entry.ProjectFile is null && other.Paths.Intersect(entry.Paths, StringComparer.OrdinalIgnoreCase).Any()));
 
     static List<string> WrittenPaths(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
 
