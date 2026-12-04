@@ -596,8 +596,8 @@ umpire-engine jobs check --project <root> --block <block> --bin <output> [--mode
 └─ the operations of the build job
 
 umpire-engine jobs build --project <root> --block <block> --bin <output> [--state <State folder>] [--mode Error]
-├─ 2 Changes    same input hash as the run stamp in State/Stamps/ → the check stops (UMP030201)
 ├─ 3 Blocks
+├─ 2 Changes    for each block: same input hash as State/Stamps/<path>.stamp → the check of the block stops (UMP030202)
 ├─ 4 Versions
 ├─ 5 LoadApp
 ├─ 7 ExportModel writes State/Architectures/<FullTypeName>.architecture.json
@@ -626,7 +626,17 @@ In the mode `Warn`, each error is a warning, also the codes of the group `00` an
 
 The compile job of the analyzer entry gets the text of `.umpireconfig` from the compiler (see "Rule files" in `architecture-rules.md`), so no operation runs before the compile. The Build operation of the check job builds with `-p:UmpireCheck=false`, so a manual run checks one time. If the Build operation fails, the check job skips the other operations. If the engine file does not exist, for example because the root project has no `Umpire.Engine`, the hook gives `UMP030003`. If the engine crashes, the hook gives `UMP030004`: the exit code is not 0, and it is not 1 with a finding line. The two codes are warnings, and errors in the mode `Error`. Only the executable project in the block root runs the hook. In source mode (this repository), the hook runs the engine of the source build: the engine checks itself with its own `TargetPath`, and each other root project gets a `ProjectReference` to `src/engine/Engine.csproj` with no assembly, so the engine builds first. `tests/Fixtures/` sets `UmpireCheck=false`.
 
-The Changes operation makes a hash of the inputs of the check: the DLL, PDB and EXE files of `--bin`, each `.umpireconfig` and project file of the block, the engine build and the run options. The run stamp is in `State/Stamps/`. The engine writes it only after a check with no error and no warning, so a skip hides no finding.
+The Changes operation runs for each block, after Blocks. It makes the SHA-256 hash of the inputs that change the findings of the block:
+
+| Input | Value |
+|---|---|
+| Engine | The build of the engine (the module version IDs of its assemblies) |
+| Definition data | The text of the architecture file in `State/Architectures/` that the check uses (`StateModel.ArchitectureOf`) |
+| Facts | The text of each snapshot file of the block in `State/Snapshots/`, sorted by file name |
+| Config | The text of the root `.umpireconfig` and of the nearest `.umpireconfig` of the block |
+| Target | The check entry of the block (`BlockEntry.Key`, for example `App` or `Definition: <type>`) |
+
+The DLL files, the mode, the outer `--block` and the other run options are not inputs. A change in a referenced package with no change to the facts does not stop the skip. If the hash is the value of the block stamp, the check of the block does not run (`UMP030202`). The check writes the stamp only after a check with no error and no warning, so a skip hides no finding. The write reads the inputs again after the check, because ExportModel can write the architecture file. Before the compare, the operation deletes each stamp whose folder does not exist.
 
 ### State files
 
@@ -636,14 +646,14 @@ All check state is in one folder `State/` at the root of the app. A build of the
 State/
 ├─ Architectures/  <FullTypeName>.architecture.json   one file for each architecture
 ├─ Snapshots/      <Assembly>.snapshot.json           one file for each assembly
-└─ Stamps/         the block stamps and the run stamp
+└─ Stamps/         <path>.stamp                       one file for each checked folder
 ```
 
 | Folder | Contains | Only writer |
 |---|---|---|
 | `Architectures/` | The definition data (version 3), `kernel` | ExportModel of `jobs build` (`ArchitectureFile.Write`) |
 | `Snapshots/` | The facts of a project (version 5), `block`, `projectFile` | The analyzer entry, at the end of a compile |
-| `Stamps/` | The block stamps and the run stamp | The check, after a clean check |
+| `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
 
 **The State folder.**
 
@@ -666,7 +676,7 @@ umpire.architecture = "MyCompany.Definition.GameArchitecture" # optional: the ar
 
 - **Architecture file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 3 (see "Architecture file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Architecture<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaArchitecture` and the `Umpire.Kernels.*Architecture` classes). It writes a file only if the text changed. The packages ship no `.architecture.json` file.
 - **Snapshot file.** The name is `<Assembly>.snapshot.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.snapshot.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one snapshot file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a snapshot (see "Analyzer" in `check-model.md`).
-- **Stamps.** The run stamp is described above (the Changes operation). The block stamp is in "Blocks and check entries" below.
+- **Stamp file.** The name comes from the folder path relative to the folder of the root config: each `/` becomes `.`, for example `src.engine.stamp`. The root folder has `root.stamp`. A used block outside the root folder keeps its `..` segments, for example `...packs.Vsa.stamp` for `../packs/Vsa`. The file holds one JSON object: `path` (relative to the root, `/` separators, `.` for the root) and `value` (the hex SHA-256 hash of the inputs, see the Changes operation above). `StampFiles.Write` writes it with `StateFile.Save`: a fixed property order, LF and no BOM. With no State folder, the stamps are in `<block>/artifacts/umpire-checks/`.
 
 **Architecture of a snapshot.**
 
@@ -765,7 +775,6 @@ The table gives the severity in the mode `Error`.
 | `UMP030202` | 02 Changes | Info | The block did not change since its last clean check, so its check did not run |
 | `UMP030004` | 00 Run | Error | The engine stops with an exit code that is not 0 and does not report its findings, for example after a crash |
 | `UMP030101` | 01 Build | Error | The build of the root project fails. The check job does not run its other operations |
-| `UMP030201` | 02 Changes | Info | No input changed since the last clean check, so the check did not run |
 | `UMP030301` | 03 Blocks | Error | A block has more than one check entry |
 | `UMP030302` | 03 Blocks | Error | A check entry names a type that does not load or that is not an `Architecture` |
 | `UMP030303` | 03 Blocks | Error | No check entry is at or above the project, and no `--block` is given. The run stops |
@@ -819,14 +828,8 @@ A block is a folder tree of code with one check entry. The check entry names the
 - An outer part whose folder is at, above or below the folder of an inner block gives `UMP020401`, unless a place marks that folder. One finding names the deepest part at or above the folder of the inner block, else the nearest part below it. A block in another inner block is a problem of that inner block. A place folder with no check entry gives `UMP020402`. A place of a block with a body and no folder is the DLL form: its types bind by their PDB path (see "Binding"). A place with no body and no folder gives `UMP020402`.
 - The check also reads the library facts of the DLLs of the host output that the app DLLs reference, so a base type chain is complete. The check of the block does not check the types of these DLLs.
 - After the check of the block, the run checks each used block with its own definition, the same bin and the same operations (FindBlocks, Versions, LoadApp, ExportModel, CheckModel). A used block is an inner block, or a block with a check entry in a DLL that the block references through a project reference (`deps.json` type `project`, transitive). A DLL of a package is the block of another repository, so the run skips it. With no `deps.json` (Unity), only the inner blocks are used. The run does not check the projects of a used block (`UMP0303xx`), and it does not look for the blocks that a used block uses: the reference walk is already transitive.
-- Each block has its own check stamp in `State/Stamps/`. A run reads the stamp before the check of the block, and writes it after a check with no error and no warning. The key has the name of the definition, the content of the block DLLs, of the DLLs that they reference, of the DLL that holds the definition type, of for an app block each DLL with a definition of a kernel, and of each DLL that the engine shares with the app (`AppLoader.Shared`), the project and config files of the block and above it, the engine and the run options. So a change in the body of a definition makes a new key. The name of the stamp file has the DLL names, not their content: two hosts with the same DLL names and other content use one file, and each run of one host writes over the stamp of the other. The stamp is written to a temporary file and then moved, and a stamp that cannot be read counts as no stamp. The key does not have the path of the bin, so two apps that use one block share its stamp, and a run at a lower level skips a block that a run at a top level checked (`UMP030202`). Delete the stamp files in `State/Stamps/` to check the block again. The run stamp (also in `State/Stamps/`) skips the full run when no input of the run changed (`UMP030201`). All blocks under one root config share `State/Stamps/`, so each app that uses a block reads its stamp.
-
-  | Stamp | File | Name part |
-  |---|---|---|
-  | Block stamp | `State/Stamps/<view>.stamp` | 16 hex characters: the hash of the definition, the run options and the DLL names (`BlockHash.View`) |
-  | Run stamp | `State/Stamps/run-<hash>.stamp` | 16 hex characters: the hash of the full bin path |
-  | No `State/` folder | `<block>/artifacts/umpire-checks/` and `<bin>/.umpire-check` | The block stamps and the run stamp |
-- Known gap of a used block: the bin has only the DLLs of the block that the host references, so the check sees only that part (for example, the engine bin has no `Umpire.Engine.Analyzer`). Each set of DLLs gets its own stamp.
+- Each checked folder has one stamp in `State/Stamps/` (see "State files"). The Changes operation reads it before the check of the block. The check writes it after a check with no error and no warning. The inputs have no DLL content and no bin path. So two apps that use one block share its stamp, and a run at a lower level skips a block that a run at a top level checked (`UMP030202`). A stamp that cannot be read counts as no stamp. Delete the stamp file in `State/Stamps/` to check the block again. All blocks under one root config share `State/Stamps/`.
+- Known gap of a used block: the bin has only the DLLs of the block that the host references, so the check sees only that part (for example, the engine bin has no `Umpire.Engine.Analyzer`). The stamp does not depend on the bin.
 
 ### Projects of a block
 

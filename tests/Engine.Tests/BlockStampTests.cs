@@ -1,11 +1,9 @@
-using Facts.Domain.Shared;
-using Changes.Infrastructure;
 using Tests.Shared;
+using Umpire.CheckModel;
 
 namespace Engine.Tests;
 
 public sealed class BlockStampTests {
-    const string Definition = "Base: Probe|C:/probe";
     static readonly string pack = Repo.Path("src", "packs", "Vsa");
 
     [Test]
@@ -20,7 +18,9 @@ public sealed class BlockStampTests {
         Assert.That(first.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, first.Lines));
         Assert.That(Stamps(engine), Is.Not.Empty);
         Assert.That(Stamps(pack), Is.Empty);
-        Assert.That(second.Lines, Has.Some.Contains("UMP030202").And.Contains(engine), string.Join(Environment.NewLine, second.Lines));
+        Assert.That(
+            second.Lines, Has.Some.Contains("UMP030202").And.Contains(engine),
+            string.Join(Environment.NewLine, second.Lines));
     }
 
     [Test]
@@ -35,83 +35,75 @@ public sealed class BlockStampTests {
     }
 
     [Test]
-    public void The_block_hash_reads_the_content_of_a_dll_and_not_its_bin() {
+    public void Two_writes_give_one_file_with_a_name_from_the_folder_path() {
         var root = TempFolder.Create();
         try {
-            var first = Dll(root, "first", "same");
-            var second = Dll(root, "second", "same");
-            var other = Dll(root, "other", "different");
+            var block = Directory.CreateDirectory(Path.Combine(root, "src", "engine")).FullName;
+            var scope = Scope(root, block);
 
-            var hash = BlockHash.Inputs(root, Definition, [first], "run");
+            StampFiles.Write(scope.File, new StampRecord(scope.Path, "one"));
+            StampFiles.Write(scope.File, new StampRecord(scope.Path, "two"));
 
-            Assert.That(BlockHash.Inputs(root, Definition, [second], "run"), Is.EqualTo(hash));
-            Assert.That(BlockHash.Inputs(root, Definition, [other], "run"), Is.Not.EqualTo(hash));
+            var files = Directory.GetFiles(Stamps(root, ""));
+            Assert.That(files.Select(Path.GetFileName), Is.EqualTo(new[] { "src.engine.stamp" }));
+            Assert.That(
+                File.ReadAllText(files[0]), Is.EqualTo("{\n  \"path\":\"src/engine\",\n  \"value\":\"two\"\n}\n"));
+            Assert.That(StampFiles.Read(files[0]), Is.EqualTo(new StampRecord("src/engine", "two")));
         } finally {
             TempFolder.Delete(root);
         }
     }
 
     [Test]
-    public void A_change_in_the_dll_of_the_definition_or_a_shared_dll_changes_the_block_hash() {
+    public void The_stamp_of_the_root_folder_is_root_stamp() {
         var root = TempFolder.Create();
         try {
-            var block = Directory.CreateDirectory(Path.Combine(root, "Block")).FullName;
-            var own = new BinDll(Dll(root, "Block", "own"), "Probe", false, [], [Path.Combine(block, "Own.cs")], [], [], true);
-            var definition = Named(Dll(root, "Kernel", "v1"), "Definitions", isShared: false);
-            var shared = Named(Dll(root, "Shared", "v1"), "Api", isShared: true);
-            var entry = new BlockEntry(block, EntryForm.Metadata, new TypeName("Definitions.Probe", "Definitions"), block);
-            var dlls = BlockDlls.Of(entry, new BinIndex(root, [own, definition, shared], [entry]));
-            var before = BlockHash.Inputs(block, Definition, dlls, "run");
+            var scope = Scope(root, root);
 
-            File.WriteAllText(definition.Path, "v2");
-            var afterDefinition = BlockHash.Inputs(block, Definition, dlls, "run");
-            File.WriteAllText(shared.Path, "v2");
-            var afterShared = BlockHash.Inputs(block, Definition, dlls, "run");
-
-            Assert.That(dlls, Is.EquivalentTo(new[] { own.Path, definition.Path, shared.Path }));
-            Assert.That(new[] { before, afterDefinition, afterShared }, Is.Unique);
+            Assert.That(scope.Path, Is.EqualTo("."));
+            Assert.That(Path.GetFileName(scope.File), Is.EqualTo("root.stamp"));
         } finally {
             TempFolder.Delete(root);
         }
     }
 
     [Test]
-    public void The_dlls_of_an_app_block_have_the_kernel_definition_and_its_references() {
-        var block = Path.GetFullPath("C:/a");
-        var own = new BinDll("C:/a/A.dll", "A", false, [], [Path.Combine(block, "A.cs")], [], [], true);
-        var definition = new BinDll("C:/bin/D.dll", "D", false, ["Base"], [], [], []) {
-            Definitions = [new DefinitionType(new("D.Def", "D"), null, new("K.Kernel", "K"), [])],
-        };
-        var bases = new BinDll("C:/bin/Base.dll", "Base", false, [], [], [], []);
-        var bin = new BinIndex("C:/bin", [own, definition, bases], []);
+    public void The_clean_step_deletes_the_stamp_of_a_folder_that_does_not_exist() {
+        var root = TempFolder.Create();
+        try {
+            var kept = Scope(root, Directory.CreateDirectory(Path.Combine(root, "Kept")).FullName);
+            var gone = Scope(root, Directory.CreateDirectory(Path.Combine(root, "Gone")).FullName);
+            StampFiles.Write(kept.File, new StampRecord(kept.Path, "value"));
+            StampFiles.Write(gone.File, new StampRecord(gone.Path, "value"));
+            Directory.Delete(Path.Combine(root, "Gone"));
 
-        var app = BlockDlls.Of(new BlockEntry(block, EntryForm.App, null, block), bin);
-        var library = BlockDlls.Of(new BlockEntry(block, EntryForm.Metadata, null, block), bin);
+            var removed = StampFiles.Clean(kept.Folder, root);
 
-        Assert.That(app, Is.EquivalentTo(new[] { own.Path, definition.Path, bases.Path }));
-        Assert.That(library, Is.EqualTo(new[] { own.Path }));
+            Assert.That(removed, Is.EqualTo(new[] { gone.File }));
+            Assert.That(File.Exists(kept.File), Is.True);
+        } finally {
+            TempFolder.Delete(root);
+        }
     }
 
     [Test]
     public void A_stamp_that_cannot_be_read_is_no_stamp() {
         var root = TempFolder.Create();
         try {
-            var file = BlockStamp.Write(BlockStamp.FileIn(root, "view"), "hash");
+            var scope = Scope(root, root);
+            var file = StampFiles.Write(scope.File, new StampRecord(scope.Path, "value"));
             using var locked = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
 
-            Assert.That(BlockStamp.Read(file), Is.Null);
+            Assert.That(StampFiles.Read(file), Is.Null);
         } finally {
             TempFolder.Delete(root);
         }
     }
 
-    static BinDll Named(string path, string name, bool isShared) => new(path, name, isShared, [], [], [], [], true);
+    static StampScope Scope(string root, string block) =>
+        StampScope.Of(block, Path.Combine(root, "State"), Stamps(root, ""));
 
-    static string Dll(string root, string folder, string content) {
-        var file = Path.Combine(Directory.CreateDirectory(Path.Combine(root, folder)).FullName, "Probe.dll");
-        File.WriteAllText(file, content);
-        return file;
-    }
+    static string Stamps(string root, string name) => Path.Combine(root, "State", "Stamps", name);
 
     static string[] Stamps(string block) => RunEngineTests.BlockStampFiles(block);
 

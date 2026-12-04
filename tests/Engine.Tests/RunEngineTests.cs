@@ -1,7 +1,6 @@
 using Blocks;
 using Build;
 using Changes;
-using Changes.Infrastructure;
 using CodeCheck;
 using Facts;
 using Facts.Domain.Shared;
@@ -299,9 +298,14 @@ public sealed class RunEngineTests {
 
     [Test]
     public void With_fail_fast_a_step_that_throws_stops_the_run() {
-        var bin = Path.Combine(Notes, "missing-bin");
+        var root = TempFolder.Create();
+        try {
+            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.UMP010101.max = 60\n[*.cs]\n");
 
-        Assert.ThrowsAsync<DirectoryNotFoundException>(() => Run(bin: bin, failFast: true));
+            Assert.CatchAsync(() => Run(block: root, failFast: true));
+        } finally {
+            TempFolder.Delete(root);
+        }
     }
 
     [Test]
@@ -325,10 +329,7 @@ public sealed class RunEngineTests {
     [Test]
     public async Task The_build_job_runs_with_only_the_bin_and_the_block() {
         var bin = AppContext.BaseDirectory;
-        var stamp = RunStamp(Notes, bin);
-        if (File.Exists(stamp)) {
-            StampFile.Delete(stamp);
-        }
+        DeleteBlockStamps(Notes);
         string[] args = ["jobs", "build", "--bin", bin, "--block", Notes, "--mode", "Error"];
         var host = new EngineConsoleHost(args);
         try {
@@ -353,21 +354,10 @@ public sealed class RunEngineTests {
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(),
     ];
 
-    // The run stamp file of a run on a block: State/Stamps/ of the block, else .umpire-check in the bin folder.
-    internal static string RunStamp(string block, string bin) => new RunOptions { State = StateOf(block) }.RunStamp(bin);
-
-    static string? StateOf(string block) {
-        try {
-            return Umpire.Config.RootConfig.StateFolderOf(block, null);
-        } catch (FormatException) {
-            return null;
-        }
-    }
-
     // The block stamp files of a block: State/Stamps/ of its root config, else artifacts/umpire-checks of the block.
     internal static string[] BlockStampFiles(string block) {
         var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.BlockStamps(block);
-        return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + BlockStamp.Extension) : [];
+        return Directory.Exists(folder) ? Directory.GetFiles(folder, "*" + Umpire.CheckModel.StampFiles.Extension) : [];
     }
 
     // Deletes only the stamp files, never a folder: the stamp folder can be State/Stamps/ or the block folder of an old layout.
@@ -379,22 +369,18 @@ public sealed class RunEngineTests {
 
     internal static async Task<ConsoleOutput> Run(
         string? block = null, string? bin = null, bool failFast = false, string? project = null,
-        bool build = false, bool keepStamp = false, bool? projectChecks = null,
+        bool build = false, bool? projectChecks = null,
         ReportMode? mode = ReportMode.Error, string ignoredFolders = "", string skip = "") =>
-        ConsoleReport.Of(await Report(block, bin, failFast, project, build, keepStamp, projectChecks, mode, ignoredFolders, skip));
+        ConsoleReport.Of(await Report(block, bin, failFast, project, build, projectChecks, mode, ignoredFolders, skip));
 
     internal static async Task<JobReport> Report(
         string? block = null, string? bin = null, bool failFast = false, string? project = null,
-        bool build = false, bool keepStamp = false, bool? projectChecks = null,
+        bool build = false, bool? projectChecks = null,
         ReportMode? mode = ReportMode.Error, string ignoredFolders = "", string skip = "") {
         using var host = new EngineTestApp(EngineModules()).Build();
         await using var scope = host.Services.CreateAsyncScope();
         var declared = project is null ? block ?? Notes : "";
         var output = bin ?? AppContext.BaseDirectory;
-        var stamp = RunStamp(project ?? declared, output);
-        if (File.Exists(stamp) && keepStamp is false) {
-            StampFile.Delete(stamp);
-        }
         var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
         if (build) {
             var check = new CheckJobRequest(

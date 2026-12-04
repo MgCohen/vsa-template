@@ -51,6 +51,14 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F41 | Order of the full-name lookup in `MergedChains` | 4 | Recorded |
 | F42 | Full load before the NoFacts step in the analyzer | 4 | Recorded |
 | F43 | No test of the shipped `libraries/` step | 4 | Recorded |
+| F44 | Run stamp and `UMP030201` | 5 | Removed, tests changed |
+| F45 | One stamp for each checked folder | 5 | Done, tests replaced |
+| F46 | Stamp inputs with no DLL content | 5 | Package change does not stop the skip |
+| F47 | Target of the stamp | 5 | Check entry of the block |
+| F48 | Architecture file of the stamp | 5 | Same selection for read and write |
+| F49 | Stamp names of used blocks outside the root | 5 | `..` segments kept |
+| F50 | Stamp reads in the Model module | 5 | Two Model commands |
+| F51 | `FactsConceptChainsTests` after PR 4 | 5 | Test removed |
 
 ## F1: facts top fields for T1
 
@@ -452,3 +460,73 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Tests:** none.
 - **Ignored tests:** none.
 - **Fix needs:** a test that copies the library files to a `libraries/` folder next to the engine DLL, or a seam that gives the folder.
+
+## F44: run stamp and `UMP030201`
+
+- **Break:** the run stamp is removed: the operations `FindChanges` and `WriteStamp`, `InputHash`, `StampFile`, `ChangesResult`, `RunOptions.RunStamp`, `RunOptions.Inputs`, the files `State/Stamps/run-<hash>.stamp` and `<bin>/.umpire-check`, and the code `UMP030201`. A build with no change gives `UMP030202` for each block, not one `UMP030201`.
+- **Cause:** item 5 of the plan. The block stamp is the one skip step.
+- **Disabled:** none. `Umpire.Codes.props`, `CodeTests` and the rules table of `architecture-engine.md` do not list `UMP030201`. `FindBlockStampCommand` is the operation of group 2 (`IOperationGroup`), so `UMP030202` keeps its number. The operation runs for each block after Blocks (group 3).
+- **Removed tests:** the `ChangesTests` cases of the run stamp and of `InputHash`: `A_stamp_with_the_same_inputs_stops_the_check`, `A_dll_in_the_definitions_folder_changes_the_input_hash`, `A_new_DLL_in_a_reference_folder_changes_the_input_hash`, `The_input_hash_does_not_read_an_ignored_folder`, `A_change_in_a_version_file_above_the_block_changes_the_input_hash`, `A_project_file_in_an_ignored_folder_does_not_change_the_input_hash`, `Other_run_options_give_another_hash`.
+- **Changed tests:** `RunEngineTests.Run` has no `keepStamp` and deletes no stamp. `The_build_job_runs_with_only_the_bin_and_the_block` deletes the block stamps of Notes. `DefinitionFindingTests` deletes the stamps of the Blocks fixture before each test: a bin with no definition DLL does not stop the skip (F46). `With_fail_fast_a_step_that_throws_stops_the_run` uses a `.umpireconfig` that is not TOML: FindChanges threw on a missing bin, and FindBlocks does not. `Net8EngineTests` and `UmpireToolTests` (`*.stamp`) and `NotesConsumerTests` (`UMP030202`) do not name the run stamp.
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F45: one stamp for each checked folder
+
+- **Break:** the block stamp file is `State/Stamps/<path>.stamp`, with the folder path relative to the root config folder (`/` becomes `.`, the root folder is `root.stamp`). The file is one JSON object `{"path","value"}` that `StampFiles.Write` writes with `StateFile.Save`. `BlockHash.View`, `BlockHash`, `BlockDlls` and the old `BlockStamp` are removed. Before the compare, the Changes operation deletes each stamp whose folder does not exist (`StampFiles.Clean`).
+- **Cause:** items 1, 3 and 4 of the plan. The old file name was a hash of a view, so old files stayed in `State/Stamps/`.
+- **Disabled:** none. Old stamp files with a hash name have no `path` field. The read gives no stamp for them, and the clean step does not delete them. Delete them by hand.
+- **Removed tests:** `BlockStampTests.The_block_hash_reads_the_content_of_a_dll_and_not_its_bin`, `A_change_in_the_dll_of_the_definition_or_a_shared_dll_changes_the_block_hash`, `The_dlls_of_an_app_block_have_the_kernel_definition_and_its_references` (no DLL input).
+- **Tests:** `BlockStampTests.Two_writes_give_one_file_with_a_name_from_the_folder_path`, `The_stamp_of_the_root_folder_is_root_stamp`, `The_clean_step_deletes_the_stamp_of_a_folder_that_does_not_exist`, `A_stamp_that_cannot_be_read_is_no_stamp`; `ChangesTests.A_check_with_no_finding_writes_the_root_stamp_with_the_path_of_the_folder`.
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F46: stamp inputs with no DLL content
+
+- **Break:** the value is the SHA-256 hash of the engine build, the text of the architecture file, the text of each snapshot file of the block (sorted by name), the text of the root and block `.umpireconfig` and the target. CRLF counts as LF. The DLL files, the mode, the outer `--block` and the other run options are not inputs. A change in a referenced package with no change to the facts does not stop the skip. A change of `--skip`, `--references`, `--ignored-folders` or `--project-checks` on the command line does not stop the skip either.
+- **Cause:** item 2 of the plan.
+- **Disabled:** none.
+- **Tests:** `ChangesTests.A_change_of_each_input_changes_the_value`, `Another_mode_does_not_stop_the_skip`, `The_inputs_have_the_definition_data_the_facts_and_the_config_of_the_block`, `A_change_in_the_umpireconfig_file_changes_the_inputs`.
+- **Ignored tests:** none.
+- **Fix needs:** a decision if the library facts of a package (`tools/net8.0/libraries/` or the DLL facts of an `External`) are an input.
+
+## F47: target of the stamp
+
+- **Break:** the plan names "the target" as an input and does not define it. The build uses the check entry of the block (`BlockEntry.Key`: `App`, or the form and the definition type).
+- **Cause:** the facts files already hold the target framework, so the target framework adds nothing.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision on the meaning of "target".
+
+## F48: architecture file of the stamp
+
+- **Break:** before the check, the job does not know the architecture of an app block. Both the skip step and the write select the file with `StateModel.ArchitectureOf` (definition folder, kernel, `umpire.architecture`, else the definition type of the check entry). The write reads the inputs again after ExportModel, so the value has the file as the check read it.
+- **Cause:** item 3 of the plan.
+- **Disabled:** none. If the selection finds no file, the definition input is empty, and the next run compares the same empty input.
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F49: stamp names of used blocks outside the root
+
+- **Break:** a used block outside the root config folder keeps the `..` segments in its path. For example, the run of `src/engine` writes `../packs/Vsa` as `...packs.Vsa.stamp` in `src/engine/State/Stamps/`.
+- **Cause:** item 1 of the plan names the path relative to the root config folder.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision on the name of a folder outside the root.
+
+## F50: stamp reads in the Model module
+
+- **Break:** the stamp code of the Changes module cannot use the State files of the Model module (`UMP020101`). The Model module has the commands `ReadStampCommand` (`StampState`: the file, the path, the saved stamp and the input texts) and `SaveStampCommand`, with `StampScope` and `StampFiles` in `Model/Infrastructure/Files/`. `StampRecord`, `StampText` and `StampState` are in `Model/Domain/Shared/` with the namespace `Umpire.CheckModel`, because `JsonReader` reads only the records of that namespace.
+- **Cause:** the VSA rules of the engine definition.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F51: `FactsConceptChainsTests` after PR 4
+
+- **Break:** PR 4 removed `FactsConceptChains` (F37), but `tests/Engine.Tests/Model/FactsConceptChainsTests.cs` stayed, so `Engine.Tests` did not compile.
+- **Cause:** a gap of PR 4.
+- **Disabled:** none.
+- **Removed tests:** `FactsConceptChainsTests` (all cases). `MergedChains` replaces the class (F38).
+- **Ignored tests:** none.
+- **Fix needs:** none.
