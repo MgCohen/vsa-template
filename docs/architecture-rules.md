@@ -1,6 +1,6 @@
 # VSA checks
 
-The VSA checks ship with the framework and run on the modules of the consumer. Libraries do the work: the .NET analyzers, Roslyn, `System.Reflection.Metadata`, NUnit and NSubstitute. VSA adds base classes and one architecture definition (`src/packs/Vsa/Definition/VsaArchitecture.cs`, see `architecture-engine.md`).
+The VSA checks ship with the framework and run on the modules of the consumer. Libraries do the work: the .NET analyzers, Roslyn, `System.Reflection.Metadata`, NUnit and NSubstitute. VSA adds base classes and one architecture definition (`src/packs/Vsa/Definition/VsaDefinition.cs`, see `architecture-engine.md`).
 
 ## Levels
 
@@ -27,7 +27,7 @@ The editor and the build run the first group in each consumer project. The build
 | `UMP010104` | Analyzers | A file has one top-level type. Option `allow_same_name` permits `Module` and `Module<T>`. Formatting, warning. |
 | `UMP010105` | Analyzers | Members are ordered by kind, then by access, then static before instance. Options: `kind_order`, `access_order`, `static_first`. Formatting, warning. |
 | `UMP010106` | Analyzers | The code has no comments: no `//`, no `/* */`, no `///` and no `/** */`, also after a directive such as `#pragma`. A directive, for example `#region`, is not a comment. Code in an inactive `#if` is not checked. Formatting, warning. |
-| `UMP010107` | Analyzers | A `Configure`, `Define` or `Rules` override of a definition (an `Architecture`, a `Block` record or a concept) does not call its base level. The engine calls each level of the inheritance chain, from the base down. Warning. |
+| `UMP010107` | Analyzers | A `Configure`, `Define` or `Rules` override of a definition (an `Definition`, a `Block` record or a concept) does not call its base level. The engine calls each level of the inheritance chain, from the base down. Warning. |
 | `UMP020101` | Architecture | Each type uses only the parts that the VSA definition permits. A plugin module is a base, and it uses no module. |
 | `UMP020102` | Architecture | Each type exposes another part only within the access of its rule, for example a handler uses `Domain` but does not expose it outside its assembly. |
 | `UMP020201` | Architecture | Each type is assignable to the `OfType` of its part, for example a handler in `Handlers.Requests` inherits `RequestHandler<,>`. |
@@ -50,7 +50,7 @@ Retired analyzer IDs: `UMP010202`, `UMP010203`, `UMP010204`, `UMP010205`, `UMP01
 
 ### Rule lines of the VSA definition
 
-`VsaArchitecture.Rules` has these lines. Each code is in the table above. `VsaAppTests` has a type that obeys and a type that breaks each line.
+`VsaDefinition.Rules` has these lines. Each code is in the table above. `VsaAppTests` has a type that obeys and a type that breaks each line.
 
 | Rule | Line | Code |
 |---|---|---|
@@ -76,7 +76,7 @@ The deny lines check the part of the used type:
 
 ### Rules between the kernel layers
 
-`VsaArchitecture.KernelRules` gives the uses between the VSA kernel layers. They are the project references of the kernel, with the references that these bring. A kernel part uses its own part and:
+`VsaDefinition.KernelRules` gives the uses between the VSA kernel layers. They are the project references of the kernel, with the references that these bring. A kernel part uses its own part and:
 
 | Kernel part | Kernel parts that it uses |
 |---|---|
@@ -91,7 +91,7 @@ The deny lines check the part of the used type:
 
 The rules do not limit the uses of `Core`, the uses to and from the top of the kernel, or a new top layer of a pack variant. A part below a VSA layer, or a record that derives from a VSA layer, has the rules of that layer.
 
-The check of `src/packs/Vsa/` uses `PackArchitecture`, which permits each use between kernel parts and does not read these rules. There, the project references enforce the layers.
+The check of `src/packs/Vsa/` uses `PackDefinition`, which permits each use between kernel parts and does not read these rules. There, the project references enforce the layers.
 
 ## Disabled rules
 
@@ -167,7 +167,7 @@ compiler (Roslyn 4.10 or later)
 | `Type` | The facts of one named type: its name, its kind, its request and response | `UMP010201` and the type findings of the check model (`UMP02xxxx`) |
 | `End` | Compile errors (only for a project of the check model) | The data findings of the check model (`UMP0308xx`) |
 
-The entry gives two facts through fact sources (`CompileHost`): the pack selection (`PackSource`, `PackSelection`) and the facts of the check model (`ModelSource`, `ProjectFacts`). The engine asks for them only when a rule needs them. The entry composes the app with a fixed module list (`FixedModules`) and with no module settings, because the compiler folder is not the folder of an app. It does no file I/O of its own: the engine reads the state of the check model.
+The entry gives two facts through fact sources (`CompileHost`): the pack selection (`PackSource`, `PackSelection`) and the facts of the check model (`ModelSource`, `CompileFacts`). The engine asks for them only when a rule needs them. The entry composes the app with a fixed module list (`FixedModules`) and with no module settings, because the compiler folder is not the folder of an app. It does no file I/O of its own: the engine reads the state of the check model.
 
 A rule is one class on a group base in `src/engine/App/Features/CodeCheck/Slices/CheckCode/`: `KernelRule` (group `01`, about any code) or `VsaRule` (group `02`, only in a compilation that selects the VSA pack). The engine finds each rule class in its assembly (`CodeRule.All`). A rule sets its `Number`, its `Title`, its `Message` and the defaults of its options, and it checks the facts of a file or of a type. A rule option wins over a global option.
 
@@ -297,7 +297,7 @@ The rule engine binds each type of the app to a part of the VSA definition. Its 
 
 ### Counts and matches
 
-The VSA definition has these count and match lines. S1 to S3 are in `Slice.Rules`, so each one has an implicit `Under<Slice>()`. M1 is in `VsaArchitecture.Rules` (see "Counts and matches" in `architecture-engine.md`):
+The VSA definition has these count and match lines. S1 to S3 are in `Slice.Rules`, so each one has an implicit `Under<Slice>()`. M1 is in `VsaDefinition.Rules` (see "Counts and matches" in `architecture-engine.md`):
 
 | ID | Rule | Line | Code |
 |---|---|---|---|
@@ -365,6 +365,6 @@ Add or replace services before the app starts. After the start, the test service
 
 1. If a built-in .NET rule does the check, set its severity in the root `.editorconfig`. This is the style of this repository only: the Umpire packages ship no native style, and a consumer sets its own.
 2. If one file or one type shows the problem, write a rule of the code check operation of the engine: a class on `KernelRule` or `VsaRule` in `src/engine/App/Features/CodeCheck/Slices/CheckCode/`. Set the next free `Number` of its group, and the defaults of its options. If the rule needs a fact that the compile job does not have, add the fact to `App/Plugins/Facts/Domain/Shared/Compile/` and read it in the analyzer entry (`src/engine/Entries/Analyzer/Facts/`).
-3. Else change the rules of the VSA definition (`src/packs/Vsa/Definition/VsaArchitecture.cs`).
+3. Else change the rules of the VSA definition (`src/packs/Vsa/Definition/VsaDefinition.cs`).
 4. Add tests. For a code rule, use `tests/Rules.Tests/AnalyzerTests.cs` (the Roslyn analyzer test library on the analyzer entry). For the engine, add a case to `tests/Architecture.Tests` with the fixture apps in `tests/Fixtures/Architecture/`.
 5. Add the rule to the table in this file.

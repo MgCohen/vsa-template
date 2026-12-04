@@ -54,7 +54,7 @@ The VSA kernel uses internal members of the kernel and of the messages, as the r
 
 The package `Umpire` depends on `Umpire.Engine`, which holds the analyzer entry of the engine and each DLL that it loads in `analyzers/dotnet/cs/`. The entry is the only Umpire analyzer. The VSA rules select their pack by namespace (`VsaRule.PackNamespace`, `PackSelection` in the analyzer entry): with no code entry, a reference to the assembly `Umpire.Vsa` selects VSA.
 
-`BundleSourceTests` makes sure that each bundle compiles the same files as its source projects, that a bundle lists whole folders with no `Exclude` of a subfolder, and that no source file is in two bundles. `_UmpireUseBundle=true` (private) makes the source mode (`src/packages/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The package `Umpire.Engine` builds its rule engine so, because the engine loads the definition of an app and its `Architecture` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Architecture` and `Concept` use `protected` members and internal call methods.
+`BundleSourceTests` makes sure that each bundle compiles the same files as its source projects, that a bundle lists whole folders with no `Exclude` of a subfolder, and that no source file is in two bundles. `_UmpireUseBundle=true` (private) makes the source mode (`src/packages/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The package `Umpire.Engine` builds its rule engine so, because the engine loads the definition of an app and its `Definition` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Definition` and `Concept` use `protected` members and internal call methods.
 
 ## Layout rules
 
@@ -107,13 +107,13 @@ This table is a guideline. **Not enforced in 0.1.0.**
 
 ```
 engine CheckModel operation (src/engine/App/Features/Model)
-├─ snapshots of the compile                       analyzer entry: ProjectFacts
+├─ facts files of the compile                    analyzer entry: CompileFacts
 ├─ facts of an External DLL                      Facts plugin: DllSource (MetadataLoadContext)
-└─ model rules on the app model                   Model domain: Rules/
+└─ model rules on the architecture               Model domain: Rules/
 
 ArchitectureTest<T> (a test of a definition, src/packs/Vsa/Tests/Unit)
 ├─ reflection: the base types of one type        TypeFactsOf
-└─ ResolvedArchitecture.Place, DecisionFor        kernel definition, Queries: PartOf, ResolvedArchitecture
+└─ ResolvedDefinition.Place, DecisionFor          kernel definition, Queries: PartOf, ResolvedDefinition
 ```
 
 The queries (`src/framework/Kernel/Definition/Queries/`) take plain facts (`TypeFacts` of the definition API: file, assembly, base types, the type arguments of the base types, uses), so a tool with no DLL reader can ask the same questions. They use only the definition API and `Umpire.Utility`, so they ship in `Umpire.Definition.dll`. The engine and the definition test base (`src/packs/Vsa/Tests/Unit/` and the package `Umpire.Testing`) ask the same code, and a test project gets no engine module. `src/engine/Versions` (`Umpire.Engine.Versions`) has no pack reference. The engine app and the `umpire` tool bundle it for the version check.
@@ -124,8 +124,8 @@ The runtime references no definition code. The type helpers `LoadedTypes` and `C
 
 | | Definition (data for the engine) | Runtime (logic) |
 |---|---|---|
-| Generic | `Architecture`, `Architecture<TKernel>`, `Concept`, `External`, `Host`, `Hosts`, the block kind records (`Umpire.Architecture.Blocks`: `Block`, `App`, `Definition`, `Kernel`, `Component`; `Umpire.Kernels.Blocks`: `Core`, `record Module : Component`, `Pack`), `MessagesComponent` | `App`, `AppHost`, `Kernel`, `Core`, `class Module`, `AppTypes` |
-| VSA | `VsaArchitecture`, `record Layer : Concept`, the VSA layers, the module kinds `record Feature : Module` and `record Plugin : Module`, `UmpireLibraries` | `VsaKernel`, `class Plugin : Module` |
+| Generic | `Definition`, `Definition<TKernel>`, `Concept`, `External`, `Host`, `Hosts`, the block kind records (`Umpire.Architecture.Blocks`: `Block`, `App`, `Definition`, `Kernel`, `Component`; `Umpire.Kernels.Blocks`: `Core`, `record Module : Component`, `Pack`), `MessagesComponent` | `App`, `AppHost`, `Kernel`, `Core`, `class Module`, `AppTypes` |
+| VSA | `VsaDefinition`, `record Layer : Concept`, the VSA layers, the module kinds `record Feature : Module` and `record Plugin : Module`, `UmpireLibraries` | `VsaKernel`, `class Plugin : Module` |
 
 - The definition names a runtime class only by its `Type`, for example `rules.For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`. Where two types have the same name, write the full name of the runtime class, or use an alias, for example `using VsaKernel = Umpire.Vsa.Composition.VsaKernel;`.
 - A class at the top of a block folder binds to the block part, for example the module class of a feature module binds to `Feature`.

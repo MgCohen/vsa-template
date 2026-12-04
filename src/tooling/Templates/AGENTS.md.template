@@ -12,7 +12,7 @@ Instructions for AI coding agents (and humans) working in SampleApp. SampleApp u
 | `App/Features/<Name>/`| One feature module: its module class, `Domain/`, `Infrastructure/`, `Presenters/` and `Slices/<Slice>/` |
 | `App/Plugins/<Name>/`| One plugin module: a base of the same layers in each module. It has one folder for each layer, and no `Slices/` |
 | `App/Tests/`     | A nested project: one unit test file for each module                |
-| `Definition/`    | Optional: a nested project (`Definition/<Name>.Definition.csproj`) with the architecture class of the app, its records and its externals. The app does not reference it |
+| `Definition/`    | Optional: a nested project (`Definition/<Name>.Definition.csproj`) with the definition class of the app, its records and its externals. The app does not reference it |
 
 The app has one root project. A module, a slice or a plugin needs no project: add only its files. A nested project (for example `App/Tests/`) is optional, and the root project does not compile its folder. The folders select the layers, and the rule engine checks each use against the VSA definition after the build.
 

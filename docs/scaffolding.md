@@ -14,7 +14,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | `add request <Name> -m <Module>` | Request, response, handler | None |
 | `add command <Name> -m <Module>` | Command, result, handler | None |
 | `add plugin <Name>` | Plugin root (inherits `Plugin`), `Contracts/Commands/` with the base command `<Name>Step<TResult>` | None |
-| `add pack <Name>` | In `App/Packs/<Name>/`: the kernel project `Kernel/` (`<Name>Kernel`) and the definition project `Definition/` (`<Name>Architecture`). See `pack-variants.md` | None |
+| `add pack <Name>` | In `App/Packs/<Name>/`: the kernel project `Kernel/` (`<Name>Kernel`) and the definition project `Definition/` (`<Name>Definition`). See `pack-variants.md` | None |
 | `test [-c <configuration>]` | None | None. It runs `dotnet run --project` for each project of the app whose name ends with `.Tests`, so it needs no `test` entry in `global.json` |
 | `check [-c <Debug\|Release>] [--mode <Warn\|Error>]` | None | None. It builds the app and runs the check job with the rule engine of the app. See "The check of an app" |
 | `doctor` | None | None |
@@ -39,7 +39,7 @@ Rules for all commands:
 
 ## The tool is an app
 
-The tool is a VSA app with a console host, in `src/tooling/`. `App/Program.cs` is the chain `AppBuilder<UmpireTool>.WithHost(new ToolHost(args)).WithModules(ToolModules.All()).WithSettings(new NoSettings()).Run()`: the tool gives its fixed modules and has no module settings. The build checks `src/tooling/` as a block (`UmpireBlock`), with the definition `src/tooling/Definition/` (`ToolArchitecture`). The assembly name and the package id are `Umpire.Cli`.
+The tool is a VSA app with a console host, in `src/tooling/`. `App/Program.cs` is the chain `AppBuilder<UmpireTool>.WithHost(new ToolHost(args)).WithModules(ToolModules.All()).WithSettings(new NoSettings()).Run()`: the tool gives its fixed modules and has no module settings. The build checks `src/tooling/` as a block (`UmpireBlock`), with the definition `src/tooling/Definition/` (`ToolDefinition`). The assembly name and the package id are `Umpire.Cli`.
 
 | Part | Type | Job |
 |---|---|---|

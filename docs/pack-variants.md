@@ -1,6 +1,6 @@
 # Pack variants
 
-A pack variant is a pack that inherits the architecture of another pack and adds parts and rules to it. A VSA variant inherits `VsaArchitecture`, adds only, and keeps each decision of the base. The fixture `tests/Fixtures/PackVariant/` is the full example: the pack `Ecs` adds the module kind `EcsFeature`.
+A pack variant is a pack that inherits the architecture of another pack and adds parts and rules to it. A VSA variant inherits `VsaDefinition`, adds only, and keeps each decision of the base. The fixture `tests/Fixtures/PackVariant/` is the full example: the pack `Ecs` adds the module kind `EcsFeature`.
 
 ## When to write a variant
 
@@ -9,21 +9,21 @@ A pack variant is a pack that inherits the architecture of another pack and adds
 | Some rules about the code of one app | A definition project in the app, for example `src/engine/Definition/` |
 | A new module kind, its bases and its rules | A pack variant in `App/Packs/<Name>/` |
 | A part in each module of a base kind | A pack variant that overrides a define method |
-| A different architecture, not VSA | A new definition that inherits `Architecture<TKernel>`, with its own kernel (a block with no app: `Architecture`, `tests/Fixtures/Architecture/LayeredApp`) |
+| A different architecture, not VSA | A new definition that inherits `Definition<TKernel>`, with its own kernel (a block with no app: `Definition`, `tests/Fixtures/Architecture/LayeredApp`) |
 
 ## The pack and its two checks
 
 ```
-PackVariant/                             app block: app class PackVariantApp, definition EcsArchitecture
+PackVariant/                             app block: app class PackVariantApp, definition EcsDefinition
 └─ App/                                  the App root
    ├─ PackVariantApp.cs                  public class PackVariantApp : App<EcsKernel>;
    ├─ Features/Inventory/                a feature module
    ├─ EcsFeatures/Combat/                an EcsFeature module
    │  └─ CombatModule.cs, Components/, Systems/
-   └─ Packs/Ecs/                         pack block: check entry EcsArchitecture, definition PackArchitecture
-      ├─ Definition/                     Ecs.Definition.csproj: EcsArchitecture and its concept records
+   └─ Packs/Ecs/                         pack block: check entry EcsDefinition, definition PackDefinition
+      ├─ Definition/                     Ecs.Definition.csproj: EcsDefinition and its concept records
       ├─ Kernel/                         Ecs.Kernel.csproj: EcsKernel, and EcsSystem, the base of each system
-      └─ Tests/                          Ecs.Tests: the tests of EcsArchitecture
+      └─ Tests/                          Ecs.Tests: the tests of EcsDefinition
 ```
 
 A pack variant is not a package, so the app keeps the default pack `Umpire.Vsa`. A variant has two projects. Its kernel is runtime code, and its architecture names that kernel:
@@ -32,8 +32,8 @@ A pack variant is not a package, so the app keeps the default pack `Umpire.Vsa`.
 // Kernel/EcsKernel.cs: the app names it
 public class EcsKernel : VsaKernel;
 
-// Definition/EcsArchitecture.cs: check-time only
-public sealed class EcsArchitecture : VsaArchitecture<EcsKernel> { ... }
+// Definition/EcsDefinition.cs: check-time only
+public sealed class EcsDefinition : VsaDefinition<EcsKernel> { ... }
 ```
 
 ```mermaid
@@ -47,10 +47,10 @@ flowchart LR
 
 | Check | Block folder | Definition | Checks |
 |---|---|---|---|
-| App | `PackVariant/` | `EcsArchitecture`, from the kernel `EcsKernel` | `App/`, `App/Features/`, `App/EcsFeatures/`. `App/Packs/Ecs/` is one part |
-| Pack | `PackVariant/App/Packs/Ecs/` | `PackArchitecture`, with `EcsArchitecture` | `Definition/`, `Kernel/`, `Tests/` |
+| App | `PackVariant/` | `EcsDefinition`, from the kernel `EcsKernel` | `App/`, `App/Features/`, `App/EcsFeatures/`. `App/Packs/Ecs/` is one part |
+| Pack | `PackVariant/App/Packs/Ecs/` | `PackDefinition`, with `EcsDefinition` | `Definition/`, `Kernel/`, `Tests/` |
 
-`VsaArchitecture` marks `App/Packs/` with `AddBlockGroup<Pack>("Packs")`. So the app check binds each type of `App/Packs/<Name>/` to the part `Pack`, and the pack check checks its uses. The app class, the app host (`App/Host/`) and each feature and plugin module may use `Pack`. The app views (`Views/`) may not use `Pack`: a view uses only presenters. A pack place uses nothing in the app.
+`VsaDefinition` marks `App/Packs/` with `AddBlockGroup<Pack>("Packs")`. So the app check binds each type of `App/Packs/<Name>/` to the part `Pack`, and the pack check checks its uses. The app class, the app host (`App/Host/`) and each feature and plugin module may use `Pack`. The app views (`Views/`) may not use `Pack`: a view uses only presenters. A pack place uses nothing in the app.
 
 The build of the app also checks the pack block. Run only the pack check by hand:
 
@@ -63,7 +63,7 @@ dotnet umpire-engine.dll jobs build --project App/Packs/Ecs --bin <host output>
 A variant overrides `Define` and `Rules`, and writes only its additions. It does not call the base: the engine calls each level of the chain, from the base down (`UMP010107`).
 
 ```csharp
-public sealed class EcsArchitecture : VsaArchitecture<EcsKernel> {
+public sealed class EcsDefinition : VsaDefinition<EcsKernel> {
     protected override void Define(Part root, Part kernel) {
         var ecs = root.AddGroup<EcsFeature>();
         ecs.Add<Components>();
@@ -98,14 +98,14 @@ The host finds `CombatModule`, because it inherits `Module`. A new module kind n
 |---|---|
 | A rule that names a concept, for example `For<Domain>()` | Yes, if the kind has that part |
 | A rule with `Under<Feature>()` or `InOther<Feature>()` | No. Write the rule again with `EcsFeature` |
-| A rule with `Feature` as its subject, for example `For<Feature>().And<Plugin>().Uses<Pack>()` | No. `EcsArchitecture` writes `Systems` uses `Pack` again |
+| A rule with `Feature` as its subject, for example `For<Feature>().And<Plugin>().Uses<Pack>()` | No. `EcsDefinition` writes `Systems` uses `Pack` again |
 | The closed boundary of a group | Yes: one `EcsFeature` does not use another `EcsFeature` |
 | A rule on `Module`, the base of `EcsFeature` | Yes: a rule on a concept covers each derived concept |
 | `For<Module>(Depth.Self).Uses<Kernel>()` | Yes, for the module class of the kind |
 
 ## Overlays and derived records
 
-The body of each base group is in its record: `Feature.Define`, `Plugin.Define` and `Slice.Define`. The kernel body is in `VsaArchitecture.Define`, on the `kernel` part. A variant adds a part to each placed block of a kind with an overlay:
+The body of each base group is in its record: `Feature.Define`, `Plugin.Define` and `Slice.Define`. The kernel body is in `VsaDefinition.Define`, on the `kernel` part. A variant adds a part to each placed block of a kind with an overlay:
 
 ```csharp
 protected override void Define(Part root, Part kernel) {
@@ -117,14 +117,14 @@ To stack the body of a block record on each found part, use `root.For<Feature>()
 
 A new kind can derive from a base record to get its body: `record EcsFeature : Feature`. Then the new group has the feature parts and adds its own in its `Define`. The rules that name `Feature` also cover it.
 
-A variant does not remove or move a base part. `PackVariantTests` checks that the variant keeps each decision of `VsaArchitecture`.
+A variant does not remove or move a base part. `PackVariantTests` checks that the variant keeps each decision of `VsaDefinition`.
 
 ## Tests of the variant
 
-A pack tests its variant in `App/Packs/<Name>/Tests/`, with `VsaArchitectureTest<TArchitecture>`. The test project is nested, so the root project of the app does not compile it.
+A pack tests its variant in `App/Packs/<Name>/Tests/`, with `VsaArchitectureTest<TDefinition>`. The test project is nested, so the root project of the app does not compile it.
 
 ```csharp
-public sealed class EcsArchitectureTests : VsaArchitectureTest<EcsArchitecture> {
+public sealed class EcsArchitectureTests : VsaArchitectureTest<EcsDefinition> {
     [Test]
     public void A_system_uses_the_components_of_its_own_module() {
         var system = At<DamageSystem>("App/EcsFeatures/Combat/Systems");
@@ -145,7 +145,7 @@ The concept records have the names of folders, so a name can resolve to a namesp
 2. If the file is inside the namespace of the concept records, put some `using` directives outside the namespace.
 3. Add an alias inside the namespace.
 
-In the fixture, step 1 is enough. `EcsArchitecture` is in `PackVariant.Packs.Ecs.Definition`, and the `using` inside the namespace wins over the sibling namespace `PackVariant.Packs.Ecs.Kernel`:
+In the fixture, step 1 is enough. `EcsDefinition` is in `PackVariant.Packs.Ecs.Definition`, and the `using` inside the namespace wins over the sibling namespace `PackVariant.Packs.Ecs.Kernel`:
 
 ```csharp
 namespace PackVariant.Packs.Ecs.Definition;
@@ -195,13 +195,13 @@ protected override void Rules(RuleBook rules) {
 | `Kernel/<Name>.Kernel.csproj` | `netstandard2.0`, so a root with each target can reference it |
 | `Kernel/<Name>Kernel.cs` | `public class <Name>Kernel : VsaKernel;` |
 | `Definition/<Name>.Definition.csproj` | `netstandard2.0`, and a reference to `../Kernel/<Name>.Kernel.csproj` |
-| `Definition/<Name>Architecture.cs` | `public class <Name>Architecture : VsaArchitecture<<Name>Kernel>;` |
+| `Definition/<Name>Definition.cs` | `public class <Name>Definition : VsaDefinition<<Name>Kernel>;` |
 
 Then do these steps:
 
 1. Change the app class to `App<<Name>Kernel>`.
 2. Add the concept records to `Definition/`.
-3. Add the parts and the rules to `<Name>Architecture`.
+3. Add the parts and the rules to `<Name>Definition`.
 4. Put the bases of the new module kind in `Kernel/`.
 
 ## Non-goals

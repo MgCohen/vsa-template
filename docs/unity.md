@@ -59,11 +59,11 @@ Unity gives the analyzer no MSBuild property and no project file. The check work
 ```text
 Unity compile of each assembly
 └─ analyzer entry: search up from the source folders → nearest .umpireconfig
-   └─ writes State/Snapshots/<Assembly>.snapshot.json      (no TFM suffix)
+   └─ writes State/Facts/<Assembly>.facts.json      (no TFM suffix)
 
 After each reload, the Unity Editor (vsa-unity) runs:
 dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
-├─ writes State/Architectures/<FullTypeName>.architecture.json
+├─ writes State/Definitions/<FullTypeName>.definition.json
 └─ checks all types from State/
 ```
 
@@ -74,10 +74,10 @@ dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
 | Topic | Rule |
 |---|---|
 | `--project` | Optional. With no `--project`, the block search starts at `--block` |
-| Projects of the block | From `State/Snapshots/`. With snapshots, the IDE `.csproj` files give no `UMP030305` or `UMP030306` |
-| `Definition/` with an asmdef | Valid if a snapshot has its root in `Definition/`: no `UMP030308` |
+| Projects of the block | From `State/Facts/`. With facts files, the IDE `.csproj` files give no `UMP030305` or `UMP030306` |
+| `Definition/` with an asmdef | Valid if a facts file has its root in `Definition/`: no `UMP030308` |
 | Definition DLL | In `Library/ScriptAssemblies`, so `--bin` has it. No `umpire-definitions/` copy |
-| Unity packages | No snapshot: `Library/` and `Packages/` are ignored folders |
+| Unity packages | No facts file: `Library/` and `Packages/` are ignored folders |
 
 ## Build output
 

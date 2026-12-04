@@ -87,7 +87,7 @@ public sealed class StateFiles {
     public SavedDefinition? Definition(string fullTypeName) =>
         Definitions.FirstOrDefault(a => a.Name == fullTypeName);
 
-    // The clean step: deletes each facts file file whose project file does not exist. It returns the deleted files.
+    // The clean step: deletes each facts file whose project file does not exist. It returns the deleted files.
     public IReadOnlyList<string> Clean() {
         var removed = new List<string>();
         foreach (var file in Files(Layout.Facts, StateLayout.FactsExtension)) {
