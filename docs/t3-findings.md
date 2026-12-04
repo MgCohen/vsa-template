@@ -61,10 +61,10 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F52 | Cost of the stamp inputs | 5 | More checks again, by design |
 | F53 | Source files with no compile | 5 | Accepted |
 | F60 | Old state folders | 6 | Not read |
-| F61 | New inner block and the outer stamp | 6 | Recorded, 1 test changed |
+| F61 | New inner block and the outer stamp | 6 | Fixed: inner configs hashed |
 | F62 | Names that stay for the package work | 6 | Kept |
 | F63 | Name clashes of the renames | 6 | Aliases and other names |
-| F64 | Field `id` of a part row | 6 | Version 3 kept, 1 test changed |
+| F64 | Field `id` of a part row | 6 | Decided: version 4 |
 
 ## F1: facts top fields for T1
 
@@ -490,7 +490,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 ## F46: stamp inputs
 
 - **Rule:** the stamp hashes each input that the check of the block reads. A false skip (the findings change, and the hash does not) is a bug. A false check again is only a cost (F52).
-- **Inputs:** the engine (the entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine), the run (used block or not, `--skip`, references, source root, ignored folders, project checks), the check entry, the definition file, all facts files in `State/Facts/` with no `root` value and the shipped `libraries/*.json`, the `.umpireconfig` files of the block and of the job folder, and the bin inputs: the content of the app DLLs of the block, of each bin DLL with a definition type or the check entry assembly, and of each DLL in `umpire-definitions/`, the Umpire versions of the project files and of `*.deps.json`, and the definition folders with source below the block. CRLF counts as LF. A file that cannot be read gives a new random value.
+- **Inputs:** the engine (the entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine), the run (used block or not, `--skip`, references, source root, ignored folders, project checks), the check entry, the definition file, all facts files in `State/Facts/` with no `root` value and the shipped `libraries/*.json`, the `.umpireconfig` files of the block, below the block (F61) and of the job folder, and the bin inputs: the content of the app DLLs of the block, of each bin DLL with a definition type or the check entry assembly, and of each DLL in `umpire-definitions/`, the Umpire versions of the project files and of `*.deps.json`, and the definition folders with source below the block. CRLF counts as LF. A file that cannot be read gives a new random value.
 - **Paths:** the facts hash has no `root` value, and each config name and path is relative to the job root, so a stamp in git matches in another clone, worktree or CI.
 - **No State folder:** no skip and no stamp write. The old fallback folder `artifacts/umpire-checks/` is removed. `SpikeRunTests` (a fixture with no `.umpireconfig`) now expects no stamp and no `UMP030202`.
 - **Race:** the write keeps the inputs that the compare read, and reads again only the definition file. So a facts file that a parallel compile writes during the check gives a check again at the next run.
@@ -559,12 +559,12 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F61: new inner block and the outer stamp
 
-- **Break:** a new `.umpireconfig` with `umpire.architecture` in a part folder makes an inner block. It is not an input of the stamp of the outer block. If the outer block has a clean stamp, the run skips the outer check (`UMP030202`), and `UMP020401` does not come.
-- **Cause:** the stamp reads only the root and block `.umpireconfig` (F46).
+- **Rule:** the stamp of a block hashes each `.umpireconfig` below the block (`SourceFiles.ConfigFiles`, ignored folders left out). The name of each input is the path relative to the job root, so the set of inner block folders is an input too. A new, changed or deleted inner `.umpireconfig` checks the outer block again.
+- **Cause:** before the fix, the stamp read only the root and block `.umpireconfig` and the configs of the job (F46). A new inner block did not stop the skip, and `UMP020401` did not come.
 - **Disabled:** none.
-- **Changed tests:** `RunEngineTests.An_unmarked_block_in_a_part_folder_gives_UMP020401` deletes the stamps of Notes first. It failed after `ChangesTests.The_inputs_have_the_definition_data_the_facts_and_the_config_of_the_block` wrote a clean stamp.
+- **Tests:** `ChangesTests.A_new_umpireconfig_file_of_an_inner_block_changes_the_inputs`. `RunEngineTests.An_unmarked_block_in_a_part_folder_gives_UMP020401` and `A_severity_of_none_in_the_umpireconfig_of_the_block_turns_a_rule_off` do not delete the Notes stamps.
 - **Ignored tests:** none.
-- **Fix needs:** a decision if the inner block list (or each `.umpireconfig` in the block folder) is an input of the stamp.
+- **Fix needs:** none.
 
 ## F62: names that stay for the package work
 
@@ -588,10 +588,11 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F64: field `id` of a part row
 
-- **Break:** the part row of the definition data has the field `id` (`DataPart.Id`), not `path`. The version stays 3. A file in `State/Definitions/` with the field `path` gives `UMP030801` ("has the field path, but DataPart does not have it") until the next build writes it again.
+- **Break:** the part row of the definition data has the field `id` (`DataPart.Id`), not `path`. The version is 4. The reader refuses each other version ("The definition data has the version 3. This tool reads 4."), so an old file gives a format error until the next build writes it again.
 - **Cause:** the part id is not a folder path. The stamp keeps its field `path`, because it is a folder path.
+- **Decision:** version 4, because the shape of a part row changed.
 - **Disabled:** none.
-- **Changed tests:** `DefinitionTextTests.The_text_has_the_version_and_no_rule_text_and_no_rule_ID` checks that no rule row has an `id`. `DefinitionFileTests.A_bad_architecture_file_gives_a_format_error` changes the field `id`.
+- **Changed tests:** `DefinitionTextTests.The_text_has_the_version_and_no_rule_text_and_no_rule_ID` checks that no rule row has an `id`. `DefinitionFileTests.A_bad_architecture_file_gives_a_format_error` changes the field `id`. `DefinitionTextTests` expects `"version":4`.
 - **Ignored tests:** none.
 - **Fix needs:** none.
 

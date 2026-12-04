@@ -635,7 +635,7 @@ The Changes operation runs for each block, after Blocks. It makes the SHA-256 ha
 | Target | The check entry of the block (`BlockEntry.Key`, for example `App` or `Definition: <type>`) |
 | Definition data | The hash of the definition file in `State/Definitions/` that the check uses (`StateModel.DefinitionNameOf`) |
 | Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name, with no `root` value. Also each shipped library file (`libraries/*.json` next to the engine) |
-| Config | The root and the nearest `.umpireconfig` of the block, and the nearest and the root `.umpireconfig` of the job folder. The name is the path relative to the job root |
+| Config | The root and the nearest `.umpireconfig` of the block, each `.umpireconfig` below the block (inner blocks), and the nearest and the root `.umpireconfig` of the job folder. The name is the path relative to the job root |
 | Bin | The content hash of the app DLLs of the block, of each bin DLL with a definition type or with the assembly of the check entry, and of each DLL in `<bin>/umpire-definitions/`. The Umpire package versions of the project files and of `*.deps.json` in the bin. The definition folders with source below the block and the own definition folder |
 
 The job root is the folder of the root config of the job folder, else the folder above `State/`. All stamp paths and names use the job root, also for a used block with its own root config. CRLF counts as LF. A file that cannot be read gives a new random value, so the block is checked. The mode and the outer `--block` are not inputs. If the saved `path` and `value` are equal to the current ones, the check of the block does not run (`UMP030202`). The check writes the stamp only after a check with no error and no warning, so a skip hides no finding. The write keeps the inputs that the compare read, and reads again only the definition file, because ExportModel can write it. With no State folder, no block is skipped and no stamp is written. Before the compare, the operation deletes each stamp whose folder does not exist.
@@ -646,14 +646,14 @@ All check state is in one folder `State/` at the root of the app. A build of the
 
 ```text
 State/
-├─ Definitions/  <FullTypeName>.definition.json   one file for each architecture
-├─ Facts files/      <Assembly>.facts.json           one file for each assembly
-└─ Stamps/         <path>.stamp                       one file for each checked folder
+├─ Definitions/  <FullTypeName>.definition.json  one file for each architecture
+├─ Facts/        <Assembly>.facts.json           one file for each assembly
+└─ Stamps/       <path>.stamp                    one file for each checked folder
 ```
 
 | Folder | Contains | Only writer |
 |---|---|---|
-| `Definitions/` | The definition data (version 3), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
+| `Definitions/` | The definition data (version 4), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
 | `Facts/` | The facts of a project (version 5), `block`, `projectFile` | The analyzer entry, at the end of a compile |
 | `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
 
@@ -676,7 +676,7 @@ umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the arch
 
 **Files.**
 
-- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 3 (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
+- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 4 (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
 - **Facts file name.** The name is `<Assembly>.facts.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.facts.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one facts file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a facts file (see "Analyzer" in `check-model.md`).
 - **Stamp file.** The name comes from the folder path relative to the job root (see the Changes operation above). For a path with only letters, digits, `_`, `-`, spaces and `/`, each `/` becomes `.`, for example `src.engine.stamp`. The job root has `root.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, or the folder name `root`) also gets `-` and the first 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp` for `../packs/Vsa`. A character that a file name cannot have becomes `_`. The file holds one JSON object: `path` (relative to the job root, `/` separators, `.` for the root) and `value` (the hex SHA-256 hash of the inputs). The compare uses both fields. `StampFiles.Write` writes it with `StateFile.Save`: a fixed property order, LF and no BOM.
 

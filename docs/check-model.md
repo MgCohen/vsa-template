@@ -36,8 +36,8 @@ A build writes the check state to `State/` at the root of the app (see "State fi
 
 | File | Contains | Only writer |
 |---|---|---|
-| `Definitions/<FullTypeName>.definition.json` | The definition data (version 3): types, parts, rules and the explicit options of each level | ExportModel of `jobs build` (`DefinitionExport`, `DefinitionFile.Write`) |
-| `Facts files/<Assembly>.facts.json` | The facts of a project (version 5): `types`, and the top fields `project`, `root`, `block`, `projectFile`, `target`, `notCompiled` | The analyzer, at the end of a compile |
+| `Definitions/<FullTypeName>.definition.json` | The definition data (version 4): types, parts, rules and the explicit options of each level | ExportModel of `jobs build` (`DefinitionExport`, `DefinitionFile.Write`) |
+| `Facts/<Assembly>.facts.json` | The facts of a project (version 5): `types`, and the top fields `project`, `root`, `block`, `projectFile`, `target`, `notCompiled` | The analyzer, at the end of a compile |
 | `Stamps/` | One stamp for each checked folder (`<path>.stamp`) | The check |
 
 The check config (mode, severities, folder aliases, ignored folders, inner blocks, input files) is not a file. The check makes it from `.umpireconfig` and the project files at each run. The facts of an `External` DLL (`DllProjectFacts`) stay in memory for one job. An app DLL with no facts file is not checked.
@@ -46,10 +46,10 @@ A writer does not write a file again if only its date is different. A writer lea
 
 ### Definition file
 
-The definition file holds the definition data, version 3. `DefinitionExport` writes it from the definition as the code wrote it. The file holds no compiled data: no use pairs, no generated rules and no generated counts. The reader (`DataResolve`) makes the resolved definition from the file at each run. `Decisions` then gives the same decision for each pair of parts as the definition API.
+The definition file holds the definition data, version 4. `DefinitionExport` writes it from the definition as the code wrote it. The file holds no compiled data: no use pairs, no generated rules and no generated counts. The reader (`DataResolve`) makes the resolved definition from the file at each run. `Decisions` then gives the same decision for each pair of parts as the definition API.
 
 ```json
-{"version":3,"name":8,"kernel":31,"modifiers":["closed","sameConcept"],
+{"version":4,"name":8,"kernel":31,"modifiers":["closed","sameConcept"],
  "types":[{"name":"Umpire.Architecture.Blocks.App","assembly":"Umpire.Architecture"}],
  "parts":[{"concept":1,"id":"App","tags":["block"],"folder":"App"},
           {"concept":13,"id":"App:{Pack}","tags":["group","block","block-place"],"folder":"Packs"}],
@@ -59,7 +59,7 @@ The definition file holds the definition data, version 3. `DefinitionExport` wri
 
 | Field | Contains |
 |---|---|
-| `version` | 3. A file of another version is not read. The next build writes it again |
+| `version` | 4. A file of another version is not read. The next build writes it again |
 | `name`, `kernel` | Indexes into `types`: the definition type and the `TKernel` of `Definition<TKernel>`. No `kernel` field if the definition has no kernel |
 | `modifiers` | The options of the definition (`DefinitionConfig.Defaults`) |
 | `types` | Each type that the file names, sorted by name, then by assembly. Each other field names a type by its index. A concept type has the `modifiers` of its `Configure` |

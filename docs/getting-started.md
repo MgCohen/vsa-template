@@ -87,7 +87,7 @@ Hello/
 ├─ Views/                  the Views root: the Blazor views
 ├─ AGENTS.md               the instructions for an agent in this app
 ├─ .umpireconfig           the Umpire file (TOML): the anchor of the app, artifacts/ and State/, the rule values and the module settings
-├─ State/                  the check state after the first build: Definitions/, Facts files/, Stamps/. Keep it in git
+├─ State/                  the check state after the first build: Definitions/, Facts/, Stamps/. Keep it in git
 ├─ nuget.config            the Umpire feed, with the token in GITHUB_TOKEN
 └─ .gitignore              the build folders and the local files
 ```
