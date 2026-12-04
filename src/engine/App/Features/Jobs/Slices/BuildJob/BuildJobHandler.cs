@@ -63,8 +63,9 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             ? await bus.Publish(new ExportModelCommand(app.Value, found.Bin, state, job.Mode!.Value), ct)
             : log.Skip<ExportModelCommand, ExportModelResult>();
         if (export.IsSuccess) {
+            var projects = found.ProjectsToCheck(find.IsUsed, app.Value.Projects);
             await bus.Publish(new CheckModelCommand(
-                tree.Current.Folder, export.Value.State, job.Mode, app.Value.Projects, tree.InnerFolders, export.Value.Definition,
+                tree.Current.Folder, export.Value.State, job.Mode, projects, tree.InnerFolders, export.Value.Definition,
                 export.Value.Libraries, export.Value.Chains), ct);
         } else {
             log.Skip<CheckModelCommand, CheckModelResult>();

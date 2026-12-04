@@ -36,12 +36,22 @@ sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuer
         IReadOnlyList<BlockEntry> files = folder is null ? above : [.. above, .. EntryFiles.Below(folder)];
         IReadOnlyList<BlockEntry> entries = [.. bin.Entries, .. files.Select(facts.Check)];
         var found = BlockSearch.Find(project, folder, entries, bin);
-        if (!found.IsSuccess || command.IsUsed) {
+        if (!found.IsSuccess) {
             return found;
         }
         var tree = found.Value.Blocks;
+        var built = new HashSet<string>(bin.Dlls.Select(dll => dll.Name), StringComparer.OrdinalIgnoreCase);
+        var names = ExpectedProjects.Of(tree.Current.Folder, tree.InnerFolders, options.IgnoredFolders, projects)
+            .Where(name => projects.ContainsKey(name) || built.Contains(name)).ToList();
+        var expected = found.Value with {
+            Projects = names,
+            NoFacts = [.. names.Where(name => !projects.ContainsKey(name))],
+        };
+        if (command.IsUsed) {
+            return expected;
+        }
         var used = UsedBlocks.Of(tree.Current.Folder, tree.Inner, entries, bin);
-        return WithProjects(found.Value with { Blocks = tree with { Used = used } });
+        return WithProjects(expected with { Blocks = tree with { Used = used } });
     }
 
     public static string NewerRuntime(NewerDll newer) =>
