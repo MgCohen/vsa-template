@@ -34,74 +34,23 @@ The model domain is generic: no part of it knows a slice or a feature. The domai
 
 A build writes the check state to `State/` at the root of the app (see "State files" in `architecture-engine.md`). The root `.umpireconfig` gives the folder with `umpire.paths.state` (default `State`, relative to that file). The option `--state` of a job gives another folder for one run.
 
-| File | Contains | Only writer |
-|---|---|---|
-| `Definitions/<FullTypeName>.definition.json` | The definition data (version 4): types, parts, rules and the explicit options of each level | ExportModel of `jobs build` (`DefinitionExport`, `DefinitionFile.Write`) |
-| `Facts/<Assembly>.facts.json` | The facts of a project (version 5): `types`, and the top fields `project`, `root`, `block`, `projectFile`, `target`, `notCompiled` | The analyzer, at the end of a compile |
-| `Stamps/` | One stamp for each checked folder (`<path>.stamp`) | The check |
+The stages, the records, the versions and the write rules of `State/` are in [data-model.md](data-model.md).
 
 The check config (mode, severities, folder aliases, ignored folders, inner blocks, input files) is not a file. The check makes it from `.umpireconfig` and the project files at each run. The facts of an `External` DLL (`DllProjectFacts`) stay in memory for one job. An app DLL with no facts file is not checked.
 
-A writer does not write a file again if only its date is different. A writer leaves out an empty list and a value that is false. A reader fails on an unknown field, another missing field or another format.
+### Definition data
 
-### Definition file
-
-The definition file holds the definition data, version 4. `DefinitionExport` writes it from the definition as the code wrote it. The file holds no compiled data: no use pairs, no generated rules and no generated counts. The reader (`DataResolve`) makes the resolved definition from the file at each run. `Decisions` then gives the same decision for each pair of parts as the definition API.
-
-```json
-{"version":4,"name":8,"kernel":31,"modifiers":["closed","sameConcept"],
- "types":[{"name":"Umpire.Architecture.Blocks.App","assembly":"Umpire.Architecture"}],
- "parts":[{"concept":1,"id":"App","tags":["block"],"folder":"App"},
-          {"concept":13,"id":"App:{Pack}","tags":["group","block","block-place"],"folder":"Packs"}],
- "rules":[{"selection":{"entries":[{"concept":55}],"filters":[{"type":"under","concept":53}]},
-           "verb":{"type":"use","selection":{"entries":[{"concept":41,"modifiers":["internal"]}]}}}]}
-```
-
-| Field | Contains |
-|---|---|
-| `version` | 4. A file of another version is not read. The next build writes it again |
-| `name`, `kernel` | Indexes into `types`: the definition type and the `TKernel` of `Definition<TKernel>`. No `kernel` field if the definition has no kernel |
-| `modifiers` | The options of the definition (`DefinitionConfig.Defaults`) |
-| `types` | Each type that the file names, sorted by name, then by assembly. Each other field names a type by its index. A concept type has the `modifiers` of its `Configure` |
-| `folderAliases` | The folder aliases of the code, if the code sets them |
-| `parts` | One row for each part, in preorder |
-| `rules` | One rule for each statement of the rule book, in the order of the code: the use rules, then the counts, then the traits |
-
-| Part field | Contains |
-|---|---|
-| `concept`, `id` | The concept and the id of the part: the concept names from the root, with `:` between them, and `{X}` for a group. The id gives the parent of the part |
-| `tags` | `group`, `block`, `block-place`, `kernel-root` |
-| `modifiers` | The options that `Define` sets on the part, and `requiredType` or `notRequiredType` of an `OfType<T>(required)` |
-| `folder` | The folder as the compiler resolved it. No field if the part has no folder |
-| `type`, `assembly` | An external part: `"type":"external"` and the assembly of the `External` |
-| `types`, `namePattern`, `takenBy`, `matches` | The `OfType` types, the name rule, the `TakenBy<T>` type, and the `Takes` and `TakenBy` matches of the part |
-
-A rule has a `selection` and a `verb`. A selection has `entries` (a concept, with modifiers) and `filters`. The selection holds the filters if all entries have the same filters, else each entry holds its own filters. The verb is `use` (with the modifier `deny` for `Denies`), `count`, `countTypes` or `are`.
-
-| Filter | Meaning |
-|---|---|
-| `under` | A part filter: the part is in the part tree under the concept |
-| `in` | A pair filter: the two types are in the same instance of the group. The modifier `other` gives another instance |
-
-Each tag has the base `ITag` and a role interface (`IModifier`, `IFilter`, `IPartTag`, `ILimit`, `ITraitTag`, `IVerb`). One converter reads and writes each tag. A tag with no data is a word, for example `"closed"`. A tag with data is an object with `type`, for example `{"type":"atLeast","value":3}`.
+The definition data holds no compiled data: no use pairs, no generated rules and no generated counts. The reader (`DataResolve`) makes the resolved definition from the file at each run. `Decisions` then gives the same decision for each pair of parts as the definition API.
 
 The reader gets each option from the first level that sets it: the rule entry, the part, the concept, the architecture, then `PartOptions.BuiltIn`. The `.umpireconfig` file is not a level.
 
 The reader gets the base types of each concept from an `IConceptChains`. Thus a rule of a base concept applies to the parts of its derived concepts. The check reads the chains from the facts files in `State/Facts/`, then from the library facts that the engine ships, then from the definition that the job loaded (the build job) or from the compilation (the analyzer). A concept with no chain gives a `UMP030802` warning "no facts of concept X", and it matches only itself. The analyzer does not check the types of a project if a concept has no chain (`UMP030807`, info). The build job checks them.
 
-The writer sorts the types, writes the fields in a fixed order and writes LF with no BOM, so two writes give the same bytes. Each rule form of the definition API has a form as data. A new trait needs a line in `TraitKind`, `TraitExport`, `TraitTag` and `TraitFit`, and the export fails until then.
+Each rule form of the definition API has a form as data. A new trait needs a line in `TraitKind`, `TraitExport`, `TraitTag` and `TraitFit`, and the export fails until then.
 
 ### Facts file
 
-| Level | Contains |
-|---|---|
-| Facts file | `version` 5, `project`, the T1 top fields, `filesWithNoType`, one `types` list |
-| Type entry | `local`, `name`, `assembly`, `paths` (written files only), `tags`, `relations` |
-| Tags | Kind, access, `abstract`, `static`, `sealed`, `record`, `partial`, `readonly`, `ref`, `mutable` |
-| Relation | `type` (`base`, `implements`, `expose`, `attribute`, `member-attribute`, `use`), `target` and `args` as indexes into `types`, `access` of `expose` |
-| Outside entry | `local` false. A `base` relation when the type is in the base chain of a local type |
-
-The facts have no line, no member and no file hash. The check finds the line of a finding in the source file (`Rules.PositionOf`). The writer sorts the types by name and assembly, and the relations by kind and target, and writes LF with no BOM. The known gaps are in [t3-findings.md](t3-findings.md).
+The facts have no line, no member and no file hash. The check finds the line of a finding in the source file (`Rules.PositionOf`). The known gaps are in [t3-findings.md](t3-findings.md).
 
 The facts of a type are complete: a check reads a source file only to find the line of a finding. A partial type is one entry with the path of each written file. The facts file does not have the part of a type or a rule, so a changed rule needs no compile.
 
@@ -121,16 +70,7 @@ flowchart LR
     M --> N[instances and group instances]
 ```
 
-| Member | Contains |
-|---|---|
-| `Inputs.Sources` | The source files of the definition project (`Sources.Files`, file marks). With no definition project: the definition file |
-| `Inputs.Config` | The check config of `.umpireconfig` as read (`CheckConfig`): mode, severities, folder aliases, ignored folders, inner blocks, input files. `StateInput.Config` replaces it for one load |
-| `Inputs.Definition` | The definition data of the definition file, as the code wrote it |
-| `Inputs.Facts` | The facts files as read: the own facts files, the referenced facts files of other blocks, the library facts and the other facts files in `State/` |
-| `MergedTypes` | One entry (`MergedType`) for each full name and assembly, from all facts files and the types of the definition data |
-| `Definition` | The resolved definition |
-| `Map.Bindings` | One `TypeBinding` for each type in the block: the part, the type and the files that placed it (no generated file, no file outside the block) |
-| `Map.Instances`, `Map.GroupInstances` | The instances (a part and its group values) and the group instances. The map computes them from the bindings |
+The members of the Architecture are in "Architecture" in [data-model.md](data-model.md).
 
 Merge rule of the types:
 

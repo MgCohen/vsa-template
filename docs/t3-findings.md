@@ -4,6 +4,75 @@ The T3 build changes the shape of the Umpire state files. This list gives each b
 
 The design source is the page "State File Shapes" (Agreed tab and Final review list).
 
+## Open items
+
+The items below still need a fix. The full text of each item is in its section.
+
+| Area | Items |
+|---|---|
+| Facts | 8 |
+| Definition data | 8 |
+| Architecture | 7 |
+| Stamps | 3 |
+| Rules and API | 8 |
+| Docs and tests | 4 |
+
+### Facts
+
+- F1: compute the T1 top fields on read, then remove them from `FactsDocument`.
+- F2: write only the direct interfaces in `implements`.
+- F3: decide the position of a use finding.
+- F4: give a file to each relation, or search the file of each use finding.
+- F5: add tag details and a member name on `expose`.
+- F7: decide the place and the freshness rule of the library facts (T5).
+- F11: add a kind on `use` only if a rule needs it.
+- F32: decide if the facts records need a strict read.
+
+### Definition data
+
+- F12: design the type place rules, then restore the export.
+- F15: decide one meaning for `Takes` and `TakenBy`.
+- F16: rewrite or ignore a definition file of an old shape.
+- F23: keep the match on the part, or give a selection a part path.
+- F24: use one statement list in the rule book, if the code order is necessary.
+- F25: decide if a definition from a package needs a mark.
+- F30: forbid instance state in `Configure`, or write the options of each part.
+- F31: decide if the file keeps the scope as a filter or as a field.
+
+### Architecture
+
+- F8: merge the library facts of the definition assemblies.
+- F17: resolve an entry of a base concept to its kinds.
+- F21: give library facts of the definition assemblies in source mode, then remove the bridge.
+- F22: fix F21.
+- F38: fix F21.
+- F41: give a fixed order to equal data levels in `MergedChains`.
+- F42: measure the load time on a large `State/` folder.
+
+### Stamps
+
+- F9: decide if the check needs a hash of each source file.
+- F33: use a mark with the write time only, if the hash time is too long.
+- F52: hash only the facts files that the load of a block reads.
+
+### Rules and API
+
+- F10: find why the Pack count does not see the `Definition/` types, then restore the rule.
+- F14: decide which parts can use the settings of a module.
+- F18: add a `TakenBy` part for the taken types of `HasTypes<object>`, if a definition needs it.
+- F19: use only the base class arguments for the filter, and refuse an `InSame` with no match.
+- F20: add the level `.umpireconfig` to the option ladder.
+- F29: use the full name as the one group key of a match.
+- F40: name the root instance, use one `UMP020203` rule, and test the missing file cases.
+- F62: rename the packages and assemblies with the package files work.
+
+### Docs and tests
+
+- F28: compare by part path in the parity oracle, and add one chain test.
+- F39: rewrite the parity compile with a `.umpireconfig` in each fixture copy.
+- F43: test the shipped `libraries/` step.
+- F60: delete the old state folders by hand in each consumer.
+
 ## Overview
 
 | ID | Area | PR | State |
