@@ -195,6 +195,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 | Limit | `ILimit` | `atLeast`, `atMost`, `exactly` (`value`) |
 | Trait | `ITraitTag` | `static`, `sealed`, `immutable`, `anyOf`, `allOf`, `not` and more |
 | Verb | `IVerb` | `use`, `count`, `countTypes`, `are`, `match` |
+| Type tag (facts) | `ITypeTag` | `class`, `public`, `abstract`, `record` and more (`TypeTag`); `mutable` (`members`, `MutableTag`) |
 
 ### Facts file
 
@@ -214,7 +215,13 @@ The examples show one value on each line. The writer puts a tag object and each 
       "tags": [
         "class",
         "public",
-        "record"
+        "record",
+        {
+          "type": "mutable",
+          "members": [
+            "Names"
+          ]
+        }
       ],
       "relations": [
         {
@@ -231,7 +238,8 @@ The examples show one value on each line. The writer puts a tag object and each 
         {
           "type": "expose",
           "target": 2,
-          "access": "public"
+          "access": "public",
+          "member": "Names"
         },
         {
           "type": "use",
