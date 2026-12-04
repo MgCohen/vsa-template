@@ -7,7 +7,10 @@ sealed class DiskState : IFileState {
 
     public bool IsCurrent(FileMark mark, string block) => DiskFiles.IsCurrent(mark, block);
 
-    public bool IsCurrent(string file, string hash, long modified) => DiskFiles.IsCurrent(file, hash, modified);
+    public bool IsNewer(string file, long ticks) => DiskFiles.IsNewer(file, ticks);
 
     public bool HasNewSources(AppModel app) => SourceFiles.HasNew(app);
+
+    public SourcePosition? Find(string file, string word, int fromLine, bool isDeclaration) =>
+        SourceSearch.Find(file, word, fromLine, isDeclaration);
 }

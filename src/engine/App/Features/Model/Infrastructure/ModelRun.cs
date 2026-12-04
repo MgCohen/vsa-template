@@ -79,7 +79,7 @@ public sealed class ModelRun {
             return findings;
         }
         try {
-            findings.AddRange(SaveTo(target!, run.Facts, app.WithSurfaces(Full(run.Facts, run.Block, run.NotCompiled))));
+            findings.AddRange(SaveTo(target!, Full(run.Facts, run.Block, run.NotCompiled)));
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             findings.Add(Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: {e.Message}"));
         }
@@ -111,26 +111,20 @@ public sealed class ModelRun {
             if (project.Model.Library is { Length: > 0 } library) {
                 StateFolder.SaveSnapshot(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
             }
-            return target is null ? [] : SaveTo(target, facts, full);
+            return target is null ? [] : SaveTo(target, full);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
             return [Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: {e.Message}")];
         }
     }
 
-    IReadOnlyList<Finding> SaveTo(SnapshotTarget place, IModelFacts facts, Snapshot full) {
+    IReadOnlyList<Finding> SaveTo(SnapshotTarget place, Snapshot full) {
         if (place.OtherProjectFile() is { } other) {
             return [new Finding(DataCodes.SameAssembly, Severity.Error,
                 $"The snapshot of {project.Name} is not saved: the project {other} has the same assembly name, and its snapshot is "
                 + $"in {place.File}. Give {place.ProjectFile} another assembly name, or remove the snapshot of the old project.")];
         }
-        StateFolder.SaveSnapshot(place.File, full with {
-            Block = place.Block,
-            ProjectFile = place.ProjectFile,
-            Architecture = ArchitectureOf(place, facts),
-            Externals = [.. facts.ExternalBasesOf(full).OrderBy(pair => pair.Key.ToString(), StringComparer.Ordinal)
-                .Select(pair => LibraryExport.TypeOf(pair.Key, pair.Value))],
-        });
+        StateFolder.SaveSnapshot(place.File, full with { Block = place.Block, ProjectFile = place.ProjectFile });
         return [];
     }
 
@@ -194,18 +188,9 @@ public sealed class ModelRun {
         var full = facts.Full();
         return full with {
             NotCompiled = notCompiled,
-            Files = [.. full.Files.Select(file => Dated(file, BlockPath.In(block, file.Path)))],
             Root = BlockPath.Full(block),
             Target = project.Model.Target,
         };
-    }
-
-    static FileFacts Dated(FileFacts file, string path) {
-        if (file.Hash.Length == 0) {
-            return file;
-        }
-        var modified = File.GetLastWriteTimeUtc(path).Ticks;
-        return file with { Modified = DiskFiles.Hash(path) == file.Hash ? modified : 0 };
     }
 
     static Finding Data(string code, string text) => new(code, Severity.Warning, text);

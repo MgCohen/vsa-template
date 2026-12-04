@@ -18,15 +18,14 @@ public sealed class SnapshotSaveTests {
             Assert.That(saved.Format, Is.EqualTo(Snapshot.CurrentFormat));
             Assert.That(saved.Block, Is.EqualTo("."));
             Assert.That(saved.ProjectFile, Is.Null);
-            Assert.That(saved.Architecture, Is.Null);
             Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Store.cs" }));
-            var screen = saved.Externals!.Single();
-            Assert.That(screen.Content.Bases.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen" }));
+            var screen = saved.Externals!.Single(t => t.Name.FullName == "Sample.Screen");
+            Assert.That(screen.Content.Bases.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen", "System.Object" }));
         });
     }
 
     [Test]
-    public void The_msbuild_extras_give_the_project_file_and_the_suffix_and_the_config_gives_the_architecture() {
+    public void The_msbuild_extras_give_the_project_file_and_the_suffix() {
         using var build = Wrong();
         build.Config("[umpire]\narchitecture = \"Sample.SampleArchitecture\"\n");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -39,12 +38,11 @@ public sealed class SnapshotSaveTests {
         Assert.Multiple(() => {
             Assert.That(saved.ProjectFile, Is.EqualTo("Data/Data.csproj"));
             Assert.That(saved.Target, Is.EqualTo("net8.0"));
-            Assert.That(saved.Architecture, Is.EqualTo("Sample.SampleArchitecture"));
         });
     }
 
     [Test]
-    public void The_kernel_of_the_app_class_selects_the_architecture_before_the_config() {
+    public void The_facts_give_the_kernel_chain_of_the_app_class() {
         using var build = new SampleBuild("App");
         build.Config("[umpire]\narchitecture = \"Sample.Other\"\n");
         build.Write("App/Kernels.cs", "namespace Umpire.Kernels;\npublic interface IAppEntry<TKernel>;\n"
@@ -58,7 +56,7 @@ public sealed class SnapshotSaveTests {
         build.Analyze(build.Compile("App", "App/Kernels.cs", "App/App.cs"));
 
         var saved = Saved(build, "App.snapshot.json");
-        Assert.That(saved.Architecture, Is.EqualTo("Sample.BaseArchitecture"));
+        Assert.That(AppKernels.Of([saved]), Is.EqualTo(new[] { "Sample.AppKernel", "Sample.BaseKernel", "Umpire.Kernels.Kernel" }));
     }
 
     [Test]

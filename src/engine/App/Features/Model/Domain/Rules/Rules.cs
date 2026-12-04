@@ -1,8 +1,20 @@
 namespace Umpire.CheckModel;
 
 static class Rules {
-    public static void Add(AppModel app, Report report, string code, string text, AppType at, bool isSure) =>
-        Add(app, report, code, text, at.File, at.Line, at.Column, isSure);
+    public static void Add(AppModel app, Report report, string code, string text, AppType at, bool isSure) {
+        var position = PositionOf(app, at);
+        Add(app, report, code, text, at.File, position.Line, position.Column, isSure);
+    }
+
+    public static SourcePosition PositionOf(AppModel app, AppType type) => type.Line > 0
+        ? new SourcePosition(type.Line, type.Column)
+        : app.Files.Find(type.File, WordOf(type.Name), 0, true) ?? SourcePosition.None;
+
+    public static SourcePosition PositionOf(AppModel app, AppType type, AppReference use) => use.Fact.Line > 0
+        ? new SourcePosition(use.Fact.Line, use.Fact.Column)
+        : app.Files.Find(use.File, WordOf(use.Fact.Target), PositionOf(app, type).Line, false) ?? SourcePosition.None;
+
+    static string WordOf(TypeName name) => name.Name.Split('`')[0];
 
     public static void Add(
         AppModel app, Report report, string code, string text, string? file, int line, int column, bool isSure) {

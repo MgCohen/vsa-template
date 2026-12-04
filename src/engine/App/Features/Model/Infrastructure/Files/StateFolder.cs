@@ -55,7 +55,7 @@ public sealed class StateFolder {
 
     public bool Save(Snapshot snapshot) => StateFile.Save(SnapshotFile(snapshot.Project), snapshot.Write());
 
-    public static bool SaveSnapshot(string file, Snapshot snapshot) => StateFile.Save(file, snapshot.Write());
+    public static bool SaveSnapshot(string file, Snapshot snapshot) => StateFile.Save(file, snapshot.Write(), touch: true);
 
     public bool SaveLibrary(Snapshot library) => StateFile.Save(LibraryFile(library.Project), library.Write());
 

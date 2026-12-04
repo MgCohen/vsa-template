@@ -25,9 +25,8 @@ public sealed class ProjectFacts : IModelFacts {
         var byFile = types.ToLookup(t => t.File, t => t.Facts);
         Declared = Snapshot.Of(Name, [.. Trees().Select(tree => FactsOf(tree, byFile))]) with {
             References = [.. compilation.ReferencedAssemblyNames.Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal)
-                .Select(name => new ProjectReference(name, ""))],
+                .Select(name => new ProjectReference(name))],
             Unplaced = [.. Unplaced(types).OrderBy(u => u.Name, StringComparer.Ordinal)],
-            HasFriends = HasFriends,
         };
     }
 
@@ -42,8 +41,6 @@ public sealed class ProjectFacts : IModelFacts {
     public string? KernelArchitecture => KernelArchitectureReader.Read(compilation);
 
     public IReadOnlyList<string> Kernels => KernelArchitectureReader.Kernels(compilation);
-
-    public IReadOnlyDictionary<TypeName, IReadOnlyList<TypeName>> ExternalBasesOf(Snapshot full) => ExternalBaseReader.Read(compilation, full);
 
     public static Location LocationOf(Compilation compilation, string? file, int lineNumber, int column) {
         var tree = compilation.SyntaxTrees.FirstOrDefault(t => IsOwnFile(compilation, t, file));
@@ -86,19 +83,13 @@ public sealed class ProjectFacts : IModelFacts {
             : DiskFiles.Hash(file);
     }
 
-    bool HasFriends => compilation.Assembly.GetAttributes()
-        .Any(a => a.AttributeClass?.Name == "InternalsVisibleToAttribute");
-
     bool HasNoFilePart(INamedTypeSymbol type) =>
         type.Locations.Any(l => l.SourceTree is null || places.FileOf(l.SourceTree).Length == 0);
 
     IEnumerable<UnplacedType> Unplaced(List<TypeFile> types) {
         var placed = new HashSet<TypeName>(types.Select(t => t.Facts.Name));
-        return Symbols.TypesOf(compilation.Assembly.GlobalNamespace).Where(HasNoFilePart).Select(t => {
-            var name = Symbols.NameOf(t);
-            var facts = new TypeFacts(name, new TypeLocation("", 0, 0), new ContentReader(t, places).Read("", !placed.Contains(name)), []);
-            return new UnplacedType(name.FullName, Surface.Of(facts, HasFriends));
-        });
+        return Symbols.TypesOf(compilation.Assembly.GlobalNamespace).Where(HasNoFilePart)
+            .Where(t => !placed.Contains(Symbols.NameOf(t))).Select(t => new UnplacedType(Symbols.NameOf(t).FullName));
     }
 
     IEnumerable<SyntaxTree> Trees() => compilation.SyntaxTrees

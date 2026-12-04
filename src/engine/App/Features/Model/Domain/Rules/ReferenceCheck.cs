@@ -30,9 +30,10 @@ public static class ReferenceCheck {
                 ? $"no rule allows it (DefaultPermission = {decision.Default})"
                 : $"the rule \"{decision.Rule}\" denies it";
             var first = use.First();
+            var position = Rules.PositionOf(app, type, first);
             Rules.Add(app, report, RuleCodes.DeniedUse,
                 $"{type.Name.Name} in {from.Where} uses {to.Name.Name} in {to.Placement.Where}: {why}. "
-                + "Remove the use, or change the rule in Rules.", first.File, first.Fact.Line, first.Fact.Column,
+                + "Remove the use, or change the rule in Rules.", first.File, position.Line, position.Column,
                 app.Trust.IsSure(type) && app.Trust.IsSure(use.Key));
         }
     }

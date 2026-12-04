@@ -52,7 +52,7 @@ public sealed class StateFolderTests {
     public void Many_writers_of_one_snapshot_leave_one_valid_file() {
         using var temp = new TempState();
 
-        Parallel.For(0, 8, i => temp.State.Save(Snapshot.Of("Sample", [Samples.File($"Ui/Screen{i}.cs")])));
+        Parallel.For(0, 8, i => temp.State.Save(Snapshot.Of("Sample", [Samples.File($"Ui/Screen{i}.cs", Samples.Type("Screen"))])));
 
         var file = temp.State.SnapshotFile("Sample");
         Assert.That(Directory.GetFiles(Path.GetDirectoryName(file)!), Has.Length.EqualTo(1));

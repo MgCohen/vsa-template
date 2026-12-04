@@ -12,7 +12,7 @@ static class SnapshotCache {
         if (Entries.TryGetValue(file, out var entry) && entry.Modified == modified && entry.Length == length) {
             return entry.Snapshot;
         }
-        var snapshot = SnapshotText.Read(StateFile.Read(file));
+        var snapshot = SnapshotText.Read(StateFile.Read(file)) with { Written = modified };
         Entries[file] = new Entry(modified, length, snapshot);
         return snapshot;
     }

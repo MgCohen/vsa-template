@@ -8,10 +8,13 @@ static class StateFile {
 
     public static string Read(string file) => Retry(() => File.ReadAllText(file));
 
-    public static bool Save(string file, string text) {
+    public static bool Save(string file, string text, bool touch = false) {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         using (Lock(file + LockExtension)) {
             if (Has(file, text)) {
+                if (touch) {
+                    Retry(() => Touch(file));
+                }
                 return false;
             }
             Write(file, text);
@@ -30,6 +33,11 @@ static class StateFile {
     }
 
     static bool Has(string file, string text) => File.Exists(file) && WithNoDate(Read(file)) == WithNoDate(text);
+
+    static bool Touch(string file) {
+        File.SetLastWriteTimeUtc(file, DateTime.UtcNow);
+        return true;
+    }
 
     static FileStream Lock(string file) => Retry(() =>
         new FileStream(file, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.DeleteOnClose));

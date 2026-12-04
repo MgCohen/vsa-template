@@ -18,7 +18,7 @@ flowchart LR
 
 | Part | Folder | Contains |
 |---|---|---|
-| Snapshot facts | `src/engine/App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot, `TypeName`, `FileMark`, `BlockPath`, `Surface` and the JSON writer: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
+| Snapshot facts | `src/engine/App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot, `TypeName`, `FileMark`, `BlockPath`, the v5 file records (`FactsDocument`, `FactsEntry`, `FactsRelation`, `FactsTags`) and the JSON writer (`FactsWriter`): the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
 | Model domain | `src/engine/App/Features/Model/Domain/` | The definition data, the block settings, the app model, the report, the JSON reader (`SnapshotText.Read`) and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the app model asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
 | State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the app model of a block from `State/` and `.umpireconfig`), `StateFile`, `SnapshotTarget` (with `SnapshotScope`), `SnapshotCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) and `StateCheck` (it loads the state and runs `ModelCheck` for each target). `StateFolder`, `AppModels` and `SnapshotLoad` read and write only the fixture format of the unit tests. `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
 | Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The architecture file and the block settings. Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`), the writer of the architecture file (`ArchitectureFile`, public) and the block settings (`BlockExport`, `BlockInput`) are in `Infrastructure/` |
@@ -37,7 +37,7 @@ A build writes the check state to `State/` at the root of the app (see "State fi
 | File | Contains | Only writer |
 |---|---|---|
 | `Architectures/<FullTypeName>.architecture.json` | Parts, rules, names, places, `sources`, `kernel` | ExportModel of `jobs build` (`DefinitionExport`, `ArchitectureFile.Write`) |
-| `Snapshots/<Assembly>.snapshot.json` | The type facts of a project, `block`, `projectFile`, `architecture`, `externals` | The analyzer, at the end of a compile |
+| `Snapshots/<Assembly>.snapshot.json` | The facts of a project (version 5): `types`, and the top fields `project`, `root`, `block`, `projectFile`, `target`, `notCompiled` | The analyzer, at the end of a compile |
 | `Stamps/` | The block stamps and the run stamp | The check |
 
 The block settings (block folder, projects, inner blocks, severities, mode, marks) are not a file. The check makes them from `.umpireconfig` and the project files at each run. The facts of an `External` DLL (`DllSnapshots`) stay in memory for one job. An app DLL with no snapshot is not checked.
@@ -52,14 +52,15 @@ A writer does not write a file again if only its date is different. A writer lea
 
 | Level | Contains |
 |---|---|
-| Snapshot | Format, date, project, `block`, `projectFile`, `architecture` |
-| External types | `externals`: the base chain of each external type in a base chain or an interface list of a project type. No framework assembly |
-| File | Path, hash, modified time |
-| Type location | Namespace, line, column, outer type |
-| Type content | Kind, access, modifiers, bases, attributes, members with full signatures, mutable members |
-| Type references | Each used type with its kind, member, line and column |
+| Facts file | `version` 5, `project`, the T1 top fields, one `types` list |
+| Type entry | `local`, `name`, `assembly`, `paths` (written files only), `tags`, `relations` |
+| Tags | Kind, access, `abstract`, `static`, `sealed`, `record`, `partial`, `readonly`, `ref`, `mutable` |
+| Relation | `type` (`base`, `implements`, `expose`, `attribute`, `member-attribute`, `use`), `target` and `args` as indexes into `types`, `access` of `expose` |
+| Outside entry | `local` false. A `base` relation when the type is in the base chain of a local type |
 
-The facts of a type are complete: no check reads the code again. A partial type has facts in each of its files. The snapshot does not have the part of a type or a rule, so a changed rule needs no compile.
+The facts have no line, no member and no file hash. The check finds the line of a finding in the source file (`Rules.PositionOf`). The writer sorts the types by name and assembly, and the relations by kind and target, and writes LF with no BOM. The known gaps are in [t3-findings.md](t3-findings.md).
+
+The facts of a type are complete: no check reads the code again. A partial type is one entry with the path of each written file. The snapshot does not have the part of a type or a rule, so a changed rule needs no compile.
 
 ## App model and model rules
 
@@ -88,11 +89,11 @@ A finding is an error only if each fact that decides it is current (`Trust`). If
 | Match | Also the base arguments |
 | Count, block place | All saved data and all config files |
 
-A saved project is current if all its files and all projects and libraries that it references are current, each source file is in a snapshot, and it compiled against the same surface of each referenced project. The surface is the declarations that a dependent project can see, with no lines and no method bodies. A type that the model does not find in a project of the model is not current.
+A saved project is current if no source file of the project is newer than its facts file, and each source file is in a facts file. MSBuild compiles a project again when the API of a referenced project changes, and the analyzer then writes its facts again. A compile with the same facts touches the facts file. A type that the model does not find in a project of the model is not current.
 
 | Data | Mark |
 |---|---|
-| Snapshot | The hash and the time of each file |
+| Snapshot | The write time of the facts file |
 | Library | The hash and the time of its DLL or of its library file |
 | Architecture file | The `sources`: the path and the hash of each definition file. For a package definition: the definition DLL |
 | Block settings | The input files (`.umpireconfig`, the project and config files). The check makes these marks at each run, so they are always current |
