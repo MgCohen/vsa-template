@@ -54,6 +54,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F9: decide if the check needs a hash of each source file.
 - F33: use a mark with the write time only, if the hash time is too long.
 - F52: hash only the facts files that the load of a block reads.
+- F66: skip the ignored folders of the block in the inner config walk.
 
 ### Rules and API
 
@@ -72,6 +73,8 @@ The items below still need a fix. The full text of each item is in its section.
 - F39: rewrite the parity compile with a `.umpireconfig` in each fixture copy.
 - F43: test the shipped `libraries/` step.
 - F60: delete the old state folders by hand in each consumer.
+- F65: add a build test for `-p:UmpireSaveFacts=false` in a consumer build.
+- F67: vsa-unity follows the migration list (hand-over).
 
 ## Overview
 

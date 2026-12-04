@@ -45,7 +45,7 @@ A facts file name gets a `.<tfm>` suffix only for a project with two or more tar
 
 The other fields, for example `version`, `modifiers`, `folderAliases` and `id`, are not type indexes. Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`.
 
-The examples show one value on each line. The writer puts a tag object, and each item below level 4, on one line, with no space after the colon.
+The examples show one value on each line. The writer puts a tag object and each item below level 4 on one line. It writes no space after a colon.
 
 ```json
 {
