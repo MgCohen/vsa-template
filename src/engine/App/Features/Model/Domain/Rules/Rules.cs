@@ -18,7 +18,7 @@ static class Rules {
 
     public static void Add(
         AppModel app, Report report, string code, string text, string? file, int line, int column, bool isSure) {
-        if (app.Settings.SeverityOf(code, Severity.Error) is not { } severity) {
+        if (app.Inputs.Config.SeverityOf(code, Severity.Error) is not { } severity) {
             return;
         }
         var isCertain = isSure && app.Trust.IsBlockCurrent;

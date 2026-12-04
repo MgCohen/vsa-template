@@ -16,7 +16,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(definitions))]
     public void Each_decision_of_the_data_is_the_decision_of_the_definition(Architecture definition) {
         var resolved = new ResolvedArchitecture(definition);
-        var data = TypeChains.Resolve(resolved);
+        var data = Resolve(resolved);
         var parts = Data.Part.All(data);
         var decisions = new Data.Decisions(data, parts);
         var positions = resolved.Parts.Select((part, i) => KeyValuePair.Create(part, i)).ToDictionary();
@@ -40,7 +40,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(definitions))]
     public void The_parts_of_the_data_are_the_parts_of_the_definition(Architecture definition) {
         var resolved = new ResolvedArchitecture(definition);
-        var parts = Data.Part.All(TypeChains.Resolve(resolved));
+        var parts = Data.Part.All(Resolve(resolved));
 
         Assert.That(parts.Select(p => $"{p.Name}|{p.Path}|{p.External}|{string.Join(",", p.Types.Select(t => t.FullName))}"),
             Is.EqualTo(resolved.Parts.Select(p => $"{p.Name}|{p.Path}|{p.Assembly}|{string.Join(",", p.Types.Select(t => t.FullName))}")));
@@ -49,7 +49,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(definitions))]
     public void Each_statement_of_the_data_has_the_text_of_the_definition(Architecture definition) {
         var resolved = new ResolvedArchitecture(definition);
-        var data = TypeChains.Resolve(resolved);
+        var data = Resolve(resolved);
         var compiled = resolved.Compiled;
 
         Assert.Multiple(() => {
@@ -65,7 +65,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(definitions))]
     public void The_options_of_each_part_of_the_data_are_the_options_of_the_compiler(Architecture definition) {
         var resolved = new ResolvedArchitecture(definition);
-        var parts = Data.Part.All(TypeChains.Resolve(resolved));
+        var parts = Data.Part.All(Resolve(resolved));
         var compiled = resolved.Compiled;
 
         Assert.That(parts.Select(p => $"{p.Path}: {p.Options}"),
@@ -107,60 +107,23 @@ public sealed class DefinitionExportTests {
     }
 
     [Test]
-    public void The_block_file_has_the_severities_of_the_config() {
+    public void The_check_config_has_the_severities_of_the_config_file() {
         using var temp = new TempState();
-        var state = temp.State;
-        var config = new Dictionary<string, string> { ["umpire.ump020101.severity"] = "warning", ["umpire.max"] = "3", ["Umpire.Check.Mode"] = "warn" };
+        File.WriteAllText(Path.Combine(temp.Block, ".umpireconfig"),
+            "umpire.ump020101.severity = \"warning\"\numpire.max = 3\n");
 
-        var settings = BlockExport.Of(state, new BlockInput(temp.Block, ["App"]) {
-            InnerBlocks = [Path.Combine(temp.Block, "Inner")],
-            Config = config,
-        });
+        var config = Data.StateModel.Config(
+            new Data.StateInput(temp.Block) { InnerBlocks = [Path.Combine(temp.Block, "Inner")] }, temp.Block, temp.State.Files);
 
         Assert.Multiple(() => {
-            Assert.That(settings.SeverityOf("UMP020101", Data.Severity.Error), Is.EqualTo(Data.Severity.Warning));
-            Assert.That(settings.Mode, Is.EqualTo(Data.CheckMode.Warn));
-            Assert.That(settings.Severities, Has.Count.EqualTo(1));
-            Assert.That(settings.InnerBlocks, Is.EqualTo(new[] { "Inner" }));
-            Assert.That(state.BlockOf(settings), Is.EqualTo(Data.BlockPath.Full(temp.Block)));
+            Assert.That(config.SeverityOf("UMP020101", Data.Severity.Error), Is.EqualTo(Data.Severity.Warning));
+            Assert.That(config.Severities, Has.Count.EqualTo(1));
+            Assert.That(config.InnerBlocks, Is.EqualTo(new[] { "Inner" }));
         });
     }
 
-    [Test]
-    public void The_definition_sources_have_each_file_of_the_definition_folder_and_are_unknown_after_the_DLL() {
-        using var temp = new TempState();
-        var dll = typeof(EveryFormArchitecture).Assembly.Location;
-        var file = Path.Combine(temp.Block, "EveryForm.cs");
-        File.WriteAllText(file, "class A;");
-        var sources = new Dictionary<string, string> { [typeof(EveryFormArchitecture).FullName!] = file };
-        File.SetLastWriteTimeUtc(file, File.GetLastWriteTimeUtc(dll).AddHours(-1));
-        var other = Path.Combine(temp.Block, "Helper.cs");
-        File.WriteAllText(other, "class B;");
-        sources["Helper"] = other;
-        File.SetLastWriteTimeUtc(other, File.GetLastWriteTimeUtc(dll).AddHours(-1));
-        var resolved = new ResolvedArchitecture(new EveryFormArchitecture());
-
-        var marks = DefinitionSources.Of(resolved, temp.Block, sources);
-        File.SetLastWriteTimeUtc(other, File.GetLastWriteTimeUtc(dll).AddHours(1));
-        var late = DefinitionSources.Of(resolved, temp.Block, sources);
-
-        Assert.Multiple(() => {
-            Assert.That(marks.Select(m => m.Path), Is.SupersetOf(new[] { "EveryForm.cs", "Helper.cs" }));
-            Assert.That(marks.All(m => DiskFiles.IsCurrent(m, temp.Block)), Is.True);
-            Assert.That(DiskFiles.IsCurrent(late.Single(m => m.Path == "Helper.cs"), temp.Block), Is.False);
-        });
-    }
-
-    [Test]
-    public void The_definition_sources_of_a_pack_have_the_packed_definition() {
-        using var temp = new TempState();
-        var file = Path.Combine(temp.Block, "EveryForm.cs");
-        File.WriteAllText(file, "class A;");
-        var sources = new Dictionary<string, string> { [typeof(EveryFormArchitecture).FullName!] = file };
-        var resolved = new ResolvedArchitecture(new Umpire.Kernels.PackArchitecture(new EveryFormArchitecture()));
-
-        Assert.That(DefinitionSources.Of(resolved, temp.Block, sources).Select(m => m.Path), Has.Member("EveryForm.cs"));
-    }
+    static Data.Definition Resolve(ResolvedArchitecture resolved) =>
+        Data.DataResolve.Of(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved)).Definition;
 
     static Data.PartOptions Options(PartOptions options) => new(
         Enum.Parse<Data.Permission>(options.DefaultPermission!.Value.ToString()),

@@ -55,7 +55,7 @@ sealed class SampleBuild : IDisposable {
     }
 
     public void SaveSnapshot(Snapshot snapshot) =>
-        StateFolder.SaveSnapshot(SnapshotFile(snapshot.Project), snapshot with { Block = snapshot.Block ?? "." });
+        FactsFile.Save(SnapshotFile(snapshot.Project), snapshot with { Block = snapshot.Block ?? "." });
 
     public string SnapshotFile(string project) => Layout.SnapshotFile(project, null, null);
 

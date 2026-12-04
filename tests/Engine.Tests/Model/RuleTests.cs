@@ -65,11 +65,10 @@ public sealed class RuleTests {
     public void A_severity_of_the_block_replaces_the_severity_of_the_rule() {
         using var temp = new TempState();
         var report = new Report();
-        temp.State.Save(Samples.Settings("Sample") with {
-            Severities = new Dictionary<string, string> { ["UMP020202"] = "warning" },
+        temp.Save(Samples.Layers, Samples.File("Tools/Clock.cs", Samples.Type("Clock")));
+        var app = temp.Load(new StateInput(temp.Block) {
+            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { ["UMP020202"] = "warning" } },
         });
-        temp.State.Save(Snapshot.Of("Sample", [Samples.File("Tools/Clock.cs", Samples.Type("Clock"))]));
-        var app = AppModels.Load(Samples.Layers, temp.State);
 
         LocationCheck.Run(app, app.Types, report);
 

@@ -57,6 +57,24 @@ sealed class Places {
         type.Placement = type.IsUnmapped ? null : BindTo(match!, type);
     }
 
+    public bool IsInBlock(string file) => paths.IsRead(file) && !paths.IsIgnored(file) && paths.Of(file).Count > 0;
+
+    public IReadOnlyList<string> InstancesOf(AppType type, IReadOnlyList<string> files) => [.. files
+        .Select(file => InBlock(type, file)?.Path)
+        .OfType<string>()
+        .Distinct(StringComparer.Ordinal)];
+
+    Placement? InBlock(AppType type, string file) {
+        var inBlock = paths.Of(file);
+        if (innerBlocks.Any(folder => BlockPath.IsUnder(folder, file))) {
+            return Best(inBlock, blockPlaces) is { } place ? BindTo(place, type) : null;
+        }
+        if (TopPart(inBlock, type) is { } top) {
+            return new Placement(top, NoValues, type.Name.Assembly);
+        }
+        return Best(inBlock, folderParts) is { IsUndeclaredGroupFolder: false } match ? BindTo(match, type) : null;
+    }
+
     public Placement? Outside(TypeName type) =>
         ExternalOf(type.Assembly, type.Namespace) is { } external ? new Placement(external, NoValues, type.Assembly) : null;
 

@@ -64,7 +64,7 @@ public sealed class SnapshotSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = SnapshotFile(build, "Data.snapshot.json");
-        StateFolder.SaveSnapshot(file, Snapshot.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        FactsFile.Save(file, Snapshot.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -83,7 +83,7 @@ public sealed class SnapshotSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = SnapshotFile(build, "Data.snapshot.json");
-        StateFolder.SaveSnapshot(file, Snapshot.Of("Data", []) with { ProjectFile = "Moved/Data.csproj" });
+        FactsFile.Save(file, Snapshot.Of("Data", []) with { ProjectFile = "Moved/Data.csproj" });
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
@@ -99,8 +99,8 @@ public sealed class SnapshotSaveTests {
         using var build = Wrong();
         var data = build.Saved("Data");
         File.Delete(build.SnapshotFile("Data"));
-        StateFolder.SaveSnapshot(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
-        StateFolder.SaveSnapshot(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
+        FactsFile.Save(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
+        FactsFile.Save(build.Layout.SnapshotFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
 
         var report = build.Check();
 

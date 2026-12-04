@@ -14,10 +14,9 @@ public sealed class AppModelTests {
     [Test]
     public void A_missing_snapshot_is_a_problem_and_does_not_stop_the_load() {
         using var temp = new TempState();
-        temp.State.Save(Samples.Settings("Sample", "Missing"));
-        temp.State.Save(Snapshot.Of("Sample", []));
+        temp.Save(Samples.Layers);
 
-        var app = AppModels.Load(Samples.Layers, temp.State);
+        var app = temp.Load(new StateInput(temp.Block) { Projects = ["Sample", "Missing"] });
 
         Assert.That(app.Problems.Single().Project, Is.EqualTo("Missing"));
     }
@@ -26,11 +25,10 @@ public sealed class AppModelTests {
     [TestCase("{\"format\":2}")]
     public void A_bad_snapshot_is_a_problem_and_does_not_stop_the_load(string text) {
         using var temp = new TempState();
-        temp.State.Save(Samples.Settings("Sample"));
-        temp.State.Save(Snapshot.Of("Sample", []));
+        temp.Save(Samples.Layers);
         File.WriteAllText(temp.State.SnapshotFile("Sample"), text);
 
-        Assert.That(AppModels.Load(Samples.Layers, temp.State).Problems, Has.Count.EqualTo(1));
+        Assert.That(temp.Load().Problems, Has.Count.EqualTo(1));
     }
 
     [Test]
@@ -39,7 +37,7 @@ public sealed class AppModelTests {
         temp.Load(Samples.Layers, Samples.File("Ui/Old.cs", Samples.Type("Old")));
         var current = Snapshot.Of("Sample", [Samples.File("Ui/New.cs", Samples.Type("New"))]);
 
-        var app = AppModels.Load(Samples.Layers, temp.State, new CurrentProject(current, _ => []));
+        var app = temp.Load(new StateInput(temp.Block) { Current = new CurrentProject(current, _ => []) });
 
         Assert.That(app.Types.Select(t => t.Name.Name), Is.EqualTo(new[] { "New" }));
     }

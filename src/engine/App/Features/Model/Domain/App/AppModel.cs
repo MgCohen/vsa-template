@@ -13,18 +13,21 @@ public sealed class AppModel {
     readonly bool ignoresUnknown;
 
     internal AppModel(
-        Definition definition, BlockSettings settings, string block, SnapshotSet snapshots, CurrentProject? current, bool isDefinitionOfBlock,
-        IFileState files) {
-        Definition = definition;
+        Inputs inputs, IReadOnlyList<MergedType> merged, DataResolution resolution, string block, SnapshotSet snapshots,
+        CurrentProject? current, IFileState files) {
+        Inputs = inputs;
+        MergedTypes = merged;
+        Definition = resolution.Definition;
+        NoFacts = resolution.NoFacts;
         Files = files;
-        Settings = settings;
         Block = block;
-        Parts = Part.All(definition);
-        Decisions = new Decisions(definition, Parts);
+        var config = inputs.Config;
+        Parts = Part.All(Definition);
+        Decisions = new Decisions(Definition, Parts);
         Snapshots = snapshots.Own;
         Problems = snapshots.Problems;
-        InnerBlocks = [.. settings.InnerBlocks.Select(folder => BlockPath.In(block, folder))];
-        paths = new FolderPaths(block, [.. definition.FolderAliases, .. settings.FolderAliases], settings.IgnoredFolders);
+        InnerBlocks = [.. config.InnerBlocks.Select(folder => BlockPath.In(block, folder))];
+        paths = new FolderPaths(block, [.. Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders);
         places = new Places(Parts, paths, InnerBlocks);
         Known = [.. snapshots.All.SelectMany(snapshot => TypesOf(snapshot, current))];
         pathless = new HashSet<string>(snapshots.Pathless, StringComparer.OrdinalIgnoreCase);
@@ -43,12 +46,18 @@ public sealed class AppModel {
         helpers = new HelperPlaces(Known);
         Saved = snapshots.Saved;
         Loaded = snapshots.All;
+        HasOthers = snapshots.Own.Count > 1 || snapshots.All.Count > snapshots.Own.Count + snapshots.Libraries.Count;
         Types = [.. Known.Where(t => t.IsUnmapped || t.Placement is { IsExternal: false })];
-        Trust = new Trust(this, snapshots, helpers, isDefinitionOfBlock);
+        Map = new Map(Bindings(), name => byType.TryGetValue(name, out var type) ? helpers.Of(type) : null);
+        Trust = new Trust(this, snapshots, helpers, true);
     }
 
+    public Inputs Inputs { get; }
+    public IReadOnlyList<MergedType> MergedTypes { get; }
+    public Map Map { get; }
     public Definition Definition { get; }
-    public BlockSettings Settings { get; }
+    public IReadOnlyList<TypeName> NoFacts { get; }
+    public bool HasOthers { get; }
     public string Block { get; }
     public IReadOnlyList<Part> Parts { get; }
     public Decisions Decisions { get; }
@@ -83,6 +92,20 @@ public sealed class AppModel {
 
     internal T Once<T>(object key, Func<T> make) where T : class =>
         (T)once.GetOrAdd(key, _ => new Lazy<object>(make)).Value;
+
+    List<TypeBinding> Bindings() {
+        var bindings = new List<TypeBinding>();
+        foreach (var type in Known.Where(t => t.Placement is { IsExternal: false })) {
+            var files = type.Files.Where(f => !f.IsGenerated && places.IsInBlock(f.File)).Select(f => f.File)
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            bindings.Add(new TypeBinding(type.Placement!.Part, type.Name, files.Count > 0 ? files : [type.File]));
+            var instances = places.InstancesOf(type, files);
+            if (instances.Count > 1) {
+                type.SplitInstances = instances;
+            }
+        }
+        return bindings;
+    }
 
     static IEnumerable<AppType> TypesOf(LoadedSnapshot loaded, CurrentProject? current) {
         var isCurrent = ReferenceEquals(loaded.Snapshot, current?.Snapshot);

@@ -6,7 +6,6 @@ sealed class ProjectTrust {
     readonly HashSet<string> missing;
     readonly HashSet<string> known;
     readonly HashSet<TypeName> unplaced;
-    readonly bool hasUnknownState;
     readonly Lazy<HashSet<string>> old;
 
     public ProjectTrust(AppModel app, SnapshotSet snapshots) {
@@ -15,14 +14,13 @@ sealed class ProjectTrust {
         missing = Names(snapshots.Problems.Select(p => p.Project));
         known = Names(snapshots.All.Select(s => s.Snapshot.Project));
         unplaced = [.. snapshots.Saved.SelectMany(s => s.Snapshot.Unplaced.Select(n => new TypeName(n.Name, s.Snapshot.Project)))];
-        hasUnknownState = snapshots.Problems.Any(p => p.IsState);
         old = new(FindOld);
     }
 
     public bool AreAllSure => missing.Count == 0 && old.Value.Count == 0 && !app.Files.HasNewSources(app);
 
     public bool IsSure(string assembly) => !missing.Contains(assembly)
-        && (known.Contains(assembly) ? assembly == snapshots.Current?.Project || !old.Value.Contains(assembly) : !hasUnknownState);
+        && (!known.Contains(assembly) || assembly == snapshots.Current?.Project || !old.Value.Contains(assembly));
 
     public bool IsFound(TypeName name) => app.Find(name) is not null || unplaced.Contains(name)
         || snapshots.Saved.All(s => s.Snapshot.Project != name.Assembly);

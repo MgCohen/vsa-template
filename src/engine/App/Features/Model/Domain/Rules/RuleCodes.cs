@@ -8,6 +8,7 @@ public static class RuleCodes {
     public const string WrongName = "UMP020204";
     public const string MissingReference = "UMP020205";
     public const string BadFolderAlias = "UMP020206";
+    public const string SplitType = "UMP020207";
     public const string Count = "UMP020301";
     public const string Match = "UMP020302";
     public const string WrongTrait = "UMP020303";
@@ -16,6 +17,6 @@ public static class RuleCodes {
     public const string EmptyBlockPlace = "UMP020402";
 
     public static IReadOnlyList<string> All { get; } = [
-        DeniedUse, WideExposure, WrongType, UnmappedType, WrongName, Count, Match, WrongTrait, TypePlace, CoveredBlock, EmptyBlockPlace,
+        DeniedUse, WideExposure, WrongType, UnmappedType, WrongName, SplitType, Count, Match, WrongTrait, TypePlace, CoveredBlock, EmptyBlockPlace,
     ];
 }

@@ -4,8 +4,8 @@ namespace EngineCore.Tests;
 
 using System.Reflection;
 using Operations.Domain.Shared;
+using StateHelpers;
 using Umpire.CheckModel;
-using Umpire.CheckModel.Export;
 using Umpire.Config;
 using Finding = Operations.Domain.Shared.Finding;
 
@@ -13,7 +13,7 @@ public sealed class ArchitectureRuleTests {
     [Test]
     public void The_rules_give_the_codes_of_the_architecture_findings() =>
         Assert.That(Codes(), Is.EqualTo(new[] {
-            "UMP020101", "UMP020102", "UMP020201", "UMP020202", "UMP020204", "UMP020205", "UMP020206",
+            "UMP020101", "UMP020102", "UMP020201", "UMP020202", "UMP020204", "UMP020205", "UMP020206", "UMP020207",
             "UMP020301", "UMP020302", "UMP020303", "UMP020304", "UMP020401", "UMP020402",
         }));
 
@@ -63,9 +63,9 @@ public sealed class ArchitectureRuleTests {
         try {
             var block = Directory.CreateDirectory(Path.Combine(root, "App", "Block")).FullName;
             File.WriteAllText(Path.Combine(root, "App", UmpireConfig.FileName), "umpire.UMP020101.severity = \"none\"");
-            var state = StateFolder.At(TempFolder.Create());
+            using var state = new StateBlock(block);
 
-            var settings = BlockExport.Of(state, new BlockInput(block, []) { Config = UmpireConfig.Find(block).Values() });
+            var settings = StateModel.Config(new StateInput(block), block, state.Files);
 
             Assert.That(settings.SeverityOf(RuleCodes.DeniedUse, Severity.Error), Is.Null);
         } finally {

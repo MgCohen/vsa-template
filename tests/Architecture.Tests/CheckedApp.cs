@@ -1,21 +1,23 @@
 namespace EngineCore.Tests;
 
 using Facts.Domain.Shared.Dll;
+using Facts.Infrastructure;
 using Model.Slices.CheckModel;
+using StateHelpers;
 using Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class CheckedApp {
     readonly Lazy<IReadOnlyList<Finding>> findings;
 
-    public CheckedApp(StateFolder state, IReadOnlyList<DllFacts> facts, IReadOnlyList<Finding> setup) {
+    public CheckedApp(StateBlock state, StateInput input, IReadOnlyList<DllFacts> facts, IReadOnlyList<Finding> setup) {
         State = state;
         Facts = facts;
-        Model = AppModels.Load(state);
-        findings = new(() => [.. StateCheck.Run(state).Findings.Select(CheckModelHandler.Converted), .. setup]);
+        Model = StateModel.Load(state.Files, input);
+        findings = new(() => [.. StateCheck.Run(state.Files, input, new BlockFolderSource()).Findings.Select(CheckModelHandler.Converted), .. setup]);
     }
 
-    public StateFolder State { get; }
+    public StateBlock State { get; }
 
     public IReadOnlyList<DllFacts> Facts { get; }
 

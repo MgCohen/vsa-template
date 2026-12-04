@@ -1,7 +1,6 @@
 namespace Umpire.CheckModel;
 
 static class StateFile {
-    const string MadeAt = "\"madeAt\":\"";
     const string LockExtension = ".lock";
     const int Tries = 100;
     const int WaitMilliseconds = 20;
@@ -32,7 +31,7 @@ static class StateFile {
         }
     }
 
-    static bool Has(string file, string text) => File.Exists(file) && WithNoDate(Read(file)) == WithNoDate(text);
+    static bool Has(string file, string text) => File.Exists(file) && Read(file) == text;
 
     static bool Touch(string file) {
         File.SetLastWriteTimeUtc(file, DateTime.UtcNow);
@@ -63,9 +62,4 @@ static class StateFile {
 
     static bool CanPass(Exception e) =>
         e is UnauthorizedAccessException or IOException and not (FileNotFoundException or DirectoryNotFoundException);
-
-    static string WithNoDate(string text) {
-        var start = text.IndexOf(MadeAt, StringComparison.Ordinal);
-        return start < 0 ? text : text.Remove(start, text.IndexOf('"', start + MadeAt.Length) - start);
-    }
 }

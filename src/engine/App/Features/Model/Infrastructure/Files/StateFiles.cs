@@ -11,14 +11,13 @@ public sealed class StateFiles {
     readonly Lazy<IReadOnlyList<SavedSnapshot>> snapshots;
     readonly Lazy<IReadOnlyList<SavedArchitecture>> architectures;
     readonly List<SnapshotProblem> problems = [];
-    readonly Lazy<IConceptChains> chains;
 
-    StateFiles(string folder, string root, IConceptChains? given) {
+    StateFiles(string folder, string root, IConceptChains? bridge) {
         Layout = new StateLayout(folder);
         Root = BlockPath.Full(root);
+        Bridge = bridge;
         snapshots = new(() => ReadSnapshots());
         architectures = new(() => ReadArchitectures());
-        chains = new(() => new FactsConceptChains(() => Snapshots.Select(s => s.Snapshot), StateModel.Library, given));
     }
 
     public StateLayout Layout { get; }
@@ -26,6 +25,8 @@ public sealed class StateFiles {
     public string Folder => Layout.Folder;
 
     public string Root { get; }
+
+    public IConceptChains? Bridge { get; }
 
     // The snapshots whose project file exists. A snapshot with no projectFile (a test, an old file) is kept.
     public IReadOnlyList<SavedSnapshot> Snapshots => snapshots.Value;
@@ -137,8 +138,7 @@ public sealed class StateFiles {
                 if (!DefinitionData.IsCurrent(text)) {
                     continue;
                 }
-                var data = DefinitionData.Read(text);
-                found.Add(new SavedArchitecture(name, file, data, () => DataResolve.Of(data, chains.Value)));
+                found.Add(new SavedArchitecture(name, file, DefinitionData.Read(text)));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
             } catch (FormatException e) {
@@ -155,22 +155,4 @@ public sealed class StateFiles {
 
 public sealed record SavedSnapshot(string File, Snapshot Snapshot, LoadedSnapshot Loaded);
 
-public sealed class SavedArchitecture {
-    readonly Lazy<DataResolution> resolution;
-
-    public SavedArchitecture(string name, string file, DefinitionData data, Func<DataResolution> resolve) {
-        Name = name;
-        File = file;
-        Data = data;
-        resolution = new(resolve);
-    }
-
-    public string Name { get; }
-    public string File { get; }
-    public DefinitionData Data { get; }
-    public Definition Definition => resolution.Value.Definition;
-    public IReadOnlyList<TypeName> NoFacts => resolution.Value.NoFacts;
-
-    public IReadOnlyList<SnapshotProblem> Problems => [.. resolution.Value.NoFacts.Select(concept => new SnapshotProblem(
-        concept.Assembly, File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true))];
-}
+public sealed record SavedArchitecture(string Name, string File, DefinitionData Data);

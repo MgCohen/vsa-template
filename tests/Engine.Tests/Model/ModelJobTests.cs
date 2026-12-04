@@ -133,7 +133,7 @@ public sealed class ModelJobTests {
         SampleState.Save(state ?? Path.Combine(block, RootConfig.DefaultStatePath), Name, definition);
     }
 
-    static void SaveSnapshot(string file, Snapshot snapshot) => StateFolder.SaveSnapshot(file, snapshot);
+    static void SaveSnapshot(string file, Snapshot snapshot) => FactsFile.Save(file, snapshot);
 
     static string SnapshotFile(string block) =>
         new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).SnapshotFile("Sample", null, null);

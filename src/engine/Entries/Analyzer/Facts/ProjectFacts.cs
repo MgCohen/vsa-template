@@ -84,13 +84,6 @@ public sealed class ProjectFacts : IModelFacts {
     static bool IsOwnFile(Compilation compilation, SyntaxTree tree, string? file) =>
         TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation)) is { } full && string.Equals(full, file, StringComparison.OrdinalIgnoreCase);
 
-    static string Hash(SyntaxTree tree, string file) {
-        var text = tree.GetText();
-        return text.ChecksumAlgorithm == SourceHashAlgorithm.Sha256
-            ? BitConverter.ToString([.. text.GetChecksum()]).Replace("-", "").ToLowerInvariant()
-            : DiskFiles.Hash(file);
-    }
-
     bool HasNoFilePart(INamedTypeSymbol type) =>
         type.Locations.Any(l => l.SourceTree is null || places.FileOf(l.SourceTree).Length == 0);
 
@@ -106,8 +99,7 @@ public sealed class ProjectFacts : IModelFacts {
 
     FileFacts FactsOf(SyntaxTree tree, ILookup<string, TypeFacts> byFile) {
         var file = places.FileOf(tree);
-        var hash = !File.Exists(file) ? "" : IsOwnFile(compilation, tree, file) ? Hash(tree, file) : DiskFiles.Hash(file);
-        return new FileFacts(BlockPath.Of(block, file), hash, 0, places.IsGenerated(tree), [.. byFile[file]]);
+        return new FileFacts(BlockPath.Of(block, file), places.IsGenerated(tree), [.. byFile[file]]);
     }
 
     IEnumerable<TypeFile> Declarations(INamedTypeSymbol type) {
