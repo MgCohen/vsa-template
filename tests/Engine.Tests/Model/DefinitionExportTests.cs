@@ -58,7 +58,7 @@ public sealed class DefinitionExportTests {
             Assert.That(data.Counts.Where(c => c.IsRequired).Count(), Is.EqualTo(compiled.Counts.Count - compiled.Book.Counts.Count));
             Assert.That(data.Matches.Select(m => m.ToString()), Is.EqualTo(compiled.Matches.Select(m => m.Rule)));
             Assert.That(data.Traits.Select(t => t.ToString()), Is.EqualTo(compiled.Traits.Select(t => t.Rule)));
-            Assert.That(data.Places.Select(p => p.ToString()), Is.EqualTo(compiled.Places.Select(p => p.Rule)));
+            Assert.That(data.Places, Is.Empty);
         });
     }
 

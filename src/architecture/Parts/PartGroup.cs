@@ -40,6 +40,12 @@ public sealed class PartGroup : IPartChain {
         return this;
     }
 
+    public PartGroup Takes<T>() where T : Concept => Each(part => part.Takes<T>());
+
+    public PartGroup TakenBy<T>() => Each(part => part.TakenBy<T>());
+
+    public PartGroup InSame<T>() where T : Concept => Each(part => part.InSame<T>());
+
     public PartGroup NameStartsWith(string text) => Each(part => part.NameStartsWith(text));
 
     public PartGroup NameEndsWith(string text) => Each(part => part.NameEndsWith(text));
@@ -66,6 +72,12 @@ public sealed class PartGroup : IPartChain {
     IPartChain IPartChain.NamedAfterGroup<T>(string suffix) => NamedAfterGroup<T>(suffix);
 
     IPartChain IPartChain.InParentFolder() => InParentFolder();
+
+    IPartChain IPartChain.Takes<T>() => Takes<T>();
+
+    IPartChain IPartChain.TakenBy<T>() => TakenBy<T>();
+
+    IPartChain IPartChain.InSame<T>() => InSame<T>();
 
     IPartChain IPartChain.OfType<T>(bool? required) => OfType<T>(required);
 

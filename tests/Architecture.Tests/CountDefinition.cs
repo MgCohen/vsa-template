@@ -11,7 +11,7 @@ public interface ITagged;
 public interface INeeded;
 
 public record Box : Concept {
-    public override string GroupFolder => "Boxes";
+    public override string Folder => "Boxes";
 }
 
 public record Item : Concept {

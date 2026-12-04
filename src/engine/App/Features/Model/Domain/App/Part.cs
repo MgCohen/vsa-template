@@ -21,7 +21,8 @@ public sealed class Part {
     public string Path { get; }
     public string Name => definition.Concept.Display;
     public TypeName Concept => definition.Concept;
-    public string BodyFolder => definition.BodyFolder;
+    public string Folder => definition.Folder ?? "";
+    public TypeName? TakenBy => definition.TakenBy;
     public string? External => definition.External;
     public bool IsExternal => External is not null;
     public bool HasFolder => definition.Folder is not null;

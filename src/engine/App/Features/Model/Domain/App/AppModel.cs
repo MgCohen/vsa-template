@@ -29,6 +29,7 @@ public sealed class AppModel {
         Known = [.. snapshots.All.SelectMany(snapshot => TypesOf(snapshot, current))];
         pathless = new HashSet<string>(snapshots.Pathless, StringComparer.OrdinalIgnoreCase);
         ignoresUnknown = snapshots.IgnoresUnknown;
+        places.ReadTakers(Known);
         foreach (var type in Known) {
             places.Place(type);
             if (ignoresUnknown && pathless.Contains(type.Project)) {

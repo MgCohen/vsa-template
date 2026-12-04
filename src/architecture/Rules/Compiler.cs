@@ -23,8 +23,9 @@ internal sealed class Compiler {
             partOptions[part] = part.Options.Over(Options);
         }
         book = new RuleBook(Root);
+        var called = new HashSet<Type>();
         foreach (var block in Parts.Select(p => p.Concept).OfType<Blocks.Block>().GroupBy(b => b.GetType()).Select(g => g.First())) {
-            block.AddRules(book.Of(block.GetType()));
+            block.AddRulesOnce(book.Of, called);
         }
         foreach (var extension in Root.Extensions.GroupBy(e => new ExtensionKey(e.Body.GetType(), e.Target, string.Join(",", e.Under))).Select(g => g.First())) {
             extension.Body.AddRules(book.Of(extension.Target, extension.Under));
@@ -36,7 +37,7 @@ internal sealed class Compiler {
         }
         UseRules = CompileUseRules();
         Counts = [.. book.Counts.Select(Of), .. Required()];
-        Matches = [.. book.Matches.Select(Of)];
+        Matches = [.. Parts.SelectMany(p => p.Matches).GroupBy(m => m.ToString()).Select(g => Of(g.Key, [.. g]))];
         Traits = [.. book.Traits.Select(Of)];
         Places = [.. book.Places.Select(Of)];
         CheckNames();
@@ -110,7 +111,7 @@ internal sealed class Compiler {
         var groups = Parts.Where(p => !p.HasFolder && !p.IsGroup).GroupBy(p => p.Parent).Where(g => g.Count() > 1);
         foreach (var shared in groups) {
             var parts = shared.ToList();
-            var none = parts.FirstOrDefault(p => p.Types.Count == 0);
+            var none = parts.FirstOrDefault(p => p.Types.Count == 0 && p.TakenByType is null);
             if (none is not null) {
                 throw new InvalidOperationException(
                     $"Define: {none.Name} shares the folder \"{shared.Key!.Path}\" with "
@@ -219,7 +220,7 @@ internal sealed class Compiler {
             var self = count.Subjects.All(entry => entry.Depth == Depth.Self);
             return new CountStatement(text, subjects, false,
                 self ? subjects : null, counted == typeof(object) ? null : counted,
-                counted == typeof(object) ? "types" : $"types of {counted.Name}", count.Min, count.Max, count.OneKind, PerPart: true, SkipTaken: counted == typeof(object));
+                counted == typeof(object) ? "types" : $"types of {counted.Name}", count.Min, count.Max, count.OneKind, PerPart: true);
         }
         RefuseNoFamily(counted, text);
         return new CountStatement(text, subjects, false,
@@ -227,14 +228,13 @@ internal sealed class Compiler {
             $"{Concept.Display(counted)} types", count.Min, count.Max, count.OneKind);
     }
 
-    MatchStatement Of(Match match) {
-        var text = match.ToString();
-        Validate(match.Subjects, text);
+    MatchStatement Of(string text, IReadOnlyList<Match> matches) {
+        var match = matches[0];
         RefuseNoFamily(match.Taken, text);
         if (match.Group is { } group) {
             RefuseNoGroup(group, $"InSame<{Concept.Display(group)}>", text);
         }
-        return new MatchStatement(text, Subjects(match.Subjects, text), match.Taken, match.Group);
+        return new MatchStatement(text, [.. matches.Select(m => m.Part).Distinct()], match.Taken, match.Group, match.IsReverse);
     }
 
     TraitStatement Of(TraitRule rule) {

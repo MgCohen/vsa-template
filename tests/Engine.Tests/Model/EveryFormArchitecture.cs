@@ -17,6 +17,7 @@ public sealed class EveryFormArchitecture : Architecture {
         module.Add<Inner>().OfType<IDisposable>(required: true).NameStartsWith("I").NameEndsWith("r");
         var slice = module.AddGroup<Slice>();
         slice.Add<Request>().NamedAfterGroup("Request").And<Reply>().NamedAfterGroup<Module>().InParentFolder();
+        slice.Add<Reply>().Takes<Request>().InSame<Slice>().Takes<Request>();
         slice.Add<Inner>();
     }
 
@@ -31,8 +32,6 @@ public sealed class EveryFormArchitecture : Architecture {
         rules.For<Slice>().Has<Request>(Depth.Self).OfOneKind();
         rules.For<Slice>(Depth.Self).HasTypes<IDisposable>().Exactly(1);
         rules.For<Slice>().HasTypes<object>().AtMost(9);
-        rules.For<Reply>().Takes<Request>().InSame<Slice>();
-        rules.For<Reply>().Takes<Request>();
         rules.For<Request>().Are(!Trait.Static & (Trait.Record | Trait.Struct)).And<Sealed>();
         rules.Type<System.Text.StringBuilder>().OnlyIn<Inner>().And<Request>();
         rules.Type<ObsoleteAttribute>().OnlyIn<Module>().Under<Module>();

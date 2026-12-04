@@ -10,6 +10,7 @@ sealed class Places {
     readonly IReadOnlyList<Part> externals;
     readonly IReadOnlyList<string> innerBlocks;
     readonly FolderPaths paths;
+    readonly Dictionary<string, HashSet<string>> takenBy = new(StringComparer.Ordinal);
 
     public Places(IReadOnlyList<Part> parts, FolderPaths paths, IReadOnlyList<string> innerBlocks) {
         this.parts = parts;
@@ -20,6 +21,13 @@ sealed class Places {
         dllPlaces = [.. folderParts.Where(p =>
             (p.IsBlockPlace || p.IsKernelRoot) && !p.IsGroup && p.IsBlock && p.Children.Count > 0)];
         externals = [.. parts.Where(p => p.IsExternal).OrderByDescending(p => p.External!.Length)];
+    }
+
+    public void ReadTakers(IReadOnlyList<AppType> types) {
+        foreach (var taker in parts.Where(p => p.TakenBy is not null).Select(p => p.TakenBy!).Distinct()) {
+            takenBy[taker.FullName] = new HashSet<string>(
+                types.Where(t => t.Is(taker)).SelectMany(t => t.Content.BaseArguments).Select(a => a.FullName), StringComparer.Ordinal);
+        }
     }
 
     public void Place(AppType type) {
@@ -54,21 +62,24 @@ sealed class Places {
 
     static Placement Of(Part external, AppType type) => new(external, NoValues, type.Name.Assembly);
 
-    static Placement BindTo(FolderMatch match, AppType type, bool isFromDll = false) {
+    Placement BindTo(FolderMatch match, AppType type, bool isFromDll = false) {
         var part = Select(match.Part, type);
         return new Placement(part, match.ValuesOf(part), type.Name.Assembly, isFromDll);
     }
 
-    static Part Select(Part folderPart, AppType type) => Shared(folderPart.InThisFolder, type) ?? folderPart;
+    Part Select(Part folderPart, AppType type) => Shared(folderPart.InThisFolder, type) ?? folderPart;
 
-    static Part? Shared(IReadOnlyList<Part> inFolder, AppType type) {
-        var shared = inFolder.Where(p => p.Types.Any(type.Is)).ToList();
+    Part? Shared(IReadOnlyList<Part> inFolder, AppType type) {
+        var shared = inFolder.Where(p => p.Types.Any(type.Is) || IsTaken(p, type)).ToList();
         if (shared.Count > 1) {
             type.PlaceProblem = $"{type.Name.FullName} matches {string.Join(" and ", shared.Select(p => p.Name))}, which share one folder. "
                 + "Give each part a different type.";
         }
         return shared.FirstOrDefault();
     }
+
+    bool IsTaken(Part part, AppType type) =>
+        part.TakenBy is { } taker && takenBy.TryGetValue(taker.FullName, out var taken) && taken.Contains(type.Name.FullName);
 
     static FolderMatch? Best(IReadOnlyList<string> paths, IReadOnlyList<Part> parts) => paths
         .Select(FolderMatch.FoldersOf)
@@ -78,7 +89,7 @@ sealed class Places {
         .FirstOrDefault();
 
     static IEnumerable<string> RootsOf(Part place, string[] segments) {
-        var root = place.BodyFolder.Split('/');
+        var root = place.Folder.Split('/');
         var bodyFolders = new HashSet<string>(
             place.Children.Where(c => c.HasFolder && c.Path.Length > place.Path.Length)
                 .Select(c => c.Path.Substring(place.Path.Length + 1).Split('/')[0]),

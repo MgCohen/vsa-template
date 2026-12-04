@@ -7,7 +7,9 @@ public sealed class MatchTests {
     static readonly TypeFacts ItemA = Fact("ItemA", "a", typeof(ICounted));
     static readonly TypeFacts ItemB = Fact("ItemB", "b", typeof(ICounted));
 
-    static CountArchitecture TagsTakeItemsInTheirBox => new(rules => rules.For<Tag>().Takes<Item>().InSame<Box>());
+    static CountArchitecture TagsTakeItemsInTheirBox => With(tag => tag.Takes<Item>().InSame<Box>());
+
+    static CountArchitecture ItemsTakenByTags => With(item => item.TakenBy<Tag>(), add: box => box.Add<Item>());
 
     [Test]
     public void A_type_argument_in_the_same_instance_passes() {
@@ -42,12 +44,12 @@ public sealed class MatchTests {
         var result = TagsTakeItemsInTheirBox.Matches(ItemA, tag).Single();
 
         Assert.That(result.File, Is.EqualTo("Boxes/a/TagA.cs"));
-        Assert.That(result.Text, Does.Contain("takes no Item type"));
+        Assert.That(result.Text, Does.StartWith("TagA matches Tag by its base type, but takes no Item."));
     }
 
     [Test]
     public void Takes_with_no_InSame_needs_only_a_type_argument_of_the_concept() {
-        var definition = new CountArchitecture(rules => rules.For<Tag>().Takes<Item>());
+        var definition = With(tag => tag.Takes<Item>());
         var tag = Fact("TagA", "a", typeof(ITagged), ItemB.FullName);
 
         Assert.That(definition.Matches(ItemB, tag), Is.Empty);
@@ -55,9 +57,59 @@ public sealed class MatchTests {
 
     [Test]
     public void InSame_with_a_concept_that_is_not_a_group_is_an_error_of_the_definition() {
-        var definition = new CountArchitecture(rules => rules.For<Tag>().Takes<Item>().InSame<Item>());
+        var definition = With(tag => tag.Takes<Item>().InSame<Item>());
 
         Assert.That(() => definition.Matches(ItemA),
             Throws.InvalidOperationException.With.Message.Contains("InSame<Item> needs a concept that AddGroup adds."));
     }
+
+    [Test]
+    public void TakenBy_passes_a_type_that_a_type_of_the_concept_takes() {
+        var tag = Fact("TagA", "a", typeof(ITagged), ItemA.FullName);
+
+        Assert.That(ItemsTakenByTags.Matches(ItemA, tag), Is.Empty);
+    }
+
+    [Test]
+    public void TakenBy_fails_a_type_that_no_type_of_the_concept_takes() {
+        var result = ItemsTakenByTags.Matches(ItemA).Single();
+
+        Assert.That(result.File, Is.EqualTo("Boxes/a/ItemA.cs"));
+        Assert.That(result.Text, Does.StartWith("ItemA matches Item by its base type, but no Tag takes it."));
+    }
+
+    [Test]
+    public void TakenBy_of_a_runtime_type_binds_the_taken_type_to_the_part() {
+        var definition = new CountArchitecture(
+            rules => rules.For<Box>(Depth.Self).HasTypes<object>().AtMost(1),
+            box => box.Add<Item>().InParentFolder().TakenBy<ITagged>());
+        var item = Fact("ItemA", "a");
+        var tag = Fact("TagA", "a", typeof(ITagged), item.FullName);
+
+        Assert.That(definition.Counts(item, tag), Is.Empty);
+    }
+
+    [Test]
+    public void A_type_that_no_taker_takes_stays_in_the_parent_part() {
+        var definition = new CountArchitecture(
+            rules => rules.For<Box>(Depth.Self).HasTypes<object>().AtMost(1),
+            box => box.Add<Item>().InParentFolder().TakenBy<ITagged>());
+        var item = Fact("ItemA", "a");
+        var tag = Fact("TagA", "a", typeof(ITagged));
+
+        Assert.That(definition.Counts(item, tag), Has.Count.EqualTo(1));
+    }
+
+    [Test]
+    public void InSame_with_no_Takes_is_an_error_of_the_definition() {
+        var definition = With(tag => tag.InSame<Box>());
+
+        Assert.That(() => definition.Matches(ItemA),
+            Throws.InvalidOperationException.With.Message.Contains("follows no Takes or TakenBy"));
+    }
+
+    static CountArchitecture With(Action<PartGroup> declare, Func<PartGroup, PartGroup>? add = null) => new(parts: box => {
+        box.Add<Item>().And<Item.Small>().And<Tag>().InParentFolder();
+        declare((add ?? (group => group.Add<Tag>()))(box));
+    });
 }

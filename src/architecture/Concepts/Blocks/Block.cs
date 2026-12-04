@@ -8,4 +8,7 @@ public abstract record Block : Concept {
     internal void DefinePart(Part part) => Levels.Call<Block, Part>(this, nameof(Define), part);
 
     internal void AddRules(RuleBook rules) => Levels.Call<Block, RuleBook>(this, nameof(Rules), rules);
+
+    internal void AddRulesOnce(Func<Type, RuleBook> rulesOf, ISet<Type> called) =>
+        Levels.CallEach<Block, RuleBook>(this, nameof(Rules), rulesOf, called);
 }

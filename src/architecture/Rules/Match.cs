@@ -1,20 +1,17 @@
 namespace Umpire.Architecture;
 
 public sealed class Match {
-    internal Match(IReadOnlyList<Entry> subjects, Type taken) {
-        Subjects = subjects;
+    internal Match(Part part, Type taken, bool isReverse) {
+        Part = part;
         Taken = taken;
+        IsReverse = isReverse;
     }
 
-    internal IReadOnlyList<Entry> Subjects { get; }
+    internal Part Part { get; }
     internal Type Taken { get; }
-    internal Type? Group { get; private set; }
-
-    public Match InSame<T>() where T : Concept {
-        Group = typeof(T);
-        return this;
-    }
+    internal bool IsReverse { get; }
+    internal Type? Group { get; set; }
 
     public override string ToString() =>
-        $"{string.Join(" and ", Subjects)} takes {Concept.Display(Taken)}{(Group is null ? "" : $" in same {Concept.Display(Group)}")}";
+        $"{Part.Name} {(IsReverse ? "is taken by" : "takes")} {Concept.Display(Taken)}{(Group is null ? "" : $" in same {Concept.Display(Group)}")}";
 }

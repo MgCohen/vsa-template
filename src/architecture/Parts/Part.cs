@@ -7,6 +7,7 @@ public class Part : IPartChain {
     readonly List<Type> types = [];
     readonly Dictionary<Type, bool> requiredAtCallSite = [];
     readonly HashSet<Type> stacked = [];
+    readonly List<Match> matches = [];
     PartOptions options = new();
     string? folder;
     bool open;
@@ -37,6 +38,8 @@ public class Part : IPartChain {
     internal IReadOnlyList<Type> Placers { get; set; } = [];
     internal List<Extension> Extensions { get; } = [];
     internal bool IsKernelRoot { get; private set; }
+    internal IReadOnlyList<Match> Matches => matches;
+    public Type? TakenByType { get; private set; }
 
     public string Path {
         get {
@@ -127,7 +130,7 @@ public class Part : IPartChain {
 
     public Part AddBlockGroup<T>(string? folder = null) where T : Concept, new() {
         var concept = new T();
-        var part = new Part(concept, folder ?? concept.GroupFolder ?? concept.Folder, this, group: true, blockPlace: true);
+        var part = new Part(concept, folder ?? concept.Folder, this, group: true, blockPlace: true);
         RefuseInBlockPlace(part);
         return Same(part) ?? Attach(part);
     }
@@ -146,6 +149,31 @@ public class Part : IPartChain {
         if (required is { } value) {
             requiredAtCallSite[type] = value;
         }
+        return this;
+    }
+
+    public Part Takes<T>() where T : Concept => Declare(new Match(this, typeof(T), false));
+
+    public Part TakenBy<T>() {
+        if (typeof(Concept).IsAssignableFrom(typeof(T))) {
+            return Declare(new Match(this, typeof(T), true));
+        }
+        TakenByType = typeof(T);
+        return this;
+    }
+
+    public Part InSame<T>() where T : Concept {
+        if (matches.Count == 0) {
+            throw new InvalidOperationException(
+                $"Define: {Name}.InSame<{Concept.Display(typeof(T))}>() follows no Takes or TakenBy of a concept. "
+                + "Add Takes<T>() or TakenBy<T>() before InSame.");
+        }
+        matches[matches.Count - 1].Group = typeof(T);
+        return this;
+    }
+
+    Part Declare(Match match) {
+        matches.Add(match);
         return this;
     }
 
@@ -173,6 +201,12 @@ public class Part : IPartChain {
     IPartChain IPartChain.Add<T>() => Add<T>();
 
     IPartChain IPartChain.InParentFolder() => InParentFolder();
+
+    IPartChain IPartChain.Takes<T>() => Takes<T>();
+
+    IPartChain IPartChain.TakenBy<T>() => TakenBy<T>();
+
+    IPartChain IPartChain.InSame<T>() => InSame<T>();
 
     IPartChain IPartChain.OfType<T>(bool? required) => OfType<T>(required);
 
@@ -213,7 +247,7 @@ public class Part : IPartChain {
 
     internal Part Group<T>(string? folder, Boundary? boundary) where T : Concept, new() {
         var concept = new T();
-        var part = new Part(concept, folder ?? concept.GroupFolder ?? concept.Folder, this, group: true);
+        var part = new Part(concept, folder ?? concept.Folder, this, group: true);
         RefuseInBlockPlace(part);
         if (Same(part) is { } added) {
             return added;

@@ -38,9 +38,9 @@ public sealed class DefinitionExport {
             [.. resolved.Root.Children.Select(Part)],
             Uses(compiled.Book.Rules),
             [.. compiled.Counts.Select((statement, i) => Count(statement, compiled.Book.Counts.ElementAtOrDefault(i)))],
-            [.. compiled.Matches.Zip(compiled.Book.Matches, Match)],
+            [.. compiled.Matches.Select(Match)],
             [.. compiled.Traits.Zip(compiled.Book.Traits, Trait)],
-            [.. compiled.Places.Zip(compiled.Book.Places, Place)]);
+            []);
     }
 
     IReadOnlyList<int> Positions(IEnumerable<Api.Part> parts) => [.. parts.Select(part => positions[part])];
@@ -49,7 +49,6 @@ public sealed class DefinitionExport {
 
     PartDefinition Part(Api.Part part) => new(
         Name(part.Concept!.GetType()),
-        part.Concept.Folder,
         part.IsGroup,
         part.IsBlockPlace,
         part.IsKernelRoot,
@@ -60,7 +59,8 @@ public sealed class DefinitionExport {
         [.. part.Children.Select(Part)],
         part.Folder,
         part.Assembly,
-        part.NamePattern is { } name ? NameRule(part, name) : null);
+        part.NamePattern is { } name ? NameRule(part, name) : null,
+        NameOrNull(part.TakenByType));
 
     static PartOptions Options(Api.PartOptions options) => new(
         Same<Permission>(options.DefaultPermission!.Value),
@@ -97,7 +97,6 @@ public sealed class DefinitionExport {
         Positions(statement.Subjects),
         statement.WholeApp,
         statement.PerPart,
-        statement.SkipTaken,
         count is null,
         new CountedTypes(
             statement.CountedParts is null, Positions(statement.CountedParts ?? []),
@@ -106,18 +105,14 @@ public sealed class DefinitionExport {
         statement.Min,
         statement.Max);
 
-    MatchRule Match(Api.MatchStatement statement, Api.Match match) => new(
-        Entries(match.Subjects), Positions(statement.Subjects), Name(statement.Taken),
+    MatchRule Match(Api.MatchStatement statement) => new(
+        [.. statement.Subjects.Select(part => part.Concept!.GetType()).Distinct().Select(concept => new RuleEntry(Name(concept), []))],
+        Positions(statement.Subjects), Name(statement.Taken),
         PositionsWhere(p => p.InFamily(statement.Taken)),
         statement.Group is { } group ? PositionsWhere(p => p.Is(group)) : [],
-        NameOrNull(statement.Group));
+        NameOrNull(statement.Group),
+        statement.IsReverse);
 
     TraitRule Trait(Api.TraitStatement statement, Api.TraitRule rule) =>
         new(Entries(rule.Subjects), Positions(statement.Subjects), TraitExport.Of(statement.Condition));
-
-    PlaceRule Place(Api.PlaceStatement statement, Api.PlaceLimit limit) => new(
-        new TypeName(Api.TypeText.OpenName(statement.Type), statement.Type.Assembly.GetName().Name!),
-        typeof(Attribute).IsAssignableFrom(statement.Type),
-        Entries(limit.Places),
-        Positions(statement.Places));
 }

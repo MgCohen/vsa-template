@@ -3,6 +3,7 @@ App -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App -> App/Host [any] Allow Public
 App -> App/Pack [any] Allow Public
 App -> App/Plugin [any] Deny
+App -> App/Plugin/Module.Settings [any] Deny
 App -> App/Plugin/Domain [any] Deny
 App -> App/Plugin/Domain/Domain.Shared [any] Deny
 App -> App/Plugin/Infrastructure [any] Deny
@@ -18,6 +19,7 @@ App -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
 App -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App -> App/Feature [any] Deny
+App -> App/Feature/Module.Settings [any] Deny
 App -> App/Feature/Domain [any] Deny
 App -> App/Feature/Domain/Domain.Shared [any] Deny
 App -> App/Feature/Infrastructure [any] Deny
@@ -68,6 +70,7 @@ App/MessagesComponent -> App/MessagesComponent/MessagesParts.Contracts [any] Den
 App/MessagesComponent -> App/Host [any] Deny
 App/MessagesComponent -> App/Pack [any] Deny
 App/MessagesComponent -> App/Plugin [any] Deny
+App/MessagesComponent -> App/Plugin/Module.Settings [any] Deny
 App/MessagesComponent -> App/Plugin/Domain [any] Deny
 App/MessagesComponent -> App/Plugin/Domain/Domain.Shared [any] Deny
 App/MessagesComponent -> App/Plugin/Infrastructure [any] Deny
@@ -83,6 +86,7 @@ App/MessagesComponent -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hoo
 App/MessagesComponent -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/MessagesComponent -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/MessagesComponent -> App/Feature [any] Deny
+App/MessagesComponent -> App/Feature/Module.Settings [any] Deny
 App/MessagesComponent -> App/Feature/Domain [any] Deny
 App/MessagesComponent -> App/Feature/Domain/Domain.Shared [any] Deny
 App/MessagesComponent -> App/Feature/Infrastructure [any] Deny
@@ -133,6 +137,7 @@ App/MessagesComponent/MessagesParts.Contracts -> App/MessagesComponent [any] Den
 App/MessagesComponent/MessagesParts.Contracts -> App/Host [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Pack [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Module.Settings [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Domain [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Domain/Domain.Shared [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Infrastructure [any] Deny
@@ -148,6 +153,7 @@ App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Handlers/Handlers.Ev
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Module.Settings [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Domain [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Domain/Domain.Shared [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Infrastructure [any] Deny
@@ -198,6 +204,7 @@ App/Host -> App/MessagesComponent [any] Deny
 App/Host -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App/Host -> App/Pack [any] Allow Public
 App/Host -> App/Plugin [any] Allow Public
+App/Host -> App/Plugin/Module.Settings [any] Deny
 App/Host -> App/Plugin/Domain [any] Deny
 App/Host -> App/Plugin/Domain/Domain.Shared [any] Deny
 App/Host -> App/Plugin/Infrastructure [any] Deny
@@ -213,6 +220,7 @@ App/Host -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
 App/Host -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Host -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Host -> App/Feature [any] Allow Public
+App/Host -> App/Feature/Module.Settings [any] Deny
 App/Host -> App/Feature/Domain [any] Deny
 App/Host -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Host -> App/Feature/Infrastructure [any] Deny
@@ -264,6 +272,7 @@ App/Pack -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App/Pack -> App/Host [any] Deny
 App/Pack -> App/Pack [any] Deny
 App/Pack -> App/Plugin [any] Deny
+App/Pack -> App/Plugin/Module.Settings [any] Deny
 App/Pack -> App/Plugin/Domain [any] Deny
 App/Pack -> App/Plugin/Domain/Domain.Shared [any] Deny
 App/Pack -> App/Plugin/Infrastructure [any] Deny
@@ -279,6 +288,7 @@ App/Pack -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
 App/Pack -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Pack -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Pack -> App/Feature [any] Deny
+App/Pack -> App/Feature/Module.Settings [any] Deny
 App/Pack -> App/Feature/Domain [any] Deny
 App/Pack -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Pack -> App/Feature/Infrastructure [any] Deny
@@ -330,6 +340,8 @@ App/Plugin -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
 App/Plugin -> App/Host [any] Deny
 App/Plugin -> App/Pack [any] Allow Public
 App/Plugin -> App/Plugin [any] Deny
+App/Plugin -> App/Plugin/Module.Settings [same Plugin] Allow Public
+App/Plugin -> App/Plugin/Module.Settings [other Plugin] Allow Internal
 App/Plugin -> App/Plugin/Domain [any] Allow Internal
 App/Plugin -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Plugin -> App/Plugin/Infrastructure [any] Allow Internal
@@ -345,6 +357,7 @@ App/Plugin -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Al
 App/Plugin -> App/Plugin/Handlers/Handlers.Commands [any] Allow Internal
 App/Plugin -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Allow Internal
 App/Plugin -> App/Feature [any] Deny
+App/Plugin -> App/Feature/Module.Settings [any] Deny
 App/Plugin -> App/Feature/Domain [any] Deny
 App/Plugin -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin -> App/Feature/Infrastructure [any] Deny
@@ -390,12 +403,81 @@ App/Plugin -> Kernel/Handlers/Handlers.Commands [any] Allow Public
 App/Plugin -> Kernel/Views [any] Allow Public
 App/Plugin -> Kernel/Composition [any] Allow Public
 App/Plugin -> UmpireLibraries [any] Allow Public
+App/Plugin/Module.Settings -> App [any] Deny
+App/Plugin/Module.Settings -> App/MessagesComponent [any] Deny
+App/Plugin/Module.Settings -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
+App/Plugin/Module.Settings -> App/Host [any] Deny
+App/Plugin/Module.Settings -> App/Pack [any] Allow Public
+App/Plugin/Module.Settings -> App/Plugin [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Module.Settings [any] Allow Public
+App/Plugin/Module.Settings -> App/Plugin/Domain [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Domain/Domain.Shared [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Infrastructure [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Presenters [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Contracts [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Contracts/Contracts.Requests [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Contracts/Contracts.Events [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Contracts/Contracts.Commands [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Handlers [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Handlers/Handlers.Requests [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Handlers/Handlers.Events [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Module.Settings -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+App/Plugin/Module.Settings -> App/Feature [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Module.Settings [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Domain [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Domain/Domain.Shared [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Infrastructure [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Presenters [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice.Shared [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Contracts.Requests [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Contracts.Events [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Contracts.Commands [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Handlers.Requests [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Handlers.Events [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Handlers.Commands [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Slice.Validators [any] Deny
+App/Plugin/Module.Settings -> Definition [any] Deny
+App/Plugin/Module.Settings -> Core [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.App [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Kernels [any] Deny
+App/Plugin/Module.Settings -> Core/Hosts [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Operations [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Messages [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Modules [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Scan [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Services [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Utility [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Paths [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Analyzers [any] Deny
+App/Plugin/Module.Settings -> Core/KernelParts.Markers [any] Deny
+App/Plugin/Module.Settings -> Views [any] Deny
+App/Plugin/Module.Settings -> Kernel [any] Deny
+App/Plugin/Module.Settings -> Kernel/Domain [any] Deny
+App/Plugin/Module.Settings -> Kernel/Infrastructure [any] Deny
+App/Plugin/Module.Settings -> Kernel/Presenters [any] Deny
+App/Plugin/Module.Settings -> Kernel/Contracts [any] Deny
+App/Plugin/Module.Settings -> Kernel/Contracts/Contracts.Requests [any] Deny
+App/Plugin/Module.Settings -> Kernel/Contracts/Contracts.Events [any] Deny
+App/Plugin/Module.Settings -> Kernel/Contracts/Contracts.Commands [any] Deny
+App/Plugin/Module.Settings -> Kernel/Handlers [any] Deny
+App/Plugin/Module.Settings -> Kernel/Handlers/Handlers.Requests [any] Deny
+App/Plugin/Module.Settings -> Kernel/Handlers/Handlers.Events [any] Deny
+App/Plugin/Module.Settings -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Module.Settings -> Kernel/Views [any] Deny
+App/Plugin/Module.Settings -> Kernel/Composition [any] Deny
+App/Plugin/Module.Settings -> UmpireLibraries [any] Deny
 App/Plugin/Domain -> App [any] Deny
 App/Plugin/Domain -> App/MessagesComponent [any] Deny
 App/Plugin/Domain -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App/Plugin/Domain -> App/Host [any] Deny
 App/Plugin/Domain -> App/Pack [any] Allow Public
 App/Plugin/Domain -> App/Plugin [any] Deny
+App/Plugin/Domain -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Domain -> App/Plugin/Domain [any] Deny
 App/Plugin/Domain -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Plugin/Domain -> App/Plugin/Infrastructure [any] Deny
@@ -411,6 +493,7 @@ App/Plugin/Domain -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [
 App/Plugin/Domain -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Domain -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Domain -> App/Feature [any] Deny
+App/Plugin/Domain -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Domain -> App/Feature/Domain [any] Deny
 App/Plugin/Domain -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Domain -> App/Feature/Infrastructure [any] Deny
@@ -462,6 +545,7 @@ App/Plugin/Domain/Domain.Shared -> App/MessagesComponent/MessagesParts.Contracts
 App/Plugin/Domain/Domain.Shared -> App/Host [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Pack [any] Allow Public
 App/Plugin/Domain/Domain.Shared -> App/Plugin [any] Deny
+App/Plugin/Domain/Domain.Shared -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Domain [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Infrastructure [any] Deny
@@ -477,6 +561,7 @@ App/Plugin/Domain/Domain.Shared -> App/Plugin/Handlers/Handlers.Events/Handlers.
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature [any] Deny
+App/Plugin/Domain/Domain.Shared -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Domain [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Infrastructure [any] Deny
@@ -528,6 +613,7 @@ App/Plugin/Infrastructure -> App/MessagesComponent/MessagesParts.Contracts [any]
 App/Plugin/Infrastructure -> App/Host [any] Deny
 App/Plugin/Infrastructure -> App/Pack [any] Allow Public
 App/Plugin/Infrastructure -> App/Plugin [any] Deny
+App/Plugin/Infrastructure -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Infrastructure -> App/Plugin/Domain [any] Allow Public
 App/Plugin/Infrastructure -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Plugin/Infrastructure -> App/Plugin/Infrastructure [any] Allow Public
@@ -543,6 +629,7 @@ App/Plugin/Infrastructure -> App/Plugin/Handlers/Handlers.Events/Handlers.Events
 App/Plugin/Infrastructure -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Infrastructure -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Infrastructure -> App/Feature [any] Deny
+App/Plugin/Infrastructure -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Domain [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Infrastructure [any] Deny
@@ -594,6 +681,7 @@ App/Plugin/Presenters -> App/MessagesComponent/MessagesParts.Contracts [any] All
 App/Plugin/Presenters -> App/Host [any] Deny
 App/Plugin/Presenters -> App/Pack [any] Allow Public
 App/Plugin/Presenters -> App/Plugin [any] Deny
+App/Plugin/Presenters -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Presenters -> App/Plugin/Domain [any] Deny
 App/Plugin/Presenters -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Plugin/Presenters -> App/Plugin/Infrastructure [any] Deny
@@ -609,6 +697,7 @@ App/Plugin/Presenters -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hoo
 App/Plugin/Presenters -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Presenters -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Presenters -> App/Feature [any] Deny
+App/Plugin/Presenters -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Presenters -> App/Feature/Domain [any] Deny
 App/Plugin/Presenters -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Presenters -> App/Feature/Infrastructure [any] Deny
@@ -660,6 +749,7 @@ App/Plugin/Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allo
 App/Plugin/Contracts -> App/Host [any] Deny
 App/Plugin/Contracts -> App/Pack [any] Allow Public
 App/Plugin/Contracts -> App/Plugin [any] Deny
+App/Plugin/Contracts -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Contracts -> App/Plugin/Domain [any] Deny
 App/Plugin/Contracts -> App/Plugin/Domain/Domain.Shared [any] Deny
 App/Plugin/Contracts -> App/Plugin/Infrastructure [any] Deny
@@ -675,6 +765,7 @@ App/Plugin/Contracts -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hook
 App/Plugin/Contracts -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Contracts -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Contracts -> App/Feature [any] Deny
+App/Plugin/Contracts -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Contracts -> App/Feature/Domain [any] Deny
 App/Plugin/Contracts -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Contracts -> App/Feature/Infrastructure [any] Deny
@@ -726,6 +817,7 @@ App/Plugin/Contracts/Contracts.Requests -> App/MessagesComponent/MessagesParts.C
 App/Plugin/Contracts/Contracts.Requests -> App/Host [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Pack [any] Allow Public
 App/Plugin/Contracts/Contracts.Requests -> App/Plugin [any] Deny
+App/Plugin/Contracts/Contracts.Requests -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Plugin/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Plugin/Contracts/Contracts.Requests -> App/Plugin/Infrastructure [any] Deny
@@ -741,6 +833,7 @@ App/Plugin/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Events/H
 App/Plugin/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Feature [any] Deny
+App/Plugin/Contracts/Contracts.Requests -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Feature/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App/Feature/Infrastructure [any] Deny
@@ -792,6 +885,7 @@ App/Plugin/Contracts/Contracts.Events -> App/MessagesComponent/MessagesParts.Con
 App/Plugin/Contracts/Contracts.Events -> App/Host [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Pack [any] Allow Public
 App/Plugin/Contracts/Contracts.Events -> App/Plugin [any] Deny
+App/Plugin/Contracts/Contracts.Events -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Plugin/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Plugin/Contracts/Contracts.Events -> App/Plugin/Infrastructure [any] Deny
@@ -807,6 +901,7 @@ App/Plugin/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Events/Han
 App/Plugin/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Feature [any] Deny
+App/Plugin/Contracts/Contracts.Events -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Feature/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App/Feature/Infrastructure [any] Deny
@@ -858,6 +953,7 @@ App/Plugin/Contracts/Contracts.Commands -> App/MessagesComponent/MessagesParts.C
 App/Plugin/Contracts/Contracts.Commands -> App/Host [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Pack [any] Allow Public
 App/Plugin/Contracts/Contracts.Commands -> App/Plugin [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Plugin/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Plugin/Contracts/Contracts.Commands -> App/Plugin/Infrastructure [any] Deny
@@ -873,6 +969,7 @@ App/Plugin/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Events/H
 App/Plugin/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Feature [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Feature/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App/Feature/Infrastructure [any] Deny
@@ -924,6 +1021,7 @@ App/Plugin/Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App/Plugin/Handlers -> App/Host [any] Deny
 App/Plugin/Handlers -> App/Pack [any] Allow Public
 App/Plugin/Handlers -> App/Plugin [any] Deny
+App/Plugin/Handlers -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Handlers -> App/Plugin/Domain [any] Deny
 App/Plugin/Handlers -> App/Plugin/Domain/Domain.Shared [any] Deny
 App/Plugin/Handlers -> App/Plugin/Infrastructure [any] Deny
@@ -939,6 +1037,7 @@ App/Plugin/Handlers -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks
 App/Plugin/Handlers -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Handlers -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Handlers -> App/Feature [any] Deny
+App/Plugin/Handlers -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Handlers -> App/Feature/Domain [any] Deny
 App/Plugin/Handlers -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Handlers -> App/Feature/Infrastructure [any] Deny
@@ -990,6 +1089,7 @@ App/Plugin/Handlers/Handlers.Requests -> App/MessagesComponent/MessagesParts.Con
 App/Plugin/Handlers/Handlers.Requests -> App/Host [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App/Pack [any] Allow Public
 App/Plugin/Handlers/Handlers.Requests -> App/Plugin [any] Deny
+App/Plugin/Handlers/Handlers.Requests -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App/Plugin/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Plugin/Handlers/Handlers.Requests -> App/Plugin/Infrastructure [any] Allow Internal
@@ -1005,6 +1105,7 @@ App/Plugin/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Events/Han
 App/Plugin/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App/Feature [any] Deny
+App/Plugin/Handlers/Handlers.Requests -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App/Feature/Domain [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App/Feature/Infrastructure [any] Deny
@@ -1056,6 +1157,7 @@ App/Plugin/Handlers/Handlers.Events -> App/MessagesComponent/MessagesParts.Contr
 App/Plugin/Handlers/Handlers.Events -> App/Host [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App/Pack [any] Allow Public
 App/Plugin/Handlers/Handlers.Events -> App/Plugin [any] Deny
+App/Plugin/Handlers/Handlers.Events -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App/Plugin/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events -> App/Plugin/Infrastructure [any] Allow Internal
@@ -1071,6 +1173,7 @@ App/Plugin/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Events/Handl
 App/Plugin/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App/Feature [any] Deny
+App/Plugin/Handlers/Handlers.Events -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App/Feature/Domain [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App/Feature/Infrastructure [any] Deny
@@ -1122,6 +1225,7 @@ App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/MessagesCompone
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Host [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Pack [any] Allow Public
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin [any] Deny
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
@@ -1137,6 +1241,7 @@ App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin/Handlers
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Feature [any] Deny
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Feature/Domain [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App/Feature/Infrastructure [any] Deny
@@ -1188,6 +1293,7 @@ App/Plugin/Handlers/Handlers.Commands -> App/MessagesComponent/MessagesParts.Con
 App/Plugin/Handlers/Handlers.Commands -> App/Host [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> App/Pack [any] Allow Public
 App/Plugin/Handlers/Handlers.Commands -> App/Plugin [any] Deny
+App/Plugin/Handlers/Handlers.Commands -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> App/Plugin/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands -> App/Plugin/Infrastructure [any] Allow Internal
@@ -1203,6 +1309,7 @@ App/Plugin/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Events/Han
 App/Plugin/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
 App/Plugin/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> App/Feature [any] Deny
+App/Plugin/Handlers/Handlers.Commands -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> App/Feature/Domain [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> App/Feature/Infrastructure [any] Deny
@@ -1254,6 +1361,7 @@ App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/MessagesCom
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Host [any] Deny
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Pack [any] Allow Public
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin [any] Deny
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
@@ -1269,6 +1377,7 @@ App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin/Hand
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Allow Public
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Feature [any] Deny
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Feature/Domain [any] Deny
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Feature/Domain/Domain.Shared [any] Deny
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App/Feature/Infrastructure [any] Deny
@@ -1320,6 +1429,7 @@ App/Feature -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
 App/Feature -> App/Host [any] Deny
 App/Feature -> App/Pack [any] Allow Public
 App/Feature -> App/Plugin [any] Deny
+App/Feature -> App/Plugin/Module.Settings [any] Allow Internal
 App/Feature -> App/Plugin/Domain [any] Allow Internal
 App/Feature -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Feature -> App/Plugin/Infrastructure [any] Allow Internal
@@ -1335,6 +1445,8 @@ App/Feature -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] A
 App/Feature -> App/Plugin/Handlers/Handlers.Commands [any] Allow Internal
 App/Feature -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Allow Internal
 App/Feature -> App/Feature [any] Deny
+App/Feature -> App/Feature/Module.Settings [same Feature] Allow Public
+App/Feature -> App/Feature/Module.Settings [other Feature] Deny
 App/Feature -> App/Feature/Domain [same Feature] Allow Internal
 App/Feature -> App/Feature/Domain [other Feature] Deny
 App/Feature -> App/Feature/Domain/Domain.Shared [any] Allow Internal
@@ -1414,12 +1526,82 @@ App/Feature -> Kernel/Handlers/Handlers.Commands [any] Allow Public
 App/Feature -> Kernel/Views [any] Allow Public
 App/Feature -> Kernel/Composition [any] Deny
 App/Feature -> UmpireLibraries [any] Allow Public
+App/Feature/Module.Settings -> App [any] Deny
+App/Feature/Module.Settings -> App/MessagesComponent [any] Deny
+App/Feature/Module.Settings -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
+App/Feature/Module.Settings -> App/Host [any] Deny
+App/Feature/Module.Settings -> App/Pack [any] Allow Public
+App/Feature/Module.Settings -> App/Plugin [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Module.Settings [any] Allow Public
+App/Feature/Module.Settings -> App/Plugin/Domain [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Domain/Domain.Shared [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Infrastructure [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Presenters [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Contracts [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Contracts/Contracts.Requests [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Contracts/Contracts.Events [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Contracts/Contracts.Commands [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Handlers [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Handlers/Handlers.Requests [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Handlers/Handlers.Events [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Handlers/Handlers.Commands [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+App/Feature/Module.Settings -> App/Feature [any] Deny
+App/Feature/Module.Settings -> App/Feature/Module.Settings [any] Deny
+App/Feature/Module.Settings -> App/Feature/Domain [any] Deny
+App/Feature/Module.Settings -> App/Feature/Domain/Domain.Shared [same Feature] Deny
+App/Feature/Module.Settings -> App/Feature/Domain/Domain.Shared [other Feature] Allow Public
+App/Feature/Module.Settings -> App/Feature/Infrastructure [any] Deny
+App/Feature/Module.Settings -> App/Feature/Presenters [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice.Shared [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Contracts.Requests [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Contracts.Events [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Contracts.Commands [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Handlers.Requests [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Handlers.Events [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Handlers.Commands [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Slice.Validators [any] Deny
+App/Feature/Module.Settings -> Definition [any] Deny
+App/Feature/Module.Settings -> Core [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.App [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Kernels [any] Deny
+App/Feature/Module.Settings -> Core/Hosts [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Operations [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Messages [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Modules [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Scan [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Services [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Utility [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Paths [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Analyzers [any] Deny
+App/Feature/Module.Settings -> Core/KernelParts.Markers [any] Deny
+App/Feature/Module.Settings -> Views [any] Deny
+App/Feature/Module.Settings -> Kernel [any] Deny
+App/Feature/Module.Settings -> Kernel/Domain [any] Deny
+App/Feature/Module.Settings -> Kernel/Infrastructure [any] Deny
+App/Feature/Module.Settings -> Kernel/Presenters [any] Deny
+App/Feature/Module.Settings -> Kernel/Contracts [any] Deny
+App/Feature/Module.Settings -> Kernel/Contracts/Contracts.Requests [any] Deny
+App/Feature/Module.Settings -> Kernel/Contracts/Contracts.Events [any] Deny
+App/Feature/Module.Settings -> Kernel/Contracts/Contracts.Commands [any] Deny
+App/Feature/Module.Settings -> Kernel/Handlers [any] Deny
+App/Feature/Module.Settings -> Kernel/Handlers/Handlers.Requests [any] Deny
+App/Feature/Module.Settings -> Kernel/Handlers/Handlers.Events [any] Deny
+App/Feature/Module.Settings -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Module.Settings -> Kernel/Views [any] Deny
+App/Feature/Module.Settings -> Kernel/Composition [any] Deny
+App/Feature/Module.Settings -> UmpireLibraries [any] Deny
 App/Feature/Domain -> App [any] Deny
 App/Feature/Domain -> App/MessagesComponent [any] Deny
 App/Feature/Domain -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App/Feature/Domain -> App/Host [any] Deny
 App/Feature/Domain -> App/Pack [any] Allow Public
 App/Feature/Domain -> App/Plugin [any] Deny
+App/Feature/Domain -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Domain -> App/Plugin/Domain [any] Allow Public
 App/Feature/Domain -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Domain -> App/Plugin/Infrastructure [any] Deny
@@ -1435,6 +1617,7 @@ App/Feature/Domain -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks 
 App/Feature/Domain -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Domain -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Domain -> App/Feature [any] Deny
+App/Feature/Domain -> App/Feature/Module.Settings [any] Deny
 App/Feature/Domain -> App/Feature/Domain [any] Deny
 App/Feature/Domain -> App/Feature/Domain/Domain.Shared [any] Allow Public
 App/Feature/Domain -> App/Feature/Infrastructure [any] Deny
@@ -1486,6 +1669,7 @@ App/Feature/Domain/Domain.Shared -> App/MessagesComponent/MessagesParts.Contract
 App/Feature/Domain/Domain.Shared -> App/Host [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Pack [any] Allow Public
 App/Feature/Domain/Domain.Shared -> App/Plugin [any] Deny
+App/Feature/Domain/Domain.Shared -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Domain [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Domain/Domain.Shared -> App/Plugin/Infrastructure [any] Deny
@@ -1501,6 +1685,7 @@ App/Feature/Domain/Domain.Shared -> App/Plugin/Handlers/Handlers.Events/Handlers
 App/Feature/Domain/Domain.Shared -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature [any] Deny
+App/Feature/Domain/Domain.Shared -> App/Feature/Module.Settings [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature/Domain [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature/Domain/Domain.Shared [any] Allow Public
 App/Feature/Domain/Domain.Shared -> App/Feature/Infrastructure [any] Deny
@@ -1552,6 +1737,7 @@ App/Feature/Infrastructure -> App/MessagesComponent/MessagesParts.Contracts [any
 App/Feature/Infrastructure -> App/Host [any] Deny
 App/Feature/Infrastructure -> App/Pack [any] Allow Public
 App/Feature/Infrastructure -> App/Plugin [any] Deny
+App/Feature/Infrastructure -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Infrastructure -> App/Plugin/Domain [any] Allow Public
 App/Feature/Infrastructure -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Infrastructure -> App/Plugin/Infrastructure [any] Allow Public
@@ -1567,6 +1753,7 @@ App/Feature/Infrastructure -> App/Plugin/Handlers/Handlers.Events/Handlers.Event
 App/Feature/Infrastructure -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Infrastructure -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Infrastructure -> App/Feature [any] Deny
+App/Feature/Infrastructure -> App/Feature/Module.Settings [any] Deny
 App/Feature/Infrastructure -> App/Feature/Domain [same Feature] Allow Public
 App/Feature/Infrastructure -> App/Feature/Domain [other Feature] Deny
 App/Feature/Infrastructure -> App/Feature/Domain/Domain.Shared [any] Allow Public
@@ -1619,6 +1806,7 @@ App/Feature/Presenters -> App/MessagesComponent/MessagesParts.Contracts [any] Al
 App/Feature/Presenters -> App/Host [any] Deny
 App/Feature/Presenters -> App/Pack [any] Allow Public
 App/Feature/Presenters -> App/Plugin [any] Deny
+App/Feature/Presenters -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Presenters -> App/Plugin/Domain [any] Deny
 App/Feature/Presenters -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Feature/Presenters -> App/Plugin/Infrastructure [any] Deny
@@ -1634,6 +1822,7 @@ App/Feature/Presenters -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Ho
 App/Feature/Presenters -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Presenters -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Presenters -> App/Feature [any] Deny
+App/Feature/Presenters -> App/Feature/Module.Settings [any] Deny
 App/Feature/Presenters -> App/Feature/Domain [any] Deny
 App/Feature/Presenters -> App/Feature/Domain/Domain.Shared [any] Allow Internal
 App/Feature/Presenters -> App/Feature/Infrastructure [any] Deny
@@ -1692,6 +1881,7 @@ App/Feature/Slice.Shared -> App/MessagesComponent/MessagesParts.Contracts [any] 
 App/Feature/Slice.Shared -> App/Host [any] Deny
 App/Feature/Slice.Shared -> App/Pack [any] Allow Public
 App/Feature/Slice.Shared -> App/Plugin [any] Deny
+App/Feature/Slice.Shared -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice.Shared -> App/Plugin/Domain [any] Deny
 App/Feature/Slice.Shared -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice.Shared -> App/Plugin/Infrastructure [any] Deny
@@ -1707,6 +1897,7 @@ App/Feature/Slice.Shared -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.
 App/Feature/Slice.Shared -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice.Shared -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice.Shared -> App/Feature [any] Deny
+App/Feature/Slice.Shared -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Domain [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice.Shared -> App/Feature/Infrastructure [any] Deny
@@ -1758,6 +1949,7 @@ App/Feature/Slice -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 App/Feature/Slice -> App/Host [any] Deny
 App/Feature/Slice -> App/Pack [any] Allow Public
 App/Feature/Slice -> App/Plugin [any] Deny
+App/Feature/Slice -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice -> App/Plugin/Domain [any] Deny
 App/Feature/Slice -> App/Plugin/Domain/Domain.Shared [any] Deny
 App/Feature/Slice -> App/Plugin/Infrastructure [any] Deny
@@ -1773,6 +1965,7 @@ App/Feature/Slice -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [
 App/Feature/Slice -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice -> App/Feature [any] Deny
+App/Feature/Slice -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice -> App/Feature/Domain [any] Deny
 App/Feature/Slice -> App/Feature/Domain/Domain.Shared [same Feature] Deny
 App/Feature/Slice -> App/Feature/Domain/Domain.Shared [other Feature] Allow Public
@@ -1825,6 +2018,7 @@ App/Feature/Slice/Contracts.Requests -> App/MessagesComponent/MessagesParts.Cont
 App/Feature/Slice/Contracts.Requests -> App/Host [any] Deny
 App/Feature/Slice/Contracts.Requests -> App/Pack [any] Allow Public
 App/Feature/Slice/Contracts.Requests -> App/Plugin [any] Deny
+App/Feature/Slice/Contracts.Requests -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Contracts.Requests -> App/Plugin/Domain [any] Deny
 App/Feature/Slice/Contracts.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice/Contracts.Requests -> App/Plugin/Infrastructure [any] Deny
@@ -1840,6 +2034,7 @@ App/Feature/Slice/Contracts.Requests -> App/Plugin/Handlers/Handlers.Events/Hand
 App/Feature/Slice/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Contracts.Requests -> App/Feature [any] Deny
+App/Feature/Slice/Contracts.Requests -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Contracts.Requests -> App/Feature/Domain [any] Deny
 App/Feature/Slice/Contracts.Requests -> App/Feature/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice/Contracts.Requests -> App/Feature/Infrastructure [any] Deny
@@ -1892,6 +2087,7 @@ App/Feature/Slice/Contracts.Events -> App/MessagesComponent/MessagesParts.Contra
 App/Feature/Slice/Contracts.Events -> App/Host [any] Deny
 App/Feature/Slice/Contracts.Events -> App/Pack [any] Allow Public
 App/Feature/Slice/Contracts.Events -> App/Plugin [any] Deny
+App/Feature/Slice/Contracts.Events -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Contracts.Events -> App/Plugin/Domain [any] Deny
 App/Feature/Slice/Contracts.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice/Contracts.Events -> App/Plugin/Infrastructure [any] Deny
@@ -1907,6 +2103,7 @@ App/Feature/Slice/Contracts.Events -> App/Plugin/Handlers/Handlers.Events/Handle
 App/Feature/Slice/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Contracts.Events -> App/Feature [any] Deny
+App/Feature/Slice/Contracts.Events -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Contracts.Events -> App/Feature/Domain [any] Deny
 App/Feature/Slice/Contracts.Events -> App/Feature/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice/Contracts.Events -> App/Feature/Infrastructure [any] Deny
@@ -1959,6 +2156,7 @@ App/Feature/Slice/Contracts.Commands -> App/MessagesComponent/MessagesParts.Cont
 App/Feature/Slice/Contracts.Commands -> App/Host [any] Deny
 App/Feature/Slice/Contracts.Commands -> App/Pack [any] Allow Public
 App/Feature/Slice/Contracts.Commands -> App/Plugin [any] Deny
+App/Feature/Slice/Contracts.Commands -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Contracts.Commands -> App/Plugin/Domain [any] Deny
 App/Feature/Slice/Contracts.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice/Contracts.Commands -> App/Plugin/Infrastructure [any] Deny
@@ -1974,6 +2172,7 @@ App/Feature/Slice/Contracts.Commands -> App/Plugin/Handlers/Handlers.Events/Hand
 App/Feature/Slice/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Contracts.Commands -> App/Feature [any] Deny
+App/Feature/Slice/Contracts.Commands -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Contracts.Commands -> App/Feature/Domain [any] Deny
 App/Feature/Slice/Contracts.Commands -> App/Feature/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice/Contracts.Commands -> App/Feature/Infrastructure [any] Deny
@@ -2026,6 +2225,7 @@ App/Feature/Slice/Handlers.Requests -> App/MessagesComponent/MessagesParts.Contr
 App/Feature/Slice/Handlers.Requests -> App/Host [any] Deny
 App/Feature/Slice/Handlers.Requests -> App/Pack [any] Allow Public
 App/Feature/Slice/Handlers.Requests -> App/Plugin [any] Deny
+App/Feature/Slice/Handlers.Requests -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Requests -> App/Plugin/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Feature/Slice/Handlers.Requests -> App/Plugin/Infrastructure [any] Allow Internal
@@ -2041,6 +2241,7 @@ App/Feature/Slice/Handlers.Requests -> App/Plugin/Handlers/Handlers.Events/Handl
 App/Feature/Slice/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Handlers.Requests -> App/Feature [any] Deny
+App/Feature/Slice/Handlers.Requests -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Requests -> App/Feature/Domain [same Feature] Allow Internal
 App/Feature/Slice/Handlers.Requests -> App/Feature/Domain [other Feature] Deny
 App/Feature/Slice/Handlers.Requests -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
@@ -2099,6 +2300,7 @@ App/Feature/Slice/Handlers.Events -> App/MessagesComponent/MessagesParts.Contrac
 App/Feature/Slice/Handlers.Events -> App/Host [any] Deny
 App/Feature/Slice/Handlers.Events -> App/Pack [any] Allow Public
 App/Feature/Slice/Handlers.Events -> App/Plugin [any] Deny
+App/Feature/Slice/Handlers.Events -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Events -> App/Plugin/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Feature/Slice/Handlers.Events -> App/Plugin/Infrastructure [any] Allow Internal
@@ -2114,6 +2316,7 @@ App/Feature/Slice/Handlers.Events -> App/Plugin/Handlers/Handlers.Events/Handler
 App/Feature/Slice/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Handlers.Events -> App/Feature [any] Deny
+App/Feature/Slice/Handlers.Events -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Events -> App/Feature/Domain [same Feature] Allow Internal
 App/Feature/Slice/Handlers.Events -> App/Feature/Domain [other Feature] Deny
 App/Feature/Slice/Handlers.Events -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
@@ -2169,6 +2372,7 @@ App/Feature/Slice/Handlers.Commands -> App/MessagesComponent/MessagesParts.Contr
 App/Feature/Slice/Handlers.Commands -> App/Host [any] Deny
 App/Feature/Slice/Handlers.Commands -> App/Pack [any] Allow Public
 App/Feature/Slice/Handlers.Commands -> App/Plugin [any] Deny
+App/Feature/Slice/Handlers.Commands -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Commands -> App/Plugin/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Feature/Slice/Handlers.Commands -> App/Plugin/Infrastructure [any] Allow Internal
@@ -2184,6 +2388,7 @@ App/Feature/Slice/Handlers.Commands -> App/Plugin/Handlers/Handlers.Events/Handl
 App/Feature/Slice/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
 App/Feature/Slice/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Handlers.Commands -> App/Feature [any] Deny
+App/Feature/Slice/Handlers.Commands -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Commands -> App/Feature/Domain [same Feature] Allow Internal
 App/Feature/Slice/Handlers.Commands -> App/Feature/Domain [other Feature] Deny
 App/Feature/Slice/Handlers.Commands -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
@@ -2239,6 +2444,7 @@ App/Feature/Slice/Handlers.Events.Hooks -> App/MessagesComponent/MessagesParts.C
 App/Feature/Slice/Handlers.Events.Hooks -> App/Host [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> App/Pack [any] Allow Public
 App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin [any] Deny
+App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
@@ -2254,6 +2460,7 @@ App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin/Handlers/Handlers.Events/H
 App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> App/Feature [any] Deny
+App/Feature/Slice/Handlers.Events.Hooks -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> App/Feature/Domain [same Feature] Allow Internal
 App/Feature/Slice/Handlers.Events.Hooks -> App/Feature/Domain [other Feature] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
@@ -2312,6 +2519,7 @@ App/Feature/Slice/Handlers.Commands.Hooks -> App/MessagesComponent/MessagesParts
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Host [any] Deny
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Pack [any] Allow Public
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin [any] Deny
+App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
@@ -2327,6 +2535,7 @@ App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin/Handlers/Handlers.Events
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Allow Public
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Feature [any] Deny
+App/Feature/Slice/Handlers.Commands.Hooks -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Feature/Domain [same Feature] Allow Internal
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Feature/Domain [other Feature] Deny
 App/Feature/Slice/Handlers.Commands.Hooks -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
@@ -2385,6 +2594,7 @@ App/Feature/Slice/Slice.Validators -> App/MessagesComponent/MessagesParts.Contra
 App/Feature/Slice/Slice.Validators -> App/Host [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Pack [any] Allow Public
 App/Feature/Slice/Slice.Validators -> App/Plugin [any] Deny
+App/Feature/Slice/Slice.Validators -> App/Plugin/Module.Settings [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Plugin/Domain [any] Allow Internal
 App/Feature/Slice/Slice.Validators -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 App/Feature/Slice/Slice.Validators -> App/Plugin/Infrastructure [any] Deny
@@ -2400,6 +2610,7 @@ App/Feature/Slice/Slice.Validators -> App/Plugin/Handlers/Handlers.Events/Handle
 App/Feature/Slice/Slice.Validators -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
 App/Feature/Slice/Slice.Validators -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature [any] Deny
+App/Feature/Slice/Slice.Validators -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature/Domain [same Feature] Allow Internal
 App/Feature/Slice/Slice.Validators -> App/Feature/Domain [other Feature] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature/Domain/Domain.Shared [any] Allow Public
@@ -2462,6 +2673,7 @@ Definition -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Definition -> App/Host [any] Deny
 Definition -> App/Pack [any] Deny
 Definition -> App/Plugin [any] Deny
+Definition -> App/Plugin/Module.Settings [any] Deny
 Definition -> App/Plugin/Domain [any] Deny
 Definition -> App/Plugin/Domain/Domain.Shared [any] Deny
 Definition -> App/Plugin/Infrastructure [any] Deny
@@ -2477,6 +2689,7 @@ Definition -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] De
 Definition -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Definition -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Definition -> App/Feature [any] Deny
+Definition -> App/Feature/Module.Settings [any] Deny
 Definition -> App/Feature/Domain [any] Deny
 Definition -> App/Feature/Domain/Domain.Shared [any] Deny
 Definition -> App/Feature/Infrastructure [any] Deny
@@ -2527,6 +2740,7 @@ Core -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Core -> App/Host [any] Deny
 Core -> App/Pack [any] Deny
 Core -> App/Plugin [any] Deny
+Core -> App/Plugin/Module.Settings [any] Deny
 Core -> App/Plugin/Domain [any] Deny
 Core -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core -> App/Plugin/Infrastructure [any] Deny
@@ -2542,6 +2756,7 @@ Core -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
 Core -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core -> App/Feature [any] Deny
+Core -> App/Feature/Module.Settings [any] Deny
 Core -> App/Feature/Domain [any] Deny
 Core -> App/Feature/Domain/Domain.Shared [any] Deny
 Core -> App/Feature/Infrastructure [any] Deny
@@ -2592,6 +2807,7 @@ Core/KernelParts.App -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Core/KernelParts.App -> App/Host [any] Deny
 Core/KernelParts.App -> App/Pack [any] Deny
 Core/KernelParts.App -> App/Plugin [any] Deny
+Core/KernelParts.App -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.App -> App/Plugin/Domain [any] Deny
 Core/KernelParts.App -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.App -> App/Plugin/Infrastructure [any] Deny
@@ -2607,6 +2823,7 @@ Core/KernelParts.App -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hook
 Core/KernelParts.App -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.App -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.App -> App/Feature [any] Deny
+Core/KernelParts.App -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.App -> App/Feature/Domain [any] Deny
 Core/KernelParts.App -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.App -> App/Feature/Infrastructure [any] Deny
@@ -2657,6 +2874,7 @@ Core/KernelParts.Kernels -> App/MessagesComponent/MessagesParts.Contracts [any] 
 Core/KernelParts.Kernels -> App/Host [any] Deny
 Core/KernelParts.Kernels -> App/Pack [any] Deny
 Core/KernelParts.Kernels -> App/Plugin [any] Deny
+Core/KernelParts.Kernels -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Infrastructure [any] Deny
@@ -2672,6 +2890,7 @@ Core/KernelParts.Kernels -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.
 Core/KernelParts.Kernels -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Kernels -> App/Feature [any] Deny
+Core/KernelParts.Kernels -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Domain [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Infrastructure [any] Deny
@@ -2722,6 +2941,7 @@ Core/Hosts -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Core/Hosts -> App/Host [any] Deny
 Core/Hosts -> App/Pack [any] Deny
 Core/Hosts -> App/Plugin [any] Deny
+Core/Hosts -> App/Plugin/Module.Settings [any] Deny
 Core/Hosts -> App/Plugin/Domain [any] Deny
 Core/Hosts -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/Hosts -> App/Plugin/Infrastructure [any] Deny
@@ -2737,6 +2957,7 @@ Core/Hosts -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] De
 Core/Hosts -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/Hosts -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/Hosts -> App/Feature [any] Deny
+Core/Hosts -> App/Feature/Module.Settings [any] Deny
 Core/Hosts -> App/Feature/Domain [any] Deny
 Core/Hosts -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/Hosts -> App/Feature/Infrastructure [any] Deny
@@ -2787,6 +3008,7 @@ Core/KernelParts.Operations -> App/MessagesComponent/MessagesParts.Contracts [an
 Core/KernelParts.Operations -> App/Host [any] Deny
 Core/KernelParts.Operations -> App/Pack [any] Deny
 Core/KernelParts.Operations -> App/Plugin [any] Deny
+Core/KernelParts.Operations -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Infrastructure [any] Deny
@@ -2802,6 +3024,7 @@ Core/KernelParts.Operations -> App/Plugin/Handlers/Handlers.Events/Handlers.Even
 Core/KernelParts.Operations -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Operations -> App/Feature [any] Deny
+Core/KernelParts.Operations -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Operations -> App/Feature/Domain [any] Deny
 Core/KernelParts.Operations -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Operations -> App/Feature/Infrastructure [any] Deny
@@ -2852,6 +3075,7 @@ Core/KernelParts.Messages -> App/MessagesComponent/MessagesParts.Contracts [any]
 Core/KernelParts.Messages -> App/Host [any] Deny
 Core/KernelParts.Messages -> App/Pack [any] Deny
 Core/KernelParts.Messages -> App/Plugin [any] Deny
+Core/KernelParts.Messages -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Infrastructure [any] Deny
@@ -2867,6 +3091,7 @@ Core/KernelParts.Messages -> App/Plugin/Handlers/Handlers.Events/Handlers.Events
 Core/KernelParts.Messages -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Messages -> App/Feature [any] Deny
+Core/KernelParts.Messages -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Messages -> App/Feature/Domain [any] Deny
 Core/KernelParts.Messages -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Messages -> App/Feature/Infrastructure [any] Deny
@@ -2917,6 +3142,7 @@ Core/KernelParts.Modules -> App/MessagesComponent/MessagesParts.Contracts [any] 
 Core/KernelParts.Modules -> App/Host [any] Deny
 Core/KernelParts.Modules -> App/Pack [any] Deny
 Core/KernelParts.Modules -> App/Plugin [any] Deny
+Core/KernelParts.Modules -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Infrastructure [any] Deny
@@ -2932,6 +3158,7 @@ Core/KernelParts.Modules -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.
 Core/KernelParts.Modules -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Modules -> App/Feature [any] Deny
+Core/KernelParts.Modules -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Modules -> App/Feature/Domain [any] Deny
 Core/KernelParts.Modules -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Modules -> App/Feature/Infrastructure [any] Deny
@@ -2982,6 +3209,7 @@ Core/KernelParts.Scan -> App/MessagesComponent/MessagesParts.Contracts [any] Den
 Core/KernelParts.Scan -> App/Host [any] Deny
 Core/KernelParts.Scan -> App/Pack [any] Deny
 Core/KernelParts.Scan -> App/Plugin [any] Deny
+Core/KernelParts.Scan -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Infrastructure [any] Deny
@@ -2997,6 +3225,7 @@ Core/KernelParts.Scan -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hoo
 Core/KernelParts.Scan -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Scan -> App/Feature [any] Deny
+Core/KernelParts.Scan -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Scan -> App/Feature/Domain [any] Deny
 Core/KernelParts.Scan -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Scan -> App/Feature/Infrastructure [any] Deny
@@ -3047,6 +3276,7 @@ Core/KernelParts.Services -> App/MessagesComponent/MessagesParts.Contracts [any]
 Core/KernelParts.Services -> App/Host [any] Deny
 Core/KernelParts.Services -> App/Pack [any] Deny
 Core/KernelParts.Services -> App/Plugin [any] Deny
+Core/KernelParts.Services -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Services -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Services -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Services -> App/Plugin/Infrastructure [any] Deny
@@ -3062,6 +3292,7 @@ Core/KernelParts.Services -> App/Plugin/Handlers/Handlers.Events/Handlers.Events
 Core/KernelParts.Services -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Services -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Services -> App/Feature [any] Deny
+Core/KernelParts.Services -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Services -> App/Feature/Domain [any] Deny
 Core/KernelParts.Services -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Services -> App/Feature/Infrastructure [any] Deny
@@ -3112,6 +3343,7 @@ Core/KernelParts.Utility -> App/MessagesComponent/MessagesParts.Contracts [any] 
 Core/KernelParts.Utility -> App/Host [any] Deny
 Core/KernelParts.Utility -> App/Pack [any] Deny
 Core/KernelParts.Utility -> App/Plugin [any] Deny
+Core/KernelParts.Utility -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Infrastructure [any] Deny
@@ -3127,6 +3359,7 @@ Core/KernelParts.Utility -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.
 Core/KernelParts.Utility -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Utility -> App/Feature [any] Deny
+Core/KernelParts.Utility -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Utility -> App/Feature/Domain [any] Deny
 Core/KernelParts.Utility -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Utility -> App/Feature/Infrastructure [any] Deny
@@ -3177,6 +3410,7 @@ Core/KernelParts.Paths -> App/MessagesComponent/MessagesParts.Contracts [any] De
 Core/KernelParts.Paths -> App/Host [any] Deny
 Core/KernelParts.Paths -> App/Pack [any] Deny
 Core/KernelParts.Paths -> App/Plugin [any] Deny
+Core/KernelParts.Paths -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Paths -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Paths -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Paths -> App/Plugin/Infrastructure [any] Deny
@@ -3192,6 +3426,7 @@ Core/KernelParts.Paths -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Ho
 Core/KernelParts.Paths -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Paths -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Paths -> App/Feature [any] Deny
+Core/KernelParts.Paths -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Paths -> App/Feature/Domain [any] Deny
 Core/KernelParts.Paths -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Paths -> App/Feature/Infrastructure [any] Deny
@@ -3242,6 +3477,7 @@ Core/KernelParts.Analyzers -> App/MessagesComponent/MessagesParts.Contracts [any
 Core/KernelParts.Analyzers -> App/Host [any] Deny
 Core/KernelParts.Analyzers -> App/Pack [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin [any] Deny
+Core/KernelParts.Analyzers -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Infrastructure [any] Deny
@@ -3257,6 +3493,7 @@ Core/KernelParts.Analyzers -> App/Plugin/Handlers/Handlers.Events/Handlers.Event
 Core/KernelParts.Analyzers -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Analyzers -> App/Feature [any] Deny
+Core/KernelParts.Analyzers -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Domain [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Infrastructure [any] Deny
@@ -3307,6 +3544,7 @@ Core/KernelParts.Markers -> App/MessagesComponent/MessagesParts.Contracts [any] 
 Core/KernelParts.Markers -> App/Host [any] Deny
 Core/KernelParts.Markers -> App/Pack [any] Deny
 Core/KernelParts.Markers -> App/Plugin [any] Deny
+Core/KernelParts.Markers -> App/Plugin/Module.Settings [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Domain [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Infrastructure [any] Deny
@@ -3322,6 +3560,7 @@ Core/KernelParts.Markers -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.
 Core/KernelParts.Markers -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Core/KernelParts.Markers -> App/Feature [any] Deny
+Core/KernelParts.Markers -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Markers -> App/Feature/Domain [any] Deny
 Core/KernelParts.Markers -> App/Feature/Domain/Domain.Shared [any] Deny
 Core/KernelParts.Markers -> App/Feature/Infrastructure [any] Deny
@@ -3372,6 +3611,7 @@ Views -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Views -> App/Host [any] Deny
 Views -> App/Pack [any] Deny
 Views -> App/Plugin [any] Deny
+Views -> App/Plugin/Module.Settings [any] Deny
 Views -> App/Plugin/Domain [any] Deny
 Views -> App/Plugin/Domain/Domain.Shared [any] Deny
 Views -> App/Plugin/Infrastructure [any] Deny
@@ -3387,6 +3627,7 @@ Views -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
 Views -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Views -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Views -> App/Feature [any] Deny
+Views -> App/Feature/Module.Settings [any] Deny
 Views -> App/Feature/Domain [any] Deny
 Views -> App/Feature/Domain/Domain.Shared [any] Deny
 Views -> App/Feature/Infrastructure [any] Deny
@@ -3437,6 +3678,7 @@ Kernel -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Kernel -> App/Host [any] Deny
 Kernel -> App/Pack [any] Deny
 Kernel -> App/Plugin [any] Deny
+Kernel -> App/Plugin/Module.Settings [any] Deny
 Kernel -> App/Plugin/Domain [any] Deny
 Kernel -> App/Plugin/Domain/Domain.Shared [any] Deny
 Kernel -> App/Plugin/Infrastructure [any] Deny
@@ -3452,6 +3694,7 @@ Kernel -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
 Kernel -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel -> App/Feature [any] Deny
+Kernel -> App/Feature/Module.Settings [any] Deny
 Kernel -> App/Feature/Domain [any] Deny
 Kernel -> App/Feature/Domain/Domain.Shared [any] Deny
 Kernel -> App/Feature/Infrastructure [any] Deny
@@ -3502,6 +3745,7 @@ Kernel/Domain -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Kernel/Domain -> App/Host [any] Deny
 Kernel/Domain -> App/Pack [any] Deny
 Kernel/Domain -> App/Plugin [any] Deny
+Kernel/Domain -> App/Plugin/Module.Settings [any] Deny
 Kernel/Domain -> App/Plugin/Domain [any] Allow Public
 Kernel/Domain -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 Kernel/Domain -> App/Plugin/Infrastructure [any] Deny
@@ -3517,6 +3761,7 @@ Kernel/Domain -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any]
 Kernel/Domain -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Domain -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Domain -> App/Feature [any] Deny
+Kernel/Domain -> App/Feature/Module.Settings [any] Deny
 Kernel/Domain -> App/Feature/Domain [any] Allow Public
 Kernel/Domain -> App/Feature/Domain/Domain.Shared [any] Allow Public
 Kernel/Domain -> App/Feature/Infrastructure [any] Deny
@@ -3567,6 +3812,7 @@ Kernel/Infrastructure -> App/MessagesComponent/MessagesParts.Contracts [any] All
 Kernel/Infrastructure -> App/Host [any] Deny
 Kernel/Infrastructure -> App/Pack [any] Deny
 Kernel/Infrastructure -> App/Plugin [any] Deny
+Kernel/Infrastructure -> App/Plugin/Module.Settings [any] Deny
 Kernel/Infrastructure -> App/Plugin/Domain [any] Allow Public
 Kernel/Infrastructure -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 Kernel/Infrastructure -> App/Plugin/Infrastructure [any] Allow Public
@@ -3582,6 +3828,7 @@ Kernel/Infrastructure -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hoo
 Kernel/Infrastructure -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Infrastructure -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Infrastructure -> App/Feature [any] Deny
+Kernel/Infrastructure -> App/Feature/Module.Settings [any] Deny
 Kernel/Infrastructure -> App/Feature/Domain [any] Allow Public
 Kernel/Infrastructure -> App/Feature/Domain/Domain.Shared [any] Allow Public
 Kernel/Infrastructure -> App/Feature/Infrastructure [any] Allow Public
@@ -3632,6 +3879,7 @@ Kernel/Presenters -> App/MessagesComponent/MessagesParts.Contracts [any] Allow P
 Kernel/Presenters -> App/Host [any] Deny
 Kernel/Presenters -> App/Pack [any] Deny
 Kernel/Presenters -> App/Plugin [any] Deny
+Kernel/Presenters -> App/Plugin/Module.Settings [any] Deny
 Kernel/Presenters -> App/Plugin/Domain [any] Deny
 Kernel/Presenters -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 Kernel/Presenters -> App/Plugin/Infrastructure [any] Deny
@@ -3647,6 +3895,7 @@ Kernel/Presenters -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [
 Kernel/Presenters -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Presenters -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Presenters -> App/Feature [any] Deny
+Kernel/Presenters -> App/Feature/Module.Settings [any] Deny
 Kernel/Presenters -> App/Feature/Domain [any] Deny
 Kernel/Presenters -> App/Feature/Domain/Domain.Shared [any] Allow Internal
 Kernel/Presenters -> App/Feature/Infrastructure [any] Deny
@@ -3697,6 +3946,7 @@ Kernel/Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Pu
 Kernel/Contracts -> App/Host [any] Deny
 Kernel/Contracts -> App/Pack [any] Deny
 Kernel/Contracts -> App/Plugin [any] Deny
+Kernel/Contracts -> App/Plugin/Module.Settings [any] Deny
 Kernel/Contracts -> App/Plugin/Domain [any] Deny
 Kernel/Contracts -> App/Plugin/Domain/Domain.Shared [any] Deny
 Kernel/Contracts -> App/Plugin/Infrastructure [any] Deny
@@ -3712,6 +3962,7 @@ Kernel/Contracts -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [a
 Kernel/Contracts -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Contracts -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Contracts -> App/Feature [any] Deny
+Kernel/Contracts -> App/Feature/Module.Settings [any] Deny
 Kernel/Contracts -> App/Feature/Domain [any] Deny
 Kernel/Contracts -> App/Feature/Domain/Domain.Shared [any] Deny
 Kernel/Contracts -> App/Feature/Infrastructure [any] Deny
@@ -3762,6 +4013,7 @@ Kernel/Contracts/Contracts.Requests -> App/MessagesComponent/MessagesParts.Contr
 Kernel/Contracts/Contracts.Requests -> App/Host [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Pack [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Plugin [any] Deny
+Kernel/Contracts/Contracts.Requests -> App/Plugin/Module.Settings [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Plugin/Domain [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 Kernel/Contracts/Contracts.Requests -> App/Plugin/Infrastructure [any] Deny
@@ -3777,6 +4029,7 @@ Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Events/Handl
 Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Feature [any] Deny
+Kernel/Contracts/Contracts.Requests -> App/Feature/Module.Settings [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Feature/Domain [any] Deny
 Kernel/Contracts/Contracts.Requests -> App/Feature/Domain/Domain.Shared [any] Allow Public
 Kernel/Contracts/Contracts.Requests -> App/Feature/Infrastructure [any] Deny
@@ -3827,6 +4080,7 @@ Kernel/Contracts/Contracts.Events -> App/MessagesComponent/MessagesParts.Contrac
 Kernel/Contracts/Contracts.Events -> App/Host [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Pack [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Plugin [any] Deny
+Kernel/Contracts/Contracts.Events -> App/Plugin/Module.Settings [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Plugin/Domain [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 Kernel/Contracts/Contracts.Events -> App/Plugin/Infrastructure [any] Deny
@@ -3842,6 +4096,7 @@ Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Events/Handler
 Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Feature [any] Deny
+Kernel/Contracts/Contracts.Events -> App/Feature/Module.Settings [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Feature/Domain [any] Deny
 Kernel/Contracts/Contracts.Events -> App/Feature/Domain/Domain.Shared [any] Allow Public
 Kernel/Contracts/Contracts.Events -> App/Feature/Infrastructure [any] Deny
@@ -3892,6 +4147,7 @@ Kernel/Contracts/Contracts.Commands -> App/MessagesComponent/MessagesParts.Contr
 Kernel/Contracts/Contracts.Commands -> App/Host [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Pack [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Plugin [any] Deny
+Kernel/Contracts/Contracts.Commands -> App/Plugin/Module.Settings [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Plugin/Domain [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Public
 Kernel/Contracts/Contracts.Commands -> App/Plugin/Infrastructure [any] Deny
@@ -3907,6 +4163,7 @@ Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Events/Handl
 Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Feature [any] Deny
+Kernel/Contracts/Contracts.Commands -> App/Feature/Module.Settings [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Feature/Domain [any] Deny
 Kernel/Contracts/Contracts.Commands -> App/Feature/Domain/Domain.Shared [any] Allow Public
 Kernel/Contracts/Contracts.Commands -> App/Feature/Infrastructure [any] Deny
@@ -3957,6 +4214,7 @@ Kernel/Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Kernel/Handlers -> App/Host [any] Deny
 Kernel/Handlers -> App/Pack [any] Deny
 Kernel/Handlers -> App/Plugin [any] Deny
+Kernel/Handlers -> App/Plugin/Module.Settings [any] Deny
 Kernel/Handlers -> App/Plugin/Domain [any] Deny
 Kernel/Handlers -> App/Plugin/Domain/Domain.Shared [any] Deny
 Kernel/Handlers -> App/Plugin/Infrastructure [any] Deny
@@ -3972,6 +4230,7 @@ Kernel/Handlers -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [an
 Kernel/Handlers -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Handlers -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Handlers -> App/Feature [any] Deny
+Kernel/Handlers -> App/Feature/Module.Settings [any] Deny
 Kernel/Handlers -> App/Feature/Domain [any] Deny
 Kernel/Handlers -> App/Feature/Domain/Domain.Shared [any] Deny
 Kernel/Handlers -> App/Feature/Infrastructure [any] Deny
@@ -4022,6 +4281,7 @@ Kernel/Handlers/Handlers.Requests -> App/MessagesComponent/MessagesParts.Contrac
 Kernel/Handlers/Handlers.Requests -> App/Host [any] Deny
 Kernel/Handlers/Handlers.Requests -> App/Pack [any] Deny
 Kernel/Handlers/Handlers.Requests -> App/Plugin [any] Deny
+Kernel/Handlers/Handlers.Requests -> App/Plugin/Module.Settings [any] Deny
 Kernel/Handlers/Handlers.Requests -> App/Plugin/Domain [any] Allow Internal
 Kernel/Handlers/Handlers.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 Kernel/Handlers/Handlers.Requests -> App/Plugin/Infrastructure [any] Allow Internal
@@ -4037,6 +4297,7 @@ Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Events/Handler
 Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Handlers/Handlers.Requests -> App/Feature [any] Deny
+Kernel/Handlers/Handlers.Requests -> App/Feature/Module.Settings [any] Deny
 Kernel/Handlers/Handlers.Requests -> App/Feature/Domain [any] Allow Internal
 Kernel/Handlers/Handlers.Requests -> App/Feature/Domain/Domain.Shared [any] Allow Internal
 Kernel/Handlers/Handlers.Requests -> App/Feature/Infrastructure [any] Allow Internal
@@ -4087,6 +4348,7 @@ Kernel/Handlers/Handlers.Events -> App/MessagesComponent/MessagesParts.Contracts
 Kernel/Handlers/Handlers.Events -> App/Host [any] Deny
 Kernel/Handlers/Handlers.Events -> App/Pack [any] Deny
 Kernel/Handlers/Handlers.Events -> App/Plugin [any] Deny
+Kernel/Handlers/Handlers.Events -> App/Plugin/Module.Settings [any] Deny
 Kernel/Handlers/Handlers.Events -> App/Plugin/Domain [any] Allow Internal
 Kernel/Handlers/Handlers.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 Kernel/Handlers/Handlers.Events -> App/Plugin/Infrastructure [any] Allow Internal
@@ -4102,6 +4364,7 @@ Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Events/Handlers.
 Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Handlers/Handlers.Events -> App/Feature [any] Deny
+Kernel/Handlers/Handlers.Events -> App/Feature/Module.Settings [any] Deny
 Kernel/Handlers/Handlers.Events -> App/Feature/Domain [any] Allow Internal
 Kernel/Handlers/Handlers.Events -> App/Feature/Domain/Domain.Shared [any] Allow Internal
 Kernel/Handlers/Handlers.Events -> App/Feature/Infrastructure [any] Allow Internal
@@ -4152,6 +4415,7 @@ Kernel/Handlers/Handlers.Commands -> App/MessagesComponent/MessagesParts.Contrac
 Kernel/Handlers/Handlers.Commands -> App/Host [any] Deny
 Kernel/Handlers/Handlers.Commands -> App/Pack [any] Deny
 Kernel/Handlers/Handlers.Commands -> App/Plugin [any] Deny
+Kernel/Handlers/Handlers.Commands -> App/Plugin/Module.Settings [any] Deny
 Kernel/Handlers/Handlers.Commands -> App/Plugin/Domain [any] Allow Internal
 Kernel/Handlers/Handlers.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
 Kernel/Handlers/Handlers.Commands -> App/Plugin/Infrastructure [any] Allow Internal
@@ -4167,6 +4431,7 @@ Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Events/Handler
 Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
 Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Handlers/Handlers.Commands -> App/Feature [any] Deny
+Kernel/Handlers/Handlers.Commands -> App/Feature/Module.Settings [any] Deny
 Kernel/Handlers/Handlers.Commands -> App/Feature/Domain [any] Allow Internal
 Kernel/Handlers/Handlers.Commands -> App/Feature/Domain/Domain.Shared [any] Allow Internal
 Kernel/Handlers/Handlers.Commands -> App/Feature/Infrastructure [any] Allow Internal
@@ -4217,6 +4482,7 @@ Kernel/Views -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Kernel/Views -> App/Host [any] Deny
 Kernel/Views -> App/Pack [any] Deny
 Kernel/Views -> App/Plugin [any] Deny
+Kernel/Views -> App/Plugin/Module.Settings [any] Deny
 Kernel/Views -> App/Plugin/Domain [any] Deny
 Kernel/Views -> App/Plugin/Domain/Domain.Shared [any] Deny
 Kernel/Views -> App/Plugin/Infrastructure [any] Deny
@@ -4232,6 +4498,7 @@ Kernel/Views -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] 
 Kernel/Views -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Views -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Views -> App/Feature [any] Deny
+Kernel/Views -> App/Feature/Module.Settings [any] Deny
 Kernel/Views -> App/Feature/Domain [any] Deny
 Kernel/Views -> App/Feature/Domain/Domain.Shared [any] Deny
 Kernel/Views -> App/Feature/Infrastructure [any] Deny
@@ -4282,6 +4549,7 @@ Kernel/Composition -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
 Kernel/Composition -> App/Host [any] Deny
 Kernel/Composition -> App/Pack [any] Deny
 Kernel/Composition -> App/Plugin [any] Deny
+Kernel/Composition -> App/Plugin/Module.Settings [any] Deny
 Kernel/Composition -> App/Plugin/Domain [any] Deny
 Kernel/Composition -> App/Plugin/Domain/Domain.Shared [any] Deny
 Kernel/Composition -> App/Plugin/Infrastructure [any] Deny
@@ -4297,6 +4565,7 @@ Kernel/Composition -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks 
 Kernel/Composition -> App/Plugin/Handlers/Handlers.Commands [any] Deny
 Kernel/Composition -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
 Kernel/Composition -> App/Feature [any] Deny
+Kernel/Composition -> App/Feature/Module.Settings [any] Deny
 Kernel/Composition -> App/Feature/Domain [any] Deny
 Kernel/Composition -> App/Feature/Domain/Domain.Shared [any] Deny
 Kernel/Composition -> App/Feature/Infrastructure [any] Deny

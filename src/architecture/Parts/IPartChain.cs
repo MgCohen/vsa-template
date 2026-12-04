@@ -11,6 +11,12 @@ public interface IPartChain {
 
     IPartChain InParentFolder();
 
+    IPartChain Takes<T>() where T : Concept;
+
+    IPartChain TakenBy<T>();
+
+    IPartChain InSame<T>() where T : Concept;
+
     IPartChain OfType<T>(bool? required = null);
 
     IPartChain OfType(Type type, bool? required = null);

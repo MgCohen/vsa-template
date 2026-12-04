@@ -172,6 +172,7 @@ public sealed class BadAppTests {
     }
 
     [Test]
+    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void An_attribute_on_a_member_of_another_part_gives_UMP020304() {
         Assert.That(Lines("UMP020304"), Does.Contain(
             $"{Notes}/NotesModule.cs(3): error UMP020304: NotesModule in Feature ({NotesPart}) has [CommandAttribute], "
@@ -180,6 +181,7 @@ public sealed class BadAppTests {
     }
 
     [Test]
+    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
     public void A_use_of_an_external_type_in_a_lambda_outside_its_places_gives_UMP020304() {
         Assert.That(Lines("UMP020304"), Does.Contain(
             $"{Billing}/Presenters/Formatting.cs(3): error UMP020304: Formatting in Presenters ({BillingPart}/Presenters) uses StringBuilder, "

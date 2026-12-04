@@ -5,7 +5,6 @@ public sealed record CountRule(
     IReadOnlyList<int> Parts,
     bool IsWholeApp,
     bool IsPerPart,
-    bool SkipsTaken,
     bool IsRequired,
     CountedTypes Counted,
     bool OneKind,

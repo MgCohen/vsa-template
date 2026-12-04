@@ -10,11 +10,15 @@ sealed class PartOf {
     readonly IReadOnlyList<FolderAlias> aliases;
     readonly string blockFolder;
     readonly IReadOnlyList<string> innerBlocks;
+    readonly Dictionary<Type, HashSet<string>> takenBy = [];
 
     PartOf(
-        ResolvedArchitecture resolved, string blockFolder, IReadOnlyList<string> innerBlocks,
+        ResolvedArchitecture resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
         IReadOnlyList<FolderAlias> folderAliases) {
         this.resolved = resolved;
+        foreach (var taker in resolved.Parts.Where(p => p.TakenByType is not null).Select(p => p.TakenByType!).Distinct()) {
+            takenBy[taker] = new HashSet<string>(types.Where(t => t.Is(taker)).SelectMany(t => t.BaseArguments), StringComparer.Ordinal);
+        }
         folderParts = [.. resolved.Parts.Where(p => !p.IsExternal && (p.HasFolder || p.IsGroup))];
         blockPlaces = [.. folderParts.Where(p => p.IsBlockPlace)];
         dllPlaces = [.. folderParts.Where(p => (p.IsBlockPlace || p.IsKernelRoot) && !p.IsGroup && p.Concept is Blocks.Block && p.Children.Count > 0)];
@@ -26,7 +30,7 @@ sealed class PartOf {
     public static Bindings Bind(
         ResolvedArchitecture resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
         IReadOnlyList<FolderAlias> folderAliases) {
-        var partOf = new PartOf(resolved, blockFolder, innerBlocks, folderAliases);
+        var partOf = new PartOf(resolved, types, blockFolder, innerBlocks, folderAliases);
         var bound = new List<Binding>();
         var unmapped = new List<UnmappedType>();
         foreach (var type in types) {
@@ -101,7 +105,7 @@ sealed class PartOf {
     }
 
     static IEnumerable<string> RootsOf(Part place, string[] segments) {
-        var root = place.Concept!.Folder.Split('/');
+        var root = (place.Folder ?? "").Split('/');
         var bodyFolders = place.Children
             .Where(c => c.HasFolder && c.Path.Length > place.Path.Length)
             .Select(c => c.Path.Substring(place.Path.Length + 1).Split('/')[0]);
@@ -168,20 +172,23 @@ sealed class PartOf {
         .ThenBy(m => m.Pattern.Count(segment => segment.StartsWith("{", StringComparison.Ordinal)))
         .FirstOrDefault();
 
-    static Binding BindTo(FolderMatch match, TypeFacts type, Source source) {
+    Binding BindTo(FolderMatch match, TypeFacts type, Source source) {
         var part = Select(match.Part, type);
         var values = part.Groups.ToDictionary(i => i.Name, i => match.Folders[i.Path.Split('/').Length - 1]);
         return new Binding(type, part, values, source);
     }
 
-    static Part Select(Part folderPart, TypeFacts type) {
-        var shared = ParentFolderChildren(folderPart).Where(p => p.Types.Any(type.Is)).ToList();
+    Part Select(Part folderPart, TypeFacts type) {
+        var shared = ParentFolderChildren(folderPart).Where(p => p.Types.Any(type.Is) || IsTaken(p, type)).ToList();
         if (shared.Count > 1) {
             throw new InvalidOperationException(
                 $"{type.FullName} matches {string.Join(" and ", shared.Select(p => p.Name))}, which share one folder. Give each part a different type.");
         }
         return shared.Count == 1 ? shared[0] : folderPart;
     }
+
+    bool IsTaken(Part part, TypeFacts type) =>
+        part.TakenByType is { } taker && takenBy.TryGetValue(taker, out var taken) && taken.Contains(type.FullName);
 
     static List<Binding> FollowUsers(List<Binding> bound) {
         var changed = true;

@@ -195,7 +195,7 @@ public sealed class PartFindTests {
         [.. new ResolvedArchitecture(new InlineArchitecture(define)).Parts.Select(p => p.Path)];
 
     public sealed record Shelf : Concept {
-        public override string GroupFolder => "Shelves";
+        public override string Folder => "Shelves";
     }
 
     public sealed record Drawer : Concept;

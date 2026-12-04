@@ -28,11 +28,11 @@ public sealed class GroupNameTests : ArchitectureTest<GroupNameTests.ModulesArch
     public static class Billing;
 
     public record FeatureModule : Concept {
-        public override string GroupFolder => "Features";
+        public override string Folder => "Features";
     }
 
     public record PluginModule : Concept {
-        public override string GroupFolder => "Plugins";
+        public override string Folder => "Plugins";
     }
 
     public record Cli : Concept;

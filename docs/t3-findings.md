@@ -19,6 +19,12 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F9 | Old facts and surfaces | 1 | Tests removed |
 | F10 | Findings that old data hid | 1 | 1 rule disabled, 1 rule added |
 | F11 | Kinds of uses | 1 | All read as Type |
+| F12 | Type place rules | 2 | Export writes none, 12 tests ignored |
+| F13 | Text of a match finding | 2 | Text changed, 1 test changed |
+| F14 | Settings part of a module | 2 | Rule added, baseline changed |
+| F15 | Two kinds of TakenBy | 2 | Kept, decide in the Architecture |
+| F16 | Old architecture files in State | 2 | Delete the files |
+| F17 | Rules of a base concept | 2 | Text names the base concept |
 
 ## F1: facts top fields for T1
 
@@ -114,3 +120,59 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Break:** a `use` relation has no kind. The reader gives each use the kind `Type`, and no `TargetMember`.
 - **Disabled:** none. No rule reads the kind of a use today.
 - **Fix needs:** a kind on `use` only if a rule needs it.
+
+## F12: type place rules
+
+- **Break:** the export writes no place rule. `Definition.Places` is empty, and `ResolvedArchitecture.Places` gets no statement. The engine check `ReferenceCheck.TypePlaces` (`UMP020304`) and the framework check `ContentCheck.Places` find nothing.
+- **Cause:** the type place rules item of the T3 design.
+- **Disabled:** `DefinitionExport` writes `[]` for `Places`. `ResolvedArchitecture` gives `[]` to `ContentCheck.Places`. The API `rules.Type<T>().OnlyIn<S>()` stays, and the compiler still validates each place rule.
+- **Ignored tests:**
+  - `ContentPlaceTests.A_derived_attribute_is_an_owned_attribute`.
+  - `ContentTests`: `An_attribute_in_another_part_fails`, `A_type_with_two_places_can_be_in_each_of_them`, `Two_place_rules_of_one_type_join_their_places`, `A_use_of_a_type_in_another_part_fails`, `A_base_class_is_a_use`, `The_type_itself_is_not_a_use`, `A_place_rule_of_a_concept_keeps_the_places_under_the_concept`, `The_place_check_reads_a_nested_type`, `A_generic_attribute_matches_its_closed_form`. Three of them expect no finding. They pass with no rule, so they test nothing.
+  - `BadAppTests`: `An_attribute_on_a_member_of_another_part_gives_UMP020304`, `A_use_of_an_external_type_in_a_lambda_outside_its_places_gives_UMP020304`.
+- **Changed test:** `DefinitionExportTests.Each_statement_of_the_data_has_the_text_of_the_definition` expects an empty `Places` list.
+- **Not ignored:** `ContentTests.A_place_rule_of_a_concept_refuses_a_place_outside_the_concept` (the compiler still refuses the rule). `ContentFactsTests` has a place rule, but no test of it fails.
+- **Fix needs:** the design of the type place rules item. Then restore the export (`DefinitionExport.Place`, in the history of this PR) and the input of `ContentCheck.Places`.
+
+## F13: text of a match finding
+
+- **Break:** a type that matches a part by folder and base type, but that fails the match filter, gets a near-miss text (`UMP020302`):
+  - `Takes`: "<Type> matches <Part> by its base type, but takes no <Taken>. Give its base type a <Taken> type argument, or move it."
+  - `TakenBy`: "<Type> matches <Part> by its base type, but no <T> takes it. Use it as a type argument of the base type of a <T> type, or move it."
+- **Cause:** `Takes<T>()` and `TakenBy<T>()` are part declarations in `Define`. `From.Takes` is not in the rule book.
+- **Disabled:** none. The text of the `InSame` finding stays.
+- **Changed test:** `MatchTests.A_subject_with_no_type_argument_of_the_concept_fails` expects the near-miss text.
+- **Fix needs:** none.
+
+## F14: settings part of a module
+
+- **Break:** the settings type of `Module<TSettings>` binds to the part `Module.Settings`, not to the module part. A use of the settings type is a use of another part. The exposure check (`UMP020102`) found `SettledModule` exposes `SettledSettings` with Public access.
+- **Cause:** `Module.Define` adds `Settings` in the module folder with `TakenBy<Kernels.Module>()`. The VSA rule `For<Feature>(Depth.Self).Uses<Feature>(Access.Internal)` allows Internal at most.
+- **Disabled:** none. `VsaArchitecture` has the rule `For<Module>(Depth.Self).Uses<Module.Settings>(Access.Public).InSame<Module>()`.
+- **Changed test:** the baseline `VsaDecisions.txt` has 269 rows for `Module.Settings`. No row of other parts changed. `VsaAppTests.A_settings_module_with_a_nested_type_and_a_lambda_gives_no_count_finding` also expects `SettledSettings` in `Module.Settings`.
+- **Open:** the rules of the other parts (for example `Infrastructure`, `Host`) give their own decisions for `Module.Settings`. A review of these decisions is necessary.
+- **Fix needs:** a decision about which parts can use the settings of a module.
+
+## F15: two kinds of TakenBy
+
+- **Break:** `TakenBy<T>()` has two meanings.
+  - `T` is a concept: a reverse match. The engine `MatchCheck` gives a finding for a type of the part that no type of `T` takes (`MatchRule.IsReverse`).
+  - `T` is a runtime type, for example `Kernels.Module`: a binding filter. A type binds to the part when a type that inherits `T` has it as a type argument. The export writes it as `PartDefinition.TakenBy`. The engine `Places` and the framework `PartOf` read it.
+- **Cause:** the plan names `TakenBy<Kernels.Module>()` for the settings part. `Kernels.Module` is not a concept, and the binding must read the types before the parts of the takers are known.
+- **Disabled:** none. `Takes<T>()` (concept) is a check only. It does not change the binding.
+- **Fix needs:** the Architecture (PR 4) decides one meaning for the binding filters `Takes` and `TakenBy`.
+
+## F16: old architecture files in State
+
+- **Break:** the build stops with `UMP030801`: an old `State/Architectures/*.architecture.json` has the field `bodyFolder`, but `PartDefinition` does not have it.
+- **Cause:** `PartDefinition` has no `BodyFolder` and has the field `TakenBy`. The check reads all architecture files of the state folder before the build writes them again. The format number of the definition (2) stays.
+- **Disabled:** none. Delete the `State/Architectures` folders of a local clone one time.
+- **Fix needs:** the reader rewrites or ignores an architecture file of an old shape, or the format number changes with each shape change.
+
+## F17: rules of a base concept
+
+- **Break:** the compiler calls the `Rules` of each declaring level one time. `Module.Rules` runs one time with the scope `Module`, not one time for each kind (`Feature`, `Plugin`). The text of its rules names `Module`, for example "Module(Self) has types of Module exactly 1", not "Module(Self) Under<Feature> ...".
+- **Cause:** item 4 of the plan.
+- **Disabled:** none. The subjects of the rule are all parts of the kinds of `Module`, so the export gives each part its rule, and the findings stay. Only the rule text changed.
+- **Ignored tests:** none.
+- **Fix needs:** the Architecture (PR 4) resolves an entry of a base concept to its kinds.

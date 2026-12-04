@@ -70,6 +70,7 @@ public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> whe
         rules.For<Module>(Depth.Self).Uses<Kernel>().And<MessagesComponent>().And<KernelParts.Messages>().And<UmpireLibraries>().And<Plugin>(Access.Internal);
         rules.For<Module>(Depth.Self).Denies<Plugin>(Depth.Self);
         rules.For<Feature>(Depth.Self).Uses<Feature>(Access.Internal);
+        rules.For<Module>(Depth.Self).Uses<Module.Settings>(Access.Public).InSame<Module>();
         rules.For<Feature>(Depth.Self).Denies<Composition>();
         rules.For<Host>().Uses<Composition>().And<Core>().And<UmpireLibraries>();
         rules.For<Views>().Uses<Presenters>();

@@ -7,7 +7,7 @@ using KernelParts = Umpire.Kernels.KernelParts;
 using MessagesParts = Umpire.Kernels.MessagesParts;
 
 public record Slice : Block {
-    public override string GroupFolder => "Slices";
+    public override string Folder => "Slices";
 
     protected override void Define(Part part) {
         part.Add<Contracts.Requests>().And<Contracts.Events>().And<Contracts.Commands>()
@@ -15,14 +15,14 @@ public record Slice : Block {
             .And<Handlers.Events.Hooks>().And<Handlers.Commands.Hooks>()
             .And<Validators>()
             .InParentFolder();
+        part.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>();
+        part.Add<Handlers.Commands>().Takes<Contracts.Commands>().InSame<Slice>();
     }
 
     protected override void Rules(RuleBook rules) {
         rules.For<Slice>().Has<Handlers>().AtLeast(1);
         rules.For<Slice>().Has<Handlers>().OfOneKind();
-        rules.For<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>();
         rules.For<Contracts.Requests>().Has<Handlers.Requests>(Depth.Self).Exactly(1);
-        rules.For<Handlers.Commands>().Takes<Contracts.Commands>().InSame<Slice>();
         rules.For<Contracts.Commands>().Has<Handlers.Commands>(Depth.Self).Exactly(1);
         rules.For<Validators>().Uses<Handlers>().And<Contracts>().And<KernelParts.Messages>().And<MessagesParts.Contracts>()
             .And<Shared>()

@@ -17,7 +17,7 @@ public sealed class ResolvedArchitecture {
         UseRules = compiled.UseRules;
         partOptions = compiled.OptionsByPart;
         traits = compiled.Traits;
-        places = compiled.Places;
+        places = [];
         externalParts = [.. Parts.Where(p => p.IsExternal)];
     }
 

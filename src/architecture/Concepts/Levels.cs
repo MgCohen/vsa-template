@@ -26,6 +26,18 @@ static class Levels {
         }
     }
 
+    internal static void CallEach<TBase, TArgument>(TBase target, string method, Func<Type, TArgument> argumentOf, ISet<Type> called)
+        where TBase : class {
+        foreach (var level in Chain(target.GetType(), typeof(TBase))) {
+            if (called.Contains(level) || level.GetMethod(method, Declared, null, [typeof(TArgument)], null) is not { IsAbstract: false } own) {
+                continue;
+            }
+            called.Add(level);
+            var call = (Action<TArgument>)Activator.CreateInstance(typeof(Action<TArgument>), target, own.MethodHandle.GetFunctionPointer())!;
+            call(argumentOf(level));
+        }
+    }
+
     static List<Type> Chain(Type type, Type root) {
         var chain = new List<Type>();
         for (var level = type; level is not null; level = level.BaseType) {
