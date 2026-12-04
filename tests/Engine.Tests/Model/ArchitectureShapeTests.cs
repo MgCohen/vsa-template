@@ -141,6 +141,23 @@ public sealed class ArchitectureShapeTests {
     }
 
     [Test]
+    public void A_definition_project_below_the_block_is_own_also_when_the_job_does_not_name_it() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+        temp.State.Save(Inner("Pack.Definition", "Definition", "PackDefinition"));
+        temp.State.Save(Inner("Pack.Kernel", "Kernel", "PackKernel"));
+
+        var app = temp.Load(new StateInput(temp.Block) { Projects = ["Sample"] });
+
+        Assert.That(app.Types.Select(t => t.Project).Distinct().Order(), Is.EqualTo(new[] { "Pack.Definition", "Sample" }));
+
+        ProjectFacts Inner(string project, string folder, string type) =>
+            ProjectFacts.Of(project, [Samples.File(type + ".cs", Samples.Type(type))]) with {
+                Root = Path.Combine(temp.Block, "Packs", "Pack", folder),
+            };
+    }
+
+    [Test]
     public void The_definition_keeps_a_required_type_as_written_and_the_load_adds_its_count() {
         using var temp = new TempState();
         var required = Samples.Layers with {

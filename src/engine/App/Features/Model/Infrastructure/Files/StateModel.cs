@@ -1,6 +1,7 @@
 namespace Umpire.CheckModel;
 
 using System.Text.RegularExpressions;
+using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Umpire.Config;
 using Umpire.Utility;
@@ -45,7 +46,14 @@ public static class StateModel {
     public static IReadOnlyList<SavedFacts> OwnOf(StateFiles state, string block, IReadOnlyList<string>? projects = null) {
         var definition = state.DefinitionOf(block);
         var own = state.FactsOf(block).Where(s => !ReferenceEquals(s, definition));
-        return projects is null ? [.. own] : [.. own.Where(s => projects.Contains(s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase))];
+        return projects is null
+            ? [.. own]
+            : [.. own.Where(s => projects.Contains(s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase) || IsInnerDefinition(s, block))];
+    }
+
+    static bool IsInnerDefinition(SavedFacts saved, string block) {
+        var folder = BlockPath.Full(saved.Loaded.Root);
+        return DefinitionType.IsFolderName(Path.GetFileName(folder)) && BlockPath.IsUnder(block, Path.GetDirectoryName(folder)!);
     }
 
     public static Architecture Load(StateFiles state, StateInput input) {

@@ -14,7 +14,7 @@ The items below still need a fix. The full text of each item is in its section.
 | Definition data | 7 |
 | Architecture | 7 |
 | Stamps | 4 |
-| Rules and API | 8 |
+| Rules and API | 7 |
 | Docs and tests | 5 |
 
 ### Facts
@@ -56,7 +56,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 ### Rules and API
 
-- F10: find why the Pack count does not see the `Definition/` types, then restore the rule.
 - F14: decide which parts can use the settings of a module.
 - F18: add a `TakenBy` part for the taken types of `HasTypes<object>`, if a definition needs it.
 - F19: use only the base class arguments for the filter, refuse an `InSame` with no match, and report a filter on a part with its own folder.
@@ -86,7 +85,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F7 | Freshness of library facts | 1 | Trusted, fix in T5 |
 | F8 | Architecture selection by kernel | 1 | App kernel only |
 | F9 | Old facts and surfaces | 1 | Tests removed |
-| F10 | Findings that old data hid | 1 | 1 rule disabled, 1 rule added |
+| F10 | Findings that old data hid | 1 | Fixed: rule restored |
 | F11 | Kinds of uses | 1 | All read as Type |
 | F12 | Type place rules | 2 | Export writes none, 12 tests ignored |
 | F13 | Text of a match finding | 2 | Text changed, 1 test changed |
@@ -225,8 +224,10 @@ The surface compare marked data as old in many runs on main, so the check lowere
 | Templates: "Pack has types of Architecture at least 1" | Rule disabled in `Pack.cs` |
 | Engine: Entries uses `RootConfig` (Umpire.Config) | `ConfigLibraries` added to the Entries rule |
 
-- **Disabled rule:** `src/framework/Kernel/Definition/Pack.cs` had `protected override void Rules(RuleBook rules) => rules.For<Pack>().HasTypes<Definition>().AtLeast(1);`. The rule finds 0 types of Architecture in `src/tooling/Templates/App/Packs/SamplePack`, but `SamplePackDefinition` is in its `Definition/` project.
-- **Fix needs:** find why the count of the Pack instance does not see the types of the pack `Definition/` project, then restore the rule.
+- **Pack rule:** `src/framework/Kernel/Definition/Pack.cs` has `rules.For<Pack>().HasTypes<Definition>().AtLeast(1)`.
+- **Cause:** the build job leaves each definition assembly out of its project list (`LoadAppHandler`). So `StateModel.OwnOf` left out the facts of `SamplePack.Definition`, and the Pack instance had 0 types of Definition.
+- **Fixed:** `StateModel.OwnOf` keeps the facts file of a project whose folder is a `Definition` folder below the block, also when the job does not name it. The definition project of the block itself stays out. Test: `ArchitectureShapeTests.A_definition_project_below_the_block_is_own_also_when_the_job_does_not_name_it`.
+- **Fix needs:** none.
 
 ## F11: kinds of uses
 
