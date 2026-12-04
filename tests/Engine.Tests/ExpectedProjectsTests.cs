@@ -53,7 +53,8 @@ public sealed class ExpectedProjectsTests {
             Directory.CreateDirectory(Path.Combine(block, "Core"));
             File.WriteAllText(Path.Combine(block, "Core", "Core.asmdef"), """{ "name": "Game.Core" }""");
             Directory.CreateDirectory(Path.Combine(block, "Library", "PackageCache", "UI"));
-            File.WriteAllText(Path.Combine(block, "Library", "PackageCache", "UI", "UI.asmdef"), """{ "name": "UnityEngine.UI" }""");
+            var package = Path.Combine(block, "Library", "PackageCache", "UI", "UI.asmdef");
+            File.WriteAllText(package, """{ "name": "UnityEngine.UI" }""");
 
             var names = ExpectedProjects.Of(block, [], [], NoFacts);
 
@@ -65,13 +66,15 @@ public sealed class ExpectedProjectsTests {
 
     [Test]
     public void A_used_block_is_checked_with_each_of_its_projects_and_the_block_of_the_job_with_the_projects_of_its_bin() {
-        var found = new FindBlocksResult([], new BlockTree(new BlockEntry("C:/used", EntryForm.App, null, "C:/used"), []), new BinIndex("", [], [])) {
+        var tree = new BlockTree(new BlockEntry("C:/used", EntryForm.App, null, "C:/used"), []);
+        var found = new FindBlocksResult([], tree, new BinIndex("", [], [])) {
             Projects = ["Used.One", "Used.Two"],
             NoFacts = ["Used.Two"],
         };
 
-        Assert.That(found.ProjectsToCheck(isUsed: true, ["Used.One"]), Is.EqualTo(new[] { "Used.One", "Used.Two" }));
-        Assert.That(found.ProjectsToCheck(isUsed: false, ["Used.One"]), Is.EqualTo(new[] { "Used.One", "Used.Two" }));
+        string[] both = ["Used.One", "Used.Two"];
+        Assert.That(found.ProjectsToCheck(isUsed: true, ["Used.One"]), Is.EqualTo(both));
+        Assert.That(found.ProjectsToCheck(isUsed: false, ["Used.One"]), Is.EqualTo(both));
         Assert.That(found.ProjectsToCheck(isUsed: false, []), Is.EqualTo(new[] { "Used.Two" }));
     }
 

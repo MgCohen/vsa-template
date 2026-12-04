@@ -68,7 +68,7 @@
   </Target>
   <!-- The architecture check reads the definitions from the folder umpire-definitions of the output, and a publish does not
        copy that folder. It gets each definition DLL, each DLL that only a definition uses, and the definitions of the
-       referenced projects, with no PDB: the check reads no PDB. The runtime gives the System, Microsoft.Extensions
+       referenced projects, with no PDB: the check reads no PDB of a definition DLL. The runtime gives the System, Microsoft.Extensions
        and Microsoft.AspNetCore DLLs. -->
   <Target Name="_UmpireCopyDefinitions" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(UmpireTestProject)' != 'true'">
     <PropertyGroup>
