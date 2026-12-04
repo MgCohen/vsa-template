@@ -19,7 +19,7 @@ The items below still need a fix. The full text of each item is in its section.
 
 ### Facts
 
-- F2: write only the direct interfaces in `implements`.
+- F2: keep all interfaces in `implements` until the facts have type parameters (see F2).
 - F3: decide the position of a use finding.
 - F4: give a file to each relation, or search the file of each use finding.
 - F11: add a kind on `use` only if a rule needs it.
@@ -36,7 +36,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 ### Architecture
 
-- F17: resolve an entry of a base concept to its kinds.
 - F42: measure the load time on a large `State/` folder.
 - F68: decide if a used block outside the `State/` scope needs facts, or a finding.
 - F72: hash the facts of the definition project in the definition file, so that the compile sees each change of the definition.
@@ -85,7 +84,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F14 | Settings part of a module | 2 | Rule added, baseline changed |
 | F15 | Two kinds of TakenBy | 2 | Kept, not decided in PR 4 |
 | F16 | Old definition files in State | 2 | Fixed by F26 |
-| F17 | Rules of a base concept | 2 | Text names the base concept |
+| F17 | Rules of a base concept | 2 | Decided: text as written |
 | F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
 | F19 | Gaps of TakenBy and InSame | 2 | Recorded, not fixed in PR 4 |
 | F20 | Option level `.umpireconfig` | 3 | Not read |
@@ -155,7 +154,8 @@ The items below still need a fix. The full text of each item is in its section.
   - A nested type argument is not in `args`. For `Api : Base<List<InternalDto>>`, the exposure check does not see `InternalDto` (false negative).
   - The type arguments of a deeper base go to the direct `base` relation. For `A : B` and `B : Deep<Hidden>`, the exposure check gives A a "base type" exposure of `Hidden` (false positive).
   - The position of an argument in `TypeShape.Types` can differ from the old position.
-- **Fix needs:** the Architecture (PR 4) merges the types of all facts files. Then `implements` can hold only the direct interfaces, and the chain comes from the merged types.
+- **Open:** a closed interface of a base type needs the type parameters of the base. For example, `SampleApp : App<SampleKernel>` gets `IAppEntry<SampleKernel>` from `App<TKernel> : IAppEntry<TKernel>`, and the kernel search (`AppKernels`, F8) reads that closed form. The facts have no type parameters, so the merged types cannot make it from direct interfaces. `implements` keeps all interfaces until the facts have the type parameters of a generic type and the type arguments of each base relation (a design item).
+- **Fix needs:** type parameters in the facts, then only the direct interfaces in `implements`.
 
 ## F3: lines of findings
 
@@ -296,7 +296,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** item 4 of the plan.
 - **Disabled:** none. The subjects of the rule are all parts of the kinds of `Module`, so the export gives each part its rule, and the findings stay. Only the rule text changed.
 - **Ignored tests:** none.
-- **Fix needs:** the Architecture (PR 4) resolves an entry of a base concept to its kinds.
+- **Decided:** the rule text names the rule as the code wrote it, on the base concept. The resolve (`DataResolve`) gives the rule to each part of each kind, so each finding is on the right part. A text for each kind is a change of the finding text (design D2).
+- **Fix needs:** none.
 
 ## F18: counts of `HasTypes<object>`
 
