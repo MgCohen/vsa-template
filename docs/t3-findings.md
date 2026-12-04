@@ -54,11 +54,10 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F44 | Run stamp and `UMP030201` | 5 | Removed, tests changed |
 | F45 | One stamp for each checked folder | 5 | Done, tests replaced |
 | F46 | Stamp inputs with no DLL content | 5 | Package change does not stop the skip |
-| F47 | Target of the stamp | 5 | Check entry of the block |
+| F47 | Target of the stamp | 5 | Decided: check entry of the block |
 | F48 | Architecture file of the stamp | 5 | Same selection for read and write |
 | F49 | Stamp names of used blocks outside the root | 5 | `..` segments kept |
 | F50 | Stamp reads in the Model module | 5 | Two Model commands |
-| F51 | `FactsConceptChainsTests` after PR 4 | 5 | Test removed |
 
 ## F1: facts top fields for T1
 
@@ -496,7 +495,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Cause:** the facts files already hold the target framework, so the target framework adds nothing.
 - **Disabled:** none.
 - **Ignored tests:** none.
-- **Fix needs:** a decision on the meaning of "target".
+- **Decision:** the target is the check entry of the block. The target framework is in each facts file, so the stamp reads it through the facts.
+- **Fix needs:** none.
 
 ## F48: architecture file of the stamp
 
@@ -519,14 +519,5 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Break:** the stamp code of the Changes module cannot use the State files of the Model module (`UMP020101`). The Model module has the commands `ReadStampCommand` (`StampState`: the file, the path, the saved stamp and the input texts) and `SaveStampCommand`, with `StampScope` and `StampFiles` in `Model/Infrastructure/Files/`. `StampRecord`, `StampText` and `StampState` are in `Model/Domain/Shared/` with the namespace `Umpire.CheckModel`, because `JsonReader` reads only the records of that namespace.
 - **Cause:** the VSA rules of the engine definition.
 - **Disabled:** none.
-- **Ignored tests:** none.
-- **Fix needs:** none.
-
-## F51: `FactsConceptChainsTests` after PR 4
-
-- **Break:** PR 4 removed `FactsConceptChains` (F37), but `tests/Engine.Tests/Model/FactsConceptChainsTests.cs` stayed, so `Engine.Tests` did not compile.
-- **Cause:** a gap of PR 4.
-- **Disabled:** none.
-- **Removed tests:** `FactsConceptChainsTests` (all cases). `MergedChains` replaces the class (F38).
 - **Ignored tests:** none.
 - **Fix needs:** none.
