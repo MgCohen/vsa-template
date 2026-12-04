@@ -82,7 +82,9 @@ public sealed class ModelRun {
             return findings;
         }
         try {
-            findings.AddRange(SaveTo(target!, Full(run.Facts, run.Block, run.NotCompiled)));
+            var full = Full(run.Facts, run.Block, run.NotCompiled);
+            SaveLibrary(full);
+            findings.AddRange(SaveTo(target!, full));
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             findings.Add(Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: {e.Message}"));
         }
@@ -111,13 +113,17 @@ public sealed class ModelRun {
                 return [Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: a folder of the project cannot be read.")];
             }
             var full = Full(facts, folder, notCompiled);
-            if (project.Model.Library is { Length: > 0 } library) {
-                FactsFile.Save(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
-            }
+            SaveLibrary(full);
             return target is null ? [] : SaveTo(target, full);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
             return [Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: {e.Message}")];
+        }
+    }
+
+    void SaveLibrary(ProjectFacts full) {
+        if (project.Model.Library is { Length: > 0 } library) {
+            FactsFile.Save(library, LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot)));
         }
     }
 

@@ -26,6 +26,11 @@
   <ItemGroup Condition="'$(UmpireLibrary)' != '' and '$(UmpireLibraryPass)' != 'true'">
     <CompilerVisibleProperty Include="UmpireLibrary;UmpireLibraryRoot" />
   </ItemGroup>
+  <Target Name="_UmpireLibraryFileWrites" AfterTargets="CoreCompile" Condition="'$(UmpireLibrary)' != '' and '$(UmpireLibraryPass)' != 'true'">
+    <ItemGroup>
+      <FileWrites Include="$(UmpireLibrary)" />
+    </ItemGroup>
+  </Target>
   <PropertyGroup>
     <AllowedReferenceRelatedFileExtensions Condition="'$(AllowedReferenceRelatedFileExtensions)' == ''">.pdb;.xml;.pri;.dll.config;.exe.config</AllowedReferenceRelatedFileExtensions>
     <AllowedReferenceRelatedFileExtensions>$(AllowedReferenceRelatedFileExtensions);.facts.json</AllowedReferenceRelatedFileExtensions>
