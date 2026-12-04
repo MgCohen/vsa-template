@@ -6,6 +6,9 @@ public sealed record ReadOptions(
 
     public static ReadOptions None { get; } = new([], null, []);
 
+    public IReadOnlyDictionary<string, ProjectSources> Projects { get; init; } =
+        new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);
+
     public static bool IsIgnored(string relative, IReadOnlyList<string> ignoredFolders) {
         var path = relative.Replace('\\', '/');
         return ignoredFolders.Any(folder => path.StartsWith(Normal(folder) + "/", StringComparison.OrdinalIgnoreCase));

@@ -19,7 +19,7 @@ public sealed class BlocksTests {
     static BinIndex Index {
         get {
             if (index is null) {
-                using var reader = new BinReader(AppContext.BaseDirectory);
+                using var reader = PdbSources.Reader(AppContext.BaseDirectory);
                 index = reader.Index();
             }
             return index;
@@ -164,7 +164,7 @@ public sealed class BlocksTests {
                 File.Copy(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(definitions, name));
             }
 
-            using var reader = new BinReader(bin);
+            using var reader = PdbSources.Reader(bin);
             var found = reader.Index().Definitions.Single(d => d.Type.Assembly == "Engine.Definition");
             var created = new AppLoader(bin).CreateDefinition(found.Type);
 
@@ -216,7 +216,7 @@ public sealed class BlocksTests {
     [TestCase("Umpire.Kernels.Kernel, Umpire.Kernels", "does not inherit Umpire.Architecture.Definition")]
     [TestCase("Some.Definition, Some.Missing", "the build output has no assembly Some.Missing")]
     public void A_bad_architecture_name_gives_its_reason(string name, string reason) {
-        using var reader = new BinReader(AppContext.BaseDirectory);
+        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
 
         Assert.That(reader.Problem(TypeName.Parse(name)!), Does.Contain(reason));
     }
@@ -228,7 +228,7 @@ public sealed class BlocksTests {
 
     [Test]
     public void A_good_architecture_name_gives_no_problem() {
-        using var reader = new BinReader(AppContext.BaseDirectory);
+        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
 
         Assert.That(reader.Problem(TypeName.Parse(VsaDefinition)!), Is.Null);
     }
@@ -434,7 +434,7 @@ public sealed class BlocksTests {
 
     [Test]
     public void An_architecture_with_no_empty_constructor_gives_its_reason() {
-        using var reader = new BinReader(AppContext.BaseDirectory);
+        using var reader = PdbSources.Reader(AppContext.BaseDirectory);
 
         Assert.That(reader.Problem(new TypeName(typeof(NamedDefinition).FullName!, "Engine.Tests")),
             Does.Contain("has no public constructor with no parameters"));
@@ -531,7 +531,7 @@ public sealed class BlocksTests {
             File.Copy(NativeRuntimeFile(), native);
             File.Copy(typeof(Repo).Assembly.Location, Path.Combine(bin, "Tests.Shared.dll"));
 
-            using (var reader = new BinReader(bin)) {
+            using (var reader = PdbSources.Reader(bin)) {
                 Assert.That(reader.Index().Dlls.Select(d => d.Name), Is.EqualTo(new[] { "Tests.Shared" }));
             }
 
@@ -548,7 +548,7 @@ public sealed class BlocksTests {
             File.Copy(typeof(Repo).Assembly.Location, Path.Combine(bin, "Tests.Shared.dll"));
             File.WriteAllText(Path.Combine(bin, "Tests.Shared.pdb"), "not a portable pdb");
 
-            using var reader = new BinReader(bin);
+            using var reader = PdbSources.Reader(bin);
             var dll = reader.Index().Dlls.Single();
 
             Assert.That(dll.References, Is.Not.Empty);

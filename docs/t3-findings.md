@@ -12,10 +12,10 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 7 |
 | Definition data | 7 |
-| Architecture | 6 |
+| Architecture | 7 |
 | Stamps | 4 |
 | Rules and API | 5 |
-| Docs and tests | 5 |
+| Docs and tests | 6 |
 
 ### Facts
 
@@ -45,6 +45,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F22: fix F21.
 - F38: fix F21.
 - F42: measure the load time on a large `State/` folder.
+- F68: decide if a used block outside the `State/` scope needs facts, or a finding.
 
 ### Stamps
 
@@ -68,6 +69,7 @@ The items below still need a fix. The full text of each item is in its section.
 - F43: test the shipped `libraries/` step.
 - F60: delete the old state folders by hand in each consumer.
 - F67: vsa-unity follows the migration list (hand-over).
+- F69: give the fixtures facts files, then remove the PDB source helper of the tests.
 
 ## Overview
 
@@ -133,6 +135,8 @@ The items below still need a fix. The full text of each item is in its section.
 | F65 | Switch `UmpireSaveFacts` for a consumer | 6 | Fixed, build test |
 | F66 | Cost of the inner config walk | 6 | Recorded, cost only |
 | F67 | Hand-over to vsa-unity: old state names | 6 | Hand-over |
+| F68 | Used blocks with no facts | B2-1 | Not found, not checked |
+| F69 | PDB sources in the tests | B2-1 | Test helper |
 
 ## F1: facts top fields for T1
 
@@ -688,6 +692,21 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** none.
 - **Ignored tests:** none.
 - **Fix needs:** vsa-unity follows the migration list below: `State/Facts/`, `*.facts.json`, `build/Umpire.Facts.targets`, `State/Definitions/` and the new type names.
+
+
+## F68: used blocks with no facts
+
+- **Break:** the bin read takes the source files of a DLL from the facts files in `State/Facts/`, not from its PDB. A project outside the scope of the root `.umpireconfig` writes no facts file. Thus the search finds no used block for it. In this repository, the build of `src/engine/` now finds only `src/engine/` and `src/engine/Versions/`. Before, it also found `src/architecture/`, the framework blocks and `src/packs/Vsa/`.
+- **Disabled:** the load and the definition export of these used blocks. Their model check already did not run: `StateCheck` skips a block with no facts file.
+- **Ignored tests:** none.
+- **Fix needs:** decide if a used block outside the `State/` scope writes facts (a `.umpireconfig`), or gives a finding.
+
+## F69: PDB sources in the tests
+
+- **Break:** the fixtures of `Engine.Tests` and `Architecture.Tests` have no `.umpireconfig`, so their compile writes no facts file. The bin read finds no source file for them.
+- **Disabled:** none. `PdbSources` (`tests/Engine.Tests/PdbSources.cs`) reads the PDBs of the test bin and gives the same source data to the bin read. Only the tests read a PDB.
+- **Ignored tests:** none.
+- **Fix needs:** facts files for the fixtures, then the tests read them and `PdbSources` goes.
 
 ## Migration list for consumers
 

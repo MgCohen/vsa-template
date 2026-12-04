@@ -36,7 +36,7 @@ static class FixtureApps {
         IEnumerable<KeyValuePair<string, string>>? config = null) {
         var resolved = new ResolvedDefinition(definition);
         var externals = resolved.Parts.Where(p => p.IsExternal).Select(p => p.Assembly!).Distinct().ToList();
-        using var reader = new BinReader(bin, options);
+        using var reader = Engine.Tests.PdbSources.Reader(bin, options);
         var index = reader.Index();
         var app = index.AppDlls(blockFolder, []);
         var named = index.ExternalDlls(externals).Except(app).ToList();

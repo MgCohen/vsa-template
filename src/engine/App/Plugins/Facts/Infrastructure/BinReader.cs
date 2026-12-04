@@ -1,6 +1,8 @@
 namespace Facts.Infrastructure;
 
 using System.Reflection;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
 using Umpire.Utility;
@@ -278,41 +280,48 @@ public sealed class BinReader : IDisposable {
     }
 
     DllRead? Read(string dll) {
-        SymbolReader symbols;
+        IReadOnlyList<string> references;
         try {
-            symbols = new SymbolReader(dll, options.SourceRoot);
+            references = References(dll);
         } catch (Exception e) when (e is BadImageFormatException or IOException or InvalidOperationException) {
             return null;
         }
-        using (symbols) {
-            var name = Path.GetFileNameWithoutExtension(dll);
-            var plain = new BinDll(dll, name, SharedAssemblies.Contains(name), symbols.References(), [], [], [], projects.Contains(name));
-            if (!symbols.HasSymbols) {
-                return new DllRead(WithDefinitions(plain), []);
-            }
-            try {
-                var assembly = context.LoadFromAssemblyPath(dll);
-                var types = symbols.TypeSources().ToList();
-                var sources = types.GroupBy(t => t.FullName).ToDictionary(g => g.Key, g => g.First().Source);
-                var unloaded = new List<UnloadedType>();
-                var apps = AppClasses(assembly, sources, unloaded);
-                var definitions = DefinitionsOf(assembly, sources, unloaded).ToList();
-                var entries = apps.Select(AppEntry).Concat(TypeEntries(assembly, sources))
-                    .Concat(definitions.Select(d => d.Entry).OfType<BlockEntry>())
-                    .Concat(MetadataEntries(assembly, sources)).Select(OnDisk).Select(Check).ToList();
-                var read = plain with {
-                    Documents = symbols.Documents(),
-                    Types = types,
-                    AppClasses = apps,
-                    Definitions = [.. definitions.Select(d => d.Type)],
-                    Unloaded = unloaded,
-                };
-                return new DllRead(read, entries);
-            } catch (Exception e) when (e is BadImageFormatException or FileLoadException or IOException
-                or TypeLoadException or InvalidOperationException) {
-                return new DllRead(plain, []);
-            }
+        var name = Path.GetFileNameWithoutExtension(dll);
+        var plain = new BinDll(dll, name, SharedAssemblies.Contains(name), references, [], [], [], projects.Contains(name));
+        if (!options.Projects.TryGetValue(name, out var project)) {
+            return new DllRead(WithDefinitions(plain), []);
         }
+        try {
+            var assembly = context.LoadFromAssemblyPath(dll);
+            var types = project.Types;
+            var sources = types.GroupBy(t => t.FullName).ToDictionary(g => g.Key, g => g.First().Source);
+            var unloaded = new List<UnloadedType>();
+            var apps = AppClasses(assembly, sources, unloaded);
+            var definitions = DefinitionsOf(assembly, sources, unloaded).ToList();
+            var entries = apps.Select(AppEntry).Concat(TypeEntries(assembly, sources))
+                .Concat(definitions.Select(d => d.Entry).OfType<BlockEntry>())
+                .Concat(MetadataEntries(assembly, sources)).Select(OnDisk).Select(Check).ToList();
+            var read = plain with {
+                Documents = project.Files,
+                Types = types,
+                AppClasses = apps,
+                Definitions = [.. definitions.Select(d => d.Type)],
+                Unloaded = unloaded,
+            };
+            return new DllRead(read, entries);
+        } catch (Exception e) when (e is BadImageFormatException or FileLoadException or IOException
+            or TypeLoadException or InvalidOperationException) {
+            return new DllRead(plain, []);
+        }
+    }
+
+    static IReadOnlyList<string> References(string dll) {
+        using var image = new PEReader(File.OpenRead(dll));
+        if (!image.HasMetadata) {
+            throw new BadImageFormatException($"{dll} has no .NET metadata.");
+        }
+        var metadata = image.GetMetadataReader();
+        return [.. metadata.AssemblyReferences.Select(r => metadata.GetString(metadata.GetAssemblyReference(r).Name))];
     }
 
     BinDll WithDefinitions(BinDll dll) {

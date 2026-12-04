@@ -123,7 +123,7 @@ static class DefinitionSearch {
 
     static Error NoDefinitionLoaded(string folder) =>
         new(LoadAppCodes.EmptyDefinitionFolder,
-            $"The folder {DefinitionType.FolderName} of the block {folder} has source files, and no definition with a PDB "
+            $"The folder {DefinitionType.FolderName} of the block {folder} has source files, and no definition with a facts file "
             + "loads from it. Build the definition project, and give its DLL in the bin or in the folder umpire-definitions of the bin.");
 
     static Error Many(string problem, IReadOnlyList<DefinitionType> found) =>

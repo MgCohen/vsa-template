@@ -9,6 +9,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="$(RepoRoot)tests/Engine.Tests/Model/StateBlock.cs" Link="StateBlock.cs" />
+    <Compile Include="$(RepoRoot)tests/Engine.Tests/PdbSources.cs" Link="PdbSources.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
