@@ -34,7 +34,9 @@ sealed class FactsWriter {
         }
         return new FactsDocument(
             Snapshot.CurrentFormat, snapshot.Project, snapshot.Root, snapshot.Block, snapshot.ProjectFile, snapshot.Target,
-            snapshot.NotCompiled, [.. order.Select(name => Entry(name, index))]);
+            snapshot.NotCompiled,
+            [.. snapshot.Files.Where(f => !f.IsGenerated && f.Types.Count == 0).Select(f => f.Path).Distinct().OrderBy(p => p, StringComparer.Ordinal)],
+            [.. order.Select(name => Entry(name, index))]);
     }
 
     FactsEntry Entry(TypeName name, Dictionary<TypeName, int> index) => new(
@@ -50,7 +52,8 @@ sealed class FactsWriter {
         return [.. kept
             .Select(r => new FactsRelation(r.Type, index[r.Target], [.. r.Args.Select(a => index[a])], r.Access))
             .Distinct(new RelationEquality())
-            .OrderBy(r => Order(r.Type)).ThenBy(r => r.Target).ThenBy(r => r.Access, StringComparer.Ordinal)];
+            .OrderBy(r => Order(r.Type)).ThenBy(r => r.Target).ThenBy(r => r.Access, StringComparer.Ordinal)
+            .ThenBy(r => string.Join(",", r.Args), StringComparer.Ordinal)];
     }
 
     static int Order(string type) {

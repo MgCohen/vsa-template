@@ -52,7 +52,7 @@ A writer does not write a file again if only its date is different. A writer lea
 
 | Level | Contains |
 |---|---|
-| Facts file | `version` 5, `project`, the T1 top fields, one `types` list |
+| Facts file | `version` 5, `project`, the T1 top fields, `filesWithNoType`, one `types` list |
 | Type entry | `local`, `name`, `assembly`, `paths` (written files only), `tags`, `relations` |
 | Tags | Kind, access, `abstract`, `static`, `sealed`, `record`, `partial`, `readonly`, `ref`, `mutable` |
 | Relation | `type` (`base`, `implements`, `expose`, `attribute`, `member-attribute`, `use`), `target` and `args` as indexes into `types`, `access` of `expose` |
@@ -60,7 +60,7 @@ A writer does not write a file again if only its date is different. A writer lea
 
 The facts have no line, no member and no file hash. The check finds the line of a finding in the source file (`Rules.PositionOf`). The writer sorts the types by name and assembly, and the relations by kind and target, and writes LF with no BOM. The known gaps are in [t3-findings.md](t3-findings.md).
 
-The facts of a type are complete: no check reads the code again. A partial type is one entry with the path of each written file. The snapshot does not have the part of a type or a rule, so a changed rule needs no compile.
+The facts of a type are complete: a check reads a source file only to find the line of a finding. A partial type is one entry with the path of each written file. The snapshot does not have the part of a type or a rule, so a changed rule needs no compile.
 
 ## App model and model rules
 

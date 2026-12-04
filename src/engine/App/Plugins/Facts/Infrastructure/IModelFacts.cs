@@ -11,6 +11,5 @@ public interface IModelFacts {
 
     IReadOnlyList<string> Kernels { get; }
 
-
     Snapshot Full();
 }

@@ -22,10 +22,11 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 
 ## F1: facts top fields for T1
 
-- **Break:** the v5 facts file keeps the top fields `project`, `root`, `block`, `projectFile`, `target` and `notCompiled`. The design has only `version` and `types`.
+- **Break:** the v5 facts file keeps the top fields `project`, `root`, `block`, `projectFile`, `target` and `notCompiled`, and adds `filesWithNoType`. The design has only `version` and `types`.
 - **Cause:** T1 code reads them: `StateSnapshots` (regex on `block` and `root`), `StateFiles`, `SnapshotTarget`, `SourceFiles.HasNew`.
 - **Disabled:** none. The fields stay as they were.
-- **Fix needs:** T1 computes the block and the root on read, and finds the project file and the target from the file name. Then remove the six fields from `FactsDocument`.
+- **`filesWithNoType`:** the compiled source files with no type, for example `global using` files and `AssemblyInfo.cs`. Without them, `SourceFiles.HasNew` finds a "new" file at each run, and the check marks all facts as old.
+- **Fix needs:** T1 computes the block and the root on read, and finds the project file and the target from the file name. Then remove the six fields from `FactsDocument`. Keep a list of the compiled files, or let the check compare the files of the project with the paths of its types and `filesWithNoType`.
 
 ## F2: base chains in one facts file
 
@@ -34,6 +35,10 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
   - The `args` of the `base` relation also hold the type arguments of the deeper base types.
 - **Cause:** the engine reads the full base chain and all interfaces of a type (`TypeContent.Bases`, `AllInterfaces`, `BaseArguments`). An outside entry has no interface list. So one facts file must give the full chain.
 - **Disabled:** none. An outside entry in the base chain of a local type gets a `base` relation to the next type of that chain.
+- **Effects on the rules after a read:**
+  - A nested type argument is not in `args`. For `Api : Base<List<InternalDto>>`, the exposure check does not see `InternalDto` (false negative).
+  - The type arguments of a deeper base go to the direct `base` relation. For `A : B` and `B : Deep<Hidden>`, the exposure check gives A a "base type" exposure of `Hidden` (false positive).
+  - The position of an argument in `TypeShape.Types` can differ from the old position.
 - **Fix needs:** the Architecture (PR 4) merges the types of all facts files. Then `implements` can hold only the direct interfaces, and the chain comes from the merged types.
 
 ## F3: lines of findings
@@ -87,7 +92,10 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 - **Break:** the facts have no surface (Q5). A facts file is old when a source file of the project is newer than the facts file. The analyzer touches a facts file with the same text, so a compile with no fact change keeps it current. MSBuild compiles a project again when the API of a referenced project changes.
 - **Removed tests:** the surface tests of `ReferenceTrustTests` (5 tests).
 - **Added tests:** `FactsBuildTests` (Package): a new public member of a referenced project compiles the user again; a changed method body does not.
-- **Fix needs:** none.
+- **Known gaps:**
+  - A deleted source file does not make the facts old. A build compiles the project again, so only a check with no build sees the deleted types.
+  - The touch time is the end of the compile. A source file that changes during the compile, after Roslyn read it, is older than the facts file.
+- **Fix needs:** a decision if the check needs a hash of each source file again (the stamps of PR 5 hash the inputs of a check).
 
 ## F10: findings that old data hid
 

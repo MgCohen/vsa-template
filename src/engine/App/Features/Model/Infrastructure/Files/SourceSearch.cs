@@ -4,9 +4,11 @@ using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
 
 static class SourceSearch {
-    const string Declaration = @"\b(class|struct|interface|enum|record|delegate)\b[^\n{;=]*?\b";
+    const string Kind = @"\b(?:class|struct|interface|enum|record(?:\s+(?:class|struct))?)\s+";
+    const string Delegate = @"\bdelegate\b[^\n;({]*?\b";
     const string Comment = "//";
     const string Using = "using ";
+    const string Name = "name";
 
     static readonly ConcurrentDictionary<string, Text> Texts = new(StringComparer.OrdinalIgnoreCase);
 
@@ -14,15 +16,15 @@ static class SourceSearch {
         if (Lines(file) is not { } lines) {
             return null;
         }
-        var pattern = new Regex((isDeclaration ? Declaration : @"\b") + Regex.Escape(word) + @"\b");
+        var name = $"(?<{Name}>{Regex.Escape(word)})\\b";
+        var pattern = new Regex(isDeclaration ? $"{Kind}{name}|{Delegate}{name}(?=\\s*[<(])" : $"\\b{name}");
         for (var i = Math.Max(0, fromLine - 1); i < lines.Count; i++) {
             var line = lines[i].TrimStart();
             if (line.StartsWith(Comment, StringComparison.Ordinal) || !isDeclaration && line.StartsWith(Using, StringComparison.Ordinal)) {
                 continue;
             }
             if (pattern.Match(lines[i]) is { Success: true } match) {
-                var column = isDeclaration ? lines[i].IndexOf(word, match.Index, StringComparison.Ordinal) : match.Index;
-                return new SourcePosition(i + 1, column + 1);
+                return new SourcePosition(i + 1, match.Groups[Name].Index + 1);
             }
         }
         return null;

@@ -49,7 +49,7 @@ public static class DiskFiles {
         try {
             var file = new FileInfo(path);
             return file.Exists && file.LastWriteTimeUtc.Ticks > ticks;
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) {
             return true;
         }
     }

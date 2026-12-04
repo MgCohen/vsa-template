@@ -20,7 +20,8 @@ sealed class FactsReader {
         var local = types.Where(t => t.Local).ToList();
         var files = local.SelectMany(type => type.Paths.Select((path, i) => new Placed(path, Facts(type, i == 0))))
             .GroupBy(p => p.Path, StringComparer.Ordinal)
-            .Select(file => new FileFacts(file.Key, "", 0, false, [.. file.Select(p => p.Type)]));
+            .Select(file => new FileFacts(file.Key, "", 0, false, [.. file.Select(p => p.Type)]))
+            .Concat((document.FilesWithNoType ?? []).Select(path => new FileFacts(path, "", 0, false, [])));
         return CheckModel.Snapshot.Of(document.Project, files) with {
             References = [.. types.Where(t => !t.Local).Select(t => t.Assembly).Distinct(StringComparer.Ordinal)
                 .OrderBy(a => a, StringComparer.Ordinal).Select(a => new ProjectReference(a))],
@@ -30,7 +31,7 @@ sealed class FactsReader {
             Block = document.Block,
             ProjectFile = document.ProjectFile,
             Target = document.Target,
-            Externals = [.. types.Where(t => !t.Local && t.Relations.Count > 0).Select(t => Facts(t, true))],
+            Externals = [.. types.Where(t => !t.Local && t.Relations.Count > 0 && !IsFramework(t.Assembly)).Select(t => Facts(t, true))],
         };
     }
 
@@ -75,6 +76,11 @@ sealed class FactsReader {
             yield return types[index].TypeName;
         }
     }
+
+    static bool IsFramework(string assembly) =>
+        assembly is "System" or "netstandard" or "mscorlib"
+        || assembly.StartsWith("System.", StringComparison.Ordinal)
+        || assembly.StartsWith("Microsoft.", StringComparison.Ordinal);
 
     static int? Base(FactsEntry type) => type.Relations.FirstOrDefault(r => r.Type == FactsRelation.Base)?.Target;
 
