@@ -52,6 +52,8 @@ public sealed class ExpectedProjectsTests {
             Project(block, ".", "Assembly-CSharp.csproj");
             Directory.CreateDirectory(Path.Combine(block, "Core"));
             File.WriteAllText(Path.Combine(block, "Core", "Core.asmdef"), """{ "name": "Game.Core" }""");
+            Directory.CreateDirectory(Path.Combine(block, "Library", "PackageCache", "UI"));
+            File.WriteAllText(Path.Combine(block, "Library", "PackageCache", "UI", "UI.asmdef"), """{ "name": "UnityEngine.UI" }""");
 
             var names = ExpectedProjects.Of(block, [], [], NoFacts);
 

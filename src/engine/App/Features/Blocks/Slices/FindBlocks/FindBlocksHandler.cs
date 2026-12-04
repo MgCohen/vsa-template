@@ -40,8 +40,13 @@ sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuer
             return found;
         }
         var tree = found.Value.Blocks;
-        var names = ExpectedProjects.Of(tree.Current.Folder, tree.InnerFolders, options.IgnoredFolders, projects);
-        var expected = found.Value with { Projects = names, NoFacts = [.. names.Where(name => !projects.ContainsKey(name))] };
+        var built = new HashSet<string>(bin.Dlls.Select(dll => dll.Name), StringComparer.OrdinalIgnoreCase);
+        var names = ExpectedProjects.Of(tree.Current.Folder, tree.InnerFolders, options.IgnoredFolders, projects)
+            .Where(name => projects.ContainsKey(name) || built.Contains(name)).ToList();
+        var expected = found.Value with {
+            Projects = names,
+            NoFacts = [.. names.Where(name => !projects.ContainsKey(name))],
+        };
         if (command.IsUsed) {
             return expected;
         }

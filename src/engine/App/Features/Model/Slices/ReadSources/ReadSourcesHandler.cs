@@ -17,19 +17,23 @@ sealed class ReadSourcesHandler(RunOptions options) : CommandHandler<ReadSources
             return found;
         }
         foreach (var project in state.Facts.GroupBy(s => s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)) {
-            var files = project.OrderByDescending(s => s.ProjectFacts.Written)
+            var newest = project.OrderByDescending(s => s.ProjectFacts.Written).ToList();
+            var files = newest
                 .SelectMany(s => s.ProjectFacts.Files.Where(f => !f.IsGenerated).Select(f => new SourceFile(s.Loaded.FileOf(f), f)))
                 .ToList();
+            var projectFile = newest.Select(s => s.ProjectFacts.ProjectFile).FirstOrDefault(f => f is { Length: > 0 });
             found[project.Key] = new ProjectSources(
                 [.. files.Select(f => f.Path).Distinct(StringComparer.OrdinalIgnoreCase)],
-                [.. files.SelectMany(f => f.Facts.Types.Select(t => new TypeSource(t.Name.FullName, new Source(f.Path, Math.Max(t.Location.Line, 1)))))
+                [.. files.SelectMany(f => f.Facts.Types.Select(t => Source(t, f.Path)))
                     .GroupBy(t => t.FullName, StringComparer.Ordinal).Select(g => g.First())]) {
-                ProjectFile = project.OrderByDescending(s => s.ProjectFacts.Written)
-                    .Select(s => s.ProjectFacts.ProjectFile).FirstOrDefault(f => f is { Length: > 0 }) is { } file ? state.FullPath(file) : null,
+                ProjectFile = projectFile is null ? null : state.FullPath(projectFile),
             };
         }
         return found;
     }
+
+    static TypeSource Source(Umpire.CheckModel.TypeFacts type, string file) =>
+        new(type.Name.FullName, new Source(file, Math.Max(type.Location.Line, 1)));
 
     sealed record SourceFile(string Path, FileFacts Facts);
 }

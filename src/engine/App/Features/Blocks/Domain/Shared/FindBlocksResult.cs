@@ -3,7 +3,8 @@ namespace Blocks.Domain.Shared;
 using Facts.Domain.Shared;
 using Operations.Domain.Shared;
 
-public sealed record FindBlocksResult(IReadOnlyList<Finding> Findings, BlockTree Blocks, BinIndex Bin) : IOperationResult {
+public sealed record FindBlocksResult(IReadOnlyList<Finding> Findings, BlockTree Blocks, BinIndex Bin)
+    : IOperationResult {
     public IReadOnlyList<string> Projects { get; init; } = [];
 
     public IReadOnlyList<string> NoFacts { get; init; } = [];
