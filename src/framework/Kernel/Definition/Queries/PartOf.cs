@@ -3,7 +3,7 @@ namespace Umpire.Architecture;
 using Umpire.Utility;
 
 sealed class PartOf {
-    readonly ResolvedArchitecture resolved;
+    readonly ResolvedDefinition resolved;
     readonly IReadOnlyList<Part> folderParts;
     readonly IReadOnlyList<Part> blockPlaces;
     readonly IReadOnlyList<Part> dllPlaces;
@@ -13,7 +13,7 @@ sealed class PartOf {
     readonly Dictionary<Type, HashSet<string>> takenBy = [];
 
     PartOf(
-        ResolvedArchitecture resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
+        ResolvedDefinition resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
         IReadOnlyList<FolderAlias> folderAliases) {
         this.resolved = resolved;
         foreach (var taker in resolved.Parts.Where(p => p.TakenByType is not null).Select(p => p.TakenByType!).Distinct()) {
@@ -28,7 +28,7 @@ sealed class PartOf {
     }
 
     public static Bindings Bind(
-        ResolvedArchitecture resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
+        ResolvedDefinition resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
         IReadOnlyList<FolderAlias> folderAliases) {
         var partOf = new PartOf(resolved, types, blockFolder, innerBlocks, folderAliases);
         var bound = new List<Binding>();

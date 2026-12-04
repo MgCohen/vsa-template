@@ -52,7 +52,7 @@ The other layers (`Domain/`, `Domain/Shared/`, `Infrastructure/`, `Presenters/`)
 
 ## Packs of an app
 
-An app can have its own packs in `App/Packs/<Name>/`. Each one is an inner block: the architecture in its `Definition/` folder is its check entry, and `PackArchitecture` checks its shape. The app sees each pack as the one part `Pack`. A pack variant there adds module kinds with their own group folders, for example `App/EcsFeatures/<Module>/`. See `pack-variants.md`.
+An app can have its own packs in `App/Packs/<Name>/`. Each one is an inner block: the architecture in its `Definition/` folder is its check entry, and `PackDefinition` checks its shape. The app sees each pack as the one part `Pack`. A pack variant there adds module kinds with their own group folders, for example `App/EcsFeatures/<Module>/`. See `pack-variants.md`.
 
 ```
 Shop/
@@ -126,7 +126,7 @@ public sealed record Cost(string Resource, int Amount);
 
 | Name | What it is | Who uses it | List |
 |---|---|---|---|
-| `App/Plugins/` | Plugin modules: the base of each layer | The same layer of each module | The definition (`VsaArchitecture`) |
+| `App/Plugins/` | Plugin modules: the base of each layer | The same layer of each module | The definition (`VsaDefinition`) |
 | `Slices/Shared/` | Contracts that more than one slice uses | The slices of one module | None |
 | `Domain/Shared/` | The published domain of one module | Other modules (table above) | None |
 

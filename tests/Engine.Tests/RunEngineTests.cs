@@ -59,7 +59,7 @@ public sealed class RunEngineTests {
         var result = LoadApp.Slices.LoadApp.LoadAppHandler.Definition(
             new Blocks.Domain.Shared.BlockTree(entry, []), bin.AppDlls(folder, []), bin.Definitions, new AppLoader(AppContext.BaseDirectory));
 
-        Assert.That(result.Value.GetType().FullName, Is.EqualTo(typeof(EngineArchitecture).FullName));
+        Assert.That(result.Value.GetType().FullName, Is.EqualTo(typeof(EngineDefinition).FullName));
     }
 
     [Test]
@@ -131,7 +131,7 @@ public sealed class RunEngineTests {
     public async Task With_no_block_the_engine_uses_the_nearest_check_entry_above_the_project() {
         var root = TempFolder.Create();
         try {
-            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa\"");
+            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
             var project = Directory.CreateDirectory(Path.Combine(root, "App", "Host")).FullName;
 
             var result = await Run(project: project);
@@ -171,7 +171,7 @@ public sealed class RunEngineTests {
         var store = Path.Combine(Notes, "App", "Features", "Notebook", "Infrastructure", "Store");
         Directory.CreateDirectory(store);
         try {
-            File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa\"");
+            File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
 
             var result = await Run(project: Notes);
 
@@ -190,7 +190,7 @@ public sealed class RunEngineTests {
         var original = File.ReadAllText(config);
         Directory.CreateDirectory(store);
         try {
-            File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa\"");
+            File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
             File.WriteAllText(config, original + "umpire.UMP020401.severity = \"none\"\n");
 
             var result = await Run(project: Notes);
@@ -266,7 +266,7 @@ public sealed class RunEngineTests {
     public async Task The_project_checks_flag_stops_the_project_warnings(bool? projectChecks, int warnings) {
         var block = TempFolder.Create();
         try {
-            File.WriteAllText(Path.Combine(block, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa\"");
+            File.WriteAllText(Path.Combine(block, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
             File.WriteAllText(Path.Combine(block, "First.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
             File.WriteAllText(Path.Combine(block, "Second.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
 

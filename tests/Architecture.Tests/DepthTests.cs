@@ -20,10 +20,10 @@ public record WideTarget : Concept {
 
 public record TargetChild : Concept;
 
-public sealed class DepthArchitecture<TTarget>(Depth options, Depth? method) : Architecture where TTarget : Concept, new() {
-    public bool UserUsesTheChild => new ResolvedArchitecture(this).UseRules.Any(p => p.From.Is(typeof(User)) && p.To.Is(typeof(TargetChild)));
+public sealed class DepthDefinition<TTarget>(Depth options, Depth? method) : Definition where TTarget : Concept, new() {
+    public bool UserUsesTheChild => new ResolvedDefinition(this).UseRules.Any(p => p.From.Is(typeof(User)) && p.To.Is(typeof(TargetChild)));
 
-    protected override void Configure(ArchitectureConfig config) {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.Depth = options;
     }
 
@@ -41,22 +41,22 @@ public sealed class DepthTests {
     [TestCase(Depth.WithChildren, ExpectedResult = true)]
     [TestCase(Depth.Self, ExpectedResult = false)]
     public bool With_no_other_reach_the_options_decide(Depth options) {
-        return new DepthArchitecture<Target>(options, null).UserUsesTheChild;
+        return new DepthDefinition<Target>(options, null).UserUsesTheChild;
     }
 
     [TestCase(Depth.WithChildren, ExpectedResult = false)]
     public bool The_layer_body_wins_over_the_options_Only(Depth options) {
-        return new DepthArchitecture<OnlyTarget>(options, null).UserUsesTheChild;
+        return new DepthDefinition<OnlyTarget>(options, null).UserUsesTheChild;
     }
 
     [TestCase(Depth.Self, ExpectedResult = true)]
     public bool The_layer_body_wins_over_the_options_WithChildren(Depth options) {
-        return new DepthArchitecture<WideTarget>(options, null).UserUsesTheChild;
+        return new DepthDefinition<WideTarget>(options, null).UserUsesTheChild;
     }
 
     [Test]
     public void The_method_parameter_wins_over_the_layer_body() {
-        Assert.That(new DepthArchitecture<OnlyTarget>(Depth.Self, Depth.WithChildren).UserUsesTheChild, Is.True);
-        Assert.That(new DepthArchitecture<WideTarget>(Depth.WithChildren, Depth.Self).UserUsesTheChild, Is.False);
+        Assert.That(new DepthDefinition<OnlyTarget>(Depth.Self, Depth.WithChildren).UserUsesTheChild, Is.True);
+        Assert.That(new DepthDefinition<WideTarget>(Depth.WithChildren, Depth.Self).UserUsesTheChild, Is.False);
     }
 }

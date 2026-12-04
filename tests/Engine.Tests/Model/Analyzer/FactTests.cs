@@ -138,9 +138,9 @@ public sealed class FactTests {
     public void The_facts_have_the_mutable_members(string type, string members) {
         using var build = new SampleBuild();
         build.Write("Ui/S.cs", $"namespace Sample;\npublic {type}\n");
-        var snapshot = new ProjectFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).Full();
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).Full();
 
-        Assert.That(string.Join(",", snapshot.Files.Single().Types.Single().Content.MutableMembers), Is.EqualTo(members));
+        Assert.That(string.Join(",", facts.Files.Single().Types.Single().Content.MutableMembers), Is.EqualTo(members));
     }
 
     [Test]
@@ -155,18 +155,18 @@ public sealed class FactTests {
     }
 
     [Test]
-    public void A_snapshot_is_the_same_text_after_a_read() {
+    public void A_facts_file_is_the_same_text_after_a_read() {
         using var build = new SampleBuild();
         build.Write("Ui/All.cs", Source);
-        var snapshot = new ProjectFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
 
-        Assert.That(SnapshotText.Read(snapshot.Write()).Write(), Is.EqualTo(snapshot.Write()));
+        Assert.That(FactsText.Read(facts.Write()).Write(), Is.EqualTo(facts.Write()));
     }
 
     static TypeFacts Facts(string name) {
         using var build = new SampleBuild();
         build.Write("Ui/All.cs", Source);
-        var snapshot = new ProjectFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
-        return snapshot.Files.Single().Types.Single(t => t.Name.Name == name);
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
+        return facts.Files.Single().Types.Single(t => t.Name.Name == name);
     }
 }

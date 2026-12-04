@@ -13,15 +13,15 @@ public sealed class DefinitionFolderTests {
     [TearDown]
     public void Delete() => TempFolder.Delete(block);
 
-    [TestCase("App/Packs/X/Definition/XArchitecture.cs", "App/Packs/X/Definition")]
-    [TestCase("Tools/definition/Parts/ToolsArchitecture.cs", "Tools/definition")]
+    [TestCase("App/Packs/X/Definition/XDefinition.cs", "App/Packs/X/Definition")]
+    [TestCase("Tools/definition/Parts/ToolsDefinition.cs", "Tools/definition")]
     public void A_definition_folder_below_the_block_with_source_is_found(string file, string folder) {
         Write(file);
 
         Assert.That(DefinitionFolder.Below(block, []), Is.EqualTo(new[] { Path.Combine(block, folder.Replace('/', Path.DirectorySeparatorChar)) }));
     }
 
-    [TestCase("Definition/ShopArchitecture.cs")]
+    [TestCase("Definition/ShopDefinition.cs")]
     [TestCase("App/Packs/X/Definition/X.Definition.csproj")]
     [TestCase("App/Packs/X/Definition/Tests/XTests.cs")]
     [TestCase("App/Tests/Definition/Stub.cs")]
@@ -51,7 +51,7 @@ public sealed class DefinitionFolderTests {
 
     [Test]
     public void A_folder_alias_of_the_definition_folder_is_not_below_the_block() {
-        Write("Assets/Shop/Definition/ShopArchitecture.cs");
+        Write("Assets/Shop/Definition/ShopDefinition.cs");
         File.WriteAllText(Path.Combine(block, ".umpireconfig"), "[umpire.check.folder_aliases]\n\"Assets/Shop\" = [\"\"]\n");
 
         Assert.That(DefinitionFolder.Below(block, []), Is.Empty);
@@ -61,7 +61,7 @@ public sealed class DefinitionFolderTests {
     public void A_folder_with_its_own_config_file_and_project_is_another_root() {
         Write("Tools/.umpireconfig");
         Write("Tools/Tools.csproj");
-        Write("Tools/Definition/ToolsArchitecture.cs");
+        Write("Tools/Definition/ToolsDefinition.cs");
 
         Assert.That(DefinitionFolder.Below(block, []), Is.Empty);
     }

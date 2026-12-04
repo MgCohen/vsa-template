@@ -20,23 +20,23 @@ public sealed class MergedChainsTests {
     }
 
     [Test]
-    public void Two_snapshots_with_one_full_name_give_the_chain_of_the_assembly_in_each_order() {
-        var snapshots = new[] { Facts("Second", "Sample.Other"), Facts("First", "Sample.Base") };
+    public void Two_facts_files_with_one_full_name_give_the_chain_of_the_assembly_in_each_order() {
+        var facts = new[] { Facts("Second", "Sample.Other"), Facts("First", "Sample.Base") };
 
         Assert.Multiple(() => {
-            Assert.That(Chains(snapshots, null).BasesOf(Concept), Is.EqualTo(new[] { "Sample.Layer", "Sample.Base" }));
-            Assert.That(Chains([.. snapshots.Reverse()], null).BasesOf(Concept), Is.EqualTo(new[] { "Sample.Layer", "Sample.Base" }));
+            Assert.That(Chains(facts, null).BasesOf(Concept), Is.EqualTo(new[] { "Sample.Layer", "Sample.Base" }));
+            Assert.That(Chains([.. facts.Reverse()], null).BasesOf(Concept), Is.EqualTo(new[] { "Sample.Layer", "Sample.Base" }));
         });
     }
 
-    static MergedChains Chains(IReadOnlyList<Snapshot> snapshots, IConceptChains? given) =>
-        new(TypeMerge.Of(snapshots.Select(s => LoadedSnapshot.Of(".", s)), null).Types, _ => null, given);
+    static MergedChains Chains(IReadOnlyList<ProjectFacts> facts, IConceptChains? given) =>
+        new(TypeMerge.Of(facts.Select(s => LoadedFacts.Of(".", s)), null).Types, _ => null, given);
 
-    static Snapshot Facts(string assembly, string baseName) {
+    static ProjectFacts Facts(string assembly, string baseName) {
         var name = Concept with { Assembly = assembly };
         var type = new TypeFacts(name, new TypeLocation("Sample", 1, 1), new TypeContent(
             TypeKind.Class, MemberAccess.Public, false, false, false, false, false, false, false, [], [], [], [name, new TypeName(baseName, assembly)],
             [], [], [], []), []);
-        return Snapshot.Of(assembly, [new FileFacts(assembly + "/Layer.cs", false, [type])]);
+        return ProjectFacts.Of(assembly, [new FileFacts(assembly + "/Layer.cs", false, [type])]);
     }
 }

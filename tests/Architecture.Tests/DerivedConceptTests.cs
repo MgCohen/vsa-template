@@ -6,8 +6,8 @@ public record BaseKind : Concept;
 
 public record DerivedKind : BaseKind;
 
-public sealed class DerivedKindArchitecture : Architecture {
-    protected override void Configure(ArchitectureConfig config) {
+public sealed class DerivedKindDefinition : Definition {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.DefaultPermission = Permission.Deny;
     }
 
@@ -24,7 +24,7 @@ public sealed class DerivedKindArchitecture : Architecture {
 }
 
 public sealed class DerivedConceptTests {
-    static readonly ResolvedArchitecture Resolved = new(new DerivedKindArchitecture());
+    static readonly ResolvedDefinition Resolved = new(new DerivedKindDefinition());
 
     [Test]
     public void A_rule_for_a_base_concept_covers_a_part_of_a_derived_concept() {

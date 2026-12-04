@@ -19,7 +19,7 @@ public sealed class TrustTests {
     };
 
     [Test]
-    public void A_match_and_a_count_with_a_missing_snapshot_are_warnings_in_the_command() {
+    public void A_match_and_a_count_with_a_missing_facts_file_are_warnings_in_the_command() {
         using var build = new SampleBuild("Ui", "Data");
         build.Save(Matched with { Counts = Counted.Counts });
         build.Write("Ui/Request.cs", Request);
@@ -79,7 +79,7 @@ public sealed class TrustTests {
         using var build = Wrong();
         var source = build.Write("Definition/Layers.cs", "first");
         build.Save(Samples.Layers, sources: ["Definition/Layers.cs"]);
-        var facts = File.GetLastWriteTimeUtc(build.SnapshotFile(SampleState.DefinitionProject));
+        var facts = File.GetLastWriteTimeUtc(build.FactsFileOf(SampleState.DefinitionProject));
         File.SetLastWriteTimeUtc(source, facts.AddSeconds(-2));
         Assert.That(build.Check().HasErrors, Is.True);
 
@@ -88,7 +88,7 @@ public sealed class TrustTests {
         var report = build.Check();
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
-        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot).And.Member(DataCodes.NotComplete));
+        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldFacts).And.Member(DataCodes.NotComplete));
         Assert.That(report.IsComplete, Is.False);
     }
 
@@ -96,17 +96,17 @@ public sealed class TrustTests {
     public void An_architecture_file_older_than_the_definition_facts_gives_warnings() {
         using var build = Wrong();
         Assert.That(build.Check().HasErrors, Is.True);
-        var facts = build.SnapshotFile(SampleState.DefinitionProject);
+        var facts = build.FactsFileOf(SampleState.DefinitionProject);
         File.SetLastWriteTimeUtc(facts, File.GetLastWriteTimeUtc(build.DefinitionFile).AddSeconds(2));
 
         var report = build.Check();
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
-        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldSnapshot));
+        Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldFacts));
     }
 
     [Test]
-    [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the architecture file, so the marks are never empty (F25). See docs/t3-findings.md.")]
+    [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the definition file, so the marks are never empty (F25). See docs/t3-findings.md.")]
     public void A_block_file_with_no_mark_of_the_definition_gives_warnings() {
         using var build = Wrong();
         build.Save(Samples.Layers, sources: []);

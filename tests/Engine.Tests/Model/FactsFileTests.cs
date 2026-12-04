@@ -12,9 +12,9 @@ public sealed class FactsFileTests {
     static readonly TypeName Object = new("System.Object", "netstandard");
 
     [Test]
-    public void Two_writes_of_one_snapshot_give_the_same_bytes_with_lf_and_no_bom() {
+    public void Two_writes_of_one_facts_file_give_the_same_bytes_with_lf_and_no_bom() {
         using var temp = new TempState();
-        var file = temp.State.SnapshotFile("Sample");
+        var file = temp.State.FactsFileOf("Sample");
 
         temp.State.Save(Sample());
         var first = File.ReadAllBytes(file);
@@ -43,7 +43,7 @@ public sealed class FactsFileTests {
 
     [Test]
     public void A_read_gives_the_base_chain_the_interfaces_and_the_type_arguments_back() {
-        var store = SnapshotText.Read(Sample().Write()).Files.Single().Types.Single().Content;
+        var store = FactsText.Read(Sample().Write()).Files.Single().Types.Single().Content;
 
         Assert.Multiple(() => {
             Assert.That(store.Bases, Is.EqualTo(new[] { Store, Base, Root, Object, Handler }));
@@ -56,18 +56,18 @@ public sealed class FactsFileTests {
 
     [Test]
     public void A_type_with_no_file_is_a_local_entry_with_no_path_and_reads_as_unplaced() {
-        var read = SnapshotText.Read((Sample() with { Unplaced = [new UnplacedType("Sample.Hidden")] }).Write());
+        var read = FactsText.Read((Sample() with { Unplaced = [new UnplacedType("Sample.Hidden")] }).Write());
 
         Assert.That(read.Unplaced.Select(u => u.Name), Is.EqualTo(new[] { "Sample.Hidden" }));
     }
 
-    static Snapshot Sample() {
+    static ProjectFacts Sample() {
         var content = new TypeContent(
             TypeKind.Class, MemberAccess.Public, false, false, true, false, false, false, false, [],
             [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])], [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])],
             [Store, Base, Root, Object, Handler], [Note], [], [], [], new TypeShape("Kit.Base`1<Sample.Note>", [Base, Note]));
         var store = new TypeFacts(Store, new TypeLocation("Sample", 3, 14), content, []);
-        return Snapshot.Of("Sample", [Samples.File("Data/Store.cs", store)]);
+        return ProjectFacts.Of("Sample", [Samples.File("Data/Store.cs", store)]);
     }
 
     static IEnumerable<string> Names(string text) => text.Split('\n')

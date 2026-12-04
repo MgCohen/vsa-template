@@ -7,7 +7,7 @@ namespace Rules.Tests;
 public sealed class SeverityBuildTests : ShopBuildTests {
     [Test]
     public void A_finding_is_a_warning_by_default_also_with_TreatWarningsAsErrors() {
-        Write("Definition/ShopArchitecture.cs", Failing);
+        Write("Definition/ShopDefinition.cs", Failing);
 
         Passes(BuildWithNoRestore(), "warning UMP020301");
         Passes(BuildWithNoRestore("-p:TreatWarningsAsErrors=true"), "warning UMP020301");

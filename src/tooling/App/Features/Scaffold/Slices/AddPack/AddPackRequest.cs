@@ -7,7 +7,7 @@ sealed record AddPackRequest(string Name)
     : IToolRequest<AddPackRequest, AddPackResponse> {
     public static CommandForm Form { get; } = new(
         ["add", "pack"],
-        "Adds a pack variant: a kernel that inherits VsaKernel, and an architecture for that kernel.",
+        "Adds a pack variant: a kernel that inherits VsaKernel, and a definition for that kernel.",
         5) { TakesName = true };
 
     public static AddPackRequest From(ToolCall call) => new(call.Input(Form).Name);

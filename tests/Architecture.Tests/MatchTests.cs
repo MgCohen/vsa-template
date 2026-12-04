@@ -1,15 +1,15 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
-using static EngineCore.Tests.CountArchitecture;
+using static EngineCore.Tests.CountDefinition;
 
 public sealed class MatchTests {
     static readonly TypeFacts ItemA = Fact("ItemA", "a", typeof(ICounted));
     static readonly TypeFacts ItemB = Fact("ItemB", "b", typeof(ICounted));
 
-    static CountArchitecture TagsTakeItemsInTheirBox => With(tag => tag.Takes<Item>().InSame<Box>());
+    static CountDefinition TagsTakeItemsInTheirBox => With(tag => tag.Takes<Item>().InSame<Box>());
 
-    static CountArchitecture ItemsTakenByTags => With(item => item.TakenBy<Tag>(), add: box => box.Add<Item>());
+    static CountDefinition ItemsTakenByTags => With(item => item.TakenBy<Tag>(), add: box => box.Add<Item>());
 
     [Test]
     public void A_type_argument_in_the_same_instance_passes() {
@@ -91,7 +91,7 @@ public sealed class MatchTests {
 
     [Test]
     public void TakenBy_of_a_runtime_type_binds_the_taken_type_to_the_part() {
-        var definition = new CountArchitecture(
+        var definition = new CountDefinition(
             rules => rules.For<Box>(Depth.Self).HasTypes<object>().AtMost(1),
             box => box.Add<Item>().InParentFolder().TakenBy<ITagged>());
         var item = Fact("ItemA", "a");
@@ -102,7 +102,7 @@ public sealed class MatchTests {
 
     [Test]
     public void A_type_that_no_taker_takes_stays_in_the_parent_part() {
-        var definition = new CountArchitecture(
+        var definition = new CountDefinition(
             rules => rules.For<Box>(Depth.Self).HasTypes<object>().AtMost(1),
             box => box.Add<Item>().InParentFolder().TakenBy<ITagged>());
         var item = Fact("ItemA", "a");
@@ -119,7 +119,7 @@ public sealed class MatchTests {
             Throws.InvalidOperationException.With.Message.Contains("follows no Takes or TakenBy"));
     }
 
-    static CountArchitecture With(Action<PartGroup> declare, Func<PartGroup, PartGroup>? add = null) => new(parts: box => {
+    static CountDefinition With(Action<PartGroup> declare, Func<PartGroup, PartGroup>? add = null) => new(parts: box => {
         box.Add<Item>().And<Item.Small>().And<Tag>().InParentFolder();
         declare((add ?? (group => group.Add<Tag>()))(box));
     });

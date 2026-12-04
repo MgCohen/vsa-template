@@ -9,7 +9,7 @@ public sealed record DefinitionData(
     IReadOnlyList<FolderAlias> FolderAliases,
     IReadOnlyList<DataPart> Parts,
     IReadOnlyList<DataRule> Rules) {
-    public const int CurrentVersion = 3;
+    public const int CurrentVersion = 4;
     const string VersionKey = "version";
 
     public TypeName NameType => Types[Name].TypeName;

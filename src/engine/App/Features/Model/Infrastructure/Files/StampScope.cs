@@ -44,28 +44,37 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
 
     string Definition(string? loaded) {
         try {
-            var name = StateModel.ArchitectureOf(State, Block, StateModel.OwnOf(State, Block), loaded);
-            return name is not null && State.Architecture(name) is { } architecture ? HashOf(Text(architecture.File)) : "";
+            var name = StateModel.DefinitionNameOf(State, Block, StateModel.OwnOf(State, Block), loaded);
+            return name is not null && State.Definition(name) is { } definition ? HashOf(Text(definition.File)) : "";
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return Guid.NewGuid().ToString();
         }
     }
 
     IReadOnlyList<StampInput> Facts() {
-        var snapshots = Files(State.Layout.Snapshots, StateLayout.SnapshotExtension)
+        var facts = Files(State.Layout.Facts, StateLayout.FactsExtension)
             .Select(file => new StampInput(System.IO.Path.GetFileName(file), FactsHashOf(Text(file))));
         var libraries = StateModel.ShippedLibraries()
             .Select(file => new StampInput(LibraryPrefix + System.IO.Path.GetFileName(file), HashOf(Text(file))));
-        return [.. snapshots, .. libraries];
+        return [.. facts, .. libraries];
     }
 
     IReadOnlyList<StampInput> Configs() {
         var files = new[] { RootConfig.Find(Block)?.Config.FilePath, UmpireConfig.Find(Block).FilePath }
             .Concat(JobConfigs)
+            .Concat(InnerConfigs())
             .OfType<string>()
             .Select(System.IO.Path.GetFullPath)
             .Distinct(StringComparer.OrdinalIgnoreCase);
         return [.. files.Select(file => new StampInput(RelativePath.Of(Root, file).Replace('\\', '/'), HashOf(Text(file))))];
+    }
+
+    IReadOnlyList<string> InnerConfigs() {
+        try {
+            return Directory.Exists(Block) ? [.. SourceFiles.ConfigFiles(Block)] : [];
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+            return [Guid.NewGuid().ToString()];
+        }
     }
 
     static IEnumerable<string> Files(string folder, string extension) => Directory.Exists(folder)

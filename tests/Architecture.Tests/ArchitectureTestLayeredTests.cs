@@ -5,7 +5,7 @@ extern alias testing;
 using Umpire.Architecture;
 using testing::Umpire.Architecture;
 
-public sealed class ArchitectureTestLayeredTests : ArchitectureTest<LayeredArchitecture> {
+public sealed class ArchitectureTestLayeredTests : ArchitectureTest<LayeredDefinition> {
     [TestCase("Ui", "Logic", Permission.Allow)]
     [TestCase("Data", "Ui", Permission.Deny)]
     public void The_base_reads_a_definition_with_no_VSA_type(string from, string to, Permission expected) {

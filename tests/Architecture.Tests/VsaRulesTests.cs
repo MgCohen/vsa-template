@@ -5,7 +5,7 @@ using Umpire.Kernels.Blocks;
 using Umpire.Vsa.Definition;
 
 public sealed class VsaRulesTests {
-    static readonly ResolvedArchitecture Resolved = new(new VsaArchitecture());
+    static readonly ResolvedDefinition Resolved = new(new VsaDefinition());
 
     [TestCase("Handlers.Requests", "Contracts.Commands", Permission.Allow)]
     [TestCase("Handlers.Requests", "Contracts.Requests", Permission.Deny)]
@@ -114,7 +114,7 @@ public sealed class VsaRulesTests {
 
     [Test]
     public void A_hook_override_adds_a_part_to_each_feature() {
-        var paths = new ResolvedArchitecture(new ExtraFeaturePart()).Parts.Select(p => p.Path);
+        var paths = new ResolvedDefinition(new ExtraFeaturePart()).Parts.Select(p => p.Path);
 
         Assert.That(paths, Does.Contain("App/Features/{feature}/Extra"));
     }
@@ -206,7 +206,7 @@ public sealed class VsaRulesTests {
 
     sealed record PartPlace(Part Part, IReadOnlyDictionary<string, string> Values);
 
-    sealed class ExtraFeaturePart : VsaArchitecture {
+    sealed class ExtraFeaturePart : VsaDefinition {
         protected override void Define(Part root, Part kernel) {
             root.For<Umpire.Vsa.Definition.Feature>().Add<Extra>();
         }

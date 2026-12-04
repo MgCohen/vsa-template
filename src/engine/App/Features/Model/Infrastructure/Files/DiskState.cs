@@ -9,7 +9,7 @@ sealed class DiskState : IFileState {
 
     public bool IsNewer(string file, long ticks) => DiskFiles.IsNewer(file, ticks);
 
-    public bool HasNewSources(AppModel app) => SourceFiles.HasNew(app);
+    public bool HasNewSources(Architecture app) => SourceFiles.HasNew(app);
 
     public SourcePosition? Find(string file, string word, int fromLine, bool isDeclaration) =>
         SourceSearch.Find(file, word, fromLine, isDeclaration);

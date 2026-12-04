@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- An app in the VSA layout, with one case for each check of VsaArchitecture. VsaAppTests lists the findings that it expects. -->
+  <!-- An app in the VSA layout, with one case for each check of VsaDefinition. VsaAppTests lists the findings that it expects. -->
   <ItemGroup>
     <ProjectReference Include="../../../../src/framework/Kernel/Umpire.Kernels.csproj" />
     <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />

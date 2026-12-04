@@ -2,7 +2,7 @@
   <!-- The targets of the package Umpire, after the targets of the .NET SDK (Umpire.props adds this file to
        AfterMicrosoftNETSdkTargets). -->
   <Import Project="$(MSBuildThisFileDirectory)Umpire.Codes.props" />
-  <Import Project="$(MSBuildThisFileDirectory)Umpire.Snapshot.targets" />
+  <Import Project="$(MSBuildThisFileDirectory)Umpire.Facts.targets" />
 
   <!-- An app has one root project in the app root. It compiles each file in its folder tree. A nested project is optional,
        for example a test project or a separate assembly. The parent project does not compile the files of a nested project,
@@ -147,7 +147,7 @@
     <_UmpireDotnet Condition="'$(_UmpireDotnet)' == ''">dotnet</_UmpireDotnet>
   </PropertyGroup>
   <!-- The check state is in State/ (umpire.paths.state of the root .umpireconfig, default State). The analyzer writes the
-       snapshot of each project in State/Snapshots/. The build job writes State/Architectures/ and State/Stamps/. The optional
+       facts file of each project in State/Facts/. The build job writes State/Definitions/ and State/Stamps/. The optional
        property UmpireStateFolder gives another State/ folder (the engine option state). -->
   <Target Name="UmpireCheck" AfterTargets="Build"
           Condition="'$(UmpireEngine)' == 'true' and '$(UmpireCheck)' != 'false' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">

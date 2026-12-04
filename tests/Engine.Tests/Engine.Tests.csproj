@@ -28,7 +28,7 @@
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
-    <Compile Include="$(RepoRoot)tests/Architecture.Tests/FixtureArchitecture.cs" />
+    <Compile Include="$(RepoRoot)tests/Architecture.Tests/FixtureDefinition.cs" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Architecture/Kit/Kit.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Architecture/*/*.csproj" Exclude="$(RepoRoot)tests/Fixtures/Architecture/Kit/Kit.csproj"
                       ReferenceOutputAssembly="false" />

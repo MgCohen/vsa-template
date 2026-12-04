@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The definitions of the framework blocks, the block records of the kernel, Architecture<TKernel>, and the answers of the
+  <!-- The definitions of the framework blocks, the block records of the kernel, Definition<TKernel>, and the answers of the
        rules on plain data (Queries/, namespace Umpire.Architecture). It is check-time code: no runtime project references it.
        The package Umpire.Definition (src/packages/Definition/) ships it with Umpire.Architecture. The engine and the definition
        test base ask the queries, so they see the internals. -->

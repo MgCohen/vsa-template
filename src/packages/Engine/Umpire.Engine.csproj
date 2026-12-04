@@ -18,7 +18,7 @@
   </ItemGroup>
   <!-- The entries build with the global properties of the pack (configuration, version), on the bundles (_UmpireUseBundle),
        in their own output folder, and with no self-check: the source build of the engine checks it. The engine loads the
-       definition of an app, so its Architecture type must come from the same Umpire.Definition.dll as the app. -->
+       definition of an app, so its Definition type must come from the same Umpire.Definition.dll as the app. -->
   <PropertyGroup>
     <_UmpireEngineProject>$(UmpireRoot)src/engine/Entries/Console/Engine.Console.csproj</_UmpireEngineProject>
     <_UmpireAnalyzerProject>$(UmpireRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj</_UmpireAnalyzerProject>

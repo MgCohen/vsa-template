@@ -7,7 +7,7 @@ using PackVariant.Packs.Ecs.Definition;
 using Umpire.Architecture;
 using Umpire.Vsa.Testing.Unit;
 
-public sealed class EcsArchitectureTests : VsaArchitectureTest<EcsArchitecture> {
+public sealed class EcsArchitectureTests : VsaArchitectureTest<EcsDefinition> {
     [Test]
     public void The_module_class_of_an_ecs_feature_binds_to_its_module_root() {
         Assert.That(At<CombatModule>("App/EcsFeatures/Combat").Part, Is.EqualTo("EcsFeature"));

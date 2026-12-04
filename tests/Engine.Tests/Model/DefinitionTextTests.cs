@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using System.Text.Json.Nodes;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 
@@ -13,21 +14,23 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void The_data_of_each_form_is_the_same_text_after_a_read() {
-        var text = ArchitectureFile.Of(new EveryFormArchitecture()).Write();
+        var text = DefinitionFile.Of(new EveryFormDefinition()).Write();
 
         Assert.That(DefinitionData.Read(text).Write(), Is.EqualTo(text));
     }
 
     [Test]
-    public void The_text_has_the_version_and_no_rule_text_and_no_ID() {
+    public void The_text_has_the_version_and_no_rule_text_and_no_rule_ID() {
         var text = Samples.LayersData.Write();
+        var rules = JsonNode.Parse(text)!["rules"]!.AsArray();
 
-        Assert.That(text, Does.Contain("\"version\":3").And.Not.Contain("Ui uses").And.Not.Contain("\"id\""));
+        Assert.That(text, Does.Contain("\"version\":4").And.Not.Contain("Ui uses"));
+        Assert.That(rules.Select(rule => rule!.AsObject().ContainsKey("id")), Has.None.True);
     }
 
     [Test]
     public void A_tag_with_no_data_is_a_word_and_a_tag_with_data_is_an_object() {
-        var text = ArchitectureFile.Of(new EveryFormArchitecture()).Write();
+        var text = DefinitionFile.Of(new EveryFormDefinition()).Write();
 
         Assert.That(text, Does.Contain("\"sameConcept\"").And.Contain("\"closed\"")
             .And.Contain("{\"type\":\"under\",\"concept\":").And.Contain("{\"type\":\"atLeast\",\"value\":1}"));
@@ -37,7 +40,7 @@ public sealed class DefinitionTextTests {
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 
-    [TestCase("\"version\":3", "\"version\":9")]
+    [TestCase("\"version\":4", "\"version\":9")]
     [TestCase("\"parts\"", "\"pieces\"")]
     [TestCase("\"use\"", "\"never\"")]
     [TestCase("\"concept\"", "\"piece\"")]
@@ -54,15 +57,15 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void A_field_that_is_missing_fails() =>
-        Assert.That(() => DefinitionData.Read("{\"version\":3}"), Throws.TypeOf<FormatException>().With.Message.Contains("name"));
+        Assert.That(() => DefinitionData.Read("{\"version\":4}"), Throws.TypeOf<FormatException>().With.Message.Contains("name"));
 
     [TestCase("")]
     [TestCase("{")]
-    [TestCase("{\"version\":3,}")]
-    [TestCase("{\"version\":3} x")]
+    [TestCase("{\"version\":4,}")]
+    [TestCase("{\"version\":4} x")]
     [TestCase("{\"version\":\"1\"}")]
     [TestCase("{\"version\":{}}")]
-    [TestCase("{\"version\":3,\"name\":{\"a\":1}}")]
+    [TestCase("{\"version\":4,\"name\":{\"a\":1}}")]
     public void A_text_that_is_not_the_JSON_of_definition_data_fails(string text) =>
         Assert.That(() => DefinitionData.Read(text), Throws.TypeOf<FormatException>());
 

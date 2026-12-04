@@ -4,9 +4,9 @@ using Umpire.Architecture;
 
 public enum CrossRule { Plain, Open, InOther }
 
-public sealed class BoundaryArchitecture(Boundary options, Boundary? group, CrossRule rule) : Architecture {
+public sealed class BoundaryDefinition(Boundary options, Boundary? group, CrossRule rule) : Definition {
     public Permission MayUse(string fromPackage, string toPackage) {
-        var resolved = new ResolvedArchitecture(this);
+        var resolved = new ResolvedDefinition(this);
         var user = resolved.Parts.Single(p => p.Is(typeof(User)));
         var target = resolved.Parts.Single(p => p.Is(typeof(Target)));
         return resolved.DecisionFor(
@@ -14,7 +14,7 @@ public sealed class BoundaryArchitecture(Boundary options, Boundary? group, Cros
             target, new Dictionary<string, string> { ["Package"] = toPackage }).Permission;
     }
 
-    protected override void Configure(ArchitectureConfig config) {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.Boundary = options;
     }
 
@@ -48,14 +48,14 @@ public sealed class BoundaryTests {
     [TestCase(Boundary.Closed, null, CrossRule.InOther, Permission.Allow)]
     public void A_rule_reaches_another_group_instance_only_when_the_group_is_open_or_the_rule_crosses_it(
         Boundary options, Boundary? group, CrossRule rule, Permission expected) {
-        var definition = new BoundaryArchitecture(options, group, rule);
+        var definition = new BoundaryDefinition(options, group, rule);
 
         Assert.That(definition.MayUse("a", "b"), Is.EqualTo(expected));
     }
 
     [Test]
     public void A_closed_group_instance_uses_its_own_parts() {
-        var definition = new BoundaryArchitecture(Boundary.Closed, null, CrossRule.Plain);
+        var definition = new BoundaryDefinition(Boundary.Closed, null, CrossRule.Plain);
 
         Assert.That(definition.MayUse("a", "a"), Is.EqualTo(Permission.Allow));
     }
@@ -64,7 +64,7 @@ public sealed class BoundaryTests {
     [TestCase(Boundary.Closed, CrossRule.Plain, "same Package")]
     [TestCase(Boundary.Closed, CrossRule.InOther, "other Package")]
     public void The_condition_of_a_rule_names_its_groups(Boundary options, CrossRule rule, string expected) {
-        var resolved = new ResolvedArchitecture(new BoundaryArchitecture(options, null, rule));
+        var resolved = new ResolvedDefinition(new BoundaryDefinition(options, null, rule));
 
         Assert.That(resolved.UseRules.Single().Condition.ToString(), Is.EqualTo(expected));
     }
@@ -72,7 +72,7 @@ public sealed class BoundaryTests {
     [TestCase(false, "same Package, other Group")]
     [TestCase(true, "other Package, same Group")]
     public void The_condition_text_keeps_the_order_of_the_filters(bool otherPackage, string expected) {
-        var definition = new InlineRulesArchitecture(
+        var definition = new InlineRulesDefinition(
             block => block.AddGroup<Package>().AddGroup<Group>().Add<Target>().And<User>(),
             rules => {
                 var uses = rules.For<User>().Uses<Target>();
@@ -83,25 +83,25 @@ public sealed class BoundaryTests {
                 }
             });
 
-        Assert.That(new ResolvedArchitecture(definition).UseRules.Single().Condition.ToString(), Is.EqualTo(expected));
+        Assert.That(new ResolvedDefinition(definition).UseRules.Single().Condition.ToString(), Is.EqualTo(expected));
     }
 
 
     [Test]
     public void A_filter_after_And_applies_to_each_earlier_target() {
-        var definition = new InlineRulesArchitecture(
+        var definition = new InlineRulesDefinition(
             block => {
                 block.AddGroup<Package>().Add<Target>().And<User>();
                 block.Add<Group>().Add<Child>();
             },
             rules => rules.For<User>().Uses<Target>().Under<Package>().And<Child>().Under<Group>());
 
-        Assert.That(() => new ResolvedArchitecture(definition), Throws.InvalidOperationException.With.Message.Contains(
+        Assert.That(() => new ResolvedDefinition(definition), Throws.InvalidOperationException.With.Message.Contains(
             "the target Target Under<Package> Under<Group> matches no part"));
     }
 }
 
-public sealed class InlineRulesArchitecture(Action<Part> define, Action<RuleBook> rules) : Architecture {
+public sealed class InlineRulesDefinition(Action<Part> define, Action<RuleBook> rules) : Definition {
     protected override void Define(Part block, Part kernel) {
         define(block);
     }

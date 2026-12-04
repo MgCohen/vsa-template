@@ -6,6 +6,6 @@
   </PropertyGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>
-    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ComponentArchitecture, Umpire.Kernels.Definition" />
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ComponentDefinition, Umpire.Kernels.Definition" />
   </ItemGroup>
 </Project>

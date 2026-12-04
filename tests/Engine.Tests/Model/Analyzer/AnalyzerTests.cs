@@ -34,7 +34,7 @@ public sealed class AnalyzerTests {
     }
 
     [Test]
-    public void A_build_saves_the_snapshot_and_the_command_gives_the_same_finding() {
+    public void A_build_saves_the_facts_file_and_the_command_gives_the_same_finding() {
         using var build = new SampleBuild();
         build.Write("Ui/Screen.cs", Screen);
         build.Write("Data/Store.cs", Store);
@@ -51,25 +51,25 @@ public sealed class AnalyzerTests {
     [TestCase("class Screen : IMissing<Other>, Missing { int a, ; }")]
     [TestCase("enum Screen { A, , B }")]
     [TestCase("class Screen { void Run() { new Missing().Go(; } }")]
-    public void A_compile_error_saves_no_snapshot(string type) {
+    public void A_compile_error_saves_no_facts_file(string type) {
         using var build = new SampleBuild();
         build.Write("Ui/Screen.cs", $"namespace Sample;\npublic {type}\n");
 
         build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
-        Assert.That(build.SnapshotFiles, Is.Empty);
+        Assert.That(build.FactsFiles, Is.Empty);
     }
 
     [TestCase("build_property.DesignTimeBuild", "true")]
-    [TestCase("build_property.UmpireSaveSnapshot", "false")]
-    public void An_editor_saves_no_snapshot(string option, string value) {
+    [TestCase("build_property.UmpireSaveFacts", "false")]
+    public void An_editor_saves_no_facts_file(string option, string value) {
         using var build = new SampleBuild();
         build.Write("Ui/Screen.cs", Screen);
         build.Options[option] = value;
 
         build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
-        Assert.That(build.SnapshotFiles, Is.Empty);
+        Assert.That(build.FactsFiles, Is.Empty);
     }
 
     [Test]
@@ -85,8 +85,8 @@ public sealed class AnalyzerTests {
     public void A_compile_with_no_facts_of_the_concepts_gives_the_notice_also_with_no_save() {
         using var build = new SampleBuild();
         build.Write("Ui/Screen.cs", Screen);
-        File.Delete(build.SnapshotFile(SampleState.DefinitionProject));
-        build.Options["build_property.UmpireSaveSnapshot"] = "false";
+        File.Delete(build.FactsFileOf(SampleState.DefinitionProject));
+        build.Options["build_property.UmpireSaveFacts"] = "false";
 
         var diagnostics = build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
 
@@ -130,7 +130,7 @@ public sealed class AnalyzerTests {
 
         var diagnostics = UseOfAnotherProject(build, () => build.Write("Ui/Screen.cs", Screen + "\n"));
 
-        Assert.That(diagnostics.Select(d => d.Id), Is.EquivalentTo(new[] { RuleCodes.DeniedUse, DataCodes.OldSnapshot }));
+        Assert.That(diagnostics.Select(d => d.Id), Is.EquivalentTo(new[] { RuleCodes.DeniedUse, DataCodes.OldFacts }));
         Assert.That(diagnostics.Select(d => d.Severity), Is.All.EqualTo(DiagnosticSeverity.Warning));
     }
 

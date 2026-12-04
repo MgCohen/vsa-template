@@ -21,12 +21,12 @@ public sealed class DataResolve {
     public static DataResolution Of(DefinitionData data, IConceptChains chains) => new DataResolve(data, chains).Resolve();
 
     DataResolution Resolve() {
-        var byPath = new Dictionary<string, DataNode>(StringComparer.Ordinal);
+        var byId = new Dictionary<string, DataNode>(StringComparer.Ordinal);
         foreach (var row in data.Parts) {
-            var cut = row.Path.LastIndexOf(DataPart.Separator);
-            var parent = cut < 0 ? null : byPath[row.Path.Substring(0, cut)];
+            var cut = row.Id.LastIndexOf(DataPart.Separator);
+            var parent = cut < 0 ? null : byId[row.Id.Substring(0, cut)];
             var node = new DataNode(row, nodes.Count, parent, Type(row.Concept), BasesOf(Type(row.Concept)), OptionsOf(row));
-            byPath[row.Path] = node;
+            byId[row.Id] = node;
             nodes.Add(node);
         }
         var uses = new DataUses(nodes);

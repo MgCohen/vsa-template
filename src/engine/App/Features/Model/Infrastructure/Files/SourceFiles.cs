@@ -17,11 +17,11 @@ public static class SourceFiles {
         ? Folders(folder, sub => Directory.GetFiles(sub, ProjectFile).Length == 0).SelectMany(sub => Patterns.SelectMany(p => Directory.GetFiles(sub, p)))
         : [];
 
-    public static bool HasNew(AppModel app) {
+    public static bool HasNew(Architecture app) {
         var compiled = new HashSet<string>(
-            app.Loaded.SelectMany(s => s.Snapshot.Files.Select(s.FileOf)), StringComparer.OrdinalIgnoreCase);
+            app.Loaded.SelectMany(s => s.ProjectFacts.Files.Select(s.FileOf)), StringComparer.OrdinalIgnoreCase);
         var known = new HashSet<string>(
-            compiled.Concat(app.Saved.SelectMany(s => s.Snapshot.NotCompiled.Select(f => BlockPath.In(s.Root, f))))
+            compiled.Concat(app.Saved.SelectMany(s => s.ProjectFacts.NotCompiled.Select(f => BlockPath.In(s.Root, f))))
                 .Concat(app.Inputs.Sources.Files.Select(m => BlockPath.In(app.Block, m.Path))), StringComparer.OrdinalIgnoreCase);
         var configs = new HashSet<string>(app.Inputs.Config.Inputs.Select(m => BlockPath.In(app.Block, m.Path)), StringComparer.OrdinalIgnoreCase);
         try {
@@ -37,9 +37,9 @@ public static class SourceFiles {
     static IEnumerable<string> Folders(string folder, Func<string, bool> isIn) => new[] { folder }.Concat(Directory.GetDirectories(folder)
         .Where(sub => !BlockPath.IsIgnored(Path.GetFileName(sub)) && isIn(sub)).SelectMany(sub => Folders(sub, isIn)));
 
-    static bool IsOfOtherProject(string folder, AppModel app) => Directory.GetFiles(folder, ProjectFile) is { Length: > 0 } files
-        && !app.Loaded.Any(s => files.Any(f => Path.GetFileNameWithoutExtension(f) == s.Snapshot.Project) || IsAllUnder(folder, s));
+    static bool IsOfOtherProject(string folder, Architecture app) => Directory.GetFiles(folder, ProjectFile) is { Length: > 0 } files
+        && !app.Loaded.Any(s => files.Any(f => Path.GetFileNameWithoutExtension(f) == s.ProjectFacts.Project) || IsAllUnder(folder, s));
 
-    static bool IsAllUnder(string folder, LoadedSnapshot snapshot) =>
-        snapshot.Snapshot.Files.Count > 0 && snapshot.Snapshot.Files.All(f => BlockPath.IsUnder(folder, snapshot.FileOf(f)));
+    static bool IsAllUnder(string folder, LoadedFacts facts) =>
+        facts.ProjectFacts.Files.Count > 0 && facts.ProjectFacts.Files.All(f => BlockPath.IsUnder(folder, facts.FileOf(f)));
 }

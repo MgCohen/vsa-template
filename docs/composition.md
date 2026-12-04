@@ -79,7 +79,7 @@ The VSA pack adds `VsaKernel` (`src/packs/Vsa/Kernel/VsaKernel.cs`), `Plugin` an
 | `OnStart()` | Nothing | Run code after the start of the host. `Services` is set |
 | `OnStop()` | Nothing | Run code before the host disposes the services |
 
-To add app rules, derive an architecture from `VsaArchitecture`, override `Rules`, and put it in a `Definition/` project (see `architecture-engine.md`).
+To add app rules, derive a definition from `VsaDefinition`, override `Rules`, and put it in a `Definition/` project (see `architecture-engine.md`).
 
 | Lifecycle member | Use |
 |---|---|
@@ -463,7 +463,7 @@ Umpire uses reflection only in the places below. Each other part gets its types 
 | `RequestConverter`, `RequestNames`, `RequestBinder` (Composition) | `GetProperty`, `GetConstructors`, `ConstructorInfo.Invoke` | Reads the static `Group` and `Name` and the constructor of each request at start, and makes the request from the values of an operation |
 | `CommandLine` (Hosts.Console) | `GetConstructors`, `Invoke` | Binds the command-line values to the constructor of the request |
 | `VsaUnitTest` (Testing.Unit) | `LoadedTypes.Of`, `ClosedBase.Of` | Finds the handler of a command. A request goes through the `LocalHost` of the test app |
-| `AppLoader` (engine console entry) | `AssemblyLoadContext`, `Activator`, `GetProperty` | Creates the one definition type: the app class (then reads its architecture) or the architecture |
+| `AppLoader` (engine console entry) | `AssemblyLoadContext`, `Activator`, `GetProperty` | Creates the one definition type: the app class (then reads its definition) or the definition |
 | `CodeRule` (engine core, CodeCheck) | `GetTypes`, `Activator`, `GetMethod` | Finds the code rule classes in the engine assembly, also in the compiler |
 
 The table does not list the uses that only read metadata, for example `IsAssignableFrom`, `GetInterfaces` and `GetGenericArguments`.
@@ -498,7 +498,7 @@ If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteract
 ```
 src/framework/Kernel/                      Umpire.Kernels
   App/                                 App, App<TKernel>, AppBuilder<TApp>, Composer, ICompositionStep, IAppEntry<TKernel>, IApp, AppStop
-  Definition/                          Umpire.Kernels.Definition: Architecture<TKernel>, PackArchitecture, the records Core, Module, Pack
+  Definition/                          Umpire.Kernels.Definition: Definition<TKernel>, PackDefinition, the records Core, Module, Pack
   Kernels/                             Kernel, the core step (AutoRegistration), OpenDescriptors
   Operations/                          Operation, IOperationConverter, OperationSends
   Hosts/                               AppHost, LocalHost
@@ -509,12 +509,12 @@ src/framework/Kernel/                      Umpire.Kernels
   Utility/                             Umpire.Utility: LoadedTypes, ClosedBase
   Paths/                               Umpire.Utility: RelativePath, BuildOutput, CompilerNames
   Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
-src/architecture/                          Umpire.Architecture: Architecture
+src/architecture/                          Umpire.Architecture: Definition
 src/framework/Components/Messages/
   Contracts/                           IMessage, Envelope, Result, Error, Effect
 src/framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>, IFactory<T>, IFactory<TArg, T>, AddFactory, AddBinding
 src/packs/Vsa/
-  Definition/                          Umpire.Vsa.Definition: VsaArchitecture, the VSA layers, Feature and Plugin
+  Definition/                          Umpire.Vsa.Definition: VsaDefinition, the VSA layers, Feature and Plugin
   Kernel/
     VsaKernel.cs                       Umpire.Vsa.Composition: VsaKernel
     Handlers/Events/                   AddEventHandlers, InProcessEventPublisher
@@ -547,7 +547,7 @@ flowchart BT
 - The kernel knows no layer. `VsaKernel.Configure` calls each layer registration by a direct call, in a fixed order.
 - No host knows VSA. The hosts read only `Operation` and `IOperationConverter`.
 - `Umpire.Kernels` does not reference `Microsoft.Extensions.Hosting`. Only `Umpire.Hosts.Web` uses a .NET Generic Host, inside `WebApplication`.
-- `Umpire.Vsa` references `Umpire.Vsa.Composition`, because its definition counts the `Plugin` classes with `HasTypes`, and `VsaArchitecture` names `VsaKernel`. `Umpire.Vsa.Composition` does not reference `Umpire.Vsa`.
+- `Umpire.Vsa` references `Umpire.Vsa.Composition`, because its definition counts the `Plugin` classes with `HasTypes`, and `VsaDefinition` names `VsaKernel`. `Umpire.Vsa.Composition` does not reference `Umpire.Vsa`.
 
 ## The container
 

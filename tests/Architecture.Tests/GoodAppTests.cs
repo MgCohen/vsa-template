@@ -22,7 +22,7 @@ public sealed class GoodAppTests {
     [TestCase("BillingModule", "Feature", "Features/Billing")]
     [TestCase("Invoice", "Domain", "Features/Billing/Domain")]
     public void Each_type_binds_to_its_part_and_place(string type, string part, string place) {
-        var placement = Map.Model.PlacementOf(Map.Named(type))!;
+        var placement = Map.Architecture.PlacementOf(Map.Named(type))!;
 
         Assert.That(placement.Part.Name, Is.EqualTo(part));
         Assert.That(placement.Path, Is.EqualTo(place));
@@ -44,12 +44,12 @@ public sealed class GoodAppTests {
 
     [Test]
     public void A_type_of_an_external_DLL_is_a_rule_target() {
-        var domain = Map.Model.PlacementOf(Map.Named("Invoice"))!;
-        var handler = Map.Model.PlacementOf(Map.Named("CreateInvoiceHandler"))!;
+        var domain = Map.Architecture.PlacementOf(Map.Named("Invoice"))!;
+        var handler = Map.Architecture.PlacementOf(Map.Named("CreateInvoiceHandler"))!;
         var kit = External();
 
-        Assert.That(Map.Model.DecisionFor(domain, kit).Permission, Is.EqualTo(Permission.Deny));
-        Assert.That(Map.Model.DecisionFor(handler, kit).Permission, Is.EqualTo(Permission.Allow));
+        Assert.That(Map.Architecture.DecisionFor(domain, kit).Permission, Is.EqualTo(Permission.Deny));
+        Assert.That(Map.Architecture.DecisionFor(handler, kit).Permission, Is.EqualTo(Permission.Allow));
     }
 
     [Test]
@@ -78,5 +78,5 @@ public sealed class GoodAppTests {
 
     static Placement External() => Map.PlaceOf(typeof(IEntity).FullName!)!;
 
-    static IEnumerable<Exposure> ExposuresOf(string name) => Exposure.Of(Map.Model, Map.Named(name));
+    static IEnumerable<Exposure> ExposuresOf(string name) => Exposure.Of(Map.Architecture, Map.Named(name));
 }

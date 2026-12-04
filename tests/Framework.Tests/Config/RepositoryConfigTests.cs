@@ -11,7 +11,7 @@ public sealed class RepositoryConfigTests {
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
         ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["tests/Fixtures/Blocks/App/Tools/.umpireconfig"] = new() {
-            ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa",
+            ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
         },
         ["tests/Fixtures/Built/OneLine/.umpireconfig"] = new() { ["umpire.UMP010101.max"] = "60" },
         ["tests/Fixtures/Built/Shop/.umpireconfig"] = [],

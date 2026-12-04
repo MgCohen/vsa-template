@@ -5,7 +5,7 @@ extern alias testing;
 using Umpire.Architecture;
 using testing::Umpire.Architecture;
 
-public sealed class GroupNameTests : ArchitectureTest<GroupNameTests.ModulesArchitecture> {
+public sealed class GroupNameTests : ArchitectureTest<GroupNameTests.ModulesDefinition> {
     [Test]
     public void A_group_name_in_a_plugin_module_takes_the_plugin_name() {
         Assert.That(Problems(At(typeof(Journal), "Plugins/Journal/Cli")), Is.Empty);
@@ -37,7 +37,7 @@ public sealed class GroupNameTests : ArchitectureTest<GroupNameTests.ModulesArch
 
     public record Cli : Concept;
 
-    public sealed class ModulesArchitecture : Architecture {
+    public sealed class ModulesDefinition : Definition {
         protected override void Define(Part block, Part kernel) {
             block.AddGroup<FeatureModule>().Add<Cli>().NamedAfterGroup();
             block.AddGroup<PluginModule>().Add<Cli>().NamedAfterGroup();

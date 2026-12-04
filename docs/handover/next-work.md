@@ -64,9 +64,9 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - The analyzer items leave out the `System.*` DLLs. On the .NET Framework compiler (Visual Studio, `msbuild.exe`), some may be missing. Not tested.
 
 **Model path (#406, #412)**
-- The analyzer of a build compile saves only and reports no type finding; the build job reports all. An editor compile checks types with the state of the last build in `State/` of the root config. Debug and Release share one snapshot file, so the last build writes over it.
+- The analyzer of a build compile saves only and reports no type finding; the build job reports all. An editor compile checks types with the state of the last build in `State/` of the root config. Debug and Release share one facts file, so the last build writes over it.
 - A multi-target root checks in each inner build, so a finding of two targets is in the build output one time for each inner build.
-- ExportModel reads the facts of an app DLL only if it has no snapshot and `deps.json` does not list it as a project. A project with no snapshot gives `UMP030802`.
+- ExportModel reads the facts of an app DLL only if it has no facts file and `deps.json` does not list it as a project. A project with no facts file gives `UMP030802`.
 - The DLL facts follow the IL: a `nameof`, a constant or an enum value is not a use. K3 says that they are a use. Open.
 - If a reference DLL does not resolve, a type keeps only the name of its direct base. vsa-unity can add the folder of the Unity DLLs to `umpire.check.references`.
 - The hash of a file comes from the PDB, only for SHA-256. Not tested with a Unity PDB.
@@ -108,6 +108,6 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 ## Limits
 
 - Do not change the VSA rule lines before K5.
-- Measure only, do not change: the size of a snapshot (about 7 KB for each type).
+- Measure only, do not change: the size of a facts file (about 7 KB for each type).
 - An `External` binds only a type with its source outside the block folder. A type with its source in the block binds by its folder. The kernel bodies of `Umpire.dll` and `Umpire.Vsa.dll` bind by their PDB path.
 - The placement does not count a folder whose name starts with `.` or ends with `~`.

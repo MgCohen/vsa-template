@@ -33,7 +33,7 @@ public sealed class FreshDataTests {
     }
 
     [Test]
-    public void A_type_that_is_not_in_the_old_snapshot_of_its_project_lowers_a_match() {
+    public void A_type_that_is_not_in_the_old_facts_file_of_its_project_lowers_a_match() {
         using var build = new SampleBuild("Ui", "Data");
         build.Save(Samples.Layers with { Matches = [new MatchRule([Samples.Entry(Samples.Data)], [1], Samples.Ui, [0], [])] });
         build.Write("Ui/Screen.cs", Screen);
@@ -48,7 +48,7 @@ public sealed class FreshDataTests {
     }
 
     [Test]
-    public void A_file_that_is_in_no_snapshot_lowers_a_count() {
+    public void A_file_that_is_in_no_facts_file_lowers_a_count() {
         using var build = new SampleBuild();
         build.Save(Counted);
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store;\n");

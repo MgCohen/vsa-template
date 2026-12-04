@@ -6,7 +6,7 @@ sealed class CountRun {
     readonly IReadOnlyList<Part> subjects;
     readonly string text;
 
-    public CountRun(AppModel model, CountRule rule, IReadOnlyList<PlacedType> app) {
+    public CountRun(Architecture model, CountRule rule, IReadOnlyList<PlacedType> app) {
         this.rule = rule;
         this.app = app;
         subjects = [.. rule.Parts.Select(p => model.Parts[p])];

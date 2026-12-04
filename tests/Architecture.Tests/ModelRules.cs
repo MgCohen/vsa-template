@@ -10,10 +10,10 @@ using Model = Umpire.CheckModel;
 public static class ModelRules {
     const string Project = "App";
 
-    public static IReadOnlyList<RuleFinding> Counts(Architecture definition, string block, params TypeFacts[] types) =>
+    public static IReadOnlyList<RuleFinding> Counts(Definition definition, string block, params TypeFacts[] types) =>
         Run(definition, block, types, [], (app, report) => Model.CountCheck.Run(app, app.Types, report));
 
-    public static IReadOnlyList<RuleFinding> Matches(Architecture definition, string block, params TypeFacts[] types) =>
+    public static IReadOnlyList<RuleFinding> Matches(Definition definition, string block, params TypeFacts[] types) =>
         Run(definition, block, types, [], (app, report) => {
             foreach (var type in app.Types) {
                 if (app.PlacementOf(type) is { IsExternal: false } placement) {
@@ -22,19 +22,19 @@ public static class ModelRules {
             }
         });
 
-    public static IReadOnlyList<RuleFinding> BlockPlaces(Architecture definition, string block, IReadOnlyList<string> innerBlocks) =>
+    public static IReadOnlyList<RuleFinding> BlockPlaces(Definition definition, string block, IReadOnlyList<string> innerBlocks) =>
         Run(definition, block, [], innerBlocks, (app, report) => Model.BlockPlaceCheck.Run(
             app, new BlockFolderSource().Read(new BlockFolderQuery(app.Block, Model.BlockPlaceCheck.Patterns(app))), report));
 
     static IReadOnlyList<RuleFinding> Run(
-        Architecture definition, string block, IReadOnlyList<TypeFacts> types, IReadOnlyList<string> innerBlocks,
-        Action<Model.AppModel, Model.Report> check) {
+        Definition definition, string block, IReadOnlyList<TypeFacts> types, IReadOnlyList<string> innerBlocks,
+        Action<Model.Architecture, Model.Report> check) {
         var root = Directory.CreateTempSubdirectory("umpire-rules-").FullName;
         try {
             var actual = Directory.Exists(block) ? block : Directory.CreateDirectory(Path.Combine(root, "block")).FullName;
-            using var state = new StateBlock(actual) { Bridge = TypeChains.Of(new ResolvedArchitecture(definition)) };
-            ArchitectureFile.Write(definition, state.Layout.Folder);
-            state.Save(Model.Snapshot.Of(Project, types.Select(type => FileOf(block, type))));
+            using var state = new StateBlock(actual) { Bridge = TypeChains.Of(new ResolvedDefinition(definition)) };
+            DefinitionFile.Write(definition, state.Layout.Folder);
+            state.Save(Model.ProjectFacts.Of(Project, types.Select(type => FileOf(block, type))));
             var app = state.Load(definition.GetType().FullName!, new Model.StateInput(actual) {
                 Mode = Model.CheckMode.Error,
                 Projects = [Project],

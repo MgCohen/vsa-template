@@ -41,7 +41,7 @@ sealed record AddKind(
         Folder: "App/Packs",
         BaseNames: ["Vsa"],
         NextStep: name => $"Change the app class to App<{name}Kernel>, then add parts and rules to "
-            + $"{name}Architecture. If the kernel gets its own PackageReference items, add "
+            + $"{name}Definition. If the kernel gets its own PackageReference items, add "
             + $"<ProjectReference Include=\"App/Packs/{name}/Kernel/{name}.Kernel.csproj\" /> to the root project. "
             + "See docs/pack-variants.md.");
 
@@ -73,7 +73,7 @@ sealed record AddKind(
         }
         if (BaseNames?.Contains(name) == true) {
             throw new UmpireException($"The {Shown} name {name} is the name of a base {Shown}. "
-                + $"The architecture {name}Architecture would inherit itself (CS0146). Use a different name.");
+                + $"The definition {name}Definition would inherit itself (CS0146). Use a different name.");
         }
         if (Directory.Exists(Path.Combine(block, Folder, name))) {
             throw new UmpireException($"The {Shown} {name} exists: {Folder}/{name}. Use a different name.");

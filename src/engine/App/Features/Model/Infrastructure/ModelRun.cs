@@ -12,11 +12,11 @@ public sealed class ModelRun {
     readonly CompileProject project;
     readonly Loaded? loaded;
     readonly IFactSource<ModelQuery, IModelFacts>? unloaded;
-    readonly SnapshotTarget? target;
+    readonly FactsTarget? target;
 
     ModelRun(
         CompileProject project, Loaded? loaded, IReadOnlyList<Finding> notices, IFactSource<ModelQuery, IModelFacts>? unloaded = null,
-        SnapshotTarget? target = null) {
+        FactsTarget? target = null) {
         this.project = project;
         this.loaded = loaded;
         this.unloaded = unloaded;
@@ -30,7 +30,7 @@ public sealed class ModelRun {
 
     public static ModelRun Start(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
         try {
-            var target = SnapshotTarget.Of(project);
+            var target = FactsTarget.Of(project);
             if (target is null && Skipped(project) is { } skipped) {
                 return new ModelRun(project, null, [skipped]);
             }
@@ -46,14 +46,14 @@ public sealed class ModelRun {
     }
 
     public IReadOnlyList<Finding> Check(TypeName name) {
-        if (loaded is not { } run || run.App.Find(name) is not { } type || type.Project != project.Name) {
+        if (loaded is not { } run || run.Architecture.Find(name) is not { } type || type.Project != project.Name) {
             return [];
         }
         var report = new Report();
-        LocationCheck.Run(run.App, [type], report);
-        ContentCheck.Run(run.App, [type], report);
-        ReferenceCheck.Run(run.App, [type], report);
-        return [.. report.Findings.Select(finding => finding with { Severity = SeverityOf(run.App, finding) })];
+        LocationCheck.Run(run.Architecture, [type], report);
+        ContentCheck.Run(run.Architecture, [type], report);
+        ReferenceCheck.Run(run.Architecture, [type], report);
+        return [.. report.Findings.Select(finding => finding with { Severity = SeverityOf(run.Architecture, finding) })];
     }
 
     public IReadOnlyList<Finding> End(bool hasErrors) {
@@ -62,53 +62,53 @@ public sealed class ModelRun {
                 ? [.. Notices, .. Save()]
                 : Notices;
         }
-        var app = run.App;
+        var app = run.Architecture;
         var referenced = project.References;
         var findings = new List<Finding>();
-        findings.AddRange(app.Problems.Where(p => p.IsLibrary || referenced.Contains(p.Project)).Select(p => Data(DataCodes.NoSnapshot, DataCheck.Text(p))));
-        findings.AddRange(app.Trust.OldLibraries.Select(library => Data(DataCodes.OldSnapshot, DataCheck.Text(library))));
-        findings.AddRange(app.Saved.Select(s => s.Snapshot.Project).Where(p => referenced.Contains(p) && !app.Trust.IsSure(p))
-            .Select(p => Data(DataCodes.OldSnapshot, DataCheck.OldText(p))));
+        findings.AddRange(app.Problems.Where(p => p.IsLibrary || referenced.Contains(p.Project)).Select(p => Data(DataCodes.NoFacts, DataCheck.Text(p))));
+        findings.AddRange(app.Trust.OldLibraries.Select(library => Data(DataCodes.OldFacts, DataCheck.Text(library))));
+        findings.AddRange(app.Saved.Select(s => s.ProjectFacts.Project).Where(p => referenced.Contains(p) && !app.Trust.IsSure(p))
+            .Select(p => Data(DataCodes.OldFacts, DataCheck.OldText(p))));
         findings.AddRange(app.BaseConflicts.Where(c => c.Type.Assembly == project.Name || referenced.Contains(c.Type.Assembly))
-            .Select(c => Data(DataCodes.OldSnapshot, DataCheck.Text(c))));
+            .Select(c => Data(DataCodes.OldFacts, DataCheck.Text(c))));
         if (DataCheck.BlockText(app) is { } text) {
-            findings.Add(Data(DataCodes.OldSnapshot, text));
+            findings.Add(Data(DataCodes.OldFacts, text));
         }
         if (!project.Model.Saves || hasErrors) {
             return findings;
         }
         if (run.NotCompiled is null) {
-            findings.Add(Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: a folder of the project cannot be read."));
+            findings.Add(Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: a folder of the project cannot be read."));
             return findings;
         }
         try {
             findings.AddRange(SaveTo(target!, Full(run.Facts, run.Block, run.NotCompiled)));
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
-            findings.Add(Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: {e.Message}"));
+            findings.Add(Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: {e.Message}"));
         }
         return findings;
     }
 
-    // T8: a compile in a block (a .umpireconfig) that saves no snapshot by design tells why, so the Unity log shows it.
+    // T8: a compile in a block (a .umpireconfig) that saves no facts file by design tells why, so the Unity log shows it.
     static Finding? Skipped(CompileProject project) =>
         project.Model.Saves && project.Model.Library is not { Length: > 0 } && project.ConfigPath is { Length: > 0 } config
         && Path.GetDirectoryName(Path.GetFullPath(config)) is { } folder
-        && SnapshotScope.SkipReason(project, folder) is { } reason
-            ? new Finding(DataCodes.NotInScope, Severity.Info, $"No snapshot of {project.Name} is saved: {reason}.")
+        && FactsScope.SkipReason(project, folder) is { } reason
+            ? new Finding(DataCodes.NotInScope, Severity.Info, $"No facts of {project.Name} are saved: {reason}.")
             : null;
 
-    static bool SavesOnly(ModelSettings model, SnapshotTarget? target) =>
+    static bool SavesOnly(ModelSettings model, FactsTarget? target) =>
         model.Saves && (target is not null || model.Library is { Length: > 0 });
 
     IReadOnlyList<Finding> Save() {
         var folder = FolderOf(project);
         if (folder is null) {
-            return [Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: the project has no source folder.")];
+            return [Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: the project has no source folder.")];
         }
         try {
             var facts = unloaded!.Read(new ModelQuery(project, folder));
-            if (NotCompiled(facts, folder, SnapshotScope.IgnoredFolders(target?.BlockFolder ?? folder)) is not { } notCompiled) {
-                return [Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: a folder of the project cannot be read.")];
+            if (NotCompiled(facts, folder, FactsScope.IgnoredFolders(target?.BlockFolder ?? folder)) is not { } notCompiled) {
+                return [Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: a folder of the project cannot be read.")];
             }
             var full = Full(facts, folder, notCompiled);
             if (project.Model.Library is { Length: > 0 } library) {
@@ -117,15 +117,15 @@ public sealed class ModelRun {
             return target is null ? [] : SaveTo(target, full);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
-            return [Data(DataCodes.NotSaved, $"The snapshot of {project.Name} is not saved: {e.Message}")];
+            return [Data(DataCodes.NotSaved, $"The facts of {project.Name} are not saved: {e.Message}")];
         }
     }
 
-    IReadOnlyList<Finding> SaveTo(SnapshotTarget place, Snapshot full) {
+    IReadOnlyList<Finding> SaveTo(FactsTarget place, ProjectFacts full) {
         if (place.OtherProjectFile() is { } other) {
             return [new Finding(DataCodes.SameAssembly, Severity.Error,
-                $"The snapshot of {project.Name} is not saved: the project {other} has the same assembly name, and its snapshot is "
-                + $"in {place.File}. Give {place.ProjectFile} another assembly name, or remove the snapshot of the old project.")];
+                $"The facts of {project.Name} are not saved: the project {other} has the same assembly name, and its facts file is "
+                + $"in {place.File}. Give {place.ProjectFile} another assembly name, or remove the facts file of the old project.")];
         }
         FactsFile.Save(place.File, full with { Block = place.Block, ProjectFile = place.ProjectFile });
         return [];
@@ -141,20 +141,20 @@ public sealed class ModelRun {
         : null;
 
     // The selection order (decision 5): (a) the Definition/ folder of the block, (b) the kernel chain of the app class matched to
-    // the kernel field of the architecture files (on the first build, before the files exist, the architecture of the same
+    // the kernel field of the definition files (on the first build, before the files exist, the architecture of the same
     // kernel in the referenced assemblies), (c) umpire.architecture.
-    static string? ArchitectureOf(SnapshotTarget place, IModelFacts facts) {
+    static string? DefinitionNameOf(FactsTarget place, IModelFacts facts) {
         var state = StateFiles.At(place.StateFolder, RootOf(place));
-        return place.ArchitectureOf(state.ByDefinitionFolder(place.BlockFolder), state.ByKernel(facts.Kernels) ?? facts.KernelArchitecture);
+        return place.DefinitionNameOf(state.ByDefinitionFolder(place.BlockFolder), state.ByKernel(facts.Kernels) ?? facts.KernelDefinition);
     }
 
-    static string RootOf(SnapshotTarget place) => RootConfig.Find(place.BlockFolder)?.Folder ?? place.BlockFolder;
+    static string RootOf(FactsTarget place) => RootConfig.Find(place.BlockFolder)?.Folder ?? place.BlockFolder;
 
-    // The type checks of the compile: the definition and the other snapshots come from State/. A project with a project file
+    // The type checks of the compile: the definition and the other facts files come from State/. A project with a project file
     // outside the block folder is not checked (no project file, for example Unity: checked): State/ does not tell which other project is in an inner block. The
     // compile reads no DLL, so it does not check a use of an external type with no source path (IgnoresUnknown). A block with
-    // no architecture file yet (the first build) is not checked: the compile only saves the snapshot.
-    static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, SnapshotTarget target, List<Finding> notices) {
+    // no definition file yet (the first build) is not checked: the compile only saves the facts.
+    static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, FactsTarget target, List<Finding> notices) {
         var block = target.BlockFolder;
         if (target.ProjectFile is { } file
             && !string.Equals(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), BlockPath.Full(block), StringComparison.OrdinalIgnoreCase)) {
@@ -162,11 +162,11 @@ public sealed class ModelRun {
         }
         var read = new Lazy<IModelFacts>(() => source.Read(new ModelQuery(project, block)));
         var state = StateFiles.At(target.StateFolder, RootOf(target), new CompileChains(() => read.Value));
-        if (state.Architectures.Count == 0) {
+        if (state.Definitions.Count == 0) {
             return null;
         }
         var facts = read.Value;
-        if (ArchitectureOf(target, facts) is not { } name || state.Architecture(name) is null) {
+        if (DefinitionNameOf(target, facts) is not { } name || state.Definition(name) is null) {
             return null;
         }
         var app = StateModel.Load(state, new StateInput(block) {
@@ -182,19 +182,19 @@ public sealed class ModelRun {
                 + $"({string.Join(", ", app.NoFacts.Select(t => t.FullName))}). The build job checks them."));
             return null;
         }
-        return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block, SnapshotScope.IgnoredFolders(block)) : []);
+        return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block, FactsScope.IgnoredFolders(block)) : []);
     }
     static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IReadOnlyList<string> ignored) {
         try {
-            var compiled = new HashSet<string>(facts.Current.Snapshot.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
-            return facts.Folder is not { } folder ? [] : [.. SourceFiles.In(folder).Where(f => !SnapshotScope.IsIgnored(ignored, f)).Select(f => BlockPath.Of(block, f))
+            var compiled = new HashSet<string>(facts.Current.ProjectFacts.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
+            return facts.Folder is not { } folder ? [] : [.. SourceFiles.In(folder).Where(f => !FactsScope.IsIgnored(ignored, f)).Select(f => BlockPath.Of(block, f))
                 .Where(f => !compiled.Contains(f)).OrderBy(f => f, StringComparer.Ordinal)];
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return null;
         }
     }
 
-    Snapshot Full(IModelFacts facts, string block, IReadOnlyList<string> notCompiled) {
+    ProjectFacts Full(IModelFacts facts, string block, IReadOnlyList<string> notCompiled) {
         var full = facts.Full();
         return full with {
             NotCompiled = notCompiled,
@@ -205,17 +205,17 @@ public sealed class ModelRun {
 
     static Finding Data(string code, string text) => new(code, Severity.Warning, text);
 
-    static Severity SeverityOf(AppModel app, Finding finding) =>
+    static Severity SeverityOf(Architecture app, Finding finding) =>
         finding is { Code: RuleCodes.Count, Severity: Severity.Error } && app.HasOthers
             ? Severity.Warning
             : finding.Severity;
 
-    sealed class Loaded(string block, IModelFacts facts, AppModel app, IReadOnlyList<string>? notCompiled) {
+    sealed class Loaded(string block, IModelFacts facts, Architecture app, IReadOnlyList<string>? notCompiled) {
         public string Block { get; } = block;
 
         public IModelFacts Facts { get; } = facts;
 
-        public AppModel App { get; } = app;
+        public Architecture Architecture { get; } = app;
 
         public IReadOnlyList<string>? NotCompiled { get; } = notCompiled;
     }

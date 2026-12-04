@@ -10,7 +10,7 @@ using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Handlers.Requests;
 using testing::Umpire.Architecture;
 
-public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaArchitecture> {
+public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> {
     const string Slice = "App/Features/Notebook/Slices/Archive";
 
     [Test]

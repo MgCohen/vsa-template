@@ -11,24 +11,24 @@ public sealed class SpikeDefinitionTests {
     static readonly string[] alphaFolders = ["Definition", "A1", "A2", "A2/Store", "Zulu/Z1", "Zulu/Z2", "Plugins/Echo/B1"];
     static readonly string[] zuluFolders = ["Zulu/Z1", "Zulu/Z2"];
     static readonly string[] pluginFolders = ["Plugins/Echo/B1", "Zulu/Z1", "Zulu/Z2"];
-    static readonly SpikeView<AlphaArchitecture> alpha = new();
-    static readonly SpikeView<BravoArchitecture> bravo = new();
-    static readonly SpikeView<CharlieArchitecture> charlie = new();
+    static readonly SpikeView<AlphaDefinition> alpha = new();
+    static readonly SpikeView<BravoDefinition> bravo = new();
+    static readonly SpikeView<CharlieDefinition> charlie = new();
 
     [Test]
     public void A_root_places_the_shared_Zulu_block_and_the_Bravo_plugin() {
         Assert.Multiple(() => {
             Assert.That(zuluFolders.Select(alpha.PartAt), Is.EqualTo(new[] { "Zulu.Z1", "Zulu.Z2" }));
-            Assert.That(alpha.PartAt("Plugins/Echo/B1"), Is.EqualTo("BravoArchitecture.B1"));
+            Assert.That(alpha.PartAt("Plugins/Echo/B1"), Is.EqualTo("BravoDefinition.B1"));
             Assert.That(zuluFolders.Select(bravo.PartAt), Is.EqualTo(new[] { "Zulu.Z1", "Zulu.Z2" }));
         });
     }
 
     [Test]
     public void Another_root_cannot_place_the_owned_concept_B1() {
-        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedArchitecture(new OwnedB1Architecture()))!;
+        var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedDefinition(new OwnedB1Definition()))!;
 
-        Assert.That(error.Message, Does.Contain("BravoArchitecture.B1 belongs to BravoArchitecture"));
+        Assert.That(error.Message, Does.Contain("BravoDefinition.B1 belongs to BravoDefinition"));
     }
 
     [TestCase("A2", "A1", Permission.Allow)]
@@ -102,12 +102,12 @@ public sealed class SpikeDefinitionTests {
 
     sealed record SpikeUse(string From, string To);
 
-    sealed class OwnedB1Architecture : Architecture {
-        protected override void Define(Part root, Part kernel) => root.Add<BravoArchitecture.B1>();
+    sealed class OwnedB1Definition : Definition {
+        protected override void Define(Part root, Part kernel) => root.Add<BravoDefinition.B1>();
     }
 
-    sealed class SpikeView<TArchitecture> : testing::Umpire.Architecture.ArchitectureTest<TArchitecture>
-        where TArchitecture : Architecture, new() {
+    sealed class SpikeView<TDefinition> : testing::Umpire.Architecture.ArchitectureTest<TDefinition>
+        where TDefinition : Definition, new() {
         public Permission Decide(string from, string to) => MayUse(At(from), At(to)).Permission;
 
         public string Decision(SpikeUse use) => $"{use.From} -> {use.To}: {Decide(use.From, use.To)}";

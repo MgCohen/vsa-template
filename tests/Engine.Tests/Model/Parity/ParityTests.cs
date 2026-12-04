@@ -56,7 +56,7 @@ public sealed class ParityTests {
     static void Same(DllRun engine, int findings, params string[] otherProjects) {
         using var dll = engine;
         using var run = new ModelRun(engine, otherProjects);
-        var facts = new FactParity(engine.Model, run.Model);
+        var facts = new FactParity(engine.Architecture, run.Architecture);
         var report = run.Check();
         var expected = engine.Findings().Select(f => $"{f.File} {f.Severity} {f.Code}: {f.Message}").Order().ToList();
         var actual = report.Findings.Select(f => $"{f.File} {f.Severity} {f.Code}: {f.Text}").Order().ToList();
@@ -74,10 +74,10 @@ public sealed class ParityTests {
     static Data.Finding Expected(Data.Finding finding, DllRun engine) =>
         finding.Code == Data.RuleCodes.Count && engine.App.Count > 1 ? finding with { Severity = Data.Severity.Warning } : finding;
 
-    static Architecture DefinitionOf(string app) => app switch {
-        "GoodApp" => new EngineCore.Tests.GoodArchitecture(),
-        "BadApp" => new EngineCore.Tests.BadArchitecture(),
-        _ => new VsaArchitecture(),
+    static Definition DefinitionOf(string app) => app switch {
+        "GoodApp" => new EngineCore.Tests.GoodDefinition(),
+        "BadApp" => new EngineCore.Tests.BadDefinition(),
+        _ => new VsaDefinition(),
     };
 
     static string Fixture(string fixture, string block) =>

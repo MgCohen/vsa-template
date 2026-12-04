@@ -14,7 +14,7 @@
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/engine/Versions/Umpire.Engine.Versions.csproj" />
   </ItemGroup>
   <!-- The engine of the package Umpire.Engine builds on the bundles (_UmpireUseBundle, Umpire.Engine.csproj): it loads the
-       definition of an app, so its Architecture type must come from the same Umpire.Definition.dll as the app. -->
+       definition of an app, so its Definition type must come from the same Umpire.Definition.dll as the app. -->
   <ItemGroup Condition="'$(_UmpireUseBundle)' != 'true'">
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/architecture/Umpire.Architecture.csproj" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />

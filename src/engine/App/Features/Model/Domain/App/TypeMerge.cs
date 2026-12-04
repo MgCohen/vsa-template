@@ -3,16 +3,16 @@ namespace Umpire.CheckModel;
 static class TypeMerge {
     const string DefinitionSource = "the definition data";
 
-    public static MergedFacts Of(IEnumerable<LoadedSnapshot> facts, DefinitionData? definition, Func<LoadedSnapshot, string>? sourceOf = null) {
+    public static MergedFacts Of(IEnumerable<LoadedFacts> facts, DefinitionData? definition, Func<LoadedFacts, string>? sourceOf = null) {
         var merged = new Dictionary<TypeName, MergedType>();
         var order = new List<TypeName>();
         var conflicts = new List<BaseConflict>();
         foreach (var loaded in facts) {
-            var source = sourceOf?.Invoke(loaded) ?? loaded.Snapshot.Project;
-            foreach (var type in loaded.Snapshot.Files.SelectMany(f => f.Types)) {
+            var source = sourceOf?.Invoke(loaded) ?? loaded.ProjectFacts.Project;
+            foreach (var type in loaded.ProjectFacts.Files.SelectMany(f => f.Types)) {
                 Add(merged, order, conflicts, Entry(type, MergedData.Files, source));
             }
-            foreach (var type in loaded.Snapshot.Externals ?? []) {
+            foreach (var type in loaded.ProjectFacts.Externals ?? []) {
                 Add(merged, order, conflicts, Entry(type, MergedData.Relations, source));
             }
         }

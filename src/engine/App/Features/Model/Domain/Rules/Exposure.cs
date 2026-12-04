@@ -5,9 +5,9 @@ sealed record Exposure(TypeName Target, Access Access, string Member) {
     const string Constructor = ".ctor";
     const string CompilerName = "<";
 
-    public static IEnumerable<Exposure> Of(AppModel app, AppType type) => All(app, type).Distinct();
+    public static IEnumerable<Exposure> Of(Architecture app, AppType type) => All(app, type).Distinct();
 
-    static IEnumerable<Exposure> All(AppModel app, AppType type) {
+    static IEnumerable<Exposure> All(Architecture app, AppType type) {
         var content = type.Content;
         var access = AccessOf(content.Access);
         var bases = new[] { content.Base }.Concat(content.AllInterfaces).OfType<TypeShape>();
@@ -33,7 +33,7 @@ sealed record Exposure(TypeName Target, Access Access, string Member) {
         : $"{(member.Kind == MemberKind.Constructor ? Constructor : member.Name)}("
             + $"{string.Join(",", member.Parameters.Select(p => p.Passing is null ? p.Type.Text : p.Type.Text + "&"))})";
 
-    static bool IsExternal(AppModel app, TypeName name) => app.TargetOf(name) is { Placement.IsExternal: true };
+    static bool IsExternal(Architecture app, TypeName name) => app.TargetOf(name) is { Placement.IsExternal: true };
 
     internal static Access AccessOf(MemberAccess access) =>
         access is MemberAccess.Public or MemberAccess.Protected or MemberAccess.ProtectedInternal ? Access.Public : Access.Internal;

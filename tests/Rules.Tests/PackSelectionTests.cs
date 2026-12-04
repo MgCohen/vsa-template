@@ -17,7 +17,7 @@ public sealed class PackSelectionTests {
                 Microsoft.Extensions.DependencyInjection.IServiceCollection services, Umpire.Kernels.AppTypes types) { }
         }
         """;
-    const string OtherArchitecture = "umpire.architecture = Other.OtherArchitecture, Other\n";
+    const string OtherDefinition = "umpire.architecture = Other.OtherDefinition, Other\n";
 
     [Test]
     public Task A_compilation_with_no_entry_that_references_the_pack_runs_its_rules() =>
@@ -41,17 +41,17 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task A_block_of_a_pack_architecture_runs_its_rules() => Analyzer.Verify(Request + """
-        public sealed class ToolsBlock : Umpire.Architecture.Block<Umpire.Vsa.Definition.VsaArchitecture>;
+        public sealed class ToolsBlock : Umpire.Architecture.Block<Umpire.Vsa.Definition.VsaDefinition>;
         """, Found());
 
     [Test]
     public Task A_definition_of_a_kernel_of_the_pack_runs_its_rules() => Analyzer.Verify(Request + """
-        public sealed class ShopArchitecture : Umpire.Vsa.Definition.VsaArchitecture;
+        public sealed class ShopDefinition : Umpire.Vsa.Definition.VsaDefinition;
         """, Found());
 
     [Test]
     public Task A_definition_of_another_kernel_runs_no_rule_of_this_pack() => Analyzer.Verify(QuietRequest + OtherKernel + """
-        public sealed class ShopArchitecture : Umpire.Kernels.Architecture<OtherKernel> {
+        public sealed class ShopDefinition : Umpire.Kernels.Definition<OtherKernel> {
             protected override void Define(Umpire.Architecture.Part root, Umpire.Architecture.Part kernel) { }
         }
         """);
@@ -67,22 +67,22 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task Assembly_metadata_that_names_the_pack_architecture_runs_its_rules() => Analyzer.Verify("""
-        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa")]
+        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa")]
         """ + Request, Found());
 
     [Test]
     public Task Assembly_metadata_that_names_another_architecture_runs_no_rule_of_this_pack() => Analyzer.Verify("""
-        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Other.OtherArchitecture, Other")]
+        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Other.OtherDefinition, Other")]
         """ + QuietRequest);
 
     [Test]
     public Task The_umpireconfig_key_names_the_architecture_of_a_block_with_no_code_entry() =>
-        Analyzer.Verify(QuietRequest, OtherArchitecture);
+        Analyzer.Verify(QuietRequest, OtherDefinition);
 
     [Test]
     public Task An_entry_in_code_wins_over_the_umpireconfig_key() => Analyzer.Verify(Request + """
         public sealed class ShopApp : Umpire.Kernels.App<Umpire.Vsa.Composition.VsaKernel>;
-        """, OtherArchitecture, Found());
+        """, OtherDefinition, Found());
 
     [Test]
     public Task A_nested_app_class_of_another_pack_runs_no_rule_of_this_pack() => Analyzer.Verify(QuietRequest + OtherKernel + """

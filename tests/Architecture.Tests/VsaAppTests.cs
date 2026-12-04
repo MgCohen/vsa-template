@@ -8,7 +8,7 @@ public sealed class VsaAppTests {
     const string Shop = "VsaApp/App/Features/Shop/";
 
     static readonly Lazy<CheckedApp> VsaMap =
-        new(() => FixtureApps.Load(new VsaArchitecture(), AppContext.BaseDirectory, FixtureApps.Block("VsaApp")));
+        new(() => FixtureApps.Load(new VsaDefinition(), AppContext.BaseDirectory, FixtureApps.Block("VsaApp")));
 
     static readonly string[] Known = [
         "VsaApp/App/Host/LeakyHost.cs(7): error UMP020101",
@@ -96,7 +96,7 @@ public sealed class VsaAppTests {
     [TestCase("TitleCheck", "Handlers.Requests")]
     [TestCase("ShortTitleCheck", "Handlers.Requests")]
     public void A_type_in_a_slice_binds_to_its_part(string type, string part) {
-        var placement = VsaMap.Value.Model.PlacementOf(VsaMap.Value.Named(type))!;
+        var placement = VsaMap.Value.Architecture.PlacementOf(VsaMap.Value.Named(type))!;
 
         Assert.That(placement.Part.Name, Is.EqualTo(part));
     }

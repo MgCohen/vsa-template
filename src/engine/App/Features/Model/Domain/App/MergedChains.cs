@@ -3,11 +3,11 @@ namespace Umpire.CheckModel;
 sealed class MergedChains : IConceptChains {
     readonly Dictionary<TypeName, MergedType> byType = [];
     readonly Dictionary<string, MergedType> byName = new(StringComparer.Ordinal);
-    readonly Func<string, Snapshot?> library;
+    readonly Func<string, ProjectFacts?> library;
     readonly IConceptChains? bridge;
-    readonly Dictionary<string, Snapshot?> libraries = new(StringComparer.Ordinal);
+    readonly Dictionary<string, ProjectFacts?> libraries = new(StringComparer.Ordinal);
 
-    public MergedChains(IReadOnlyList<MergedType> types, Func<string, Snapshot?> library, IConceptChains? bridge) {
+    public MergedChains(IReadOnlyList<MergedType> types, Func<string, ProjectFacts?> library, IConceptChains? bridge) {
         foreach (var type in types.Where(t => t.Data != MergedData.Name)) {
             byType[type.Name] = type;
             if (!byName.TryGetValue(type.Name.FullName, out var known) || type.Data > known.Data) {
@@ -58,6 +58,6 @@ sealed class MergedChains : IConceptChains {
         return chain;
     }
 
-    static IEnumerable<TypeFacts> TypesOf(Snapshot snapshot) =>
-        snapshot.Files.SelectMany(f => f.Types).Concat(snapshot.Externals ?? []);
+    static IEnumerable<TypeFacts> TypesOf(ProjectFacts facts) =>
+        facts.Files.SelectMany(f => f.Types).Concat(facts.Externals ?? []);
 }

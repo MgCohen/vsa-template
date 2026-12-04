@@ -157,9 +157,9 @@ public sealed class AppTests {
     [TestCase(typeof(VsaKernel), "Microsoft.Extensions.Hosting")]
     [TestCase(typeof(WebHost), "Mono.Cecil")]
     [TestCase(typeof(WebHost), "nunit.framework")]
-    [TestCase(typeof(VsaArchitecture), "Mono.Cecil")]
-    [TestCase(typeof(VsaArchitecture), "nunit.framework")]
-    [TestCase(typeof(VsaArchitecture), "Microsoft.Extensions.Hosting")]
+    [TestCase(typeof(VsaDefinition), "Mono.Cecil")]
+    [TestCase(typeof(VsaDefinition), "nunit.framework")]
+    [TestCase(typeof(VsaDefinition), "Microsoft.Extensions.Hosting")]
     public void The_runtime_of_an_app_does_not_reference_the_test_tools_or_the_generic_host(Type runtime, string tool) {
         Assert.That(RuntimeReferences(runtime.Assembly), Has.None.StartsWith(tool));
     }
@@ -177,7 +177,7 @@ public sealed class AppTests {
 
     [Test]
     public void The_definition_api_does_not_reference_the_kernel() {
-        var references = typeof(Architecture).Assembly.GetReferencedAssemblies().Select(reference => reference.Name);
+        var references = typeof(Definition).Assembly.GetReferencedAssemblies().Select(reference => reference.Name);
 
         Assert.That(references, Does.Not.Contain("Umpire.Kernels"));
     }

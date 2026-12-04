@@ -36,14 +36,14 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         using Umpire.Vsa.Definition;
 
-        public sealed class ShopArchitecture : VsaArchitecture;
+        public sealed class ShopDefinition : VsaDefinition;
         """;
 
     [Test]
     public void A_changed_definition_runs_the_check_again_and_gives_its_finding() {
         Build().EnsureSuccess();
 
-        Write("Definition/ShopArchitecture.cs", Failing);
+        Write("Definition/ShopDefinition.cs", Failing);
 
         Assert.That(Build().Output, Does.Contain("warning UMP020301"));
     }
@@ -146,7 +146,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     public void The_definition_below_a_nested_test_project_is_a_definition_of_the_outer_project() {
         Write("App/Packs/X/X.Tests.csproj", Library);
         Write("App/Packs/X/Definition/X.Definition.csproj", WithDefinitionPackage);
-        Write("App/Packs/X/Definition/XArchitecture.cs", Passing.Replace("Shop", "X"));
+        Write("App/Packs/X/Definition/XDefinition.cs", Passing.Replace("Shop", "X"));
 
         Workspace.Dotnet("build", "Shop.csproj", "-nodeReuse:false", "-p:UmpireCheck=false").EnsureSuccess();
 
@@ -156,8 +156,8 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     [Test]
     public void A_definition_derives_from_a_definition_that_the_app_does_not_reference() {
         Write("company/Company.csproj", WithDefinitionPackage);
-        Write("company/CompanyArchitecture.cs", Failing.Replace("Shop.Definition", "Company")
-            .Replace("sealed class ShopArchitecture", "class CompanyArchitecture"));
+        Write("company/CompanyDefinition.cs", Failing.Replace("Shop.Definition", "Company")
+            .Replace("sealed class ShopDefinition", "class CompanyDefinition"));
         Write("Definition/Shop.Definition.csproj", """
             <Project Sdk="Microsoft.NET.Sdk">
               <ItemGroup>
@@ -166,12 +166,12 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
               </ItemGroup>
             </Project>
             """);
-        Write("Definition/ShopArchitecture.cs", """
+        Write("Definition/ShopDefinition.cs", """
             namespace Shop.Definition;
 
             using Company;
 
-            public sealed class ShopArchitecture : CompanyArchitecture;
+            public sealed class ShopDefinition : CompanyDefinition;
             """);
 
         var build = Build();
@@ -213,9 +213,9 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Definitions("Tools.Definition.dll").Where(file => file.Contains("Shop")), Is.Not.Empty);
     }
 
-    [TestCase("App/ShopArchitecture.cs", "warning UMP030511")]
-    [TestCase("App/Packs/X/Definition/ShopArchitecture.cs", "warning UMP030511")]
-    [TestCase("Definition/ShopArchitecture.cs", "warning UMP030308")]
+    [TestCase("App/ShopDefinition.cs", "warning UMP030511")]
+    [TestCase("App/Packs/X/Definition/ShopDefinition.cs", "warning UMP030511")]
+    [TestCase("Definition/ShopDefinition.cs", "warning UMP030308")]
     public void A_definition_with_no_definition_project_gives_a_finding(string file, string finding) {
         DeleteDefinition();
         Write("Shop.csproj", RootWithDefinitionPackage);
@@ -228,7 +228,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     public void A_definition_in_a_lower_case_folder_is_not_ignored() {
         DeleteDefinition();
         Write("definition/Shop.Definition.csproj", WithDefinitionPackage);
-        Write("definition/ShopArchitecture.cs", Failing);
+        Write("definition/ShopDefinition.cs", Failing);
 
         Assert.That(Build().Output, Does.Contain("warning UMP020301"));
     }
@@ -236,7 +236,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     [Test]
     public void A_definition_of_a_pack_that_the_build_loads_gives_no_UMP030513() {
         Write("App/Packs/X/Definition/X.Definition.csproj", WithDefinitionPackage);
-        Write("App/Packs/X/Definition/XArchitecture.cs", Passing.Replace("Shop", "X"));
+        Write("App/Packs/X/Definition/XDefinition.cs", Passing.Replace("Shop", "X"));
 
         Assert.That(Build().Output, Does.Not.Contain("UMP030513"));
     }
@@ -255,6 +255,6 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     void WriteTools() {
         Write("Tools/Tools.csproj", Library);
         Write("Tools/Definition/Tools.Definition.csproj", WithDefinitionPackage);
-        Write("Tools/Definition/ToolsArchitecture.cs", Passing.Replace("Shop", "Tools"));
+        Write("Tools/Definition/ToolsDefinition.cs", Passing.Replace("Shop", "Tools"));
     }
 }

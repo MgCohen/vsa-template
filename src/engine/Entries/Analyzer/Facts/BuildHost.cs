@@ -4,7 +4,7 @@ using System.Reflection;
 using Microsoft.CodeAnalysis.Diagnostics;
 
 static class BuildHost {
-    public const string SaveProperty = "build_property.UmpireSaveSnapshot";
+    public const string SaveProperty = "build_property.UmpireSaveFacts";
     const string DesignTimeProperty = "build_property.DesignTimeBuild";
     const string On = "true";
 

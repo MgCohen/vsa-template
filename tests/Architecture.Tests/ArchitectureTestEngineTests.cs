@@ -7,18 +7,18 @@ using Umpire.CheckModel;
 using Umpire.Vsa.Definition;
 using testing::Umpire.Architecture;
 
-public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaArchitecture> {
+public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition> {
     static readonly string Block = FixtureApps.Block("VsaApp");
 
     static readonly Lazy<CheckedApp> Check =
-        new(() => FixtureApps.Load(new VsaArchitecture(), AppContext.BaseDirectory, Block));
+        new(() => FixtureApps.Load(new VsaDefinition(), AppContext.BaseDirectory, Block));
 
     static readonly Assembly App = Assembly.Load("VsaApp");
 
     [Test]
     public void The_base_binds_each_type_of_the_VSA_fixture_to_the_part_of_the_engine() {
         var placed = Check.Value.Types.Where(t => t.Project == "VsaApp" && !t.IsUnmapped)
-            .Select(t => new Placed(t, Check.Value.Model.PlacementOf(t)!)).ToList();
+            .Select(t => new Placed(t, Check.Value.Architecture.PlacementOf(t)!)).ToList();
 
         var differences = placed
             .Select(p => new Difference(p.Type.Name.FullName, p.Placement.Part.Name, BasePart(p.Type)))

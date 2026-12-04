@@ -1,11 +1,11 @@
 namespace Umpire.Config;
 
 public sealed class StateLayout {
-    public const string ArchitecturesFolder = "Architectures";
-    public const string SnapshotsFolder = "Snapshots";
+    public const string DefinitionsFolder = "Definitions";
+    public const string FactsFolder = "Facts";
     public const string StampsFolder = "Stamps";
-    public const string ArchitectureExtension = ".architecture.json";
-    public const string SnapshotExtension = ".snapshot.json";
+    public const string DefinitionExtension = ".definition.json";
+    public const string FactsExtension = ".facts.json";
     const char FrameworkSeparator = ';';
 
     public StateLayout(string folder) {
@@ -14,24 +14,24 @@ public sealed class StateLayout {
 
     public string Folder { get; }
 
-    public string Architectures => Path.Combine(Folder, ArchitecturesFolder);
+    public string Definitions => Path.Combine(Folder, DefinitionsFolder);
 
-    public string Snapshots => Path.Combine(Folder, SnapshotsFolder);
+    public string Facts => Path.Combine(Folder, FactsFolder);
 
     public string Stamps => Path.Combine(Folder, StampsFolder);
 
-    public static string ArchitectureFileName(string fullTypeName) => fullTypeName + ArchitectureExtension;
+    public static string DefinitionFileName(string fullTypeName) => fullTypeName + DefinitionExtension;
 
-    public static string SnapshotFileName(string assembly, string? targetFrameworks, string? targetFramework) =>
+    public static string FactsFileName(string assembly, string? targetFrameworks, string? targetFramework) =>
         FrameworkCount(targetFrameworks) > 1 && targetFramework is { Length: > 0 } framework
-            ? assembly + "." + framework.Trim() + SnapshotExtension
-            : assembly + SnapshotExtension;
+            ? assembly + "." + framework.Trim() + FactsExtension
+            : assembly + FactsExtension;
 
-    public string ArchitectureFile(string fullTypeName) =>
-        Path.Combine(Architectures, ArchitectureFileName(fullTypeName));
+    public string DefinitionFile(string fullTypeName) =>
+        Path.Combine(Definitions, DefinitionFileName(fullTypeName));
 
-    public string SnapshotFile(string assembly, string? targetFrameworks, string? targetFramework) =>
-        Path.Combine(Snapshots, SnapshotFileName(assembly, targetFrameworks, targetFramework));
+    public string FactsFile(string assembly, string? targetFrameworks, string? targetFramework) =>
+        Path.Combine(Facts, FactsFileName(assembly, targetFrameworks, targetFramework));
 
     static int FrameworkCount(string? targetFrameworks) => targetFrameworks is null
         ? 0

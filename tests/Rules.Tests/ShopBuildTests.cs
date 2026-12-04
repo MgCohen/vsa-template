@@ -10,7 +10,7 @@ public abstract class ShopBuildTests {
         using Umpire.Architecture.Blocks;
         using Umpire.Vsa.Definition;
 
-        public sealed class ShopArchitecture : VsaArchitecture {
+        public sealed class ShopDefinition : VsaDefinition {
             protected override void Rules(RuleBook rules) => rules.For<App>(Depth.Self).HasTypes<object>().AtLeast(9);
         }
         """;

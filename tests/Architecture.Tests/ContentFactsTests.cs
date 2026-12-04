@@ -5,7 +5,7 @@ extern alias testing;
 using Umpire.Architecture;
 using testing::Umpire.Architecture;
 
-public sealed class ContentFactsTests : ArchitectureTest<ContentFactsTests.FactsArchitecture> {
+public sealed class ContentFactsTests : ArchitectureTest<ContentFactsTests.FactsDefinition> {
     [Test]
     public void A_member_that_the_compiler_makes_is_not_a_use() {
         Assert.That(Problems(At<SampleNote>("Boxes/a")), Is.Empty);
@@ -81,7 +81,7 @@ public sealed class ContentFactsTests : ArchitectureTest<ContentFactsTests.Facts
 
     public sealed class SampleSealed;
 
-    public sealed class FactsArchitecture : Architecture {
+    public sealed class FactsDefinition : Definition {
         protected override void Define(Part block, Part kernel) {
             var box = block.AddGroup<Box>();
             box.Add<Item>().And<Tag>().InParentFolder();

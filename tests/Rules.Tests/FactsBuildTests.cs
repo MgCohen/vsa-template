@@ -61,5 +61,5 @@ public sealed class FactsBuildTests : ShopBuildTests {
         Build().EnsureSuccess();
     }
 
-    string Facts(string project) => Path.Combine(Workspace.Src, "State", "Snapshots", project + ".snapshot.json");
+    string Facts(string project) => Path.Combine(Workspace.Src, "State", "Facts", project + ".facts.json");
 }

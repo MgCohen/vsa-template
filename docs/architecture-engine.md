@@ -1,13 +1,13 @@
 # Architecture engine
 
-The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedArchitecture(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries (`src/framework/Kernel/Definition/Queries/`, in `Umpire.Definition`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedArchitecture.DecisionFor`). The counts, the matches and the block places are model rules only (`CountCheck`, `MatchCheck` and `BlockPlaceCheck` in `src/engine/App/Features/Model/Domain/Rules/`). The engine app (`src/engine/`) writes the definition as data, reads the snapshots of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
+The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedDefinition(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries (`src/framework/Kernel/Definition/Queries/`, in `Umpire.Definition`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedDefinition.DecisionFor`). The counts, the matches and the block places are model rules only (`CountCheck`, `MatchCheck` and `BlockPlaceCheck` in `src/engine/App/Features/Model/Domain/Rules/`). The engine app (`src/engine/`) writes the definition as data, reads the facts files of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
 
 ```mermaid
 flowchart LR
-    C["compile: analyzer entry"] -->|writes| S["State/Snapshots/"]
+    C["compile: analyzer entry"] -->|writes| S["State/Facts/"]
     D[Definition: Umpire.Architecture] --> E["ExportModel"]
-    E -->|writes| J["State/Architectures/"]
-    S --> M["CheckModel: app model"]
+    E -->|writes| J["State/Definitions/"]
+    S --> M["CheckModel: architecture"]
     J --> M
     M --> F["Finding (code, severity, message, file, line)"]
 ```
@@ -17,9 +17,9 @@ flowchart LR
 | Project | Path | Contains |
 |---|---|---|
 | `Umpire.Architecture` | `src/architecture/` | The definition API and the plain data of its compiled form. No DLL reader |
-| `Umpire.Vsa` | `src/packs/Vsa/Definition/` | `VsaArchitecture` and the VSA layers (`Concepts/`). No DLL reader |
+| `Umpire.Vsa` | `src/packs/Vsa/Definition/` | `VsaDefinition` and the VSA layers (`Concepts/`). No DLL reader |
 | `Umpire.Engine.Versions` | `src/engine/Versions/` | The version check (`UMP030401`). The engine app and the `umpire` tool bundle it |
-| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL and PDB files, each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, `DllSource` (`DllReader`) for the type facts of an `External` DLL, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the snapshots of the compile. Its root project `src/engine/Engine.csproj` is not a package |
+| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL and PDB files, each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, `DllSource` (`DllReader`) for the type facts of an `External` DLL, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the facts files of the compile. Its root project `src/engine/Engine.csproj` is not a package |
 | Console entry | `src/engine/Entries/Console/` | `net8.0` executable `umpire-engine`: `EngineConsoleHost`, `ConsoleReport`, `HookMismatch` and `DefinitionSource` (`AppLoader`, an `AssemblyLoadContext`). The package `Umpire.Engine` holds it in `tools/net8.0/` |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | `netstandard2.0` Roslyn analyzer `Umpire.Engine.Analyzer`: `EngineAnalyzer`, `CompileHost` (an `AppHost` with a scope for each send), the fact readers of the compile job in `Facts/`. The package `Umpire.Engine` holds it in `analyzers/dotnet/cs/` |
 
@@ -33,7 +33,7 @@ The model has three levels:
 |---|---|---|
 | `Concept` | `Folder` (for a group concept: the folder of its instances), `OwnedBy`, `Configure(PartOptions defaults)`, `OfTypes`, `NameStartsWith`, `NameEndsWith` | A name for a part, with data only. No body |
 | `Block : Concept` | Adds `Define(Part part)` and `Rules(RuleBook rules)` | A concept with a body: its child parts and its rules |
-| `Architecture` | `Configure(ArchitectureConfig config)`, `Define(Part root, Part kernel)`, `Rules` | The root of one check. It is not a concept |
+| `Definition` | `Configure(DefinitionConfig config)`, `Define(Part root, Part kernel)`, `Rules` | The root of one check. It is not a concept |
 
 The block kinds of `blocks.md` are records. `Umpire.Architecture.Blocks` has `Block`, `App`, `Definition`, `Kernel` and `Component`. `Umpire.Kernels.Blocks` has `Core`, `Module` and `Pack`. `Feature` and `Plugin` derive from `Module`, and `Slice` is a block. Each VSA layer inherits `Layer : Concept`.
 
@@ -51,8 +51,8 @@ public record Requests : Layer {
     public override IReadOnlyList<Type> OfTypes => [typeof(IRequest), typeof(IResponse)];
 }
 
-public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> where TKernel : VsaKernel {
-    protected override void Configure(ArchitectureConfig config) {
+public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where TKernel : VsaKernel {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.Boundary = Boundary.Closed;
         config.Roots.Add<App>("App");
         config.Roots.Add<Views>();
@@ -74,7 +74,7 @@ public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> whe
 - A class at the top of a block folder binds to the block part, for example the module class in `App/Features/<Feature>/`. `rules.For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)` counts it: `HasTypes<T>()` counts the types that inherit the runtime type `T`.
 - A rule covers each matching part in all blocks. If a rule is for one place only, add `Under<T>()`. If two places need different rules, use two concepts.
 - The engine calls `Configure`, `Define` and `Rules` of each class in the inheritance chain, from the base down. A level does not call its base level (`UMP010107`).
-- For a pair of parts, the last matching use rule wins. The levels add their rules in stack order, so the level on top wins, both to loosen and to tighten a rule of its base. One method selects that rule: `ResolvedArchitecture.ActingRule(from, fromValues, to, toValues)`, and `DecisionFor` calls it.
+- For a pair of parts, the last matching use rule wins. The levels add their rules in stack order, so the level on top wins, both to loosen and to tighten a rule of its base. One method selects that rule: `ResolvedDefinition.ActingRule(from, fromValues, to, toValues)`, and `DecisionFor` calls it.
 
 | Call | Effect |
 |---|---|
@@ -95,7 +95,7 @@ public class VsaArchitecture<TKernel> : Umpire.Kernels.Architecture<TKernel> whe
 
 ### Roots and configuration
 
-`Architecture.Configure(ArchitectureConfig config)` sets the values of the whole definition:
+`Definition.Configure(DefinitionConfig config)` sets the values of the whole definition:
 
 | Member | Holds |
 |---|---|
@@ -107,9 +107,9 @@ The roots of each level:
 
 | Level | Roots |
 |---|---|
-| `Architecture` | `App` (folder `""`), `Definition` (folder `Definition`) |
-| `Architecture<TKernel>` (`src/framework/Kernel/Definition/`) | `Core` (folder `src/framework/Kernel`, record in `Umpire.Kernels.Blocks`) |
-| `VsaArchitecture<TKernel>` | `App` with the folder `App`, and `Views` |
+| `Definition` | `App` (folder `""`), `Definition` (folder `Definition`) |
+| `Definition<TKernel>` (`src/framework/Kernel/Definition/`) | `Core` (folder `src/framework/Kernel`, record in `Umpire.Kernels.Blocks`) |
+| `VsaDefinition<TKernel>` | `App` with the folder `App`, and `Views` |
 
 A second `Roots.Add<T>()` of one record keeps one root. `Roots.Add<T>(folder)` on a later level sets its folder. `Define(Part root, Part kernel)` gets two parts. `root` is the `App` root. `kernel` is the kernel root: a part of the concept `Kernel` with the folder `Kernel`. If `Define` adds no part to `kernel`, the kernel root is not in the definition.
 
@@ -142,7 +142,7 @@ public record Slice : Layer {
 
 The rule in this example compiles as `For<Validators>().Under<Slice>().Uses<Contracts.Requests>().InSame<Slice>()`. A concept rule gives the same decisions as the same rule in the architecture, so `VsaDecisions.txt` does not show where a rule is.
 
-A concept sets its values in `Configure(PartOptions defaults)`. `Part.Options` holds the values of the concept, with the values of the call site on top. `ResolvedArchitecture.OptionsOf(part)` gives the full values of a part. When no rule applies to a use, the decision takes `DefaultPermission` of the target part.
+A concept sets its values in `Configure(PartOptions defaults)`. `Part.Options` holds the values of the concept, with the values of the call site on top. `ResolvedDefinition.OptionsOf(part)` gives the full values of a part. When no rule applies to a use, the decision takes `DefaultPermission` of the target part.
 
 A rule condition is a `Condition`: the groups that must have the same instance (`Same`) and the groups that must have another instance (`Other`). Its text is for example `same Feature, other Slice`, or `always`.
 
@@ -151,21 +151,21 @@ A rule condition is a `Condition`: the groups that must have the same instance (
 The body of each block is in its record: `Feature`, `Plugin`, `Slice` and the kernel records. A derived block record gets the body of its base and adds its own. To add a part to each placed block of a kind, a derived architecture uses an overlay:
 
 ```csharp
-public sealed class UnityTestArchitecture : VsaArchitecture {
+public sealed class UnityTestDefinition : VsaDefinition {
     protected override void Define(Part root, Part kernel) {
         root.For<Feature>().Add<PlayTests>();
     }
 }
 ```
 
-The kernel is three blocks: the root `Core`, `MessagesComponent` and the kernel root. `Architecture<TKernel>` adds `Core`, and `VsaArchitecture` places `MessagesComponent` and writes the layers into `kernel`. `MessagesComponent` holds only the message contracts. The message bus is the part `KernelParts.Messages` of `Core` (`src/framework/Kernel/Messages/`). Two checks use the kernel:
+The kernel is three blocks: the root `Core`, `MessagesComponent` and the kernel root. `Definition<TKernel>` adds `Core`, and `VsaDefinition` places `MessagesComponent` and writes the layers into `kernel`. `MessagesComponent` holds only the message contracts. The message bus is the part `KernelParts.Messages` of `Core` (`src/framework/Kernel/Messages/`). Two checks use the kernel:
 
 | Check | Kernel form | Binding | Rules |
 |---|---|---|---|
 | An app | A DLL: the project DLLs, or `Umpire.dll` and `Umpire.Vsa.dll` in a package | By the source path of each type in its library facts | The rules of the app toward the kernel |
 | The pack | Source: the folder `Kernel/` of the pack | By folder | The rules of the architecture under `Kernel` |
 
-For the pack check, the engine reads the definition in `Definition/` of the pack (`BlockEntry.Packed`) and creates `new PackArchitecture(architecture)`. `PackArchitecture` gets the kernel body of the packed architecture into its own `kernel` part. The type requirements of the layer concepts (`OfTypes`) do not apply inside the kernel of a pack, because the kernel holds the bases themselves. `rules.For<Kernel>().Uses<Kernel>()` allows each use between two kernel layers: the check covers the shape of the kernel.
+For the pack check, the engine reads the definition in `Definition/` of the pack (`BlockEntry.Packed`) and creates `new PackDefinition(architecture)`. `PackDefinition` gets the kernel body of the packed architecture into its own `kernel` part. The type requirements of the layer concepts (`OfTypes`) do not apply inside the kernel of a pack, because the kernel holds the bases themselves. `rules.For<Kernel>().Uses<Kernel>()` allows each use between two kernel layers: the check covers the shape of the kernel.
 
 ### Extend a base architecture
 
@@ -184,7 +184,7 @@ public sealed record PlayTestFeature : Block {
     protected override void Define(Part part) => part.Add<PlayTests>();
 }
 
-public sealed class UnityArchitecture : VsaArchitecture {
+public sealed class UnityDefinition : VsaDefinition {
     protected override void Define(Part root, Part kernel) {
         root.For<Feature>().ExtendedBy<PlayTestFeature>();
     }
@@ -241,18 +241,18 @@ Thus no one placement is correct for each file. `RuleBook.For<T>() where T : Con
 
 ## Ownership
 
-A concept that is nested in an `Architecture` class belongs to it, at any depth. Only the owner, or an architecture that derives from the owner, can place it.
+A concept that is nested in a `Definition` class belongs to it, at any depth. Only the owner, or a definition that derives from the owner, can place it.
 
 | Form | Owner |
 |---|---|
-| `class BravoArchitecture { record B1 : Layer; }` | `BravoArchitecture` (the nesting) |
-| `record B2 : Layer, IOwnedBy<BravoArchitecture>;` | `BravoArchitecture` |
-| `record B3 : Concept<BravoArchitecture>;` | `BravoArchitecture` |
-| `OwnedBy => [typeof(BravoArchitecture)]` | `BravoArchitecture` |
+| `class BravoDefinition { record B1 : Layer; }` | `BravoDefinition` (the nesting) |
+| `record B2 : Layer, IOwnedBy<BravoDefinition>;` | `BravoDefinition` |
+| `record B3 : Concept<BravoDefinition>;` | `BravoDefinition` |
+| `OwnedBy => [typeof(BravoDefinition)]` | `BravoDefinition` |
 | `OwnedBy => []` | None, also when nested |
 | A top-level record with no owner | None: shared vocabulary |
 
-The check reads `OwnedBy` first, then the `IOwnedBy<T>` interfaces, then the nesting. An owner that is not an `Architecture` is an error. The body of a block adds parts as its home: the nesting architecture and the declared owners of the record. Thus a block with `OwnedBy => []` can still add the concepts of its home in another architecture.
+The check reads `OwnedBy` first, then the `IOwnedBy<T>` interfaces, then the nesting. An owner that is not a `Definition` is an error. The body of a block adds parts as its home: the nesting definition and the declared owners of the record. Thus a block with `OwnedBy => []` can still add the concepts of its home in another definition.
 
 ## Boundary
 
@@ -275,7 +275,7 @@ rules.For<Feature>().Uses<Domain.Shared>().InOther<Feature>();
 
 An `External` part is an opaque DLL with no body, for example `Microsoft.Extensions`. It binds the types of a DLL by its name, not by its folder. A type also matches by its namespace. The longest matching name wins. A rule that names an `External` gives it its part: `rules.For<Infrastructure>().Uses<ConfigLibraries>()`. The types of an external DLL are rule targets only: a rule can allow or deny them, and an `External` is never the subject of a rule.
 
-The Umpire DLLs are DLLs with structure. A type in a kernel body (the root `Core`, `MessagesComponent` and the kernel root `Kernel`) binds to that body by its PDB path (see "Binding"). Each other Umpire type, for example a marker, `UmpireConfig` or `VsaArchitecture`, binds to the External `UmpireLibraries` (`Assembly => "Umpire"`, in `VsaArchitecture`). This applies only to a type with its source outside the block folder: a package DLL, or a library file in `tools/net8.0/libraries/`. A type with its source in the block binds by its folder, also if its assembly name starts with `Umpire`. The module classes, `Host`, the `App` root and the `Definition` root can use `UmpireLibraries`, so the app class can name the pack. Other parts cannot.
+The Umpire DLLs are DLLs with structure. A type in a kernel body (the root `Core`, `MessagesComponent` and the kernel root `Kernel`) binds to that body by its PDB path (see "Binding"). Each other Umpire type, for example a marker, `UmpireConfig` or `VsaDefinition`, binds to the External `UmpireLibraries` (`Assembly => "Umpire"`, in `VsaDefinition`). This applies only to a type with its source outside the block folder: a package DLL, or a library file in `tools/net8.0/libraries/`. A type with its source in the block binds by its folder, also if its assembly name starts with `Umpire`. The module classes, `Host`, the `App` root and the `Definition` root can use `UmpireLibraries`, so the app class can name the pack. Other parts cannot.
 
 The engine binds a DLL type by its PDB path only if an `External` names its assembly. Thus a placed block in a DLL whose name does not start with `Umpire` needs a rule that names an `External` for its assembly. Without it, the types of that DLL have no part, and their uses are allowed. This gate stops a false part for a library with the same folder names, for example `../Shared/Messages/Contracts/`.
 
@@ -373,7 +373,7 @@ part.OfType(typeof(RequestHandler<,>), required: true);
 | 3 | `Configure` of the architecture | `config.Defaults.Required = true` |
 | 4 | `PartOptions.BuiltIn` | `false`: the part is permitted, not required |
 
-`VsaArchitecture` sets no `Required`. Its counts are lines in `Rules` (see "Counts and matches" in `architecture-rules.md`).
+`VsaDefinition` sets no `Required`. Its counts are lines in `Rules` (see "Counts and matches" in `architecture-rules.md`).
 
 ## Content of a part
 
@@ -462,7 +462,7 @@ rules.Type<HttpClient>().OnlyIn<Infrastructure>();       // only Infrastructure 
 | In a DLL that no `External` part names | No part. Its uses are allowed. The engine does not read its PDB path |
 | Source file at the top of a block folder | The block part, for example the module class → `Feature` |
 | Source file in a part folder | The deepest part that matches the folder. A group instance matches each name |
-| Source file in the block folder (and in a folder alias, if the definition has aliases), in a DLL that an `External` part names | Its part by its folder, as each other source file in the block. The name of the assembly does not select an `External` for a type with its source in the block. A target type with no facts (for example, the snapshot of its project is missing) still binds by the name of its assembly, and its findings are warnings (see "Trust" in `docs/check-model.md`) Thus an assembly of the block with a name `Umpire.*`, for example the engine core `Umpire.Engine` or the tool `Umpire.Cli`, is checked |
+| Source file in the block folder (and in a folder alias, if the definition has aliases), in a DLL that an `External` part names | Its part by its folder, as each other source file in the block. The name of the assembly does not select an `External` for a type with its source in the block. A target type with no facts (for example, the facts file of its project is missing) still binds by the name of its assembly, and its findings are warnings (see "Trust" in `docs/check-model.md`) Thus an assembly of the block with a name `Umpire.*`, for example the engine core `Umpire.Engine` or the tool `Umpire.Cli`, is checked |
 | Source file only in `obj/` or `bin/`, or in a folder whose name starts with `.` or ends with `~` (for example `Polyfills~/`) | Not checked |
 | Helper type in a `InParentFolder` folder | The part of the first type that uses it ("follows user") |
 | Helper type with no user in a `InParentFolder` folder | The part of its nearest base type in the same folder ("follows base"). For example, a rule class that the engine finds by reflection follows its base class |
@@ -470,7 +470,7 @@ rules.Type<HttpClient>().OnlyIn<Infrastructure>();       // only Infrastructure 
 | Source file out of the block folder | Not checked |
 | Source file in no folder alias (if the definition has aliases) | Not checked. If an `External` part names its assembly, the `External` part, as for a source file out of the block folder |
 
-The check model reads the source file and the place of each type from the snapshot of its project. For a type of another assembly, `StateModel` takes the first source in this order:
+The check model reads the source file and the place of each type from the facts file of its project. For a type of another assembly, `StateModel` takes the first source in this order:
 
 | Order | Source | Facts |
 |---|---|---|
@@ -480,7 +480,7 @@ The check model reads the source file and the place of each type from the snapsh
 
 A type with no source path is not placed in a part.
 
-The Blocks operation reads the PDB of each DLL to find the check entries and the DLLs of a block (`BinReader`). An app DLL with no snapshot is not checked (see "DLL facts").
+The Blocks operation reads the PDB of each DLL to find the check entries and the DLLs of a block (`BinReader`). An app DLL with no facts file is not checked (see "DLL facts").
 
 ### DLL facts
 
@@ -490,7 +490,7 @@ ExportModel reads the type facts of each DLL that an `External` part names, with
 flowchart LR
     D["DLL and PDB"] --> R["DllReader: MetadataLoadContext, IL, sequence points"]
     R --> F["DllFacts (Facts plugin)"]
-    F --> S["DllSnapshots: library in memory"]
+    F --> S["DllProjectFacts: library in memory"]
     S --> M["CheckModel"]
 ```
 
@@ -498,7 +498,7 @@ flowchart LR
 |---|---|---|
 | DLL of an `External` | In the bin, not a project of the block | Library facts in memory, for this job only |
 | DLL of an `External`, not readable | The DLL or its PDB does not read | `UMP030802`, a warning. Uses of its types are not checked |
-| App DLL with no snapshot | For example a DLL of a reference folder | None. The check does not check its types |
+| App DLL with no facts file | For example a DLL of a reference folder | None. The check does not check its types |
 
 | Fact | Source |
 |---|---|
@@ -523,7 +523,7 @@ A folder alias (`FolderAlias(Folder, As)`) reads the source files of one folder 
 | Source | Gives the aliases |
 |---|---|
 | `umpire.check.folder_aliases` in the `.umpireconfig` of the block folder | Each key is a folder of the block, and each item of its list is the folder that it binds as (`""` is the block root). ExportModel reads the table for each block (`FolderAliasConfig`) |
-| `config.FolderAliases` in `Architecture.Configure` | A definition adds aliases in code. The engine uses the aliases of the code and of the config file together |
+| `config.FolderAliases` in `Definition.Configure` | A definition adds aliases in code. The engine uses the aliases of the code and of the config file together |
 
 Rules:
 
@@ -600,11 +600,11 @@ umpire-engine jobs build --project <root> --block <block> --bin <output> [--stat
 ├─ 2 Changes    for each block: same input hash as State/Stamps/<path>.stamp → the check of the block stops (UMP030202)
 ├─ 4 Versions
 ├─ 5 LoadApp
-├─ 7 ExportModel writes State/Architectures/<FullTypeName>.architecture.json
-└─ 8 CheckModel  checks all types from State/Architectures/ and State/Snapshots/
+├─ 7 ExportModel writes State/Definitions/<FullTypeName>.definition.json
+└─ 8 CheckModel  checks all types from State/Definitions/ and State/Facts/
 
 dotnet build <root project>
-├─ CoreCompile of each project: the analyzer entry writes State/Snapshots/<Assembly>.snapshot.json
+├─ CoreCompile of each project: the analyzer entry writes State/Facts/<Assembly>.facts.json
 └─ UmpireCheck (Umpire.After.targets of the package Umpire, AfterTargets="Build")
    └─ umpire-engine jobs build --project <root> --bin <output> [--block $(UmpireBlock)] [--state $(UmpireStateFolder)] [--mode $(UmpireCheckMode)]
 ```
@@ -633,12 +633,12 @@ The Changes operation runs for each block, after Blocks. It makes the SHA-256 ha
 | Engine | The entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine |
 | Run | Used block or not, `--skip`, the references and the source root (relative to the job root), the ignored folders, the project checks |
 | Target | The check entry of the block (`BlockEntry.Key`, for example `App` or `Definition: <type>`) |
-| Definition data | The hash of the architecture file in `State/Architectures/` that the check uses (`StateModel.ArchitectureOf`) |
-| Facts | The hash of each facts file in `State/Snapshots/` (all blocks), sorted by file name, with no `root` value. Also each shipped library file (`libraries/*.json` next to the engine) |
-| Config | The root and the nearest `.umpireconfig` of the block, and the nearest and the root `.umpireconfig` of the job folder. The name is the path relative to the job root |
+| Definition data | The hash of the definition file in `State/Definitions/` that the check uses (`StateModel.DefinitionNameOf`) |
+| Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name, with no `root` value. Also each shipped library file (`libraries/*.json` next to the engine) |
+| Config | The root and the nearest `.umpireconfig` of the block, each `.umpireconfig` below the block (inner blocks), and the nearest and the root `.umpireconfig` of the job folder. The name is the path relative to the job root |
 | Bin | The content hash of the app DLLs of the block, of each bin DLL with a definition type or with the assembly of the check entry, and of each DLL in `<bin>/umpire-definitions/`. The Umpire package versions of the project files and of `*.deps.json` in the bin. The definition folders with source below the block and the own definition folder |
 
-The job root is the folder of the root config of the job folder, else the folder above `State/`. All stamp paths and names use the job root, also for a used block with its own root config. CRLF counts as LF. A file that cannot be read gives a new random value, so the block is checked. The mode and the outer `--block` are not inputs. If the saved `path` and `value` are equal to the current ones, the check of the block does not run (`UMP030202`). The check writes the stamp only after a check with no error and no warning, so a skip hides no finding. The write keeps the inputs that the compare read, and reads again only the architecture file, because ExportModel can write it. With no State folder, no block is skipped and no stamp is written. Before the compare, the operation deletes each stamp whose folder does not exist.
+The job root is the folder of the root config of the job folder, else the folder above `State/`. All stamp paths and names use the job root, also for a used block with its own root config. CRLF counts as LF. A file that cannot be read gives a new random value, so the block is checked. The mode and the outer `--block` are not inputs. If the saved `path` and `value` are equal to the current ones, the check of the block does not run (`UMP030202`). The check writes the stamp only after a check with no error and no warning, so a skip hides no finding. The write keeps the inputs that the compare read, and reads again only the definition file, because ExportModel can write it. With no State folder, no block is skipped and no stamp is written. Before the compare, the operation deletes each stamp whose folder does not exist.
 
 ### State files
 
@@ -646,15 +646,15 @@ All check state is in one folder `State/` at the root of the app. A build of the
 
 ```text
 State/
-├─ Architectures/  <FullTypeName>.architecture.json   one file for each architecture
-├─ Snapshots/      <Assembly>.snapshot.json           one file for each assembly
-└─ Stamps/         <path>.stamp                       one file for each checked folder
+├─ Definitions/  <FullTypeName>.definition.json  one file for each architecture
+├─ Facts/        <Assembly>.facts.json           one file for each assembly
+└─ Stamps/       <path>.stamp                    one file for each checked folder
 ```
 
 | Folder | Contains | Only writer |
 |---|---|---|
-| `Architectures/` | The definition data (version 3), `kernel` | ExportModel of `jobs build` (`ArchitectureFile.Write`) |
-| `Snapshots/` | The facts of a project (version 5), `block`, `projectFile` | The analyzer entry, at the end of a compile |
+| `Definitions/` | The definition data (version 4), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
+| `Facts/` | The facts of a project (version 5), `block`, `projectFile` | The analyzer entry, at the end of a compile |
 | `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
 
 **The State folder.**
@@ -667,33 +667,33 @@ State/
 | `umpire.paths.state` in the root config | The State folder. A relative value starts at the folder of that `.umpireconfig` | 2 |
 | The default | `State` in the folder of the root config | 3 |
 
-The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The `block` field of each snapshot gives its block folder, relative to the folder of the root config.
+The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The `block` field of each facts file gives its block folder, relative to the folder of the root config.
 
 ```toml
 umpire.paths.state = "State"                                  # the default
-umpire.architecture = "MyCompany.Definition.GameArchitecture" # optional: the architecture of the block
+umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the architecture of the block
 ```
 
 **Files.**
 
-- **Architecture file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 3 (see "Architecture file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Architecture<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaArchitecture` and the `Umpire.Kernels.*Architecture` classes). It writes a file only if the text changed. The packages ship no `.architecture.json` file.
-- **Snapshot file.** The name is `<Assembly>.snapshot.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.snapshot.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one snapshot file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a snapshot (see "Analyzer" in `check-model.md`).
+- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 4 (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
+- **Facts file name.** The name is `<Assembly>.facts.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.facts.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one facts file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a facts file (see "Analyzer" in `check-model.md`).
 - **Stamp file.** The name comes from the folder path relative to the job root (see the Changes operation above). For a path with only letters, digits, `_`, `-`, spaces and `/`, each `/` becomes `.`, for example `src.engine.stamp`. The job root has `root.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, or the folder name `root`) also gets `-` and the first 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp` for `../packs/Vsa`. A character that a file name cannot have becomes `_`. The file holds one JSON object: `path` (relative to the job root, `/` separators, `.` for the root) and `value` (the hex SHA-256 hash of the inputs). The compare uses both fields. `StampFiles.Write` writes it with `StateFile.Save`: a fixed property order, LF and no BOM.
 
-**Architecture of a snapshot.**
+**Architecture of a facts file.**
 
-The analyzer writes the full type name of the selected architecture to the `architecture` field of the snapshot. The check reads it. The analyzer selects the first match in this order:
+The analyzer writes the full type name of the selected architecture to the `architecture` field of the facts file. The check reads it. The analyzer selects the first match in this order:
 
 | Order | Source | Example |
 |---|---|---|
-| 1 | The block has a `Definition/` folder: the architecture whose type is in the facts of the definition project, else the architecture that names a type of that project | `EngineArchitecture` |
-| 2 | The app class `App<T>`: its kernel chain (Roslyn symbols) matches the `kernel` field of a file in `State/Architectures/`. On the first build, with no file: the root architecture of the kernel in the referenced assemblies | `NotesApp : App<VsaKernel>` → `VsaArchitecture` |
+| 1 | The block has a `Definition/` folder: the architecture whose type is in the facts of the definition project, else the architecture that names a type of that project | `EngineDefinition` |
+| 2 | The app class `App<T>`: its kernel chain (Roslyn symbols) matches the `kernel` field of a file in `State/Definitions/`. On the first build, with no file: the root architecture of the kernel in the referenced assemblies | `NotesApp : App<VsaKernel>` → `VsaDefinition` |
 | 3 | `umpire.architecture` in `.umpireconfig` | `umpire.architecture = "..."` |
 
-The check (`StateModel.ArchitectureOf`) finds the architecture of a block in this order:
+The check (`StateModel.DefinitionNameOf`) finds the architecture of a block in this order:
 
-1. The `architecture` field of the block snapshots that has a file in `State/Architectures/`. If the snapshots name more than one, the most frequent wins.
-2. The architecture whose type is in the facts of the definition project of the block (the snapshot with all its files in `Definition/`), else the architecture that names a type of that project.
+1. The `architecture` field of the block facts files that has a file in `State/Definitions/`. If the facts files name more than one, the most frequent wins.
+2. The architecture whose type is in the facts of the definition project of the block (the facts file with all its files in `Definition/`), else the architecture that names a type of that project.
 3. `umpire.architecture` in `.umpireconfig`.
 4. The architecture that LoadApp loaded in the same job (the first build, before the analyzer can read the file).
 
@@ -701,10 +701,10 @@ The check (`StateModel.ArchitectureOf`) finds the architecture of a block in thi
 
 | Case | Result |
 |---|---|
-| Two projects have the same assembly name (a snapshot file with another `projectFile` exists) | `UMP030806`, an error. The analyzer does not write the snapshot |
-| The `projectFile` of a snapshot does not exist | The check ignores the snapshot. The clean step deletes it |
+| Two projects have the same assembly name (a facts file with another `projectFile` exists) | `UMP030806`, an error. The analyzer does not write the facts file |
+| The `projectFile` of a facts file does not exist | The check ignores the facts file. The clean step deletes it |
 
-The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. A snapshot with no `projectFile` (Unity) is not deleted.
+The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. A facts file with no `projectFile` (Unity) is not deleted.
 
 **State in git.**
 
@@ -712,13 +712,13 @@ Keep all of `State/` in git, the stamps too. The engine writes no `.gitignore`. 
 
 **Other rules.**
 
-The compile writes a snapshot with no definition, so the first build also has all files. The compile in a build writes only, and the build job gives all findings. A compile in an editor reads `State/` of the root config and checks each type (see "Analyzer" in `check-model.md`). A project with two target frameworks has one snapshot for each target. CheckModel checks each target, and a finding that two targets give is in the report one time. The block settings (projects, mode, severities, marks of the inputs) are not a file: the check reads them from `.umpireconfig` and the project files at each run.
+The compile writes a facts file with no definition, so the first build also has all files. The compile in a build writes only, and the build job gives all findings. A compile in an editor reads `State/` of the root config and checks each type (see "Analyzer" in `check-model.md`). A project with two target frameworks has one facts file for each target. CheckModel checks each target, and a finding that two targets give is in the report one time. The block settings (projects, mode, severities, marks of the inputs) are not a file: the check reads them from `.umpireconfig` and the project files at each run.
 
-An editor compile selects the architecture with the order of the analyzer above. It checks only if `State/Architectures/` has the file of that architecture.
+An editor compile selects the architecture with the order of the analyzer above. It checks only if `State/Definitions/` has the file of that architecture.
 
 CheckModel reads only the `State/` files. The analyzer also reads the Roslyn symbols of the current compile.
 
-One definition applies to one block: the folder tree of code that the definition checks. The definition applies to its block folder, not to the repository. `Architecture.Configure` places the roots in the block folder, and each part path is relative to it. A source file outside the block folder is not checked.
+One definition applies to one block: the folder tree of code that the definition checks. The definition applies to its block folder, not to the repository. `Definition.Configure` places the roots in the block folder, and each part path is relative to it. A source file outside the block folder is not checked.
 
 ```text
 umpire-engine.dll jobs build --project <host project folder> [--block <block folder>] --bin <host output>
@@ -740,18 +740,18 @@ The hook gives `--project`. It gives `--block` only if the MSBuild property `Ump
 
 The app class names its kernel, and the definition names its kernel. No runtime type names a definition. The engine makes only the definition. It reads the app class, the kernel and the definitions from the metadata, and it makes no app type.
 
-LoadApp uses the order of this table. The analyzer uses another order (see "Architecture of a snapshot"): there, the kernel match comes before `umpire.architecture`.
+LoadApp uses the order of this table. The analyzer uses another order (see "Architecture of a facts file"): there, the kernel match comes before `umpire.architecture`.
 
 | Step | Definition of an app block | Example |
 |---|---|---|
-| 1 | The most derived architecture with its source in `<block>/Definition/` | `EngineArchitecture` |
+| 1 | The most derived architecture with its source in `<block>/Definition/` | `EngineDefinition` |
 | 2 | The architecture that a check entry of the block folder names | `umpire.architecture = "..."` |
-| 3 | The definition of the kernel: the base-most `Architecture<TKernel>` class for the kernel of the app | `VsaArchitecture` for `VsaKernel` |
+| 3 | The definition of the kernel: the base-most `Definition<TKernel>` class for the kernel of the app | `VsaDefinition` for `VsaKernel` |
 
 - The app class is the one most derived closed class that implements `IAppEntry<TKernel>` (`App<TKernel>` does). A launcher, for example a Unity shell with a private app class, is an app class too.
 - If no definition names the kernel of the app, the engine searches the base classes of that kernel, the nearest first.
 - The definition of steps 1 and 2 must name the kernel of the app, or the kernel that step 3 finds. Else the engine gives `UMP030507`.
-- A definition is in its own check-time DLL. The package `Umpire` builds each nested project `Definition/*.csproj` before the project around it, with no reference to its assembly. In package mode, it restores that project first (`_UmpireRestoreAddedReferences`), because the first restore of the project around it does not import the package files. `jobs build` finds the definition assembly of a block from `State/Snapshots/`: it is the snapshot whose files are in the `Definition/` folder of the block. The definition sources of the check are the files of that snapshot. LoadApp loads the definition DLL from `<bin>` and from `<bin>/umpire-definitions/` (`BinReader`, `AppLoader`).
+- A definition is in its own check-time DLL. The package `Umpire` builds each nested project `Definition/*.csproj` before the project around it, with no reference to its assembly. In package mode, it restores that project first (`_UmpireRestoreAddedReferences`), because the first restore of the project around it does not import the package files. `jobs build` finds the definition assembly of a block from `State/Facts/`: it is the facts file whose files are in the `Definition/` folder of the block. The definition sources of the check are the files of that facts file. LoadApp loads the definition DLL from `<bin>` and from `<bin>/umpire-definitions/` (`BinReader`, `AppLoader`).
   - In .NET the root project does not reference the definition assembly (`ReferenceOutputAssembly="false"`). So the build files of the package `Umpire` copy each definition DLL to `umpire-definitions/` of the output (`_UmpireCopyDefinitions`).
   - In Unity the definition assembly is in `Library/ScriptAssemblies`, so `--bin` has it, and no copy is necessary.
 - A definition can derive from a definition in another DLL, for example of the company. Only the definition project references that DLL.
@@ -778,7 +778,7 @@ The table gives the severity in the mode `Error`.
 | `UMP030004` | 00 Run | Error | The engine stops with an exit code that is not 0 and does not report its findings, for example after a crash |
 | `UMP030101` | 01 Build | Error | The build of the root project fails. The check job does not run its other operations |
 | `UMP030301` | 03 Blocks | Error | A block has more than one check entry |
-| `UMP030302` | 03 Blocks | Error | A check entry names a type that does not load or that is not an `Architecture` |
+| `UMP030302` | 03 Blocks | Error | A check entry names a type that does not load or that is not a `Definition` |
 | `UMP030303` | 03 Blocks | Error | No check entry is at or above the project, and no `--block` is given. The run stops |
 | `UMP030304` | 03 Blocks | Warning | A folder has a check entry in code and the key `umpire.architecture` in its `.umpireconfig`. The entry in code wins |
 | `UMP030305` | 03 Blocks | Warning | A project of the block has no Umpire package (see "Projects of a block") |
@@ -797,7 +797,7 @@ The table gives the severity in the mode `Error`.
 | `UMP030512` | 05 LoadApp | Error | `Definition/` of the app has source files, and no definition loads from it |
 | `UMP030513` | 05 LoadApp | Warning | A folder `Definition/` below the block folder has source files, and no DLL of the bin has them, for example below a project that the root project does not reference. The definition folder of the block, a folder `Tests/`, the folder of a `*.Tests.csproj`, the ignored folders and a folder with its own `.umpireconfig` and project do not count. The check runs if the definition of the block loads, and not for a used block. `umpire.check.project_checks = false` stops it |
 | `UMP030510` | 05 LoadApp | Error | No app class or no definition of the app loads, because an assembly is not in the bin or the reference folders. The message names each class, the type that did not load and its assembly (at most five) |
-| `UMP030505` | 05 LoadApp | Error | A pack names an architecture, but the block architecture has no constructor that takes it (an old Umpire version) |
+| `UMP030505` | 05 LoadApp | Error | A pack names a definition, but the block definition has no constructor that takes it (an old Umpire version) |
 
 A TOML error in `.umpireconfig` throws in the Blocks operation, and the job gives `UMP030001` with the file, the line and the column. CheckModel (group `08`) gives the rule findings of area `02`. Group `06` has no operation. The console report has no code. If `UMP030301` or `UMP030302` is about the block of the project, the run stops. If it is about an inner block, the run continues.
 
@@ -808,10 +808,10 @@ A block is a folder tree of code with one check entry. The check entry names the
 | Form | Example | Block folder |
 |---|---|---|
 | App class | `NotesApp : App<VsaKernel>` | The project folder of its assembly |
-| Definition of a kernel | `VsaArchitecture` in `src/packs/Vsa/Definition/` | The folder around `Definition/` |
-| Typed base | `public class ToolsBlock : Block<ToolsArchitecture>` | The folder of the source file of each concrete subclass |
-| `AssemblyMetadata` | `<AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition" />` | The project folder of the assembly. `<AssemblyMetadata Include="Umpire.Root" Value=".." />` moves it, relative to the project folder |
-| `.umpireconfig` | `umpire.architecture = "Umpire.Vsa.Definition.VsaArchitecture, Umpire.Vsa.Definition"` | The folder of the file |
+| Definition of a kernel | `VsaDefinition` in `src/packs/Vsa/Definition/` | The folder around `Definition/` |
+| Typed base | `public class ToolsBlock : Block<ToolsDefinition>` | The folder of the source file of each concrete subclass |
+| `AssemblyMetadata` | `<AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition" />` | The project folder of the assembly. `<AssemblyMetadata Include="Umpire.Root" Value=".." />` moves it, relative to the project folder |
+| `.umpireconfig` | `umpire.architecture = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition"` | The folder of the file |
 
 - The engine reads the entries from the DLLs of the host output (with `MetadataLoadContext`, with no instance) and from the `.umpireconfig` files. The search for `.umpireconfig` skips `bin/`, `obj/` and each folder whose name ends with `~`.
 - A `.umpireconfig` file is a check entry only if it has the key `umpire.architecture` at the top level. With no key, it is only the root of the build output, of the rule values and of the module settings. The file is TOML. `UmpireConfig` (Umpire.Config) is its one reader, in the engine, the kernel and the `umpire` tool. A string needs quotes. A file-pattern section, for example `[*.cs]`, is not valid TOML.
@@ -821,7 +821,7 @@ A block is a folder tree of code with one check entry. The check entry names the
 - The project folder of an assembly is the deepest common folder of its source files (not the generated files), or the first folder above it with a `.csproj` file.
 - For an app, the block folder is the folder of the root project. If the root project of a consumer is in a folder below `global.json`, its block folder is that project folder, not the folder of `global.json`. To keep the folder of `global.json`, give `--block` (MSBuild `UmpireBlock`).
 - A typed base and a definition count only for a type that is not abstract and not open generic. Two types of one form with one architecture in one folder are one entry.
-- In a block with an app class, a definition is the definition of the app, and it is not a second check entry. With no app class, the block is a pack: `PackArchitecture` checks it with the definition. If another check entry of the folder names that definition, the definition itself checks the block.
+- In a block with an app class, a definition is the definition of the app, and it is not a second check entry. With no app class, the block is a pack: `PackDefinition` checks it with the definition. If another check entry of the folder names that definition, the definition itself checks the block.
 - An app class also counts for the block if its source is under the block folder and not in an inner block or in a project folder of its own.
 - In a block with an app class and no definition, another check entry of the folder names the definition of the app.
 - A folder alias of the block root moves a definition too: with `"Assets/Game" = [""]`, the definition in `Assets/Game/Definition/` is the definition of the block.
@@ -842,9 +842,9 @@ After it finds the block, the operation `FindBlocks` reads the `.csproj` files o
 | Each project has an Umpire package | `UMP030305` | The project file has a `PackageReference` to `Umpire` or to an `Umpire.*` package, with or without a version, so it gets the build files of the package `Umpire` |
 | A block with more than one project has a `.umpireconfig` file | `UMP030306` | The file is in the block folder |
 
-`PackArchitecture` (Umpire.Kernels.Definition) is the shape of a pack: the folders `Definition/` (at least one `Architecture` class), `Kernel/` and `Tests/`. A file in another folder is unmapped (`UMP020202`). `Definition/` uses `Kernel/`, and `Tests/` uses both. `Kernel/` uses no other part of the pack. In the check of a pack, `Kernel/` has the kernel body of that architecture, and it has at most one `Kernel` class.
+`PackDefinition` (Umpire.Kernels.Definition) is the shape of a pack: the folders `Definition/` (at least one `Definition` class), `Kernel/` and `Tests/`. A file in another folder is unmapped (`UMP020202`). `Definition/` uses `Kernel/`, and `Tests/` uses both. `Kernel/` uses no other part of the pack. In the check of a pack, `Kernel/` has the kernel body of that architecture, and it has at most one `Kernel` class.
 
-`VsaArchitecture` marks `Packs/` of the `App` root with `AddBlockGroup<Pack>("Packs")`, so each `App/Packs/<Name>/` of a VSA app is the place of a pack block. The app host and each module may use `Pack`. A pack variant in that folder inherits `VsaArchitecture` and adds parts and rules: see `pack-variants.md`.
+`VsaDefinition` marks `Packs/` of the `App` root with `AddBlockGroup<Pack>("Packs")`, so each `App/Packs/<Name>/` of a VSA app is the place of a pack block. The app host and each module may use `Pack`. A pack variant in that folder inherits `VsaDefinition` and adds parts and rules: see `pack-variants.md`.
 
 ## The compile job
 
@@ -875,7 +875,7 @@ static CompileHost Start() {
 | `CheckCodeCommand` | `App/Features/CodeCheck/Slices/CheckCode/` | The code rules (`CodeRule`, `UMP01xxxx`) |
 | `CheckTypesCommand` | `App/Features/Model/Slices/CheckTypes/` | The type checks of the check model, type scope only |
 | Compile facts | `App/Plugins/Facts/Domain/Shared/Compile/` | Plain records: `CompileProject`, `CodeFile`, `CodeType` |
-| Snapshot facts | `App/Plugins/Facts/Domain/Shared/Snapshot/` | The records of a snapshot (`Snapshot`, `TypeFacts`, `TypeContent`, `MemberFact` and the others), `TypeName`, `BlockPath`, `Surface` and the JSON writer. The fact readers of the entry make them. They keep the namespace `Umpire.CheckModel` |
+| Facts file facts | `App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file (`ProjectFacts`, `TypeFacts`, `TypeContent`, `MemberFact` and the others), `TypeName`, `BlockPath`, `Surface` and the JSON writer. The fact readers of the entry make them. They keep the namespace `Umpire.CheckModel` |
 | `PackSource`, `ModelSource` | `src/engine/Entries/Analyzer/` | The fact sources of the compilation (`PackQuery`, `ModelQuery` and `IModelFacts` are in `App/Plugins/Facts/Infrastructure/`) |
 
 The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckTypes operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
@@ -903,10 +903,10 @@ A file that does not exist gives no slot. `global.json` and a tool manifest give
 
 `umpire update` changes only the version text. A project file keeps its BOM and its line endings.
 
-To change the VSA rules, add the project `Definition/<Name>.Definition.csproj` (a `Microsoft.NET.Sdk` project with `<PackageReference Include="Umpire.Vsa.Definition" Version="<version>" PrivateAssets="all" />`), derive a definition from `VsaArchitecture` there and override `Rules`. The app class does not name it. Do not call `base.Rules`: the engine calls the `Rules` of each class in the chain, from the base down, so a later rule wins (`UMP010107`).
+To change the VSA rules, add the project `Definition/<Name>.Definition.csproj` (a `Microsoft.NET.Sdk` project with `<PackageReference Include="Umpire.Vsa.Definition" Version="<version>" PrivateAssets="all" />`), derive a definition from `VsaDefinition` there and override `Rules`. The app class does not name it. Do not call `base.Rules`: the engine calls the `Rules` of each class in the chain, from the base down, so a later rule wins (`UMP010107`).
 
 ```csharp
-public sealed class MyArchitecture : VsaArchitecture {
+public sealed class MyDefinition : VsaDefinition {
     protected override void Rules(RuleBook rules) {
         rules.For<Presenters>().Denies<Contracts.Events>();
     }
@@ -917,11 +917,11 @@ The console report (`ConsoleReport`) sorts the findings: the findings with no fi
 
 ## Tests of the engine
 
-`tests/Architecture.Tests` uses the fixture apps in `tests/Fixtures/Architecture/` (`GoodApp`, `BadApp`, and the marker DLL `Kit`) with a small test definition. The test harness (`FixtureApps`, `CheckedApp`) reads the DLLs of the test bin with the DLL reader of the Facts plugin, writes a state folder and runs `ModelCheck`: it is the path of a reference folder. `BadApp` has one known problem for each rule ID. `VsaApp` is in the VSA layout and uses `VsaArchitecture`: it has one case for each VSA check, and `VsaAppTests` lists each finding that it expects. `CountTests`, `MatchTests` and `BlockPlaceTests` check the counts, the matches, `Required` and the block places with the model rules (`CountCheck`, `MatchCheck`, `BlockPlaceCheck`): the helper `ModelRules` writes a snapshot of plain type facts to a temporary state folder, with no DLL.
+`tests/Architecture.Tests` uses the fixture apps in `tests/Fixtures/Architecture/` (`GoodApp`, `BadApp`, and the marker DLL `Kit`) with a small test definition. The test harness (`FixtureApps`, `CheckedApp`) reads the DLLs of the test bin with the DLL reader of the Facts plugin, writes a state folder and runs `ModelCheck`: it is the path of a reference folder. `BadApp` has one known problem for each rule ID. `VsaApp` is in the VSA layout and uses `VsaDefinition`: it has one case for each VSA check, and `VsaAppTests` lists each finding that it expects. `CountTests`, `MatchTests` and `BlockPlaceTests` check the counts, the matches, `Required` and the block places with the model rules (`CountCheck`, `MatchCheck`, `BlockPlaceCheck`): the helper `ModelRules` writes a facts file of plain type facts to a temporary state folder, with no DLL.
 
 ## Tests of a definition
 
-A consumer tests its own definition with the base `ArchitectureTest<TArchitecture>` (`src/packs/Vsa/Tests/Unit/`, in `Umpire.Testing`). It asks the queries of the kernel definition (in `Umpire.Definition`), so the test package does not depend on the engine. The base does not send a job to an `EngineApp` on a `LocalHost`. Reason: a job needs a built block, a bin and the loader of the definition, and the loader is an `AssemblyLoadContext` in the console entry only. A test of a definition has only a type and a folder. The engine and the test base ask the same queries, so the test base has no copy of the rules. A test names a type and a folder of the block. The base binds the type to a part, and it gives the decision of a use. A VSA app uses `VsaArchitectureTest` (`Umpire.Vsa.Testing.Unit`), with the folder helpers `Feature`, `Slice` and `Plugin`.
+A consumer tests its own definition with the base `ArchitectureTest<TDefinition>` (`src/packs/Vsa/Tests/Unit/`, in `Umpire.Testing`). It asks the queries of the kernel definition (in `Umpire.Definition`), so the test package does not depend on the engine. The base does not send a job to an `EngineApp` on a `LocalHost`. Reason: a job needs a built block, a bin and the loader of the definition, and the loader is an `AssemblyLoadContext` in the console entry only. A test of a definition has only a type and a folder. The engine and the test base ask the same queries, so the test base has no copy of the rules. A test names a type and a folder of the block. The base binds the type to a part, and it gives the decision of a use. A VSA app uses `VsaArchitectureTest` (`Umpire.Vsa.Testing.Unit`), with the folder helpers `Feature`, `Slice` and `Plugin`.
 
 ```csharp
 public sealed class NotesArchitectureTests : VsaArchitectureTest {
@@ -937,7 +937,7 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 
 | Member | Gives |
 |---|---|
-| `Definition` | The `TArchitecture` instance |
+| `Definition` | The `TDefinition` instance |
 | `At<T>(folder, neighbors)`, `At(type, folder, neighbors)` | A `Place`: the binding of the type in that folder. The neighbors are the other types of the folder, so a helper can follow its user |
 | `At(folder)` | A `Place` of a type with no base type in that folder |
 | `MayUse(from, to)` | The `Decision`: `Permission` and the rule. If a place is not mapped, it throws |
@@ -945,7 +945,7 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 | `Place.Path`, `Place.Values` | The path of the part instance and the group values, for example `Feature` = `Notebook` |
 | `Place.IsMapped` | `false` if the engine does not bind the type: `UMP020202`, a folder outside the block, a build output folder, or an inner block folder with no block place |
 
-The base reads the base types and the member types of each type by reflection, and it binds with `ResolvedArchitecture.Place` of the engine queries. A helper type follows its user (`FollowsUser`) only if the user is in `neighbors`. `FollowsUser` is also true for a type with no user that follows its base type in the same folder. `ArchitectureTestEngineTests` checks that the base and the engine bind each type of `VsaApp` to the same part, and that the base does not map a type that the engine does not map. Reflection does not see the types that a method body uses, so a helper that only a method body uses does not follow its user.
+The base reads the base types and the member types of each type by reflection, and it binds with `ResolvedDefinition.Place` of the engine queries. A helper type follows its user (`FollowsUser`) only if the user is in `neighbors`. `FollowsUser` is also true for a type with no user that follows its base type in the same folder. `ArchitectureTestEngineTests` checks that the base and the engine bind each type of `VsaApp` to the same part, and that the base does not map a type that the engine does not map. Reflection does not see the types that a method body uses, so a helper that only a method body uses does not follow its user.
 
 The folder is the path in the block with no folder alias. For an app with the alias `"src/Game" = [""]`, write `App/Features/Notebook`, not `src/Game/App/Features/Notebook`.
 
@@ -953,6 +953,6 @@ The base has no test framework, and a test asserts with NUnit. It needs no build
 
 | Consumer | Test |
 |---|---|
-| An app | `App/Tests/<App>ArchitectureTests.cs`, written by `umpire new app` |
-| A pack variant | `App/Packs/<Name>/Tests/`, the `Tests` part of `PackArchitecture`, for example `tests/Fixtures/PackVariant/App/Packs/Ecs/Tests` |
-| The repository | `tests/Architecture.Tests/ArchitectureTest*Tests.cs`, on the VSA definition, the pack variant and `LayeredArchitecture` |
+| An app | `App/Tests/<App>DefinitionTests.cs`, written by `umpire new app` |
+| A pack variant | `App/Packs/<Name>/Tests/`, the `Tests` part of `PackDefinition`, for example `tests/Fixtures/PackVariant/App/Packs/Ecs/Tests` |
+| The repository | `tests/Architecture.Tests/ArchitectureTest*Tests.cs`, on the VSA definition, the pack variant and `LayeredDefinition` |

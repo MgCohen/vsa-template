@@ -14,7 +14,7 @@ sealed class CheckTypesHandler(ModelRuns runs) : CommandHandler<CheckTypesComman
 
     static readonly IReadOnlyList<FindingCode> Codes = [
         .. RuleCodes.All.Select(code => new FindingCode(code, RuleTitle, AtEnd: false)),
-        .. new[] { DataCodes.NoModel, DataCodes.NoSnapshot, DataCodes.OldSnapshot, DataCodes.NotSaved, DataCodes.SameAssembly,
+        .. new[] { DataCodes.NoModel, DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.NotSaved, DataCodes.SameAssembly,
             DataCodes.NotInScope }
             .Select(code => new FindingCode(code, DataTitle, AtEnd: true)),
     ];

@@ -20,9 +20,9 @@ public record SameConceptConcept : Concept {
     }
 }
 
-public sealed class OptionsArchitecture(Boundary? architecture, bool closedConcept, Boundary? part) : Architecture {
+public sealed class OptionsDefinition(Boundary? architecture, bool closedConcept, Boundary? part) : Definition {
     public Permission MayUse() {
-        var resolved = new ResolvedArchitecture(this);
+        var resolved = new ResolvedDefinition(this);
         var user = resolved.Parts.Single(p => p.Is(typeof(User)));
         var target = resolved.Parts.Single(p => p.Is(typeof(Target)));
         return resolved.DecisionFor(
@@ -32,7 +32,7 @@ public sealed class OptionsArchitecture(Boundary? architecture, bool closedConce
 
     string GroupName => closedConcept ? nameof(ClosedPackage) : nameof(Package);
 
-    protected override void Configure(ArchitectureConfig config) {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.Boundary = architecture;
     }
 
@@ -49,7 +49,7 @@ public sealed class OptionsArchitecture(Boundary? architecture, bool closedConce
         part is { } boundary ? block.AddGroup<T>(boundary) : block.AddGroup<T>();
 }
 
-public sealed class EmptyArchitecture : Architecture {
+public sealed class EmptyDefinition : Definition {
     protected override void Define(Part block, Part kernel) { }
 }
 
@@ -62,14 +62,14 @@ public sealed class OptionsTests {
     [TestCase(Boundary.Closed, true, Boundary.Open, Permission.Allow)]
     public void Each_value_comes_from_the_part_then_the_concept_then_the_architecture_then_the_built_in_options(
         Boundary? architecture, bool closedConcept, Boundary? part, Permission expected) {
-        var definition = new OptionsArchitecture(architecture, closedConcept, part);
+        var definition = new OptionsDefinition(architecture, closedConcept, part);
 
         Assert.That(definition.MayUse(), Is.EqualTo(expected));
     }
 
     [Test]
     public void An_architecture_that_sets_no_value_has_the_built_in_options() {
-        var options = new ResolvedArchitecture(new EmptyArchitecture()).Options;
+        var options = new ResolvedDefinition(new EmptyDefinition()).Options;
         var builtIn = PartOptions.BuiltIn;
 
         Assert.That(new object?[] { options.DefaultPermission, options.Boundary, options.UseSameConcept, options.Depth, options.Access, options.Required },
@@ -80,7 +80,7 @@ public sealed class OptionsTests {
     [TestCase(typeof(User), typeof(Target), Permission.Deny)]
     [TestCase(typeof(OpenConcept), typeof(Target), Permission.Deny)]
     public void The_default_permission_of_a_use_comes_from_the_target(Type user, Type target, Permission expected) {
-        var resolved = new ResolvedArchitecture(new InlineArchitecture(block => {
+        var resolved = new ResolvedDefinition(new InlineDefinition(block => {
             block.Add<User>();
             block.Add<OpenConcept>();
             block.Add<Target>();
@@ -97,7 +97,7 @@ public sealed class OptionsTests {
     [TestCase(typeof(SameConceptConcept), Permission.Allow)]
     [TestCase(typeof(Target), Permission.Deny)]
     public void A_concept_that_sets_UseSameConcept_lets_its_parts_use_each_other(Type concept, Permission expected) {
-        var resolved = new ResolvedArchitecture(new InlineArchitecture(block => block.AddGroup<Package>().Add<SameConceptConcept>().And<Target>()));
+        var resolved = new ResolvedDefinition(new InlineDefinition(block => block.AddGroup<Package>().Add<SameConceptConcept>().And<Target>()));
         var part = resolved.Parts.Single(p => p.Is(concept));
 
         var decision = resolved.DecisionFor(part, Package("a"), part, Package("b"));

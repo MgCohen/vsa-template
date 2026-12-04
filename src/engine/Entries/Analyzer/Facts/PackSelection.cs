@@ -10,7 +10,7 @@ public static class PackSelection {
     const string MetadataAttribute = "System.Reflection.AssemblyMetadataAttribute";
     const string AppType = "Umpire.Kernels.App`1";
     const string BlockType = "Umpire.Architecture.Block`1";
-    const string ArchitectureType = "Umpire.Kernels.Architecture`1";
+    const string DefinitionBaseType = "Umpire.Kernels.Definition`1";
     const string KernelType = "Umpire.Kernels.Kernel";
     const string AppEntryType = "Umpire.Kernels.IAppEntry`1";
 
@@ -25,7 +25,7 @@ public static class PackSelection {
     }
 
     static IEnumerable<IReadOnlyList<string>> CodeEntries(Compilation compilation) {
-        var bases = new[] { AppType, ArchitectureType, BlockType }.Select(compilation.GetTypeByMetadataName).ToArray();
+        var bases = new[] { AppType, DefinitionBaseType, BlockType }.Select(compilation.GetTypeByMetadataName).ToArray();
         var entryInterface = compilation.GetTypeByMetadataName(AppEntryType);
         var kernel = compilation.GetTypeByMetadataName(KernelType);
         foreach (var type in SourceTypes(compilation.Assembly.GlobalNamespace)) {

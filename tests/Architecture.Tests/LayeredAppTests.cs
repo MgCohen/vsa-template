@@ -9,8 +9,8 @@ public record Logic : Concept;
 
 public record Data : Concept;
 
-public sealed class LayeredArchitecture : Architecture {
-    protected override void Configure(ArchitectureConfig config) {
+public sealed class LayeredDefinition : Definition {
+    protected override void Configure(DefinitionConfig config) {
         config.Defaults.DefaultPermission = Permission.Deny;
     }
 
@@ -28,7 +28,7 @@ public sealed class LayeredArchitecture : Architecture {
 
 public sealed class LayeredAppTests {
     static readonly Lazy<CheckedApp> LayeredMap =
-        new(() => FixtureApps.Load(new LayeredArchitecture(), AppContext.BaseDirectory, FixtureApps.Block("LayeredApp")));
+        new(() => FixtureApps.Load(new LayeredDefinition(), AppContext.BaseDirectory, FixtureApps.Block("LayeredApp")));
 
     [Test]
     public void The_engine_checks_an_architecture_with_no_VSA_type() {

@@ -45,24 +45,24 @@ Make one base check system. VSA details come later.
 **K3**
 
 ```
-definition + one snapshot for each project -> app model (not saved) -> jobs -> one report for each job
+definition + one facts file for each project -> architecture (not saved) -> jobs -> one report for each job
 ```
 
-- An operation gets the app model and the report. The report has succeeded, findings and metadata.
-- The analyzer works type by type. Its own project comes from symbols. It saves the snapshot at the end of a build.
+- An operation gets the architecture and the report. The report has succeeded, findings and metadata.
+- The analyzer works type by type. Its own project comes from symbols. It saves the facts file at the end of a build.
 - Old or missing data gives a warning, never an error. The last job gives the sure error.
 - Generic rules (comments, sizes, member order) are normal analyzers outside the engine.
 - The definition is not an input of the compile. Another job writes it as JSON before the analyzer needs it.
-- One snapshot for each target framework. A hash can select the current data.
+- One facts file for each target framework. A hash can select the current data.
 - `nameof`, a constant and an enum value are a use.
-- Dependency inversion or dependency injection separates the systems: the analyzer only needs the app model ready.
+- Dependency inversion or dependency injection separates the systems: the analyzer only needs the architecture ready.
 
 **First version.** Findings are warnings by default and do not block a build, also with `TreatWarningsAsErrors`. The command has at least three exit codes: all good, the run ended and has findings, something broke. A definition source that no build loads gives a warning.
 
 **D1 to D3 (link reversed)**
-- The runtime is `App<VsaKernel, WebHost>` with no definition (now `App<VsaKernel>`: the entry gives the host to `Run`, see "App and host split"). The definition is `Architecture<VsaKernel>` in its own check-time DLL.
+- The runtime is `App<VsaKernel, WebHost>` with no definition (now `App<VsaKernel>`: the entry gives the host to `Run`, see "App and host split"). The definition is `Definition<VsaKernel>` in its own check-time DLL.
 - The runtime pack class is removed. A pack is only a concept: a block kind and folders (#198).
-- `Architecture<TKernel>` is a work form. Examine it later.
+- `Definition<TKernel>` is a work form. Examine it later.
 - To find the architecture: the app, its kernel, then the architecture that matches the kernel closest. If two have the same kernel, the one in the `Definition/` of the app wins (technical choice).
 
 **Moved to later by the user**

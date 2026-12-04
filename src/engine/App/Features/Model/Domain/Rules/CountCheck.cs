@@ -3,7 +3,7 @@ namespace Umpire.CheckModel;
 static class CountCheck {
     static readonly object Key = new();
 
-    public static void Run(AppModel app, IReadOnlyList<AppType> types, Report report) {
+    public static void Run(Architecture app, IReadOnlyList<AppType> types, Report report) {
         var failures = app.Once(Key, () => Failures(app));
         foreach (var type in types) {
             foreach (var failure in failures[type]) {
@@ -12,7 +12,7 @@ static class CountCheck {
         }
     }
 
-    static ILookup<AppType, CountFailure> Failures(AppModel app) {
+    static ILookup<AppType, CountFailure> Failures(Architecture app) {
         var placed = app.Types.Select(t => app.PlacementOf(t) is { } p ? new PlacedType(t, p) : null).OfType<PlacedType>().ToList();
         return app.Definition.Counts.SelectMany(rule => new CountRun(app, rule, placed).Failures()).ToLookup(f => f.At);
     }

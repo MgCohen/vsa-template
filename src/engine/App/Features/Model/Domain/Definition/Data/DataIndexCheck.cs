@@ -11,9 +11,9 @@ static class DataIndexCheck {
         for (var i = 0; i < count; i++) {
             Modifiers(count, data.Types[i].Modifiers, $"types[{i}]");
         }
-        var paths = new HashSet<string>(StringComparer.Ordinal);
+        var ids = new HashSet<string>(StringComparer.Ordinal);
         for (var i = 0; i < data.Parts.Count; i++) {
-            Part(count, data.Parts[i], $"parts[{i}]", paths);
+            Part(count, data.Parts[i], $"parts[{i}]", ids);
         }
         for (var i = 0; i < data.Rules.Count; i++) {
             Rule(count, data.Rules[i], $"rules[{i}]");
@@ -21,13 +21,13 @@ static class DataIndexCheck {
         return data;
     }
 
-    static void Part(int count, DataPart part, string at, HashSet<string> paths) {
-        var cut = part.Path.LastIndexOf(DataPart.Separator);
-        if (cut >= 0 && !paths.Contains(part.Path.Substring(0, cut))) {
-            throw new FormatException($"{at} has the path {part.Path}, and no earlier part has its parent path {part.Path.Substring(0, cut)}.");
+    static void Part(int count, DataPart part, string at, HashSet<string> ids) {
+        var cut = part.Id.LastIndexOf(DataPart.Separator);
+        if (cut >= 0 && !ids.Contains(part.Id.Substring(0, cut))) {
+            throw new FormatException($"{at} has the id {part.Id}, and no earlier part has its parent id {part.Id.Substring(0, cut)}.");
         }
-        if (!paths.Add(part.Path)) {
-            throw new FormatException($"{at} has the path {part.Path}, and an earlier part has the same path.");
+        if (!ids.Add(part.Id)) {
+            throw new FormatException($"{at} has the id {part.Id}, and an earlier part has the same id.");
         }
         Index(count, part.Concept, $"{at}.concept");
         Modifiers(count, part.Modifiers, $"{at}.modifiers");

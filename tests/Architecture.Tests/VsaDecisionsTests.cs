@@ -5,12 +5,12 @@ using Umpire.Architecture;
 using Umpire.Vsa.Definition;
 
 public sealed class VsaDecisionsTests {
-    static readonly VsaArchitecture Definition = new();
+    static readonly VsaDefinition Definition = new();
 
     [Test]
     public void The_decision_of_each_pair_of_parts_is_the_same_as_the_baseline() {
         var baseline = BaselineFile();
-        var actual = string.Join("\n", Decisions(new ResolvedArchitecture(Definition))) + "\n";
+        var actual = string.Join("\n", Decisions(new ResolvedDefinition(Definition))) + "\n";
         var expected = File.Exists(baseline) ? File.ReadAllText(baseline).Replace("\r\n", "\n") : "";
         if (actual != expected) {
             File.WriteAllText(Path.ChangeExtension(baseline, ".actual.txt"), actual);
@@ -21,7 +21,7 @@ public sealed class VsaDecisionsTests {
             + "If the change is correct, copy the .actual.txt file over the baseline.");
     }
 
-    internal static IEnumerable<string> Decisions(ResolvedArchitecture resolved) {
+    internal static IEnumerable<string> Decisions(ResolvedDefinition resolved) {
         var parts = resolved.Parts;
         foreach (var from in parts.Where(p => !p.IsExternal)) {
             var fromValues = from.Groups.ToDictionary(i => i.Name, _ => "a");
@@ -55,7 +55,7 @@ public sealed class VsaDecisionsTests {
     static string Describe(Dictionary<string, string> from, Dictionary<string, string> to) =>
         string.Join(" ", to.Select(i => from.TryGetValue(i.Key, out var value) ? $"{(value == i.Value ? "same" : "other")} {i.Key}" : $"{i.Key} {i.Value}"));
 
-    static string MayUse(ResolvedArchitecture resolved, Part from, Dictionary<string, string> fromValues, Part to, Dictionary<string, string> toValues) {
+    static string MayUse(ResolvedDefinition resolved, Part from, Dictionary<string, string> fromValues, Part to, Dictionary<string, string> toValues) {
         var decision = resolved.DecisionFor(from, fromValues, to, toValues);
         return decision.Permission == Permission.Allow ? $"Allow {decision.Rule?.Access.ToString() ?? "(default)"}" : "Deny";
     }

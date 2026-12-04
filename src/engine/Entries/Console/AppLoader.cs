@@ -20,14 +20,14 @@ public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
 
     public bool TakesPacked(TypeName name) => PackedConstructor(TypeOf(name)) is not null;
 
-    public Architecture CreateArchitecture(TypeName name, TypeName? packed = null) {
+    public Definition CreateDefinition(TypeName name, TypeName? packed = null) {
         var type = TypeOf(name);
         if (packed is null) {
-            return (Architecture)Activator.CreateInstance(type)!;
+            return (Definition)Activator.CreateInstance(type)!;
         }
         var withPacked = PackedConstructor(type)
-            ?? throw new InvalidOperationException($"{type.FullName} has no public constructor with one {nameof(Architecture)} parameter.");
-        return (Architecture)withPacked.Invoke([CreateArchitecture(packed)]);
+            ?? throw new InvalidOperationException($"{type.FullName} has no public constructor with one {nameof(Definition)} parameter.");
+        return (Definition)withPacked.Invoke([CreateDefinition(packed)]);
     }
 
     protected override Assembly? Load(AssemblyName assemblyName) {
@@ -39,7 +39,7 @@ public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
         return path is null ? null : LoadFromAssemblyPath(path);
     }
 
-    static ConstructorInfo? PackedConstructor(Type type) => type.GetConstructor([typeof(Architecture)]);
+    static ConstructorInfo? PackedConstructor(Type type) => type.GetConstructor([typeof(Definition)]);
 
     Type TypeOf(TypeName name) =>
         LoadFromAssemblyName(new AssemblyName(name.Assembly)).GetType(name.FullName, throwOnError: true)!;

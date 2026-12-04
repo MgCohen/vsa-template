@@ -59,9 +59,9 @@ public sealed class StateConfigTests {
 
     [Test]
     public void The_architecture_comes_from_its_config_file() {
-        var settings = Write(Path.Combine(root, "Game"), "umpire.architecture = \"Game.Definition.GameArchitecture\"");
+        var settings = Write(Path.Combine(root, "Game"), "umpire.architecture = \"Game.Definition.GameDefinition\"");
 
-        Assert.That(RootConfig.ArchitectureOf(UmpireConfig.In(settings)), Is.EqualTo("Game.Definition.GameArchitecture"));
+        Assert.That(RootConfig.DefinitionNameOf(UmpireConfig.In(settings)), Is.EqualTo("Game.Definition.GameDefinition"));
     }
 
     [Test]
@@ -77,21 +77,21 @@ public sealed class StateConfigTests {
         var state = Path.Combine(root, "State");
         var layout = new StateLayout(state);
 
-        Assert.That(layout.ArchitectureFile("Notes.Definition.NotesArchitecture"),
-            Is.EqualTo(Path.Combine(state, "Architectures", "Notes.Definition.NotesArchitecture.architecture.json")));
-        Assert.That(layout.SnapshotFile("Notes", null, null),
-            Is.EqualTo(Path.Combine(state, "Snapshots", "Notes.snapshot.json")));
+        Assert.That(layout.DefinitionFile("Notes.Definition.NotesDefinition"),
+            Is.EqualTo(Path.Combine(state, "Definitions", "Notes.Definition.NotesDefinition.definition.json")));
+        Assert.That(layout.FactsFile("Notes", null, null),
+            Is.EqualTo(Path.Combine(state, "Facts", "Notes.facts.json")));
         Assert.That(layout.Stamps, Is.EqualTo(Path.Combine(state, "Stamps")));
     }
 
-    [TestCase(null, null, "Notes.snapshot.json")]
-    [TestCase("", "net10.0", "Notes.snapshot.json")]
-    [TestCase("net10.0", "net10.0", "Notes.snapshot.json")]
-    [TestCase("net8.0;net10.0", "net10.0", "Notes.net10.0.snapshot.json")]
-    [TestCase(" net8.0 ; net10.0 ;", "net8.0", "Notes.net8.0.snapshot.json")]
-    public void The_snapshot_name_has_the_target_framework_only_with_two_or_more(
+    [TestCase(null, null, "Notes.facts.json")]
+    [TestCase("", "net10.0", "Notes.facts.json")]
+    [TestCase("net10.0", "net10.0", "Notes.facts.json")]
+    [TestCase("net8.0;net10.0", "net10.0", "Notes.net10.0.facts.json")]
+    [TestCase(" net8.0 ; net10.0 ;", "net8.0", "Notes.net8.0.facts.json")]
+    public void The_facts_file_name_has_the_target_framework_only_with_two_or_more(
         string? targetFrameworks, string? targetFramework, string name) =>
-        Assert.That(StateLayout.SnapshotFileName("Notes", targetFrameworks, targetFramework), Is.EqualTo(name));
+        Assert.That(StateLayout.FactsFileName("Notes", targetFrameworks, targetFramework), Is.EqualTo(name));
 
     static string Write(string folder, string text) {
         Directory.CreateDirectory(folder);

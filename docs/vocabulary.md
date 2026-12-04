@@ -10,10 +10,13 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 |---|---|---|
 | Umpire | The product: framework, rule engine and tool | `Umpire.Kernels`, `umpire` tool |
 | Framework | The Umpire code in `src/framework/`: the core and the components. Not a .NET assembly, and not an external part | `src/framework/Kernel/`, `src/framework/Components/` |
-| Pack | One architecture with its definition, bases and rules | `src/packs/Vsa/`, `VsaArchitecture`, `VsaKernel` |
-| Pack variant | A pack whose architecture inherits the architecture of another pack and adds parts and rules | `App/Packs/Ecs/`, `EcsArchitecture : VsaArchitecture` |
-| VSA | The Vertical Slice Architecture pack | `Umpire.Vsa.*`, `VsaArchitecture` |
-| Architecture | A definition: concepts, parts and rules | `VsaArchitecture : Architecture` |
+| Pack | One architecture with its definition, bases and rules | `src/packs/Vsa/`, `VsaDefinition`, `VsaKernel` |
+| Pack variant | A pack whose architecture inherits the architecture of another pack and adds parts and rules | `App/Packs/Ecs/`, `EcsDefinition : VsaDefinition` |
+| VSA | The Vertical Slice Architecture pack | `Umpire.Vsa.*`, `VsaDefinition` |
+| Definition | The C# class of an architecture: concepts, parts and rules | `VsaDefinition : Definition`, `Definition<TKernel>` |
+| Definition data | The data form of a definition that the build writes | `State/Definitions/<Name>.definition.json`, `DefinitionData` |
+| Facts | The facts of the types of one project that each compile writes | `State/Facts/<Project>.facts.json`, `ProjectFacts` |
+| Architecture | The loaded model of a block: the definition data and the facts | `Umpire.CheckModel.Architecture` |
 
 ## Apps and hosts
 
@@ -33,9 +36,9 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Kind | Meaning | Example |
 |---|---|---|
 | App | The root of the app code. It runs, and its app class is the check entry | `App/`, the root record `App`, `NotesApp`, `EngineApp` |
-| Definition | The root of the architecture class of a block, with its records and externals | `Definition/`, the root record `Definition` |
+| Definition root | The root of the definition class of a block, with its records and externals | `Definition/`, the root record `Definition` (alias `DefinitionRoot`) |
 | Pack | A block with one architecture and its kernel | `src/packs/Vsa/`, the record `Pack` |
-| Core | Free base code that each app has, with no layer. It owns the hosts | `src/framework/Kernel/`, the root record `Core`, `Architecture<TKernel>` |
+| Core | Free base code that each app has, with no layer. It owns the hosts | `src/framework/Kernel/`, the root record `Core`, `Definition<TKernel>` |
 | Kernel root | The layer bases of a pack: the `kernel` part of `Define` | `src/packs/Vsa/Kernel/`, the record `Kernel` |
 | Component | Code that travels together, with no entry point. A kernel can install it by name | `src/framework/Components/Messages/` (`MessagesComponent`), `src/engine/Versions/` |
 | Module | A component that the host installs. It ships with the app | A feature module, a plugin module |
@@ -47,19 +50,19 @@ Each block kind has a record on the base `Block`. `Umpire.Architecture.Blocks` h
 
 | Term | Meaning | Code names |
 |---|---|---|
-| Block | A folder tree of code with one entry. A block record is a concept with a body | `Block` (the base of the block records), `Block<TArchitecture>` (the check entry) |
-| Root | The top part of a definition. Its children are the roots of `config.Roots` and the kernel root. `Define(Part root, Part kernel)` gets the `App` root and the kernel root | `ResolvedArchitecture.Root`, the name `(root)`, `Roots.Add<T>()` |
+| Block | A folder tree of code with one entry. A block record is a concept with a body | `Block` (the base of the block records), `Block<TDefinition>` (the check entry) |
+| Root | The top part of a definition. Its children are the roots of `config.Roots` and the kernel root. `Define(Part root, Part kernel)` gets the `App` root and the kernel root | `ResolvedDefinition.Root`, the name `(root)`, `Roots.Add<T>()` |
 | Independent block | A block with its own definition and check entry, for example an app or a pack | |
 | Owned block | A block that gets its shape from the definition around it, for example a feature module | |
 | Install point | The class or method that tells the host what to install from a block | `Kernel.Configure`, `Module.Configure`, `AppHost.Configure` |
 | Block folder | The folder where a definition applies: the folder of the nearest check entry, or `--block` | `UmpireBlock` |
-| Check entry | The pointer from a block to its architecture. Each block has one | An app class, a `Block<TArchitecture>` subclass, the `AssemblyMetadata` `Umpire.Architecture`, the key `umpire.architecture` in a `.umpireconfig` file |
+| Check entry | The pointer from a block to its architecture. Each block has one | An app class, a `Block<TDefinition>` subclass, the `AssemblyMetadata` `Umpire.Architecture`, the key `umpire.architecture` in a `.umpireconfig` file |
 | Block place | A folder that an outer definition marks as the place of another block. The place gets the body of the record | `AddBlock<T>()`, `AddBlockGroup<T>()` |
 | Overlay | A part that a definition adds to each placed part of a concept | `For<T>().Add<TPart>()`, `For<T>().ExtendedBy<TBlock>()` |
 | Owner | The architecture that a concept belongs to. Only the owner or a derived architecture can place it | `OwnedBy`, `IOwnedBy<T>`, `Concept<TOwner>` |
 | Concept | A kind of part that a definition names. It has data only | `Concept`, `External`, `Block`, `Layer`, `OfTypes` |
 | Part | One place in the folder tree of a definition | `Part`, `PartGroup` |
-| Part set | A named list of parts that a definition uses more than one time | The part set helpers of `VsaArchitecture`: `ForContractParts`, `UsesContractParts`, `ForHandlerParts` |
+| Part set | A named list of parts that a definition uses more than one time | The part set helpers of `VsaDefinition`: `ForContractParts`, `UsesContractParts`, `ForHandlerParts` |
 | Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Contracts`, `Handlers`, `Presenters`, `Views`, `Infrastructure`, `Composition`. The core concepts `Host` and `Hosts` |
 | Module | A module of the app: a feature module or a plugin module. The record `Module` is the concept. The module class is at the top of the module folder, and it binds to the module part | The record `Umpire.Kernels.Blocks.Module`, the classes `Umpire.Kernels.Module` and `Plugin` |
 | Module kind | A group of modules with one shape. Each module kind record inherits `Module` | `Feature`, `Plugin`, the `EcsFeature` of a pack variant |

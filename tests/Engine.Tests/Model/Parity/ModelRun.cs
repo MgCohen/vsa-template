@@ -26,7 +26,7 @@ sealed partial class ModelRun : IDisposable {
         Input = engine.Input([.. engine.App.Select(dll => dll.Name).Except(otherProjects)]);
         var others = otherProjects.Length == 0 ? [] : new[] { NewState() };
         foreach (var state in states) {
-            ArchitectureFile.Write(engine.Definition, state.Layout.Folder);
+            DefinitionFile.Write(engine.Definition, state.Layout.Folder);
         }
         var compiles = InBuildOrder(engine.App)
             .Select(dll => new ProjectCompile(
@@ -44,9 +44,9 @@ sealed partial class ModelRun : IDisposable {
 
     public Data.StateInput Input { get; }
 
-    public Data.AppModel Model => State.Load(engine.ArchitectureName, Input);
+    public Data.Architecture Architecture => State.Load(engine.DefinitionName, Input);
 
-    public Data.Report Check() => State.Check(engine.ArchitectureName, Input);
+    public Data.Report Check() => State.Check(engine.DefinitionName, Input);
 
     public List<Data.Finding> Diagnostics { get; } = [];
 
@@ -73,7 +73,7 @@ sealed partial class ModelRun : IDisposable {
     private static partial Regex DiagnosticLine();
 
     StateBlock NewState() {
-        var state = new StateBlock(engine.Block) { Bridge = TypeChains.Of(new ResolvedArchitecture(engine.Definition)) };
+        var state = new StateBlock(engine.Block) { Bridge = TypeChains.Of(new ResolvedDefinition(engine.Definition)) };
         states.Add(state);
         return state;
     }
@@ -94,7 +94,7 @@ sealed partial class ModelRun : IDisposable {
                 "msbuild", traversal, "-nologo", $"-p:Configuration={configuration}", "-p:BuildProjectReferences=false", "-p:UmpireCheck=false", "-p:ProduceReferenceAssembly=false",
                 $"-p:CustomAfterMicrosoftCommonTargets={Repo.Path("tests", "Engine.Tests", "Model", "Parity", "Inject.targets")}");
             foreach (var compile in compiles) {
-                Assert.That(compile.State.SnapshotFile(compile.Name), Does.Exist, result.Output);
+                Assert.That(compile.State.FactsFileOf(compile.Name), Does.Exist, result.Output);
             }
             return result.Output;
         } finally {
@@ -103,7 +103,7 @@ sealed partial class ModelRun : IDisposable {
     }
 
     void Read(string output) {
-        string[] codes = ["AD0001", Data.DataCodes.NoModel, Data.DataCodes.NoSnapshot, Data.DataCodes.OldSnapshot, Data.DataCodes.NotSaved];
+        string[] codes = ["AD0001", Data.DataCodes.NoModel, Data.DataCodes.NoFacts, Data.DataCodes.OldFacts, Data.DataCodes.NotSaved];
         Assert.That(codes.Where(code => output.Contains(code)), Is.Empty, output);
         Diagnostics.AddRange(DiagnosticLine().Matches(output).Select(m => new Data.Finding(
             m.Groups["code"].Value,

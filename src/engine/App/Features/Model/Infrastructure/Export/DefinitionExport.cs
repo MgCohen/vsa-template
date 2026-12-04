@@ -3,21 +3,21 @@ namespace Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
 public sealed class DefinitionExport {
-    const string KernelArchitecture = "Umpire.Kernels.Architecture`1";
+    const string KernelDefinition = "Umpire.Kernels.Definition`1";
 
-    readonly Api.ResolvedArchitecture resolved;
+    readonly Api.ResolvedDefinition resolved;
     readonly Dictionary<Type, int> types = [];
-    readonly Dictionary<Api.Part, string> paths = [];
+    readonly Dictionary<Api.Part, string> ids = [];
 
-    DefinitionExport(Api.ResolvedArchitecture resolved) {
+    DefinitionExport(Api.ResolvedDefinition resolved) {
         this.resolved = resolved;
     }
 
-    public static DefinitionData Of(Api.ResolvedArchitecture resolved) => new DefinitionExport(resolved).Make();
+    public static DefinitionData Of(Api.ResolvedDefinition resolved) => new DefinitionExport(resolved).Make();
 
     public static Type? KernelOf(Type type) {
         for (var current = type; current is not null; current = current.BaseType) {
-            if (current.IsGenericType && current.GetGenericTypeDefinition().FullName == KernelArchitecture) {
+            if (current.IsGenericType && current.GetGenericTypeDefinition().FullName == KernelDefinition) {
                 return current.GetGenericArguments()[0];
             }
         }
@@ -34,7 +34,7 @@ public sealed class DefinitionExport {
     DefinitionData Make() {
         var compiled = resolved.Compiled;
         var parts = resolved.Root.Walk().Skip(1).ToList();
-        var kernel = KernelOf(resolved.Architecture.GetType());
+        var kernel = KernelOf(resolved.Definition.GetType());
         Collect(parts, kernel);
         var rows = parts.Select(Row).ToList();
         var rules = compiled.Book.Rules.Select(Use)
@@ -42,7 +42,7 @@ public sealed class DefinitionExport {
             .Concat(compiled.Book.Traits.Select(Trait));
         return new DefinitionData(
             DefinitionData.CurrentVersion,
-            types[resolved.Architecture.GetType()],
+            types[resolved.Definition.GetType()],
             kernel is null ? null : types[kernel],
             ModifierOptions.Of(resolved.Config.Defaults),
             [.. types.Keys.OrderBy(t => types[t]).Select(TypeRow)],
@@ -53,7 +53,7 @@ public sealed class DefinitionExport {
 
     void Collect(IReadOnlyList<Api.Part> parts, Type? kernel) {
         var book = resolved.Compiled.Book;
-        var all = new HashSet<Type> { resolved.Architecture.GetType() };
+        var all = new HashSet<Type> { resolved.Definition.GetType() };
         if (kernel is not null) {
             all.Add(kernel);
         }
@@ -84,10 +84,10 @@ public sealed class DefinitionExport {
     }
 
     DataPart Row(Api.Part part) {
-        var path = PathOf(part);
+        var id = IdOf(part);
         return new DataPart(
             types[part.Concept!.GetType()],
-            path,
+            id,
             Tags(part),
             [.. ModifierOptions.Of(part.OwnOptions), .. part.RequiredAtCallSite.Select(Required)],
             [.. part.Types.Select(t => types[t])],
@@ -101,15 +101,15 @@ public sealed class DefinitionExport {
             part.TakenByType is { } takenBy ? types[takenBy] : null);
     }
 
-    string PathOf(Api.Part part) {
+    string IdOf(Api.Part part) {
         var own = part.IsGroup ? $"{{{part.Name}}}" : part.Name;
-        var parent = part.Parent is { } above && paths.TryGetValue(above, out var found) ? found + DataPart.Separator : "";
-        var path = parent + own;
-        for (var n = 2; paths.ContainsValue(path); n++) {
-            path = $"{parent}{own}#{n}";
+        var parent = part.Parent is { } above && ids.TryGetValue(above, out var found) ? found + DataPart.Separator : "";
+        var id = parent + own;
+        for (var n = 2; ids.ContainsValue(id); n++) {
+            id = $"{parent}{own}#{n}";
         }
-        paths[part] = path;
-        return path;
+        ids[part] = id;
+        return id;
     }
 
     static IReadOnlyList<IPartTag> Tags(Api.Part part) => [.. new[] {

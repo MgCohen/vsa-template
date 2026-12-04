@@ -19,22 +19,22 @@ sealed class StateBlock : IDisposable {
     public IConceptChains? Bridge { get; set; }
     public StateFiles Files => StateFiles.At(Layout.Folder, Block, Bridge);
 
-    public string SnapshotFile(string project) => Layout.SnapshotFile(project, null, null);
+    public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
-    public string Save(string architecture, DefinitionData data) {
-        var file = Layout.ArchitectureFile(architecture);
+    public string Save(string definition, DefinitionData data) {
+        var file = Layout.DefinitionFile(definition);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file, data.Write());
         return file;
     }
 
-    public bool Save(Snapshot snapshot) => FactsFile.Save(SnapshotFile(snapshot.Project), snapshot with { Block = snapshot.Block ?? "." });
+    public bool Save(ProjectFacts facts) => FactsFile.Save(FactsFileOf(facts.Project), facts with { Block = facts.Block ?? "." });
 
-    public AppModel Load(string architecture, StateInput? input = null) =>
-        StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = architecture });
+    public Architecture Load(string definition, StateInput? input = null) =>
+        StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = definition });
 
-    public Report Check(string architecture, StateInput? input = null) =>
-        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = architecture }, new BlockFolderSource());
+    public Report Check(string definition, StateInput? input = null) =>
+        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = definition }, new BlockFolderSource());
 
     public void Dispose() => TempFolder.Delete(root);
 }

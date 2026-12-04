@@ -1,6 +1,7 @@
 namespace Umpire.Architecture;
 
 using Umpire.Architecture.Blocks;
+using DefinitionRoot = Umpire.Architecture.Blocks.Definition;
 
 public class Part : IPartChain {
     readonly List<Part> children = [];
@@ -93,7 +94,7 @@ public class Part : IPartChain {
 
     internal Part AddRoot(Concept record, string? folder) =>
         Attach(new Part(record, (folder ?? record.Folder) is { Length: > 0 } path ? path : null, this,
-            blockPlace: record is Block and not App and not Definition));
+            blockPlace: record is Block and not App and not DefinitionRoot));
 
     internal Part AddKernelRoot() {
         var kernel = Attach(new Part(new Kernel(), "Kernel", this));
@@ -315,7 +316,7 @@ public class Part : IPartChain {
         var placer = string.Join(", ", Placers.Select(p => p.Name));
         throw new InvalidOperationException(
             $"Define: {placer} adds {child.Name}, but {child.Name} belongs to {owner}. "
-            + $"Only {owner}, or an architecture that derives from it, can place {child.Name}. "
+            + $"Only {owner}, or a definition that derives from it, can place {child.Name}. "
             + $"Add your own concept, place a block that holds {child.Name}, or give {child.Name} another OwnedBy.");
     }
 

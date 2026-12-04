@@ -26,18 +26,18 @@ public static class EntryFiles {
             : [];
 
     public static BlockEntry? Read(string file) {
-        if (!File.Exists(file) || ArchitectureName(file) is not string name) {
+        if (!File.Exists(file) || DefinitionName(file) is not string name) {
             return null;
         }
         var full = DiskPath.Of(file);
         var entry = new BlockEntry(Path.GetDirectoryName(full)!, EntryForm.File, null, full);
         if (name.Length == 0) {
-            return entry with { Problem = $"does not name an architecture: the key {Key} has no value" };
+            return entry with { Problem = $"does not name a definition: the key {Key} has no value" };
         }
         return TypeName.Parse(name) is { } type ? entry with { Type = type } : entry.Names(name, TypeName.NoAssembly);
     }
 
-    static string? ArchitectureName(string file) =>
+    static string? DefinitionName(string file) =>
         UmpireConfig.Find(Path.GetDirectoryName(Path.GetFullPath(file))!).Value(Key);
 
     public static IEnumerable<string> SourceFolders(string folder) =>

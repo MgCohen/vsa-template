@@ -1,7 +1,7 @@
 namespace Umpire.CheckModel;
 
 public static class LocationCheck {
-    public static void Run(AppModel app, IReadOnlyList<AppType> types, Report report) {
+    public static void Run(Architecture app, IReadOnlyList<AppType> types, Report report) {
         foreach (var type in types) {
             if (type.PlaceProblem is { } problem) {
                 Rules.Add(app, report, RuleCodes.WrongType, problem, type, app.Trust.IsSure(type));

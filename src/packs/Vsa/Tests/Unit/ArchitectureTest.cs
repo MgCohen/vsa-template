@@ -1,14 +1,14 @@
 namespace Umpire.Architecture;
 
-public abstract class ArchitectureTest<TArchitecture> where TArchitecture : Architecture, new() {
+public abstract class ArchitectureTest<TDefinition> where TDefinition : Definition, new() {
     static readonly string BlockFolder =
         System.IO.Path.GetFullPath(System.IO.Path.DirectorySeparatorChar + "umpire-block");
 
-    ResolvedArchitecture? resolved;
+    ResolvedDefinition? resolved;
 
-    protected TArchitecture Definition => (TArchitecture)Resolved.Architecture;
+    protected TDefinition Definition => (TDefinition)Resolved.Definition;
 
-    ResolvedArchitecture Resolved => resolved ??= new ResolvedArchitecture(new TArchitecture());
+    ResolvedDefinition Resolved => resolved ??= new ResolvedDefinition(new TDefinition());
 
     protected Place At<T>(string folder, params Type[] neighbors) => At(typeof(T), folder, neighbors);
 

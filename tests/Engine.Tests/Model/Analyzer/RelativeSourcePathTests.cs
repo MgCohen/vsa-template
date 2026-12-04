@@ -17,7 +17,7 @@ public sealed class RelativeSourcePathTests {
     }
 
     [Test]
-    public void The_analyzer_saves_a_snapshot_for_relative_source_paths_in_another_working_folder() {
+    public void The_analyzer_saves_a_facts_file_for_relative_source_paths_in_another_working_folder() {
         using var build = new SampleBuild { RelativePaths = true };
         using var other = new TempState();
         build.AdditionalFiles.Clear();
