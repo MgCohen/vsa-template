@@ -143,7 +143,7 @@ The items below still need a fix. The full text of each item is in its section.
 - **Cause:** T1 code reads them: `StateFacts` (regex on `block` and `root`), `StateFiles`, `FactsTarget`, `SourceFiles.HasNew`.
 - **Disabled:** none. The fields stay as they were.
 - **`filesWithNoType`:** the compiled source files with no type, for example `global using` files and `AssemblyInfo.cs`. Without them, `SourceFiles.HasNew` finds a "new" file at each run, and the check marks all facts as old.
-- **Fixed:** version 6 has the top fields `notCompiled` and `filesWithNoType`, and all paths are relative to the job root. The reader computes the project and the target from the file name, the project folder from the common folder of the paths, and the block from the nearest `.umpireconfig`. The reason for `notCompiled` is in `docs/data-model.md`.
+- **Fixed:** version 6 has the top fields `projectFile` (optional), `notCompiled` and `filesWithNoType`, and all paths are relative to the job root. The reader computes the project and the target from the file name, the project folder from `projectFile` (else from the common folder of the paths), and the block from the nearest `.umpireconfig`. The reasons for `projectFile` and `notCompiled` are in `docs/data-model.md`.
 - **Fix needs:** none.
 
 ## F2: base chains in one facts file

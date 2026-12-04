@@ -24,7 +24,7 @@ public sealed class FactsSaveTests {
     }
 
     [Test]
-    public void The_msbuild_extras_give_the_suffix_and_the_target() {
+    public void The_msbuild_extras_give_the_project_file_and_the_suffix() {
         using var build = Wrong();
         build.Config("[umpire]\narchitecture = \"Sample.SampleDefinition\"\n");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -35,7 +35,7 @@ public sealed class FactsSaveTests {
 
         var saved = Saved(build, "Data.net8.0.facts.json");
         Assert.Multiple(() => {
-            Assert.That(saved.ProjectFile, Is.Null);
+            Assert.That(saved.ProjectFile, Is.EqualTo("Data/Data.csproj"));
             Assert.That(saved.Target, Is.EqualTo("net8.0"));
         });
     }
@@ -74,6 +74,24 @@ public sealed class FactsSaveTests {
             var same = diagnostics.Single(d => d.Id == DataCodes.SameAssembly);
             Assert.That(same.Severity, Is.EqualTo(DiagnosticSeverity.Error));
             Assert.That(Saved(build, "Data.facts.json").Files.Select(f => f.Path), Is.EqualTo(new[] { "Other/Data.cs" }));
+        });
+    }
+
+    [Test]
+    public void A_facts_file_with_another_project_file_of_the_same_assembly_name_stops_the_save_with_an_error() {
+        using var build = Wrong();
+        build.Config("");
+        var file = FactsFileOf(build, "Data.facts.json");
+        FactsFile.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
+        File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
+        build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
+
+        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
+
+        Assert.Multiple(() => {
+            Assert.That(diagnostics.Single(d => d.Id == DataCodes.SameAssembly).Severity, Is.EqualTo(DiagnosticSeverity.Error));
+            Assert.That(Saved(build, "Data.facts.json").ProjectFile, Is.EqualTo("Other/Data.csproj"));
         });
     }
 

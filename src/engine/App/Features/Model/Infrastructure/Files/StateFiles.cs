@@ -90,14 +90,15 @@ public sealed class StateFiles {
     public SavedDefinition? Definition(string fullTypeName) =>
         Definitions.FirstOrDefault(a => a.Name == fullTypeName);
 
-    // The clean step: deletes each facts file whose project folder does not exist, and each facts file that a newer facts file of
-    // another project covers (an assembly that got a new name). It returns the deleted files.
+    // The clean step: deletes each facts file whose project file does not exist (with no project file, whose project folder does not
+    // exist), and each facts file that a newer facts file of another project covers (an assembly that got a new name). It returns the
+    // deleted files.
     public IReadOnlyList<string> Clean() {
         var saved = new List<CleanEntry>();
         foreach (var file in Files(Layout.Facts, StateLayout.FactsExtension)) {
             try {
                 var facts = FactsCache.Read(file);
-                saved.Add(new CleanEntry(file, facts.Project, WrittenPaths(facts), facts.Written));
+                saved.Add(new CleanEntry(file, facts.Project, facts.ProjectFile, WrittenPaths(facts), facts.Written));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
                 continue;
             }
@@ -138,9 +139,13 @@ public sealed class StateFiles {
         return found;
     }
 
-    string FolderOf(ProjectFacts facts) => FullPath(FactsPaths.FolderOf(WrittenPaths(facts)));
+    string FolderOf(ProjectFacts facts) => facts.ProjectFile is { Length: > 0 } project
+        ? Path.GetDirectoryName(FullPath(project))!
+        : FullPath(FactsPaths.FolderOf(WrittenPaths(facts)));
 
-    bool IsGone(CleanEntry entry) => entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(entry.Paths)));
+    bool IsGone(CleanEntry entry) => entry.ProjectFile is { Length: > 0 } project
+        ? !File.Exists(FullPath(project))
+        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(entry.Paths)));
 
     static bool IsCovered(CleanEntry entry, IReadOnlyList<CleanEntry> all) => all.Any(other =>
         other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)

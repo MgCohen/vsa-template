@@ -702,11 +702,11 @@ The check (`StateModel.DefinitionNameOf`) finds the architecture of a block in t
 
 | Case | Result |
 |---|---|
-| Two projects have the same assembly name (the facts file has no path of this compile, and one of its source files exists) | `UMP030806`, an error. The analyzer does not write the facts file |
-| The project folder of a facts file does not exist | The clean step deletes the facts file |
+| Two projects have the same assembly name (the facts file has another `projectFile` that exists; with no `projectFile`, it has no path of this compile, and one of its source files exists) | `UMP030806`, an error. The analyzer does not write the facts file |
+| The `projectFile` of a facts file does not exist (with no `projectFile`: its project folder does not exist) | The clean step deletes the facts file |
 | A newer facts file of another project has a path of the facts file (a new assembly name) | The clean step deletes the older facts file |
 
-The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. The project folder is the common folder of the written paths.
+The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. The project folder is the folder of `projectFile`, else the common folder of the written paths.
 
 **State in git.**
 

@@ -33,7 +33,7 @@ sealed class FactsWriter {
             index[order[i]] = i;
         }
         return new FactsDocument(
-            ProjectFacts.CurrentFormat, facts.NotCompiled,
+            ProjectFacts.CurrentFormat, facts.ProjectFile, facts.NotCompiled,
             [.. facts.Files.Where(f => !f.IsGenerated && f.Types.Count == 0).Select(f => f.Path).Distinct().OrderBy(p => p, StringComparer.Ordinal)],
             [.. order.Select(name => Entry(name, index))]);
     }

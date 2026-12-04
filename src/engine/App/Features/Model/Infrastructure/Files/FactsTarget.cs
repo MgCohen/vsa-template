@@ -39,7 +39,13 @@ public sealed record FactsTarget(
             return null;
         }
         try {
-            var saved = Written(FactsText.Read(StateFile.Read(File)));
+            var read = FactsText.Read(StateFile.Read(File));
+            if (read.ProjectFile is { } project && ProjectFile is not null) {
+                return !string.Equals(project, ProjectFile, RelativePath.Comparison) && System.IO.File.Exists(Path.Combine(RootFolder, project))
+                    ? project
+                    : null;
+            }
+            var saved = Written(read);
             var own = new HashSet<string>(Written(current), StringComparer.OrdinalIgnoreCase);
             return saved.Count > 0 && !saved.Any(own.Contains) && saved.Any(path => System.IO.File.Exists(Path.Combine(RootFolder, path)))
                 ? FactsPaths.FolderOf(saved)

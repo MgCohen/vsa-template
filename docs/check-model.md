@@ -142,7 +142,7 @@ An editor compile reads `State/` of the last build (`ModelRun.Load`):
 | `State/Definitions/` has no file for the selected architecture (for example the first build) | No check |
 | A type with no source path, or a use of a type that no facts file has | Not placed, and the use is not checked (`IgnoresUnknown`): the compile reads no DLL |
 
-The analyzer finds `.umpireconfig` with a search up from the source folders of the compile. It needs no MSBuild property, so it works in Unity too. The MSBuild value `TargetFrameworks` is an optional extra: it gives the TFM suffix of the facts file name.
+The analyzer finds `.umpireconfig` with a search up from the source folders of the compile. It needs no MSBuild property, so it works in Unity too. The MSBuild values `TargetFrameworks` and `MSBuildProjectFullPath` are optional extras: the first gives the TFM suffix, the second gives `projectFile`.
 
 The package build runs the compile job on the source of each shipped Umpire DLL (`UmpireLibraryPass` in `src/packages/Engine/Umpire.Engine.csproj`). With `UmpireLibrary`, the compile saves the library facts of the DLL, with the source paths under `/_/`. The package `Umpire.Engine` ships them in `tools/net8.0/libraries/`.
 

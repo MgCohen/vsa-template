@@ -246,6 +246,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 | Field | Contains |
 |---|---|
 | `version` | 6 |
+| `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
 | `notCompiled` | Source files of the project folder that the compile does not read |
 | `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs` |
 | `types` | `FactsEntry` rows, sorted by name, then by assembly |
@@ -256,12 +257,15 @@ Each path in a facts file is relative to the job root: the folder of the root `.
 |---|---|
 | Project | The file name, `<Project>.facts.json` or `<Project>.<tfm>.facts.json` |
 | Target | The `<tfm>` suffix of the file name, if it has one |
-| Project folder | The common folder of the written paths. A path outside the job root or in a shared build folder (a name that ends with `~`) does not count |
+| Project folder | The folder of `projectFile`. With no `projectFile`, the common folder of the written paths. A path outside the job root or in a shared build folder (a name that ends with `~`) does not count |
 | Block | The nearest folder with a `.umpireconfig`, from the project folder up to the job root |
 
-The agreed shape has only `version` and `types`. `notCompiled` stays: a reader that lists the files of the project folder cannot tell a file that the compile excluded from a file that is new after the compile. The check of old facts needs the list. A list of the compiled files has the same problem.
+The agreed shape has only `version` and `types`. Two top fields stay:
 
-The clean step of the check deletes a facts file whose project folder does not exist, and a facts file whose path a newer facts file of another project has (an assembly that got a new name). The analyzer does not save the facts of a project if a facts file with the same assembly name has no path of this compile and one of its source files still exists.
+- `projectFile`: the clean step deletes the facts of a removed project, and the analyzer finds two projects with one assembly name. The facts file name is the assembly name, and a project file can have another name, so the reader cannot find the project file from the facts file name.
+- `notCompiled`: a reader that lists the files of the project folder cannot tell a file that the compile excluded from a file that is new after the compile. The check of old facts needs the list. A list of the compiled files has the same problem.
+
+The clean step of the check deletes a facts file whose project file does not exist. With no `projectFile`, it deletes a facts file whose project folder does not exist. It also deletes a facts file whose path a newer facts file of another project has (an assembly that got a new name). The analyzer does not save the facts of a project if a facts file with the same assembly name has another project file that exists. With no `projectFile`, the test is: the saved facts have no path of this compile, and one of their source files still exists.
 
 | Entry field | Contains |
 |---|---|

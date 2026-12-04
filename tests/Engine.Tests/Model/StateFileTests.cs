@@ -45,13 +45,15 @@ public sealed class StateFileTests {
             var layout = new Umpire.Config.StateLayout(Path.Combine(job, "State"));
             FactsFile.Save(layout.FactsFile("Kept", null, null), ProjectFacts.Of("Kept", [Samples.File("Ui/Screen.cs")]));
             FactsFile.Save(layout.FactsFile("Gone", null, null), ProjectFacts.Of("Gone", [Samples.File("Gone/Screen.cs")]));
+            FactsFile.Save(layout.FactsFile("Moved", null, null),
+                ProjectFacts.Of("Moved", [Samples.File("Ui/Moved.cs")]) with { ProjectFile = "Ui/Moved.csproj" });
             FactsFile.Save(layout.FactsFile("Old", null, null), ProjectFacts.Of("Old", [Samples.File("Ui/Store.cs")]));
             File.SetLastWriteTimeUtc(layout.FactsFile("Old", null, null), DateTime.UtcNow.AddMinutes(-1));
             FactsFile.Save(layout.FactsFile("New", null, null), ProjectFacts.Of("New", [Samples.File("Ui/Store.cs")]));
 
             var removed = StateFiles.Of(other, layout.Folder)!.Clean();
 
-            Assert.That(removed.Select(Path.GetFileName).Order(), Is.EqualTo(new[] { "Gone.facts.json", "Old.facts.json" }));
+            Assert.That(removed.Select(Path.GetFileName).Order(), Is.EqualTo(new[] { "Gone.facts.json", "Moved.facts.json", "Old.facts.json" }));
         } finally {
             TempFolder.Delete(folder);
         }

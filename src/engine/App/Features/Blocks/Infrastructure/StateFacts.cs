@@ -4,10 +4,12 @@ using System.Text.RegularExpressions;
 using Umpire.Config;
 
 // The facts files of one block in State/Facts/: the analyzer wrote them, so they name the projects of the block. A block
-// with facts files needs no .csproj (Unity writes only IDE project files). This reads only the paths, not the whole facts. The paths
-// are relative to the folder of the root config, and their common folder is the project folder.
+// with facts files needs no .csproj (Unity writes only IDE project files). This reads only the project file and the paths, not the whole
+// facts. The paths are relative to the folder of the root config. The project folder is the folder of the project file, else the
+// common folder of the paths.
 public sealed class StateFacts {
     const string DefinitionFolder = "Definition";
+    static readonly Regex ProjectFileField = new(@"""projectFile""\s*:\s*""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
     static readonly Regex PathsField = new(@"""paths""\s*:\s*\[(?<list>[^\]]*)\]", RegexOptions.Compiled);
     static readonly Regex Text = new(@"""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
 
@@ -52,7 +54,9 @@ public sealed class StateFacts {
         }
     }
 
-    static string FolderOf(string root, string text) => Full(Path.Combine(root, FactsPaths.FolderOf(PathsIn(text))));
+    static string FolderOf(string root, string text) => ProjectFileField.Match(text) is { Success: true } project
+        ? Full(Path.GetDirectoryName(Path.Combine(root, Regex.Unescape(project.Groups["value"].Value))) ?? root)
+        : Full(Path.Combine(root, FactsPaths.FolderOf(PathsIn(text))));
 
     static IEnumerable<string> PathsIn(string text) => PathsField.Matches(text).Cast<Match>()
         .SelectMany(list => Text.Matches(list.Groups["list"].Value).Cast<Match>())
