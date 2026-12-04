@@ -11,12 +11,14 @@ public sealed class StateFiles {
     readonly Lazy<IReadOnlyList<SavedSnapshot>> snapshots;
     readonly Lazy<IReadOnlyList<SavedArchitecture>> architectures;
     readonly List<SnapshotProblem> problems = [];
+    readonly Lazy<IConceptChains> chains;
 
-    StateFiles(string folder, string root) {
+    StateFiles(string folder, string root, IConceptChains? given) {
         Layout = new StateLayout(folder);
         Root = BlockPath.Full(root);
         snapshots = new(() => ReadSnapshots());
         architectures = new(() => ReadArchitectures());
+        chains = new(() => new FactsConceptChains(() => Snapshots.Select(s => s.Snapshot), StateModel.Library, given));
     }
 
     public StateLayout Layout { get; }
@@ -38,13 +40,13 @@ public sealed class StateFiles {
     }
 
     // The State/ folder of a block: given (--state) wins, else umpire.paths.state of the root config. Null with neither.
-    public static StateFiles? Of(string block, string? given = null) {
+    public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
         var root = RootConfig.Find(block);
         var folder = given is { Length: > 0 } ? Path.GetFullPath(given) : root?.StateFolder;
-        return folder is null ? null : new StateFiles(folder, RootOf(root, folder));
+        return folder is null ? null : new StateFiles(folder, RootOf(root, folder), chains);
     }
 
-    public static StateFiles At(string folder, string root) => new(folder, root);
+    public static StateFiles At(string folder, string root, IConceptChains? chains = null) => new(folder, root, chains);
 
     public string FullPath(string relative) => BlockPath.In(Root, relative);
 
@@ -60,21 +62,22 @@ public sealed class StateFiles {
             && s.Snapshot.Files.All(file => BlockPath.IsUnder(folder, s.Loaded.FileOf(file))));
     }
 
-    // Selection (a): the block has a Definition/ folder, and the sources of the architecture are in that folder.
+    // Selection (a): the block has a Definition/ folder, and the facts of its definition project have the architecture type,
+    // else one of the types of the architecture.
     public string? ByDefinitionFolder(string block) {
         var folder = Path.Combine(BlockPath.Full(block), DefinitionFolder);
-        if (!Directory.Exists(folder)) {
+        if (!Directory.Exists(folder) || DefinitionOf(block) is not { } definition) {
             return null;
         }
-        var found = Architectures.Where(a => a.Definition.Sources is { Count: > 0 } sources
-            && sources.Any(source => BlockPath.IsUnder(folder, FullPath(source.Path)))).ToList();
-        return Only(found);
+        var local = new HashSet<string>(definition.Snapshot.Files.SelectMany(f => f.Types).Select(t => t.Name.FullName), StringComparer.Ordinal);
+        var named = Architectures.Where(a => local.Contains(a.Data.NameType.FullName)).ToList();
+        return Only(named.Count > 0 ? named : [.. Architectures.Where(a => a.Data.Types.Any(t => local.Contains(t.Name)))]);
     }
 
     // Selection (b): the first kernel of the chain (most derived first) that the kernel field of one architecture file names.
     public string? ByKernel(IEnumerable<string> kernels) {
         foreach (var kernel in kernels) {
-            var found = Architectures.Where(a => a.Definition.Kernel == kernel).ToList();
+            var found = Architectures.Where(a => a.Data.KernelName == kernel).ToList();
             if (found.Count > 0) {
                 return Only(found);
             }
@@ -132,7 +135,12 @@ public sealed class StateFiles {
         foreach (var file in Files(Layout.Architectures, StateLayout.ArchitectureExtension)) {
             try {
                 var name = Path.GetFileName(file).Substring(0, Path.GetFileName(file).Length - StateLayout.ArchitectureExtension.Length);
-                found.Add(new SavedArchitecture(name, file, Definition.Read(StateFile.Read(file))));
+                var text = StateFile.Read(file);
+                if (!DefinitionData.IsCurrent(text)) {
+                    continue;
+                }
+                var data = DefinitionData.Read(text);
+                found.Add(new SavedArchitecture(name, file, data, () => DataResolve.Of(data, chains.Value)));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
             } catch (FormatException e) {
@@ -149,4 +157,22 @@ public sealed class StateFiles {
 
 public sealed record SavedSnapshot(string File, Snapshot Snapshot, LoadedSnapshot Loaded);
 
-public sealed record SavedArchitecture(string Name, string File, Definition Definition);
+public sealed class SavedArchitecture {
+    readonly Lazy<DataResolution> resolution;
+
+    public SavedArchitecture(string name, string file, DefinitionData data, Func<DataResolution> resolve) {
+        Name = name;
+        File = file;
+        Data = data;
+        resolution = new(resolve);
+    }
+
+    public string Name { get; }
+    public string File { get; }
+    public DefinitionData Data { get; }
+    public Definition Definition => resolution.Value.Definition;
+    public IReadOnlyList<TypeName> NoFacts => resolution.Value.NoFacts;
+
+    public IReadOnlyList<SnapshotProblem> Problems => [.. resolution.Value.NoFacts.Select(concept => new SnapshotProblem(
+        concept.Assembly, File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true))];
+}

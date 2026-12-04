@@ -640,7 +640,7 @@ State/
 
 | Folder | Contains | Only writer |
 |---|---|---|
-| `Architectures/` | The resolved definition, `sources`, `kernel` | ExportModel of `jobs build` (`ArchitectureFile.Write`) |
+| `Architectures/` | The definition data (version 3), `kernel` | ExportModel of `jobs build` (`ArchitectureFile.Write`) |
 | `Snapshots/` | The facts of a project (version 5), `block`, `projectFile` | The analyzer entry, at the end of a compile |
 | `Stamps/` | The block stamps and the run stamp | The check, after a clean check |
 
@@ -663,7 +663,7 @@ umpire.architecture = "MyCompany.Definition.GameArchitecture" # optional: the ar
 
 **Files.**
 
-- **Architecture file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. `sources` lists the path and the hash of each definition file. `kernel` is the full type name of the `TKernel` of `Architecture<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaArchitecture` and the `Umpire.Kernels.*Architecture` classes). It writes a file only if the text changed. The packages ship no `.architecture.json` file. A definition from a package has no source file: its `sources` has the definition DLL that the job loaded.
+- **Architecture file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 3 (see "Architecture file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Architecture<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaArchitecture` and the `Umpire.Kernels.*Architecture` classes). It writes a file only if the text changed. The packages ship no `.architecture.json` file.
 - **Snapshot file.** The name is `<Assembly>.snapshot.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.snapshot.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one snapshot file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a snapshot (see "Analyzer" in `check-model.md`).
 - **Stamps.** The run stamp is described above (the Changes operation). The block stamp is in "Blocks and check entries" below.
 
@@ -673,14 +673,14 @@ The analyzer writes the full type name of the selected architecture to the `arch
 
 | Order | Source | Example |
 |---|---|---|
-| 1 | The block has a `Definition/` folder: the architecture whose `sources` are in that folder | `EngineArchitecture` |
+| 1 | The block has a `Definition/` folder: the architecture whose type is in the facts of the definition project, else the architecture that names a type of that project | `EngineArchitecture` |
 | 2 | The app class `App<T>`: its kernel chain (Roslyn symbols) matches the `kernel` field of a file in `State/Architectures/`. On the first build, with no file: the root architecture of the kernel in the referenced assemblies | `NotesApp : App<VsaKernel>` → `VsaArchitecture` |
 | 3 | `umpire.architecture` in `.umpireconfig` | `umpire.architecture = "..."` |
 
 The check (`StateModel.ArchitectureOf`) finds the architecture of a block in this order:
 
 1. The `architecture` field of the block snapshots that has a file in `State/Architectures/`. If the snapshots name more than one, the most frequent wins.
-2. The architecture whose `sources` are in the `Definition/` folder of the block.
+2. The architecture whose type is in the facts of the definition project of the block (the snapshot with all its files in `Definition/`), else the architecture that names a type of that project.
 3. `umpire.architecture` in `.umpireconfig`.
 4. The architecture that LoadApp loaded in the same job (the first build, before the analyzer can read the file).
 
@@ -738,7 +738,7 @@ LoadApp uses the order of this table. The analyzer uses another order (see "Arch
 - The app class is the one most derived closed class that implements `IAppEntry<TKernel>` (`App<TKernel>` does). A launcher, for example a Unity shell with a private app class, is an app class too.
 - If no definition names the kernel of the app, the engine searches the base classes of that kernel, the nearest first.
 - The definition of steps 1 and 2 must name the kernel of the app, or the kernel that step 3 finds. Else the engine gives `UMP030507`.
-- A definition is in its own check-time DLL. The package `Umpire` builds each nested project `Definition/*.csproj` before the project around it, with no reference to its assembly. In package mode, it restores that project first (`_UmpireRestoreAddedReferences`), because the first restore of the project around it does not import the package files. `jobs build` finds the definition assembly of a block from `State/Snapshots/`: it is the snapshot whose files are in the `Definition/` folder of the block. The `sources` of the architecture file are the files of that snapshot. LoadApp loads the definition DLL from `<bin>` and from `<bin>/umpire-definitions/` (`BinReader`, `AppLoader`).
+- A definition is in its own check-time DLL. The package `Umpire` builds each nested project `Definition/*.csproj` before the project around it, with no reference to its assembly. In package mode, it restores that project first (`_UmpireRestoreAddedReferences`), because the first restore of the project around it does not import the package files. `jobs build` finds the definition assembly of a block from `State/Snapshots/`: it is the snapshot whose files are in the `Definition/` folder of the block. The definition sources of the check are the files of that snapshot. LoadApp loads the definition DLL from `<bin>` and from `<bin>/umpire-definitions/` (`BinReader`, `AppLoader`).
   - In .NET the root project does not reference the definition assembly (`ReferenceOutputAssembly="false"`). So the build files of the package `Umpire` copy each definition DLL to `umpire-definitions/` of the output (`_UmpireCopyDefinitions`).
   - In Unity the definition assembly is in `Library/ScriptAssemblies`, so `--bin` has it, and no copy is necessary.
 - A definition can derive from a definition in another DLL, for example of the company. Only the definition project references that DLL.

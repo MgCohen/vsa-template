@@ -35,7 +35,9 @@ sealed class SampleBuild : IDisposable {
     public string Block => temp.Block;
     public StateLayout Layout => new(Path.Combine(Block, "State"));
     public string DefinitionFile => Layout.ArchitectureFile(ArchitectureName);
-    public string[] SnapshotFiles => Directory.Exists(Layout.Snapshots) ? Directory.GetFiles(Layout.Snapshots) : [];
+    public string[] SnapshotFiles => Directory.Exists(Layout.Snapshots)
+        ? [.. Directory.GetFiles(Layout.Snapshots).Where(f => f != SnapshotFile(SampleState.DefinitionProject))]
+        : [];
     public Dictionary<string, string> Options { get; } = new() { ["build_property.UmpireSaveSnapshot"] = "true" };
     public List<AdditionalText> AdditionalFiles { get; } = [];
 
@@ -47,11 +49,11 @@ sealed class SampleBuild : IDisposable {
         return file;
     }
 
-    // The definition goes to State/Architectures/, and the mode to .umpireconfig. The default definition source is a file
-    // that does not exist, so the findings are sure (errors).
-    public void Save(Definition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<FileMark>? sources = null) {
+    // The definition data goes to State/Architectures/, the facts of its concepts to the snapshot of the definition project,
+    // and the mode to .umpireconfig. The default definition source is a file that does not exist, so the findings are sure.
+    public void Save(Definition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<string>? sources = null) {
         Config($"umpire.architecture = \"{ArchitectureName}\"\numpire.check.mode = \"{mode}\"\n");
-        StateFile.Save(DefinitionFile, (definition with { Sources = sources ?? [new FileMark("NoSuchSource.cs", "", 0)] }).Write());
+        SampleState.Save(Layout.Folder, ArchitectureName, definition, sources);
     }
 
     public void SaveSnapshot(Snapshot snapshot) =>

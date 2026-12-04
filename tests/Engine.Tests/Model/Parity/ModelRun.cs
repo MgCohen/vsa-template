@@ -24,7 +24,7 @@ sealed partial class ModelRun : IDisposable {
         State = NewState();
         var own = engine.App.Select(dll => dll.Name).Except(otherProjects).ToList();
         var others = otherProjects.Length == 0 ? [] : new[] { NewState() };
-        var definition = DefinitionExport.Of(new ResolvedArchitecture(engine.Definition));
+        var definition = TypeChains.Resolve(new ResolvedArchitecture(engine.Definition));
         var input = engine.Input(own) with { OtherStates = others };
         State.Save(definition, BlockExport.Of(State, input) with { Mode = Data.CheckMode.Error });
         foreach (var other in others) {

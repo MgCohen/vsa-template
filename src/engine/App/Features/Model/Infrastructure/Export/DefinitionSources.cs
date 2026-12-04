@@ -21,18 +21,6 @@ public static class DefinitionSources {
             .OrderBy(mark => mark.Path, StringComparer.Ordinal)];
     }
 
-    // The source files of the definition: the files of the architecture chain and of the concepts, and each file in the
-    // folders of the architecture chain. The input of ArchitectureFile.Write.
-    public static IReadOnlyList<string> FilesOf(Api.ResolvedArchitecture resolved, IReadOnlyDictionary<string, string> sources) {
-        var packed = resolved.Architecture.Packed?.GetType();
-        var definitions = Chain(resolved.Architecture.GetType()).Concat(packed is null ? [] : Chain(packed)).ToList();
-        var types = definitions.Concat(resolved.Parts.SelectMany(p => Chain(p.Concept!.GetType()))).Distinct();
-        var folders = definitions.Select(t => SourceOf(t, sources)).OfType<string>().Select(file => Path.GetDirectoryName(file)!).ToList();
-        var files = sources.Values.Select(Path.GetFullPath).Where(file => folders.Any(f => BlockPath.IsUnder(f, file)) && File.Exists(file));
-        return [.. types.Select(type => SourceOf(type, sources)).OfType<string>().Concat(files)
-            .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(file => file, StringComparer.Ordinal)];
-    }
-
     static FileMark Mark(Type type, string block, IReadOnlyDictionary<string, string> sources) {
         var dll = type.Assembly.Location;
         if (SourceOf(type, sources) is not { } file) {

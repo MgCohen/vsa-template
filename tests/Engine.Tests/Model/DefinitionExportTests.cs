@@ -16,7 +16,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(definitions))]
     public void Each_decision_of_the_data_is_the_decision_of_the_definition(Architecture definition) {
         var resolved = new ResolvedArchitecture(definition);
-        var data = Data.Definition.Read(DefinitionExport.Of(resolved).Write());
+        var data = TypeChains.Resolve(resolved);
         var parts = Data.Part.All(data);
         var decisions = new Data.Decisions(data, parts);
         var positions = resolved.Parts.Select((part, i) => KeyValuePair.Create(part, i)).ToDictionary();
@@ -40,7 +40,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(definitions))]
     public void The_parts_of_the_data_are_the_parts_of_the_definition(Architecture definition) {
         var resolved = new ResolvedArchitecture(definition);
-        var parts = Data.Part.All(Data.Definition.Read(DefinitionExport.Of(resolved).Write()));
+        var parts = Data.Part.All(TypeChains.Resolve(resolved));
 
         Assert.That(parts.Select(p => $"{p.Name}|{p.Path}|{p.External}|{string.Join(",", p.Types.Select(t => t.FullName))}"),
             Is.EqualTo(resolved.Parts.Select(p => $"{p.Name}|{p.Path}|{p.Assembly}|{string.Join(",", p.Types.Select(t => t.FullName))}")));
@@ -49,7 +49,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(definitions))]
     public void Each_statement_of_the_data_has_the_text_of_the_definition(Architecture definition) {
         var resolved = new ResolvedArchitecture(definition);
-        var data = Data.Definition.Read(DefinitionExport.Of(resolved).Write());
+        var data = TypeChains.Resolve(resolved);
         var compiled = resolved.Compiled;
 
         Assert.Multiple(() => {
@@ -59,6 +59,41 @@ public sealed class DefinitionExportTests {
             Assert.That(data.Matches.Select(m => m.ToString()), Is.EqualTo(compiled.Matches.Select(m => m.Rule)));
             Assert.That(data.Traits.Select(t => t.ToString()), Is.EqualTo(compiled.Traits.Select(t => t.Rule)));
             Assert.That(data.Places, Is.Empty);
+        });
+    }
+
+    [TestCaseSource(nameof(definitions))]
+    public void The_options_of_each_part_of_the_data_are_the_options_of_the_compiler(Architecture definition) {
+        var resolved = new ResolvedArchitecture(definition);
+        var parts = Data.Part.All(TypeChains.Resolve(resolved));
+        var compiled = resolved.Compiled;
+
+        Assert.That(parts.Select(p => $"{p.Path}: {p.Options}"),
+            Is.EqualTo(resolved.Root.Walk().Skip(1).Select(p => $"{p.Path}: {Options(compiled.OptionsByPart[p])}")));
+    }
+
+    [TestCaseSource(nameof(definitions))]
+    public void Two_writes_of_the_data_are_the_same_text(Architecture definition) {
+        var first = DefinitionExport.Of(new ResolvedArchitecture(definition)).Write();
+        var second = DefinitionExport.Of(new ResolvedArchitecture(definition)).Write();
+
+        Assert.Multiple(() => {
+            Assert.That(second, Is.EqualTo(first));
+            Assert.That(first, Does.Not.Contain('\r'.ToString()));
+        });
+    }
+
+    [Test]
+    public void A_concept_with_no_facts_is_a_finding_and_matches_only_itself() {
+        var resolved = new ResolvedArchitecture(new Umpire.Vsa.Definition.VsaArchitecture());
+
+        var none = Data.DataResolve.Of(DefinitionExport.Of(resolved), new NoChains());
+        var all = Data.DataResolve.Of(DefinitionExport.Of(resolved), TypeChains.Of(resolved));
+
+        Assert.Multiple(() => {
+            Assert.That(none.NoFacts, Has.Count.EqualTo(resolved.Parts.Select(p => p.Concept!.GetType()).Distinct().Count()));
+            Assert.That(all.NoFacts, Is.Empty);
+            Assert.That(none.Definition.Uses.Sum(u => u.Pairs.Count), Is.LessThan(all.Definition.Uses.Sum(u => u.Pairs.Count)));
         });
     }
 
@@ -126,6 +161,14 @@ public sealed class DefinitionExportTests {
 
         Assert.That(DefinitionSources.Of(resolved, temp.Block, sources).Select(m => m.Path), Has.Member("EveryForm.cs"));
     }
+
+    static Data.PartOptions Options(PartOptions options) => new(
+        Enum.Parse<Data.Permission>(options.DefaultPermission!.Value.ToString()),
+        Enum.Parse<Data.Boundary>(options.Boundary!.Value.ToString()),
+        options.UseSameConcept!.Value,
+        Enum.Parse<Data.Depth>(options.Depth!.Value.ToString()),
+        Enum.Parse<Data.Access>(options.Access!.Value.ToString()),
+        options.Required!.Value);
 
     static string Text(Decision decision) =>
         $"{decision.Permission} by {decision.Rule?.Text} at {decision.Rule?.Access}";

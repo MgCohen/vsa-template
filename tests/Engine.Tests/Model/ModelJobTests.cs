@@ -130,9 +130,7 @@ public sealed class ModelJobTests {
     }
 
     static void SaveArchitecture(string block, Definition definition, string? state = null) {
-        var file = new StateLayout(state ?? Path.Combine(block, RootConfig.DefaultStatePath)).ArchitectureFile(Name);
-        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, (definition with { Sources = [new FileMark("NoSuchSource.cs", "", 0)] }).Write());
+        SampleState.Save(state ?? Path.Combine(block, RootConfig.DefaultStatePath), Name, definition);
     }
 
     static void SaveSnapshot(string file, Snapshot snapshot) => StateFolder.SaveSnapshot(file, snapshot);

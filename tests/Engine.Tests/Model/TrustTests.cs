@@ -77,7 +77,8 @@ public sealed class TrustTests {
     [Test]
     public void An_old_definition_file_gives_warnings() {
         using var build = Wrong();
-        build.Save(Samples.Layers, sources: [DiskFiles.Mark(build.Block, build.Write("Definition/Layers.cs", "first"))]);
+        build.Write("Definition/Layers.cs", "first");
+        build.Save(Samples.Layers, sources: ["Definition/Layers.cs"]);
         Assert.That(build.Check().HasErrors, Is.True);
 
         build.Write("Definition/Layers.cs", "second");
@@ -89,6 +90,7 @@ public sealed class TrustTests {
     }
 
     [Test]
+    [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the architecture file, so the marks are never empty (F25). See docs/t3-findings.md.")]
     public void A_block_file_with_no_mark_of_the_definition_gives_warnings() {
         using var build = Wrong();
         build.Save(Samples.Layers, sources: []);

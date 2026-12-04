@@ -7,6 +7,7 @@ using System.Text;
 sealed class JsonWriter {
     const int LineDepth = 4;
     const string Step = "  ";
+    const string TagKey = "type";
 
     readonly StringBuilder text = new();
 
@@ -30,6 +31,9 @@ sealed class JsonWriter {
             case Enum or TypeName:
                 JsonText.Write(text, value.ToString()!);
                 break;
+            case ITag tag:
+                Tag(tag);
+                break;
             case IReadOnlyDictionary<string, string> pairs:
                 Items('{', '}', pairs.OrderBy(p => p.Key, StringComparer.Ordinal), depth, pair => Field(pair.Key, pair.Value, depth + 1));
                 break;
@@ -41,6 +45,21 @@ sealed class JsonWriter {
                     field => Field(field.Key, field.Property.GetValue(value)!, depth + 1));
                 break;
         }
+    }
+
+    void Tag(ITag tag) {
+        var data = RecordShape.Of(tag.GetType()).Written(tag).Where(field => field.Key != TagKey).ToList();
+        if (data.Count == 0) {
+            JsonText.Write(text, tag.Type);
+            return;
+        }
+        text.Append('{');
+        Field(TagKey, tag.Type, LineDepth);
+        foreach (var field in data) {
+            text.Append(',');
+            Field(field.Key, field.Property.GetValue(tag)!, LineDepth);
+        }
+        text.Append('}');
     }
 
     void Field(string key, object value, int depth) {

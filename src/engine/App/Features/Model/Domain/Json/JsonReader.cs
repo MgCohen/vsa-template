@@ -32,6 +32,9 @@ static class JsonReader {
                 ? pairs.ToDictionary(p => p.Key, p => (string)p.Value!)
                 : null;
         }
+        if (typeof(ITag).IsAssignableFrom(target)) {
+            return TagJson.Of(target, value) is { } tag ? Record(tag.Type, tag.Fields, place) : null;
+        }
         if (RecordField.ItemOf(target) is { } item) {
             return value is List<object?> list ? Items(item, list, place) : null;
         }

@@ -12,4 +12,6 @@ public interface IModelFacts {
     IReadOnlyList<string> Kernels { get; }
 
     Snapshot Full();
+
+    IReadOnlyList<string>? BasesOf(string fullName);
 }

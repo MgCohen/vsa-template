@@ -34,9 +34,10 @@ public sealed class ModelRun {
             if (target is null && Skipped(project) is { } skipped) {
                 return new ModelRun(project, null, [skipped]);
             }
-            var loaded = target is null ? null : Load(project, source, target);
+            var notices = new List<Finding>();
+            var loaded = target is null ? null : Load(project, source, target, notices);
             return loaded is null && SavesOnly(project.Model, target)
-                ? new ModelRun(project, null, [], source, target)
+                ? new ModelRun(project, null, notices, source, target)
                 : new ModelRun(project, loaded, [], source, target);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException
             or ArgumentException or NotSupportedException) {
@@ -151,18 +152,25 @@ public sealed class ModelRun {
     // outside the block folder is not checked (no project file, for example Unity: checked): State/ does not tell which other project is in an inner block. The
     // compile reads no DLL, so it does not check a use of an external type with no source path (IgnoresUnknown). A block with
     // no architecture file yet (the first build) is not checked: the compile only saves the snapshot.
-    static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, SnapshotTarget target) {
+    static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, SnapshotTarget target, List<Finding> notices) {
         var block = target.BlockFolder;
         if (target.ProjectFile is { } file
             && !string.Equals(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), BlockPath.Full(block), StringComparison.OrdinalIgnoreCase)) {
             return null;
         }
-        var state = StateFiles.At(target.StateFolder, RootOf(target));
+        var read = new Lazy<IModelFacts>(() => source.Read(new ModelQuery(project, block)));
+        var state = StateFiles.At(target.StateFolder, RootOf(target), new CompileChains(() => read.Value));
         if (state.Architectures.Count == 0) {
             return null;
         }
-        var facts = source.Read(new ModelQuery(project, block));
-        if (ArchitectureOf(target, facts) is not { } name || state.Architecture(name) is null) {
+        var facts = read.Value;
+        if (ArchitectureOf(target, facts) is not { } name || state.Architecture(name) is not { } architecture) {
+            return null;
+        }
+        if (architecture.NoFacts.Count > 0) {
+            notices.Add(new Finding(DataCodes.NotInScope, Severity.Info,
+                $"The compile does not check the types of {project.Name}: the compile has no facts of the concepts of {name} "
+                + $"({string.Join(", ", architecture.NoFacts.Select(t => t.FullName))}). The build job checks them."));
             return null;
         }
         var app = StateModel.Load(state, new StateInput(block) {

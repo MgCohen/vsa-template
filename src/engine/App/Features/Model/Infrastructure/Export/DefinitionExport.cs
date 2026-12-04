@@ -3,116 +3,157 @@ namespace Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
 public sealed class DefinitionExport {
+    const string KernelArchitecture = "Umpire.Kernels.Architecture`1";
+
     readonly Api.ResolvedArchitecture resolved;
-    readonly Dictionary<Api.Part, int> positions;
+    readonly Dictionary<Type, int> types = [];
+    readonly Dictionary<Api.Part, string> paths = [];
 
     DefinitionExport(Api.ResolvedArchitecture resolved) {
         this.resolved = resolved;
-        positions = resolved.Root.Walk().Skip(1).Select((part, i) => new KeyValuePair<Api.Part, int>(part, i))
-            .ToDictionary(pair => pair.Key, pair => pair.Value);
     }
 
-    public static Definition Of(Api.ResolvedArchitecture resolved) => new DefinitionExport(resolved).Make();
+    public static DefinitionData Of(Api.ResolvedArchitecture resolved) => new DefinitionExport(resolved).Make();
 
-    static TypeName Name(Type type) => new(type.FullName!, type.Assembly.GetName().Name!);
-
-    static TypeName? NameOrNull(Type? type) => type is null ? null : Name(type);
-
-    static TOut Same<TOut>(Enum value) where TOut : struct, Enum => (TOut)Enum.Parse(typeof(TOut), value.ToString());
-
-    static TOut? SameOrNull<TOut>(Enum? value) where TOut : struct, Enum => value is null ? null : Same<TOut>(value);
-
-    static FolderAlias Alias(Api.FolderAlias alias) => new(alias.Folder, alias.As);
-
-    static List<RuleEntry> Entries(IEnumerable<Api.Entry> entries) => [.. entries.Select(entry => new RuleEntry(
-        Name(entry.Target),
-        [.. entry.Filters.Select(filter => new RuleFilter(Same<FilterKind>(filter.Kind), Name(filter.Target)))],
-        SameOrNull<Access>(entry.Access), SameOrNull<Depth>(entry.Depth), SameOrNull<Boundary>(entry.Boundary)))];
-
-    Definition Make() {
-        var compiled = resolved.Compiled;
-        return new Definition(
-            Definition.CurrentFormat,
-            resolved.Architecture.GetType().FullName!,
-            [.. resolved.Config.FolderAliases.Select(Alias)],
-            [.. resolved.Root.Children.Select(Part)],
-            Uses(compiled.Book.Rules),
-            [.. compiled.Counts.Select((statement, i) => Count(statement, compiled.Book.Counts.ElementAtOrDefault(i)))],
-            [.. compiled.Matches.Select(Match)],
-            [.. compiled.Traits.Zip(compiled.Book.Traits, Trait)],
-            []);
-    }
-
-    IReadOnlyList<int> Positions(IEnumerable<Api.Part> parts) => [.. parts.Select(part => positions[part])];
-
-    IReadOnlyList<int> PositionsWhere(Func<Api.Part, bool> fits) => Positions(resolved.Parts.Where(fits));
-
-    PartDefinition Part(Api.Part part) => new(
-        Name(part.Concept!.GetType()),
-        part.IsGroup,
-        part.IsBlockPlace,
-        part.IsKernelRoot,
-        part.Concept is Api.Blocks.Block,
-        part.Concept is Api.Blocks.App,
-        Options(resolved.OptionsOf(part)),
-        [.. part.Types.Select(Name)],
-        [.. part.Children.Select(Part)],
-        part.Folder,
-        part.Assembly,
-        part.NamePattern is { } name ? NameRule(part, name) : null,
-        NameOrNull(part.TakenByType));
-
-    static PartOptions Options(Api.PartOptions options) => new(
-        Same<Permission>(options.DefaultPermission!.Value),
-        Same<Boundary>(options.Boundary!.Value),
-        options.UseSameConcept!.Value,
-        Same<Depth>(options.Depth!.Value),
-        Same<Access>(options.Access!.Value),
-        options.Required!.Value);
-
-    NameRule NameRule(Api.Part part, Api.NamePattern name) => new(
-        name.Start, name.End, name.OfAGroup, NameOrNull(name.Group), name.GroupOf(part) is { } group ? positions[group] : null);
-
-    List<UseRule> Uses(IReadOnlyList<Api.Rule> rules) {
-        var uses = new List<UseRule>();
-        var start = 0;
-        while (start < resolved.UseRules.Count) {
-            var first = resolved.UseRules[start];
-            var pairs = resolved.UseRules.Skip(start).TakeWhile(rule => rule.Text == first.Text).ToList();
-            var rule = rules.FirstOrDefault(r => r.ToString() == first.Text);
-            uses.Add(new UseRule(
-                rule is null, Entries(rule?.From ?? []), Same<Permission>(first.Permission), Entries(rule?.Targets ?? []),
-                [.. pairs.Select(Pair)]));
-            start += pairs.Count;
+    public static Type? KernelOf(Type type) {
+        for (var current = type; current is not null; current = current.BaseType) {
+            if (current.IsGenericType && current.GetGenericTypeDefinition().FullName == KernelArchitecture) {
+                return current.GetGenericArguments()[0];
+            }
         }
-        return uses;
+        return null;
     }
 
-    UsePair Pair(Api.PartRule rule) => new(
-        positions[rule.From], positions[rule.To], Same<Access>(rule.Access),
-        Positions(rule.Condition.Same), Positions(rule.Condition.Other));
+    static IReadOnlyList<ILimit> Limits(Api.Count count) => count.Min is { } min && min == count.Max
+        ? [new Limit(Limit.Exactly, min)]
+        : [.. new[] { count.Min is { } low ? new Limit(Limit.AtLeast, low) : null, count.Max is { } high ? new Limit(Limit.AtMost, high) : null }
+            .OfType<Limit>()];
 
-    CountRule Count(Api.CountStatement statement, Api.Count? count) => new(
-        Entries(count?.Subjects ?? []),
-        Positions(statement.Subjects),
-        statement.WholeApp,
-        statement.PerPart,
-        count is null,
-        new CountedTypes(
-            statement.CountedParts is null, Positions(statement.CountedParts ?? []),
-            count is { Types: false } ? Name(count.Counted) : null, SameOrNull<Depth>(count?.Depth), NameOrNull(statement.CountedType)),
-        statement.OneKind,
-        statement.Min,
-        statement.Max);
+    static IReadOnlyList<IModifier> OneKind(Api.Count count) => count.OneKind ? [new Modifier(Modifier.OneKind)] : [];
 
-    MatchRule Match(Api.MatchStatement statement) => new(
-        [.. statement.Subjects.Select(part => part.Concept!.GetType()).Distinct().Select(concept => new RuleEntry(Name(concept), []))],
-        Positions(statement.Subjects), Name(statement.Taken),
-        PositionsWhere(p => p.InFamily(statement.Taken)),
-        statement.Group is { } group ? PositionsWhere(p => p.Is(group)) : [],
-        NameOrNull(statement.Group),
-        statement.IsReverse);
+    DefinitionData Make() {
+        var compiled = resolved.Compiled;
+        var parts = resolved.Root.Walk().Skip(1).ToList();
+        var kernel = KernelOf(resolved.Architecture.GetType());
+        Collect(parts, kernel);
+        var rows = parts.Select(Row).ToList();
+        var rules = compiled.Book.Rules.Select(Use)
+            .Concat(compiled.Book.Counts.Select(Count))
+            .Concat(compiled.Book.Traits.Select(Trait));
+        return new DefinitionData(
+            DefinitionData.CurrentVersion,
+            types[resolved.Architecture.GetType()],
+            kernel is null ? null : types[kernel],
+            ModifierOptions.Of(resolved.Config.Defaults),
+            [.. types.Keys.OrderBy(t => types[t]).Select(TypeRow)],
+            [.. resolved.Config.FolderAliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
+            rows,
+            [.. rules]);
+    }
 
-    TraitRule Trait(Api.TraitStatement statement, Api.TraitRule rule) =>
-        new(Entries(rule.Subjects), Positions(statement.Subjects), TraitExport.Of(statement.Condition));
+    void Collect(IReadOnlyList<Api.Part> parts, Type? kernel) {
+        var book = resolved.Compiled.Book;
+        var all = new HashSet<Type> { resolved.Architecture.GetType() };
+        if (kernel is not null) {
+            all.Add(kernel);
+        }
+        foreach (var part in parts) {
+            all.Add(part.Concept!.GetType());
+            all.UnionWith(part.Types);
+            all.UnionWith(part.Matches.SelectMany(m => new[] { m.Taken, m.Group }).OfType<Type>());
+            all.UnionWith(new[] { part.TakenByType, part.NamePattern?.Group }.OfType<Type>());
+        }
+        var entries = book.Rules.SelectMany(r => r.From.Concat(r.Targets)).Concat(book.Counts.SelectMany(c => c.Subjects))
+            .Concat(book.Traits.SelectMany(t => t.Subjects));
+        foreach (var entry in entries) {
+            all.Add(entry.Target);
+            all.UnionWith(entry.Filters.Select(f => f.Target));
+        }
+        all.UnionWith(book.Counts.Select(c => c.Counted));
+        var order = all.OrderBy(t => t.FullName, StringComparer.Ordinal).ThenBy(Assembly, StringComparer.Ordinal).ToList();
+        for (var i = 0; i < order.Count; i++) {
+            types[order[i]] = i;
+        }
+    }
+
+    static string Assembly(Type type) => type.Assembly.GetName().Name!;
+
+    DataType TypeRow(Type type) {
+        var concept = resolved.Parts.FirstOrDefault(p => p.Concept!.GetType() == type);
+        return new DataType(type.FullName!, Assembly(type), concept is null ? [] : ModifierOptions.Of(concept.ConceptOptions));
+    }
+
+    DataPart Row(Api.Part part) {
+        var path = PathOf(part);
+        return new DataPart(
+            types[part.Concept!.GetType()],
+            path,
+            Tags(part),
+            [.. ModifierOptions.Of(part.OwnOptions), .. part.RequiredAtCallSite.Select(Required)],
+            [.. part.Types.Select(t => types[t])],
+            [.. part.Matches.Select(Match)],
+            part.Folder,
+            part.IsExternal ? DataPart.External : null,
+            part.Assembly,
+            part.NamePattern is { } name
+                ? new NamePattern(name.Start, name.End, name.OfAGroup, name.Group is { } group ? types[group] : null)
+                : null,
+            part.TakenByType is { } takenBy ? types[takenBy] : null);
+    }
+
+    string PathOf(Api.Part part) {
+        var own = part.IsGroup ? $"{{{part.Name}}}" : part.Name;
+        var parent = part.Parent is { } above && paths.TryGetValue(above, out var found) ? found + DataPart.Separator : "";
+        var path = parent + own;
+        for (var n = 2; paths.ContainsValue(path); n++) {
+            path = $"{parent}{own}#{n}";
+        }
+        paths[part] = path;
+        return path;
+    }
+
+    static IReadOnlyList<IPartTag> Tags(Api.Part part) => [.. new[] {
+        part.IsGroup ? PartTag.Group : null,
+        part.Concept is Api.Blocks.Block ? PartTag.Block : null,
+        part.IsBlockPlace ? PartTag.BlockPlace : null,
+        part.IsKernelRoot ? PartTag.KernelRoot : null,
+    }.OfType<string>().Select(tag => new PartTag(tag))];
+
+    IModifier Required(KeyValuePair<Type, bool> required) =>
+        new TypeRequired(required.Value ? TypeRequired.Required : TypeRequired.NotRequired, types[required.Key]);
+
+    MatchVerb Match(Api.Match match) => new(
+        MatchVerb.Match, types[match.Taken], match.IsReverse ? [new Modifier(Modifier.Reverse)] : [],
+        match.Group is { } group ? [new InFilter(InFilter.In, types[group], [])] : []);
+
+    Selection Selection(IReadOnlyList<Api.Entry> entries) {
+        var shared = entries.Count > 0 && entries.All(e => e.Filters.SequenceEqual(entries[0].Filters));
+        return new Selection(
+            [.. entries.Select(e => new SelectionEntry(
+                types[e.Target], ModifierOptions.Of(e.Depth, e.Access, e.Boundary), shared ? [] : Filters(e.Filters)))],
+            shared ? Filters(entries[0].Filters) : []);
+    }
+
+    IReadOnlyList<IFilter> Filters(IEnumerable<Api.Filter> filters) => [.. filters.Select(Filter)];
+
+    IFilter Filter(Api.Filter filter) => filter.Kind switch {
+        Api.FilterKind.Under => new UnderFilter(UnderFilter.Under, types[filter.Target]),
+        Api.FilterKind.InSame => new InFilter(InFilter.In, types[filter.Target], []),
+        _ => new InFilter(InFilter.In, types[filter.Target], [new Modifier(Modifier.Other)]),
+    };
+
+    DataRule Use(Api.Rule rule) => new(
+        Selection(rule.From),
+        new UseVerb(UseVerb.Use, Selection(rule.Targets), rule.Permission == Api.Permission.Deny ? [new Modifier(Modifier.Deny)] : []));
+
+    DataRule Count(Api.Count count) => new(
+        Selection(count.Subjects),
+        count.Types
+            ? new CountTypesVerb(CountTypesVerb.CountTypes, types[count.Counted], OneKind(count), Limits(count))
+            : new CountVerb(CountVerb.Count, types[count.Counted],
+                [.. ModifierOptions.Of(count.Depth, null, null), .. OneKind(count)], Limits(count)));
+
+    DataRule Trait(Api.TraitRule rule) => new(
+        Selection(rule.Subjects),
+        new AreVerb(AreVerb.Are, TraitTag.From(TraitExport.Of(rule.Condition))));
 }

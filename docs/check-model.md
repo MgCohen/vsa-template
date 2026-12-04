@@ -36,7 +36,7 @@ A build writes the check state to `State/` at the root of the app (see "State fi
 
 | File | Contains | Only writer |
 |---|---|---|
-| `Architectures/<FullTypeName>.architecture.json` | Parts, rules, names, places, `sources`, `kernel` | ExportModel of `jobs build` (`DefinitionExport`, `ArchitectureFile.Write`) |
+| `Architectures/<FullTypeName>.architecture.json` | The definition data (version 3): types, parts, rules and the explicit options of each level | ExportModel of `jobs build` (`DefinitionExport`, `ArchitectureFile.Write`) |
 | `Snapshots/<Assembly>.snapshot.json` | The facts of a project (version 5): `types`, and the top fields `project`, `root`, `block`, `projectFile`, `target`, `notCompiled` | The analyzer, at the end of a compile |
 | `Stamps/` | The block stamps and the run stamp | The check |
 
@@ -46,7 +46,50 @@ A writer does not write a file again if only its date is different. A writer lea
 
 ### Architecture file
 
-`DefinitionExport` writes the resolved definition (`ResolvedArchitecture.Compiled`), and `Decisions` gives the same decision for each pair of parts. The file has no ID and no rule text: a part is its place in the part tree, a concept or a type is its full name and its assembly, and each rule is its terms. The text of a rule comes from the terms. Each rule form of the definition API has a form as data. A new trait needs a line in `TraitKind`, `TraitExport` and `TraitFit`, and the export fails until then.
+The architecture file holds the definition data, version 3. `DefinitionExport` writes it from the definition as the code wrote it. The file holds no compiled data: no use pairs, no generated rules and no generated counts. The reader (`DataResolve`) makes the resolved definition from the file at each run. `Decisions` then gives the same decision for each pair of parts as the definition API.
+
+```json
+{"version":3,"name":8,"kernel":31,"modifiers":["closed","sameConcept"],
+ "types":[{"name":"Umpire.Architecture.Blocks.App","assembly":"Umpire.Architecture"}],
+ "parts":[{"concept":1,"path":"App","tags":["block"],"folder":"App"},
+          {"concept":13,"path":"App:{Pack}","tags":["group","block","block-place"],"folder":"Packs"}],
+ "rules":[{"selection":{"entries":[{"concept":55}],"filters":[{"type":"under","concept":53}]},
+           "verb":{"type":"use","selection":{"entries":[{"concept":41,"modifiers":["internal"]}]}}}]}
+```
+
+| Field | Contains |
+|---|---|
+| `version` | 3. A file of another version is not read. The next build writes it again |
+| `name`, `kernel` | Indexes into `types`: the architecture type and the `TKernel` of `Architecture<TKernel>`. No `kernel` field if the architecture has no kernel |
+| `modifiers` | The options of the architecture (`ArchitectureConfig.Defaults`) |
+| `types` | Each type that the file names, sorted by name, then by assembly. Each other field names a type by its index. A concept type has the `modifiers` of its `Configure` |
+| `folderAliases` | The folder aliases of the code, if the code sets them |
+| `parts` | One row for each part, in preorder |
+| `rules` | One rule for each statement of the rule book, in the order of the code: the use rules, then the counts, then the traits |
+
+| Part field | Contains |
+|---|---|
+| `concept`, `path` | The concept and the logical key: the concept names from the root, with `:` between them, and `{X}` for a group. The path gives the parent of the part |
+| `tags` | `group`, `block`, `block-place`, `kernel-root` |
+| `modifiers` | The options that `Define` sets on the part, and `requiredType` or `notRequiredType` of an `OfType<T>(required)` |
+| `folder` | The folder as the compiler resolved it. No field if the part has no folder |
+| `type`, `assembly` | An external part: `"type":"external"` and the assembly of the `External` |
+| `types`, `namePattern`, `takenBy`, `matches` | The `OfType` types, the name rule, the `TakenBy<T>` type, and the `Takes` and `TakenBy` matches of the part |
+
+A rule has a `selection` and a `verb`. A selection has `entries` (a concept, with modifiers) and `filters`. The selection holds the filters if all entries have the same filters, else each entry holds its own filters. The verb is `use` (with the modifier `deny` for `Denies`), `count`, `countTypes` or `are`.
+
+| Filter | Meaning |
+|---|---|
+| `under` | A part filter: the part is in the part tree under the concept |
+| `in` | A pair filter: the two types are in the same instance of the group. The modifier `other` gives another instance |
+
+Each tag has the base `ITag` and a role interface (`IModifier`, `IFilter`, `IPartTag`, `ILimit`, `ITraitTag`, `IVerb`). One converter reads and writes each tag. A tag with no data is a word, for example `"closed"`. A tag with data is an object with `type`, for example `{"type":"atLeast","value":3}`.
+
+The reader gets each option from the first level that sets it: the rule entry, the part, the concept, the architecture, then `PartOptions.BuiltIn`. The `.umpireconfig` file is not a level.
+
+The reader gets the base types of each concept from an `IConceptChains`. Thus a rule of a base concept applies to the parts of its derived concepts. The check reads the chains from the facts files in `State/Snapshots/`, then from the library facts that the engine ships, then from the definition that the job loaded (the build job) or from the compilation (the analyzer). A concept with no chain gives a `UMP030802` warning "no facts of concept X", and it matches only itself. The analyzer does not check the types of a project if a concept has no chain (`UMP030807`, info). The build job checks them.
+
+The writer sorts the types, writes the fields in a fixed order and writes LF with no BOM, so two writes give the same bytes. Each rule form of the definition API has a form as data. A new trait needs a line in `TraitKind`, `TraitExport`, `TraitTag` and `TraitFit`, and the export fails until then.
 
 ### Snapshot
 
@@ -95,10 +138,10 @@ A saved project is current if no source file of the project is newer than its fa
 |---|---|
 | Snapshot | The write time of the facts file |
 | Library | The hash and the time of its DLL or of its library file |
-| Architecture file | The `sources`: the path and the hash of each definition file. For a package definition: the definition DLL |
+| Architecture file | The source files of the definition project: the facts file with all its files in `<block>/Definition/`. A file that is newer than that facts file is not current. With no definition project: the architecture file |
 | Block settings | The input files (`.umpireconfig`, the project and config files). The check makes these marks at each run, so they are always current |
 
-An architecture file with no `sources` is not current (`UMP030803`). Thus the compile of a changed definition has no architecture error and does not stop the job that writes the files. A count in the analyzer is a warning if the block has many projects, because a file that is not compiled is in no snapshot.
+A changed definition file is not current (`UMP030803`). Thus the compile of a changed definition has no architecture error and does not stop the job that writes the files. A count in the analyzer is a warning if the block has many projects, because a file that is not compiled is in no snapshot.
 
 ## Analyzer
 

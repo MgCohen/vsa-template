@@ -9,6 +9,7 @@ public class Part : IPartChain {
     readonly HashSet<Type> stacked = [];
     readonly List<Match> matches = [];
     PartOptions options = new();
+    PartOptions conceptOptions = new();
     string? folder;
     bool open;
     bool external;
@@ -32,7 +33,7 @@ public class Part : IPartChain {
     public IReadOnlyList<Part> Children => children;
     public IReadOnlyList<Type> Types => types;
     public string Name => Concept is null ? "(root)" : Concept.Display(Concept.GetType());
-    public PartOptions Options => options.Over(new PartOptions());
+    public PartOptions Options => options.Over(conceptOptions);
     public IEnumerable<Part> Groups => SelfAndAncestors().Where(p => p.IsGroup);
     internal NamePattern? NamePattern { get; private set; }
     internal IReadOnlyList<Type> Placers { get; set; } = [];
@@ -40,6 +41,9 @@ public class Part : IPartChain {
     internal bool IsKernelRoot { get; private set; }
     internal IReadOnlyList<Match> Matches => matches;
     public Type? TakenByType { get; private set; }
+    internal PartOptions OwnOptions => options;
+    internal PartOptions ConceptOptions => conceptOptions;
+    internal IReadOnlyDictionary<Type, bool> RequiredAtCallSite => requiredAtCallSite;
 
     public string Path {
         get {
@@ -196,7 +200,7 @@ public class Part : IPartChain {
         requiredAtCallSite.Clear();
     }
 
-    public bool? RequiredOf(Type type) => requiredAtCallSite.TryGetValue(type, out var value) ? value : options.Required;
+    public bool? RequiredOf(Type type) => requiredAtCallSite.TryGetValue(type, out var value) ? value : Options.Required;
 
     IPartChain IPartChain.Add<T>() => Add<T>();
 
@@ -274,7 +278,7 @@ public class Part : IPartChain {
         var owners = Owners.Of(child.Concept!);
         RefuseOwned(child, owners);
         child.Placers = child.Concept is Block && Owners.Home(child.Concept) is { Count: > 0 } home ? home : Placers;
-        child.options = child.options.Over(PartOptions.From(child.Concept!.ConfigureDefaults));
+        child.conceptOptions = PartOptions.From(child.Concept!.ConfigureDefaults);
         children.Add(child);
         foreach (var type in child.Concept.OfTypes) {
             child.OfType(type);
