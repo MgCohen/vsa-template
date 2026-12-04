@@ -56,7 +56,7 @@ public static class StateModel {
                 $"no architecture of the block {block} is in {state.Layout.Architectures}. Build the block, or set {RootConfig.ArchitectureKey}");
         var architecture = state.Architecture(name)
             ?? throw new InvalidOperationException($"{state.Layout.ArchitectureFile(name)} does not exist. Build the block again");
-        var problems = new List<SnapshotProblem>(state.Problems);
+        var problems = new List<SnapshotProblem>(state.Problems.Concat(architecture.Problems));
         var current = input.Current?.Snapshot;
         var loadedOwn = new List<LoadedSnapshot>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -73,7 +73,7 @@ public static class StateModel {
         var others = Others(state, block, loadedOwn, names, input.Target);
         var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedSnapshot.Of(block, l)).ToList();
         libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names));
-        var settings = Settings(state, input, block, architecture.Definition, own, others) with {
+        var settings = Settings(state, input, block, architecture, own, others) with {
             Projects = [.. loadedOwn.Select(s => s.Snapshot.Project)],
             Libraries = [.. libraries.Select(l => l.Snapshot.Project)],
         };
@@ -86,9 +86,9 @@ public static class StateModel {
     }
 
     // The block settings at each run: the mode, the severities, the folder aliases and the ignored folders from .umpireconfig,
-    // the projects and the targets from the snapshots, and the definition sources from the architecture file.
+    // the projects and the targets from the snapshots, and the definition sources from the facts of the definition project.
     public static BlockSettings Settings(
-        StateFiles state, StateInput input, string block, Definition definition, IReadOnlyList<SavedSnapshot> own,
+        StateFiles state, StateInput input, string block, SavedArchitecture architecture, IReadOnlyList<SavedSnapshot> own,
         IReadOnlyList<LoadedSnapshot> others) {
         var config = UmpireConfig.Find(block);
         var inner = input.InnerBlocks ?? InnerOf(state, block);
@@ -103,7 +103,7 @@ public static class StateModel {
             [.. others.Select(o => o.Root).Distinct(StringComparer.OrdinalIgnoreCase)],
             input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
-            [.. (definition.Sources ?? []).Select(source => source with { Path = Relative(block, state.FullPath(source.Path)) })],
+            DefinitionSources(state, block, architecture),
             [.. Inputs(config, block)],
             Severities(config.Values()),
             [.. own.Select(s => new SnapshotPlace(s.Snapshot.Project, s.File, s.Snapshot.Target))]);
@@ -181,6 +181,28 @@ public static class StateModel {
         }
         return libraries;
     }
+
+    public static Snapshot? Library(string assembly) {
+        try {
+            return Shipped(assembly) is { } file ? SnapshotCache.Read(file) : null;
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
+            return null;
+        }
+    }
+
+    static IReadOnlyList<FileMark> DefinitionSources(StateFiles state, string block, SavedArchitecture architecture) {
+        if (state.DefinitionOf(block) is not { } definition) {
+            return [DiskFiles.Mark(block, architecture.File)];
+        }
+        var written = File.GetLastWriteTimeUtc(definition.File);
+        var sources = definition.Snapshot.Files.Where(f => !f.IsGenerated).Select(definition.Loaded.FileOf)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Select(file => File.GetLastWriteTimeUtc(file) > written ? Old(block, file) : DiskFiles.Mark(block, file))
+            .OrderBy(mark => mark.Path, StringComparer.Ordinal);
+        return written > File.GetLastWriteTimeUtc(architecture.File) ? [.. sources, Old(block, architecture.File)] : [.. sources];
+    }
+
+    static FileMark Old(string block, string file) => DiskFiles.Mark(block, file) with { Hash = FileMark.Unknown, Modified = 0 };
 
     static string? Shipped(string assembly) {
         var folder = Path.GetDirectoryName(typeof(StateModel).Assembly.Location);

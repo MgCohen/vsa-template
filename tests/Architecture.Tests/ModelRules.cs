@@ -28,7 +28,7 @@ public static class ModelRules {
     static IReadOnlyList<RuleFinding> Run(
         Architecture definition, string block, IReadOnlyList<TypeFacts> types, IReadOnlyList<string> innerBlocks,
         Action<Model.AppModel, Model.Report> check) {
-        var exported = DefinitionExport.Of(new ResolvedArchitecture(definition));
+        var exported = TypeChains.Resolve(new ResolvedArchitecture(definition));
         var root = Directory.CreateTempSubdirectory("umpire-rules-").FullName;
         try {
             var actual = Directory.Exists(block) ? block : Directory.CreateDirectory(Path.Combine(root, "block")).FullName;

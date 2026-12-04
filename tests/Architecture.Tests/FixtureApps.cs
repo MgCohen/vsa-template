@@ -62,7 +62,7 @@ static class FixtureApps {
             Config = config ?? file.Values(),
         };
         var settings = BlockExport.Of(state, input) with { Mode = Model.CheckMode.Error };
-        state.Save(DefinitionExport.Of(resolved), settings);
+        state.Save(TypeChains.Resolve(resolved), settings);
         var setup = ExportModelHandler.Setup(options?.References ?? [], settings, configured.BadKeys).ToList();
         return new CheckedApp(state, facts, setup);
     }

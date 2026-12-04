@@ -27,6 +27,20 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F17 | Rules of a base concept | 2 | Text names the base concept |
 | F18 | Counts of `HasTypes<object>` | 2 | Taken types are counted |
 | F19 | Gaps of TakenBy and InSame | 2 | Recorded, no test |
+| F20 | Option level `.umpireconfig` | 3 | Not read |
+| F21 | Concepts with no facts | 3 | Finding, concept matches only itself |
+| F22 | Compile check with no concept facts | 3 | Analyzer skips the block |
+| F23 | Matches on the part rows | 3 | Design change |
+| F24 | Order of the rules | 3 | Uses, counts, traits |
+| F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
+| F26 | Old architecture files | 3 | Not read |
+| F27 | Resolved definition in tests | 3 | Tests write version 3 |
+| F28 | Gaps of the parity oracle | 3 | Recorded, no test |
+| F29 | Group key of a match | 3 | Recorded, short names differ |
+| F30 | Concept options from the first part | 3 | Recorded |
+| F31 | Scope filters in the file | 3 | Recorded |
+| F32 | Missing nullable fields | 3 | Accepted in all records |
+| F33 | Hashes of the definition files | 3 | Hash not used |
 
 ## F1: facts top fields for T1
 
@@ -199,3 +213,115 @@ The surface compare marked data as old in many runs on main, so the check lowere
   - The framework mirror (`PartOf.IsTaken`) and the export of `PartDefinition.TakenBy` have no direct test.
   - `Levels.CallEach` runs a base level one time, at the first kind. A base-level `Uses` or `Denies` can then come before the rules of another kind, so "the later rule wins" can change. `Module.Rules` has only counts, so no finding changes today.
 - **Fix needs:** the Architecture (PR 4) binds by the merged facts. Then use only the base class arguments for the filter, refuse an `InSame` with no match before it, and report a filter on a part with its own folder.
+## F20: option level `.umpireconfig`
+
+- **Break:** the reader resolves each option on the ladder rule entry, part, concept, architecture, `PartOptions.BuiltIn`. `.umpireconfig` is not a level.
+- **Cause:** no config key sets an option of a part.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** add the level `.umpireconfig` to the ladder (between the architecture and `BuiltIn`) when a config key sets an option.
+
+## F21: concepts with no facts
+
+- **Break:** the reader gets the base types of a concept from `IConceptChains`. With no chain, the concept matches only itself, so a rule of its base concept does not apply to its parts.
+- **Cause:** the facts of a definition project have the base chain of its local types only (F2). The facts of `Umpire.Architecture`, `Umpire.Kernels.Definition` and the VSA definition exist only as the library facts of the package. In this repository (source mode), no State folder has them.
+- **Disabled:** the check reads the chains in this order: the facts files in `State/Snapshots/`, the library facts that the engine ships, then the definition that the build job loaded (`TypeChains`, through `ExportModelResult.Chains` and `CheckModelCommand.Chains`) or the compilation of the analyzer (`IModelFacts.BasesOf`). A concept with no chain gives `UMP030802` "no facts of concept X" (`SnapshotProblem` with `IsLibrary`).
+- **Ignored tests:** none. `DefinitionExportTests.A_concept_with_no_facts_is_a_finding_and_matches_only_itself` tests the behavior.
+- **Fix needs:** the Architecture (PR 4) reads the chains from the merged library facts and removes the bridge (the chains of the loaded definition and of the analyzer compilation), or a facts file of the definition project holds the base chain of each concept that it names or places.
+
+## F22: compile check with no concept facts
+
+- **Break:** the analyzer does not check the types of a project if a concept of its architecture has no chain. It gives `UMP030807` (info), and the build job checks the types. Example: `Umpire.Cli` in this repository, because its compilation does not reference the definition assemblies.
+- **Cause:** F21. With wrong chains, the compile gave false `UMP020101` errors, for example "Host uses Plugin" (Plugin is a kind of Module).
+- **Disabled:** `ModelRun.Load` returns no app model when `SavedArchitecture.NoFacts` is not empty.
+- **Ignored tests:** none.
+- **Fix needs:** F21. PR 4 removes the bridge of F21, and the analyzer then checks each project again.
+
+## F23: matches on the part rows
+
+- **Break:** the design names the verb `match` in `rules`. The writer puts each `Takes` and `TakenBy` of a concept on the `matches` list of its part row, with the verb shape (`{"type":"match","concept":3,"filters":[{"type":"in","concept":7}]}`).
+- **Cause:** a match is a declaration of the part in `Define` (PR 2). A rule with a concept selection also selects the parts of that concept that do not declare the match.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision: keep the match on the part, or give a selection a part path.
+
+## F24: order of the rules
+
+- **Break:** the rule book keeps three lists (use rules, counts, traits). The file has the use rules, then the counts, then the traits, each list in the order of the code. The order of the code across the three lists is not in the file. The type place rules are not in the file (F12).
+- **Cause:** `RuleBook.Rules`, `Counts` and `Traits` are separate lists.
+- **Disabled:** none. The resolved definition has one `UseRule` for each statement. The export merged two use rules with the same text that were next to each other. The decisions do not change.
+- **Ignored tests:** none.
+- **Fix needs:** one statement list in the rule book, if the order of the code is necessary.
+
+## F25: definition sources
+
+- **Break:** the file has no `sources`. The definition sources of the check (`BlockSettings.DefinitionSources`) are the files of the facts file of the definition project (all its files in `<block>/Definition/`). A file that is newer than the facts file has an unknown hash, so it is old. If the facts file is newer than the architecture file, the architecture file has an old mark too: the analyzer touches the facts file at each compile of the definition, and the architecture file is from an earlier build. `ArchitectureFile.Write` touches a file with the same text, so a build job makes the file current again. With no definition project, the mark is the architecture file, which is always current. Thus the text "the architecture file has no sources" does not occur.
+- **Cause:** the design removes `sources`.
+- **Disabled:** selection (a) (`StateFiles.ByDefinitionFolder`) selects the architecture whose type is a local type of the definition facts, else the architecture that names a local type (a pack, for example `PackArchitecture` with the kernel concepts of the pack).
+- **Ignored tests:** `TrustTests.A_block_file_with_no_mark_of_the_definition_gives_warnings`.
+- **Changed tests:** `TrustTests.An_old_definition_file_gives_warnings` sets the write time of the definition file explicitly, before and after the facts file. `SampleState` writes the facts file first, then the architecture file one second later.
+- **Fix needs:** a decision if a definition from a package needs a mark (the old mark was the definition DLL).
+
+## F26: old architecture files
+
+- **Break:** the reader does not read an architecture file of another version (`DefinitionData.IsCurrent`). The block has no architecture until the next build writes the file again. This fixes F16.
+- **Cause:** the files of version 2 in `State/Architectures` of a local clone.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** none.
+
+## F27: resolved definition in tests
+
+- **Break:** the hand-built resolved definitions of the tests (`Samples.Layers` and the definitions of `FreshDataTests`, `TrustTests`, `ReferenceTrustTests`, `ModelJobTests`) are not a file. The `StateFolder` file `definition.json` keeps the resolved form (format 2). Only tests use it.
+- **Cause:** version 3 holds the definition as the code wrote it, not the resolved form.
+- **Disabled:** `SampleData` (tests) writes a resolved definition as version 3: full options on each part, the use rules, counts, matches and traits from their entries, and the required counts as `requiredType`. `SampleState` writes the file and a facts file of the definition project with the concepts. `Samples.Layers` is the resolution of `Samples.LayersData`. `FixtureApps`, `ModelRules` and the parity runs use `TypeChains.Resolve` (write version 3, read version 3).
+- **Ignored tests:** none.
+- **Fix needs:** the Architecture (PR 4) replaces the resolved form and `StateFolder`.
+
+## F28: gaps of the parity oracle
+
+- **Break:** the parity tests compare some parts of the resolved definition only as text or as a count. These are the count subjects, the counted parts, the groups of the required counts, the match subjects, the taken parts, the group parts of a match, the trait subjects, the part position of a `NameRule` and `IsApp`. A wrong part with the same text or the same count is not found.
+- **Cause:** the oracle compares the old export and `DataResolve` by text where the two use different part objects.
+- **Disabled:** none.
+- **Ignored tests:** none. No test compares `FactsConceptChains` or `CompileChains` with `TypeChains` on a real definition.
+- **Fix needs:** a compare by part path for each field above, and one chain test on a fixture definition.
+
+## F29: group key of a match
+
+- **Break:** `DataResolve` groups the matches by the full `TypeName` of the concept. The `Compiler` groups them by `Match.ToString()`, which has short names. Two concepts with one short name are one group in the `Compiler` and two groups in `DataResolve`.
+- **Cause:** the port uses the full name, the old code uses the text.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** one key in the two places. The full name is the correct key.
+
+## F30: concept options from the first part
+
+- **Break:** `DefinitionExport` writes the modifiers of a concept from the first part of each concept type. A `Configure` that reads the state of the instance can give other options to other parts of the same type. The other parts then get the options of the first part.
+- **Cause:** version 3 keeps the concept options once for each type.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a rule that `Configure` reads no instance state, or the options of each part on its row.
+
+## F31: scope filters in the file
+
+- **Break:** the rules of the file hold the `Under<Scope>` filters that `RuleBook.InScope` adds. The file holds the rules after this step, not the rules as the code wrote them.
+- **Cause:** the export reads the rule book after `InScope`.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision if the file keeps the scope as a filter or as a field of the scope.
+
+## F32: missing nullable fields
+
+- **Break:** `RecordField` accepts a missing field for each record parameter with a nullable value type. This applies to all records that `JsonReader` reads, also the records of the facts files. A facts file with a missing nullable field reads as null and gives no error.
+- **Cause:** version 3 leaves out `kernel`, `takenBy` and the group of a name pattern when they have no value.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a decision if the facts records need a strict read.
+
+## F33: hashes of the definition files
+
+- **Break:** `DiskFiles.Mark` makes the hash of each definition source file at each run. The check does not read this hash. A source that is newer than the facts file gets an unknown hash. Each other source has the write time of the same run, so `IsCurrent` stops at the write time.
+- **Cause:** `DefinitionSources` uses the general mark of a file.
+- **Disabled:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a mark with the write time only, if the hash time is a problem on a large definition.

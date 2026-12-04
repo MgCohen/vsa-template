@@ -7,7 +7,7 @@ sealed class RecordField {
         Property = property;
         Key = char.ToLowerInvariant(property.Name[0]) + property.Name.Substring(1);
         Missing = MissingOf(property.PropertyType);
-        IsOptional = parameter.HasDefaultValue;
+        IsOptional = parameter.HasDefaultValue || Nullable.GetUnderlyingType(parameter.ParameterType) is not null;
     }
 
     public PropertyInfo Property { get; }

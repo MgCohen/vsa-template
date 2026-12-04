@@ -77,7 +77,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         if (export.IsSuccess) {
             await bus.Publish(new CheckModelCommand(
                 tree.Current.Folder, export.Value.State, job.Mode, app.Value.Projects, tree.InnerFolders, export.Value.Architecture,
-                export.Value.Libraries), ct);
+                export.Value.Libraries, export.Value.Chains), ct);
         } else {
             log.Skip<CheckModelCommand, CheckModelResult>();
         }

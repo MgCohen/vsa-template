@@ -15,9 +15,6 @@ using Umpire.Vsa.Handlers.Commands;
 using Data = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
-// The one writer of State/Architectures/: the definition that LoadApp loaded, with the source files of the definition. The
-// sources are the files of the snapshot of the definition project (the snapshot with its files in <block>/Definition/), else
-// the source files of the definition types in the PDB of the bin DLLs.
 sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadOnlyList<DllFacts>> dlls)
     : CommandHandler<ExportModelCommand, ExportModelResult> {
     public override Task<Result<ExportModelResult>> HandleAsync(IEnvelope<ExportModelCommand> envelope) =>
@@ -34,13 +31,15 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         };
         var state = StateFiles.Of(block, command.State);
         if (state is not null) {
-            ArchitectureFile.Write(app.Architecture, SourcesOf(state, block, command), state.Folder);
+            ArchitectureFile.Write(app.Architecture, state.Folder);
         }
         var problems = new List<Finding>();
-        var libraries = ExternalDlls(command, new ResolvedArchitecture(app.Architecture), problems);
+        var resolved = new ResolvedArchitecture(app.Architecture);
+        var libraries = ExternalDlls(command, resolved, problems);
         return new ExportModelResult(
             [.. Setup(options.References, settings, aliases.BadKeys), .. problems], state?.Folder ?? "", app.Architecture.GetType().FullName!) {
             Libraries = libraries,
+            Chains = TypeChains.Of(resolved),
         };
     }
 
@@ -66,19 +65,6 @@ sealed class ExportModelHandler(RunOptions options, IFactSource<DllQuery, IReadO
         return [.. named.Where(read.ContainsKey)
             .Select(dll => LibraryExport.Of(DllSnapshots.Of([read[dll]], block)[0], DiskFiles.Mark(block, dll)))];
     }
-
-    static IReadOnlyList<string> SourcesOf(StateFiles state, string block, ExportModelCommand command) {
-        if (state.DefinitionOf(block) is { } definition) {
-            return [.. definition.Snapshot.Files.Where(file => !file.IsGenerated).Select(definition.Loaded.FileOf)];
-        }
-        var sources = BinIndex.Sources(command.Bin.Dlls).ToDictionary(s => s.Key, s => s.Value.File);
-        var files = DefinitionSources.FilesOf(new ResolvedArchitecture(command.App.Architecture), sources);
-        return files.Count > 0 ? files : PackageDll(command.App.Architecture);
-    }
-
-    // A definition from a package has no source file on disk: its mark is the definition DLL that the job loaded.
-    static IReadOnlyList<string> PackageDll(Umpire.Architecture.Architecture architecture) =>
-        architecture.GetType().Assembly.Location is { Length: > 0 } dll && File.Exists(dll) ? [dll] : [];
 
     internal static IEnumerable<Finding> Setup(IReadOnlyList<string> references, BlockSettings settings, IReadOnlyList<string> badAliases) {
         var found = references.Where(folder => !Directory.Exists(folder)).Select(folder => new Finding(

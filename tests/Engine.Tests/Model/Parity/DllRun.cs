@@ -41,7 +41,7 @@ sealed class DllRun : IDisposable {
         foreach (var library in Libraries) {
             State.SaveLibrary(library);
         }
-        State.Save(DefinitionExport.Of(new ResolvedArchitecture(definition)), BlockExport.Of(State, Input([.. app.Select(dll => dll.Name)]))
+        State.Save(TypeChains.Resolve(new ResolvedArchitecture(definition)), BlockExport.Of(State, Input([.. app.Select(dll => dll.Name)]))
             with { Mode = Data.CheckMode.Error });
         model = new(() => Data.AppModels.Load(State));
     }

@@ -1,54 +1,75 @@
 namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
+using Umpire.CheckModel.Export;
 
 public sealed class DefinitionTextTests {
     [Test]
-    public void A_definition_is_the_same_text_after_a_read() {
-        var text = Samples.Layers.Write();
+    public void Definition_data_is_the_same_text_after_a_read() {
+        var text = Samples.LayersData.Write();
 
-        Assert.That(Definition.Read(text).Write(), Is.EqualTo(text));
+        Assert.That(DefinitionData.Read(text).Write(), Is.EqualTo(text));
     }
 
     [Test]
-    public void The_text_has_no_rule_text_and_no_ID() {
-        var text = Samples.Layers.Write();
+    public void The_data_of_each_form_is_the_same_text_after_a_read() {
+        var text = ArchitectureFile.Of(new EveryFormArchitecture()).Write();
 
-        Assert.That(text, Does.Not.Contain("Ui uses").And.Not.Contain("\"id\""));
+        Assert.That(DefinitionData.Read(text).Write(), Is.EqualTo(text));
+    }
+
+    [Test]
+    public void The_text_has_the_version_and_no_rule_text_and_no_ID() {
+        var text = Samples.LayersData.Write();
+
+        Assert.That(text, Does.Contain("\"version\":3").And.Not.Contain("Ui uses").And.Not.Contain("\"id\""));
+    }
+
+    [Test]
+    public void A_tag_with_no_data_is_a_word_and_a_tag_with_data_is_an_object() {
+        var text = ArchitectureFile.Of(new EveryFormArchitecture()).Write();
+
+        Assert.That(text, Does.Contain("\"sameConcept\"").And.Contain("\"closed\"")
+            .And.Contain("{\"type\":\"under\",\"concept\":").And.Contain("{\"type\":\"atLeast\",\"value\":1}"));
     }
 
     [Test]
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 
-    [TestCase("\"format\":2", "\"format\":9")]
-    [TestCase("\"children\"", "\"pieces\"")]
+    [TestCase("\"version\":3", "\"version\":9")]
     [TestCase("\"parts\"", "\"pieces\"")]
-    [TestCase("\"Deny\"", "\"Never\"")]
-    public void A_text_of_another_shape_fails(string name, string replacement) {
-        var text = Samples.Layers with { Parts = [Samples.Part(Samples.Ui, "Ui", Samples.Part(Samples.Data, "Data"))] };
+    [TestCase("\"use\"", "\"never\"")]
+    [TestCase("\"concept\"", "\"piece\"")]
+    public void A_text_of_another_shape_fails(string name, string replacement) =>
+        Assert.That(() => DefinitionData.Read(Samples.LayersData.Write().Replace(name, replacement)), Throws.TypeOf<FormatException>());
 
-        Assert.That(() => Definition.Read(text.Write().Replace(name, replacement)), Throws.TypeOf<FormatException>());
+    [Test]
+    public void A_text_of_another_version_is_not_current() {
+        Assert.Multiple(() => {
+            Assert.That(DefinitionData.IsCurrent(Samples.LayersData.Write()), Is.True);
+            Assert.That(DefinitionData.IsCurrent("{\"format\":2,\"name\":\"Layers\"}"), Is.False);
+        });
     }
 
     [Test]
     public void A_field_that_is_missing_fails() =>
-        Assert.That(() => Definition.Read("{\"format\":2}"), Throws.TypeOf<FormatException>().With.Message.Contains("name"));
+        Assert.That(() => DefinitionData.Read("{\"version\":3}"), Throws.TypeOf<FormatException>().With.Message.Contains("name"));
 
     [TestCase("")]
     [TestCase("{")]
-    [TestCase("{\"format\":2,}")]
-    [TestCase("{\"format\":2} x")]
-    [TestCase("{\"format\":\"1\"}")]
-    [TestCase("{\"format\":{}}")]
-    [TestCase("{\"format\":2,\"name\":{\"a\":1}}")]
-    public void A_text_that_is_not_the_JSON_of_a_definition_fails(string text) =>
-        Assert.That(() => Definition.Read(text), Throws.TypeOf<FormatException>());
+    [TestCase("{\"version\":3,}")]
+    [TestCase("{\"version\":3} x")]
+    [TestCase("{\"version\":\"1\"}")]
+    [TestCase("{\"version\":{}}")]
+    [TestCase("{\"version\":3,\"name\":{\"a\":1}}")]
+    public void A_text_that_is_not_the_JSON_of_definition_data_fails(string text) =>
+        Assert.That(() => DefinitionData.Read(text), Throws.TypeOf<FormatException>());
 
     [Test]
     public void A_name_with_special_characters_is_the_same_after_a_read() {
-        var definition = Samples.Layers with { Name = "a \"b\" \\ \n\t\u0001 é" };
+        var data = Samples.LayersData with { Types = [new DataType("a \"b\" \\ \n\t\u0001 é", "Sample", []), .. Samples.LayersData.Types.Skip(1)] };
 
-        Assert.That(Definition.Read(definition.Write()).Name, Is.EqualTo(definition.Name));
+        Assert.That(DefinitionData.Read(data.Write()).NameType.FullName, Is.EqualTo(data.NameType.FullName));
     }
 }

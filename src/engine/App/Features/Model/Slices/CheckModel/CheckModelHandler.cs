@@ -23,7 +23,7 @@ sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folde
         var block = Path.GetFullPath(command.Block);
         Report report;
         try {
-            if (StateFiles.Of(block, command.State) is not { } state) {
+            if (StateFiles.Of(block, command.State, command.Chains) is not { } state) {
                 // In the build job (Projects given), a used block with no .umpireconfig has no State/: it is not checked.
                 report = new Report();
                 if (command.Projects is null) {

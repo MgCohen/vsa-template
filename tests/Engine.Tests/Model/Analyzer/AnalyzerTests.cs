@@ -82,6 +82,18 @@ public sealed class AnalyzerTests {
     }
 
     [Test]
+    public void A_compile_with_no_facts_of_the_concepts_gives_the_notice_also_with_no_save() {
+        using var build = new SampleBuild();
+        build.Write("Ui/Screen.cs", Screen);
+        File.Delete(build.SnapshotFile(SampleState.DefinitionProject));
+        build.Options["build_property.UmpireSaveSnapshot"] = "false";
+
+        var diagnostics = build.Analyze(build.Compile("Sample", "Ui/Screen.cs"));
+
+        Assert.That(diagnostics.Select(d => d.Id), Has.Member("UMP030807"));
+    }
+
+    [Test]
     public void A_bad_definition_is_a_warning() {
         using var build = new SampleBuild();
         build.Write("Ui/Screen.cs", Screen);
