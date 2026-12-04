@@ -39,7 +39,7 @@ public static class StateModel {
     // can read the definition file).
     public static string? DefinitionNameOf(StateFiles state, string block, IReadOnlyList<SavedFacts> own, string? loaded) =>
         state.ByDefinitionFolder(block)
-        ?? state.ByKernel(AppKernels.Of(own.Select(s => s.ProjectFacts)))
+        ?? state.ByKernel(AppKernels.Of(own.Select(s => s.ProjectFacts), state.Facts.Select(s => s.ProjectFacts)))
         ?? Configured(block)
         ?? loaded;
 

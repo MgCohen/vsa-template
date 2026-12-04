@@ -12,7 +12,7 @@ The items below still need a fix. The full text of each item is in its section.
 |---|---|
 | Facts | 4 |
 | Definition data | 7 |
-| Architecture | 5 |
+| Architecture | 4 |
 | Stamps | 4 |
 | Rules and API | 5 |
 | Docs and tests | 6 |
@@ -36,7 +36,6 @@ The items below still need a fix. The full text of each item is in its section.
 
 ### Architecture
 
-- F8: merge the library facts of the definition assemblies.
 - F17: resolve an entry of a base concept to its kinds.
 - F42: measure the load time on a large `State/` folder.
 - F68: decide if a used block outside the `State/` scope needs facts, or a finding.
@@ -77,7 +76,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F5 | Member names | 1 | Fixed: version 7, 5 tests ignored |
 | F6 | Generated files | 1 | Test changed |
 | F7 | Freshness of library facts | 1 | Fixed in CR35: facts next to the DLL |
-| F8 | Architecture selection by kernel | 1 | App kernel only |
+| F8 | Architecture selection by kernel | 1 | Fixed: chain from all State facts |
 | F9 | Old facts and surfaces | 1 | Tests removed |
 | F10 | Findings that old data hid | 1 | Fixed: rule restored |
 | F11 | Kinds of uses | 1 | All read as Type |
@@ -206,7 +205,8 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** the facts file has no `architecture` field (K14). The check selects the architecture by the Definition/ folder, then by the kernel chain of the app class, then by `umpire.architecture`.
 - **Cause:** the kernel chain comes from the facts (`AppKernels`): the type argument of `IAppEntry<T>` and its base chain. A kernel base outside all loaded facts is not in the chain.
 - **Disabled:** none.
-- **Fix needs:** the Architecture (PR 4) merges the library facts of the definition assemblies. Then the chain is complete.
+- **Fixed:** `AppKernels` finds the kernel in all facts files of `State/`, with the local entry first, so the chain of a kernel in another project is complete. A kernel only in a library is its own chain, and the kernel field of a definition names it. Test: `AppKernelsTests`.
+- **Fix needs:** none.
 
 ## F9: old facts and surfaces
 
