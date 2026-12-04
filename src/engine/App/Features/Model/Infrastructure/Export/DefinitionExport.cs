@@ -7,7 +7,7 @@ public sealed class DefinitionExport {
 
     readonly Api.ResolvedDefinition resolved;
     readonly Dictionary<Type, int> types = [];
-    readonly Dictionary<Api.Part, string> paths = [];
+    readonly Dictionary<Api.Part, string> ids = [];
 
     DefinitionExport(Api.ResolvedDefinition resolved) {
         this.resolved = resolved;
@@ -84,10 +84,10 @@ public sealed class DefinitionExport {
     }
 
     DataPart Row(Api.Part part) {
-        var path = PathOf(part);
+        var id = IdOf(part);
         return new DataPart(
             types[part.Concept!.GetType()],
-            path,
+            id,
             Tags(part),
             [.. ModifierOptions.Of(part.OwnOptions), .. part.RequiredAtCallSite.Select(Required)],
             [.. part.Types.Select(t => types[t])],
@@ -101,15 +101,15 @@ public sealed class DefinitionExport {
             part.TakenByType is { } takenBy ? types[takenBy] : null);
     }
 
-    string PathOf(Api.Part part) {
+    string IdOf(Api.Part part) {
         var own = part.IsGroup ? $"{{{part.Name}}}" : part.Name;
-        var parent = part.Parent is { } above && paths.TryGetValue(above, out var found) ? found + DataPart.Separator : "";
-        var path = parent + own;
-        for (var n = 2; paths.ContainsValue(path); n++) {
-            path = $"{parent}{own}#{n}";
+        var parent = part.Parent is { } above && ids.TryGetValue(above, out var found) ? found + DataPart.Separator : "";
+        var id = parent + own;
+        for (var n = 2; ids.ContainsValue(id); n++) {
+            id = $"{parent}{own}#{n}";
         }
-        paths[part] = path;
-        return path;
+        ids[part] = id;
+        return id;
     }
 
     static IReadOnlyList<IPartTag> Tags(Api.Part part) => [.. new[] {

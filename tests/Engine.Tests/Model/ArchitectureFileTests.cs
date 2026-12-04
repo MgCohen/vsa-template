@@ -57,7 +57,7 @@ public sealed class ArchitectureFileTests {
     }
 
     [TestCase("\"concept\":1", "\"concept\":99", "type index 99")]
-    [TestCase("\"path\":\"Ui\"", "\"path\":\"Missing:Ui\"", "parent path Missing")]
+    [TestCase("\"id\":\"Ui\"", "\"id\":\"Missing:Ui\"", "parent id Missing")]
     public void A_bad_architecture_file_gives_a_format_error(string from, string to, string text) {
         var file = SampleData.Of(Samples.Layers).Write();
         Assert.That(file, Does.Contain(from));

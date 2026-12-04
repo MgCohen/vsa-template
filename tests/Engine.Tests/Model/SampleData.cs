@@ -5,7 +5,7 @@ using Umpire.CheckModel;
 sealed class SampleData {
     readonly Definition definition;
     readonly List<PartDefinition> parts = [];
-    readonly List<string> paths = [];
+    readonly List<string> ids = [];
     readonly Dictionary<TypeName, int> types = [];
 
     SampleData(Definition definition) {
@@ -44,20 +44,20 @@ sealed class SampleData {
 
     void Walk(PartDefinition part, string parent) {
         var own = part.IsGroup ? $"{{{part.Concept.Display}}}" : part.Concept.Display;
-        var path = parent + own;
-        for (var n = 2; paths.Contains(path); n++) {
-            path = $"{parent}{own}#{n}";
+        var id = parent + own;
+        for (var n = 2; ids.Contains(id); n++) {
+            id = $"{parent}{own}#{n}";
         }
         parts.Add(part);
-        paths.Add(path);
+        ids.Add(id);
         foreach (var child in part.Children) {
-            Walk(child, path + DataPart.Separator);
+            Walk(child, id + DataPart.Separator);
         }
     }
 
     DataPart Row(PartDefinition part, int position) => new(
         types[part.Concept],
-        paths[position],
+        ids[position],
         [.. new[] {
             part.IsGroup ? PartTag.Group : null, part.IsBlock ? PartTag.Block : null,
             part.IsBlockPlace ? PartTag.BlockPlace : null, part.IsKernelRoot ? PartTag.KernelRoot : null,

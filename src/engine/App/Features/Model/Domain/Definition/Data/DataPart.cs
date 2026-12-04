@@ -2,7 +2,7 @@ namespace Umpire.CheckModel;
 
 public sealed record DataPart(
     int Concept,
-    string Path,
+    string Id,
     IReadOnlyList<IPartTag> Tags,
     IReadOnlyList<IModifier> Modifiers,
     IReadOnlyList<int> Types,
