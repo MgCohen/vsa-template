@@ -54,8 +54,8 @@ public static class StateModel {
     }
 
     static bool IsInnerDefinition(SavedFacts saved, string block, IReadOnlyList<string> ignoredFolders) {
-        var folder = BlockPath.Full(saved.Loaded.Root);
-        return DefinitionType.IsFolderName(Path.GetFileName(folder)) && BlockPath.IsUnder(block, Path.GetDirectoryName(folder)!)
+        var folder = BlockPath.Full(saved.ProjectFacts.Folder ?? saved.Loaded.Root);
+        return DefinitionType.BlockFolder(Path.Combine(folder, DefinitionType.FolderName)) is { } owner && BlockPath.IsUnder(block, owner)
             && !DefinitionFolder.IsSkippedSource(block, folder, ignoredFolders);
     }
 
@@ -192,7 +192,7 @@ public static class StateModel {
             if (Shipped(assembly) is { } shipped) {
                 try {
                     libraries.Add(LoadedFacts.Of(block,
-                        FactsText.Read(StateFile.Read(shipped)) with { Source = DiskFiles.Mark(block, shipped) }));
+                        FactsCache.Read(shipped) with { Source = DiskFiles.Mark(block, shipped) }));
                     continue;
                 } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
                     names.Remove(assembly);

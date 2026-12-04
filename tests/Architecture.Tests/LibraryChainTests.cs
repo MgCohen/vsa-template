@@ -20,7 +20,7 @@ public sealed class LibraryChainTests {
     public void A_module_count_of_a_feature_is_checked_with_the_library_facts_in_State() {
         using var state = Block(new VsaDefinition(), "App/Features/Notes/Domain/Note.cs");
         foreach (var library in libraries.Value) {
-            state.Save(library with { Block = "libraries/" + library.Project });
+            state.Save(library);
         }
 
         Assert.That(ModuleCounts(state, new VsaDefinition(), []), Has.Some.Contains("Notes"));
@@ -29,7 +29,7 @@ public sealed class LibraryChainTests {
     [Test]
     public void A_module_count_of_a_feature_is_checked_with_the_library_facts_of_the_package() {
         using var state = Block(new VsaDefinition(), "App/Features/Notes/Domain/Note.cs");
-        var shipped = libraries.Value.Select(library => Model.FactsText.Read(library.Write())).ToList();
+        var shipped = libraries.Value.Select(library => Model.FactsText.Read(library.Write(), library.Project)).ToList();
 
         Assert.That(ModuleCounts(state, new VsaDefinition(), shipped), Has.Some.Contains("Notes"));
     }
@@ -37,7 +37,7 @@ public sealed class LibraryChainTests {
     [Test]
     public void A_module_count_of_a_pack_variant_is_checked_with_the_library_facts() {
         using var state = Block(new EcsDefinition(), "App/EcsFeatures/Combat/Components/Health.cs");
-        var shipped = libraries.Value.Select(library => Model.FactsText.Read(library.Write())).ToList();
+        var shipped = libraries.Value.Select(library => Model.FactsText.Read(library.Write(), library.Project)).ToList();
 
         Assert.That(ModuleCounts(state, new EcsDefinition(), shipped), Has.Some.Contains("Combat"));
     }

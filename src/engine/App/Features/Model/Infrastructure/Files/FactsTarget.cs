@@ -6,7 +6,7 @@ using Umpire.Utility;
 
 // The block root is the folder of the nearest .umpireconfig (P-5).
 public sealed record FactsTarget(
-    string File, string Block, string? ProjectFile, string? ConfiguredDefinition, string BlockFolder, string StateFolder,
+    string File, string? ProjectFile, string? ConfiguredDefinition, string BlockFolder, string StateFolder,
     string RootFolder = "") {
     public static FactsTarget? Of(CompileProject project) {
         if (project.ConfigPath is not { Length: > 0 } config
@@ -21,7 +21,6 @@ public sealed record FactsTarget(
         }
         return new FactsTarget(
             new StateLayout(root.StateFolder).FactsFile(project.Name, model.TargetFrameworks, model.Target),
-            Relative(root.Folder, folder),
             model.ProjectFile is { Length: > 0 } file ? Relative(root.Folder, file) : null,
             RootConfig.DefinitionNameOf(nearest),
             folder,
@@ -32,22 +31,31 @@ public sealed record FactsTarget(
     public string? DefinitionNameOf(string? fromDefinitionFolder, string? fromKernel) =>
         fromDefinitionFolder ?? fromKernel ?? ConfiguredDefinition;
 
-    // A saved project file that no longer exists marks a stale facts file (a moved or renamed project): the analyzer writes over it,
-    // as the clean step would delete it.
-    public string? OtherProjectFile() {
-        if (ProjectFile is null || !System.IO.File.Exists(File)) {
+    // A saved facts file of another project with the same assembly name: no saved source file is a source file of this compile, and a
+    // saved source file still exists. A saved file with no source file on disk is stale (a moved or renamed project): the analyzer
+    // writes over it, as the clean step would delete it.
+    public string? OtherProject(ProjectFacts current) {
+        if (RootFolder.Length == 0 || !System.IO.File.Exists(File)) {
             return null;
         }
         try {
-            return FactsText.Read(StateFile.Read(File)).ProjectFile is { } saved
-                && !string.Equals(saved, ProjectFile, RelativePath.Comparison)
-                && (RootFolder.Length == 0 || System.IO.File.Exists(Path.Combine(RootFolder, saved)))
-                ? saved
+            var read = FactsText.Read(StateFile.Read(File));
+            if (read.ProjectFile is { } project && ProjectFile is not null) {
+                return !string.Equals(project, ProjectFile, RelativePath.Comparison) && System.IO.File.Exists(Path.Combine(RootFolder, project))
+                    ? project
+                    : null;
+            }
+            var saved = Written(read);
+            var own = new HashSet<string>(Written(current), StringComparer.OrdinalIgnoreCase);
+            return saved.Count > 0 && !saved.Any(own.Contains) && saved.Any(path => System.IO.File.Exists(Path.Combine(RootFolder, path)))
+                ? FactsPaths.FolderOf(saved)
                 : null;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return null;
         }
     }
+
+    static List<string> Written(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
 
     static string Relative(string root, string path) => RelativePath.Of(root, path).Replace('\\', '/');
 }

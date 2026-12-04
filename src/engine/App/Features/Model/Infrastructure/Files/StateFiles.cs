@@ -4,7 +4,7 @@ using Umpire.Config;
 using Umpire.Utility;
 
 // The State/ folder of one root config. The check reads only these files: State/Definitions/ and State/Facts/.
-// The paths in the facts files (block, projectFile) and in the definition files (sources) are relative to Root.
+// The paths in the facts files and in the definition files (sources) are relative to Root.
 public sealed class StateFiles {
     const string DefinitionFolder = "Definition";
 
@@ -44,8 +44,11 @@ public sealed class StateFiles {
     public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
         var root = RootConfig.Find(block);
         var folder = given is { Length: > 0 } ? Path.GetFullPath(given) : root?.StateFolder;
-        return folder is null ? null : new StateFiles(folder, RootOf(root, folder), chains);
+        return folder is null ? null : new StateFiles(folder, RootOf(OwnerOf(folder) ?? root, folder), chains);
     }
+
+    static RootConfig? OwnerOf(string folder) =>
+        Path.GetDirectoryName(folder) is { } parent && RootConfig.Find(parent) is { } owner && IsSame(owner.StateFolder, folder) ? owner : null;
 
     public static StateFiles At(string folder, string root, IConceptChains? chains = null) => new(folder, root, chains);
 
@@ -87,16 +90,25 @@ public sealed class StateFiles {
     public SavedDefinition? Definition(string fullTypeName) =>
         Definitions.FirstOrDefault(a => a.Name == fullTypeName);
 
-    // The clean step: deletes each facts file whose project file does not exist. It returns the deleted files.
+    // The clean step: deletes each facts file whose project file does not exist (with no project file, whose project folder does not
+    // exist), and each facts file that a newer facts file of another project covers (an assembly that got a new name). It returns the
+    // deleted files.
     public IReadOnlyList<string> Clean() {
-        var removed = new List<string>();
+        var saved = new List<CleanEntry>();
         foreach (var file in Files(Layout.Facts, StateLayout.FactsExtension)) {
             try {
-                if (FactsCache.Read(file).ProjectFile is { Length: > 0 } project && !File.Exists(FullPath(project))) {
-                    File.Delete(file);
-                    removed.Add(file);
-                }
+                var facts = FactsCache.Read(file);
+                saved.Add(new CleanEntry(file, facts.Project, facts.ProjectFile, WrittenPaths(facts), facts.Written));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
+                continue;
+            }
+        }
+        var removed = new List<string>();
+        foreach (var entry in saved.Where(entry => IsGone(entry) || IsCovered(entry, saved))) {
+            try {
+                File.Delete(entry.File);
+                removed.Add(entry.File);
+            } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
             }
         }
@@ -116,18 +128,30 @@ public sealed class StateFiles {
         var found = new List<SavedFacts>();
         foreach (var file in Files(Layout.Facts, StateLayout.FactsExtension)) {
             try {
-                var facts = FactsCache.Read(file);
-                if (facts.ProjectFile is { Length: > 0 } project && !File.Exists(FullPath(project))) {
-                    continue;
-                }
-                var block = facts.Block is { Length: > 0 } relative ? FullPath(relative) : Root;
-                found.Add(new SavedFacts(file, facts, LoadedFacts.Of(block, facts)));
+                var read = FactsCache.Read(file);
+                var folder = FolderOf(read);
+                var facts = read with { Root = Root, Folder = folder, Block = RootConfig.BlockOf(Root, folder) };
+                found.Add(new SavedFacts(file, facts, LoadedFacts.Of(Root, facts)));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
                 problems.Add(new FactsProblem(Path.GetFileName(file), file, e.Message));
             }
         }
         return found;
     }
+
+    string FolderOf(ProjectFacts facts) => facts.ProjectFile is { Length: > 0 } project
+        ? Path.GetDirectoryName(FullPath(project))!
+        : FullPath(FactsPaths.FolderOf(WrittenPaths(facts)));
+
+    bool IsGone(CleanEntry entry) => entry.ProjectFile is { Length: > 0 } project
+        ? !File.Exists(FullPath(project))
+        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(entry.Paths)));
+
+    static bool IsCovered(CleanEntry entry, IReadOnlyList<CleanEntry> all) => all.Any(other =>
+        other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)
+        && other.Paths.Intersect(entry.Paths, StringComparer.OrdinalIgnoreCase).Any());
+
+    static List<string> WrittenPaths(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
 
     List<SavedDefinition> ReadDefinitions() {
         var found = new List<SavedDefinition>();

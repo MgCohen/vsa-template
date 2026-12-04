@@ -52,6 +52,20 @@ public sealed class RootConfig {
         return UmpireConfig.Find(common.Length > 0 ? common : folders[0]).FilePath;
     }
 
+    public static string BlockOf(string root, string folder) {
+        var top = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        for (var current = new DirectoryInfo(Path.GetFullPath(folder)); current is not null; current = current.Parent) {
+            var path = current.FullName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (!IsSameOrUnder(top, path)) {
+                break;
+            }
+            if (File.Exists(Path.Combine(path, UmpireConfig.FileName))) {
+                return path.Length == top.Length ? "." : path.Substring(top.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
+            }
+        }
+        return ".";
+    }
+
     public static string ReadText(string file) => File.ReadAllText(file);
     public static string? DefinitionNameOf(UmpireConfig config) =>
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;

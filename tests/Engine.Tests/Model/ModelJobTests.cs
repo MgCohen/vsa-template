@@ -66,7 +66,7 @@ public sealed class ModelJobTests {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen, store);
         var file = FactsFileOf(temp.Block);
-        SaveFacts(file, ProjectFacts.Of("Sample", [screen, store]) with { Block = ".", ProjectFile = "Gone/Sample.csproj" });
+        SaveFacts(file, ProjectFacts.Of("Sample", [screen with { Path = "Gone/" + screen.Path }, store with { Path = "Gone/" + store.Path }]));
 
         var result = await Run(temp.Block);
 
@@ -125,8 +125,11 @@ public sealed class ModelJobTests {
             File.WriteAllText(config, $"umpire.check.mode = \"Error\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
         }
         SaveDefinition(temp.Block, definition, state);
+        foreach (var folder in files.Select(f => Path.GetDirectoryName(f.Path) ?? "").Append("Definition")) {
+            Directory.CreateDirectory(Path.Combine(temp.Block, folder));
+        }
         SaveFacts(new StateLayout(state).FactsFile("Sample", null, null),
-            ProjectFacts.Of("Sample", files) with { Block = ".", Root = temp.Block });
+            ProjectFacts.Of("Sample", files) with { Root = temp.Block });
     }
 
     static void SaveDefinition(string block, Definition definition, string? state = null) {

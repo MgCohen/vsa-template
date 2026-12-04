@@ -1,7 +1,6 @@
 namespace Umpire.CheckModel;
 
 using System.Text;
-using System.Text.RegularExpressions;
 using Umpire.Config;
 using Umpire.Utility;
 
@@ -9,8 +8,6 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
     const string LibraryPrefix = "libraries/";
     const string CarriageReturn = "\r\n";
     const string LineFeed = "\n";
-    const string NoRoot = "\"root\":\"\"";
-    static readonly Regex RootField = new(@"""root""\s*:\s*""(?:[^""\\]|\\.)*""", RegexOptions.Compiled);
 
     public string Path => StampFiles.PathOf(Root, Block);
 
@@ -26,8 +23,6 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
 
     public static string HashOf(string text) =>
         PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(text.Replace(CarriageReturn, LineFeed)));
-
-    public static string FactsHashOf(string text) => HashOf(RootField.Replace(text, NoRoot));
 
     public StampState Read(string? loaded) =>
         new(File, Path, StampFiles.Read(File), true, Definition(loaded), Facts(), Configs());
@@ -53,7 +48,7 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
 
     IReadOnlyList<StampInput> Facts() {
         var facts = Files(State.Layout.Facts, StateLayout.FactsExtension)
-            .Select(file => new StampInput(System.IO.Path.GetFileName(file), FactsHashOf(Text(file))));
+            .Select(file => new StampInput(System.IO.Path.GetFileName(file), HashOf(Text(file))));
         var libraries = StateModel.ShippedLibraries()
             .Select(file => new StampInput(LibraryPrefix + System.IO.Path.GetFileName(file), HashOf(Text(file))));
         return [.. facts, .. libraries];
