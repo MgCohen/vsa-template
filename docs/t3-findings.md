@@ -42,11 +42,15 @@ The design source is the page "State File Shapes" (Agreed tab and Final review l
 | F32 | Missing nullable fields | 3 | Accepted in all records |
 | F33 | Hashes of the definition files | 3 | Hash not used |
 | F34 | T1 hand-over done: block.json, BlockSettings and the old layout removed | 4 | Done, tests moved to State/ |
-| F35 | Two base types of one type in the facts | 4 | The load throws |
+| F35 | Two base types of one type in the facts | 4 | Local entry wins, old-facts finding |
 | F36 | Partial type in two instances | 4 | Finding `UMP020207` |
 | F37 | Dead code after the Architecture | 4 | Removed, tests changed |
 | F38 | Concept chains from the merged facts | 4 | Bridge kept in source mode |
 | F39 | Parity runs on the State/ layout | 4 | Compile only, still ignored |
+| F40 | Edge cases of `UMP020207` | 4 | Recorded, 1 test added |
+| F41 | Order of the full-name lookup in `MergedChains` | 4 | Recorded |
+| F42 | Full load before the NoFacts step in the analyzer | 4 | Recorded |
+| F43 | No test of the shipped `libraries/` step | 4 | Recorded |
 
 ## F1: facts top fields for T1
 
@@ -361,10 +365,10 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F35: two base types of one type in the facts
 
-- **Break:** the app model merges the types of all facts files into one entry for each full name and assembly (`AppModel.MergedTypes`). If two facts files give two different base types for one type, `StateModel.Load` throws `InvalidOperationException`: "<Type> (<Assembly>) has two base types in the facts: <A> in <project> and <B> in <project>. Build the projects again, so that each facts file has the same type." The check job gives `UMP030801` with this text, and the analyzer gives `UMP030801` as a warning.
-- **Cause:** the merge rule of the plan: the entry with more data wins, an empty value takes the other value, two values throw.
-- **Disabled:** the merge compares only the target of the direct base relation. It does not compare the type arguments, the tags or the interfaces, because an outside entry has fewer tags and relations than a local entry.
-- **Tests:** `ArchitectureShapeTests.Two_base_types_of_one_type_in_two_facts_files_stop_the_load` and `A_type_in_two_facts_files_is_one_merged_type_with_the_data_of_both`.
+- **Break:** the app model merges the types of all facts files into one entry for each full name and assembly (`AppModel.MergedTypes`). The entry with source files (the local entry of the project of the type) is complete: its base and its interfaces are the values of the type, and `Base == null` is `System.Object`. An outside entry does not override or fill a local entry. Only outside entries merge with each other: the entry with more data wins, and an empty value takes the other value. Two different base types do not stop the load. They give a `BaseConflict` (`AppModel.BaseConflicts`), and the check gives `UMP030803` (`DataCodes.OldSnapshot`): "The facts of <Type> (<Assembly>) have two base types: <A> in <project> (<file>) and <B> in <project> (<file>). The check uses <A>. One facts file is old." The local value wins. Two local entries of one type: the first entry wins, and the check gives the same finding. The analyzer gives the finding only for a type of the project or of a referenced project.
+- **Cause:** each facts file writes the base of each outside type that one of its types derives from (`FactsWriter.Outside`). If project A changes the base of a type, the facts file of project B keeps the old base until B builds again. A multi-target `#if` base gives two bases at each build too. A throw stops the check of the block and the save of the facts of A.
+- **Disabled:** the merge compares only the target of the direct base relation. It does not compare the type arguments, the tags or the interfaces, because an outside entry has fewer tags and relations than a local entry. A local entry with no base and an outside entry with a base give no finding.
+- **Tests:** `ArchitectureShapeTests.The_local_entry_of_a_type_wins_over_an_outside_entry_and_takes_no_value_from_it`, `Two_outside_entries_of_one_type_merge_their_values`, `An_old_base_in_an_outside_entry_is_an_old_facts_finding_and_the_local_base_wins` and `Two_old_bases_in_outside_entries_are_an_old_facts_finding_and_do_not_stop_the_load`.
 - **Ignored tests:** none.
 - **Fix needs:** none. A merge of the tags needs a design if a rule reads the merged tags.
 
@@ -397,8 +401,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** the load resolves the definition data (`DataResolve`), not `SavedArchitecture`. The resolve adds the required counts (`DataCounts.Required`) and expands the rules of a base concept. `AppModel.Inputs.Definition` keeps the data as written, and `AppModel.Definition` is the resolved form. `AppModel.NoFacts` lists the concepts with no chain.
 - **Cause:** items 3 and 4 of the plan.
-- **Disabled:** the chain of a concept comes from `MergedChains`: the bridge first, if the job gives one, because it is exact. Else the base relations of the merged types (all facts of the load and the other snapshots in `State/`), then the library facts that the engine ships. `MergedChains` finds a merged type by full name and assembly first, then by full name only, so the result does not depend on the order of the facts files. The bridge stays (F21).
-- **Tests:** `ArchitectureShapeTests.The_definition_keeps_a_required_type_as_written_and_the_load_adds_its_count`, `MergedChainsTests`, `LibraryChainTests` (F21).
+- **Disabled:** the chain of a concept comes from `MergedChains`: the bridge first, if the job gives one, because it is exact. Else the base relations of the merged types (all facts of the load and the facts files of the other snapshots in `State/`, also of a project that an own project references as a library, for example the definition project of the block), then the library facts that the engine ships. `MergedChains` finds a merged type by full name and assembly first, then by full name only, so the result does not depend on the order of the facts files. The bridge stays (F21).
+- **Tests:** `ArchitectureShapeTests.The_definition_keeps_a_required_type_as_written_and_the_load_adds_its_count`, `The_chains_read_the_facts_of_the_definition_project_that_an_own_project_references`, `MergedChainsTests`, `LibraryChainTests` (F21).
 - **Ignored tests:** none.
 - **Fix needs:** F21.
 
@@ -409,3 +413,42 @@ The surface compare marked data as old in many runs on main, so the check lowere
 - **Disabled:** `ParityTests` stays ignored. PR 4 changes the code only so that it compiles.
 - **Ignored tests:** `ParityTests` (all cases, ignored before PR 4).
 - **Fix needs:** a rewrite of the parity compile: a `.umpireconfig` in a copy of each fixture, so that the analyzer finds its `State/` folder.
+
+## F40: edge cases of `UMP020207`
+
+- **Break:** the split check (`LocationCheck`, `RuleCodes.SplitType`) has these edge cases:
+  - A file at the root of the block has the top part path `""`. The finding text then has an empty instance name.
+  - `InBlock` can set `PlaceProblem` (`UMP020203`) from the second file of a partial type only.
+  - A checked-in generated partial file outside the output folders counts as a part. Only a file that the compiler marks as generated does not count.
+- **Cause:** the check reads the placement of each source file of the type. It does not compare the files with the output folders.
+- **Disabled:** none.
+- **Tests:** `ArchitectureShapeTests.A_partial_type_with_all_parts_in_one_instance_is_not_a_finding`. No test has a file outside the block, a file in an ignored folder or a file in an inner block.
+- **Ignored tests:** none.
+- **Fix needs:** a name for the root instance in the text, one `UMP020203` rule for all files of a type, and tests for the three missing file cases.
+
+## F41: order of the full-name lookup in `MergedChains`
+
+- **Break:** `MergedChains` finds a concept with no assembly by its full name (`byName`). If two merged types have one full name and the same data level, the first entry stays. The result then depends on the order of the facts files.
+- **Cause:** the lookup replaces an entry only if the new entry has more data (`MergedData`).
+- **Disabled:** none.
+- **Tests:** `MergedChainsTests.Two_snapshots_with_one_full_name_give_the_chain_of_the_assembly_in_each_order` covers a name with an assembly only.
+- **Ignored tests:** none.
+- **Fix needs:** a fixed order for equal data levels (for example by assembly name), or a finding for two types with one full name.
+
+## F42: full load before the NoFacts step in the analyzer
+
+- **Break:** on each compile, the analyzer (`ModelRun.Load`) runs the full `StateModel.Load` (the merge of all facts files in `State/`) before it examines `AppModel.NoFacts`. If the load throws, the analyzer gives `UMP030801` and not the `NotInScope` information.
+- **Cause:** the concept chains come from the merged facts, so the NoFacts list is known only after the merge.
+- **Disabled:** none.
+- **Tests:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a measure of the load time on a large `State/` folder. If the time is too long, compute the chains before the full load, and give the `NotInScope` information also when the load fails.
+
+## F43: no test of the shipped `libraries/` step
+
+- **Break:** the "package" case of `LibraryChainTests` gives the library facts as `StateInput.Libraries`. No test reads the library files that the engine ships (`StateModel.Library`, the third step of `MergedChains`).
+- **Cause:** the test assembly folder has no `libraries/` folder.
+- **Disabled:** none.
+- **Tests:** none.
+- **Ignored tests:** none.
+- **Fix needs:** a test that copies the library files to a `libraries/` folder next to the engine DLL, or a seam that gives the folder.

@@ -30,7 +30,7 @@ public sealed class MergedChainsTests {
     }
 
     static MergedChains Chains(IReadOnlyList<Snapshot> snapshots, IConceptChains? given) =>
-        new(TypeMerge.Of(snapshots.Select(s => LoadedSnapshot.Of(".", s)), null), _ => null, given);
+        new(TypeMerge.Of(snapshots.Select(s => LoadedSnapshot.Of(".", s)), null).Types, _ => null, given);
 
     static Snapshot Facts(string assembly, string baseName) {
         var name = Concept with { Assembly = assembly };

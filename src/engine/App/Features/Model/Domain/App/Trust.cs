@@ -7,19 +7,17 @@ public sealed class Trust {
     readonly HelperPlaces helpers;
     readonly ProjectTrust projects;
     readonly bool hasMissingProject;
-    readonly bool isDefinitionOfBlock;
     readonly Lazy<bool> isBlockCurrent;
     readonly Lazy<bool> isAllSure;
     readonly ConcurrentDictionary<AppType, bool> sure = new();
 
-    internal Trust(AppModel app, SnapshotSet snapshots, HelperPlaces helpers, bool isDefinitionOfBlock) {
+    internal Trust(AppModel app, SnapshotSet snapshots, HelperPlaces helpers) {
         this.app = app;
         this.helpers = helpers;
-        this.isDefinitionOfBlock = isDefinitionOfBlock;
         projects = new ProjectTrust(app, snapshots);
         OldLibraries = [.. snapshots.Libraries.Where(l => !Freshness.IsCurrent(l.Snapshot.Source, app.Block, app.Files))];
         hasMissingProject = app.Problems.Any(p => !p.IsLibrary);
-        isBlockCurrent = new(() => isDefinitionOfBlock && app.Inputs.Sources.Files.Count > 0 && OldInputs.Count == 0);
+        isBlockCurrent = new(() => app.Inputs.Sources.Files.Count > 0 && OldInputs.Count == 0);
         isAllSure = new(() => projects.AreAllSure);
     }
 
@@ -30,7 +28,6 @@ public sealed class Trust {
     public bool IsAllSure => isAllSure.Value;
 
     public string? BlockProblem => IsBlockCurrent ? null
-        : !isDefinitionOfBlock ? "the definition and the block settings are not from one run"
         : app.Inputs.Sources.Files.Count == 0 ? "the architecture file has no sources"
         : $"these files changed: {string.Join(", ", OldInputs.Select(mark => mark.Path))}";
 

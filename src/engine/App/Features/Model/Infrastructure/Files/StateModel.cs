@@ -75,10 +75,12 @@ public static class StateModel {
         var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedSnapshot.Of(block, l)).ToList();
         libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names));
         var facts = new List<LoadedSnapshot>([.. loadedOwn, .. others, .. libraries]);
-        facts.AddRange(state.Snapshots.Where(s => !names.Contains(s.Snapshot.Project)).GroupBy(s => s.Snapshot.Project, StringComparer.OrdinalIgnoreCase)
-            .Select(project => OfTarget(project, input.Target).Loaded));
-        var merged = TypeMerge.Of(facts, architecture.Data);
-        var resolution = DataResolve.Of(architecture.Data, new MergedChains(merged, Library, state.Bridge));
+        var rest = RestOf(state, names, input.Target);
+        facts.AddRange(rest);
+        var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.Snapshot.Project), StringComparer.OrdinalIgnoreCase);
+        var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.Snapshot.Project));
+        var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
+        var resolution = DataResolve.Of(architecture.Data, new MergedChains(merged.Types, Library, state.Bridge));
         problems.AddRange(resolution.NoFacts.Select(concept => new SnapshotProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
         var inputs = new Inputs(
@@ -91,11 +93,13 @@ public static class StateModel {
         return new AppModel(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
     }
 
-    // The check config at each run: the mode, the severities, the folder aliases, the ignored folders and the input files from
-    // .umpireconfig, and the inner blocks from the job or from the snapshots.
     public static CheckConfig Config(StateInput input, string block, StateFiles state) {
         if (input.Config is { } given) {
-            return given with { Mode = input.Mode ?? given.Mode };
+            return given with {
+                Mode = input.Mode ?? given.Mode,
+                InnerBlocks = input.InnerBlocks is { } blocks ? [.. blocks.Select(folder => Relative(block, folder))] : given.InnerBlocks,
+                IgnoredFolders = input.IgnoredFolders ?? given.IgnoredFolders,
+            };
         }
         var config = UmpireConfig.Find(block);
         var inner = input.InnerBlocks ?? InnerOf(state, block);
@@ -125,6 +129,15 @@ public static class StateModel {
             return null;
         }
     }
+
+    static List<LoadedSnapshot> RestOf(StateFiles state, HashSet<string> loaded, string? target) => [.. state.Snapshots
+        .Where(s => !loaded.Contains(s.Snapshot.Project)).GroupBy(s => s.Snapshot.Project, StringComparer.OrdinalIgnoreCase)
+        .Select(project => OfTarget(project, target).Loaded)];
+
+    static string SourceOf(LoadedSnapshot loaded, StateFiles state) =>
+        state.Snapshots.FirstOrDefault(s => ReferenceEquals(s.Snapshot, loaded.Snapshot)) is { } saved ? $"{loaded.Snapshot.Project} ({saved.File})"
+        : loaded.Snapshot.Source is { Path.Length: > 0 } mark ? $"{loaded.Snapshot.Project} ({mark.Path})"
+        : loaded.Snapshot.Project;
 
     static SavedSnapshot OfTarget(IEnumerable<SavedSnapshot> project, string? target) {
         var all = project.ToList();

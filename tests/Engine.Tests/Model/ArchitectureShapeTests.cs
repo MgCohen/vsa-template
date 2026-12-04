@@ -32,6 +32,31 @@ public sealed class ArchitectureShapeTests {
     }
 
     [Test]
+    public void A_partial_type_with_all_parts_in_one_instance_is_not_a_finding() {
+        using var temp = new TempState();
+        var report = new Report();
+        var app = temp.Load(Samples.Layers,
+            Samples.File("Ui/Screen.cs", Samples.Type("Screen")), Samples.File("Ui/Screen.Part.cs", Samples.Type("Screen")));
+
+        LocationCheck.Run(app, app.Types, report);
+
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType), Is.Empty);
+    }
+
+    [Test]
+    public void Two_parts_in_one_folder_are_two_instances() {
+        var parts = Part.All(Samples.Layers with { Parts = [Samples.Part(Samples.Ui, "Ui", Samples.Part(Samples.Data, null!))] });
+        var bindings = new[] { new TypeBinding(parts[0], Samples.Name("Screen"), []), new TypeBinding(parts[1], Samples.Name("Record"), []) };
+
+        var map = new Map(bindings, name => new Placement(bindings.Single(b => b.Type == name).Part, new Dictionary<string, string>(), "Sample"));
+
+        Assert.Multiple(() => {
+            Assert.That(parts[1].Path, Is.EqualTo(parts[0].Path));
+            Assert.That(map.Instances.Select(i => i.Part), Is.EqualTo(parts));
+        });
+    }
+
+    [Test]
     public void A_generated_part_of_a_partial_type_does_not_count() {
         using var temp = new TempState();
         var report = new Report();
@@ -44,11 +69,9 @@ public sealed class ArchitectureShapeTests {
     }
 
     [Test]
-    public void A_type_in_two_facts_files_is_one_merged_type_with_the_data_of_both() {
+    public void The_local_entry_of_a_type_wins_over_an_outside_entry_and_takes_no_value_from_it() {
         using var temp = new TempState();
-        var outside = Samples.Type("Screen") with {
-            Content = Samples.Type("Screen").Content with { Base = new TypeShape("Sample.Base", [Samples.Name("Base")]) },
-        };
+        var outside = WithBase("Base") with { Content = WithBase("Base").Content with { Bases = [Samples.Name("Screen"), Samples.Name("Base")] } };
         temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
         var app = temp.Load(new StateInput(temp.Block) { Libraries = [Snapshot.Of("Other", []) with { Externals = [outside] }] });
@@ -56,21 +79,65 @@ public sealed class ArchitectureShapeTests {
         var merged = app.MergedTypes.Single(t => t.Name == Samples.Name("Screen"));
         Assert.Multiple(() => {
             Assert.That(merged.Data, Is.EqualTo(MergedData.Files));
-            Assert.That(merged.Base, Is.EqualTo(Samples.Name("Base")));
+            Assert.That(merged.Base, Is.Null);
+            Assert.That(merged.Bases, Is.EqualTo(Samples.Type("Screen").Content.Bases));
         });
     }
 
     [Test]
-    public void Two_base_types_of_one_type_in_two_facts_files_stop_the_load() {
-        using var temp = new TempState();
-        static TypeFacts WithBase(string name) => Samples.Type("Screen") with {
-            Content = Samples.Type("Screen").Content with { Base = new TypeShape("Sample." + name, [Samples.Name(name)]) },
+    public void Two_outside_entries_of_one_type_merge_their_values() {
+        var withBase = Snapshot.Of("First", []) with { Externals = [WithBase("Base")] };
+        var withBases = Snapshot.Of("Second", []) with {
+            Externals = [Samples.Type("Screen") with { Content = Samples.Type("Screen").Content with { Bases = [Samples.Name("Screen"), Samples.Name("IScreen")] } }],
         };
-        temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", WithBase("First")));
-        var other = Snapshot.Of("Other", []) with { Externals = [WithBase("Second")] };
 
-        Assert.That(() => temp.Load(new StateInput(temp.Block) { Libraries = [other] }),
-            Throws.InvalidOperationException.With.Message.Contains("has two base types in the facts: Sample.First in Sample and Sample.Second in Other"));
+        var merged = TypeMerge.Of([LoadedSnapshot.Of(".", withBase), LoadedSnapshot.Of(".", withBases)], null).Types.Single();
+
+        Assert.Multiple(() => {
+            Assert.That(merged.Data, Is.EqualTo(MergedData.Relations));
+            Assert.That(merged.Base, Is.EqualTo(Samples.Name("Base")));
+            Assert.That(merged.Bases, Is.EquivalentTo(new[] { Samples.Name("Screen"), Samples.Name("IScreen") }));
+        });
+    }
+
+    [Test]
+    public void An_old_base_in_an_outside_entry_is_an_old_facts_finding_and_the_local_base_wins() {
+        using var temp = new TempState();
+        var report = new Report();
+        temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", WithBase("NewBase")));
+        var other = Snapshot.Of("Other", []) with { Externals = [WithBase("OldBase")] };
+
+        var app = temp.Load(new StateInput(temp.Block) { Libraries = [other] });
+        DataCheck.Run(app, report);
+
+        Assert.Multiple(() => {
+            Assert.That(app.MergedTypes.Single(t => t.Name == Samples.Name("Screen")).Base, Is.EqualTo(Samples.Name("NewBase")));
+            Assert.That(report.Findings.Where(f => f.Code == DataCodes.OldSnapshot).Select(f => f.Text), Has.One.Contains(
+                "have two base types: Sample.NewBase in Sample (").And.One.Contains("and Sample.OldBase in Other. The check uses Sample.NewBase."));
+        });
+    }
+
+    [Test]
+    public void Two_old_bases_in_outside_entries_are_an_old_facts_finding_and_do_not_stop_the_load() {
+        var first = Snapshot.Of("First", []) with { Externals = [WithBase("OldBase")] };
+        var second = Snapshot.Of("Second", []) with { Externals = [WithBase("NewBase")] };
+
+        var merged = TypeMerge.Of([LoadedSnapshot.Of(".", first), LoadedSnapshot.Of(".", second)], null);
+
+        Assert.That(merged.Conflicts.Single(), Is.EqualTo(new BaseConflict(Samples.Name("Screen"), Samples.Name("OldBase"), "First", Samples.Name("NewBase"), "Second")));
+    }
+
+    [Test]
+    public void The_chains_read_the_facts_of_the_definition_project_that_an_own_project_references() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers);
+        temp.State.Save(Snapshot.Of("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]) with {
+            References = [new ProjectReference(SampleState.DefinitionProject)],
+        });
+
+        var app = temp.Load();
+
+        Assert.That(app.NoFacts, Is.Empty);
     }
 
     [Test]
@@ -87,4 +154,8 @@ public sealed class ArchitectureShapeTests {
             Assert.That(app.Definition.Counts.Select(c => c.Counted.Type), Is.EqualTo(new[] { Samples.Name("IScreen") }));
         });
     }
+
+    static TypeFacts WithBase(string name) => Samples.Type("Screen") with {
+        Content = Samples.Type("Screen").Content with { Base = new TypeShape("Sample." + name, [Samples.Name(name)]) },
+    };
 }

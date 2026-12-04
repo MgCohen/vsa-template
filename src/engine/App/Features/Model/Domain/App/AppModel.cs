@@ -13,10 +13,11 @@ public sealed class AppModel {
     readonly bool ignoresUnknown;
 
     internal AppModel(
-        Inputs inputs, IReadOnlyList<MergedType> merged, DataResolution resolution, string block, SnapshotSet snapshots,
+        Inputs inputs, MergedFacts merged, DataResolution resolution, string block, SnapshotSet snapshots,
         CurrentProject? current, IFileState files) {
         Inputs = inputs;
-        MergedTypes = merged;
+        MergedTypes = merged.Types;
+        BaseConflicts = merged.Conflicts;
         Definition = resolution.Definition;
         NoFacts = resolution.NoFacts;
         Files = files;
@@ -49,11 +50,12 @@ public sealed class AppModel {
         HasOthers = snapshots.Own.Count > 1 || snapshots.All.Count > snapshots.Own.Count + snapshots.Libraries.Count;
         Types = [.. Known.Where(t => t.IsUnmapped || t.Placement is { IsExternal: false })];
         Map = new Map(Bindings(), name => byType.TryGetValue(name, out var type) ? helpers.Of(type) : null);
-        Trust = new Trust(this, snapshots, helpers, true);
+        Trust = new Trust(this, snapshots, helpers);
     }
 
     public Inputs Inputs { get; }
     public IReadOnlyList<MergedType> MergedTypes { get; }
+    public IReadOnlyList<BaseConflict> BaseConflicts { get; }
     public Map Map { get; }
     public Definition Definition { get; }
     public IReadOnlyList<TypeName> NoFacts { get; }
@@ -98,7 +100,7 @@ public sealed class AppModel {
         foreach (var type in Known.Where(t => t.Placement is { IsExternal: false })) {
             var files = type.Files.Where(f => !f.IsGenerated && places.IsInBlock(f.File)).Select(f => f.File)
                 .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            bindings.Add(new TypeBinding(type.Placement!.Part, type.Name, files.Count > 0 ? files : [type.File]));
+            bindings.Add(new TypeBinding((helpers.Of(type) ?? type.Placement!).Part, type.Name, files.Count > 0 ? files : [type.File]));
             var instances = places.InstancesOf(type, files);
             if (instances.Count > 1) {
                 type.SplitInstances = instances;

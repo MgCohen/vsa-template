@@ -13,13 +13,13 @@ public sealed class Map {
     public IReadOnlyList<Instance> Instances => [.. Bindings
         .Select(b => placementOf(b.Type) is { } placement ? new Instance(placement.Part, placement.Values, placement.Path) : null)
         .OfType<Instance>()
-        .GroupBy(i => i.Path, StringComparer.Ordinal)
+        .GroupBy(i => new InstanceKey(i.Part, i.Path))
         .Select(g => g.First())];
 
     public IReadOnlyList<Instance> GroupInstances => [.. Instances
         .SelectMany(i => i.Part.Groups.Where(p => i.Values.ContainsKey(p.Name))
             .Select(group => new Instance(group, ValuesOf(group, i.Values), PathOf(group, i.Values))))
-        .GroupBy(i => i.Path, StringComparer.Ordinal)
+        .GroupBy(i => new InstanceKey(i.Part, i.Path))
         .Select(g => g.First())];
 
     static Dictionary<string, string> ValuesOf(Part group, IReadOnlyDictionary<string, string> values) =>

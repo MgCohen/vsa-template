@@ -69,6 +69,8 @@ public sealed class ModelRun {
         findings.AddRange(app.Trust.OldLibraries.Select(library => Data(DataCodes.OldSnapshot, DataCheck.Text(library))));
         findings.AddRange(app.Saved.Select(s => s.Snapshot.Project).Where(p => referenced.Contains(p) && !app.Trust.IsSure(p))
             .Select(p => Data(DataCodes.OldSnapshot, DataCheck.OldText(p))));
+        findings.AddRange(app.BaseConflicts.Where(c => c.Type.Assembly == project.Name || referenced.Contains(c.Type.Assembly))
+            .Select(c => Data(DataCodes.OldSnapshot, DataCheck.Text(c))));
         if (DataCheck.BlockText(app) is { } text) {
             findings.Add(Data(DataCodes.OldSnapshot, text));
         }

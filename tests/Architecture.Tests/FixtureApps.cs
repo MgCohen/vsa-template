@@ -51,7 +51,7 @@ static class FixtureApps {
         ArchitectureFile.Write(definition, state.Layout.Folder);
         var file = UmpireConfig.Find(blockFolder);
         var configured = FolderAliasConfig.Of(file, blockFolder);
-        var settings = Model.CheckConfig.Of(Model.CheckMode.Error) with {
+        var checkConfig = Model.CheckConfig.Of(Model.CheckMode.Error) with {
             Severities = Model.StateModel.Severities(config ?? file.Values()),
             FolderAliases = [.. configured.Aliases.Concat(aliases ?? []).Select(a => new Model.FolderAlias(a.Folder, a.As))],
             IgnoredFolders = options?.IgnoredFolders ?? [],
@@ -60,10 +60,10 @@ static class FixtureApps {
             Mode = Model.CheckMode.Error,
             Projects = [.. app.Select(d => d.Name)],
             Libraries = libraries,
-            Config = settings,
+            Config = checkConfig,
             Selected = definition.GetType().FullName,
         };
-        var setup = ExportModelHandler.Setup(options?.References ?? [], settings, configured.BadKeys).ToList();
+        var setup = ExportModelHandler.Setup(options?.References ?? [], checkConfig, configured.BadKeys).ToList();
         return new CheckedApp(state, input, facts, setup);
     }
 
