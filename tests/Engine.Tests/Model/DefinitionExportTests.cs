@@ -11,7 +11,7 @@ public sealed class DefinitionExportTests {
         new EveryFormDefinition(), new Umpire.Vsa.Definition.VsaDefinition(),
         new Umpire.Kernels.PackDefinition(new Umpire.Vsa.Definition.VsaDefinition()),
         new EngineCore.Tests.BadDefinition(), new PackVariant.Packs.Ecs.Definition.EcsDefinition(),
-        new UmpireEngine.EngineDefinition(), new Spike.Charlie.Definition.CharlieDefinition(),
+        new UmpireEngine.EngineDefinition(), new Spike.Charlie.Definition.CharlieDefinition(), new OutsideDefinition(),
     ];
 
     [TestCaseSource(nameof(definitions))]

@@ -1,3 +1,3 @@
 namespace Umpire.CheckModel;
 
-public enum FilterKind { Under, InSame, InOther }
+public enum FilterKind { Under, Outside, InSame, InOther }

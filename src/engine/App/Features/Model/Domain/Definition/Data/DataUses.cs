@@ -9,7 +9,7 @@ sealed class DataUses {
         this.nodes = nodes;
     }
 
-    public static bool PassesFilters(DataNode node, RuleEntry entry) => entry.Filters.All(f => node.Under(f.Concept));
+    public static bool PassesFilters(DataNode node, RuleEntry entry) => entry.Filters.All(f => f.Kind == FilterKind.Outside ? !node.Under(f.Concept) : node.Under(f.Concept));
 
     public UseRule? SameConcept() {
         var pairs = new List<UsePair>();
@@ -55,6 +55,11 @@ sealed class DataUses {
             switch (filter.Kind) {
                 case FilterKind.Under:
                     if (!to.Under(filter.Concept)) {
+                        return null;
+                    }
+                    break;
+                case FilterKind.Outside:
+                    if (to.Under(filter.Concept)) {
                         return null;
                     }
                     break;

@@ -91,7 +91,7 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
 | `Uses<T>()`, `Denies<T>()` | A rule (type `Rule`). A later rule wins |
 | `Has<T>()` | A count (type `Count`). See "Counts and matches". A match is a part declaration in `Define`: `Takes<T>()`, `TakenBy<T>()` |
 | `Are(Trait)`, `Are<T>()`, `Type<T>().OnlyIn<P>()` | The traits of each type of a part, and the parts that can use a type. See "Content of a part" |
-| `Under<T>()`, `InSame<T>()`, `InOther<T>()` | Filters: the place of the source or the target. A filter applies to each entry before it in the chain |
+| `Under<T>()`, `Outside<T>()`, `InSame<T>()`, `InOther<T>()` | Filters: the place of the source or the target. A filter applies to each entry before it in the chain. `Outside<T>()` keeps only the parts that are not `T` and not under a part of `T`. The concept `T` does not have to be a group |
 
 ### Roots and configuration
 

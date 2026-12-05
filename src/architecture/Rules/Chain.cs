@@ -9,6 +9,8 @@ public abstract class Chain<TSelf> where TSelf : Chain<TSelf> {
 
     public TSelf Under<T>() where T : Concept => Filter(FilterKind.Under, typeof(T));
 
+    public TSelf Outside<T>() where T : Concept => Filter(FilterKind.Outside, typeof(T));
+
     internal TSelf Begin(Type concept, UseTags tags) {
         if (TakesOnlyDepth && !tags.HasOnlyDepth) {
             throw new InvalidOperationException(

@@ -57,7 +57,7 @@ internal sealed class Compiler {
 
     static IEnumerable<Part> Expand(Part part, Depth depth) => depth == Depth.Self ? [part] : part.Walk();
 
-    static bool PassesFilters(Part part, Entry entry) => entry.Filters.All(f => part.Under(f.Target));
+    static bool PassesFilters(Part part, Entry entry) => entry.Filters.All(f => f.Kind == FilterKind.Outside ? !part.Under(f.Target) : part.Under(f.Target));
 
     static Condition? ConditionOf(Part from, Part to, Entry entry) {
         var condition = Condition.Always;
@@ -65,6 +65,11 @@ internal sealed class Compiler {
             switch (filter.Kind) {
                 case FilterKind.Under:
                     if (!to.Under(filter.Target)) {
+                        return null;
+                    }
+                    break;
+                case FilterKind.Outside:
+                    if (to.Under(filter.Target)) {
                         return null;
                     }
                     break;
@@ -287,7 +292,7 @@ internal sealed class Compiler {
                         + $"An External gets its part from a use rule that names it as the target, for example Uses<{Concept.Display(target)}>()."
                     : $"Rules: \"{text}\" names {Concept.Display(target)}, but the definition has no part of that concept.");
             }
-            foreach (var filter in entry.Filters.Where(f => f.Kind != FilterKind.Under)) {
+            foreach (var filter in entry.Filters.Where(f => f.Kind is FilterKind.InSame or FilterKind.InOther)) {
                 RefuseNoGroup(filter.Target, filter.ToString(), text);
             }
         }
