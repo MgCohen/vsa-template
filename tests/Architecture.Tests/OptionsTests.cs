@@ -57,12 +57,12 @@ public sealed class OptionsTests {
     static readonly Dictionary<string, string> NoValues = [];
 
     [TestCase(null, false, null, Permission.Allow)]
-    [TestCase(Boundary.Closed, false, null, Permission.Deny)]
-    [TestCase(Boundary.Open, true, null, Permission.Deny)]
-    [TestCase(Boundary.Closed, true, Boundary.Open, Permission.Allow)]
+    [TestCase("Closed", false, null, Permission.Deny)]
+    [TestCase("Open", true, null, Permission.Deny)]
+    [TestCase("Closed", true, "Open", Permission.Allow)]
     public void Each_value_comes_from_the_part_then_the_concept_then_the_architecture_then_the_built_in_options(
-        Boundary? architecture, bool closedConcept, Boundary? part, Permission expected) {
-        var definition = new OptionsDefinition(architecture, closedConcept, part);
+        string? architecture, bool closedConcept, string? part, Permission expected) {
+        var definition = new OptionsDefinition(TagName.OrNull<Boundary>(architecture), closedConcept, TagName.OrNull<Boundary>(part));
 
         Assert.That(definition.MayUse(), Is.EqualTo(expected));
     }

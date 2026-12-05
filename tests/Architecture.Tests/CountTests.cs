@@ -31,10 +31,10 @@ public sealed class CountTests {
     }
 
     [TestCase(null, 2)]
-    [TestCase(Depth.WithChildren, 2)]
-    [TestCase(Depth.Self, 1)]
-    public void A_count_takes_the_nested_concepts_unless_the_depth_is_Self(Depth? depth, int counted) {
-        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(depth).Exactly(0));
+    [TestCase("WithChildren", 2)]
+    [TestCase("Self", 1)]
+    public void A_count_takes_the_nested_concepts_unless_the_depth_is_Self(string? depth, int counted) {
+        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(TagName.OrNull<Depth>(depth)).Exactly(0));
 
         var results = definition.Counts(ItemA, SmallA);
 
