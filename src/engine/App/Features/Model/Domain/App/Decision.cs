@@ -1,6 +1,5 @@
 namespace Umpire.CheckModel;
 
-public sealed record Decision(UseRule? Rule, UsePair? Pair, Permission Default) {
-    public Permission Permission => Rule?.Permission ?? Default;
-    public Access? Access => Pair?.Access;
+public sealed record Decision(string? Rule, Permission? RulePermission, Access? Access, Permission Default) {
+    public Permission Permission => RulePermission ?? Default;
 }

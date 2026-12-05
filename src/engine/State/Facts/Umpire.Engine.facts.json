@@ -15,7 +15,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613}
+        {"type":"base","target":614}
       ]
     },
     {
@@ -137,9 +137,9 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":599},
         {"type":"use","target":600},
-        {"type":"use","target":608}
+        {"type":"use","target":601},
+        {"type":"use","target":609}
       ]
     },
     {
@@ -183,9 +183,9 @@
         {"type":"use","target":241},
         {"type":"use","target":243},
         {"type":"use","target":251},
-        {"type":"use","target":597},
-        {"type":"use","target":599},
-        {"type":"use","target":630}
+        {"type":"use","target":598},
+        {"type":"use","target":600},
+        {"type":"use","target":631}
       ]
     },
     {
@@ -240,9 +240,9 @@
         {"type":"use","target":316},
         {"type":"use","target":317},
         {"type":"use","target":337},
-        {"type":"use","target":599},
         {"type":"use","target":600},
-        {"type":"use","target":632}
+        {"type":"use","target":601},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -300,9 +300,9 @@
         {"type":"use","target":321},
         {"type":"use","target":323},
         {"type":"use","target":337},
-        {"type":"use","target":596},
         {"type":"use","target":597},
-        {"type":"use","target":598}
+        {"type":"use","target":598},
+        {"type":"use","target":599}
       ]
     },
     {
@@ -395,7 +395,7 @@
         {"type":"expose","target":307,"access":"public","member":"Folder(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>)"},
         {"type":"expose","target":307,"access":"public","member":"IsDeclared(System.String)"},
         {"type":"expose","target":307,"access":"public","member":"NoBlock(System.String)"},
-        {"type":"expose","target":623,"access":"public","member":"Find(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>,Facts.Domain.Shared.BinIndex)"},
+        {"type":"expose","target":624,"access":"public","member":"Find(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>,Facts.Domain.Shared.BinIndex)"},
         {"type":"use","target":2},
         {"type":"use","target":5},
         {"type":"use","target":10},
@@ -414,7 +414,7 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":615}
+        {"type":"use","target":616}
       ]
     },
     {
@@ -462,8 +462,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[11]},
         {"type":"implements","target":226,"args":[159,3]},
-        {"type":"implements","target":622,"args":[3]},
-        {"type":"implements","target":635,"args":[3]},
+        {"type":"implements","target":623,"args":[3]},
+        {"type":"implements","target":636,"args":[3]},
         {"type":"expose","target":187,"access":"public","member":".ctor(System.String,System.String,System.String,System.Boolean)"},
         {"type":"expose","target":187,"access":"public","member":"IsUsed"},
         {"type":"expose","target":247,"access":"public","member":"Group"},
@@ -488,9 +488,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[11,3]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[11]},
+        {"type":"base","target":639,"args":[11,3]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[11]},
         {"type":"expose","target":3,"access":"internal","member":"Find(Blocks.Slices.FindBlocks.FindBlocksCommand,System.String,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Facts.Domain.Shared.ProjectSources>)"},
         {"type":"expose","target":3,"access":"internal","member":"WithProjects(Blocks.Domain.Shared.FindBlocksResult)"},
         {"type":"expose","target":3,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Blocks.Slices.FindBlocks.FindBlocksCommand>)"},
@@ -508,10 +508,10 @@
         {"type":"expose","target":307,"access":"internal","member":"Find(Blocks.Slices.FindBlocks.FindBlocksCommand,System.String,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Facts.Domain.Shared.ProjectSources>)"},
         {"type":"expose","target":307,"access":"public","member":"NewerRuntime(Facts.Infrastructure.NewerDll)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Blocks.Slices.FindBlocks.FindBlocksCommand>)"},
-        {"type":"expose","target":616,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.RunOptions,Facts.Infrastructure.IFactSource`2<Facts.Infrastructure.BinQuery,Facts.Infrastructure.BinFacts>)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Blocks.Slices.FindBlocks.FindBlocksCommand>)"},
-        {"type":"expose","target":623,"access":"internal","member":"Find(Blocks.Slices.FindBlocks.FindBlocksCommand,System.String,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Facts.Domain.Shared.ProjectSources>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Blocks.Slices.FindBlocks.FindBlocksCommand>)"},
+        {"type":"expose","target":617,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.RunOptions,Facts.Infrastructure.IFactSource`2<Facts.Infrastructure.BinQuery,Facts.Infrastructure.BinFacts>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Blocks.Slices.FindBlocks.FindBlocksCommand>)"},
+        {"type":"expose","target":624,"access":"internal","member":"Find(Blocks.Slices.FindBlocks.FindBlocksCommand,System.String,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Facts.Domain.Shared.ProjectSources>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Blocks.Slices.FindBlocks.FindBlocksCommand>)"},
         {"type":"use","target":2},
         {"type":"use","target":4},
         {"type":"use","target":5},
@@ -541,9 +541,9 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":340},
-        {"type":"use","target":599},
-        {"type":"use","target":615},
-        {"type":"use","target":617}
+        {"type":"use","target":600},
+        {"type":"use","target":616},
+        {"type":"use","target":618}
       ]
     },
     {
@@ -611,7 +611,7 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":600}
+        {"type":"use","target":601}
       ]
     },
     {
@@ -627,7 +627,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613}
+        {"type":"base","target":614}
       ]
     },
     {
@@ -777,7 +777,7 @@
         {"type":"use","target":251},
         {"type":"use","target":309},
         {"type":"use","target":327},
-        {"type":"use","target":602}
+        {"type":"use","target":603}
       ]
     },
     {
@@ -799,8 +799,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[159,16]},
         {"type":"implements","target":226,"args":[21]},
-        {"type":"implements","target":622,"args":[16]},
-        {"type":"implements","target":635,"args":[16]},
+        {"type":"implements","target":623,"args":[16]},
+        {"type":"implements","target":636,"args":[16]},
         {"type":"expose","target":247,"access":"public","member":"Group"},
         {"type":"expose","target":307,"access":"public","member":".ctor(System.String,System.String)"},
         {"type":"expose","target":307,"access":"public","member":"Bin"},
@@ -822,15 +822,15 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[21,16]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[21]},
+        {"type":"base","target":639,"args":[21,16]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[21]},
         {"type":"expose","target":16,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Build.Slices.BuildApp.BuildAppCommand>)"},
         {"type":"expose","target":21,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Build.Slices.BuildApp.BuildAppCommand>)"},
         {"type":"expose","target":247,"access":"internal","member":"ShownLines"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Build.Slices.BuildApp.BuildAppCommand>)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Build.Slices.BuildApp.BuildAppCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Build.Slices.BuildApp.BuildAppCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Build.Slices.BuildApp.BuildAppCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Build.Slices.BuildApp.BuildAppCommand>)"},
         {"type":"use","target":17},
         {"type":"use","target":18},
         {"type":"use","target":19},
@@ -841,8 +841,8 @@
         {"type":"use","target":201},
         {"type":"use","target":251},
         {"type":"use","target":307},
-        {"type":"use","target":600},
-        {"type":"use","target":617}
+        {"type":"use","target":601},
+        {"type":"use","target":618}
       ]
     },
     {
@@ -877,7 +877,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613}
+        {"type":"base","target":614}
       ]
     },
     {
@@ -952,7 +952,7 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":311},
-        {"type":"use","target":602}
+        {"type":"use","target":603}
       ]
     },
     {
@@ -1028,7 +1028,7 @@
         {"type":"use","target":240},
         {"type":"use","target":242},
         {"type":"use","target":337},
-        {"type":"use","target":602}
+        {"type":"use","target":603}
       ]
     },
     {
@@ -1066,11 +1066,11 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":598},
-        {"type":"use","target":606},
+        {"type":"use","target":599},
         {"type":"use","target":607},
         {"type":"use","target":608},
-        {"type":"use","target":632}
+        {"type":"use","target":609},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -1093,7 +1093,7 @@
         {"type":"expose","target":307,"access":"public","member":"Of(System.String,System.String,Operations.Infrastructure.RunOptions)"},
         {"type":"use","target":187},
         {"type":"use","target":251},
-        {"type":"use","target":632}
+        {"type":"use","target":633}
       ]
     },
     {
@@ -1134,8 +1134,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[159,25]},
         {"type":"implements","target":226,"args":[33]},
-        {"type":"implements","target":622,"args":[25]},
-        {"type":"implements","target":635,"args":[25]},
+        {"type":"implements","target":623,"args":[25]},
+        {"type":"implements","target":636,"args":[25]},
         {"type":"expose","target":65,"access":"public","member":".ctor(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String)"},
         {"type":"expose","target":65,"access":"public","member":"Bin"},
         {"type":"expose","target":66,"access":"public","member":".ctor(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String)"},
@@ -1160,17 +1160,17 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[33,25]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[33]},
+        {"type":"base","target":639,"args":[33,25]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[33]},
         {"type":"expose","target":25,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.FindBlockStamp.FindBlockStampCommand>)"},
         {"type":"expose","target":33,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.FindBlockStamp.FindBlockStampCommand>)"},
         {"type":"expose","target":177,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.RunOptions)"},
         {"type":"expose","target":307,"access":"internal","member":"Skipped(System.String)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.FindBlockStamp.FindBlockStampCommand>)"},
-        {"type":"expose","target":616,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.RunOptions)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.FindBlockStamp.FindBlockStampCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.FindBlockStamp.FindBlockStampCommand>)"},
+        {"type":"expose","target":617,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.RunOptions)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.FindBlockStamp.FindBlockStampCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.FindBlockStamp.FindBlockStampCommand>)"},
         {"type":"use","target":26},
         {"type":"use","target":28},
         {"type":"use","target":30},
@@ -1186,7 +1186,7 @@
         {"type":"use","target":555},
         {"type":"use","target":556},
         {"type":"use","target":558},
-        {"type":"use","target":617}
+        {"type":"use","target":618}
       ]
     },
     {
@@ -1205,8 +1205,8 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[35]},
-        {"type":"implements","target":622,"args":[27]},
-        {"type":"implements","target":635,"args":[27]},
+        {"type":"implements","target":623,"args":[27]},
+        {"type":"implements","target":636,"args":[27]},
         {"type":"expose","target":26,"access":"public","member":".ctor(Facts.Domain.Shared.BlockEntry,Changes.Domain.Shared.StampInputs)"},
         {"type":"expose","target":26,"access":"public","member":"Inputs"},
         {"type":"expose","target":66,"access":"public","member":".ctor(Facts.Domain.Shared.BlockEntry,Changes.Domain.Shared.StampInputs)"},
@@ -1228,15 +1228,15 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[35,27]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[35]},
+        {"type":"base","target":639,"args":[35,27]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[35]},
         {"type":"expose","target":27,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>)"},
         {"type":"expose","target":35,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>)"},
-        {"type":"expose","target":616,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>)"},
+        {"type":"expose","target":617,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>)"},
         {"type":"use","target":26},
         {"type":"use","target":66},
         {"type":"use","target":86},
@@ -1245,7 +1245,7 @@
         {"type":"use","target":307},
         {"type":"use","target":556},
         {"type":"use","target":558},
-        {"type":"use","target":617}
+        {"type":"use","target":618}
       ]
     },
     {
@@ -1261,7 +1261,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613},
+        {"type":"base","target":614},
         {"type":"expose","target":133,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"expose","target":341,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"use","target":48},
@@ -1315,8 +1315,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[159,41]},
         {"type":"implements","target":226,"args":[39]},
-        {"type":"implements","target":622,"args":[41]},
-        {"type":"implements","target":635,"args":[41]},
+        {"type":"implements","target":623,"args":[41]},
+        {"type":"implements","target":636,"args":[41]},
         {"type":"expose","target":69,"access":"public","member":".ctor(Facts.Domain.Shared.Compile.CompileProject,Facts.Domain.Shared.Compile.CompileStage,Facts.Domain.Shared.Compile.CodeFile,Facts.Domain.Shared.Compile.CodeType)"},
         {"type":"expose","target":69,"access":"public","member":"File"},
         {"type":"expose","target":76,"access":"public","member":".ctor(Facts.Domain.Shared.Compile.CompileProject,Facts.Domain.Shared.Compile.CompileStage,Facts.Domain.Shared.Compile.CodeFile,Facts.Domain.Shared.Compile.CodeType)"},
@@ -1343,15 +1343,15 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[39,41]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[39]},
+        {"type":"base","target":639,"args":[39,41]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[39]},
         {"type":"expose","target":39,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<CodeCheck.Slices.CheckCode.CheckCodeCommand>)"},
         {"type":"expose","target":41,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<CodeCheck.Slices.CheckCode.CheckCodeCommand>)"},
         {"type":"expose","target":48,"access":"public","member":".ctor(CodeCheck.Slices.CheckCode.CodeRuns)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<CodeCheck.Slices.CheckCode.CheckCodeCommand>)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<CodeCheck.Slices.CheckCode.CheckCodeCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<CodeCheck.Slices.CheckCode.CheckCodeCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<CodeCheck.Slices.CheckCode.CheckCodeCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<CodeCheck.Slices.CheckCode.CheckCodeCommand>)"},
         {"type":"use","target":45},
         {"type":"use","target":46},
         {"type":"use","target":69},
@@ -1415,7 +1415,7 @@
         {"type":"expose","target":307,"access":"public","member":"Parse(System.String)"},
         {"type":"expose","target":307,"access":"public","member":"Value(System.String)"},
         {"type":"use","target":308},
-        {"type":"use","target":599}
+        {"type":"use","target":600}
       ]
     },
     {
@@ -1590,8 +1590,8 @@
         {"type":"use","target":215},
         {"type":"use","target":251},
         {"type":"use","target":308},
-        {"type":"use","target":594},
-        {"type":"use","target":597}
+        {"type":"use","target":595},
+        {"type":"use","target":598}
       ]
     },
     {
@@ -2198,7 +2198,7 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":600}
+        {"type":"use","target":601}
       ]
     },
     {
@@ -2555,7 +2555,7 @@
         {"type":"expose","target":307,"access":"public","member":"Name"},
         {"type":"expose","target":307,"access":"public","member":"References"},
         {"type":"expose","target":307,"access":"public","member":"SuppressedRules"},
-        {"type":"use","target":599}
+        {"type":"use","target":600}
       ]
     },
     {
@@ -2865,7 +2865,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":633},
+        {"type":"base","target":634},
         {"type":"expose","target":133,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"expose","target":341,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"use","target":90},
@@ -3083,10 +3083,10 @@
         {"type":"use","target":308},
         {"type":"use","target":309},
         {"type":"use","target":336},
-        {"type":"use","target":600},
-        {"type":"use","target":602},
-        {"type":"use","target":630},
-        {"type":"use","target":632}
+        {"type":"use","target":601},
+        {"type":"use","target":603},
+        {"type":"use","target":631},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -3212,7 +3212,7 @@
         {"type":"use","target":308},
         {"type":"use","target":309},
         {"type":"use","target":364},
-        {"type":"use","target":630}
+        {"type":"use","target":631}
       ]
     },
     {
@@ -3262,8 +3262,8 @@
         {"type":"expose","target":307,"access":"public","member":"Of(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":307,"access":"public","member":"Tests"},
         {"type":"expose","target":307,"access":"public","member":"WithSource(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
-        {"type":"expose","target":601,"access":"internal","member":"AllLevels"},
-        {"type":"expose","target":601,"access":"internal","member":"OneLevel"},
+        {"type":"expose","target":602,"access":"internal","member":"AllLevels"},
+        {"type":"expose","target":602,"access":"internal","member":"OneLevel"},
         {"type":"use","target":81},
         {"type":"use","target":84},
         {"type":"use","target":103},
@@ -3276,10 +3276,10 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":599},
         {"type":"use","target":600},
-        {"type":"use","target":630},
-        {"type":"use","target":632}
+        {"type":"use","target":601},
+        {"type":"use","target":631},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -3424,8 +3424,8 @@
         {"type":"use","target":251},
         {"type":"use","target":310},
         {"type":"use","target":337},
-        {"type":"use","target":602},
-        {"type":"use","target":603}
+        {"type":"use","target":603},
+        {"type":"use","target":604}
       ]
     },
     {
@@ -3467,7 +3467,7 @@
         {"type":"expose","target":356,"access":"internal","member":"IsAlias(Umpire.Architecture.FolderAlias,System.String,System.String)"},
         {"type":"expose","target":356,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":356,"access":"public","member":"Aliases"},
-        {"type":"expose","target":599,"access":"public","member":"Of(Umpire.Config.UmpireConfig,System.String)"},
+        {"type":"expose","target":600,"access":"public","member":"Of(Umpire.Config.UmpireConfig,System.String)"},
         {"type":"use","target":81},
         {"type":"use","target":196},
         {"type":"use","target":203},
@@ -3475,8 +3475,8 @@
         {"type":"use","target":243},
         {"type":"use","target":251},
         {"type":"use","target":309},
-        {"type":"use","target":602},
-        {"type":"use","target":632}
+        {"type":"use","target":603},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -3706,7 +3706,7 @@
         {"type":"use","target":308},
         {"type":"use","target":335},
         {"type":"use","target":350},
-        {"type":"use","target":631}
+        {"type":"use","target":632}
       ]
     },
     {
@@ -3738,7 +3738,7 @@
         {"type":"use","target":243},
         {"type":"use","target":251},
         {"type":"use","target":302},
-        {"type":"use","target":602}
+        {"type":"use","target":603}
       ]
     },
     {
@@ -3794,7 +3794,7 @@
         {"type":"use","target":308},
         {"type":"use","target":309},
         {"type":"use","target":337},
-        {"type":"use","target":600}
+        {"type":"use","target":601}
       ]
     },
     {
@@ -3810,7 +3810,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613}
+        {"type":"base","target":614}
       ]
     },
     {
@@ -3826,9 +3826,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":640,"args":[117,116]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[117]},
+        {"type":"base","target":641,"args":[117,116]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[117]},
         {"type":"expose","target":3,"access":"internal","member":"Check(Jobs.Slices.BuildJob.BuildJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult,System.Threading.CancellationToken)"},
         {"type":"expose","target":11,"access":"internal","member":"Block(Jobs.Slices.BuildJob.BuildJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,System.Threading.CancellationToken)"},
         {"type":"expose","target":11,"access":"internal","member":"Check(Jobs.Slices.BuildJob.BuildJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult,System.Threading.CancellationToken)"},
@@ -3848,9 +3848,9 @@
         {"type":"expose","target":327,"access":"internal","member":"Check(Jobs.Slices.BuildJob.BuildJobRequest,System.Threading.CancellationToken)"},
         {"type":"expose","target":333,"access":"internal","member":"Block(Jobs.Slices.BuildJob.BuildJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,System.Threading.CancellationToken)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BuildJob.BuildJobRequest>)"},
-        {"type":"expose","target":616,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog,Operations.Infrastructure.RunOptions)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BuildJob.BuildJobRequest>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BuildJob.BuildJobRequest>)"},
+        {"type":"expose","target":617,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog,Operations.Infrastructure.RunOptions)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BuildJob.BuildJobRequest>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BuildJob.BuildJobRequest>)"},
         {"type":"use","target":2},
         {"type":"use","target":25},
         {"type":"use","target":26},
@@ -3874,9 +3874,9 @@
         {"type":"use","target":199},
         {"type":"use","target":247},
         {"type":"use","target":258},
-        {"type":"use","target":617},
-        {"type":"use","target":642},
-        {"type":"use","target":643}
+        {"type":"use","target":618},
+        {"type":"use","target":643},
+        {"type":"use","target":644}
       ]
     },
     {
@@ -3896,7 +3896,7 @@
         {"type":"base","target":160},
         {"type":"implements","target":226,"args":[116]},
         {"type":"implements","target":226,"args":[160]},
-        {"type":"implements","target":637},
+        {"type":"implements","target":638},
         {"type":"expose","target":162,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":169,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":201,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
@@ -3920,8 +3920,8 @@
         {"type":"base","target":161,"args":[116]},
         {"type":"implements","target":226,"args":[117]},
         {"type":"implements","target":226,"args":[161,116]},
-        {"type":"implements","target":622,"args":[116]},
-        {"type":"implements","target":636,"args":[116]},
+        {"type":"implements","target":623,"args":[116]},
+        {"type":"implements","target":637,"args":[116]},
         {"type":"expose","target":169,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"},
         {"type":"expose","target":187,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"},
         {"type":"expose","target":258,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"},
@@ -3944,24 +3944,24 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":640,"args":[120,119]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[120]},
+        {"type":"base","target":641,"args":[120,119]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[120]},
         {"type":"expose","target":119,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BundleJob.BundleJobRequest>)"},
         {"type":"expose","target":120,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BundleJob.BundleJobRequest>)"},
         {"type":"expose","target":172,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BundleJob.BundleJobRequest>)"},
-        {"type":"expose","target":616,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BundleJob.BundleJobRequest>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BundleJob.BundleJobRequest>)"},
+        {"type":"expose","target":617,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BundleJob.BundleJobRequest>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.BundleJob.BundleJobRequest>)"},
         {"type":"use","target":140},
         {"type":"use","target":142},
         {"type":"use","target":161},
         {"type":"use","target":162},
         {"type":"use","target":169},
         {"type":"use","target":201},
-        {"type":"use","target":615},
-        {"type":"use","target":617}
+        {"type":"use","target":616},
+        {"type":"use","target":618}
       ]
     },
     {
@@ -3981,7 +3981,7 @@
         {"type":"base","target":160},
         {"type":"implements","target":226,"args":[119]},
         {"type":"implements","target":226,"args":[160]},
-        {"type":"implements","target":637},
+        {"type":"implements","target":638},
         {"type":"expose","target":162,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":169,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":201,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
@@ -4005,8 +4005,8 @@
         {"type":"base","target":161,"args":[119]},
         {"type":"implements","target":226,"args":[120]},
         {"type":"implements","target":226,"args":[161,119]},
-        {"type":"implements","target":622,"args":[119]},
-        {"type":"implements","target":636,"args":[119]},
+        {"type":"implements","target":623,"args":[119]},
+        {"type":"implements","target":637,"args":[119]},
         {"type":"expose","target":307,"access":"public","member":".ctor(System.String,System.String)"},
         {"type":"expose","target":307,"access":"public","member":"Name"},
         {"type":"expose","target":307,"access":"public","member":"Sources"},
@@ -4027,9 +4027,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":640,"args":[123,122]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[123]},
+        {"type":"base","target":641,"args":[123,122]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[123]},
         {"type":"expose","target":3,"access":"internal","member":"Check(Jobs.Slices.CheckJob.CheckJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult,System.Threading.CancellationToken)"},
         {"type":"expose","target":11,"access":"internal","member":"Block(Jobs.Slices.CheckJob.CheckJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,System.Threading.CancellationToken)"},
         {"type":"expose","target":11,"access":"internal","member":"Check(Jobs.Slices.CheckJob.CheckJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult,System.Threading.CancellationToken)"},
@@ -4049,9 +4049,9 @@
         {"type":"expose","target":327,"access":"internal","member":"Check(Jobs.Slices.CheckJob.CheckJobRequest,System.Threading.CancellationToken)"},
         {"type":"expose","target":333,"access":"internal","member":"Block(Jobs.Slices.CheckJob.CheckJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,System.Threading.CancellationToken)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CheckJob.CheckJobRequest>)"},
-        {"type":"expose","target":616,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog,Operations.Infrastructure.RunOptions)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CheckJob.CheckJobRequest>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CheckJob.CheckJobRequest>)"},
+        {"type":"expose","target":617,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog,Operations.Infrastructure.RunOptions)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CheckJob.CheckJobRequest>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CheckJob.CheckJobRequest>)"},
         {"type":"use","target":2},
         {"type":"use","target":16},
         {"type":"use","target":21},
@@ -4077,9 +4077,9 @@
         {"type":"use","target":199},
         {"type":"use","target":247},
         {"type":"use","target":258},
-        {"type":"use","target":617},
-        {"type":"use","target":642},
-        {"type":"use","target":643}
+        {"type":"use","target":618},
+        {"type":"use","target":643},
+        {"type":"use","target":644}
       ]
     },
     {
@@ -4099,7 +4099,7 @@
         {"type":"base","target":160},
         {"type":"implements","target":226,"args":[122]},
         {"type":"implements","target":226,"args":[160]},
-        {"type":"implements","target":637},
+        {"type":"implements","target":638},
         {"type":"expose","target":162,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":169,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":201,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
@@ -4123,8 +4123,8 @@
         {"type":"base","target":161,"args":[122]},
         {"type":"implements","target":226,"args":[123]},
         {"type":"implements","target":226,"args":[161,122]},
-        {"type":"implements","target":622,"args":[122]},
-        {"type":"implements","target":636,"args":[122]},
+        {"type":"implements","target":623,"args":[122]},
+        {"type":"implements","target":637,"args":[122]},
         {"type":"expose","target":169,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String)"},
         {"type":"expose","target":187,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String)"},
         {"type":"expose","target":187,"access":"public","member":"Model"},
@@ -4148,9 +4148,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":640,"args":[126,125]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[126]},
+        {"type":"base","target":641,"args":[126,125]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[126]},
         {"type":"expose","target":125,"access":"internal","member":"CodesOf(Jobs.Slices.CompileJob.CompileJobRequest,System.Threading.CancellationToken)"},
         {"type":"expose","target":125,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CompileJob.CompileJobRequest>)"},
         {"type":"expose","target":126,"access":"internal","member":"CodesOf(Jobs.Slices.CompileJob.CompileJobRequest,System.Threading.CancellationToken)"},
@@ -4159,10 +4159,10 @@
         {"type":"expose","target":325,"access":"internal","member":"CodesOf(Jobs.Slices.CompileJob.CompileJobRequest,System.Threading.CancellationToken)"},
         {"type":"expose","target":333,"access":"internal","member":"CodesOf(Jobs.Slices.CompileJob.CompileJobRequest,System.Threading.CancellationToken)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CompileJob.CompileJobRequest>)"},
-        {"type":"expose","target":616,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CompileJob.CompileJobRequest>)"},
-        {"type":"expose","target":623,"access":"internal","member":"CodesOf(Jobs.Slices.CompileJob.CompileJobRequest,System.Threading.CancellationToken)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CompileJob.CompileJobRequest>)"},
+        {"type":"expose","target":617,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus,Operations.Infrastructure.OperationLog)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CompileJob.CompileJobRequest>)"},
+        {"type":"expose","target":624,"access":"internal","member":"CodesOf(Jobs.Slices.CompileJob.CompileJobRequest,System.Threading.CancellationToken)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CompileJob.CompileJobRequest>)"},
         {"type":"use","target":39},
         {"type":"use","target":41},
         {"type":"use","target":79},
@@ -4173,7 +4173,7 @@
         {"type":"use","target":169},
         {"type":"use","target":187},
         {"type":"use","target":201},
-        {"type":"use","target":617}
+        {"type":"use","target":618}
       ]
     },
     {
@@ -4193,7 +4193,7 @@
         {"type":"base","target":160},
         {"type":"implements","target":226,"args":[125]},
         {"type":"implements","target":226,"args":[160]},
-        {"type":"implements","target":637},
+        {"type":"implements","target":638},
         {"type":"expose","target":162,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Boolean,System.Boolean)"},
         {"type":"expose","target":163,"access":"public","member":"Codes"},
         {"type":"expose","target":169,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Boolean,System.Boolean)"},
@@ -4221,8 +4221,8 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[126]},
-        {"type":"implements","target":622,"args":[125]},
-        {"type":"implements","target":636,"args":[125]},
+        {"type":"implements","target":623,"args":[125]},
+        {"type":"implements","target":637,"args":[125]},
         {"type":"expose","target":69,"access":"public","member":".ctor(Facts.Domain.Shared.Compile.CompileProject,Facts.Domain.Shared.Compile.CompileStage,Facts.Domain.Shared.Compile.CodeFile,Facts.Domain.Shared.Compile.CodeType,System.Boolean)"},
         {"type":"expose","target":69,"access":"public","member":"File"},
         {"type":"expose","target":76,"access":"public","member":".ctor(Facts.Domain.Shared.Compile.CompileProject,Facts.Domain.Shared.Compile.CompileStage,Facts.Domain.Shared.Compile.CodeFile,Facts.Domain.Shared.Compile.CodeType,System.Boolean)"},
@@ -4279,7 +4279,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613}
+        {"type":"base","target":614}
       ]
     },
     {
@@ -4365,16 +4365,16 @@
         {"type":"expose","target":307,"access":"internal","member":"NoDefinitionLoaded(System.String)"},
         {"type":"expose","target":307,"access":"internal","member":"OfApp(Facts.Domain.Shared.AppClass,System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.List`1<Facts.Domain.Shared.UnloadedType>)"},
         {"type":"expose","target":307,"access":"internal","member":"Same(System.String,System.String)"},
-        {"type":"expose","target":615,"access":"internal","member":"AppClassError(System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.AppClass>)"},
-        {"type":"expose","target":615,"access":"internal","member":"CountError(System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.AppClass>)"},
-        {"type":"expose","target":615,"access":"internal","member":"Ignored(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.AppClass,Facts.Domain.Shared.TypeName,System.Collections.Generic.List`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>)"},
-        {"type":"expose","target":615,"access":"internal","member":"Many(System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>)"},
-        {"type":"expose","target":615,"access":"internal","member":"Missing(System.String,System.Collections.Generic.List`1<Facts.Domain.Shared.UnloadedType>)"},
-        {"type":"expose","target":615,"access":"internal","member":"NoDefinitionLoaded(System.String)"},
-        {"type":"expose","target":615,"access":"internal","member":"OtherKernel(Facts.Domain.Shared.AppClass,Facts.Domain.Shared.TypeName,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>)"},
-        {"type":"expose","target":623,"access":"internal","member":"OfApp(Facts.Domain.Shared.AppClass,System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.List`1<Facts.Domain.Shared.UnloadedType>)"},
-        {"type":"expose","target":623,"access":"internal","member":"Select(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.AppClass,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.List`1<Facts.Domain.Shared.UnloadedType>)"},
-        {"type":"expose","target":623,"access":"public","member":"Find(Facts.Domain.Shared.BlockEntry,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>,System.Boolean)"},
+        {"type":"expose","target":616,"access":"internal","member":"AppClassError(System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.AppClass>)"},
+        {"type":"expose","target":616,"access":"internal","member":"CountError(System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.AppClass>)"},
+        {"type":"expose","target":616,"access":"internal","member":"Ignored(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.AppClass,Facts.Domain.Shared.TypeName,System.Collections.Generic.List`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>)"},
+        {"type":"expose","target":616,"access":"internal","member":"Many(System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>)"},
+        {"type":"expose","target":616,"access":"internal","member":"Missing(System.String,System.Collections.Generic.List`1<Facts.Domain.Shared.UnloadedType>)"},
+        {"type":"expose","target":616,"access":"internal","member":"NoDefinitionLoaded(System.String)"},
+        {"type":"expose","target":616,"access":"internal","member":"OtherKernel(Facts.Domain.Shared.AppClass,Facts.Domain.Shared.TypeName,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>)"},
+        {"type":"expose","target":624,"access":"internal","member":"OfApp(Facts.Domain.Shared.AppClass,System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.List`1<Facts.Domain.Shared.UnloadedType>)"},
+        {"type":"expose","target":624,"access":"internal","member":"Select(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.AppClass,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.List`1<Facts.Domain.Shared.UnloadedType>)"},
+        {"type":"expose","target":624,"access":"public","member":"Find(Facts.Domain.Shared.BlockEntry,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>,System.Boolean)"},
         {"type":"use","target":82},
         {"type":"use","target":130},
         {"type":"use","target":199},
@@ -4382,7 +4382,7 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":600}
+        {"type":"use","target":601}
       ]
     },
     {
@@ -4434,8 +4434,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[131]},
         {"type":"implements","target":226,"args":[159,127]},
-        {"type":"implements","target":622,"args":[127]},
-        {"type":"implements","target":635,"args":[127]},
+        {"type":"implements","target":623,"args":[127]},
+        {"type":"implements","target":636,"args":[127]},
         {"type":"expose","target":2,"access":"public","member":".ctor(Blocks.Domain.Shared.BlockTree,Facts.Domain.Shared.BinIndex,System.String,System.Boolean)"},
         {"type":"expose","target":2,"access":"public","member":"Blocks"},
         {"type":"expose","target":65,"access":"public","member":".ctor(Blocks.Domain.Shared.BlockTree,Facts.Domain.Shared.BinIndex,System.String,System.Boolean)"},
@@ -4462,9 +4462,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[131,127]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[131]},
+        {"type":"base","target":639,"args":[131,127]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[131]},
         {"type":"expose","target":2,"access":"internal","member":"Definition(Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,Facts.Infrastructure.IDefinitionLoader,System.Boolean)"},
         {"type":"expose","target":64,"access":"internal","member":"Definition(Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,Facts.Infrastructure.IDefinitionLoader,System.Boolean)"},
         {"type":"expose","target":65,"access":"internal","member":"Unloaded(System.String,Facts.Domain.Shared.BinIndex)"},
@@ -4488,10 +4488,10 @@
         {"type":"expose","target":307,"access":"internal","member":"Unloaded(System.String,Facts.Domain.Shared.BinIndex)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<LoadApp.Slices.LoadApp.LoadAppCommand>)"},
         {"type":"expose","target":350,"access":"internal","member":"Definition(Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,Facts.Infrastructure.IDefinitionLoader,System.Boolean)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<LoadApp.Slices.LoadApp.LoadAppCommand>)"},
-        {"type":"expose","target":623,"access":"internal","member":"Definition(Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,Facts.Infrastructure.IDefinitionLoader,System.Boolean)"},
-        {"type":"expose","target":623,"access":"internal","member":"Load(LoadApp.Slices.LoadApp.LoadAppCommand)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<LoadApp.Slices.LoadApp.LoadAppCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<LoadApp.Slices.LoadApp.LoadAppCommand>)"},
+        {"type":"expose","target":624,"access":"internal","member":"Definition(Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,Facts.Infrastructure.IDefinitionLoader,System.Boolean)"},
+        {"type":"expose","target":624,"access":"internal","member":"Load(LoadApp.Slices.LoadApp.LoadAppCommand)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<LoadApp.Slices.LoadApp.LoadAppCommand>)"},
         {"type":"use","target":66},
         {"type":"use","target":86},
         {"type":"use","target":88},
@@ -4502,7 +4502,7 @@
         {"type":"use","target":199},
         {"type":"use","target":251},
         {"type":"use","target":327},
-        {"type":"use","target":615}
+        {"type":"use","target":616}
       ]
     },
     {
@@ -4645,7 +4645,7 @@
         {"type":"use","target":562},
         {"type":"use","target":563},
         {"type":"use","target":575},
-        {"type":"use","target":597}
+        {"type":"use","target":598}
       ]
     },
     {
@@ -4710,7 +4710,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613},
+        {"type":"base","target":614},
         {"type":"expose","target":133,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"expose","target":341,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"use","target":134},
@@ -4733,8 +4733,8 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[140]},
-        {"type":"implements","target":622,"args":[142]},
-        {"type":"implements","target":635,"args":[142]},
+        {"type":"implements","target":623,"args":[142]},
+        {"type":"implements","target":636,"args":[142]},
         {"type":"expose","target":307,"access":"public","member":".ctor(System.String,System.String)"},
         {"type":"expose","target":307,"access":"public","member":"Output"},
         {"type":"expose","target":307,"access":"public","member":"Sources"},
@@ -4755,14 +4755,14 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[140,142]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[140]},
+        {"type":"base","target":639,"args":[140,142]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[140]},
         {"type":"expose","target":140,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.BundleFacts.BundleFactsCommand>)"},
         {"type":"expose","target":142,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.BundleFacts.BundleFactsCommand>)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.BundleFacts.BundleFactsCommand>)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.BundleFacts.BundleFactsCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.BundleFacts.BundleFactsCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.BundleFacts.BundleFactsCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.BundleFacts.BundleFactsCommand>)"},
         {"type":"use","target":201},
         {"type":"use","target":307},
         {"type":"use","target":327},
@@ -4811,8 +4811,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[143]},
         {"type":"implements","target":226,"args":[159,145]},
-        {"type":"implements","target":622,"args":[145]},
-        {"type":"implements","target":635,"args":[145]},
+        {"type":"implements","target":623,"args":[145]},
+        {"type":"implements","target":636,"args":[145]},
         {"type":"expose","target":169,"access":"public","member":".ctor(System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.String)"},
         {"type":"expose","target":169,"access":"public","member":"Mode"},
         {"type":"expose","target":201,"access":"public","member":".ctor(System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String,System.String)"},
@@ -4845,9 +4845,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[143,145]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[143]},
+        {"type":"base","target":639,"args":[143,145]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[143]},
         {"type":"expose","target":96,"access":"public","member":".ctor(Facts.Infrastructure.IFactSource`2<Facts.Infrastructure.BlockFolderQuery,Umpire.Architecture.BlockFolders>,Operations.Infrastructure.RunOptions)"},
         {"type":"expose","target":105,"access":"public","member":".ctor(Facts.Infrastructure.IFactSource`2<Facts.Infrastructure.BlockFolderQuery,Umpire.Architecture.BlockFolders>,Operations.Infrastructure.RunOptions)"},
         {"type":"expose","target":143,"access":"internal","member":"Check(Model.Slices.CheckModel.CheckModelCommand)"},
@@ -4863,8 +4863,8 @@
         {"type":"expose","target":395,"access":"internal","member":"ConfiguredMode(System.String)"},
         {"type":"expose","target":460,"access":"internal","member":"Converted(Umpire.CheckModel.Finding)"},
         {"type":"expose","target":548,"access":"internal","member":"SeverityOf(Umpire.CheckModel.Severity)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
         {"type":"use","target":169},
         {"type":"use","target":199},
         {"type":"use","target":204},
@@ -4880,7 +4880,7 @@
         {"type":"use","target":559},
         {"type":"use","target":561},
         {"type":"use","target":562},
-        {"type":"use","target":599}
+        {"type":"use","target":600}
       ]
     },
     {
@@ -4928,8 +4928,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[146]},
         {"type":"implements","target":226,"args":[159,148]},
-        {"type":"implements","target":622,"args":[148]},
-        {"type":"implements","target":635,"args":[148]},
+        {"type":"implements","target":623,"args":[148]},
+        {"type":"implements","target":636,"args":[148]},
         {"type":"expose","target":76,"access":"public","member":".ctor(Facts.Domain.Shared.Compile.CompileProject,Facts.Domain.Shared.Compile.CompileStage,Facts.Domain.Shared.Compile.CodeType,System.Boolean)"},
         {"type":"expose","target":76,"access":"public","member":"Type"},
         {"type":"expose","target":78,"access":"public","member":".ctor(Facts.Domain.Shared.Compile.CompileProject,Facts.Domain.Shared.Compile.CompileStage,Facts.Domain.Shared.Compile.CodeType,System.Boolean)"},
@@ -4956,9 +4956,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[146,148]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[146]},
+        {"type":"base","target":639,"args":[146,148]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[146]},
         {"type":"expose","target":138,"access":"public","member":".ctor(Model.Infrastructure.ModelRuns)"},
         {"type":"expose","target":146,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
         {"type":"expose","target":148,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
@@ -4971,8 +4971,8 @@
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
         {"type":"expose","target":460,"access":"internal","member":"Converted(Umpire.CheckModel.Finding)"},
         {"type":"expose","target":548,"access":"internal","member":"SeverityOf(Umpire.CheckModel.Severity)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
         {"type":"use","target":76},
         {"type":"use","target":79},
         {"type":"use","target":136},
@@ -5030,8 +5030,8 @@
         {"type":"implements","target":166},
         {"type":"implements","target":226,"args":[149]},
         {"type":"implements","target":226,"args":[159,151]},
-        {"type":"implements","target":622,"args":[151]},
-        {"type":"implements","target":635,"args":[151]},
+        {"type":"implements","target":623,"args":[151]},
+        {"type":"implements","target":636,"args":[151]},
         {"type":"expose","target":127,"access":"public","member":".ctor(LoadApp.Domain.Shared.AppInput,System.String,Operations.Domain.Shared.ReportMode)"},
         {"type":"expose","target":127,"access":"public","member":"App"},
         {"type":"expose","target":169,"access":"public","member":".ctor(LoadApp.Domain.Shared.AppInput,System.String,Operations.Domain.Shared.ReportMode)"},
@@ -5056,9 +5056,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[149,151]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[149]},
+        {"type":"base","target":639,"args":[149,151]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[149]},
         {"type":"expose","target":149,"access":"internal","member":"Export(Model.Slices.ExportModel.ExportModelCommand)"},
         {"type":"expose","target":149,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ExportModel.ExportModelCommand>)"},
         {"type":"expose","target":151,"access":"internal","member":"Export(Model.Slices.ExportModel.ExportModelCommand)"},
@@ -5072,8 +5072,8 @@
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ExportModel.ExportModelCommand>)"},
         {"type":"expose","target":394,"access":"internal","member":"Setup(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.CheckModel.CheckConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":548,"access":"internal","member":"SeverityOf(Umpire.CheckModel.Severity)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ExportModel.ExportModelCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ExportModel.ExportModelCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ExportModel.ExportModelCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ExportModel.ExportModelCommand>)"},
         {"type":"use","target":2},
         {"type":"use","target":66},
         {"type":"use","target":103},
@@ -5090,7 +5090,7 @@
         {"type":"use","target":534},
         {"type":"use","target":561},
         {"type":"use","target":563},
-        {"type":"use","target":599}
+        {"type":"use","target":600}
       ]
     },
     {
@@ -5136,8 +5136,8 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[152]},
-        {"type":"implements","target":622,"args":[85]},
-        {"type":"implements","target":635,"args":[85]},
+        {"type":"implements","target":623,"args":[85]},
+        {"type":"implements","target":636,"args":[85]},
         {"type":"expose","target":307,"access":"public","member":".ctor(System.String)"},
         {"type":"expose","target":307,"access":"public","member":"Folder"},
         {"type":"use","target":85},
@@ -5157,9 +5157,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[152,85]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[152]},
+        {"type":"base","target":639,"args":[152,85]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[152]},
         {"type":"expose","target":83,"access":"public","member":"Of(Umpire.CheckModel.StateFiles)"},
         {"type":"expose","target":85,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadSources.ReadSourcesCommand>)"},
         {"type":"expose","target":87,"access":"internal","member":"Source(Umpire.CheckModel.TypeFacts,System.String)"},
@@ -5171,8 +5171,8 @@
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadSources.ReadSourcesCommand>)"},
         {"type":"expose","target":561,"access":"public","member":"Of(Umpire.CheckModel.StateFiles)"},
         {"type":"expose","target":578,"access":"internal","member":"Source(Umpire.CheckModel.TypeFacts,System.String)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadSources.ReadSourcesCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadSources.ReadSourcesCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadSources.ReadSourcesCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadSources.ReadSourcesCommand>)"},
         {"type":"use","target":154},
         {"type":"use","target":191},
         {"type":"use","target":196},
@@ -5232,8 +5232,8 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[155]},
-        {"type":"implements","target":622,"args":[558]},
-        {"type":"implements","target":635,"args":[558]},
+        {"type":"implements","target":623,"args":[558]},
+        {"type":"implements","target":636,"args":[558]},
         {"type":"expose","target":187,"access":"public","member":".ctor(System.String,System.String,System.Boolean)"},
         {"type":"expose","target":187,"access":"public","member":"OnlyDefinition"},
         {"type":"expose","target":307,"access":"public","member":".ctor(System.String,System.String,System.Boolean)"},
@@ -5256,15 +5256,15 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[155,558]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[155]},
+        {"type":"base","target":639,"args":[155,558]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[155]},
         {"type":"expose","target":155,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadStamp.ReadStampCommand>)"},
         {"type":"expose","target":177,"access":"public","member":".ctor(Operations.Infrastructure.RunOptions)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadStamp.ReadStampCommand>)"},
         {"type":"expose","target":558,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadStamp.ReadStampCommand>)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadStamp.ReadStampCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadStamp.ReadStampCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadStamp.ReadStampCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.ReadStamp.ReadStampCommand>)"},
         {"type":"use","target":307},
         {"type":"use","target":327},
         {"type":"use","target":554},
@@ -5287,8 +5287,8 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[157]},
-        {"type":"implements","target":622,"args":[307]},
-        {"type":"implements","target":635,"args":[307]},
+        {"type":"implements","target":623,"args":[307]},
+        {"type":"implements","target":636,"args":[307]},
         {"type":"expose","target":307,"access":"public","member":".ctor(System.String,Umpire.CheckModel.StampRecord)"},
         {"type":"expose","target":307,"access":"public","member":"File"},
         {"type":"expose","target":556,"access":"public","member":".ctor(System.String,Umpire.CheckModel.StampRecord)"},
@@ -5309,14 +5309,14 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[157,307]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[157]},
+        {"type":"base","target":639,"args":[157,307]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[157]},
         {"type":"expose","target":157,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.SaveStamp.SaveStampCommand>)"},
         {"type":"expose","target":307,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.SaveStamp.SaveStampCommand>)"},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.SaveStamp.SaveStampCommand>)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.SaveStamp.SaveStampCommand>)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.SaveStamp.SaveStampCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.SaveStamp.SaveStampCommand>)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.SaveStamp.SaveStampCommand>)"},
         {"type":"use","target":327},
         {"type":"use","target":554}
       ]
@@ -5338,8 +5338,8 @@
         {"type":"base","target":259},
         {"type":"implements","target":165},
         {"type":"implements","target":226,"args":[159]},
-        {"type":"implements","target":622},
-        {"type":"implements","target":635},
+        {"type":"implements","target":623},
+        {"type":"implements","target":636},
         {"type":"use","target":159}
       ]
     },
@@ -5359,7 +5359,7 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[160]},
-        {"type":"implements","target":637},
+        {"type":"implements","target":638},
         {"type":"expose","target":162,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":162,"access":"public","member":"Findings"},
         {"type":"expose","target":169,"access":"public","member":".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
@@ -5385,8 +5385,8 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[161]},
-        {"type":"implements","target":622},
-        {"type":"implements","target":636},
+        {"type":"implements","target":623},
+        {"type":"implements","target":637},
         {"type":"expose","target":169,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"},
         {"type":"expose","target":169,"access":"public","member":"Mode"},
         {"type":"expose","target":187,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"},
@@ -5606,7 +5606,7 @@
         {"type":"use","target":212},
         {"type":"use","target":215},
         {"type":"use","target":260},
-        {"type":"use","target":599}
+        {"type":"use","target":600}
       ]
     },
     {
@@ -5654,8 +5654,8 @@
         {"type":"expose","target":307,"access":"public","member":"ReferencesKey"},
         {"type":"expose","target":307,"access":"public","member":"Root"},
         {"type":"expose","target":307,"access":"public","member":"State"},
-        {"type":"expose","target":597,"access":"internal","member":"RootOf(System.String)"},
-        {"type":"expose","target":599,"access":"internal","member":"Config(System.String)"},
+        {"type":"expose","target":598,"access":"internal","member":"RootOf(System.String)"},
+        {"type":"expose","target":600,"access":"internal","member":"Config(System.String)"},
         {"type":"use","target":183},
         {"type":"use","target":199},
         {"type":"use","target":215},
@@ -5689,14 +5689,14 @@
         {"type":"expose","target":204,"access":"internal","member":"findings"},
         {"type":"expose","target":247,"access":"public","member":"OnlyInfoSince(System.Int32)"},
         {"type":"expose","target":341,"access":"public","member":"Add(System.Collections.Generic.IEnumerable`1<Operations.Domain.Shared.Finding>)"},
-        {"type":"expose","target":623,"access":"public","member":"Skip()"},
+        {"type":"expose","target":624,"access":"public","member":"Skip()"},
         {"type":"use","target":164},
         {"type":"use","target":165},
         {"type":"use","target":173},
         {"type":"use","target":176},
         {"type":"use","target":251},
         {"type":"use","target":307},
-        {"type":"use","target":615}
+        {"type":"use","target":616}
       ]
     },
     {
@@ -5736,9 +5736,9 @@
       ],
       "relations":[
         {"type":"base","target":259},
-        {"type":"implements","target":627},
+        {"type":"implements","target":628},
         {"type":"expose","target":187,"access":"internal","member":"FailFast(Umpire.Messages.Contracts.Envelope)"},
-        {"type":"expose","target":614,"access":"internal","member":"FailFast(Umpire.Messages.Contracts.Envelope)"},
+        {"type":"expose","target":615,"access":"internal","member":"FailFast(Umpire.Messages.Contracts.Envelope)"},
         {"type":"use","target":135},
         {"type":"use","target":177},
         {"type":"use","target":215},
@@ -5760,16 +5760,16 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":625,"args":[165]},
-        {"type":"implements","target":626},
+        {"type":"base","target":626,"args":[165]},
+        {"type":"implements","target":627},
         {"type":"expose","target":162,"access":"internal","member":"Findings(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
         {"type":"expose","target":165,"access":"internal","member":"Findings(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
         {"type":"expose","target":165,"access":"public","member":"AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
         {"type":"expose","target":196,"access":"internal","member":"Findings(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
         {"type":"expose","target":307,"access":"public","member":"CouldNotRun"},
         {"type":"expose","target":327,"access":"public","member":"AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
-        {"type":"expose","target":618,"access":"internal","member":"Findings(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
-        {"type":"expose","target":618,"access":"public","member":"AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
+        {"type":"expose","target":619,"access":"internal","member":"Findings(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
+        {"type":"expose","target":619,"access":"public","member":"AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<Operations.Domain.Shared.IJobOperation>)"},
         {"type":"use","target":135},
         {"type":"use","target":164},
         {"type":"use","target":167},
@@ -5778,10 +5778,10 @@
         {"type":"use","target":176},
         {"type":"use","target":201},
         {"type":"use","target":215},
-        {"type":"use","target":614},
         {"type":"use","target":615},
-        {"type":"use","target":617},
-        {"type":"use","target":621}
+        {"type":"use","target":616},
+        {"type":"use","target":618},
+        {"type":"use","target":622}
       ]
     },
     {
@@ -5839,8 +5839,8 @@
         {"type":"expose","target":341,"access":"public","member":"Apply(Operations.Infrastructure.CheckSettings)"},
         {"type":"expose","target":341,"access":"public","member":"Use(System.String,System.String)"},
         {"type":"use","target":243},
-        {"type":"use","target":597},
-        {"type":"use","target":598}
+        {"type":"use","target":598},
+        {"type":"use","target":599}
       ]
     },
     {
@@ -5856,7 +5856,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":633},
+        {"type":"base","target":634},
         {"type":"expose","target":133,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"expose","target":341,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"use","target":134},
@@ -5865,10 +5865,10 @@
         {"type":"use","target":174},
         {"type":"use","target":175},
         {"type":"use","target":177},
-        {"type":"use","target":628},
         {"type":"use","target":629},
-        {"type":"use","target":638},
-        {"type":"use","target":639}
+        {"type":"use","target":630},
+        {"type":"use","target":639},
+        {"type":"use","target":640}
       ]
     },
     {
@@ -6870,6 +6870,7 @@
         {"type":"expose","target":201,"access":"public","member":"NoFacts"},
         {"type":"expose","target":201,"access":"public","member":"Parts"},
         {"type":"expose","target":201,"access":"public","member":"Problems"},
+        {"type":"expose","target":201,"access":"public","member":"Rules"},
         {"type":"expose","target":201,"access":"public","member":"Saved"},
         {"type":"expose","target":201,"access":"public","member":"Types"},
         {"type":"expose","target":201,"access":"public","member":"TypesOf(System.String)"},
@@ -6913,6 +6914,7 @@
         {"type":"expose","target":490,"access":"public","member":"Facts"},
         {"type":"expose","target":490,"access":"public","member":"Loaded"},
         {"type":"expose","target":490,"access":"public","member":"Saved"},
+        {"type":"expose","target":491,"access":"public","member":"Rules"},
         {"type":"expose","target":494,"access":"public","member":"Map"},
         {"type":"expose","target":503,"access":"internal","member":".ctor(Umpire.CheckModel.Inputs,Umpire.CheckModel.MergedFacts,Umpire.CheckModel.DataResolution,System.String,Umpire.CheckModel.FactsSet,Umpire.CheckModel.CurrentProject,Umpire.CheckModel.IFileState)"},
         {"type":"expose","target":504,"access":"public","member":"MergedTypes"},
@@ -6937,9 +6939,11 @@
         {"type":"use","target":394},
         {"type":"use","target":456},
         {"type":"use","target":462},
+        {"type":"use","target":492},
         {"type":"use","target":525},
         {"type":"use","target":578},
-        {"type":"use","target":579}
+        {"type":"use","target":579},
+        {"type":"use","target":594}
       ]
     },
     {
@@ -7099,7 +7103,7 @@
         {"type":"use","target":251},
         {"type":"use","target":308},
         {"type":"use","target":309},
-        {"type":"use","target":632}
+        {"type":"use","target":633}
       ]
     },
     {
@@ -7894,7 +7898,7 @@
         {"type":"use","target":546},
         {"type":"use","target":586},
         {"type":"use","target":589},
-        {"type":"use","target":593}
+        {"type":"use","target":594}
       ]
     },
     {
@@ -8097,7 +8101,7 @@
         {"type":"expose","target":583,"access":"internal","member":"GroupOf(Umpire.CheckModel.MatchVerb)"},
         {"type":"expose","target":583,"access":"internal","member":"Type(System.Int32)"},
         {"type":"expose","target":583,"access":"internal","member":"noFacts"},
-        {"type":"expose","target":592,"access":"internal","member":"Use(Umpire.CheckModel.DataUses,Umpire.CheckModel.DataRule)"},
+        {"type":"expose","target":593,"access":"internal","member":"Use(Umpire.CheckModel.DataUses,Umpire.CheckModel.DataRule)"},
         {"type":"use","target":187},
         {"type":"use","target":196},
         {"type":"use","target":199},
@@ -8127,7 +8131,7 @@
         {"type":"use","target":546},
         {"type":"use","target":574},
         {"type":"use","target":589},
-        {"type":"use","target":593}
+        {"type":"use","target":594}
       ]
     },
     {
@@ -8246,9 +8250,9 @@
         {"type":"expose","target":536,"access":"internal","member":"ConditionOf(Umpire.CheckModel.DataNode,Umpire.CheckModel.DataNode,Umpire.CheckModel.RuleEntry)"},
         {"type":"expose","target":536,"access":"public","member":"PassesFilters(Umpire.CheckModel.DataNode,Umpire.CheckModel.RuleEntry)"},
         {"type":"expose","target":536,"access":"public","member":"Rule(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>)"},
-        {"type":"expose","target":591,"access":"internal","member":"Pair(Umpire.CheckModel.DataNode,Umpire.CheckModel.DataNode,Umpire.CheckModel.PairCondition,Umpire.Architecture.Access)"},
-        {"type":"expose","target":592,"access":"public","member":"Rule(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>)"},
-        {"type":"expose","target":592,"access":"public","member":"SameConcept()"},
+        {"type":"expose","target":592,"access":"internal","member":"Pair(Umpire.CheckModel.DataNode,Umpire.CheckModel.DataNode,Umpire.CheckModel.PairCondition,Umpire.Architecture.Access)"},
+        {"type":"expose","target":593,"access":"public","member":"Rule(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>)"},
+        {"type":"expose","target":593,"access":"public","member":"SameConcept()"},
         {"type":"use","target":204},
         {"type":"use","target":247},
         {"type":"use","target":251},
@@ -8277,15 +8281,17 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[420]},
+        {"type":"expose","target":258,"access":"public","member":".ctor(System.String,System.Nullable`1<Umpire.CheckModel.Permission>,System.Nullable`1<Umpire.CheckModel.Access>,Umpire.CheckModel.Permission)"},
         {"type":"expose","target":258,"access":"public","member":"Access"},
+        {"type":"expose","target":258,"access":"public","member":"RulePermission"},
+        {"type":"expose","target":307,"access":"public","member":".ctor(System.String,System.Nullable`1<Umpire.CheckModel.Permission>,System.Nullable`1<Umpire.CheckModel.Access>,Umpire.CheckModel.Permission)"},
+        {"type":"expose","target":307,"access":"public","member":"Rule"},
+        {"type":"expose","target":382,"access":"public","member":".ctor(System.String,System.Nullable`1<Umpire.CheckModel.Permission>,System.Nullable`1<Umpire.CheckModel.Access>,Umpire.CheckModel.Permission)"},
         {"type":"expose","target":382,"access":"public","member":"Access"},
-        {"type":"expose","target":519,"access":"public","member":".ctor(Umpire.CheckModel.UseRule,Umpire.CheckModel.UsePair,Umpire.CheckModel.Permission)"},
+        {"type":"expose","target":519,"access":"public","member":".ctor(System.String,System.Nullable`1<Umpire.CheckModel.Permission>,System.Nullable`1<Umpire.CheckModel.Access>,Umpire.CheckModel.Permission)"},
         {"type":"expose","target":519,"access":"public","member":"Default"},
         {"type":"expose","target":519,"access":"public","member":"Permission"},
-        {"type":"expose","target":591,"access":"public","member":".ctor(Umpire.CheckModel.UseRule,Umpire.CheckModel.UsePair,Umpire.CheckModel.Permission)"},
-        {"type":"expose","target":591,"access":"public","member":"Pair"},
-        {"type":"expose","target":592,"access":"public","member":".ctor(Umpire.CheckModel.UseRule,Umpire.CheckModel.UsePair,Umpire.CheckModel.Permission)"},
-        {"type":"expose","target":592,"access":"public","member":"Rule"},
+        {"type":"expose","target":519,"access":"public","member":"RulePermission"},
         {"type":"use","target":420}
       ]
     },
@@ -8303,37 +8309,71 @@
       ],
       "relations":[
         {"type":"base","target":259},
-        {"type":"expose","target":187,"access":"internal","member":"Holds(Umpire.CheckModel.UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
+        {"type":"expose","target":187,"access":"internal","member":"Holds(Umpire.CheckModel.Decisions+UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
         {"type":"expose","target":191,"access":"internal","member":"pairs"},
-        {"type":"expose","target":200,"access":"internal","member":"Holds(Umpire.CheckModel.UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
+        {"type":"expose","target":200,"access":"internal","member":"Holds(Umpire.CheckModel.Decisions+UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
         {"type":"expose","target":200,"access":"internal","member":"Value(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.CheckModel.Part)"},
         {"type":"expose","target":200,"access":"public","member":"Of(Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":201,"access":"internal","member":"parts"},
-        {"type":"expose","target":201,"access":"public","member":".ctor(Umpire.CheckModel.Definition,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":201,"access":"internal","member":"AndSame(System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,Umpire.CheckModel.Part)"},
+        {"type":"expose","target":201,"access":"internal","member":"Boundaries(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,System.Nullable`1<Umpire.Architecture.Boundary>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":201,"access":"internal","member":"Condition(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":201,"access":"public","member":".ctor(Umpire.CheckModel.Selector,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>)"},
         {"type":"expose","target":204,"access":"internal","member":"pairs"},
         {"type":"expose","target":247,"access":"internal","member":"Key(System.Int32,System.Int32)"},
         {"type":"expose","target":248,"access":"internal","member":"Key(System.Int32,System.Int32)"},
         {"type":"expose","target":248,"access":"internal","member":"pairs"},
-        {"type":"expose","target":307,"access":"internal","member":"Holds(Umpire.CheckModel.UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
+        {"type":"expose","target":258,"access":"internal","member":"Boundaries(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,System.Nullable`1<Umpire.Architecture.Boundary>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":258,"access":"internal","member":"Condition(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":307,"access":"internal","member":"Holds(Umpire.CheckModel.Decisions+UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
+        {"type":"expose","target":307,"access":"internal","member":"SameConcept"},
         {"type":"expose","target":307,"access":"internal","member":"Value(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.CheckModel.Part)"},
         {"type":"expose","target":307,"access":"public","member":"Of(Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
+        {"type":"expose","target":338,"access":"internal","member":"AndSame(System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,Umpire.CheckModel.Part)"},
+        {"type":"expose","target":338,"access":"internal","member":"Boundaries(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,System.Nullable`1<Umpire.Architecture.Boundary>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":338,"access":"internal","member":"Condition(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":341,"access":"internal","member":"Add(Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>)"},
+        {"type":"expose","target":341,"access":"internal","member":"Add(Umpire.CheckModel.Part,Umpire.CheckModel.Part,Umpire.CheckModel.Decisions+UsePair)"},
+        {"type":"expose","target":347,"access":"internal","member":"Boundaries(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,System.Nullable`1<Umpire.Architecture.Boundary>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
         {"type":"expose","target":420,"access":"public","member":"Of(Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
+        {"type":"expose","target":422,"access":"internal","member":"Add(Umpire.CheckModel.Part,Umpire.CheckModel.Part,Umpire.CheckModel.Decisions+UsePair)"},
+        {"type":"expose","target":422,"access":"internal","member":"Holds(Umpire.CheckModel.Decisions+UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
         {"type":"expose","target":422,"access":"internal","member":"pairs"},
-        {"type":"expose","target":423,"access":"public","member":".ctor(Umpire.CheckModel.Definition,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":473,"access":"internal","member":"Boundaries(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,System.Nullable`1<Umpire.Architecture.Boundary>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":473,"access":"internal","member":"Condition(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":492,"access":"internal","member":"Add(Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>)"},
+        {"type":"expose","target":492,"access":"public","member":".ctor(Umpire.CheckModel.Selector,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>)"},
+        {"type":"expose","target":515,"access":"internal","member":"Add(Umpire.CheckModel.Part,Umpire.CheckModel.Part,Umpire.CheckModel.Decisions+UsePair)"},
+        {"type":"expose","target":515,"access":"internal","member":"AndSame(System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,Umpire.CheckModel.Part)"},
+        {"type":"expose","target":515,"access":"internal","member":"Boundaries(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.ValueTuple`2<System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>>,System.Nullable`1<Umpire.Architecture.Boundary>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
+        {"type":"expose","target":515,"access":"internal","member":"Condition(Umpire.CheckModel.Part,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IPairFilter>)"},
         {"type":"expose","target":515,"access":"internal","member":"Value(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.CheckModel.Part)"},
-        {"type":"expose","target":515,"access":"internal","member":"parts"},
-        {"type":"expose","target":515,"access":"public","member":".ctor(Umpire.CheckModel.Definition,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":515,"access":"public","member":".ctor(Umpire.CheckModel.Selector,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>)"},
         {"type":"expose","target":515,"access":"public","member":"Of(Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":591,"access":"internal","member":"Holds(Umpire.CheckModel.UsePair,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
+        {"type":"expose","target":547,"access":"internal","member":"selector"},
+        {"type":"expose","target":547,"access":"public","member":".ctor(Umpire.CheckModel.Selector,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>)"},
+        {"type":"expose","target":594,"access":"internal","member":"Add(Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>)"},
+        {"type":"expose","target":594,"access":"public","member":".ctor(Umpire.CheckModel.Selector,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>)"},
         {"type":"use","target":196},
+        {"type":"use","target":199},
         {"type":"use","target":251},
+        {"type":"use","target":342},
+        {"type":"use","target":362},
+        {"type":"use","target":382},
+        {"type":"use","target":393},
+        {"type":"use","target":481},
+        {"type":"use","target":507},
         {"type":"use","target":517},
-        {"type":"use","target":592}
+        {"type":"use","target":519},
+        {"type":"use","target":545},
+        {"type":"use","target":546},
+        {"type":"use","target":564},
+        {"type":"use","target":565},
+        {"type":"use","target":583}
       ]
     },
     {
       "local":true,
-      "name":"Umpire.CheckModel.Decisions+RulePair",
+      "name":"Umpire.CheckModel.Decisions+UsePair",
       "assembly":"Umpire.Engine",
       "paths":[
         "App/Features/Model/Domain/App/Decisions.cs"
@@ -8347,10 +8387,18 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":226,"args":[422]},
-        {"type":"expose","target":591,"access":"public","member":".ctor(Umpire.CheckModel.UseRule,Umpire.CheckModel.UsePair)"},
-        {"type":"expose","target":591,"access":"public","member":"Pair"},
-        {"type":"expose","target":592,"access":"public","member":".ctor(Umpire.CheckModel.UseRule,Umpire.CheckModel.UsePair)"},
-        {"type":"expose","target":592,"access":"public","member":"Rule"},
+        {"type":"expose","target":201,"access":"public","member":".ctor(System.String,Umpire.CheckModel.Permission,Umpire.CheckModel.Access,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":201,"access":"public","member":"Other"},
+        {"type":"expose","target":201,"access":"public","member":"Same"},
+        {"type":"expose","target":307,"access":"public","member":".ctor(System.String,Umpire.CheckModel.Permission,Umpire.CheckModel.Access,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":307,"access":"public","member":"Rule"},
+        {"type":"expose","target":382,"access":"public","member":".ctor(System.String,Umpire.CheckModel.Permission,Umpire.CheckModel.Access,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":382,"access":"public","member":"Access"},
+        {"type":"expose","target":515,"access":"public","member":".ctor(System.String,Umpire.CheckModel.Permission,Umpire.CheckModel.Access,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":515,"access":"public","member":"Other"},
+        {"type":"expose","target":515,"access":"public","member":"Same"},
+        {"type":"expose","target":519,"access":"public","member":".ctor(System.String,Umpire.CheckModel.Permission,Umpire.CheckModel.Access,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"},
+        {"type":"expose","target":519,"access":"public","member":"Permission"},
         {"type":"use","target":422}
       ]
     },
@@ -8402,8 +8450,8 @@
         {"type":"expose","target":520,"access":"public","member":"Places"},
         {"type":"expose","target":573,"access":"public","member":".ctor(System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.PartDefinition>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UseRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.CountRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TraitRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.PlaceRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>,System.String)"},
         {"type":"expose","target":573,"access":"public","member":"Traits"},
-        {"type":"expose","target":592,"access":"public","member":".ctor(System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.PartDefinition>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UseRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.CountRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TraitRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.PlaceRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>,System.String)"},
-        {"type":"expose","target":592,"access":"public","member":"Uses"},
+        {"type":"expose","target":593,"access":"public","member":".ctor(System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.PartDefinition>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UseRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.CountRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TraitRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.PlaceRule>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>,System.String)"},
+        {"type":"expose","target":593,"access":"public","member":"Uses"},
         {"type":"use","target":216},
         {"type":"use","target":486},
         {"type":"use","target":488}
@@ -8575,7 +8623,7 @@
         {"type":"use","target":440},
         {"type":"use","target":451},
         {"type":"use","target":560},
-        {"type":"use","target":598}
+        {"type":"use","target":599}
       ]
     },
     {
@@ -8708,7 +8756,7 @@
         {"type":"use","target":574},
         {"type":"use","target":586},
         {"type":"use","target":589},
-        {"type":"use","target":593}
+        {"type":"use","target":594}
       ]
     },
     {
@@ -8734,7 +8782,7 @@
         {"type":"use","target":366},
         {"type":"use","target":430},
         {"type":"use","target":560},
-        {"type":"use","target":598}
+        {"type":"use","target":599}
       ]
     },
     {
@@ -8996,8 +9044,8 @@
         {"type":"use","target":308},
         {"type":"use","target":451},
         {"type":"use","target":560},
-        {"type":"use","target":595},
-        {"type":"use","target":598}
+        {"type":"use","target":596},
+        {"type":"use","target":599}
       ]
     },
     {
@@ -9122,7 +9170,7 @@
         {"type":"use","target":391},
         {"type":"use","target":456},
         {"type":"use","target":560},
-        {"type":"use","target":632}
+        {"type":"use","target":633}
       ]
     },
     {
@@ -9325,8 +9373,8 @@
         {"type":"use","target":308},
         {"type":"use","target":309},
         {"type":"use","target":391},
-        {"type":"use","target":599},
-        {"type":"use","target":632}
+        {"type":"use","target":600},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -9461,11 +9509,11 @@
         {"type":"use","target":451},
         {"type":"use","target":456},
         {"type":"use","target":560},
-        {"type":"use","target":596},
         {"type":"use","target":597},
         {"type":"use","target":598},
         {"type":"use","target":599},
-        {"type":"use","target":632}
+        {"type":"use","target":600},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -12033,31 +12081,21 @@
         {"type":"expose","target":201,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
         {"type":"expose","target":252,"access":"internal","member":"Uses(Umpire.CheckModel.AppType)"},
         {"type":"expose","target":307,"access":"internal","member":"RootType"},
-        {"type":"expose","target":341,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":341,"access":"internal","member":"TypePlaces(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
-        {"type":"expose","target":341,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":341,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
         {"type":"expose","target":384,"access":"internal","member":"Uses(Umpire.CheckModel.AppType)"},
-        {"type":"expose","target":385,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":385,"access":"internal","member":"TypePlaces(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":385,"access":"internal","member":"Uses(Umpire.CheckModel.AppType)"},
         {"type":"expose","target":385,"access":"internal","member":"Uses(Umpire.CheckModel.AppType,Umpire.CheckModel.PlaceRule)"},
-        {"type":"expose","target":385,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":385,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
         {"type":"expose","target":385,"access":"public","member":"TargetsOf(Umpire.CheckModel.AppType)"},
-        {"type":"expose","target":386,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":386,"access":"internal","member":"Other(Umpire.CheckModel.Architecture,Umpire.CheckModel.Placement,Umpire.CheckModel.TypeName)"},
         {"type":"expose","target":386,"access":"internal","member":"TypePlaces(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
-        {"type":"expose","target":386,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":386,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
         {"type":"expose","target":520,"access":"internal","member":"Uses(Umpire.CheckModel.AppType,Umpire.CheckModel.PlaceRule)"},
-        {"type":"expose","target":522,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":522,"access":"internal","member":"Other(Umpire.CheckModel.Architecture,Umpire.CheckModel.Placement,Umpire.CheckModel.TypeName)"},
         {"type":"expose","target":522,"access":"internal","member":"TypePlaces(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
-        {"type":"expose","target":522,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
-        {"type":"expose","target":533,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":533,"access":"internal","member":"TypePlaces(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
-        {"type":"expose","target":533,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
         {"type":"expose","target":533,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
         {"type":"expose","target":569,"access":"internal","member":"Other(Umpire.CheckModel.Architecture,Umpire.CheckModel.Placement,Umpire.CheckModel.TypeName)"},
         {"type":"expose","target":577,"access":"internal","member":"Implied(Umpire.CheckModel.TypeContent)"},
@@ -12069,23 +12107,18 @@
         {"type":"expose","target":583,"access":"public","member":"TargetsOf(Umpire.CheckModel.AppType)"},
         {"type":"use","target":247},
         {"type":"use","target":251},
-        {"type":"use","target":382},
         {"type":"use","target":389},
-        {"type":"use","target":420},
         {"type":"use","target":423},
         {"type":"use","target":437},
         {"type":"use","target":495},
         {"type":"use","target":499},
         {"type":"use","target":515},
-        {"type":"use","target":519},
         {"type":"use","target":531},
         {"type":"use","target":532},
         {"type":"use","target":534},
         {"type":"use","target":541},
-        {"type":"use","target":550},
         {"type":"use","target":575},
-        {"type":"use","target":587},
-        {"type":"use","target":592}
+        {"type":"use","target":587}
       ]
     },
     {
@@ -12248,7 +12281,6 @@
         {"type":"expose","target":201,"access":"internal","member":"Handlers"},
         {"type":"expose","target":201,"access":"internal","member":"Of(Umpire.CheckModel.IRuleHandler`1<TVerb>)"},
         {"type":"expose","target":201,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
-        {"type":"expose","target":259,"access":"internal","member":"Key"},
         {"type":"expose","target":341,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
         {"type":"expose","target":385,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
         {"type":"expose","target":386,"access":"public","member":"Run(Umpire.CheckModel.Architecture,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.AppType>,Umpire.CheckModel.Report)"},
@@ -12268,7 +12300,8 @@
         {"type":"use","target":468},
         {"type":"use","target":480},
         {"type":"use","target":492},
-        {"type":"use","target":547}
+        {"type":"use","target":591},
+        {"type":"use","target":594}
       ]
     },
     {
@@ -12441,7 +12474,7 @@
         {"type":"use","target":570},
         {"type":"use","target":574},
         {"type":"use","target":589},
-        {"type":"use","target":593}
+        {"type":"use","target":594}
       ]
     },
     {
@@ -12705,7 +12738,7 @@
         {"type":"use","target":507},
         {"type":"use","target":512},
         {"type":"use","target":517},
-        {"type":"use","target":593}
+        {"type":"use","target":594}
       ]
     },
     {
@@ -12955,8 +12988,8 @@
         {"type":"use","target":486},
         {"type":"use","target":488},
         {"type":"use","target":560},
-        {"type":"use","target":602},
-        {"type":"use","target":632}
+        {"type":"use","target":603},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -13069,11 +13102,11 @@
         {"type":"use","target":554},
         {"type":"use","target":560},
         {"type":"use","target":563},
-        {"type":"use","target":597},
         {"type":"use","target":598},
         {"type":"use","target":599},
-        {"type":"use","target":602},
-        {"type":"use","target":632}
+        {"type":"use","target":600},
+        {"type":"use","target":603},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -13153,7 +13186,7 @@
         {"type":"use","target":525},
         {"type":"use","target":543},
         {"type":"use","target":563},
-        {"type":"use","target":598}
+        {"type":"use","target":599}
       ]
     },
     {
@@ -13283,9 +13316,9 @@
         {"type":"expose","target":543,"access":"public","member":"FactsOf(System.String)"},
         {"type":"expose","target":561,"access":"public","member":"At(System.String,System.String,Umpire.CheckModel.IConceptChains)"},
         {"type":"expose","target":561,"access":"public","member":"Of(System.String,System.String,Umpire.CheckModel.IConceptChains)"},
-        {"type":"expose","target":597,"access":"internal","member":"OwnerOf(System.String)"},
-        {"type":"expose","target":597,"access":"internal","member":"RootOf(Umpire.Config.RootConfig,System.String)"},
-        {"type":"expose","target":598,"access":"public","member":"Layout"},
+        {"type":"expose","target":598,"access":"internal","member":"OwnerOf(System.String)"},
+        {"type":"expose","target":598,"access":"internal","member":"RootOf(Umpire.Config.RootConfig,System.String)"},
+        {"type":"expose","target":599,"access":"public","member":"Layout"},
         {"type":"use","target":192},
         {"type":"use","target":199},
         {"type":"use","target":215},
@@ -13307,8 +13340,8 @@
         {"type":"use","target":560},
         {"type":"use","target":578},
         {"type":"use","target":583},
-        {"type":"use","target":596},
-        {"type":"use","target":632}
+        {"type":"use","target":597},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -13434,7 +13467,7 @@
         {"type":"expose","target":561,"access":"public","member":"OwnOf(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"},
         {"type":"expose","target":562,"access":"public","member":"Config(Umpire.CheckModel.StateInput,System.String,Umpire.CheckModel.StateFiles)"},
         {"type":"expose","target":562,"access":"public","member":"Load(Umpire.CheckModel.StateFiles,Umpire.CheckModel.StateInput)"},
-        {"type":"expose","target":599,"access":"internal","member":"Inputs(Umpire.Config.UmpireConfig,System.String)"},
+        {"type":"expose","target":600,"access":"internal","member":"Inputs(Umpire.Config.UmpireConfig,System.String)"},
         {"type":"use","target":81},
         {"type":"use","target":92},
         {"type":"use","target":98},
@@ -13483,9 +13516,9 @@
         {"type":"use","target":578},
         {"type":"use","target":582},
         {"type":"use","target":583},
-        {"type":"use","target":597},
         {"type":"use","target":598},
-        {"type":"use","target":632}
+        {"type":"use","target":599},
+        {"type":"use","target":633}
       ]
     },
     {
@@ -13621,7 +13654,7 @@
         {"type":"use","target":586},
         {"type":"use","target":588},
         {"type":"use","target":589},
-        {"type":"use","target":593}
+        {"type":"use","target":594}
       ]
     },
     {
@@ -14348,6 +14381,56 @@
     },
     {
       "local":true,
+      "name":"Umpire.CheckModel.UseHandler",
+      "assembly":"Umpire.Engine",
+      "paths":[
+        "App/Features/Model/Domain/Handlers/UseHandler.cs"
+      ],
+      "tags":[
+        "class",
+        "internal",
+        "sealed"
+      ],
+      "relations":[
+        {"type":"base","target":259},
+        {"type":"implements","target":476,"args":[594]},
+        {"type":"expose","target":201,"access":"public","member":"Check(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>,Umpire.CheckModel.CheckScope,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":341,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":341,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":341,"access":"public","member":"Check(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>,Umpire.CheckModel.CheckScope,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":385,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":385,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":386,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":386,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":397,"access":"public","member":"Check(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>,Umpire.CheckModel.CheckScope,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":492,"access":"public","member":"Check(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>,Umpire.CheckModel.CheckScope,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":522,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":522,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":533,"access":"internal","member":"DeniedUses(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":533,"access":"internal","member":"WideExposures(Umpire.CheckModel.Architecture,Umpire.CheckModel.AppType,Umpire.CheckModel.Placement,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":533,"access":"public","member":"Check(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>,Umpire.CheckModel.CheckScope,Umpire.CheckModel.Report)"},
+        {"type":"expose","target":539,"access":"public","member":"Scope"},
+        {"type":"expose","target":594,"access":"public","member":"Check(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedRule`1<Umpire.CheckModel.UseVerb>>,Umpire.CheckModel.CheckScope,Umpire.CheckModel.Report)"},
+        {"type":"use","target":196},
+        {"type":"use","target":251},
+        {"type":"use","target":252},
+        {"type":"use","target":307},
+        {"type":"use","target":382},
+        {"type":"use","target":384},
+        {"type":"use","target":420},
+        {"type":"use","target":437},
+        {"type":"use","target":519},
+        {"type":"use","target":530},
+        {"type":"use","target":534},
+        {"type":"use","target":541},
+        {"type":"use","target":550},
+        {"type":"use","target":569},
+        {"type":"use","target":575},
+        {"type":"use","target":583}
+      ]
+    },
+    {
+      "local":true,
       "name":"Umpire.CheckModel.UsePair",
       "assembly":"Umpire.Engine",
       "paths":[
@@ -14361,7 +14444,7 @@
       ],
       "relations":[
         {"type":"base","target":259},
-        {"type":"implements","target":226,"args":[591]},
+        {"type":"implements","target":226,"args":[592]},
         {"type":"expose","target":201,"access":"public","member":".ctor(System.Int32,System.Int32,Umpire.CheckModel.Access,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<System.Int32>)"},
         {"type":"expose","target":201,"access":"public","member":"Other"},
         {"type":"expose","target":201,"access":"public","member":"Same"},
@@ -14372,7 +14455,7 @@
         {"type":"expose","target":247,"access":"public","member":"To"},
         {"type":"expose","target":382,"access":"public","member":".ctor(System.Int32,System.Int32,Umpire.CheckModel.Access,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<System.Int32>)"},
         {"type":"expose","target":382,"access":"public","member":"Access"},
-        {"type":"use","target":591}
+        {"type":"use","target":592}
       ]
     },
     {
@@ -14390,7 +14473,7 @@
       ],
       "relations":[
         {"type":"base","target":259},
-        {"type":"implements","target":226,"args":[592]},
+        {"type":"implements","target":226,"args":[593]},
         {"type":"expose","target":187,"access":"public","member":".ctor(System.Boolean,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UsePair>)"},
         {"type":"expose","target":187,"access":"public","member":"IsSameConcept"},
         {"type":"expose","target":201,"access":"public","member":".ctor(System.Boolean,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UsePair>)"},
@@ -14404,9 +14487,9 @@
         {"type":"expose","target":536,"access":"public","member":".ctor(System.Boolean,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UsePair>)"},
         {"type":"expose","target":536,"access":"public","member":"From"},
         {"type":"expose","target":536,"access":"public","member":"To"},
-        {"type":"expose","target":591,"access":"public","member":".ctor(System.Boolean,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UsePair>)"},
-        {"type":"expose","target":591,"access":"public","member":"Pairs"},
-        {"type":"use","target":592}
+        {"type":"expose","target":592,"access":"public","member":".ctor(System.Boolean,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,Umpire.CheckModel.Permission,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.RuleEntry>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.UsePair>)"},
+        {"type":"expose","target":592,"access":"public","member":"Pairs"},
+        {"type":"use","target":593}
       ]
     },
     {
@@ -14424,7 +14507,7 @@
       ],
       "relations":[
         {"type":"base","target":259},
-        {"type":"implements","target":226,"args":[593]},
+        {"type":"implements","target":226,"args":[594]},
         {"type":"implements","target":477},
         {"type":"implements","target":480},
         {"type":"expose","target":201,"access":"public","member":".ctor(System.String,Umpire.CheckModel.Selection,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IModifier>)"},
@@ -14441,7 +14524,7 @@
         {"type":"expose","target":545,"access":"public","member":"Selection"},
         {"type":"use","target":251},
         {"type":"use","target":506},
-        {"type":"use","target":593}
+        {"type":"use","target":594}
       ]
     },
     {
@@ -14690,7 +14773,7 @@
       "name":"Umpire.Kernels.App`1",
       "assembly":"Umpire.Kernels",
       "relations":[
-        {"type":"base","target":609}
+        {"type":"base","target":610}
       ]
     },
     {
@@ -14759,7 +14842,7 @@
       "name":"Umpire.Messages.Handlers.AfterStep`1",
       "assembly":"Umpire.Kernels",
       "relations":[
-        {"type":"base","target":624}
+        {"type":"base","target":625}
       ]
     },
     {
@@ -14794,7 +14877,7 @@
       "name":"Umpire.Vsa.Composition.Plugin",
       "assembly":"Umpire.Vsa.Composition",
       "relations":[
-        {"type":"base","target":613}
+        {"type":"base","target":614}
       ]
     },
     {
@@ -14843,10 +14926,10 @@
         "public"
       ],
       "relations":[
-        {"type":"base","target":610,"args":[634]},
-        {"type":"implements","target":611},
-        {"type":"implements","target":612,"args":[634]},
-        {"type":"use","target":634}
+        {"type":"base","target":611,"args":[635]},
+        {"type":"implements","target":612},
+        {"type":"implements","target":613,"args":[635]},
+        {"type":"use","target":635}
       ]
     },
     {
@@ -14865,12 +14948,12 @@
       "relations":[
         {"type":"base","target":259},
         {"type":"implements","target":167},
-        {"type":"implements","target":226,"args":[642]},
+        {"type":"implements","target":226,"args":[643]},
         {"type":"expose","target":162,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":162,"access":"public","member":"Findings"},
         {"type":"expose","target":201,"access":"public","member":".ctor(System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"},
         {"type":"expose","target":201,"access":"public","member":"Findings"},
-        {"type":"use","target":642}
+        {"type":"use","target":643}
       ]
     },
     {
@@ -14887,19 +14970,19 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":159,"args":[642]},
+        {"type":"base","target":159,"args":[643]},
         {"type":"implements","target":165},
         {"type":"implements","target":166},
-        {"type":"implements","target":226,"args":[159,642]},
-        {"type":"implements","target":226,"args":[643]},
-        {"type":"implements","target":622,"args":[642]},
-        {"type":"implements","target":635,"args":[642]},
+        {"type":"implements","target":226,"args":[159,643]},
+        {"type":"implements","target":226,"args":[644]},
+        {"type":"implements","target":623,"args":[643]},
+        {"type":"implements","target":636,"args":[643]},
         {"type":"expose","target":247,"access":"public","member":"Group"},
         {"type":"expose","target":307,"access":"public","member":".ctor(System.String,System.String)"},
         {"type":"expose","target":307,"access":"public","member":"Bin"},
         {"type":"expose","target":307,"access":"public","member":"BlockFolder"},
-        {"type":"use","target":642},
-        {"type":"use","target":643}
+        {"type":"use","target":643},
+        {"type":"use","target":644}
       ]
     },
     {
@@ -14915,17 +14998,17 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":638,"args":[643,642]},
-        {"type":"implements","target":619},
-        {"type":"implements","target":620,"args":[643]},
+        {"type":"base","target":639,"args":[644,643]},
+        {"type":"implements","target":620},
+        {"type":"implements","target":621,"args":[644]},
         {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
-        {"type":"expose","target":618,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
-        {"type":"expose","target":623,"access":"internal","member":"Check(Versions.Slices.CheckVersions.CheckVersionsCommand)"},
-        {"type":"expose","target":623,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
-        {"type":"expose","target":642,"access":"internal","member":"Check(Versions.Slices.CheckVersions.CheckVersionsCommand)"},
-        {"type":"expose","target":642,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
+        {"type":"expose","target":619,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
+        {"type":"expose","target":624,"access":"internal","member":"Check(Versions.Slices.CheckVersions.CheckVersionsCommand)"},
+        {"type":"expose","target":624,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
         {"type":"expose","target":643,"access":"internal","member":"Check(Versions.Slices.CheckVersions.CheckVersionsCommand)"},
         {"type":"expose","target":643,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
+        {"type":"expose","target":644,"access":"internal","member":"Check(Versions.Slices.CheckVersions.CheckVersionsCommand)"},
+        {"type":"expose","target":644,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Versions.Slices.CheckVersions.CheckVersionsCommand>)"},
         {"type":"use","target":162},
         {"type":"use","target":196},
         {"type":"use","target":199},
@@ -14935,12 +15018,12 @@
         {"type":"use","target":307},
         {"type":"use","target":327},
         {"type":"use","target":335},
-        {"type":"use","target":604},
         {"type":"use","target":605},
         {"type":"use","target":606},
         {"type":"use","target":607},
         {"type":"use","target":608},
-        {"type":"use","target":615}
+        {"type":"use","target":609},
+        {"type":"use","target":616}
       ]
     },
     {
@@ -14956,7 +15039,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":613}
+        {"type":"base","target":614}
       ]
     }
   ]

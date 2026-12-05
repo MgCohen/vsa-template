@@ -28,7 +28,7 @@ public sealed class RuleTests {
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
 
-        ReferenceCheck.Run(app, app.Types, report);
+        RuleDispatcher.Run(app, app.Types, report);
 
         var file = Path.Combine(temp.Block, "Data", "Store.cs");
         Assert.That(report.Lines, Is.EqualTo(new[] {
@@ -45,7 +45,7 @@ public sealed class RuleTests {
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
 
-        ReferenceCheck.Run(app, [app.Find(Samples.Name("Screen"))!], report);
+        RuleDispatcher.Run(app, [app.Find(Samples.Name("Screen"))!], report);
 
         Assert.That(report.Findings, Is.Empty);
     }
