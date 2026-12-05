@@ -28,7 +28,10 @@ public sealed class UnityTagTests {
                 tags &= new Sealed();
                 IReadOnlyTagSet<PartTag> parts = new Self() & Gate.Open;
                 IReadOnlyTagSet<TypeTag> copy = tags.ToReadOnly();
-                return tags.Has<Feature>() && copy.Has(new Sealed()) && parts.Count == 2 && tags.Find<Billing>() != null;
+                var options = new TagSetOptions<UseTag>().One<Self>().Only<Gate>(Gate.Open) with { OnConflict = TagConflict.Replace };
+                var checkedTags = new TagSet<UseTag>(options, new Self() & Gate.Open);
+                return tags.Has<Feature>() && copy.Has(new Sealed()) && parts.Count == 2 && tags.Find<Billing>() != null
+                    && checkedTags.Validate().Count == 0;
             }
         }
         """;

@@ -10,6 +10,8 @@ A tag is a record type. The type of the tag is its key. The tag code is in `src/
 | `Tag` | The base record of all tag types. `&` of two tags gives a `TagSet<Tag>` |
 | `Tag<TFamily>` | The base record of a family. `&` of two members gives a `TagSet<TFamily>` |
 | `TagSet<T>` | A set of tags that can change |
+| `TagSetOptions<T>` | The options of a set |
+| `TagError` | One error of `Validate()` |
 | `IReadOnlyTagSet<out T>` | The reads of a set. A reader takes this interface |
 
 ## Declare tags
@@ -27,6 +29,12 @@ public sealed record Billing : Feature;
 public abstract record Gate : UseTag {                   // a key with value instances
     public static Gate Open { get; } = new OpenValue();
     private sealed record OpenValue : Gate;
+}
+public abstract record Reach : UseTag {                  // a key with value instances
+    public static Reach Self { get; } = new SelfValue();
+    public static Reach WithChildren { get; } = new WithChildrenValue();
+    private sealed record SelfValue : Reach;
+    private sealed record WithChildrenValue : Reach;
 }
 public sealed record Mutable(IReadOnlyList<string> Members) : TypeTag;   // a tag with data
 ```
@@ -56,7 +64,29 @@ var typed = (TagSet<TypeTag>)(new Sealed() & (Tag)new Billing());   // throws on
 |---|---|
 | Equal tags | Records compare by value. A set holds an equal tag one time |
 | Order | A set keeps the order of the adds |
-| Two values of one key | A normal set |
+| Two values of one key | A normal set, if the options of the set do not say other |
+
+## Options of a set
+
+The options of a set give its cardinality and its closed lists. A tag has no options: one tag can be in sets with different options.
+
+```csharp
+static readonly TagSetOptions<UseTag> UseOptions = new TagSetOptions<UseTag>().One<Reach>();
+
+var tags = new TagSet<UseTag>(UseOptions, Reach.Self & Reach.WithChildren);
+tags.Validate();                                         // duplicate: Reach (Self, WithChildren)
+
+var closed = new TagSetOptions<UseTag>().Only(Gate.Open);              // Gate.Open is the only gate value
+```
+
+| Option | Effect |
+|---|---|
+| `One<TKey>()` | One value of the key. `Validate()` gives a `Duplicate` error for two values |
+| `Only<TKey>(values)` | A closed list. `Validate()` gives a `NotAllowed` error for a value of the key out of the list |
+| `OnConflict = TagConflict.Error` | The default. `Add` keeps each value, and `Validate()` gives the error |
+| `OnConflict = TagConflict.Replace` | `Add` of a value of a `One` key removes the other values of the key |
+
+`Validate()` gives all errors of the set. Each `TagError` has the `Kind`, the `Key` and the `Tags`. The `&` operator keeps the options of the set.
 
 ## Unity
 

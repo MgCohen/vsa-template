@@ -31,6 +31,30 @@ public static class SampleTags {
         sealed record ClosedValue : Gate;
     }
 
+    public abstract record Reach : UseTag {
+        public static Reach Self { get; } = new SelfValue();
+
+        public static Reach WithChildren { get; } = new WithChildrenValue();
+
+        sealed record SelfValue : Reach;
+
+        sealed record WithChildrenValue : Reach;
+    }
+
+    public abstract record Kind : TypeTag {
+        public static Kind Class { get; } = new ClassValue();
+
+        public static Kind Struct { get; } = new StructValue();
+
+        public static Kind Interface { get; } = new InterfaceValue();
+
+        sealed record ClassValue : Kind;
+
+        sealed record StructValue : Kind;
+
+        sealed record InterfaceValue : Kind;
+    }
+
     public sealed record Self : UseTag;
 
     public sealed record Required : PartTag;

@@ -4,16 +4,21 @@ using System.Collections;
 
 public sealed class TagSet<T> : IReadOnlyTagSet<T> where T : ITag {
     readonly List<T> tags = [];
+    readonly TagSetOptions<T> options;
 
-    public TagSet(TagSet<T>? tags = null) {
-        if (tags is not null) {
-            this.tags.AddRange(tags);
+    public TagSet(TagSetOptions<T>? options = null, TagSet<T>? tags = null) {
+        this.options = options ?? new TagSetOptions<T>();
+        if (tags is null) {
+            return;
+        }
+        foreach (var tag in tags) {
+            Add(tag);
         }
     }
 
     public int Count => tags.Count;
 
-    public static TagSet<T> operator &(TagSet<T> set, T tag) => new TagSet<T>(set).Add(tag);
+    public static TagSet<T> operator &(TagSet<T> set, T tag) => new TagSet<T>(set.options, set).Add(tag);
 
     public static implicit operator TagSet<T>(T tag) => new TagSet<T>().Add(tag);
 
@@ -26,9 +31,13 @@ public sealed class TagSet<T> : IReadOnlyTagSet<T> where T : ITag {
     }
 
     public TagSet<T> Add(T tag) {
-        if (!Has(tag)) {
-            tags.Add(tag);
+        if (Has(tag)) {
+            return this;
         }
+        if (options.OnConflict == TagConflict.Replace && options.OneKeyOf(tag) is { } key) {
+            tags.RemoveAll(tag => key.IsInstanceOfType(tag));
+        }
+        tags.Add(tag);
         return this;
     }
 
@@ -45,12 +54,24 @@ public sealed class TagSet<T> : IReadOnlyTagSet<T> where T : ITag {
 
     public TKey? Find<TKey>() where TKey : ITag => TagReads.Find<TKey>((IEnumerable<ITag>)tags);
 
+    public IReadOnlyList<TagError> Validate() => [
+        .. options.Ones.Select(key => new TagError(TagErrorKind.Duplicate, key, Of(key)))
+            .Where(error => error.Tags.Count > 1),
+        .. options.Lists.Select(list => NotAllowed(list.Key, list.Values))
+            .Where(error => error.Tags.Count > 0),
+    ];
+
     public IReadOnlyTagSet<T> ToReadOnly() => new ReadOnlyTagSet<T>([.. tags]);
 
     public IEnumerator<T> GetEnumerator() => tags.GetEnumerator();
 
     static InvalidCastException NotOf(ITag tag) =>
         new($"The tag {tag} is not a {typeof(T).Name}, so a TagSet<{typeof(T).Name}> cannot hold it.");
+
+    IReadOnlyList<ITag> Of(Type key) => [.. tags.Where(tag => key.IsInstanceOfType(tag)).Cast<ITag>()];
+
+    TagError NotAllowed(Type key, IReadOnlyList<ITag> values) =>
+        new(TagErrorKind.NotAllowed, key, [.. Of(key).Except(values)]);
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
