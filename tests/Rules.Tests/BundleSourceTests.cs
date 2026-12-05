@@ -26,6 +26,7 @@ public sealed class BundleSourceTests {
         "src/packs/Vsa/Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj",
         "src/packs/Vsa/Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj",
         "src/packs/Vsa/Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj",
+        "src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj",
     ];
 
     static readonly string[] DefinitionProjects = [
@@ -36,6 +37,7 @@ public sealed class BundleSourceTests {
     static readonly string[] WebProjects = [
         "src/framework/Hosts/Web/Umpire.Hosts.Web.csproj",
         "src/packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj",
+        "src/packs/Vsa/Plugins/JsInterop/Umpire.Vsa.Plugins.JsInterop.csproj",
     ];
 
     static IEnumerable<TestCaseData> Bundles() {

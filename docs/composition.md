@@ -418,7 +418,7 @@ An open handler is an open class of a dispatch service: `IHandler<>`, `Validator
 |---|---|---|
 | `PutHandler<T> : CommandHandler<Put<T>, int>` | `Put<T>` | Dispatch closes it. No marker |
 | `SwapHandler<TA, TB> : CommandHandler<Swap<TA, TB>, string>` | `Swap<TA, TB>` | Dispatch closes it. No marker |
-| `JsCommandHandler<TResult> : CommandHandler<JsCommand<TResult>, TResult>` | `JsCommand<TResult>` | Also closed at start for `MotionWait : JsCommand<WaitResult>` |
+| `JsCommandHandler<TResult> : CommandHandler<JsCommand<TResult>, TResult>` | `JsCommand<TResult>` | Dispatch closes it, for example for `AskConfirm : JsCommand<bool>` (`docs/js-interop.md`) |
 | `Bad<T, U> : CommandHandler<Put<T>, int>` | `Put<T>`, no `U` | The start stops |
 
 - If each type parameter of the class is in the message shape, the dispatch can close it, so the start does not stop.

@@ -8,6 +8,7 @@
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)src/framework/Hosts/Web/Umpire.Hosts.Web.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Plugins/JsInterop/Umpire.Vsa.Plugins.JsInterop.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Plugins/Toolbox/Toolbox.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Bare/Bare.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Shelf/Shelf.csproj" />
@@ -44,6 +45,7 @@
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Presenters/Umpire.Vsa.Presenters.csproj" />
+    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Umpire/Umpire.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Definition/Umpire.Definition.csproj" />

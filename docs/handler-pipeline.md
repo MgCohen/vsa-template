@@ -313,16 +313,16 @@ A handler of a base message type also handles each derived message. The pipeline
 Two handlers of the same message type stop the start. Two handlers at the same distance through different types are found at the first publish of that message type, because a derived message type can come from any module.
 
 ```csharp
-public abstract record JsCommand<TResult> : JsCommand, ICommand<TResult>;
-public sealed record MotionWait(string Target) : JsCommand<WaitResult>;
-public sealed record Frames(int Count) : JsCommand<int>;
+public abstract record JsCommand<TResult> : ICommand<TResult> { ... }
+public sealed record AskConfirm(string Text) : JsCommand<bool> { ... }
+public sealed record CopyText(string Text) : JsCommand<Unit> { ... }
 
-public sealed class JsCommandHandler<TResult>(IJSRuntime js) : CommandHandler<JsCommand<TResult>, TResult> {
-    public override Task<Result<TResult>> HandleAsync(IEnvelope<JsCommand<TResult>> envelope) => ...;
+public sealed class JsCommandHandler<TResult>(IServiceProvider services) : CommandHandler<JsCommand<TResult>, TResult> {
+    public override async Task<Result<TResult>> HandleAsync(IEnvelope<JsCommand<TResult>> envelope) { ... }
 }
 ```
 
-The message also closes an open handler. For `MotionWait`, the pipeline reads `WaitResult` from the base chain and closes `JsCommandHandler<WaitResult>`, with a check of the constraints. Open validators and open hooks are closed the same way. The route of each message type is made one time. The open class can have more than one generic parameter, and its message type can nest them, for example `PutHandler<T> : CommandHandler<Put<T>, int>`. `OpenGenerics.Unify` solves the parameters and checks the constraints. If a type parameter of the handler is not in its message type, the start stops. An open handler in `Handlers(typeof(...))` gets the same check when its pipeline is made. A message can implement one generic interface two times, for example `IWrap<int>` and `IWrap<string>`. Then an open handler of `IWrap<T>` closes for each one: an event runs each closure, and a command fails with the error of two handlers at the same distance. If a sent message does not meet a constraint of the open handler, the error names the handler, the message and the constraint. In Unity (IL2CPP), the `[AutoClose]` types make the closed types exist at build time (`docs/composition.md`).
+The message also closes an open handler. For `AskConfirm`, the pipeline reads `bool` from the base chain and closes `JsCommandHandler<bool>`, with a check of the constraints. Open validators and open hooks are closed the same way. The route of each message type is made one time. The open class can have more than one generic parameter, and its message type can nest them, for example `PutHandler<T> : CommandHandler<Put<T>, int>`. `OpenGenerics.Unify` solves the parameters and checks the constraints. If a type parameter of the handler is not in its message type, the start stops. An open handler in `Handlers(typeof(...))` gets the same check when its pipeline is made. A message can implement one generic interface two times, for example `IWrap<int>` and `IWrap<string>`. Then an open handler of `IWrap<T>` closes for each one: an event runs each closure, and a command fails with the error of two handlers at the same distance. If a sent message does not meet a constraint of the open handler, the error names the handler, the message and the constraint. In Unity (IL2CPP), the `[AutoClose]` types make the closed types exist at build time (`docs/composition.md`). The JS commands are in `docs/js-interop.md`.
 
 ## Runners
 

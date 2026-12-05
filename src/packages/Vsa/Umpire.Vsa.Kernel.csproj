@@ -16,6 +16,7 @@
     <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Handlers/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Infrastructure/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Presenters/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/packs/Vsa/Plugins/JsInterop/Contracts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Umpire/Umpire.csproj" PrivateAssets="none" />

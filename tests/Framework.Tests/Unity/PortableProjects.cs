@@ -23,6 +23,7 @@ public static class PortableProjects {
         "Umpire.Vsa.Handlers.Requests",
         "Umpire.Vsa.Infrastructure",
         "Umpire.Vsa.Kernel",
+        "Umpire.Vsa.Plugins.JsInterop.Contracts",
         "Umpire.Vsa.Presenters",
     ];
 
