@@ -41,7 +41,8 @@ A facts file name gets a `.<tfm>` suffix only for a project with two or more tar
 
 - `name` and `kernel` of the definition.
 - `concept`, `types`, `takenBy` and `namePattern.group` of a part.
-- `concept` of a selection entry, a filter, a `count` verb and a `match` verb.
+- `type` of a selection entry.
+- `concept` of a filter, a `count` verb and a `match` verb.
 - `of` of a `countTypes` verb and of a `requiredType` or `notRequiredType` modifier.
 
 The other fields, for example `version`, `modifiers`, `folderAliases` and `id`, are not type indexes. Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`.
@@ -50,7 +51,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 ```json
 {
-  "version": 4,
+  "version": 5,
   "name": 4,
   "modifiers": [
     "allow"
@@ -109,14 +110,14 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 | Field | Contains |
 |---|---|
-| `version` | 4 |
+| `version` | 5 |
 | `name` | Index of the definition type |
 | `kernel` | Index of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
 | `modifiers` | The options of the definition |
 | `types` | `DataType`: `name`, `assembly`, `modifiers` of a concept `Configure` |
 | `folderAliases` | `FolderAlias`: `folder`, `as` |
 | `parts` | `DataPart` rows, in preorder |
-| `rules` | `DataRule` rows, in code order: uses, counts, traits |
+| `rules` | `DataRule` rows, in the order of the code: one row for each statement of the rule book |
 
 ### Part
 
@@ -165,7 +166,7 @@ The examples show one value on each line. The writer puts a tag object and each 
   "selection": {
     "entries": [
       {
-        "concept": 7,
+        "type": 7,
         "modifiers": [
           "self"
         ]
@@ -194,8 +195,8 @@ The examples show one value on each line. The writer puts a tag object and each 
 | Part filter | `IPartFilter` | `under` (`concept`) |
 | Pair filter | `IPairFilter` | `in` (`concept`, `modifiers`) |
 | Limit | `ILimit` | `atLeast`, `atMost`, `exactly` (`value`) |
-| Trait | `ITraitTag` | `static`, `sealed`, `immutable`, `anyOf`, `allOf`, `not` and more |
-| Verb | `IVerb` | `use`, `count`, `countTypes`, `are`, `match` |
+| Trait | `ITraitTag` | `static`, `sealed`, `immutable`, `anyOf`, `allOf`, `not` and more. `anyOf` and `allOf` have all their items in one list `of` |
+| Verb | `IVerb` | `use`, `count`, `countTypes`, `are`, `onlyIn` (`selection`), `match` |
 | Type tag (facts) | `ITypeTag` | `class`, `public`, `abstract`, `record` and more (`TypeTag`); `mutable` (`members`, `MutableTag`) |
 
 ### Facts file
@@ -367,7 +368,7 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
-| Definition data | `version` | 4 (`DefinitionData.CurrentVersion`) | Refuses the file. The next build writes it again |
+| Definition data | `version` | 5 (`DefinitionData.CurrentVersion`) | Refuses the file. The next build writes it again |
 | Facts file | `version` | 7 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
 | Library facts | `version` | 7 | Refuses the file |
 | Stamp | None | `StampRecord` (`path`, `value`) | Ignores the stamp. The check runs on the block again |

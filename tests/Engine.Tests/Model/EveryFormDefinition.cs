@@ -24,6 +24,7 @@ public sealed class EveryFormDefinition : Definition {
 
     protected override void Rules(RuleBook rules) {
         rules.For<Module>().Uses<Inner>().Under<Kernel>();
+        rules.For<Request>().Are(!Trait.Static & (Trait.Record | Trait.Struct | Trait.Enum)).And<Sealed>();
         rules.For<Slice>().Uses<Inner>(Access.Internal).InSame<Module>();
         rules.For<Slice>().Uses<Request>(Depth.Self).And<Reply>(Boundary.Open).InOther<Module>();
         rules.For<Module>(Depth.Self).Denies<Slice>(Depth.Self).InOther<Slice>();
@@ -33,7 +34,6 @@ public sealed class EveryFormDefinition : Definition {
         rules.For<Slice>().Has<Request>(Depth.Self).OfOneKind();
         rules.For<Slice>(Depth.Self).HasTypes<IDisposable>().Exactly(1);
         rules.For<Slice>().HasTypes<object>().AtMost(9);
-        rules.For<Request>().Are(!Trait.Static & (Trait.Record | Trait.Struct)).And<Sealed>();
         rules.Type<System.Text.StringBuilder>().OnlyIn<Inner>().And<Request>();
         rules.Type<ObsoleteAttribute>().OnlyIn<Module>().Under<Module>();
     }

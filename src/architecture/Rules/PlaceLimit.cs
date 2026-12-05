@@ -1,6 +1,6 @@
 namespace Umpire.Architecture;
 
-public sealed class PlaceLimit : Chain<PlaceLimit> {
+public sealed class PlaceLimit : Chain<PlaceLimit>, IStatement {
     readonly RuleBook book;
 
     internal PlaceLimit(Type type, Type concept, Depth? depth, RuleBook book) {

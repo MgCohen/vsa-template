@@ -52,7 +52,7 @@ static class DataIndexCheck {
 
     static void Selection(int count, Selection selection, string at) {
         foreach (var entry in selection.Entries) {
-            Index(count, entry.Concept, $"{at}.entries");
+            Index(count, entry.Type, $"{at}.entries");
             Modifiers(count, entry.Modifiers, $"{at}.entries");
             Filters(count, entry.Filters, $"{at}.entries");
         }
@@ -72,6 +72,9 @@ static class DataIndexCheck {
             case CountTypesVerb types:
                 Index(count, types.Of, $"{at}.of");
                 Modifiers(count, types.Modifiers, at);
+                break;
+            case OnlyInVerb onlyIn:
+                Selection(count, onlyIn.Selection, $"{at}.selection");
                 break;
             case MatchVerb match:
                 Index(count, match.Concept, $"{at}.concept");

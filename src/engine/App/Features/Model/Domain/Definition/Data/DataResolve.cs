@@ -49,7 +49,7 @@ public sealed class DataResolve {
     internal TypeName Type(int index) => data.Types[index].TypeName;
 
     internal IReadOnlyList<RuleEntry> Entries(Selection selection) => [.. selection.Entries.Select(entry => new RuleEntry(
-        Type(entry.Concept),
+        Type(entry.Type),
         [.. selection.Filters.Concat(entry.Filters).Select(Filter)],
         ModifierOptions.Read(entry.Modifiers).Access is { } access ? access == Api.Access.Internal ? Access.Internal : Access.Public : null,
         ModifierOptions.Read(entry.Modifiers).Depth is { } depth ? depth == Api.Depth.Self ? Depth.Self : Depth.WithChildren : null,

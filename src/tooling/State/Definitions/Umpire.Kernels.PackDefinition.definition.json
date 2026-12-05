@@ -1,5 +1,5 @@
 {
-  "version":4,
+  "version":5,
   "name":5,
   "modifiers":[
     "sameConcept"
@@ -191,31 +191,31 @@
   "rules":[
     {
       "selection":{
-        "entries":[{"concept":1}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":2}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":6}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":1},{"concept":2}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":2}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":2}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":1}]
+        "entries":[{"type":1}]
       },
       "verb":{"type":"countTypes","of":3,"limits":[{"type":"atLeast","value":1}]}
     },
     {
       "selection":{
-        "entries":[{"concept":2,"modifiers":["self"]}]
+        "entries":[{"type":1}]
+      },
+      "verb":{"type":"use","selection":{"entries":[{"type":2}]}}
+    },
+    {
+      "selection":{
+        "entries":[{"type":6}]
+      },
+      "verb":{"type":"use","selection":{"entries":[{"type":1},{"type":2}]}}
+    },
+    {
+      "selection":{
+        "entries":[{"type":2}]
+      },
+      "verb":{"type":"use","selection":{"entries":[{"type":2}]}}
+    },
+    {
+      "selection":{
+        "entries":[{"type":2,"modifiers":["self"]}]
       },
       "verb":{"type":"countTypes","of":4,"limits":[{"type":"atMost","value":1}]}
     }
