@@ -11,7 +11,7 @@ public static class ModelRules {
     const string Project = "App";
 
     public static IReadOnlyList<RuleFinding> Counts(Definition definition, string block, params TypeFacts[] types) =>
-        Run(definition, block, types, [], (app, report) => Model.CountCheck.Run(app, app.Types, report));
+        Run(definition, block, types, [], (app, report) => Model.RuleDispatcher.Run(app, app.Types, report));
 
     public static IReadOnlyList<RuleFinding> Matches(Definition definition, string block, params TypeFacts[] types) =>
         Run(definition, block, types, [], (app, report) => {

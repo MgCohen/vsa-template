@@ -80,7 +80,7 @@ public sealed class SelectorTests {
 
         Assert.Multiple(() => {
             Assert.That(Texts<UseVerb>(rules), Is.EqualTo(old.Uses.Where(u => !u.IsSameConcept).Select(u => u.ToString())));
-            Assert.That(rules.Where(r => r.Verb is CountVerb or CountTypesVerb).Select(r => r.Text), Is.EqualTo(old.Counts.Where(c => !c.IsRequired).Select(c => c.ToString())));
+            Assert.That(Texts<ICountVerb>(rules), Is.EqualTo(old.Counts.Where(c => !c.IsRequired).Select(c => c.ToString())));
             Assert.That(Texts<AreVerb>(rules), Is.EqualTo(old.Traits.Select(t => t.ToString())));
         });
     }

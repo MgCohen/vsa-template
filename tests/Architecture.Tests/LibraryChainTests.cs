@@ -64,7 +64,7 @@ public sealed class LibraryChainTests {
         var input = new Model.StateInput(state.Block) { Mode = Model.CheckMode.Error, Projects = [Project], Libraries = shipped };
         var app = state.Load(definition.GetType().FullName!, input);
         var report = new Model.Report();
-        Model.CountCheck.Run(app, app.Types, report);
+        Model.RuleDispatcher.Run(app, app.Types, report);
         return [.. report.Findings.Where(f => f.Code == Model.RuleCodes.Count && f.Text.Contains("Module", StringComparison.Ordinal))
             .Select(f => f.Text)];
     }

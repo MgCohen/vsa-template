@@ -6,16 +6,14 @@ sealed class CountRun {
     readonly IReadOnlyList<Part> subjects;
     readonly string text;
 
-    public CountRun(Architecture model, CountRule rule, IReadOnlyList<PlacedType> app) {
+    public CountRun(Architecture model, CountRule rule, IReadOnlyList<PlacedType> app, string? text) {
         this.rule = rule;
         this.app = app;
         subjects = [.. rule.Parts.Select(p => model.Parts[p])];
         var part = rule.IsRequired ? model.Parts[rule.Counted.Parts[0]].Name : "";
         var type = rule.Counted.Type?.Name.Split('`')[0];
         Counts = rule.IsRequired ? $"{part} types with base {type}" : rule.Counts;
-        text = rule.IsRequired
-            ? $"{part} requires {type} in each {(subjects.Count > 0 ? subjects[0].Name : null) ?? "app"}"
-            : rule.ToString();
+        this.text = text ?? $"{part} requires {type} in each {(subjects.Count > 0 ? subjects[0].Name : null) ?? "app"}";
     }
 
     string Counts { get; }
@@ -67,17 +65,17 @@ sealed class CountRun {
         var needs = $"{subject} has {found.Count} {counted}{names}: the rule \"{text}\" needs {rule.Limits}. ";
         if (rule.Min is { } min && found.Count < min) {
             yield return new CountFailure(at, needs
-                + (group is null ? $"Add one, or remove {at.Name.Name}." : "Add one, or move the other types to another part."));
+                + (group is null ? $"Add one, or remove {at.Name.Name}." : "Add one, or move the other types to another part."), text);
         }
         if (rule.Max is { } max && found.Count > max) {
-            yield return new CountFailure(max == 0 ? First(found) : at, needs + TooManyFix(max, group, found));
+            yield return new CountFailure(max == 0 ? First(found) : at, needs + TooManyFix(max, group, found), text);
         }
         var kinds = found.Select(f => f.Placement.Part.Name).Distinct().Count();
         if (rule.OneKind && kinds > 1) {
             var byKind = string.Join(", ", found.Select(f => $"{f.Type.Name.Name} ({f.Placement.Part.Name})"));
             yield return new CountFailure(at,
                 $"{subject} has {counted} of {kinds} kinds: {byKind}. The rule \"{text}\" needs one kind. "
-                + (group is null ? "Keep one kind." : $"Move each kind to its own {group}."));
+                + (group is null ? "Keep one kind." : $"Move each kind to its own {group}."), text);
         }
     }
 
