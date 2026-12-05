@@ -98,7 +98,8 @@ sealed class SampleData {
         [.. e.Filters.Select(Filter)]))], []);
 
     IFilter Filter(RuleFilter filter) => filter.Kind switch {
-        FilterKind.Under => new UnderFilter(UnderFilter.Under, types[filter.Concept]),
+        FilterKind.Under => new UnderFilter(UnderFilter.Under, types[filter.Concept], []),
+        FilterKind.Outside => new UnderFilter(UnderFilter.Under, types[filter.Concept], [new Modifier(Modifier.Not)]),
         FilterKind.InSame => new InFilter(InFilter.In, types[filter.Concept], []),
         _ => new InFilter(InFilter.In, types[filter.Concept], [new Modifier(Modifier.Other)]),
     };

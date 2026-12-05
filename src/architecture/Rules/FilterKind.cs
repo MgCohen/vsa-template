@@ -1,3 +1,3 @@
 namespace Umpire.Architecture;
 
-internal enum FilterKind { Under, InSame, InOther }
+internal enum FilterKind { Under, Outside, InSame, InOther }

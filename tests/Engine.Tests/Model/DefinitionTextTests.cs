@@ -104,6 +104,30 @@ public sealed class DefinitionTextTests {
     }
 
     [Test]
+    public void An_outside_filter_is_an_under_filter_with_the_modifier_not() {
+        var data = DefinitionFile.Of(new OutsideDefinition());
+
+        var filters = data.Rules.Where(rule => rule.Verb is UseVerb).SelectMany(rule => new[] { rule.Selection, ((UseVerb)rule.Verb).Selection })
+            .SelectMany(selection => selection.Filters.Concat(selection.Entries.SelectMany(entry => entry.Filters))).Cast<UnderFilter>().ToList();
+
+        Assert.Multiple(() => {
+            Assert.That(filters.Select(f => Short(data, f.Concept)), Is.EqualTo(new[] { "Shelf", "Crate" }));
+            Assert.That(filters.Select(f => f.IsNot), Is.All.True);
+        });
+    }
+
+    [Test]
+    public void An_under_filter_with_another_modifier_fails() {
+        var text = DefinitionFile.Of(new OutsideDefinition()).Write();
+        var bad = text.Replace("\"modifiers\":[\"not\"]", "\"modifiers\":[\"other\"]");
+
+        Assert.Multiple(() => {
+            Assert.That(bad, Is.Not.EqualTo(text));
+            Assert.That(() => DefinitionData.Read(bad), Throws.TypeOf<FormatException>().With.Message.Contains("takes only not"));
+        });
+    }
+
+    [Test]
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 

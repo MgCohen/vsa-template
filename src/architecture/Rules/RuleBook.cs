@@ -27,6 +27,12 @@ public sealed class RuleBook {
     internal List<Entry> InScope(List<Entry> entries, string call = "For") {
         if (Scope is { } concept) {
             var under = new Filter(FilterKind.Under, concept);
+            if (entries.FirstOrDefault(e => e.Filters.Contains(new Filter(FilterKind.Outside, concept))) is { } outside) {
+                var scope = Concept.Display(concept);
+                throw new InvalidOperationException(
+                    $"Rules of {scope}: {outside} has Outside<{scope}>(), but a concept rule has an implicit Under<{scope}>(), so it matches no part. "
+                    + "Move the rule to the Rules of the definition.");
+            }
             foreach (var entry in entries.Where(e => e.Target != concept && !e.Filters.Contains(under))) {
                 RefuseOutOfScope(entry.Target, call);
                 entry.Filters.Add(under);

@@ -7770,12 +7770,15 @@
         {"type":"use","target":400},
         {"type":"use","target":401},
         {"type":"use","target":414},
+        {"type":"use","target":470},
         {"type":"use","target":474},
         {"type":"use","target":488},
+        {"type":"use","target":497},
         {"type":"use","target":501},
         {"type":"use","target":503},
         {"type":"use","target":532},
         {"type":"use","target":568},
+        {"type":"use","target":571},
         {"type":"use","target":575}
       ]
     },
@@ -8001,6 +8004,7 @@
         {"type":"use","target":511},
         {"type":"use","target":532},
         {"type":"use","target":557},
+        {"type":"use","target":571},
         {"type":"use","target":575}
       ]
     },
@@ -9635,6 +9639,7 @@
         {"type":"implements","target":226},
         {"type":"expose","target":455,"access":"public","member":"InOther"},
         {"type":"expose","target":455,"access":"public","member":"InSame"},
+        {"type":"expose","target":455,"access":"public","member":"Outside"},
         {"type":"expose","target":455,"access":"public","member":"Under"}
       ]
     },
@@ -10896,6 +10901,7 @@
         {"type":"expose","target":306,"access":"public","member":"Deny"},
         {"type":"expose","target":306,"access":"public","member":"Internal"},
         {"type":"expose","target":306,"access":"public","member":"NoSameConcept"},
+        {"type":"expose","target":306,"access":"public","member":"Not"},
         {"type":"expose","target":306,"access":"public","member":"NotRequired"},
         {"type":"expose","target":306,"access":"public","member":"OneKind"},
         {"type":"expose","target":306,"access":"public","member":"Open"},
@@ -13699,13 +13705,20 @@
         {"type":"implements","target":464},
         {"type":"implements","target":468},
         {"type":"implements","target":470},
+        {"type":"expose","target":186,"access":"public","member":"IsNot"},
+        {"type":"expose","target":200,"access":"public","member":".ctor(System.String,System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IModifier>)"},
+        {"type":"expose","target":200,"access":"public","member":"Modifiers"},
         {"type":"expose","target":200,"access":"public","member":"Words"},
-        {"type":"expose","target":246,"access":"public","member":".ctor(System.String,System.Int32)"},
+        {"type":"expose","target":246,"access":"public","member":".ctor(System.String,System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IModifier>)"},
         {"type":"expose","target":246,"access":"public","member":"Concept"},
-        {"type":"expose","target":306,"access":"public","member":".ctor(System.String,System.Int32)"},
+        {"type":"expose","target":306,"access":"public","member":".ctor(System.String,System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IModifier>)"},
         {"type":"expose","target":306,"access":"public","member":"Type"},
         {"type":"expose","target":306,"access":"public","member":"Under"},
         {"type":"expose","target":306,"access":"public","member":"Words"},
+        {"type":"expose","target":466,"access":"public","member":".ctor(System.String,System.Int32,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IModifier>)"},
+        {"type":"expose","target":466,"access":"public","member":"Modifiers"},
+        {"type":"use","target":250},
+        {"type":"use","target":497},
         {"type":"use","target":571}
       ]
     },

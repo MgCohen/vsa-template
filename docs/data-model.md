@@ -199,8 +199,8 @@ The `modifiers` of a selection entry hold each tag of the rule call, in the orde
 | Tag | Role interface | Words |
 |---|---|---|
 | Part tag | `IPartTag` | `group`, `block`, `block-place`, `kernel-root` |
-| Modifier | `IModifier` | `allow`, `deny`, `open`, `closed`, `self`, `internal`, `other` and more |
-| Part filter | `IPartFilter` | `under` (`concept`) |
+| Modifier | `IModifier` | `allow`, `deny`, `open`, `closed`, `self`, `internal`, `other`, `not` and more |
+| Part filter | `IPartFilter` | `under` (`concept`, `modifiers`). The modifier `not` makes it an `Outside<T>()` filter: `{"type":"under","concept":6,"modifiers":["not"]}` |
 | Pair filter | `IPairFilter` | `in` (`concept`, `modifiers`) |
 | Limit | `ILimit` | `atLeast`, `atMost`, `exactly` (`value`) |
 | Trait | `ITraitTag` | `static`, `sealed`, `immutable`, `anyOf`, `allOf`, `not` and more. `anyOf` and `allOf` have all their items in one list `of` |

@@ -63,7 +63,7 @@ public sealed class DataResolve {
     internal TypeName? CountedType(int index) => Type(index) is { FullName: ObjectType } ? null : Type(index);
 
     RuleFilter Filter(IFilter filter) => new(
-        filter is InFilter pair ? pair.IsOther ? FilterKind.InOther : FilterKind.InSame : FilterKind.Under, Type(filter.Concept));
+        filter is InFilter pair ? pair.IsOther ? FilterKind.InOther : FilterKind.InSame : filter is UnderFilter { IsNot: true } ? FilterKind.Outside : FilterKind.Under, Type(filter.Concept));
 
     IReadOnlyList<string> BasesOf(TypeName concept) {
         if (chains.BasesOf(concept) is { } bases) {

@@ -136,7 +136,8 @@ public sealed class DefinitionExport {
     IReadOnlyList<IFilter> Filters(IEnumerable<Api.Filter> filters) => [.. filters.Select(Filter)];
 
     IFilter Filter(Api.Filter filter) => filter.Kind switch {
-        Api.FilterKind.Under => new UnderFilter(UnderFilter.Under, types[filter.Target]),
+        Api.FilterKind.Under => new UnderFilter(UnderFilter.Under, types[filter.Target], []),
+        Api.FilterKind.Outside => new UnderFilter(UnderFilter.Under, types[filter.Target], [new Modifier(Modifier.Not)]),
         Api.FilterKind.InSame => new InFilter(InFilter.In, types[filter.Target], []),
         _ => new InFilter(InFilter.In, types[filter.Target], [new Modifier(Modifier.Other)]),
     };
