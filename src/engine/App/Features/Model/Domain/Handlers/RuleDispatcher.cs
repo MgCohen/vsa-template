@@ -5,12 +5,13 @@ public static class RuleDispatcher {
         Of(new UseHandler()),
         Of(new AreHandler()),
         Of(new CountHandler()),
+        Of(new MatchHandler()),
     ];
 
     public static void Run(Architecture app, IReadOnlyList<AppType> types, Report report) {
         var scope = new CheckScope(app, types);
         foreach (var handler in Handlers) {
-            handler(app.Rules, scope, report);
+            handler([.. app.Rules, .. app.Matches], scope, report);
         }
     }
 

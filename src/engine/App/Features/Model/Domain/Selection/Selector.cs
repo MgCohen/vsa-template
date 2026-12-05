@@ -6,12 +6,14 @@ public sealed class Selector {
     readonly IReadOnlyList<TypeName> types;
     readonly IReadOnlyDictionary<string, IReadOnlyList<string>> bases;
     readonly Dictionary<string, List<Part>> byConcept = new(StringComparer.Ordinal);
+    readonly IReadOnlyList<Part> parts;
     readonly Map map;
     readonly RuleText text;
 
     public Selector(
         DefinitionData data, IReadOnlyList<Part> parts, IReadOnlyDictionary<string, IReadOnlyList<string>> bases, Map map) {
         Data = data;
+        this.parts = parts;
         this.bases = bases;
         this.map = map;
         text = new RuleText(data);
@@ -36,12 +38,22 @@ public sealed class Selector {
         _ => Loaded(index, rule, SelectMode.Match, null),
     })];
 
+    public IReadOnlyList<LoadedRule> Matches() => [.. parts
+        .SelectMany(part => RowOf(part).Matches.Select(match => (Part: part, Match: match)))
+        .GroupBy(m => $"{m.Part.Concept}|{m.Match.IsReverse}|{m.Match.Concept}|{GroupOf(m.Match)}")
+        .Select(group => Match([.. group]))];
+
+    public TypeName? GroupOf(MatchVerb match) => match.Filters.OfType<InFilter>().LastOrDefault() is { } filter ? Type(filter.Concept) : null;
+
     public Subjects Of(Selection selection, SelectMode mode) =>
         new([.. selection.Entries.Select(entry => Of(entry, selection.Filters, mode))], map);
 
     public DataPart RowOf(Part part) => Data.Parts[part.Position];
 
     public bool Is(Part part, TypeName concept) => BasesOf(part.Concept).Contains(concept.FullName);
+
+    public static bool InFamily(Part part, TypeName concept) =>
+        part.Concept.FullName == concept.FullName || part.Concept.FullName.StartsWith(concept.FullName + "+", StringComparison.Ordinal);
 
     SubjectEntry Of(SelectionEntry entry, IReadOnlyList<IFilter> shared, SelectMode mode) {
         var type = types[entry.Type];
@@ -62,6 +74,18 @@ public sealed class Selector {
         (depth is { } own ? own == Api.Depth.Self : part.Options.Depth == Depth.Self) ? [part] : Walk(part);
 
     static IEnumerable<Part> Walk(Part part) => new[] { part }.Concat(part.Children.SelectMany(Walk));
+
+    LoadedRule Match(IReadOnlyList<(Part Part, MatchVerb Match)> placed) {
+        var match = placed[0].Match;
+        var taken = Type(match.Concept);
+        var group = GroupOf(match);
+        var subjects = string.Join(" and ", placed.Select(p => p.Part.Concept).Distinct().Select(c => c.Display));
+        return new LoadedRule(-1,
+            new Subjects([new SubjectEntry([.. placed.Select(p => p.Part).Distinct()], [], [.. match.Filters.OfType<IPairFilter>()])], map),
+            match,
+            new Subjects([new SubjectEntry([.. parts.Where(p => InFamily(p, taken))], [], [])], map),
+            $"{subjects} {(match.IsReverse ? "is taken by" : "takes")} {taken.Display}{(group is null ? "" : $" in same {group.Display}")}");
+    }
 
     LoadedRule Loaded(int index, DataRule rule, SelectMode mode, Selection? targets) =>
         new(index, Of(rule.Selection, mode), rule.Verb, targets is null ? null : Of(targets, mode), text.Of(rule));
