@@ -169,6 +169,10 @@ internal sealed class Compiler {
         }
         Validate(rule.From.Concat(rule.Targets), text);
         var fromParts = rule.From.SelectMany(e => Branch(e).Where(p => PassesFilters(p, e))).Distinct().ToList();
+        if (fromParts.Count == 0) {
+            throw new InvalidOperationException(
+                $"Rules: \"{text}\": the subject matches no part of the app. Change the subject or its filter, or remove the rule.");
+        }
         foreach (var entry in rule.Targets) {
             var matched = false;
             foreach (var from in fromParts) {

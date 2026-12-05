@@ -17,6 +17,8 @@ public sealed class OutsideDefinition : Definition {
     protected override void Rules(RuleBook rules) {
         rules.For<Item>().Outside<Shelf>().Uses<Note>();
         rules.For<Note>().Uses<Item>().Outside<Crate>();
+        rules.For<Item>().Outside<Shelf>().Has<Note>().AtMost(5);
+        rules.For<Note>().Outside<Shelf>().Are(Trait.Record);
     }
 
     public sealed record Shelf : Concept;
