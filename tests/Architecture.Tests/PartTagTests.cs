@@ -56,10 +56,10 @@ public sealed class PartTagTests {
     }
 
     [Test]
-    public void The_depth_withChildren_of_the_parent_is_also_given_and_wins_over_the_concept_body() {
+    public void The_depth_withChildren_of_the_parent_is_not_given_and_the_concept_body_wins() {
         var resolved = new ResolvedDefinition(new TreeDefinition(block => block.AddGroup<Shelf>(Boundary.Open & Depth.WithChildren).Add<OwnNote>()));
 
-        Assert.That(resolved.OptionsOf(Find<OwnNote>(resolved)).Depth, Is.EqualTo(Depth.WithChildren));
+        Assert.That(resolved.OptionsOf(Find<OwnNote>(resolved)).Depth, Is.EqualTo(Depth.Self));
     }
 
     static Part Find<T>(ResolvedDefinition resolved) => resolved.Root.Walk().Single(p => p.Is(typeof(T)));

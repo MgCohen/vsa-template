@@ -23,6 +23,9 @@ public sealed class PartOptions {
         return options;
     }
 
+    internal PartOptions Given(PartOptions handed) =>
+        Depth == Umpire.Architecture.Depth.WithChildren ? GivenTags().Over(handed) : handed;
+
     internal PartOptions Over(PartOptions fallback) => new() {
         DefaultPermission = DefaultPermission ?? fallback.DefaultPermission,
         Boundary = Boundary ?? fallback.Boundary,
@@ -30,5 +33,13 @@ public sealed class PartOptions {
         Depth = Depth ?? fallback.Depth,
         Access = Access ?? fallback.Access,
         Required = Required ?? fallback.Required,
+    };
+
+    PartOptions GivenTags() => new() {
+        DefaultPermission = DefaultPermission,
+        Boundary = Boundary,
+        UseSameConcept = UseSameConcept,
+        Access = Access,
+        Required = Required,
     };
 }

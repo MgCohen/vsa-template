@@ -113,14 +113,14 @@ The roots of each level:
 
 A second `Roots.Add<T>()` of one record keeps one root. `Roots.Add<T>(folder)` on a later level sets its folder. `Define(Part root, Part kernel)` gets two parts. `root` is the `App` root. `kernel` is the kernel root: a part of the concept `Kernel` with the folder `Kernel`. If `Define` adds no part to `kernel`, the kernel root is not in the definition.
 
-`PartOptions` sets `DefaultPermission` (the permission when no rule applies), `Boundary`, `UseSameConcept`, `Depth`, `Access` and `Required`. Each field is nullable: a field that is not set takes the next value. The engine resolves each value in this order: the part (the rule call, the group parameter or the `OfType` call), the nearest parent part with the part tag `Depth.WithChildren` (see "Part tags"), the concept, the architecture, then `PartOptions.BuiltIn`.
+`PartOptions` sets `DefaultPermission` (the permission when no rule applies), `Boundary`, `UseSameConcept`, `Depth`, `Access` and `Required`. Each field is nullable: a field that is not set takes the next value. The engine resolves each value in this order: the part (the rule call, the group parameter or the `OfType` call), the nearest parent part with the part tag `Depth.WithChildren` (see "Part tags", not for `Depth`), the concept, the architecture, then `PartOptions.BuiltIn`.
 
 | Field | `PartOptions.BuiltIn` | Set by |
 |---|---|---|
 | `DefaultPermission` | `Deny` | The architecture, a concept (of the target part) |
 | `UseSameConcept` | `false` | The architecture, a concept |
 | `Boundary` | `Open` | The architecture, a concept, a group, a parent with `withChildren` |
-| `Depth` | `WithChildren` | The architecture, a concept, a group, a parent with `withChildren`, a rule call |
+| `Depth` | `WithChildren` | The architecture, a concept, a group, a rule call |
 | `Access` | `Public` | The architecture, a concept, a group, a parent with `withChildren`, a rule call |
 | `Required` | `false` | The architecture, a concept, an `OfType` call |
 
@@ -291,7 +291,7 @@ rules.For<Feature>().Uses<Domain.Shared>().InOther<Feature>();
 
 ### Part tags
 
-`AddGroup<T>(tags)` takes a `UseTags` set: `Access`, `Depth` and `Boundary`. The tags of a part are its own options. The part tag `Depth.WithChildren` gives all own tags of the part to the parts below it:
+`AddGroup<T>(tags)` takes a `UseTags` set: `Access`, `Depth` and `Boundary`. The tags of a part are its own options. The part tag `Depth.WithChildren` gives the own tags of the part to the parts below it:
 
 ```csharp
 app.AddGroup<Plugin>(Boundary.Open & Depth.WithChildren);
@@ -299,7 +299,9 @@ app.AddGroup<Plugin>(Boundary.Open & Depth.WithChildren);
 
 The ladder of each option is: rule entry, own part tag, nearest parent with `withChildren`, concept body, architecture, built-in value. A child that sets its own value wins, because the ladder reads the own part tag first. A parent with `withChildren` also gives the tags that it got from its own parent with `withChildren`.
 
-The parent also gives the tag `Depth.WithChildren` itself. Thus each part below it has the depth `WithChildren` as a rule target, also if its concept body sets `Depth.Self`. A child with its own `Depth.Self` tag keeps `Self`.
+The parent does not give the `Depth` tag. `Depth.WithChildren` marks only the part that gives its tags. Each part below it gets its depth from its own tag, its concept body, the architecture or the built-in value.
+
+`PartOptions.GivenTags` holds the list of the tags that go down. To also give `Depth`, add it to that list.
 
 ## External parts
 
@@ -322,9 +324,8 @@ The definition stops at these shapes:
 
 1. The parameter of the rule call, for example `Uses<Contracts>(Depth.WithChildren)`.
 2. The parameter of the group, for example `block.AddGroup<Contracts>(Depth.Self)`.
-3. The nearest parent part with the part tag `Depth.WithChildren` (see "Part tags").
-4. The layer body, for example `defaults.Depth = Depth.Self` in `Configure(PartOptions)` of the layer.
-5. `config.Defaults.Depth` of the architecture. Its default is `Depth.WithChildren`.
+3. The layer body, for example `defaults.Depth = Depth.Self` in `Configure(PartOptions)` of the layer.
+4. `config.Defaults.Depth` of the architecture. Its default is `Depth.WithChildren`.
 
 ## Permission and access
 

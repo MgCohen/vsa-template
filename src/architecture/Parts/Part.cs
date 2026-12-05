@@ -43,9 +43,7 @@ public class Part : IPartChain {
     internal IReadOnlyList<Match> Matches => matches;
     public Type? TakenByType { get; private set; }
     internal PartOptions OwnOptions => options;
-    internal PartOptions Given => options.Depth == Depth.WithChildren
-        ? options.Over(Parent?.Given ?? new PartOptions())
-        : Parent?.Given ?? new PartOptions();
+    internal PartOptions Given => options.Given(Parent?.Given ?? new PartOptions());
     internal PartOptions ConceptOptions => conceptOptions;
     internal IReadOnlyDictionary<Type, bool> RequiredAtCallSite => requiredAtCallSite;
 
