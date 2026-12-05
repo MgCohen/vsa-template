@@ -3,10 +3,10 @@ namespace Umpire.Architecture;
 public sealed class PlaceLimit : Chain<PlaceLimit>, IStatement {
     readonly RuleBook book;
 
-    internal PlaceLimit(Type type, Type concept, Depth? depth, RuleBook book) {
+    internal PlaceLimit(Type type, Type concept, UseTags tags, RuleBook book) {
         Type = type;
         this.book = book;
-        Begin(concept, depth);
+        Begin(concept, tags);
     }
 
     internal Type Type { get; }

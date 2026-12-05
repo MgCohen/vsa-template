@@ -47,7 +47,7 @@ public sealed class RuleBook {
             + $"Move the rule to the Rules of the definition, or name a part of {scope}.");
     }
 
-    public From For<T>(Depth? depth = null) where T : Concept {
+    public From For<T>(UseTags tags = default) where T : Concept {
         if (typeof(External).IsAssignableFrom(typeof(T))) {
             throw new InvalidOperationException(
                 $"Rules: For<{Concept.Display(typeof(T))}>(): {Concept.Display(typeof(T))} is an External. An External is only the target of a rule, "
@@ -57,7 +57,7 @@ public sealed class RuleBook {
             throw new InvalidOperationException(
                 $"Rules: For<{Concept.Display(typeof(T))}>() names a concept that the definition does not have. Add it in Define, or remove the rule.");
         }
-        return new From(typeof(T), depth, this);
+        return new From(typeof(T), tags, this);
     }
 
     public TypeRules Type<T>() => new(typeof(T), this);

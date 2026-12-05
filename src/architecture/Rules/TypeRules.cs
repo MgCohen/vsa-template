@@ -9,8 +9,8 @@ public sealed class TypeRules {
         this.book = book;
     }
 
-    public PlaceLimit OnlyIn<T>(Depth? depth = null) where T : Concept {
-        var limit = new PlaceLimit(type, typeof(T), depth, book);
+    public PlaceLimit OnlyIn<T>(UseTags tags = default) where T : Concept {
+        var limit = new PlaceLimit(type, typeof(T), tags, book);
         book.Statements.Add(limit);
         return limit;
     }

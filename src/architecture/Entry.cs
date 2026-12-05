@@ -1,12 +1,13 @@
 namespace Umpire.Architecture;
 
-internal sealed class Entry(Type concept, Depth? depth, Access? access = null, Boundary? boundary = null) {
+internal sealed class Entry(Type concept, UseTags tags) {
     public Type Target { get; } = concept;
-    public Depth? Depth { get; } = depth;
-    public Access? Access { get; } = access;
-    public Boundary? Boundary { get; } = boundary;
+    public UseTags Tags { get; } = tags;
+    public Depth? Depth => Tags.Depth;
+    public Access? Access => Tags.Access;
+    public Boundary? Boundary => Tags.Boundary;
     public List<Filter> Filters { get; } = [];
-    string Name => Concept.Display(Target) + (new object?[] { Access, Depth, Boundary }.OfType<object>().ToList() is { Count: > 0 } options ? $"({string.Join(", ", options)})" : "");
+    string Name => Concept.Display(Target) + (Tags.Items.Count > 0 ? $"({Tags})" : "");
 
     public override string ToString() => string.Join(" ", new[] { Name }.Concat(Filters.Select(f => f.ToString())));
 }

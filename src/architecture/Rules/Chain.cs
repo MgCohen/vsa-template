@@ -3,16 +3,19 @@ namespace Umpire.Architecture;
 public abstract class Chain<TSelf> where TSelf : Chain<TSelf> {
     internal readonly List<Entry> Entries = [];
 
-    public TSelf And<T>(Depth? depth = null) where T : Concept => Begin(typeof(T), depth);
+    private protected virtual bool TakesOnlyDepth => true;
 
-    public TSelf And<T>(Access? access) where T : Concept => Begin(typeof(T), null, access);
-
-    public TSelf And<T>(Boundary boundary) where T : Concept => Begin(typeof(T), null, null, boundary);
+    public TSelf And<T>(UseTags tags = default) where T : Concept => Begin(typeof(T), tags);
 
     public TSelf Under<T>() where T : Concept => Filter(FilterKind.Under, typeof(T));
 
-    internal TSelf Begin(Type concept, Depth? depth, Access? access = null, Boundary? boundary = null) {
-        Entries.Add(new Entry(concept, depth, access, boundary));
+    internal TSelf Begin(Type concept, UseTags tags) {
+        if (TakesOnlyDepth && !tags.HasOnlyDepth) {
+            throw new InvalidOperationException(
+                $"Rules: {Concept.Display(concept)}({tags}) is not a use target, so it takes only a Depth. "
+                + "Access and Boundary are tags of a target of Uses or Denies.");
+        }
+        Entries.Add(new Entry(concept, tags));
         return (TSelf)this;
     }
 

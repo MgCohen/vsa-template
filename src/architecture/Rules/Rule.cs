@@ -6,6 +6,8 @@ public sealed class Rule : Chain<Rule>, IStatement {
 
     internal List<Entry> Targets => Entries;
 
+    private protected override bool TakesOnlyDepth => false;
+
     public Rule InSame<T>() where T : Concept => Filter(FilterKind.InSame, typeof(T));
 
     public Rule InOther<T>() where T : Concept => Filter(FilterKind.InOther, typeof(T));

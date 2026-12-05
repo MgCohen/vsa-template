@@ -192,6 +192,8 @@ A type place rule (`Type<T>().OnlyIn<S>()`) is a row with the verb `onlyIn`. Its
 "verb":{"type":"onlyIn","selection":{"entries":[{"type":7},{"type":12}],"filters":[{"type":"under","concept":5}]}}
 ```
 
+The `modifiers` of a selection entry hold each tag of the rule call, in the order `open`/`closed`, `self`/`withChildren`, `internal`/`public`. Two values of one key both stay, for example `["internal","public"]` from `Access.Internal & Access.Public`. A reader takes the last value of each key.
+
 ### Tags
 
 | Tag | Role interface | Words |
