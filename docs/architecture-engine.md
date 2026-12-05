@@ -267,6 +267,7 @@ rules.For<Feature>(Depth.Self).Uses<Domain>(Access.Internal & Depth.Self & Bound
 | `Uses<T>(tags)`, `Denies<T>(tags)`, `And<T>(tags)` of a rule | `Access`, `Depth`, `Boundary` |
 | `For<T>(tags)`, `And<T>(tags)` of a subject | `Depth` only |
 | `OnlyIn<T>(tags)`, `And<T>(tags)` of a place | `Depth` only |
+| `Has<T>(depth)` of a count | One `Depth`, no `&` |
 
 A subject or a place with an `Access` or a `Boundary` tag is an error: `is not a use target, so it takes only a Depth`. Two values of one key are a normal set, for example `Access.Internal & Access.Public`. The definition data keeps both words, and the last value applies. `Access`, `Depth` and `Boundary` are structs, not enums, so a tag value is not a constant.
 
