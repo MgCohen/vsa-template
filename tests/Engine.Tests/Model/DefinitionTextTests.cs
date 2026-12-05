@@ -49,9 +49,35 @@ public sealed class DefinitionTextTests {
     public void A_type_place_rule_is_an_onlyIn_verb_with_the_kept_type_as_its_entry() {
         var data = DefinitionFile.Of(new EveryFormDefinition());
 
-        var kept = data.Rules.Where(rule => rule.Verb is OnlyInVerb).Select(rule => data.Types[rule.Selection.Entries.Single().Type].Name);
+        var rules = data.Rules.Where(rule => rule.Verb is OnlyInVerb).ToList();
+        var kept = rules.Select(rule => Name(data, rule.Selection.Entries.Single().Type));
+        var places = rules.Select(rule => ((OnlyInVerb)rule.Verb).Selection)
+            .Select(places => $"{string.Join(",", places.Entries.Select(e => Short(data, e.Type)))}|{Filters(data, places.Filters)}");
 
-        Assert.That(kept, Is.EqualTo(new[] { "System.Text.StringBuilder", "System.ObsoleteAttribute" }));
+        Assert.Multiple(() => {
+            Assert.That(kept, Is.EqualTo(new[] { "System.Text.StringBuilder", "System.ObsoleteAttribute" }));
+            Assert.That(places, Is.EqualTo(new[] { "Inner,Request|", "Module|under Module" }));
+        });
+    }
+
+    [Test]
+    public void A_type_place_rule_of_a_concept_keeps_the_scope_of_the_concept_in_its_places() {
+        var data = DefinitionFile.Of(new ScopedPlaceDefinition());
+
+        var places = ((OnlyInVerb)data.Rules.Single().Verb).Selection;
+
+        Assert.Multiple(() => {
+            Assert.That(places.Entries.Select(e => Short(data, e.Type)), Is.EqualTo(new[] { "Item" }));
+            Assert.That(Filters(data, places.Filters), Is.EqualTo("under Shelf"));
+        });
+    }
+
+    [Test]
+    public void An_onlyIn_place_with_a_bad_type_index_fails() {
+        var text = DefinitionFile.Of(new ScopedPlaceDefinition()).Write();
+        var bad = text.Replace("\"onlyIn\",\"selection\":{\"entries\":[{\"type\":", "\"onlyIn\",\"selection\":{\"entries\":[{\"type\":9");
+
+        Assert.That(() => DefinitionData.Read(bad), Throws.TypeOf<FormatException>().With.Message.Contains("type index"));
     }
 
     [Test]
@@ -107,4 +133,11 @@ public sealed class DefinitionTextTests {
 
         Assert.That(DefinitionData.Read(data.Write()).NameType.FullName, Is.EqualTo(data.NameType.FullName));
     }
+
+    static string Name(DefinitionData data, int type) => data.Types[type].Name;
+
+    static string Short(DefinitionData data, int type) => Name(data, type).Split('.', '+').Last();
+
+    static string Filters(DefinitionData data, IReadOnlyList<IFilter> filters) =>
+        string.Join(",", filters.Select(f => $"{f.Type} {Short(data, f.Concept)}"));
 }

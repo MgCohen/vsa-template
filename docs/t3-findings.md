@@ -357,8 +357,8 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F24: order of the rules
 
-- **Break:** the rule book keeps three lists (use rules, counts, traits). The file has the use rules, then the counts, then the traits, each list in the order of the code. The order of the code across the three lists is not in the file. The type place rules are not in the file (F12).
-- **Cause:** `RuleBook.Rules`, `Counts` and `Traits` are separate lists.
+- **Break:** the file did not keep the order of the code across the use rules, the counts and the traits.
+- **Cause:** the rule book kept one list for each kind of rule.
 - **Disabled:** none. The resolved definition has one `UseRule` for each statement. The export merged two use rules with the same text that were next to each other. The decisions do not change.
 - **Ignored tests:** none.
 - **Fix:** the rule book keeps one statement list (`RuleBook.Statements`). The file has one rule row for each statement, in the order of the code.

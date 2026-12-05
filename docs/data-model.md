@@ -186,6 +186,12 @@ The examples show one value on each line. The writer puts a tag object and each 
 }
 ```
 
+A type place rule (`Type<T>().OnlyIn<S>()`) is a row with the verb `onlyIn`. Its selection has one entry: the kept type. The `selection` of the verb holds the places, with the scope filter of a concept rule. The writer puts the verb on one line:
+
+```json
+"verb":{"type":"onlyIn","selection":{"entries":[{"type":7},{"type":12}],"filters":[{"type":"under","concept":5}]}}
+```
+
 ### Tags
 
 | Tag | Role interface | Words |
