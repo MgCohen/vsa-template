@@ -52,7 +52,6 @@ public sealed class ModelRun {
         var report = new Report();
         LocationCheck.Run(run.Architecture, [type], report);
         ContentCheck.Run(run.Architecture, [type], report);
-        ReferenceCheck.Run(run.Architecture, [type], report);
         RuleDispatcher.Run(run.Architecture, [type], report);
         return [.. report.Findings.Select(finding => finding with { Severity = SeverityOf(run.Architecture, finding) })];
     }

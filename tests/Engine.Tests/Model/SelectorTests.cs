@@ -198,9 +198,8 @@ public sealed class SelectorTests {
 
     static (Selector Selector, IReadOnlyList<Data.Part> Parts) Load(ResolvedDefinition resolved, IConceptChains chains) {
         var data = DefinitionData.Read(DefinitionExport.Of(resolved).Write());
-        var resolution = Data.DataResolve.Of(data, chains);
-        var parts = Data.Part.All(resolution.Definition);
-        return (new Selector(data, parts, resolution.Bases, new Map([], _ => null)), parts);
+        var tree = Data.PartTree.Of(data, chains);
+        return (new Selector(data, tree.Parts, tree.Bases, new Map([], _ => null)), tree.Parts);
     }
 
     static string Positions(Subjects subjects) => string.Join(",", subjects.Parts.Select(p => p.Position));

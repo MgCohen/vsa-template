@@ -13,21 +13,21 @@ public sealed class Architecture {
     readonly bool ignoresUnknown;
 
     internal Architecture(
-        Inputs inputs, MergedFacts merged, DataResolution resolution, string block, FactsSet facts,
+        Inputs inputs, MergedFacts merged, PartTree tree, string block, FactsSet facts,
         CurrentProject? current, IFileState files) {
         Inputs = inputs;
         MergedTypes = merged.Types;
         BaseConflicts = merged.Conflicts;
-        (Definition, Bases) = (resolution.Definition, resolution.Bases);
-        NoFacts = resolution.NoFacts;
+        Bases = tree.Bases;
+        NoFacts = tree.NoFacts;
         Files = files;
         Block = block;
         var config = inputs.Config;
-        Parts = Part.All(Definition);
+        Parts = tree.Parts;
         Facts = facts.Own;
         Problems = facts.Problems;
         InnerBlocks = [.. config.InnerBlocks.Select(folder => BlockPath.In(block, folder))];
-        paths = new FolderPaths(block, [.. Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders);
+        paths = new FolderPaths(block, [.. inputs.Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders);
         places = new Places(Parts, paths, InnerBlocks);
         Known = [.. facts.All.SelectMany(facts => TypesOf(facts, current))];
         pathless = new HashSet<string>(facts.Pathless, StringComparer.OrdinalIgnoreCase);
@@ -56,7 +56,6 @@ public sealed class Architecture {
     public IReadOnlyList<MergedType> MergedTypes { get; }
     public IReadOnlyList<BaseConflict> BaseConflicts { get; }
     public Map Map { get; }
-    public Definition Definition { get; }
     public IReadOnlyDictionary<string, IReadOnlyList<string>> Bases { get; }
     public IReadOnlyList<TypeName> NoFacts { get; }
     public bool HasOthers { get; }
