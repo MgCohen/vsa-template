@@ -1,18 +1,16 @@
 namespace Umpire.CheckModel;
 
 public static class RuleDispatcher {
-    static readonly object Key = new();
-
     static readonly IReadOnlyList<Action<IReadOnlyList<LoadedRule>, CheckScope, Report>> Handlers = [
+        Of(new UseHandler()),
         Of(new AreHandler()),
         Of(new CountHandler()),
     ];
 
     public static void Run(Architecture app, IReadOnlyList<AppType> types, Report report) {
-        var rules = app.Once(Key, () => app.Selector.Rules());
         var scope = new CheckScope(app, types);
         foreach (var handler in Handlers) {
-            handler(rules, scope, report);
+            handler(app.Rules, scope, report);
         }
     }
 

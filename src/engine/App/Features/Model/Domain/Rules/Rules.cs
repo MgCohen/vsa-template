@@ -32,7 +32,7 @@ static class Rules {
         });
     }
 
-    static (RuleRef Rule, TypeRef Subject) RefsOf(Architecture app, AppType at, string rule) {
+    internal static (RuleRef Rule, TypeRef Subject) RefsOf(Architecture app, AppType at, string rule) {
         var part = app.PlacementOf(at) is { } placement ? app.Selector.RowOf(placement.Part).Id : null;
         return (new RuleRef(rule, part), new TypeRef(at.Name.FullName, part));
     }

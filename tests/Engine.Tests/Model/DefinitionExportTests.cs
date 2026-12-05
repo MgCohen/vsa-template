@@ -17,9 +17,12 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(Definitions))]
     public void Each_decision_of_the_data_is_the_decision_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
-        var data = Resolve(resolved);
-        var parts = Data.Part.All(data);
-        var decisions = new Data.Decisions(data, parts);
+        var data = Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write());
+        var resolution = Data.DataResolve.Of(data, TypeChains.Of(resolved));
+        var parts = Data.Part.All(resolution.Definition);
+        var selector = new Data.Selector(data, parts, resolution.Bases, new Data.Map([], _ => null));
+        var uses = selector.Rules().Where(rule => rule.Verb is Data.UseVerb).Select(rule => rule.As<Data.UseVerb>()).ToList();
+        var decisions = new Data.Decisions(selector, parts, uses);
         var positions = resolved.Parts.Select((part, i) => KeyValuePair.Create(part, i)).ToDictionary();
 
         var different = new List<string>();

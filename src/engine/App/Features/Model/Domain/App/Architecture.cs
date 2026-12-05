@@ -24,7 +24,6 @@ public sealed class Architecture {
         Block = block;
         var config = inputs.Config;
         Parts = Part.All(Definition);
-        Decisions = new Decisions(Definition, Parts);
         Facts = facts.Own;
         Problems = facts.Problems;
         InnerBlocks = [.. config.InnerBlocks.Select(folder => BlockPath.In(block, folder))];
@@ -63,7 +62,6 @@ public sealed class Architecture {
     public bool HasOthers { get; }
     public string Block { get; }
     public IReadOnlyList<Part> Parts { get; }
-    public Decisions Decisions { get; }
     public IReadOnlyList<LoadedFacts> Facts { get; }
     public IReadOnlyList<FactsProblem> Problems { get; }
     public IReadOnlyList<string> InnerBlocks { get; }
@@ -74,6 +72,11 @@ public sealed class Architecture {
     public IReadOnlyList<LoadedFacts> Loaded { get; }
 
     public Selector Selector => Once(nameof(Selector), () => new Selector(Inputs.Definition, Parts, Bases, Map));
+
+    public IReadOnlyList<LoadedRule> Rules => Once(nameof(Rules), () => Selector.Rules());
+
+    public Decisions Decisions => Once(nameof(Decisions), () =>
+        new Decisions(Selector, Parts, [.. Rules.Where(rule => rule.Verb is UseVerb).Select(rule => rule.As<UseVerb>())]));
 
     IReadOnlyList<AppType> Known { get; }
 
