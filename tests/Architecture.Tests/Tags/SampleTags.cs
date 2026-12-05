@@ -21,6 +21,8 @@ public static class SampleTags {
 
     public sealed record Mutable(IReadOnlyList<string> Members) : TypeTag;
 
+    public sealed record Bounds(int[] Sizes, IReadOnlyList<bool> Flags, string[] Names) : TypeTag;
+
     public abstract record Gate : UseTag {
         public static Gate Open { get; } = new OpenValue();
 

@@ -1,11 +1,12 @@
 namespace TagTests;
 
+using System.Reflection;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Umpire.Architecture;
 
 public sealed class UnityTagTests {
-    const string Tags = """
+    internal const string Tags = """
         using Umpire.Architecture;
 
         public abstract record TypeTag : Tag<TypeTag>;
@@ -63,15 +64,25 @@ public sealed class UnityTagTests {
         });
     }
 
+    internal static Assembly Load(string source) {
+        using var stream = new MemoryStream();
+        var result = Compile(source).Emit(stream);
+        Assert.That(result.Success, Is.True);
+        return Assembly.Load(stream.ToArray());
+    }
+
     static IReadOnlyList<string> Errors(params string[] sources) {
+        var errors = Compile(sources).GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
+        return [.. errors.Select(d => $"{d.Id}: {d.GetMessage()}")];
+    }
+
+    static CSharpCompilation Compile(params string[] sources) {
         var options = new CSharpParseOptions(LanguageVersion.CSharp9);
-        var compilation = CSharpCompilation.Create(
-            "UnityTags",
+        return CSharpCompilation.Create(
+            $"UnityTags{Guid.NewGuid():N}",
             sources.Select(source => CSharpSyntaxTree.ParseText(source, options)),
             [.. NetStandard(), MetadataReference.CreateFromFile(typeof(Tag).Assembly.Location)],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
-        return [.. errors.Select(d => $"{d.Id}: {d.GetMessage()}")];
     }
 
     static IEnumerable<MetadataReference> NetStandard() {

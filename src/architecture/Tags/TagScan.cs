@@ -28,6 +28,12 @@ internal sealed class TagScan {
         foreach (var key in keys) {
             AddInstances(key);
         }
+        foreach (var type in tags.Where(t => !IsKey(t) && ValuesOf(t).Any())) {
+            Problems.Add($"{type.FullName} has static tag values, but only a key can hold values");
+        }
+        foreach (var type in tags.Where(t => !t.IsAbstract && !IsVisible(t) && !this.types.ContainsKey(t))) {
+            Problems.Add($"{type.FullName} is not public and is not a value of a key, so it has no name");
+        }
     }
 
     static bool IsOtherTag(Type type) =>
@@ -37,6 +43,27 @@ internal sealed class TagScan {
         typeof(Tag).IsAssignableFrom(type) && type != typeof(Tag) && !type.ContainsGenericParameters;
 
     static bool IsVisible(Type type) => type.IsPublic || (type.IsNestedPublic && IsVisible(type.DeclaringType!));
+
+    static IEnumerable<(string Name, object? Value)> ValuesOf(Type type) => [
+        .. type.GetProperties(Statics).Where(p => typeof(ITag).IsAssignableFrom(p.PropertyType))
+            .Select(p => (p.Name, p.GetValue(null))),
+        .. type.GetFields(Statics).Where(f => typeof(ITag).IsAssignableFrom(f.FieldType))
+            .Select(f => (f.Name, f.GetValue(null))),
+    ];
+
+    static IEnumerable<string> HiddenData(Type type, IReadOnlyList<TagField> fields) {
+        var flags = BindingFlags.Public | BindingFlags.Instance;
+        var names = new HashSet<string>(fields.Select(f => f.Parameter.Name!), StringComparer.OrdinalIgnoreCase);
+        var properties = type.GetProperties(flags)
+            .Where(p => p.GetIndexParameters().Length == 0 && (p.SetMethod is not null || IsAuto(p)))
+            .Select(p => p.Name);
+        return properties.Concat(type.GetFields(flags).Select(f => f.Name)).Where(name => !names.Contains(name));
+    }
+
+    static bool IsAuto(PropertyInfo property) {
+        var flags = BindingFlags.NonPublic | BindingFlags.Instance;
+        return property.DeclaringType!.GetField($"<{property.Name}>k__BackingField", flags) is not null;
+    }
 
     static bool IsFamily(Type type) => type.IsAbstract && (IsTagOf(type.BaseType, type) || HasOwnAnd(type));
 
@@ -80,6 +107,12 @@ internal sealed class TagScan {
         foreach (var field in fields.Where(f => !f.HasForm)) {
             Problems.Add($"the field {field.Name} of {type.FullName} has no file form");
         }
+        foreach (var field in fields.Where(f => f.IsNullable)) {
+            Problems.Add($"the field {field.Name} of {type.FullName} can be null, but null has no file form");
+        }
+        foreach (var data in HiddenData(type, fields)) {
+            Problems.Add($"{type.FullName} has the data {data} out of its widest constructor, so a file loses it");
+        }
         if (constructor is null) {
             Problems.Add($"{type.FullName} has no public constructor");
             return;
@@ -88,10 +121,12 @@ internal sealed class TagScan {
     }
 
     void AddInstances(Type key) {
-        foreach (var property in key.GetProperties(Statics).Where(p => key.IsAssignableFrom(p.PropertyType))) {
-            if (property.GetValue(null) is ITag value) {
-                var name = $"{TagNames.Of(key.Name)}:{TagNames.Of(property.Name)}";
-                Add(new TagEntry(name, value.GetType(), value, null, []));
+        foreach (var (member, value) in ValuesOf(key)) {
+            if (value is ITag tag && key.IsInstanceOfType(tag)) {
+                var name = $"{TagNames.Of(key.Name)}:{TagNames.Of(member)}";
+                Add(new TagEntry(name, tag.GetType(), tag, null, []));
+            } else {
+                Problems.Add($"the static value {member} of {key.FullName} is null or is not a {key.Name}");
             }
         }
     }

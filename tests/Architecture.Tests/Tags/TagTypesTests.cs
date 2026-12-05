@@ -1,9 +1,12 @@
 namespace TagTests;
 
+using System.Reflection;
 using Umpire.Architecture;
 using static TagTests.SampleTags;
 
 public sealed class TagTypesTests {
+    const BindingFlags Private = BindingFlags.NonPublic;
+
     static readonly TagTypes types = TagTypes.Of(typeof(SampleTags).GetNestedTypes());
 
     [TestCase("sealed")]
@@ -139,6 +142,73 @@ public sealed class TagTypesTests {
         var error = checkedTypes.Read<TypeTag>(["checked:name:''"]).Errors.Single();
 
         Assert.That(error.Kind, Is.EqualTo(TagReadErrorKind.BadData));
+    }
+
+    [Test]
+    public void The_scan_refuses_data_out_of_the_widest_constructor() {
+        Assert.Multiple(() => {
+            Assert.That(Problems(typeof(BadTags.Extra)), Has.Some.Contains("has the data Level"));
+            Assert.That(Problems(typeof(BadTags.Computed)), Is.Empty);
+        });
+    }
+
+    [Test]
+    public void The_scan_refuses_a_field_that_can_be_null() {
+        Assert.That(Problems(typeof(BadTags.Note)), Has.Some.Contains("can be null"));
+    }
+
+    [Test]
+    public void The_scan_refuses_static_values_out_of_a_key() {
+        var problems = Problems(typeof(BadTags.Shape), typeof(BadTags.Round));
+
+        Assert.That(problems, Has.Some.Contains("only a key can hold values"));
+    }
+
+    [Test]
+    public void The_scan_refuses_a_tag_that_is_not_public_and_not_a_value() {
+        Assert.That(Problems(typeof(BadTags.Hidden)), Has.Some.Contains("is not public"));
+    }
+
+    [Test]
+    public void A_key_value_can_be_a_static_field() {
+        var modes = TagTypes.Of([typeof(BadTags.Mode), .. typeof(BadTags.Mode).GetNestedTypes(Private)]);
+
+        Assert.That(modes.Parse("mode:fast"), Is.SameAs(BadTags.Mode.Fast));
+    }
+
+    [Test]
+    public void The_scan_of_a_clean_assembly_gives_the_names() {
+        var assembly = UnityTagTests.Load(UnityTagTests.Tags);
+
+        var scanned = TagTypes.Scan([assembly]);
+
+        Assert.Multiple(() => {
+            Assert.That(scanned.Name(scanned.Parse("feature:billing")), Is.EqualTo("feature:billing"));
+            Assert.That(scanned.Name(scanned.Parse("gate:open")), Is.EqualTo("gate:open"));
+        });
+    }
+
+    [TestCase("bounds:sizes:1:-2:flags:true:false:names:'a':'b'")]
+    [TestCase("bounds:sizes:flags:names")]
+    [TestCase("bounds:sizes:7:flags:names:'x'")]
+    public void A_tag_with_list_fields_reads_and_writes_back(string text) {
+        var tag = types.Parse(text);
+
+        Assert.Multiple(() => {
+            Assert.That(types.Name(tag), Is.EqualTo(text));
+            Assert.That(new TagSet<TypeTag>().Add((TypeTag)tag).Has(types.Parse(text)), Is.True);
+        });
+    }
+
+    [Test]
+    public void A_list_field_reads_its_values() {
+        var tag = (Bounds)types.Parse("bounds:sizes:1:-2:flags:true:names");
+
+        Assert.Multiple(() => {
+            Assert.That(tag.Sizes, Is.EqualTo(new[] { 1, -2 }));
+            Assert.That(tag.Flags, Is.EqualTo(new[] { true }));
+            Assert.That(tag.Names, Is.Empty);
+        });
     }
 
     [Test]

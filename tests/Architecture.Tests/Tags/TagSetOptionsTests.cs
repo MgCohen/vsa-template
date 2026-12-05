@@ -49,6 +49,28 @@ public sealed class TagSetOptionsTests {
     }
 
     [Test]
+    public void Replace_keeps_one_copy_of_an_equal_tag() {
+        var tags = new TagSet<UseTag>(oneReach with { OnConflict = TagConflict.Replace });
+
+        tags.Add(Reach.Self).Add(Reach.WithChildren).Add(Reach.WithChildren);
+
+        Assert.That(tags, Is.EqualTo(new UseTag[] { Reach.WithChildren }));
+    }
+
+    [Test]
+    public void Replace_does_not_change_an_only_key() {
+        var options = new TagSetOptions<UseTag>().Only<Gate>(Gate.Open) with { OnConflict = TagConflict.Replace };
+        var tags = new TagSet<UseTag>(options);
+
+        tags.Add(Gate.Open).Add(Gate.Closed);
+
+        Assert.Multiple(() => {
+            Assert.That(tags, Is.EqualTo(new UseTag[] { Gate.Open, Gate.Closed }));
+            Assert.That(tags.Validate().Single().Kind, Is.EqualTo(TagErrorKind.NotAllowed));
+        });
+    }
+
+    [Test]
     public void Only_gives_a_not_allowed_error_for_a_value_out_of_the_list() {
         var options = new TagSetOptions<TypeTag>().One<Kind>().Only(Kind.Class, Kind.Struct);
 
