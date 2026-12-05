@@ -34,29 +34,25 @@ public sealed class Selector {
         _ => Loaded(index, rule, SelectMode.Match, null),
     })];
 
-    public Subjects Of(Selection selection, SelectMode mode) {
-        var parts = new List<Part>();
-        var plain = new List<TypeName>();
-        foreach (var entry in selection.Entries) {
-            var type = types[entry.Type];
-            if (!byConcept.TryGetValue(type.FullName, out var matched)) {
-                plain.Add(type);
-                continue;
-            }
-            var filters = selection.Filters.Concat(entry.Filters).OfType<UnderFilter>().ToList();
-            var depth = ModifierOptions.Read(entry.Modifiers).Depth;
-            var found = mode == SelectMode.Reach
-                ? matched.SelectMany(part => Expand(part, depth))
-                : matched.Where(part => !part.IsExternal);
-            parts.AddRange(found.Where(part => filters.All(filter => Passes(part, filter))));
-        }
-        var pairs = selection.Filters
-            .Concat(selection.Entries.SelectMany(entry => entry.Filters))
-            .OfType<IPairFilter>();
-        return new Subjects([.. parts.Distinct()], [.. plain.Distinct()], [.. pairs], map);
-    }
+    public Subjects Of(Selection selection, SelectMode mode) =>
+        new([.. selection.Entries.Select(entry => Of(entry, selection.Filters, mode))], map);
 
     public bool Is(Part part, TypeName concept) => BasesOf(part.Concept).Contains(concept.FullName);
+
+    SubjectEntry Of(SelectionEntry entry, IReadOnlyList<IFilter> shared, SelectMode mode) {
+        var type = types[entry.Type];
+        var filters = shared.Concat(entry.Filters).ToList();
+        var pairs = filters.OfType<IPairFilter>().Distinct().ToList();
+        if (!byConcept.TryGetValue(type.FullName, out var matched)) {
+            return new SubjectEntry([], [type], pairs);
+        }
+        var unders = filters.OfType<UnderFilter>().ToList();
+        var depth = ModifierOptions.Read(entry.Modifiers).Depth;
+        var found = mode == SelectMode.Reach
+            ? matched.SelectMany(part => Expand(part, depth))
+            : matched.Where(part => !part.IsExternal);
+        return new SubjectEntry([.. found.Where(part => unders.All(filter => Passes(part, filter))).Distinct()], [], pairs);
+    }
 
     static IEnumerable<Part> Expand(Part part, Api.Depth? depth) =>
         (depth is { } own ? own == Api.Depth.Self : part.Options.Depth == Depth.Self) ? [part] : Walk(part);

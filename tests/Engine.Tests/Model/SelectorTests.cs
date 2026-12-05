@@ -41,7 +41,7 @@ public sealed class SelectorTests {
     }
 
     [TestCaseSource(typeof(DefinitionExportTests), nameof(DefinitionExportTests.Definitions))]
-    public void The_parts_of_each_use_pair_of_the_compiler_are_in_the_subjects_and_targets_of_its_rule(Definition definition) {
+    public void The_subjects_and_targets_of_each_use_rule_are_the_parts_of_its_compiler_pairs(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var (selector, _) = Load(resolved, TypeChains.Of(resolved));
         var position = Positions(resolved);
@@ -55,9 +55,17 @@ public sealed class SelectorTests {
             }
             var from = rules[i].Subjects.Parts.Select(p => p.Position).ToHashSet();
             var to = rules[i].Targets!.Parts.Select(p => p.Position).ToHashSet();
-            missing.AddRange(resolved.UseRules.Where(pair => pair.Text == rule.ToString())
+            var pairs = resolved.UseRules.Where(pair => pair.Text == rule.ToString()).ToList();
+            missing.AddRange(pairs
                 .Where(pair => !from.Contains(position[pair.From]) || !to.Contains(position[pair.To]))
                 .Select(pair => $"{rule}: {pair.From.Path} -> {pair.To.Path}"));
+            if (pairs.Count > 0) {
+                var compiledFrom = pairs.Select(pair => position[pair.From]).ToHashSet();
+                var compiledTo = pairs.Select(pair => position[pair.To]).ToHashSet();
+                missing.AddRange(from.Where(p => !compiledFrom.Contains(p)).Select(p => $"{rule}: extra subject {p}"));
+                var unpaired = rules[i].Targets!.Entries.Where(e => e.PairFilters.Count == 0).SelectMany(e => e.Parts).Select(p => p.Position);
+                missing.AddRange(unpaired.Where(p => !compiledTo.Contains(p)).Select(p => $"{rule}: extra target {p}"));
+            }
         }
 
         Assert.That(missing, Is.Empty);
@@ -80,7 +88,10 @@ public sealed class SelectorTests {
 
         var subjects = selector.Of(Select(selector, typeof(Umpire.Kernels.Blocks.Module)), SelectMode.Match);
 
-        Assert.That(subjects.Parts.Select(Short), Has.None.EqualTo("Feature").And.None.EqualTo("Plugin"));
+        Assert.Multiple(() => {
+            Assert.That(subjects.Parts.Select(Short), Has.None.EqualTo("Feature").And.None.EqualTo("Plugin"));
+            Assert.That(subjects.Types.Select(t => t.FullName), Is.EqualTo(new[] { typeof(Umpire.Kernels.Blocks.Module).FullName }));
+        });
     }
 
     [TestCase(false, ExpectedResult = new[] { "Item" })]
@@ -99,18 +110,20 @@ public sealed class SelectorTests {
     }
 
     [Test]
-    public void A_pair_filter_does_not_change_the_parts_and_stays_for_the_verb() {
+    public void A_pair_filter_does_not_change_the_parts_and_stays_with_its_entry() {
         var resolved = new ResolvedDefinition(new OutsideDefinition());
         var (selector, _) = Load(resolved, TypeChains.Of(resolved));
         var item = Index(selector, typeof(OutsideDefinition.Item));
+        var note = Index(selector, typeof(OutsideDefinition.Note));
         var pair = new InFilter(InFilter.In, Index(selector, typeof(OutsideDefinition.Shelf)), []);
 
         var plain = selector.Of(new Selection([new SelectionEntry(item, [], [])], []), SelectMode.Match);
-        var paired = selector.Of(new Selection([new SelectionEntry(item, [], [pair])], []), SelectMode.Match);
+        var paired = selector.Of(new Selection([new SelectionEntry(item, [], [pair]), new SelectionEntry(note, [], [])], []), SelectMode.Match);
 
         Assert.Multiple(() => {
-            Assert.That(paired.Parts, Is.EqualTo(plain.Parts));
-            Assert.That(paired.PairFilters, Is.EqualTo(new[] { pair }));
+            Assert.That(paired.Entries[0].Parts, Is.EqualTo(plain.Parts));
+            Assert.That(paired.Entries[0].PairFilters, Is.EqualTo(new[] { pair }));
+            Assert.That(paired.Entries[1].PairFilters, Is.Empty);
         });
     }
 

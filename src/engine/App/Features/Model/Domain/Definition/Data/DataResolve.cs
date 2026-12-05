@@ -29,7 +29,7 @@ public sealed class DataResolve {
             var parent = cut < 0 ? null : byId[row.Id.Substring(0, cut)];
             var own = ModifierOptions.Read(row.Modifiers);
             var handed = parent is null ? new Api.PartOptions() : given[parent.Row.Id];
-given[row.Id] = own.Given(handed);
+            given[row.Id] = own.Given(handed);
             var concept = Type(row.Concept);
             var node = new DataNode(row, nodes.Count, parent, concept, BasesOf(concept), OptionsOf(row, own.Over(handed)));
             byId[row.Id] = node;
