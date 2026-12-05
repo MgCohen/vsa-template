@@ -8,6 +8,11 @@ public static class ModifierOptions {
     public static IReadOnlyList<IModifier> Of(Api.Depth? depth, Api.Access? access, Api.Boundary? boundary) =>
         Of(new Api.PartOptions { Depth = depth, Access = access, Boundary = boundary });
 
+    public static IReadOnlyList<IModifier> Of(Api.UseTags tags) => [
+        .. tags.Boundaries.SelectMany(boundary => Of(null, null, boundary)),
+        .. tags.Depths.SelectMany(depth => Of(depth, null, null)),
+        .. tags.Accesses.SelectMany(access => Of(null, access, null))];
+
     public static Api.PartOptions Read(IEnumerable<IModifier> modifiers) {
         var options = new Api.PartOptions();
         foreach (var word in modifiers.OfType<Modifier>().Select(m => m.Type)) {

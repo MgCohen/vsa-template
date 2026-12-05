@@ -80,6 +80,10 @@
       "assembly":"Umpire.Architecture"
     },
     {
+      "name":"Umpire.Architecture.UseTags",
+      "assembly":"Umpire.Architecture"
+    },
+    {
       "name":"Umpire.Kernels.Blocks.Core",
       "assembly":"Umpire.Kernels.Definition"
     },
@@ -150,14 +154,14 @@
       "name":"Umpire.Vsa.Definition.VsaDefinition",
       "assembly":"Umpire.Vsa",
       "relations":[
-        {"type":"base","target":34}
+        {"type":"base","target":35}
       ]
     },
     {
       "name":"Umpire.Vsa.Definition.VsaDefinition`1",
       "assembly":"Umpire.Vsa",
       "relations":[
-        {"type":"base","target":19}
+        {"type":"base","target":20}
       ]
     },
     {
@@ -175,11 +179,11 @@
       "relations":[
         {"type":"base","target":11},
         {"type":"implements","target":0,"args":[11]},
-        {"type":"implements","target":0,"args":[35]},
+        {"type":"implements","target":0,"args":[36]},
         {"type":"implements","target":0,"args":[7]},
         {"type":"expose","target":2,"access":"public","member":"Assembly"},
         {"type":"use","target":7},
-        {"type":"use","target":35}
+        {"type":"use","target":36}
       ]
     },
     {
@@ -195,7 +199,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":33,"args":[23]},
+        {"type":"base","target":34,"args":[24]},
         {"type":"expose","target":3,"access":"public","member":"Configure(Umpire.Architecture.DefinitionConfig)"},
         {"type":"expose","target":3,"access":"public","member":"Rules(Umpire.Architecture.RuleBook)"},
         {"type":"expose","target":9,"access":"public","member":"Configure(Umpire.Architecture.DefinitionConfig)"},
@@ -210,7 +214,7 @@
         {"type":"use","target":15},
         {"type":"use","target":17},
         {"type":"use","target":18},
-        {"type":"use","target":20},
+        {"type":"use","target":19},
         {"type":"use","target":21},
         {"type":"use","target":22},
         {"type":"use","target":23},
@@ -223,10 +227,11 @@
         {"type":"use","target":30},
         {"type":"use","target":31},
         {"type":"use","target":32},
-        {"type":"use","target":35},
-        {"type":"use","target":37},
+        {"type":"use","target":33},
+        {"type":"use","target":36},
         {"type":"use","target":38},
-        {"type":"use","target":39}
+        {"type":"use","target":39},
+        {"type":"use","target":40}
       ]
     },
     {
@@ -244,11 +249,11 @@
       "relations":[
         {"type":"base","target":11},
         {"type":"implements","target":0,"args":[11]},
-        {"type":"implements","target":0,"args":[37]},
+        {"type":"implements","target":0,"args":[38]},
         {"type":"implements","target":0,"args":[7]},
         {"type":"expose","target":2,"access":"public","member":"Assembly"},
         {"type":"use","target":7},
-        {"type":"use","target":37}
+        {"type":"use","target":38}
       ]
     },
     {
@@ -265,9 +270,9 @@
       ],
       "relations":[
         {"type":"base","target":7},
-        {"type":"implements","target":0,"args":[38]},
+        {"type":"implements","target":0,"args":[39]},
         {"type":"implements","target":0,"args":[7]},
-        {"type":"use","target":38}
+        {"type":"use","target":39}
       ]
     },
     {
@@ -285,11 +290,11 @@
       "relations":[
         {"type":"base","target":11},
         {"type":"implements","target":0,"args":[11]},
-        {"type":"implements","target":0,"args":[39]},
+        {"type":"implements","target":0,"args":[40]},
         {"type":"implements","target":0,"args":[7]},
         {"type":"expose","target":2,"access":"public","member":"Assembly"},
         {"type":"use","target":7},
-        {"type":"use","target":39}
+        {"type":"use","target":40}
       ]
     }
   ]

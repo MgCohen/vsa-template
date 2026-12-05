@@ -3,18 +3,14 @@ namespace Umpire.Architecture;
 public sealed class From : Chain<From> {
     readonly RuleBook book;
 
-    internal From(Type concept, Depth? depth, RuleBook book) {
+    internal From(Type concept, UseTags tags, RuleBook book) {
         this.book = book;
-        Begin(concept, depth);
+        Begin(concept, tags);
     }
 
-    public Rule Uses<T>(Depth? depth = null) where T : Concept => Start(typeof(T), Permission.Allow, depth, null, null);
+    public Rule Uses<T>(UseTags tags = default) where T : Concept => Start(typeof(T), Permission.Allow, tags);
 
-    public Rule Uses<T>(Access? access) where T : Concept => Start(typeof(T), Permission.Allow, null, access, null);
-
-    public Rule Uses<T>(Boundary boundary) where T : Concept => Start(typeof(T), Permission.Allow, null, null, boundary);
-
-    public Rule Denies<T>(Depth? depth = null) where T : Concept => Start(typeof(T), Permission.Deny, depth, null, null);
+    public Rule Denies<T>(UseTags tags = default) where T : Concept => Start(typeof(T), Permission.Deny, tags);
 
     public Count Has<T>(Depth? depth = null) where T : Concept {
         var count = new Count(Subjects(), typeof(T), depth);
@@ -36,9 +32,9 @@ public sealed class From : Chain<From> {
 
     public TraitRule Are<T>() where T : Trait, new() => Are(new T());
 
-    Rule Start(Type to, Permission permission, Depth? depth, Access? access, Boundary? boundary) {
+    Rule Start(Type to, Permission permission, UseTags tags) {
         var rule = new Rule { Permission = permission, From = Subjects() };
-        rule.Begin(to, depth, access, boundary);
+        rule.Begin(to, tags);
         book.Statements.Add(rule);
         return rule;
     }

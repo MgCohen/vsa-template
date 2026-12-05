@@ -94,6 +94,16 @@ public sealed class DefinitionTextTests {
     }
 
     [Test]
+    public void A_target_keeps_each_tag_as_a_modifier_and_two_values_of_one_key_stay() {
+        var data = DefinitionFile.Of(new JoinedTagsDefinition());
+
+        var words = data.Rules.Select(rule => ((UseVerb)rule.Verb).Selection.Entries.Single().Modifiers)
+            .Select(modifiers => string.Join(",", modifiers.Cast<Modifier>().Select(m => m.Type)));
+
+        Assert.That(words, Is.EqualTo(new[] { "self,internal", "internal,public" }));
+    }
+
+    [Test]
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 

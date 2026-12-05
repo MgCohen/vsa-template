@@ -129,7 +129,7 @@ public sealed class DefinitionExport {
         var shared = entries.Count > 0 && entries.All(e => e.Filters.SequenceEqual(entries[0].Filters));
         return new Selection(
             [.. entries.Select(e => new SelectionEntry(
-                types[e.Target], ModifierOptions.Of(e.Depth, e.Access, e.Boundary), shared ? [] : Filters(e.Filters)))],
+                types[e.Target], ModifierOptions.Of(e.Tags), shared ? [] : Filters(e.Filters)))],
             shared ? Filters(entries[0].Filters) : []);
     }
 

@@ -254,6 +254,23 @@ A concept that is nested in a `Definition` class belongs to it, at any depth. On
 
 The check reads `OwnedBy` first, then the `IOwnedBy<T>` interfaces, then the nesting. An owner that is not a `Definition` is an error. The body of a block adds parts as its home: the nesting definition and the declared owners of the record. Thus a block with `OwnedBy => []` can still add the concepts of its home in another definition.
 
+## Rule tags
+
+A rule call takes its tags as one `UseTags` value. Join two or more tags with `&`:
+
+```csharp
+rules.For<Feature>(Depth.Self).Uses<Domain>(Access.Internal & Depth.Self & Boundary.Open);
+```
+
+| Call | Tags it takes |
+|---|---|
+| `Uses<T>(tags)`, `Denies<T>(tags)`, `And<T>(tags)` of a rule | `Access`, `Depth`, `Boundary` |
+| `For<T>(tags)`, `And<T>(tags)` of a subject | `Depth` only |
+| `OnlyIn<T>(tags)`, `And<T>(tags)` of a place | `Depth` only |
+| `Has<T>(depth)` of a count | One `Depth`, no `&` |
+
+A subject or a place with an `Access` or a `Boundary` tag is an error: `is not a use target, so it takes only a Depth`. Two values of one key are a normal set, for example `Access.Internal & Access.Public`. The definition data keeps both words, and the last value applies. `Access`, `Depth` and `Boundary` are structs, not enums, so a tag value is not a constant.
+
 ## Boundary
 
 A closed group keeps its instances apart: an allow rule reaches a part in another instance of the group only if the rule crosses the group. The first value that is set wins:
@@ -298,7 +315,7 @@ The definition stops at these shapes:
 
 A rule has two values:
 
-| Value | Enum | Values | Question |
+| Value | Type | Values | Question |
 |---|---|---|---|
 | Permission | `Permission` | `Allow`, `Deny` | May this part use that part? |
 | Access | `Access` | `Internal`, `Public` | How visible may the use be? |
