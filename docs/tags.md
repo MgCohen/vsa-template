@@ -13,6 +13,9 @@ A tag is a record type. The type of the tag is its key. The tag code is in `src/
 | `TagSetOptions<T>` | The options of a set |
 | `TagError` | One error of `Validate()` |
 | `IReadOnlyTagSet<out T>` | The reads of a set. A reader takes this interface |
+| `TagTypes` | The names of the tag types, from a scan of assemblies. It reads and writes the file form |
+| `TagRead<T>` | The tags and the errors of one read |
+| `TagReadError` | One error of a read |
 
 ## Declare tags
 
@@ -87,6 +90,51 @@ var closed = new TagSetOptions<UseTag>().Only(Gate.Open);              // Gate.O
 | `OnConflict = TagConflict.Replace` | `Add` of a value of a `One` key removes the other values of the key |
 
 `Validate()` gives all errors of the set. Each `TagError` has the `Kind`, the `Key` and the `Tags`. The `&` operator keeps the options of the set.
+
+## File form
+
+`TagTypes.Scan(assemblies)` finds all tag types and gives each one a name. A file holds a tag as its name.
+
+```csharp
+var types = TagTypes.Scan([typeof(TypeTag).Assembly]);
+
+types.Parse("feature:billing");                          // new Billing()
+types.Name(Gate.Open);                                   // "gate:open"
+types.Write([new Sealed(), new Mutable(["Names"])]);     // ["sealed", "mutable:members:'Names'"]
+
+TagRead<TypeTag> read = types.Read<TypeTag>(texts);      // read.Tags and read.Errors
+```
+
+| Tag | Name |
+|---|---|
+| A flag | The type name: `sealed` |
+| A value type of a key | `key:value`: `feature:billing` |
+| A value instance of a key | The key and the name of the static property: `gate:open` |
+| A tag with data | The name, then each field name and its values: `mutable:members:'Names':'Ids'` |
+
+| Rule | Value |
+|---|---|
+| Name form | Kebab-case of the type name: `WithChildren` gives `with-children` |
+| Text value | In single quotes. `\'` is a quote and `\\` is a backslash in the text. A quoted value can hold `:` |
+| Value types of a field | `string`, `bool`, `int`, and an array, a `List<T>` or a list interface of one of them. A null value has no file form |
+| Level | A tag is under one key maximum. A tag base is abstract |
+
+`Read<T>` gives all errors and keeps the good tags. `Parse` throws a `FormatException` for an error.
+
+| Read error | Cause |
+|---|---|
+| `Unknown` | No tag type has the name |
+| `WrongFamily` | The tag is not a `T` |
+| `BadData` | A field is missing or is two times in the tag, a value has the wrong form, or a quote is not closed |
+
+The scan refuses the assemblies, with an `InvalidOperationException` that gives all problems, for these causes:
+
+- Two tag types have one name.
+- An `ITag` type is not a `Tag` record.
+- A tag type is under two keys.
+- A tag type has a concrete tag as its base.
+- Two names have one type, for example two static instances of one private type.
+- A field has a value type with no file form.
 
 ## Unity
 

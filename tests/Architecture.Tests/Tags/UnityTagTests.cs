@@ -31,8 +31,10 @@ public sealed class UnityTagTests {
                 var options = new TagSetOptions<UseTag>().One<Self>().Only<Gate>(Gate.Open)
                     with { OnConflict = TagConflict.Replace };
                 var checkedTags = new TagSet<UseTag>(options, new Self() & Gate.Open);
+                var types = TagTypes.Scan(new[] { typeof(Use).Assembly });
+                var read = types.Read<UseTag>(new[] { "self", "gate:open" });
                 return tags.Has<Feature>() && copy.Has(new Sealed()) && parts.Count == 2 && tags.Find<Billing>() != null
-                    && checkedTags.Validate().Count == 0;
+                    && checkedTags.Validate().Count == 0 && read.Errors.Count == 0;
             }
         }
         """;
