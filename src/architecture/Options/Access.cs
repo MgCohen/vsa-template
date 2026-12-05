@@ -26,7 +26,8 @@ public readonly struct Access : IEquatable<Access> {
 }
 
 public static class AccessOrder {
-    public static bool IsWithin(this Access access, Access limit) => access == Access.Internal || limit == Access.Public;
+    public static bool IsWithin(this Access access, Access limit) =>
+        access == Access.Internal || limit == Access.Public;
 
     public static Access Narrowest(this Access first, Access second) => first == Access.Internal ? first : second;
 }

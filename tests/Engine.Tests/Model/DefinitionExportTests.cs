@@ -7,14 +7,14 @@ using Umpire.CheckModel.Export;
 using Data = Umpire.CheckModel;
 
 public sealed class DefinitionExportTests {
-    static readonly Definition[] definitions = [
+    internal static readonly Definition[] Definitions = [
         new EveryFormDefinition(), new Umpire.Vsa.Definition.VsaDefinition(),
         new Umpire.Kernels.PackDefinition(new Umpire.Vsa.Definition.VsaDefinition()),
         new EngineCore.Tests.BadDefinition(), new PackVariant.Packs.Ecs.Definition.EcsDefinition(),
         new UmpireEngine.EngineDefinition(), new Spike.Charlie.Definition.CharlieDefinition(), new OutsideDefinition(),
     ];
 
-    [TestCaseSource(nameof(definitions))]
+    [TestCaseSource(nameof(Definitions))]
     public void Each_decision_of_the_data_is_the_decision_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var data = Resolve(resolved);
@@ -38,7 +38,7 @@ public sealed class DefinitionExportTests {
         Assert.That(different, Is.Empty);
     }
 
-    [TestCaseSource(nameof(definitions))]
+    [TestCaseSource(nameof(Definitions))]
     public void The_parts_of_the_data_are_the_parts_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var parts = Data.Part.All(Resolve(resolved));
@@ -47,7 +47,7 @@ public sealed class DefinitionExportTests {
             Is.EqualTo(resolved.Parts.Select(p => $"{p.Name}|{p.Path}|{p.Assembly}|{string.Join(",", p.Types.Select(t => t.FullName))}")));
     }
 
-    [TestCaseSource(nameof(definitions))]
+    [TestCaseSource(nameof(Definitions))]
     public void Each_statement_of_the_data_has_the_text_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var data = Resolve(resolved);
@@ -63,7 +63,7 @@ public sealed class DefinitionExportTests {
         });
     }
 
-    [TestCaseSource(nameof(definitions))]
+    [TestCaseSource(nameof(Definitions))]
     public void The_options_of_each_part_of_the_data_are_the_options_of_the_compiler(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var parts = Data.Part.All(Resolve(resolved));
@@ -73,7 +73,7 @@ public sealed class DefinitionExportTests {
             Is.EqualTo(resolved.Root.Walk().Skip(1).Select(p => $"{p.Path}: {Options(compiled.OptionsByPart[p])}")));
     }
 
-    [TestCaseSource(nameof(definitions))]
+    [TestCaseSource(nameof(Definitions))]
     public void Two_writes_of_the_data_are_the_same_text(Definition definition) {
         var first = DefinitionExport.Of(new ResolvedDefinition(definition)).Write();
         var second = DefinitionExport.Of(new ResolvedDefinition(definition)).Write();
