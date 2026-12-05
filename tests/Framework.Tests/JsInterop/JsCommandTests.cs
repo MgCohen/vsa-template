@@ -73,6 +73,18 @@ public sealed class JsCommandTests {
     }
 
     [Test]
+    public async Task A_scope_with_no_interactive_render_gives_the_error_js_not_ready() {
+        var js = new FakeJsRuntime {
+            Failure = new InvalidOperationException("JavaScript interop calls cannot be issued"),
+        };
+
+        var result = await PublishAsync(js, new CopyText("note"));
+
+        Assert.That(result.Error?.Code, Is.EqualTo(JsCommandHandler<Unit>.NotReadyCode));
+        Assert.That(result.Error?.Message, Does.Contain("navigator.clipboard.writeText"));
+    }
+
+    [Test]
     public async Task A_host_with_no_JS_runtime_gives_the_error_js_no_runtime() {
         using var app = await WebApps.OnTestServer(new JsInteropPlugin()).Start();
         await using var scope = app.Services.CreateAsyncScope();
