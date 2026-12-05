@@ -116,10 +116,10 @@ public sealed class ModelJobTests {
     }
 
     // The State/ files of the block: the definition file and one facts file (block "."), as the build writes them.
-    static void Save(TempState temp, Definition definition, params FileFacts[] files) =>
+    static void Save(TempState temp, SampleDefinition definition, params FileFacts[] files) =>
         Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
 
-    static void Save(TempState temp, Definition definition, string state, params FileFacts[] files) {
+    static void Save(TempState temp, SampleDefinition definition, string state, params FileFacts[] files) {
         var config = Path.Combine(temp.Block, ".umpireconfig");
         if (!File.Exists(config)) {
             File.WriteAllText(config, $"umpire.check.mode = \"Error\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
@@ -132,7 +132,7 @@ public sealed class ModelJobTests {
             ProjectFacts.Of("Sample", files) with { Root = temp.Block });
     }
 
-    static void SaveDefinition(string block, Definition definition, string? state = null) {
+    static void SaveDefinition(string block, SampleDefinition definition, string? state = null) {
         SampleState.Save(state ?? Path.Combine(block, RootConfig.DefaultStatePath), Name, definition);
     }
 

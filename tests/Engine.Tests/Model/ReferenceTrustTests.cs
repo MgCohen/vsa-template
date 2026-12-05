@@ -120,7 +120,7 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
     }
 
-    static Definition Definition => Samples.Layers with {
+    static SampleDefinition Definition => Samples.Layers with {
         Parts = [Samples.Layers.Parts[0], Samples.Layers.Parts[1] with { Types = [Samples.Name("IStore")] }],
         Uses = [new UseRule(false, [Samples.Entry(Samples.Data)], Permission.Allow, [Samples.Entry(Samples.Ui)])],
     };

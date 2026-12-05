@@ -5,7 +5,7 @@ using Umpire.CheckModel;
 public sealed class PlaceTests {
     const string UmpireAssembly = "Umpire.Sample";
 
-    static Definition WithUmpireLibraries => Samples.Layers with {
+    static SampleDefinition WithUmpireLibraries => Samples.Layers with {
         Parts = [.. Samples.Layers.Parts, Samples.Part(Samples.Concept("UmpireLibraries"), "UmpireLibraries") with { External = "Umpire" }],
     };
 
