@@ -6,9 +6,16 @@ using Tests.Shared;
 public sealed class KeptStampsFixture {
     KeptStamps? stamps;
 
+    // Another test process can use the files of Notes at the same time (docs/testing.md, FixtureLock).
     [OneTimeSetUp]
-    public void Keep() => stamps = KeptStamps.InRepo();
+    public void Keep() {
+        using var notes = FixtureLock.Take("Notes");
+        stamps = KeptStamps.InRepo();
+    }
 
     [OneTimeTearDown]
-    public void Restore() => stamps?.Dispose();
+    public void Restore() {
+        using var notes = FixtureLock.Take("Notes");
+        stamps?.Dispose();
+    }
 }

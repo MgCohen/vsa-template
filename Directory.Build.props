@@ -22,10 +22,10 @@
   <!-- No commit SHA in a DLL of a Debug build. With the SHA, each commit changes each DLL, so it changes each State/ stamp,
        and a State/ file committed from a build is stale after its own commit (#508). The SHA comes from two places: the
        informational version (PackageVersion strips it anyway), and the SourceLink data of the PDB, whose ID is in the DLL.
-       A Release build (the packages) keeps SourceLink. -->
+       A Release build (the packages) keeps SourceLink. The SDK sets the default Debug only after this file, so the condition is != Release. -->
   <PropertyGroup>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <EnableSourceControlManagerQueries Condition="'$(Configuration)' == 'Debug'">false</EnableSourceControlManagerQueries>
+    <EnableSourceControlManagerQueries Condition="'$(Configuration)' != 'Release'">false</EnableSourceControlManagerQueries>
   </PropertyGroup>
 
   <!-- The console entry of the rule engine and its net8.0 projects target net8.0, so the engine runs on the .NET 8 of a Unity 6000.6 Editor and,
