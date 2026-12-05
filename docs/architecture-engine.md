@@ -113,15 +113,15 @@ The roots of each level:
 
 A second `Roots.Add<T>()` of one record keeps one root. `Roots.Add<T>(folder)` on a later level sets its folder. `Define(Part root, Part kernel)` gets two parts. `root` is the `App` root. `kernel` is the kernel root: a part of the concept `Kernel` with the folder `Kernel`. If `Define` adds no part to `kernel`, the kernel root is not in the definition.
 
-`PartOptions` sets `DefaultPermission` (the permission when no rule applies), `Boundary`, `UseSameConcept`, `Depth`, `Access` and `Required`. Each field is nullable: a field that is not set takes the next value. The engine resolves each value in this order: the part (the rule call, the group parameter or the `OfType` call), the concept, the architecture, then `PartOptions.BuiltIn`.
+`PartOptions` sets `DefaultPermission` (the permission when no rule applies), `Boundary`, `UseSameConcept`, `Depth`, `Access` and `Required`. Each field is nullable: a field that is not set takes the next value. The engine resolves each value in this order: the part (the rule call, the group parameter or the `OfType` call), the nearest parent part with the part tag `Depth.WithChildren` (see "Part tags", not for `Depth`), the concept, the architecture, then `PartOptions.BuiltIn`.
 
 | Field | `PartOptions.BuiltIn` | Set by |
 |---|---|---|
 | `DefaultPermission` | `Deny` | The architecture, a concept (of the target part) |
 | `UseSameConcept` | `false` | The architecture, a concept |
-| `Boundary` | `Open` | The architecture, a concept, a group |
-| `Depth` | `WithChildren` | The architecture, a concept, a rule call |
-| `Access` | `Public` | The architecture, a concept, a rule call |
+| `Boundary` | `Open` | The architecture, a concept, a group, a parent with `withChildren` |
+| `Depth` | `WithChildren` | The architecture, a concept, a group, a rule call |
+| `Access` | `Public` | The architecture, a concept, a group, a parent with `withChildren`, a rule call |
 | `Required` | `false` | The architecture, a concept, an `OfType` call |
 
 The convention for a new option: if a concept or the architecture can also set it, it gets a nullable parameter at the call site and a nullable field in `PartOptions`. The lookup reads the call site, then the concept, then the architecture, then `PartOptions.BuiltIn`.
@@ -277,8 +277,9 @@ A closed group keeps its instances apart: an allow rule reaches a part in anothe
 
 1. The parameter of the rule call: `Uses<Contracts.Commands>(Boundary.Open)` crosses each closed group.
 2. The parameter of the group: `block.AddGroup<Plugin>(Boundary.Open)`.
-3. The concept body, for example `defaults.Boundary = Boundary.Closed` in `Configure(PartOptions)` of the concept.
-4. `config.Defaults.Boundary` of the architecture. Its default is `Boundary.Open`.
+3. The nearest parent part with the part tag `Depth.WithChildren` (see "Part tags").
+4. The concept body, for example `defaults.Boundary = Boundary.Closed` in `Configure(PartOptions)` of the concept.
+5. `config.Defaults.Boundary` of the architecture. Its default is `Boundary.Open`.
 
 In the example, the first rule reaches the Domain of the own feature, of Kernel and of the plugins. The second rule also reaches the `Domain.Shared` of the other features. A rule with `InOther<T>()` crosses the group `T` and each group inside it. Boundary does not change a deny rule, and it does not apply to a user outside the group: for example `Views` uses the presenters of each feature.
 
@@ -287,6 +288,20 @@ config.Defaults.Boundary = Boundary.Closed;
 rules.For<Infrastructure>().Uses<Domain>();
 rules.For<Feature>().Uses<Domain.Shared>().InOther<Feature>();
 ```
+
+### Part tags
+
+`AddGroup<T>(tags)` takes a `UseTags` set: `Access`, `Depth` and `Boundary`. The tags of a part are its own options. The part tag `Depth.WithChildren` gives the own tags of the part to the parts below it:
+
+```csharp
+app.AddGroup<Plugin>(Boundary.Open & Depth.WithChildren);
+```
+
+The ladder of each option is: rule entry, own part tag, nearest parent with `withChildren`, concept body, architecture, built-in value. A child that sets its own value wins, because the ladder reads the own part tag first. A parent with `withChildren` also gives the tags that it got from its own parent with `withChildren`.
+
+The parent does not give the `Depth` tag. `Depth.WithChildren` marks only the part that gives its tags. Each part below it gets its depth from its own tag, its concept body, the architecture or the built-in value.
+
+`PartOptions.GivenTags` holds the list of the tags that go down. To also give `Depth`, add it to that list.
 
 ## External parts
 
@@ -308,8 +323,9 @@ The definition stops at these shapes:
 `Depth.Self` gives the part only. `Depth.WithChildren` gives the part and all its child parts. The first value that is set wins:
 
 1. The parameter of the rule call, for example `Uses<Contracts>(Depth.WithChildren)`.
-2. The layer body, for example `defaults.Depth = Depth.Self` in `Configure(PartOptions)` of the layer.
-3. `config.Defaults.Depth` of the architecture. Its default is `Depth.WithChildren`.
+2. The parameter of the group, for example `block.AddGroup<Contracts>(Depth.Self)`.
+3. The layer body, for example `defaults.Depth = Depth.Self` in `Configure(PartOptions)` of the layer.
+4. `config.Defaults.Depth` of the architecture. Its default is `Depth.WithChildren`.
 
 ## Permission and access
 

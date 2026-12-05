@@ -34,7 +34,7 @@ public class Part : IPartChain {
     public IReadOnlyList<Part> Children => children;
     public IReadOnlyList<Type> Types => types;
     public string Name => Concept is null ? "(root)" : Concept.Display(Concept.GetType());
-    public PartOptions Options => options.Over(conceptOptions);
+    public PartOptions Options => options.Over(Parent?.Given ?? new PartOptions()).Over(conceptOptions);
     public IEnumerable<Part> Groups => SelfAndAncestors().Where(p => p.IsGroup);
     internal NamePattern? NamePattern { get; private set; }
     internal IReadOnlyList<Type> Placers { get; set; } = [];
@@ -43,6 +43,7 @@ public class Part : IPartChain {
     internal IReadOnlyList<Match> Matches => matches;
     public Type? TakenByType { get; private set; }
     internal PartOptions OwnOptions => options;
+    internal PartOptions Given => options.Given(Parent?.Given ?? new PartOptions());
     internal PartOptions ConceptOptions => conceptOptions;
     internal IReadOnlyDictionary<Type, bool> RequiredAtCallSite => requiredAtCallSite;
 
@@ -69,11 +70,11 @@ public class Part : IPartChain {
         return Attach(part);
     }
 
-    public PartGroup AddGroup<T>(string? folder = null) where T : Concept, new() => new([Group<T>(folder, null)]);
+    public PartGroup AddGroup<T>(string? folder = null) where T : Concept, new() => new([Group<T>(folder, default)]);
 
     public PartFind For<T>() where T : Concept => new(this, typeof(T));
 
-    public PartGroup AddGroup<T>(Boundary boundary, string? folder = null) where T : Concept, new() => new([Group<T>(folder, boundary)]);
+    public PartGroup AddGroup<T>(UseTags tags, string? folder = null) where T : Concept, new() => new([Group<T>(folder, tags)]);
 
     public PartGroup And<T>() where T : Concept, new() => new PartGroup([this]).And<T>();
 
@@ -250,14 +251,16 @@ public class Part : IPartChain {
         return false;
     }
 
-    internal Part Group<T>(string? folder, Boundary? boundary) where T : Concept, new() {
+    internal Part Group<T>(string? folder, UseTags tags) where T : Concept, new() {
         var concept = new T();
         var part = new Part(concept, folder ?? concept.Folder, this, group: true);
         RefuseInBlockPlace(part);
         if (Same(part) is { } added) {
             return added;
         }
-        part.options.Boundary = boundary;
+        part.options.Boundary = tags.Boundary;
+        part.options.Depth = tags.Depth;
+        part.options.Access = tags.Access;
         return Attach(part);
     }
 

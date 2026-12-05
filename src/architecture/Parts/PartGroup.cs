@@ -12,10 +12,10 @@ public sealed class PartGroup : IPartChain {
     public PartGroup Add<T>() where T : Concept, new() => new(parts.Select(p => In(p, part => part.Add<T>())), overlay);
 
     public PartGroup AddGroup<T>(string? folder = null) where T : Concept, new() =>
-        new(parts.Select(p => In(p, part => part.Group<T>(folder, null))), overlay);
+        new(parts.Select(p => In(p, part => part.Group<T>(folder, default))), overlay);
 
-    public PartGroup AddGroup<T>(Boundary boundary, string? folder = null) where T : Concept, new() =>
-        new(parts.Select(p => In(p, part => part.Group<T>(folder, boundary))), overlay);
+    public PartGroup AddGroup<T>(UseTags tags, string? folder = null) where T : Concept, new() =>
+        new(parts.Select(p => In(p, part => part.Group<T>(folder, tags))), overlay);
 
     public PartGroup And<T>() where T : Concept, new() {
         var parents = parts.Select(p => p.Parent ?? throw new InvalidOperationException("The block has no sibling.")).Distinct();

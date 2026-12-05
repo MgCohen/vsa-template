@@ -199,7 +199,7 @@ The `modifiers` of a selection entry hold each tag of the rule call, in the orde
 | Tag | Role interface | Words |
 |---|---|---|
 | Part tag | `IPartTag` | `group`, `block`, `block-place`, `kernel-root` |
-| Modifier | `IModifier` | `allow`, `deny`, `open`, `closed`, `self`, `internal`, `other`, `not` and more |
+| Modifier | `IModifier` | `allow`, `deny`, `open`, `closed`, `self`, `withChildren`, `internal`, `other`, `not` and more. On a part row, `withChildren` gives the own modifiers of the part to the parts below it |
 | Part filter | `IPartFilter` | `under` (`concept`, `modifiers`). The modifier `not` makes it an `Outside<T>()` filter: `{"type":"under","concept":6,"modifiers":["not"]}` |
 | Pair filter | `IPairFilter` | `in` (`concept`, `modifiers`) |
 | Limit | `ILimit` | `atLeast`, `atMost`, `exactly` (`value`) |
