@@ -18,19 +18,19 @@ public sealed class From : Chain<From> {
 
     public Count Has<T>(Depth? depth = null) where T : Concept {
         var count = new Count(Subjects(), typeof(T), depth);
-        book.Counts.Add(count);
+        book.Statements.Add(count);
         return count;
     }
 
     public Count HasTypes<T>() {
         var count = new Count(Subjects(), typeof(T), null, types: true);
-        book.Counts.Add(count);
+        book.Statements.Add(count);
         return count;
     }
 
     public TraitRule Are(Trait condition) {
         var rule = new TraitRule(Subjects(), condition);
-        book.Traits.Add(rule);
+        book.Statements.Add(rule);
         return rule;
     }
 
@@ -39,7 +39,7 @@ public sealed class From : Chain<From> {
     Rule Start(Type to, Permission permission, Depth? depth, Access? access, Boundary? boundary) {
         var rule = new Rule { Permission = permission, From = Subjects() };
         rule.Begin(to, depth, access, boundary);
-        book.Rules.Add(rule);
+        book.Statements.Add(rule);
         return rule;
     }
 

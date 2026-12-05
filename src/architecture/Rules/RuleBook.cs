@@ -1,30 +1,28 @@
 namespace Umpire.Architecture;
 
 public sealed class RuleBook {
-    internal readonly List<Rule> Rules;
-    internal readonly List<Count> Counts;
-    internal readonly List<TraitRule> Traits;
-    internal readonly List<PlaceLimit> Places;
+    internal readonly List<IStatement> Statements;
     readonly Part block;
 
-    internal RuleBook(Part block) : this(block, null, [], [], [], [], []) { }
+    internal RuleBook(Part block) : this(block, null, [], []) { }
 
-    RuleBook(Part block, Type? scope, IReadOnlyList<Type> under, List<Rule> rules, List<Count> counts, List<TraitRule> traits, List<PlaceLimit> places) {
+    RuleBook(Part block, Type? scope, IReadOnlyList<Type> under, List<IStatement> statements) {
         this.block = block;
         Scope = scope;
         Under = under;
-        Rules = rules;
-        Counts = counts;
-        Traits = traits;
-        Places = places;
+        Statements = statements;
     }
 
     internal Type? Scope { get; }
     internal IReadOnlyList<Type> Under { get; }
+    internal IReadOnlyList<Rule> Rules => [.. Statements.OfType<Rule>()];
+    internal IReadOnlyList<Count> Counts => [.. Statements.OfType<Count>()];
+    internal IReadOnlyList<TraitRule> Traits => [.. Statements.OfType<TraitRule>()];
+    internal IReadOnlyList<PlaceLimit> Places => [.. Statements.OfType<PlaceLimit>()];
 
     internal RuleBook Of(Type concept) => Of(concept, []);
 
-    internal RuleBook Of(Type concept, IReadOnlyList<Type> under) => new(block, concept, under, Rules, Counts, Traits, Places);
+    internal RuleBook Of(Type concept, IReadOnlyList<Type> under) => new(block, concept, under, Statements);
 
     internal List<Entry> InScope(List<Entry> entries, string call = "For") {
         if (Scope is { } concept) {

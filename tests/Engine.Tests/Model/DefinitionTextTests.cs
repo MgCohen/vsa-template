@@ -24,7 +24,7 @@ public sealed class DefinitionTextTests {
         var text = Samples.LayersData.Write();
         var rules = JsonNode.Parse(text)!["rules"]!.AsArray();
 
-        Assert.That(text, Does.Contain("\"version\":4").And.Not.Contain("Ui uses"));
+        Assert.That(text, Does.Contain("\"version\":5").And.Not.Contain("Ui uses"));
         Assert.That(rules.Select(rule => rule!.AsObject().ContainsKey("id")), Has.None.True);
     }
 
@@ -37,10 +37,68 @@ public sealed class DefinitionTextTests {
     }
 
     [Test]
+    public void The_rules_of_the_data_are_in_the_order_of_the_code() {
+        var data = DefinitionFile.Of(new EveryFormDefinition());
+
+        Assert.That(data.Rules.Select(rule => rule.Verb.Type), Is.EqualTo(new[] {
+            "use", "are", "use", "use", "use", "use", "use", "count", "count", "countTypes", "countTypes", "onlyIn", "onlyIn",
+        }));
+    }
+
+    [Test]
+    public void A_type_place_rule_is_an_onlyIn_verb_with_the_kept_type_as_its_entry() {
+        var data = DefinitionFile.Of(new EveryFormDefinition());
+
+        var rules = data.Rules.Where(rule => rule.Verb is OnlyInVerb).ToList();
+        var kept = rules.Select(rule => Name(data, rule.Selection.Entries.Single().Type));
+        var places = rules.Select(rule => ((OnlyInVerb)rule.Verb).Selection)
+            .Select(places => $"{string.Join(",", places.Entries.Select(e => Short(data, e.Type)))}|{Filters(data, places.Filters)}");
+
+        Assert.Multiple(() => {
+            Assert.That(kept, Is.EqualTo(new[] { "System.Text.StringBuilder", "System.ObsoleteAttribute" }));
+            Assert.That(places, Is.EqualTo(new[] { "Inner,Request|", "Module|under Module" }));
+        });
+    }
+
+    [Test]
+    public void A_type_place_rule_of_a_concept_keeps_the_scope_of_the_concept_in_its_places() {
+        var data = DefinitionFile.Of(new ScopedPlaceDefinition());
+
+        var places = ((OnlyInVerb)data.Rules.Single().Verb).Selection;
+
+        Assert.Multiple(() => {
+            Assert.That(places.Entries.Select(e => Short(data, e.Type)), Is.EqualTo(new[] { "Item" }));
+            Assert.That(Filters(data, places.Filters), Is.EqualTo("under Shelf"));
+        });
+    }
+
+    [Test]
+    public void An_onlyIn_place_with_a_bad_type_index_fails() {
+        var text = DefinitionFile.Of(new ScopedPlaceDefinition()).Write();
+        var bad = text.Replace("\"onlyIn\",\"selection\":{\"entries\":[{\"type\":", "\"onlyIn\",\"selection\":{\"entries\":[{\"type\":9");
+
+        Assert.That(() => DefinitionData.Read(bad), Throws.TypeOf<FormatException>().With.Message.Contains("type index"));
+    }
+
+    [Test]
+    public void A_joined_trait_is_one_node_with_all_its_items() {
+        var data = DefinitionFile.Of(new EveryFormDefinition());
+
+        var trait = (TraitTag)data.Rules.Select(rule => rule.Verb).OfType<AreVerb>().Single().Trait;
+
+        Assert.Multiple(() => {
+            Assert.That(trait.Type, Is.EqualTo(TraitTag.AllOf));
+            Assert.That(trait.Of.Cast<TraitTag>().Select(t => t.Type), Is.EqualTo(new[] { TraitTag.Not, TraitTag.AnyOf, "sealed" }));
+            Assert.That(trait.Of.Cast<TraitTag>().ElementAt(1).Of.Cast<TraitTag>().Select(t => t.Type), Is.EqualTo(new[] { "record", "struct", "enum" }));
+        });
+    }
+
+    [Test]
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 
-    [TestCase("\"version\":4", "\"version\":9")]
+    [TestCase("\"version\":5", "\"version\":9")]
+    [TestCase("\"version\":5", "\"version\":4")]
     [TestCase("\"parts\"", "\"pieces\"")]
     [TestCase("\"use\"", "\"never\"")]
     [TestCase("\"concept\"", "\"piece\"")]
@@ -57,15 +115,15 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void A_field_that_is_missing_fails() =>
-        Assert.That(() => DefinitionData.Read("{\"version\":4}"), Throws.TypeOf<FormatException>().With.Message.Contains("name"));
+        Assert.That(() => DefinitionData.Read("{\"version\":5}"), Throws.TypeOf<FormatException>().With.Message.Contains("name"));
 
     [TestCase("")]
     [TestCase("{")]
-    [TestCase("{\"version\":4,}")]
-    [TestCase("{\"version\":4} x")]
+    [TestCase("{\"version\":5,}")]
+    [TestCase("{\"version\":5} x")]
     [TestCase("{\"version\":\"1\"}")]
     [TestCase("{\"version\":{}}")]
-    [TestCase("{\"version\":4,\"name\":{\"a\":1}}")]
+    [TestCase("{\"version\":5,\"name\":{\"a\":1}}")]
     public void A_text_that_is_not_the_JSON_of_definition_data_fails(string text) =>
         Assert.That(() => DefinitionData.Read(text), Throws.TypeOf<FormatException>());
 
@@ -75,4 +133,11 @@ public sealed class DefinitionTextTests {
 
         Assert.That(DefinitionData.Read(data.Write()).NameType.FullName, Is.EqualTo(data.NameType.FullName));
     }
+
+    static string Name(DefinitionData data, int type) => data.Types[type].Name;
+
+    static string Short(DefinitionData data, int type) => Name(data, type).Split('.', '+').Last();
+
+    static string Filters(DefinitionData data, IReadOnlyList<IFilter> filters) =>
+        string.Join(",", filters.Select(f => $"{f.Type} {Short(data, f.Concept)}"));
 }

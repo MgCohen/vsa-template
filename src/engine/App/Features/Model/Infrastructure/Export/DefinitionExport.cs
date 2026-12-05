@@ -37,9 +37,7 @@ public sealed class DefinitionExport {
         var kernel = KernelOf(resolved.Definition.GetType());
         Collect(parts, kernel);
         var rows = parts.Select(Row).ToList();
-        var rules = compiled.Book.Rules.Select(Use)
-            .Concat(compiled.Book.Counts.Select(Count))
-            .Concat(compiled.Book.Traits.Select(Trait));
+        var rules = compiled.Book.Statements.Select(Statement);
         return new DefinitionData(
             DefinitionData.CurrentVersion,
             types[resolved.Definition.GetType()],
@@ -64,12 +62,13 @@ public sealed class DefinitionExport {
             all.UnionWith(new[] { part.TakenByType, part.NamePattern?.Group }.OfType<Type>());
         }
         var entries = book.Rules.SelectMany(r => r.From.Concat(r.Targets)).Concat(book.Counts.SelectMany(c => c.Subjects))
-            .Concat(book.Traits.SelectMany(t => t.Subjects));
+            .Concat(book.Traits.SelectMany(t => t.Subjects)).Concat(book.Places.SelectMany(p => p.Places));
         foreach (var entry in entries) {
             all.Add(entry.Target);
             all.UnionWith(entry.Filters.Select(f => f.Target));
         }
         all.UnionWith(book.Counts.Select(c => c.Counted));
+        all.UnionWith(book.Places.Select(p => p.Type));
         var order = all.OrderBy(t => t.FullName, StringComparer.Ordinal).ThenBy(Assembly, StringComparer.Ordinal).ToList();
         for (var i = 0; i < order.Count; i++) {
             types[order[i]] = i;
@@ -141,6 +140,19 @@ public sealed class DefinitionExport {
         Api.FilterKind.InSame => new InFilter(InFilter.In, types[filter.Target], []),
         _ => new InFilter(InFilter.In, types[filter.Target], [new Modifier(Modifier.Other)]),
     };
+
+    DataRule Statement(Api.IStatement statement) => statement switch {
+        Api.Rule rule => Use(rule),
+        Api.Count count => Count(count),
+        Api.TraitRule trait => Trait(trait),
+        Api.PlaceLimit place => OnlyIn(place),
+        _ => throw new NotSupportedException(
+            $"The rule statement {statement.GetType().FullName} has no form as data. Add a verb for it to DefinitionExport."),
+    };
+
+    DataRule OnlyIn(Api.PlaceLimit place) => new(
+        new Selection([new SelectionEntry(types[place.Type], [], [])], []),
+        new OnlyInVerb(OnlyInVerb.OnlyIn, Selection(place.Places)));
 
     DataRule Use(Api.Rule rule) => new(
         Selection(rule.From),

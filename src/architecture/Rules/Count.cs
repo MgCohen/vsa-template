@@ -1,6 +1,6 @@
 namespace Umpire.Architecture;
 
-public sealed class Count {
+public sealed class Count : IStatement {
     internal Count(IReadOnlyList<Entry> subjects, Type counted, Depth? depth, bool types = false) {
         Subjects = subjects;
         Counted = counted;

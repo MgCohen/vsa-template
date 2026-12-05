@@ -630,7 +630,7 @@ State/
 
 | Folder | Contains | Only writer |
 |---|---|---|
-| `Definitions/` | The definition data (version 4), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
+| `Definitions/` | The definition data (version 5), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
 | `Facts/` | The facts of a project (version 7), paths relative to the job root | The analyzer entry, at the end of a compile |
 | `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
 
@@ -653,7 +653,7 @@ umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the arch
 
 **Files.**
 
-- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 4 (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
+- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 5 (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
 - **Facts file name.** The name is `<Assembly>.facts.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.facts.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one facts file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a facts file (see "Analyzer" in `check-model.md`).
 - **Stamp file.** The name comes from the folder path relative to the job root (see the Changes operation above). For a path with only letters, digits, `_`, `-`, spaces and `/`, each `/` becomes `.`, for example `src.engine.stamp`. The job root has `root.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, or the folder name `root`) also gets `-` and the first 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp` for `../packs/Vsa`. A character that a file name cannot have becomes `_`. The file holds one JSON object: `path` (relative to the job root, `/` separators, `.` for the root) and `value` (the hex SHA-256 hash of the inputs). The compare uses both fields. `StampFiles.Write` writes it with `StateFile.Save`: a fixed property order, LF and no BOM.
 

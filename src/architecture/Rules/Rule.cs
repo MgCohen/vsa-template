@@ -1,6 +1,6 @@
 namespace Umpire.Architecture;
 
-public sealed class Rule : Chain<Rule> {
+public sealed class Rule : Chain<Rule>, IStatement {
     internal Permission Permission;
     internal List<Entry> From = [];
 

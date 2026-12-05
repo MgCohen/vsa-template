@@ -13,12 +13,15 @@ public static class TraitExport {
         Api.Traits.Enum => Plain(TraitKind.Enum),
         Api.Traits.Delegate => Plain(TraitKind.Delegate),
         Api.Traits.Immutable => Plain(TraitKind.Immutable),
-        Api.AnyOf any => new Trait(TraitKind.AnyOf, [Of(any.Left), Of(any.Right)]),
-        Api.AllOf all => new Trait(TraitKind.AllOf, [Of(all.Left), Of(all.Right)]),
+        Api.AnyOf any => Joined(TraitKind.AnyOf, any.Left, any.Right),
+        Api.AllOf all => Joined(TraitKind.AllOf, all.Left, all.Right),
         Api.Not not => new Trait(TraitKind.Not, [Of(not.Trait)]),
         _ => throw new NotSupportedException(
             $"The trait {trait.GetType().FullName} has no form as data. Add it to TraitKind, TraitExport and TraitFit."),
     };
 
     static Trait Plain(TraitKind kind) => new(kind, []);
+
+    static Trait Joined(TraitKind kind, Api.Trait left, Api.Trait right) =>
+        new(kind, [.. new[] { Of(left), Of(right) }.SelectMany(item => item.Kind == kind ? item.Of : new[] { item })]);
 }

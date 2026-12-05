@@ -1,6 +1,6 @@
 namespace Umpire.Architecture;
 
-public sealed class TraitRule {
+public sealed class TraitRule : IStatement {
     internal TraitRule(IReadOnlyList<Entry> subjects, Trait condition) {
         Subjects = subjects;
         Condition = condition;

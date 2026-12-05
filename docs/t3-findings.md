@@ -29,7 +29,6 @@ The items below still need a fix. The full text of each item is in its section.
 - F12: design the type place rules, then restore the export.
 - F15: decide one meaning for `Takes` and `TakenBy`.
 - F23: keep the match on the part, or give a selection a part path.
-- F24: use one statement list in the rule book, if the code order is necessary.
 - F25: decide if a definition from a package needs a mark.
 - F30: forbid instance state in `Configure`, or write the options of each part.
 - F31: decide if the file keeps the scope as a filter or as a field.
@@ -77,7 +76,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F9 | Old facts and surfaces | 1 | Tests removed |
 | F10 | Findings that old data hid | 1 | Fixed: rule restored |
 | F11 | Kinds of uses | 1 | All read as Type |
-| F12 | Type place rules | 2 | Export writes none, 12 tests ignored |
+| F12 | Type place rules | 2 | Export writes `onlyIn`, no check reads it, 12 tests ignored |
 | F13 | Text of a match finding | 2 | Text changed, 1 test changed |
 | F14 | Settings part of a module | 2 | Rule added, baseline changed |
 | F15 | Two kinds of TakenBy | 2 | Kept, not decided in PR 4 |
@@ -89,7 +88,7 @@ The items below still need a fix. The full text of each item is in its section.
 | F21 | Concepts with no facts | 3 | Fixed: facts next to the DLL, no bridge |
 | F22 | Compile check with no concept facts | 3 | Fixed by F21 |
 | F23 | Matches on the part rows | 3 | Design change |
-| F24 | Order of the rules | 3 | Uses, counts, traits |
+| F24 | Order of the rules | 3 | Fixed: one statement list |
 | F25 | Definition sources | 3 | Facts of the definition project, 1 test ignored |
 | F26 | Old definition files | 3 | Not read |
 | F27 | Resolved definition in tests | 3 | Tests write version 3, fixed in 4 |
@@ -238,16 +237,16 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F12: type place rules
 
-- **Break:** the export writes no place rule. `Definition.Places` is empty, and `ResolvedDefinition.Places` gets no statement. The engine check `ReferenceCheck.TypePlaces` (`UMP020304`) and the framework check `ContentCheck.Places` find nothing.
+- **Break:** the export writes each place rule as an `onlyIn` verb, but `DataResolve` reads none. `Definition.Places` is empty, and `ResolvedDefinition.Places` gets no statement. The engine check `ReferenceCheck.TypePlaces` (`UMP020304`) and the framework check `ContentCheck.Places` find nothing.
 - **Cause:** the type place rules item of the T3 design.
-- **Disabled:** `DefinitionExport` writes `[]` for `Places`. `ResolvedDefinition` gives `[]` to `ContentCheck.Places`. The API `rules.Type<T>().OnlyIn<S>()` stays, and the compiler still validates each place rule.
+- **Disabled:** `DataResolve` gives `[]` to `Places`. `ResolvedDefinition` gives `[]` to `ContentCheck.Places`. The API `rules.Type<T>().OnlyIn<S>()` stays, and the compiler still validates each place rule.
 - **Ignored tests:**
   - `ContentPlaceTests.A_derived_attribute_is_an_owned_attribute`.
   - `ContentTests`: `An_attribute_in_another_part_fails`, `A_type_with_two_places_can_be_in_each_of_them`, `Two_place_rules_of_one_type_join_their_places`, `A_use_of_a_type_in_another_part_fails`, `A_base_class_is_a_use`, `The_type_itself_is_not_a_use`, `A_place_rule_of_a_concept_keeps_the_places_under_the_concept`, `The_place_check_reads_a_nested_type`, `A_generic_attribute_matches_its_closed_form`. Three of them expect no finding. They pass with no rule, so they test nothing.
   - `BadAppTests`: `An_attribute_on_a_member_of_another_part_gives_UMP020304`, `A_use_of_an_external_type_in_a_lambda_outside_its_places_gives_UMP020304`.
 - **Changed test:** `DefinitionExportTests.Each_statement_of_the_data_has_the_text_of_the_definition` expects an empty `Places` list.
 - **Not ignored:** `ContentTests.A_place_rule_of_a_concept_refuses_a_place_outside_the_concept` (the compiler still refuses the rule). `ContentFactsTests` has a place rule, but no test of it fails.
-- **Fix needs:** the design of the type place rules item. Then restore the export (`DefinitionExport.Place`, in the history of this PR) and the input of `ContentCheck.Places`.
+- **Fix needs:** the `onlyIn` handler of the D1 build, and the input of `ContentCheck.Places`.
 
 ## F13: text of a match finding
 
@@ -358,11 +357,11 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F24: order of the rules
 
-- **Break:** the rule book keeps three lists (use rules, counts, traits). The file has the use rules, then the counts, then the traits, each list in the order of the code. The order of the code across the three lists is not in the file. The type place rules are not in the file (F12).
-- **Cause:** `RuleBook.Rules`, `Counts` and `Traits` are separate lists.
+- **Break:** the file did not keep the order of the code across the use rules, the counts and the traits.
+- **Cause:** the rule book kept one list for each kind of rule.
 - **Disabled:** none. The resolved definition has one `UseRule` for each statement. The export merged two use rules with the same text that were next to each other. The decisions do not change.
 - **Ignored tests:** none.
-- **Fix needs:** one statement list in the rule book, if the order of the code is necessary.
+- **Fix:** the rule book keeps one statement list (`RuleBook.Statements`). The file has one rule row for each statement, in the order of the code.
 
 ## F25: definition sources
 
