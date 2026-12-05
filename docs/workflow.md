@@ -67,7 +67,7 @@ Before the merge of a stack:
 
 ## State/ files
 
-- The State/ files of a PR come from `dotnet build Umpire.slnx` on the top PR, with no test run.
+- The State/ files of a PR come from `dotnet build Umpire.slnx` on the top PR. A test run before or after the build does not change them.
 - Never edit a State/ file by hand.
 - If a State/ file has a merge conflict, take either side. Then build again and commit the result.
 

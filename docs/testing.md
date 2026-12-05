@@ -60,6 +60,10 @@ NUnit runs the classes of one test project one after the other, unless a class s
 
 Hold the lock only for the time that the test uses the files.
 
+## KeptStamps
+
+A test that runs the engine in process on a block of the repository writes the `State/Stamps/` files of that block. `KeptStamps.Under(folder)` saves each `State/Stamps/` folder under `folder` and writes it back on `Dispose`. The root `[SetUpFixture]` of Engine.Tests (`KeptStampsFixture`) keeps all stamps of the repository for the whole run. If a new test project runs the engine on a block of the repository, give it the same fixture.
+
 ## Browser tests
 
 `tests/Browser.Tests/` drives a real Chromium with Playwright (`Microsoft.Playwright`) on `tests/Fixtures/Notes`. The test project builds Notes first, and the tests run its output folder as a real web server.
