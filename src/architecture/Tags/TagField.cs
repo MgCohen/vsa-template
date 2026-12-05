@@ -7,6 +7,8 @@ internal sealed record TagField(
     string Name, ParameterInfo Parameter, PropertyInfo? Property, Type Element, bool IsList) {
     public bool HasForm => TagText.HasForm(Element) && Property is not null;
 
+    public bool IsNullable => !Parameter.ParameterType.IsValueType && NullFlags(Parameter).Contains((byte)2);
+
     public static TagField Of(Type tag, ParameterInfo parameter) {
         var type = parameter.ParameterType;
         var element = ElementOf(type);
@@ -39,6 +41,29 @@ internal sealed record TagField(
             list.Add(value);
         }
         return list;
+    }
+
+    static IReadOnlyList<byte> NullFlags(ParameterInfo parameter) =>
+        Flags(parameter.CustomAttributes, "NullableAttribute")
+        ?? (ContextFlag(parameter.Member) is { } flag ? [flag] : []);
+
+    static byte? ContextFlag(MemberInfo? member) {
+        for (; member is not null; member = member.DeclaringType) {
+            if (Flags(member.CustomAttributes, "NullableContextAttribute") is { Length: > 0 } flags) {
+                return flags[0];
+            }
+        }
+        return null;
+    }
+
+    static byte[]? Flags(IEnumerable<CustomAttributeData> attributes, string name) {
+        var attribute = attributes.FirstOrDefault(a => a.AttributeType.Name == name);
+        var argument = attribute?.ConstructorArguments.FirstOrDefault();
+        return argument?.Value switch {
+            byte flag => [flag],
+            IEnumerable<CustomAttributeTypedArgument> flags => [.. flags.Select(f => (byte)f.Value!)],
+            _ => null,
+        };
     }
 
     static Type? ElementOf(Type type) {

@@ -109,23 +109,24 @@ TagRead<TypeTag> read = types.Read<TypeTag>(texts);      // read.Tags and read.E
 |---|---|
 | A flag | The type name: `sealed` |
 | A value type of a key | `key:value`: `feature:billing` |
-| A value instance of a key | The key and the name of the static property: `gate:open` |
+| A value instance of a key | The key and the name of the static property or field: `gate:open` |
 | A tag with data | The name, then each field name and its values: `mutable:members:'Names':'Ids'` |
 
 | Rule | Value |
 |---|---|
 | Name form | Kebab-case of the type name: `WithChildren` gives `with-children` |
 | Text value | In single quotes. `\'` is a quote and `\\` is a backslash in the text. A quoted value can hold `:` |
-| Value types of a field | `string`, `bool`, `int`, and an array, a `List<T>` or a list interface of one of them. A null value has no file form |
+| Value types of a field | `string`, `bool`, `int`, and an array, a `List<T>` or a list interface of one of them. A field type that can be null (`string?`) has no file form |
+| Data of a tag | All data is in the widest public constructor. A property with a setter or an `init`, an auto-property or a public field out of that constructor has no file form |
 | Level | A tag is under one key maximum. A tag base is abstract |
 
-`Read<T>` gives all errors and keeps the good tags. `Parse` throws a `FormatException` for an error.
+`Read<T>` gives all errors and keeps the good tags. `Parse` throws a `FormatException` for an error. `Name` and `Write` throw an `ArgumentException` for a tag type out of the scan, and a `FormatException` for a null field value (only code with no nullable context can make one).
 
 | Read error | Cause |
 |---|---|
 | `Unknown` | No tag type has the name |
 | `WrongFamily` | The tag is not a `T` |
-| `BadData` | A field is missing or is two times in the tag, a value has the wrong form, or a quote is not closed |
+| `BadData` | A field is missing or is two times in the tag, a value has the wrong form, a quote is not closed, or the constructor of the tag throws |
 
 The scan refuses the assemblies, with an `InvalidOperationException` that gives all problems, for these causes:
 
@@ -134,7 +135,10 @@ The scan refuses the assemblies, with an `InvalidOperationException` that gives 
 - A tag type is under two keys.
 - A tag type has a concrete tag as its base.
 - Two names have one type, for example two static instances of one private type.
-- A field has a value type with no file form.
+- A field has a value type with no file form, or its type can be null.
+- A tag type has data out of its widest public constructor.
+- A type that is not a key has static tag values, or a static value of a key is null or not of the key.
+- A concrete tag type is not public and is not a value of a key, so it has no name.
 
 ## Unity
 
