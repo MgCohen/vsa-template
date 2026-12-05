@@ -48,7 +48,7 @@ sealed class CountHandler : IRuleHandler<ICountVerb> {
             new CountedTypes(!self, self ? subjects : [], null, null, of.FullName == "System.Object" ? null : of), oneKind, min, max);
     }
 
-    static IEnumerable<CountRule> Required(Selector selector, IReadOnlyList<Part> parts) {
+    internal static IEnumerable<CountRule> Required(Selector selector, IReadOnlyList<Part> parts) {
         foreach (var part in parts) {
             var row = selector.RowOf(part);
             if (row.Type == DataPart.External) {

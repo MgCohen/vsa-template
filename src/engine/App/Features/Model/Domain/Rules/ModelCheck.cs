@@ -4,13 +4,12 @@ using BlockFolders = Umpire.Architecture.BlockFolders;
 
 public static class ModelCheck {
     public static void Run(Architecture app, BlockFolders folders, Report report) {
-        report.Describe("definition", app.Definition.Name);
+        report.Describe("definition", app.Inputs.Definition.NameType.FullName);
         report.Describe("projects", string.Join(", ", app.Facts.Select(s => s.ProjectFacts.Project)));
         report.Describe("types", app.Types.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
         DataCheck.Run(app, report);
         LocationCheck.Run(app, app.Types, report);
         ContentCheck.Run(app, app.Types, report);
-        ReferenceCheck.Run(app, app.Types, report);
         RuleDispatcher.Run(app, app.Types, report);
         BlockPlaceCheck.Run(app, folders, report);
         if (!report.IsComplete) {

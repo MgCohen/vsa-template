@@ -18,9 +18,9 @@ public sealed class DefinitionExportTests {
     public void Each_decision_of_the_data_is_the_decision_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var data = Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write());
-        var resolution = Data.DataResolve.Of(data, TypeChains.Of(resolved));
-        var parts = Data.Part.All(resolution.Definition);
-        var selector = new Data.Selector(data, parts, resolution.Bases, new Data.Map([], _ => null));
+        var tree = Data.PartTree.Of(data, TypeChains.Of(resolved));
+        var parts = tree.Parts;
+        var selector = new Data.Selector(data, parts, tree.Bases, new Data.Map([], _ => null));
         var uses = selector.Rules().Where(rule => rule.Verb is Data.UseVerb).Select(rule => rule.As<Data.UseVerb>()).ToList();
         var decisions = new Data.Decisions(selector, parts, uses);
         var positions = resolved.Parts.Select((part, i) => KeyValuePair.Create(part, i)).ToDictionary();
@@ -44,7 +44,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(Definitions))]
     public void The_parts_of_the_data_are_the_parts_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
-        var parts = Data.Part.All(Resolve(resolved));
+        var parts = Tree(resolved).Parts;
 
         Assert.That(parts.Select(p => $"{p.Name}|{p.Path}|{p.External}|{string.Join(",", p.Types.Select(t => t.FullName))}"),
             Is.EqualTo(resolved.Parts.Select(p => $"{p.Name}|{p.Path}|{p.Assembly}|{string.Join(",", p.Types.Select(t => t.FullName))}")));
@@ -69,7 +69,7 @@ public sealed class DefinitionExportTests {
     [TestCaseSource(nameof(Definitions))]
     public void The_options_of_each_part_of_the_data_are_the_options_of_the_compiler(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
-        var parts = Data.Part.All(Resolve(resolved));
+        var parts = Tree(resolved).Parts;
         var compiled = resolved.Compiled;
 
         Assert.That(parts.Select(p => $"{p.Path}: {p.Options}"),
@@ -125,6 +125,9 @@ public sealed class DefinitionExportTests {
             Assert.That(config.InnerBlocks, Is.EqualTo(new[] { "Inner" }));
         });
     }
+
+    static Data.PartTree Tree(ResolvedDefinition resolved) =>
+        Data.PartTree.Of(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved));
 
     static Data.Definition Resolve(ResolvedDefinition resolved) =>
         Data.DataResolve.Of(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved)).Definition;

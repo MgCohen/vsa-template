@@ -1,10 +1,10 @@
 namespace Umpire.CheckModel;
 
 public sealed class Part {
-    readonly PartDefinition definition;
+    readonly PartShape definition;
     readonly List<Part> children = [];
 
-    Part(PartDefinition definition, Part? parent, int position) {
+    Part(PartShape definition, Part? parent, int position) {
         this.definition = definition;
         Parent = parent;
         Position = position;
@@ -38,26 +38,16 @@ public sealed class Part {
     public IReadOnlyList<Part> InThisFolder =>
         [.. children.Where(c => c.IsInParentFolder).SelectMany(c => new[] { c }.Concat(c.InThisFolder))];
 
-    public static IReadOnlyList<Part> All(Definition definition) {
-        var all = new List<Part>();
-        foreach (var part in definition.Parts) {
-            Add(part, null, all);
-        }
-        return all;
-    }
-
     public bool Holds(Part other) => other.Ancestry.Contains(this);
 
-    static void Add(PartDefinition definition, Part? parent, List<Part> all) {
-        var part = new Part(definition, parent, all.Count);
+    internal static Part Add(PartShape shape, Part? parent, List<Part> all) {
+        var part = new Part(shape, parent, all.Count);
         all.Add(part);
         parent?.children.Add(part);
-        foreach (var child in definition.Children) {
-            Add(child, part, all);
-        }
+        return part;
     }
 
-    static string PathOf(PartDefinition definition, Part? parent) {
+    static string PathOf(PartShape definition, Part? parent) {
         var own = definition.IsGroup
             ? $"{definition.Folder}/{{{definition.Concept.Display.ToLowerInvariant()}}}"
             : definition.Folder;

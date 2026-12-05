@@ -94,8 +94,8 @@ public static class StateModel {
         var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.ProjectFacts.Project));
         var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
         var chains = new MergedChains(merged.Types, assembly => LibraryNextTo(input.Bin, block, assembly), state.Bridge);
-        var resolution = DataResolve.Of(architecture.Data, chains);
-        problems.AddRange(resolution.NoFacts.Select(concept => new FactsProblem(
+        var tree = PartTree.Of(architecture.Data, chains);
+        problems.AddRange(tree.NoFacts.Select(concept => new FactsProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
         var inputs = new Inputs(
             new Sources(DefinitionSources(state, block, architecture)), config, architecture.Data, facts);
@@ -104,7 +104,7 @@ public static class StateModel {
                 .Select(l => l.ProjectFacts.Project)],
             IgnoresUnknown = input.IgnoresUnknown,
         };
-        return new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
+        return new Architecture(inputs, merged, tree, block, set, input.Current, DiskState.Instance);
     }
 
     public static CheckConfig Config(StateInput input, string block, StateFiles state) {

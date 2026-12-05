@@ -16,6 +16,8 @@ static class Samples {
 
     public static Definition Layers => DataResolve.Of(LayersData, new SelfChains()).Definition;
 
+    public static IReadOnlyList<Part> Parts(Definition definition) => PartTree.Of(SampleData.Of(definition), new SelfChains()).Parts;
+
     public static TypeName Concept(string name) => new($"Sample.Definition.{name}", "Sample.Definition");
 
     public static TypeName Name(string name) => new($"Sample.{name}", "Sample");

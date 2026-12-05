@@ -79,7 +79,7 @@ public sealed class ArchitectureShapeTests {
 
     [Test]
     public void Two_parts_in_one_folder_are_two_instances() {
-        var parts = Part.All(Samples.Layers with { Parts = [Samples.Part(Samples.Ui, "Ui", Samples.Part(Samples.Data, null!))] });
+        var parts = Samples.Parts(Samples.Layers with { Parts = [Samples.Part(Samples.Ui, "Ui", Samples.Part(Samples.Data, null!))] });
         var bindings = new[] { new TypeBinding(parts[0], Samples.Name("Screen"), []), new TypeBinding(parts[1], Samples.Name("Record"), []) };
 
         var map = new Map(bindings, name => new Placement(bindings.Single(b => b.Type == name).Part, new Dictionary<string, string>(), "Sample"));
@@ -204,7 +204,7 @@ public sealed class ArchitectureShapeTests {
 
         Assert.Multiple(() => {
             Assert.That(app.Inputs.Definition.Rules.Where(r => r.Verb is CountVerb or CountTypesVerb), Is.Empty);
-            Assert.That(app.Definition.Counts.Select(c => c.Counted.Type), Is.EqualTo(new[] { Samples.Name("IScreen") }));
+            Assert.That(CountHandler.Required(app.Selector, app.Parts).Select(c => c.Counted.Type), Is.EqualTo(new[] { Samples.Name("IScreen") }));
         });
     }
 
