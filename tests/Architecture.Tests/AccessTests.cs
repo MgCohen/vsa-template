@@ -51,30 +51,30 @@ public sealed class AccessDefinition<TTarget>(Access options, Access? method) : 
 }
 
 public sealed class AccessTests {
-    [TestCase(Access.Internal, Access.Public, ExpectedResult = true)]
-    [TestCase(Access.Internal, Access.Internal, ExpectedResult = true)]
-    [TestCase(Access.Public, Access.Public, ExpectedResult = true)]
-    [TestCase(Access.Public, Access.Internal, ExpectedResult = false)]
-    public bool An_access_is_within_a_limit_that_is_the_same_or_wider(Access access, Access limit) {
-        return access.IsWithin(limit);
+    [TestCase("Internal", "Public", ExpectedResult = true)]
+    [TestCase("Internal", "Internal", ExpectedResult = true)]
+    [TestCase("Public", "Public", ExpectedResult = true)]
+    [TestCase("Public", "Internal", ExpectedResult = false)]
+    public bool An_access_is_within_a_limit_that_is_the_same_or_wider(string access, string limit) {
+        return TagName.Of<Access>(access).IsWithin(TagName.Of<Access>(limit));
     }
 
-    [TestCase(Access.Public, Access.Internal, ExpectedResult = Access.Internal)]
-    [TestCase(Access.Internal, Access.Public, ExpectedResult = Access.Internal)]
-    [TestCase(Access.Public, Access.Public, ExpectedResult = Access.Public)]
-    public Access The_narrowest_access_is_the_smaller_value(Access first, Access second) {
-        return first.Narrowest(second);
+    [TestCase("Public", "Internal", ExpectedResult = "Internal")]
+    [TestCase("Internal", "Public", ExpectedResult = "Internal")]
+    [TestCase("Public", "Public", ExpectedResult = "Public")]
+    public string The_narrowest_access_is_the_smaller_value(string first, string second) {
+        return TagName.Of<Access>(first).Narrowest(TagName.Of<Access>(second)).ToString();
     }
 
-    [TestCase("PublicMember", ExpectedResult = Access.Public)]
-    [TestCase("ProtectedInternalMember", ExpectedResult = Access.Public)]
-    [TestCase("ProtectedMember", ExpectedResult = Access.Public)]
-    [TestCase("InternalMember", ExpectedResult = Access.Internal)]
-    [TestCase("PrivateProtectedMember", ExpectedResult = Access.Internal)]
-    [TestCase("PrivateMember", ExpectedResult = Access.Internal)]
-    public Access A_member_visibility_maps_to_internal_or_public(string member) {
+    [TestCase("PublicMember", ExpectedResult = "Public")]
+    [TestCase("ProtectedInternalMember", ExpectedResult = "Public")]
+    [TestCase("ProtectedMember", ExpectedResult = "Public")]
+    [TestCase("InternalMember", ExpectedResult = "Internal")]
+    [TestCase("PrivateProtectedMember", ExpectedResult = "Internal")]
+    [TestCase("PrivateMember", ExpectedResult = "Internal")]
+    public string A_member_visibility_maps_to_internal_or_public(string member) {
         var access = Umpire.CheckModel.Exposure.AccessOf(VisibilityShapes.Type().Content.Members.First(m => m.Name == member).Access);
-        return Enum.Parse<Access>(access.ToString());
+        return access.ToString();
     }
 
     [Test]

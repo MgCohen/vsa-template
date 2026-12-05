@@ -67,15 +67,15 @@
         "/_/architecture/Options/Access.cs"
       ],
       "tags":[
-        "enum",
+        "struct",
         "public",
-        "sealed"
+        "sealed",
+        "readonly"
       ],
       "relations":[
-        {"type":"base","target":2},
-        {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":6}
+        {"type":"base","target":9},
+        {"type":"implements","target":5,"args":[10]},
+        {"type":"use","target":10}
       ]
     },
     {
@@ -318,15 +318,15 @@
         "/_/architecture/Options/Boundary.cs"
       ],
       "tags":[
-        "enum",
+        "struct",
         "public",
-        "sealed"
+        "sealed",
+        "readonly"
       ],
       "relations":[
-        {"type":"base","target":2},
-        {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":6}
+        {"type":"base","target":9},
+        {"type":"implements","target":5,"args":[23]},
+        {"type":"use","target":23}
       ]
     },
     {
@@ -549,15 +549,15 @@
         "/_/architecture/Options/Depth.cs"
       ],
       "tags":[
-        "enum",
+        "struct",
         "public",
-        "sealed"
+        "sealed",
+        "readonly"
       ],
       "relations":[
-        {"type":"base","target":2},
-        {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":6}
+        {"type":"base","target":9},
+        {"type":"implements","target":5,"args":[36]},
+        {"type":"use","target":36}
       ]
     },
     {
@@ -1586,6 +1586,25 @@
     },
     {
       "local":true,
+      "name":"Umpire.Architecture.UseTags",
+      "assembly":"Umpire.Definition",
+      "paths":[
+        "/_/architecture/Options/UseTags.cs"
+      ],
+      "tags":[
+        "struct",
+        "public",
+        "sealed",
+        "readonly"
+      ],
+      "relations":[
+        {"type":"base","target":9},
+        {"type":"implements","target":5,"args":[94]},
+        {"type":"use","target":94}
+      ]
+    },
+    {
+      "local":true,
       "name":"Umpire.Kernels.ApiDefinition",
       "assembly":"Umpire.Definition",
       "paths":[
@@ -1632,33 +1651,13 @@
       "relations":[
         {"type":"base","target":26},
         {"type":"implements","target":5,"args":[26]},
-        {"type":"implements","target":5,"args":[96]},
-        {"type":"use","target":96}
-      ]
-    },
-    {
-      "local":true,
-      "name":"Umpire.Kernels.ApiParts+Options",
-      "assembly":"Umpire.Definition",
-      "paths":[
-        "/_/framework/Kernel/Definition/ApiParts.cs"
-      ],
-      "tags":[
-        "class",
-        "public",
-        "sealed",
-        "record"
-      ],
-      "relations":[
-        {"type":"base","target":26},
-        {"type":"implements","target":5,"args":[26]},
         {"type":"implements","target":5,"args":[97]},
         {"type":"use","target":97}
       ]
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.ApiParts+Parts",
+      "name":"Umpire.Kernels.ApiParts+Options",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/ApiParts.cs"
@@ -1678,7 +1677,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.ApiParts+Rules",
+      "name":"Umpire.Kernels.ApiParts+Parts",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/ApiParts.cs"
@@ -1698,6 +1697,26 @@
     },
     {
       "local":true,
+      "name":"Umpire.Kernels.ApiParts+Rules",
+      "assembly":"Umpire.Definition",
+      "paths":[
+        "/_/framework/Kernel/Definition/ApiParts.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed",
+        "record"
+      ],
+      "relations":[
+        {"type":"base","target":26},
+        {"type":"implements","target":5,"args":[100]},
+        {"type":"implements","target":5,"args":[26]},
+        {"type":"use","target":100}
+      ]
+    },
+    {
+      "local":true,
       "name":"Umpire.Kernels.Blocks.Core",
       "assembly":"Umpire.Definition",
       "paths":[
@@ -1711,13 +1730,13 @@
       ],
       "relations":[
         {"type":"base","target":22},
-        {"type":"implements","target":5,"args":[100]},
+        {"type":"implements","target":5,"args":[101]},
         {"type":"implements","target":5,"args":[19]},
         {"type":"implements","target":5,"args":[22]},
         {"type":"implements","target":5,"args":[26]},
         {"type":"use","target":19},
         {"type":"use","target":26},
-        {"type":"use","target":100}
+        {"type":"use","target":101}
       ]
     },
     {
@@ -1734,13 +1753,13 @@
       ],
       "relations":[
         {"type":"base","target":20},
-        {"type":"implements","target":5,"args":[101]},
+        {"type":"implements","target":5,"args":[102]},
         {"type":"implements","target":5,"args":[19]},
         {"type":"implements","target":5,"args":[20]},
         {"type":"implements","target":5,"args":[26]},
         {"type":"use","target":19},
         {"type":"use","target":26},
-        {"type":"use","target":101}
+        {"type":"use","target":102}
       ]
     },
     {
@@ -1757,9 +1776,9 @@
       ],
       "relations":[
         {"type":"base","target":26},
-        {"type":"implements","target":5,"args":[102]},
+        {"type":"implements","target":5,"args":[103]},
         {"type":"implements","target":5,"args":[26]},
-        {"type":"use","target":102}
+        {"type":"use","target":103}
       ]
     },
     {
@@ -1776,11 +1795,11 @@
       ],
       "relations":[
         {"type":"base","target":19},
-        {"type":"implements","target":5,"args":[103]},
+        {"type":"implements","target":5,"args":[104]},
         {"type":"implements","target":5,"args":[19]},
         {"type":"implements","target":5,"args":[26]},
         {"type":"use","target":26},
-        {"type":"use","target":103}
+        {"type":"use","target":104}
       ]
     },
     {
@@ -1862,26 +1881,6 @@
       ],
       "relations":[
         {"type":"base","target":26},
-        {"type":"implements","target":5,"args":[108]},
-        {"type":"implements","target":5,"args":[26]},
-        {"type":"use","target":108}
-      ]
-    },
-    {
-      "local":true,
-      "name":"Umpire.Kernels.KernelParts+App",
-      "assembly":"Umpire.Definition",
-      "paths":[
-        "/_/framework/Kernel/Definition/KernelParts.cs"
-      ],
-      "tags":[
-        "class",
-        "public",
-        "sealed",
-        "record"
-      ],
-      "relations":[
-        {"type":"base","target":26},
         {"type":"implements","target":5,"args":[109]},
         {"type":"implements","target":5,"args":[26]},
         {"type":"use","target":109}
@@ -1889,7 +1888,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Kernels",
+      "name":"Umpire.Kernels.KernelParts+App",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -1909,7 +1908,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Markers",
+      "name":"Umpire.Kernels.KernelParts+Kernels",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -1929,7 +1928,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Messages",
+      "name":"Umpire.Kernels.KernelParts+Markers",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -1949,7 +1948,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Modules",
+      "name":"Umpire.Kernels.KernelParts+Messages",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -1969,7 +1968,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Operations",
+      "name":"Umpire.Kernels.KernelParts+Modules",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -1989,7 +1988,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Paths",
+      "name":"Umpire.Kernels.KernelParts+Operations",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -2009,7 +2008,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Scan",
+      "name":"Umpire.Kernels.KernelParts+Paths",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -2029,7 +2028,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Services",
+      "name":"Umpire.Kernels.KernelParts+Scan",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -2049,7 +2048,7 @@
     },
     {
       "local":true,
-      "name":"Umpire.Kernels.KernelParts+Utility",
+      "name":"Umpire.Kernels.KernelParts+Services",
       "assembly":"Umpire.Definition",
       "paths":[
         "/_/framework/Kernel/Definition/KernelParts.cs"
@@ -2069,6 +2068,26 @@
     },
     {
       "local":true,
+      "name":"Umpire.Kernels.KernelParts+Utility",
+      "assembly":"Umpire.Definition",
+      "paths":[
+        "/_/framework/Kernel/Definition/KernelParts.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed",
+        "record"
+      ],
+      "relations":[
+        {"type":"base","target":26},
+        {"type":"implements","target":5,"args":[119]},
+        {"type":"implements","target":5,"args":[26]},
+        {"type":"use","target":119}
+      ]
+    },
+    {
+      "local":true,
       "name":"Umpire.Kernels.MessagesComponent",
       "assembly":"Umpire.Definition",
       "paths":[
@@ -2082,13 +2101,13 @@
       ],
       "relations":[
         {"type":"base","target":20},
-        {"type":"implements","target":5,"args":[119]},
+        {"type":"implements","target":5,"args":[120]},
         {"type":"implements","target":5,"args":[19]},
         {"type":"implements","target":5,"args":[20]},
         {"type":"implements","target":5,"args":[26]},
         {"type":"use","target":19},
         {"type":"use","target":26},
-        {"type":"use","target":119}
+        {"type":"use","target":120}
       ]
     },
     {
@@ -2138,9 +2157,9 @@
       ],
       "relations":[
         {"type":"base","target":26},
-        {"type":"implements","target":5,"args":[122]},
+        {"type":"implements","target":5,"args":[123]},
         {"type":"implements","target":5,"args":[26]},
-        {"type":"use","target":122}
+        {"type":"use","target":123}
       ]
     },
     {
@@ -2190,13 +2209,13 @@
       ],
       "relations":[
         {"type":"base","target":22},
-        {"type":"implements","target":5,"args":[125]},
+        {"type":"implements","target":5,"args":[126]},
         {"type":"implements","target":5,"args":[19]},
         {"type":"implements","target":5,"args":[22]},
         {"type":"implements","target":5,"args":[26]},
         {"type":"use","target":19},
         {"type":"use","target":26},
-        {"type":"use","target":125}
+        {"type":"use","target":126}
       ]
     },
     {
@@ -2214,9 +2233,9 @@
       ],
       "relations":[
         {"type":"base","target":26},
-        {"type":"implements","target":5,"args":[126]},
+        {"type":"implements","target":5,"args":[127]},
         {"type":"implements","target":5,"args":[26]},
-        {"type":"use","target":126}
+        {"type":"use","target":127}
       ]
     }
   ]

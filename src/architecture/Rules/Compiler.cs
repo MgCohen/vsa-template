@@ -55,11 +55,7 @@ internal sealed class Compiler {
     public IReadOnlyList<TraitStatement> Traits { get; }
     public IReadOnlyList<PlaceStatement> Places { get; }
 
-    static IEnumerable<Part> Expand(Part part, Depth depth) => depth switch {
-        Depth.Self => [part],
-        Depth.WithChildren => part.Walk(),
-        _ => throw new InvalidOperationException($"Depth {depth} has no expansion. Add it to Expand."),
-    };
+    static IEnumerable<Part> Expand(Part part, Depth depth) => depth == Depth.Self ? [part] : part.Walk();
 
     static bool PassesFilters(Part part, Entry entry) => entry.Filters.All(f => part.Under(f.Target));
 
