@@ -1598,7 +1598,9 @@
         "readonly"
       ],
       "relations":[
-        {"type":"base","target":9}
+        {"type":"base","target":9},
+        {"type":"implements","target":5,"args":[94]},
+        {"type":"use","target":94}
       ]
     },
     {

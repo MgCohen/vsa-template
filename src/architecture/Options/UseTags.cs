@@ -1,6 +1,6 @@
 namespace Umpire.Architecture;
 
-public readonly struct UseTags {
+public readonly struct UseTags : IEquatable<UseTags> {
     readonly IReadOnlyList<object>? items;
 
     UseTags(IReadOnlyList<object> items) {
@@ -18,11 +18,21 @@ public readonly struct UseTags {
 
     public static UseTags operator &(UseTags left, UseTags right) => new([.. left.Items, .. right.Items]);
 
+    public static bool operator ==(UseTags left, UseTags right) => left.Equals(right);
+
+    public static bool operator !=(UseTags left, UseTags right) => !left.Equals(right);
+
     public static implicit operator UseTags(Access? access) => Of(access);
 
     public static implicit operator UseTags(Depth? depth) => Of(depth);
 
     public static implicit operator UseTags(Boundary? boundary) => Of(boundary);
+
+    public bool Equals(UseTags other) => Items.SequenceEqual(other.Items);
+
+    public override bool Equals(object? obj) => obj is UseTags other && Equals(other);
+
+    public override int GetHashCode() => Items.Aggregate(17, (hash, item) => (hash * 31) + item.GetHashCode());
 
     public override string ToString() =>
         string.Join(", ", Accesses.Cast<object>().Concat(Depths.Cast<object>()).Concat(Boundaries.Cast<object>()));
