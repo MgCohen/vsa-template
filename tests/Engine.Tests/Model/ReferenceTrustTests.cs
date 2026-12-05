@@ -122,8 +122,7 @@ public sealed class ReferenceTrustTests {
 
     static Definition Definition => Samples.Layers with {
         Parts = [Samples.Layers.Parts[0], Samples.Layers.Parts[1] with { Types = [Samples.Name("IStore")] }],
-        Uses = [new UseRule(false, [Samples.Entry(Samples.Data)], Permission.Allow, [Samples.Entry(Samples.Ui)],
-            [new UsePair(1, 0, Access.Public, [], [])])],
+        Uses = [new UseRule(false, [Samples.Entry(Samples.Data)], Permission.Allow, [Samples.Entry(Samples.Ui)])],
     };
 
     static SampleBuild Built() {

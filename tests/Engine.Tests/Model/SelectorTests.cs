@@ -71,25 +71,6 @@ public sealed class SelectorTests {
         Assert.That(missing, Is.Empty);
     }
 
-    [TestCaseSource(typeof(DefinitionExportTests), nameof(DefinitionExportTests.Definitions))]
-    public void The_text_and_parts_of_each_rule_and_match_are_those_of_the_resolved_rule(Definition definition) {
-        var resolved = new ResolvedDefinition(definition);
-        var data = DefinitionData.Read(DefinitionExport.Of(resolved).Write());
-        var old = Data.DataResolve.Of(data, TypeChains.Of(resolved)).Definition;
-        var selector = Load(resolved, TypeChains.Of(resolved)).Selector;
-        var rules = selector.Rules();
-        var matches = selector.Matches();
-
-        Assert.Multiple(() => {
-            Assert.That(Texts<UseVerb>(rules), Is.EqualTo(old.Uses.Where(u => !u.IsSameConcept).Select(u => u.ToString())));
-            Assert.That(Texts<ICountVerb>(rules), Is.EqualTo(old.Counts.Where(c => !c.IsRequired).Select(c => c.ToString())));
-            Assert.That(Texts<AreVerb>(rules), Is.EqualTo(old.Traits.Select(t => t.ToString())));
-            Assert.That(matches.Select(m => m.Text), Is.EqualTo(old.Matches.Select(m => m.ToString())));
-            Assert.That(matches.Select(m => Positions(m.Subjects)), Is.EqualTo(old.Matches.Select(m => string.Join(",", m.Parts))));
-            Assert.That(matches.Select(m => Positions(m.Targets!)), Is.EqualTo(old.Matches.Select(m => string.Join(",", m.TakenParts))));
-        });
-    }
-
     [Test]
     public void A_base_concept_selects_the_parts_of_each_kind() {
         var resolved = new ResolvedDefinition(new Umpire.Vsa.Definition.VsaDefinition());
@@ -185,8 +166,7 @@ public sealed class SelectorTests {
         };
         var map = new Map(bindings, _ => null);
         var data = DefinitionExport.Of(resolved);
-        var resolution = Data.DataResolve.Of(data, TypeChains.Of(resolved));
-        var selector = new Selector(data, parts, resolution.Bases, map);
+        var selector = new Selector(data, parts, Data.PartTree.Of(data, TypeChains.Of(resolved)).Bases, map);
 
         var subjects = selector.Of(new Selection([new SelectionEntry(Index(selector, typeof(OutsideDefinition.Item)), [], [])], []), SelectMode.Match);
 
@@ -201,10 +181,6 @@ public sealed class SelectorTests {
         var tree = Data.PartTree.Of(data, chains);
         return (new Selector(data, tree.Parts, tree.Bases, new Map([], _ => null)), tree.Parts);
     }
-
-    static string Positions(Subjects subjects) => string.Join(",", subjects.Parts.Select(p => p.Position));
-
-    static IEnumerable<string> Texts<TVerb>(IReadOnlyList<LoadedRule> rules) => rules.Where(r => r.Verb is TVerb).Select(r => r.Text);
 
     static Dictionary<Umpire.Architecture.Part, int> Positions(ResolvedDefinition resolved) =>
         resolved.Parts.Select((part, i) => KeyValuePair.Create(part, i)).ToDictionary();

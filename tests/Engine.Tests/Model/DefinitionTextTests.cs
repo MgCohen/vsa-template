@@ -138,7 +138,7 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void A_rule_gives_its_text() =>
-        Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
+        Assert.That(new RuleText(Samples.LayersData).Of(Samples.LayersData.Rules[0]), Is.EqualTo("Ui uses Data"));
 
     [TestCase("\"version\":5", "\"version\":9")]
     [TestCase("\"version\":5", "\"version\":4")]
