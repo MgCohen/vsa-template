@@ -46,6 +46,6 @@ public static class DataCheck {
 
     static void Add(Report report, string code, string text, string? file) {
         report.Doubt();
-        report.Add(new Finding(code, Severity.Warning, text, file));
+        report.Add(new Finding(code, Severity.Warning, text, file) { Kind = FindingKind.Data });
     }
 }

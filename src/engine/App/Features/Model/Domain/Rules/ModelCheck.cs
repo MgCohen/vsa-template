@@ -14,7 +14,7 @@ public static class ModelCheck {
         BlockPlaceCheck.Run(app, folders, report);
         if (!report.IsComplete) {
             report.Add(new Finding(DataCodes.NotComplete, Severity.Warning,
-                "The check is not complete: some data is old or missing, so a finding can be wrong or missing. Build all projects, and run the check again."));
+                "The check is not complete: some data is old or missing, so a finding can be wrong or missing. Build all projects, and run the check again.") { Kind = FindingKind.Run });
         }
     }
 }
