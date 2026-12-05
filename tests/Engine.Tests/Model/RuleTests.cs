@@ -85,7 +85,7 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
-        ContentCheck.Run(app, app.Types, report);
+        RuleDispatcher.Run(app, app.Types, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
     }
@@ -104,7 +104,7 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
 
-        ContentCheck.Run(app, app.Types, report);
+        RuleDispatcher.Run(app, app.Types, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));
     }

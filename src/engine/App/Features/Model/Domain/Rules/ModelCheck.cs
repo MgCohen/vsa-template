@@ -11,6 +11,7 @@ public static class ModelCheck {
         LocationCheck.Run(app, app.Types, report);
         ContentCheck.Run(app, app.Types, report);
         ReferenceCheck.Run(app, app.Types, report);
+        RuleDispatcher.Run(app, app.Types, report);
         BlockPlaceCheck.Run(app, folders, report);
         if (!report.IsComplete) {
             report.Add(new Finding(DataCodes.NotComplete, Severity.Warning,
