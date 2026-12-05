@@ -3,12 +3,12 @@ namespace CheckModel.Tests;
 using Umpire.CheckModel;
 
 sealed class SampleData {
-    readonly Definition definition;
+    readonly SampleDefinition definition;
     readonly List<PartDefinition> parts = [];
     readonly List<string> ids = [];
     readonly Dictionary<TypeName, int> types = [];
 
-    SampleData(Definition definition) {
+    SampleData(SampleDefinition definition) {
         this.definition = definition;
         foreach (var part in definition.Parts) {
             Walk(part, "");
@@ -27,7 +27,7 @@ sealed class SampleData {
 
     public static TypeName Object { get; } = new("System.Object", "System.Private.CoreLib");
 
-    public static DefinitionData Of(Definition definition) => new SampleData(definition).Make();
+    public static DefinitionData Of(SampleDefinition definition) => new SampleData(definition).Make();
 
     public static IEnumerable<TypeName> Concepts(DefinitionData data) =>
         data.Parts.Select(p => data.Types[p.Concept].TypeName).Distinct();

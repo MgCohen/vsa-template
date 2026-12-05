@@ -8,7 +8,7 @@ public sealed class FreshDataTests {
     const string Screen = "namespace Sample;\npublic class Screen;\n";
     const string Store = "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n";
 
-    static Definition Counted => Samples.Layers with {
+    static SampleDefinition Counted => Samples.Layers with {
         Counts = [new CountRule(
             [Samples.Entry(Samples.Data)], [1], false, true, false, new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
     };

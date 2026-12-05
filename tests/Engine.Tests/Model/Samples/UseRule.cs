@@ -1,4 +1,6 @@
-namespace Umpire.CheckModel;
+namespace SampleModel;
+
+using Umpire.CheckModel;
 
 public sealed record UseRule(
     bool IsSameConcept, IReadOnlyList<RuleEntry> From, Permission Permission, IReadOnlyList<RuleEntry> To) {

@@ -49,7 +49,7 @@ sealed class SampleBuild : IDisposable {
         return file;
     }
 
-    public void Save(Definition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<string>? sources = null) {
+    public void Save(SampleDefinition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<string>? sources = null) {
         Config($"umpire.architecture = \"{DefinitionName}\"\numpire.check.mode = \"{mode}\"\n");
         SampleState.Save(Layout.Folder, DefinitionName, definition, sources);
     }

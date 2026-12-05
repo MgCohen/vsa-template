@@ -8,11 +8,11 @@ public sealed class TrustTests {
     const string Request = "namespace Sample;\npublic class Request;\n";
     const string Handler = "namespace Sample;\npublic interface IHandler<T>;\npublic class Handler : IHandler<Request>;\n";
 
-    static Definition Matched => Samples.Layers with {
+    static SampleDefinition Matched => Samples.Layers with {
         Matches = [new MatchRule([Samples.Entry(Samples.Data)], [1], Samples.Ui, [0], [])],
     };
 
-    static Definition Counted => Samples.Layers with {
+    static SampleDefinition Counted => Samples.Layers with {
         Counts = [new CountRule(
             [Samples.Entry(Samples.Data)], [1], false, true, false,
             new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],

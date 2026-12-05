@@ -14,11 +14,10 @@ static class Samples {
         [Row(2, "Ui"), Row(1, "Data")],
         [new DataRule(Select(2), new UseVerb(UseVerb.Use, Select(1), []))]);
 
-    public static Definition Layers => new(
-        Definition.CurrentFormat, "Layers", [], [Part(Ui, "Ui"), Part(Data, "Data")],
-        [new UseRule(false, [Entry(Ui)], Permission.Allow, [Entry(Data)])], [], [], []);
+    public static SampleDefinition Layers => new(
+        "Layers", [], [Part(Ui, "Ui"), Part(Data, "Data")], [new UseRule(false, [Entry(Ui)], Permission.Allow, [Entry(Data)])], [], [], []);
 
-    public static IReadOnlyList<Part> Parts(Definition definition) => PartTree.Of(SampleData.Of(definition), new SelfChains()).Parts;
+    public static IReadOnlyList<Part> Parts(SampleDefinition definition) => PartTree.Of(SampleData.Of(definition), new SelfChains()).Parts;
 
     public static TypeName Concept(string name) => new($"Sample.Definition.{name}", "Sample.Definition");
 

@@ -7,7 +7,7 @@ static class SampleState {
     public const string DefinitionProject = "Sample.Definition";
     public const string NoSuchSource = "Definition/NoSuchSource.cs";
 
-    public static void Save(string state, string name, Definition definition, IReadOnlyList<string>? sources = null) {
+    public static void Save(string state, string name, SampleDefinition definition, IReadOnlyList<string>? sources = null) {
         var layout = new StateLayout(state);
         var data = SampleData.Of(definition);
         var concepts = SampleData.Concepts(data).Select(concept => new TypeFacts(
