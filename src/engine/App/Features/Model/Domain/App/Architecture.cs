@@ -75,6 +75,8 @@ public sealed class Architecture {
 
     public IReadOnlyList<LoadedRule> Rules => Once(nameof(Rules), () => Selector.Rules());
 
+    public IReadOnlyList<LoadedRule> Matches => Once(nameof(Matches), () => Selector.Matches());
+
     public Decisions Decisions => Once(nameof(Decisions), () =>
         new Decisions(Selector, Parts, [.. Rules.Where(rule => rule.Verb is UseVerb).Select(rule => rule.As<UseVerb>())]));
 

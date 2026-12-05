@@ -35,7 +35,7 @@ sealed class CountHandler : IRuleHandler<ICountVerb> {
         if (rule.Verb is CountVerb count) {
             var counted = selector.Type(count.Concept);
             var depth = ModifierOptions.Read(count.Modifiers).Depth;
-            var countedParts = parts.Where(p => depth == Api.Depth.Self ? selector.Is(p, counted) : InFamily(p, counted));
+            var countedParts = parts.Where(p => depth == Api.Depth.Self ? selector.Is(p, counted) : Selector.InFamily(p, counted));
             return new CountRule([], subjects, false, false, false,
                 new CountedTypes(false, [.. countedParts.Select(p => p.Position)], counted,
                     depth is { } own ? own == Api.Depth.Self ? Depth.Self : Depth.WithChildren : null),
@@ -67,7 +67,4 @@ sealed class CountHandler : IRuleHandler<ICountVerb> {
             }
         }
     }
-
-    static bool InFamily(Part part, TypeName concept) =>
-        part.Concept.FullName == concept.FullName || part.Concept.FullName.StartsWith(concept.FullName + "+", StringComparison.Ordinal);
 }

@@ -8,9 +8,6 @@ public static class ReferenceCheck {
             if (app.PlacementOf(type) is { } placement && Rules.IsChecked(placement)) {
                 TypePlaces(app, type, placement, report);
             }
-            if (app.PlacementOf(type) is { IsExternal: false } subject) {
-                MatchCheck.Run(app, type, subject, report);
-            }
         }
     }
 

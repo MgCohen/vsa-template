@@ -15,13 +15,8 @@ public static class ModelRules {
             .Where(finding => finding.Code == Model.RuleCodes.Count)];
 
     public static IReadOnlyList<RuleFinding> Matches(Definition definition, string block, params TypeFacts[] types) =>
-        Run(definition, block, types, [], (app, report) => {
-            foreach (var type in app.Types) {
-                if (app.PlacementOf(type) is { IsExternal: false } placement) {
-                    Model.MatchCheck.Run(app, type, placement, report);
-                }
-            }
-        });
+        [.. Run(definition, block, types, [], (app, report) => Model.RuleDispatcher.Run(app, app.Types, report))
+            .Where(finding => finding.Code == Model.RuleCodes.Match)];
 
     public static IReadOnlyList<RuleFinding> BlockPlaces(Definition definition, string block, IReadOnlyList<string> innerBlocks) =>
         Run(definition, block, [], innerBlocks, (app, report) => Model.BlockPlaceCheck.Run(

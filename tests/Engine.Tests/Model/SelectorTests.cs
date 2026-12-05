@@ -72,16 +72,21 @@ public sealed class SelectorTests {
     }
 
     [TestCaseSource(typeof(DefinitionExportTests), nameof(DefinitionExportTests.Definitions))]
-    public void The_text_of_each_use_count_and_trait_rule_is_the_text_of_the_resolved_rule(Definition definition) {
+    public void The_text_and_parts_of_each_rule_and_match_are_those_of_the_resolved_rule(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var data = DefinitionData.Read(DefinitionExport.Of(resolved).Write());
         var old = Data.DataResolve.Of(data, TypeChains.Of(resolved)).Definition;
-        var rules = Load(resolved, TypeChains.Of(resolved)).Selector.Rules();
+        var selector = Load(resolved, TypeChains.Of(resolved)).Selector;
+        var rules = selector.Rules();
+        var matches = selector.Matches();
 
         Assert.Multiple(() => {
             Assert.That(Texts<UseVerb>(rules), Is.EqualTo(old.Uses.Where(u => !u.IsSameConcept).Select(u => u.ToString())));
             Assert.That(Texts<ICountVerb>(rules), Is.EqualTo(old.Counts.Where(c => !c.IsRequired).Select(c => c.ToString())));
             Assert.That(Texts<AreVerb>(rules), Is.EqualTo(old.Traits.Select(t => t.ToString())));
+            Assert.That(matches.Select(m => m.Text), Is.EqualTo(old.Matches.Select(m => m.ToString())));
+            Assert.That(matches.Select(m => Positions(m.Subjects)), Is.EqualTo(old.Matches.Select(m => string.Join(",", m.Parts))));
+            Assert.That(matches.Select(m => Positions(m.Targets!)), Is.EqualTo(old.Matches.Select(m => string.Join(",", m.TakenParts))));
         });
     }
 
@@ -197,6 +202,8 @@ public sealed class SelectorTests {
         var parts = Data.Part.All(resolution.Definition);
         return (new Selector(data, parts, resolution.Bases, new Map([], _ => null)), parts);
     }
+
+    static string Positions(Subjects subjects) => string.Join(",", subjects.Parts.Select(p => p.Position));
 
     static IEnumerable<string> Texts<TVerb>(IReadOnlyList<LoadedRule> rules) => rules.Where(r => r.Verb is TVerb).Select(r => r.Text);
 
