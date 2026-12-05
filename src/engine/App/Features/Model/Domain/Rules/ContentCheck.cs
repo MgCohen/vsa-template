@@ -9,7 +9,6 @@ public static class ContentCheck {
             if (!type.IsNested) {
                 Name(app, type, placement, report);
             }
-            Traits(app, type, placement, report);
         }
     }
 
@@ -22,18 +21,6 @@ public static class ContentCheck {
             Rules.Add(app, report, RuleCodes.WrongName,
                 $"{type.Name.Name} is in {placement.Where}, but the name of a {placement.Part.Name} type {name.Text}. "
                 + $"Rename it to {name.Fix}, or move it.", type, app.Trust.IsSure(type));
-        }
-    }
-
-    static void Traits(Architecture app, AppType type, Placement placement, Report report) {
-        foreach (var rule in app.Definition.Traits.Where(r => r.Parts.Contains(placement.Part.Position)
-            && (!type.IsNested || r.Condition.ReadsNestedTypes))) {
-            var fit = new TraitFit(type.Content);
-            if (!fit.Has(rule.Condition)) {
-                Rules.Add(app, report, RuleCodes.WrongTrait,
-                    $"{type.Name.Name} is in {placement.Where}, but {fit.Miss(rule.Condition)}, so it breaks the rule "
-                    + $"\"{rule}\". Change the type, or move it to another part.", type, app.Trust.IsSure(type));
-            }
         }
     }
 }
