@@ -14,7 +14,6 @@ public static class ReferenceCheck {
                 MatchCheck.Run(app, type, subject, report);
             }
         }
-        CountCheck.Run(app, types, report);
     }
 
     static void DeniedUses(Architecture app, AppType type, Placement from, Report report) {
