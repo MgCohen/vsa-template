@@ -218,7 +218,7 @@ public sealed class ModelRun {
     static IReadOnlyList<ProjectFacts> ReferenceFacts(CompileProject project, string block) => [.. project.Model.ReferenceFacts
         .Select(file => StateModel.ReadLibrary(block, file)).OfType<ProjectFacts>()];
 
-    static Finding Data(string code, string text) => new(code, Severity.Warning, text);
+    static Finding Data(string code, string text) => new(code, Severity.Warning, text) { Kind = FindingKind.Data };
 
     static Severity SeverityOf(Architecture app, Finding finding) =>
         finding is { Code: RuleCodes.Count, Severity: Severity.Error } && app.HasOthers

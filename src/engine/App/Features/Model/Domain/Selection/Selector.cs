@@ -7,12 +7,14 @@ public sealed class Selector {
     readonly IReadOnlyDictionary<string, IReadOnlyList<string>> bases;
     readonly Dictionary<string, List<Part>> byConcept = new(StringComparer.Ordinal);
     readonly Map map;
+    readonly RuleText text;
 
     public Selector(
         DefinitionData data, IReadOnlyList<Part> parts, IReadOnlyDictionary<string, IReadOnlyList<string>> bases, Map map) {
         Data = data;
         this.bases = bases;
         this.map = map;
+        text = new RuleText(data);
         types = [.. data.Types.Select(type => type.TypeName)];
         foreach (var part in parts) {
             foreach (var name in BasesOf(part.Concept)) {
@@ -37,6 +39,8 @@ public sealed class Selector {
     public Subjects Of(Selection selection, SelectMode mode) =>
         new([.. selection.Entries.Select(entry => Of(entry, selection.Filters, mode))], map);
 
+    public DataPart RowOf(Part part) => Data.Parts[part.Position];
+
     public bool Is(Part part, TypeName concept) => BasesOf(part.Concept).Contains(concept.FullName);
 
     SubjectEntry Of(SelectionEntry entry, IReadOnlyList<IFilter> shared, SelectMode mode) {
@@ -60,7 +64,7 @@ public sealed class Selector {
     static IEnumerable<Part> Walk(Part part) => new[] { part }.Concat(part.Children.SelectMany(Walk));
 
     LoadedRule Loaded(int index, DataRule rule, SelectMode mode, Selection? targets) =>
-        new(index, Of(rule.Selection, mode), rule.Verb, targets is null ? null : Of(targets, mode));
+        new(index, Of(rule.Selection, mode), rule.Verb, targets is null ? null : Of(targets, mode), text.Of(rule));
 
     bool Passes(Part part, UnderFilter filter) => filter.IsNot != Under(part, types[filter.Concept]);
 

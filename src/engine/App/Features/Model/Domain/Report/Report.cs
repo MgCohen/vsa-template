@@ -12,14 +12,15 @@ public sealed class Report {
     public bool HasErrors => findings.Any(f => f.Severity == Severity.Error);
     public bool HasFindings => findings.Any(f => f.Severity != Severity.Info);
 
-    public IReadOnlyList<string> Lines => [.. findings.Distinct()
+    public IReadOnlyList<string> Lines => [.. findings
         .OrderBy(f => f.File is not null)
         .ThenBy(f => f.File, StringComparer.Ordinal)
         .ThenBy(f => f.Line)
         .ThenBy(f => f.Column)
         .ThenBy(f => f.Code, StringComparer.Ordinal)
         .ThenBy(f => f.Text, StringComparer.Ordinal)
-        .Select(f => f.ToString())];
+        .Select(f => f.ToString())
+        .Distinct()];
 
     public void Add(Finding finding) => findings.Add(finding);
 
