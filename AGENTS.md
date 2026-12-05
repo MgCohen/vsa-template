@@ -103,12 +103,12 @@ The package `Umpire.Engine` holds the engine (`tools/net8.0/umpire-engine.dll`, 
 
 Run all tests with `dotnet test --solution Umpire.slnx`. Run one project with `dotnet test --project tests/Framework.Tests`. The tests use NUnit on Microsoft.Testing.Platform (set in `global.json`). NUnit also runs in Unity (Unity Test Framework), and xUnit does not. How to choose the kind of a new test, the time budgets, the parallel classes and how to find a slow test are in `docs/testing.md`.
 
-There are two test sets. Times are from a 4-core machine with the shared compiler on.
+When to run each set is in `docs/testing.md`. Times are from a 4-core machine with the shared compiler on.
 
 | Set | When | Commands | Time |
 |---|---|---|---|
-| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
-| Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
+| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
+| Full set | One time on the top PR of a stack, before the merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
 
 - `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. Put the category on each new class of this kind.
 - A slow class with no shared state runs at the same time as the other slow classes (`[Parallelizable(ParallelScope.Self)]` or `ParallelScope.Children`). A class that changes a global state stays `[NonParallelizable]`. See `docs/testing.md`.
@@ -195,6 +195,7 @@ The levels, rules and base classes are in `docs/architecture-rules.md`. Use a li
 
 ## Working agreements
 
+- Follow `docs/workflow.md` for the size of a PR, the stack, the review loop, the State/ files, the merge and when to stop and ask.
 - Follow the conventions of the surrounding code (naming, structure).
 - Do not write comments in C# code (`UMP010106`). Put the information in a name: a type, a member, a variable or a test.
 - Both namespace forms are allowed (block and file-scoped).

@@ -2,14 +2,22 @@
 
 This guide tells you how to choose the kind of a new test, how to keep the test sets fast, and how to find a slow test. The commands, the test projects and the `tests/Shared` helpers are in `AGENTS.md`, section "Tests".
 
-## The two test sets
+## The test sets
 
 | Set | When | Commands | Budget on 4 cores |
 |---|---|---|---|
-| Inner loop | After each change | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | 1 min for the tests |
-| Full set | One time before a merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
+| None | During the edits of a plan step | | |
+| Touched projects | Local checks, before the draft PR (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --project tests/<Name>.Tests --no-build` for each test project of the touched code | |
+| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | 1 min for the tests |
+| Full set | One time on the top PR of a stack, after main is merged into it (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
 
-Run each set one time: the inner loop after each change, the full set one time before a merge. One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
+One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
+
+## A test that fails
+
+1. Run the failed test alone one time, with `--filter "FullyQualifiedName~<Test>"`.
+2. If it fails again, it is a real failure. Fix it.
+3. If it passes, the test is flaky: it fails and passes on the same code. Open a GitHub issue for it, or add a comment to its open issue. Then continue.
 
 The budget is a guideline, not a failing check. If a PR makes a set go over its budget, the PR text says why. If a workaround makes the build or the tests slower (for example a compiler server that is off), open an issue with its cost.
 
