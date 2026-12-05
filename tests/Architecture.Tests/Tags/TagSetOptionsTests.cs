@@ -4,7 +4,7 @@ using Umpire.Architecture;
 using static TagTests.SampleTags;
 
 public sealed class TagSetOptionsTests {
-    static readonly TagSetOptions<UseTag> OneReach = new TagSetOptions<UseTag>().One<Reach>();
+    static readonly TagSetOptions<UseTag> oneReach = new TagSetOptions<UseTag>().One<Reach>();
 
     [Test]
     public void A_set_with_no_options_takes_two_values_of_one_key_and_has_no_error() {
@@ -18,7 +18,7 @@ public sealed class TagSetOptionsTests {
 
     [Test]
     public void One_gives_a_duplicate_error_for_two_values_of_the_key() {
-        var tags = new TagSet<UseTag>(OneReach, Reach.Self & Reach.WithChildren);
+        var tags = new TagSet<UseTag>(oneReach, Reach.Self & Reach.WithChildren);
 
         var error = tags.Validate().Single();
 
@@ -31,14 +31,14 @@ public sealed class TagSetOptionsTests {
 
     [Test]
     public void One_gives_no_error_for_one_value_and_for_other_keys() {
-        var tags = new TagSet<UseTag>(OneReach, Reach.Self & Gate.Open & new Self());
+        var tags = new TagSet<UseTag>(oneReach, Reach.Self & Gate.Open & new Self());
 
         Assert.That(tags.Validate(), Is.Empty);
     }
 
     [Test]
     public void Replace_keeps_only_the_last_value_of_a_one_key() {
-        var options = OneReach with { OnConflict = TagConflict.Replace };
+        var options = oneReach with { OnConflict = TagConflict.Replace };
 
         var tags = new TagSet<UseTag>(options).Add(Reach.Self).Add(Gate.Open).Add(Reach.WithChildren);
 
@@ -71,14 +71,14 @@ public sealed class TagSetOptionsTests {
 
     [Test]
     public void And_keeps_the_options_of_the_set() {
-        var tags = new TagSet<UseTag>(OneReach, Reach.Self) & Reach.WithChildren;
+        var tags = new TagSet<UseTag>(oneReach, Reach.Self) & Reach.WithChildren;
 
         Assert.That(tags.Validate().Single().Kind, Is.EqualTo(TagErrorKind.Duplicate));
     }
 
     [Test]
     public void An_error_gives_the_key_and_the_tags_as_text() {
-        var tags = new TagSet<UseTag>(OneReach, Reach.Self & Reach.WithChildren);
+        var tags = new TagSet<UseTag>(oneReach, Reach.Self & Reach.WithChildren);
 
         Assert.That(tags.Validate().Single().ToString(), Does.StartWith("duplicate: Reach ("));
     }

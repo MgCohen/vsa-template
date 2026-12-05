@@ -28,7 +28,8 @@ public sealed class UnityTagTests {
                 tags &= new Sealed();
                 IReadOnlyTagSet<PartTag> parts = new Self() & Gate.Open;
                 IReadOnlyTagSet<TypeTag> copy = tags.ToReadOnly();
-                var options = new TagSetOptions<UseTag>().One<Self>().Only<Gate>(Gate.Open) with { OnConflict = TagConflict.Replace };
+                var options = new TagSetOptions<UseTag>().One<Self>().Only<Gate>(Gate.Open)
+                    with { OnConflict = TagConflict.Replace };
                 var checkedTags = new TagSet<UseTag>(options, new Self() & Gate.Open);
                 return tags.Has<Feature>() && copy.Has(new Sealed()) && parts.Count == 2 && tags.Find<Billing>() != null
                     && checkedTags.Validate().Count == 0;
@@ -44,7 +45,8 @@ public sealed class UnityTagTests {
         public sealed record Mutable(IReadOnlyList<string> Members) : TypeTag;
         """;
 
-    const string IsExternalInit = "namespace System.Runtime.CompilerServices { internal static class IsExternalInit { } }";
+    const string IsExternalInit =
+        "namespace System.Runtime.CompilerServices { internal static class IsExternalInit { } }";
 
     [Test]
     public void The_tag_forms_compile_with_the_CSharp_version_of_Unity_and_no_IsExternalInit() {
@@ -66,7 +68,8 @@ public sealed class UnityTagTests {
             sources.Select(source => CSharpSyntaxTree.ParseText(source, options)),
             [.. NetStandard(), MetadataReference.CreateFromFile(typeof(Tag).Assembly.Location)],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        return [.. compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error).Select(d => $"{d.Id}: {d.GetMessage()}")];
+        var errors = compilation.GetDiagnostics().Where(d => d.Severity == DiagnosticSeverity.Error);
+        return [.. errors.Select(d => $"{d.Id}: {d.GetMessage()}")];
     }
 
     static IEnumerable<MetadataReference> NetStandard() {

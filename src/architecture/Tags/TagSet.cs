@@ -65,13 +65,13 @@ public sealed class TagSet<T> : IReadOnlyTagSet<T> where T : ITag {
 
     public IEnumerator<T> GetEnumerator() => tags.GetEnumerator();
 
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
     static InvalidCastException NotOf(ITag tag) =>
         new($"The tag {tag} is not a {typeof(T).Name}, so a TagSet<{typeof(T).Name}> cannot hold it.");
 
     IReadOnlyList<ITag> Of(Type key) => [.. tags.Where(tag => key.IsInstanceOfType(tag)).Cast<ITag>()];
 
     TagError NotAllowed(Type key, IReadOnlyList<ITag> values) =>
-        new(TagErrorKind.NotAllowed, key, [.. Of(key).Except(values)]);
-
-    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        new(TagErrorKind.NotAllowed, key, [.. Of(key).Where(tag => !values.Any(v => TagEquality.Same(tag, v)))]);
 }
