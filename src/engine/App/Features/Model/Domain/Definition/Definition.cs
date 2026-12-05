@@ -9,7 +9,6 @@ public sealed record Definition(
     IReadOnlyList<CountRule> Counts,
     IReadOnlyList<MatchRule> Matches,
     IReadOnlyList<TraitRule> Traits,
-    IReadOnlyList<PlaceRule> Places,
     IReadOnlyList<FileMark>? Sources = null,
     string? Kernel = null) {
     public const int CurrentFormat = 2;

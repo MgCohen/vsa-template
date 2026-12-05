@@ -51,18 +51,23 @@ public sealed class DefinitionExportTests {
     }
 
     [TestCaseSource(nameof(Definitions))]
-    public void Each_statement_of_the_data_has_the_text_of_the_definition(Definition definition) {
+    public void Each_statement_of_the_data_has_the_text_and_subjects_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
-        var data = Resolve(resolved);
+        var tree = Tree(resolved);
+        var selector = Selector(resolved, tree);
         var compiled = resolved.Compiled;
+        var position = resolved.Parts.Select((part, i) => KeyValuePair.Create(part, i)).ToDictionary();
+        var rules = selector.Rules();
+        var matches = selector.Matches();
 
         Assert.Multiple(() => {
-            Assert.That(data.Counts.Where(c => !c.IsRequired).Select(c => c.ToString()),
-                Is.EqualTo(compiled.Book.Counts.Select(c => c.ToString())));
-            Assert.That(data.Counts.Where(c => c.IsRequired).Count(), Is.EqualTo(compiled.Counts.Count - compiled.Book.Counts.Count));
-            Assert.That(data.Matches.Select(m => m.ToString()), Is.EqualTo(compiled.Matches.Select(m => m.Rule)));
-            Assert.That(data.Traits.Select(t => t.ToString()), Is.EqualTo(compiled.Traits.Select(t => t.Rule)));
-            Assert.That(data.Places, Is.Empty);
+            Assert.That(Texts<Data.UseVerb>(rules), Is.EqualTo(compiled.Book.Statements.OfType<Rule>().Select(r => r.ToString())));
+            Assert.That(Texts<Data.ICountVerb>(rules), Is.EqualTo(compiled.Book.Counts.Select(c => c.ToString())));
+            Assert.That(Data.CountHandler.Required(selector, tree.Parts).Count(), Is.EqualTo(compiled.Counts.Count - compiled.Book.Counts.Count));
+            Assert.That(Texts<Data.AreVerb>(rules), Is.EqualTo(compiled.Traits.Select(t => t.Rule)));
+            Assert.That(matches.Select(m => m.Text), Is.EqualTo(compiled.Matches.Select(m => m.Rule)));
+            Assert.That(matches.Select(m => string.Join(",", m.Subjects.Parts.Select(p => p.Position).Order())),
+                Is.EqualTo(compiled.Matches.Select(m => string.Join(",", m.Subjects.Select(p => position[p]).Distinct().Order()))));
         });
     }
 
@@ -91,13 +96,14 @@ public sealed class DefinitionExportTests {
     public void A_concept_with_no_facts_is_a_finding_and_matches_only_itself() {
         var resolved = new ResolvedDefinition(new Umpire.Vsa.Definition.VsaDefinition());
 
-        var none = Data.DataResolve.Of(DefinitionExport.Of(resolved), new NoChains());
-        var all = Data.DataResolve.Of(DefinitionExport.Of(resolved), TypeChains.Of(resolved));
+        var data = DefinitionExport.Of(resolved);
+        var none = Data.PartTree.Of(data, new NoChains());
+        var all = Data.PartTree.Of(data, TypeChains.Of(resolved));
 
         Assert.Multiple(() => {
             Assert.That(none.NoFacts, Has.Count.EqualTo(resolved.Parts.Select(p => p.Concept!.GetType()).Distinct().Count()));
             Assert.That(all.NoFacts, Is.Empty);
-            Assert.That(none.Definition.Uses.Sum(u => u.Pairs.Count), Is.LessThan(all.Definition.Uses.Sum(u => u.Pairs.Count)));
+            Assert.That(Pairs(Selector(resolved, none)), Is.LessThan(Pairs(Selector(resolved, all))));
         });
     }
 
@@ -129,8 +135,13 @@ public sealed class DefinitionExportTests {
     static Data.PartTree Tree(ResolvedDefinition resolved) =>
         Data.PartTree.Of(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved));
 
-    static Data.Definition Resolve(ResolvedDefinition resolved) =>
-        Data.DataResolve.Of(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved)).Definition;
+    static Data.Selector Selector(ResolvedDefinition resolved, Data.PartTree tree) =>
+        new(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), tree.Parts, tree.Bases, new Data.Map([], _ => null));
+
+    static IEnumerable<string> Texts<TVerb>(IReadOnlyList<Data.LoadedRule> rules) => rules.Where(r => r.Verb is TVerb).Select(r => r.Text);
+
+    static int Pairs(Data.Selector selector) =>
+        selector.Rules().Where(r => r.Verb is Data.UseVerb).Sum(r => r.Subjects.Parts.Count * r.Targets!.Parts.Count);
 
     static Data.PartOptions Options(PartOptions options) => new(
         Enum.Parse<Data.Permission>(options.DefaultPermission!.Value.ToString()),
