@@ -18,7 +18,7 @@ public sealed class Architecture {
         Inputs = inputs;
         MergedTypes = merged.Types;
         BaseConflicts = merged.Conflicts;
-        Definition = resolution.Definition;
+        (Definition, Bases) = (resolution.Definition, resolution.Bases);
         NoFacts = resolution.NoFacts;
         Files = files;
         Block = block;
@@ -58,6 +58,7 @@ public sealed class Architecture {
     public IReadOnlyList<BaseConflict> BaseConflicts { get; }
     public Map Map { get; }
     public Definition Definition { get; }
+    public IReadOnlyDictionary<string, IReadOnlyList<string>> Bases { get; }
     public IReadOnlyList<TypeName> NoFacts { get; }
     public bool HasOthers { get; }
     public string Block { get; }
@@ -71,6 +72,8 @@ public sealed class Architecture {
     public IFileState Files { get; }
     public IReadOnlyList<LoadedFacts> Saved { get; }
     public IReadOnlyList<LoadedFacts> Loaded { get; }
+
+    public Selector Selector => Once(nameof(Selector), () => new Selector(Inputs.Definition, Parts, Bases, Map));
 
     IReadOnlyList<AppType> Known { get; }
 

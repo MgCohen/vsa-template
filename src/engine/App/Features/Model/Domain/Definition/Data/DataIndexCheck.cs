@@ -91,7 +91,8 @@ static class DataIndexCheck {
                 Modifiers(count, pair.Modifiers, $"{at}.filters");
             }
             if (filter is UnderFilter under && under.Modifiers.FirstOrDefault(m => m.Type != Modifier.Not) is { } other) {
-                throw new FormatException($"{at}.filters has an under filter with the modifier {other.Type}. An under filter takes only {Modifier.Not}.");
+                throw new FormatException(
+                    $"{at}.filters has an under filter with the modifier {other.Type}. An under filter takes only {Modifier.Not}.");
             }
         }
     }

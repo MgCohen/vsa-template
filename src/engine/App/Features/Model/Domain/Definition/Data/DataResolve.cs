@@ -9,6 +9,7 @@ public sealed class DataResolve {
     readonly DefinitionData data;
     readonly IConceptChains chains;
     readonly List<TypeName> noFacts = [];
+    readonly Dictionary<string, IReadOnlyList<string>> bases = new(StringComparer.Ordinal);
     readonly List<DataNode> nodes = [];
     readonly Api.PartOptions architecture;
 
@@ -28,8 +29,9 @@ public sealed class DataResolve {
             var parent = cut < 0 ? null : byId[row.Id.Substring(0, cut)];
             var own = ModifierOptions.Read(row.Modifiers);
             var handed = parent is null ? new Api.PartOptions() : given[parent.Row.Id];
-            given[row.Id] = own.Given(handed);
-            var node = new DataNode(row, nodes.Count, parent, Type(row.Concept), BasesOf(Type(row.Concept)), OptionsOf(row, own.Over(handed)));
+given[row.Id] = own.Given(handed);
+            var concept = Type(row.Concept);
+            var node = new DataNode(row, nodes.Count, parent, concept, BasesOf(concept), OptionsOf(row, own.Over(handed)));
             byId[row.Id] = node;
             nodes.Add(node);
         }
@@ -47,7 +49,7 @@ public sealed class DataResolve {
             [],
             null,
             data.KernelName);
-        return new DataResolution(definition, [.. noFacts.Distinct()]);
+        return new DataResolution(definition, [.. noFacts.Distinct()], bases);
     }
 
     internal TypeName Type(int index) => data.Types[index].TypeName;
@@ -66,15 +68,23 @@ public sealed class DataResolve {
 
     internal TypeName? CountedType(int index) => Type(index) is { FullName: ObjectType } ? null : Type(index);
 
-    RuleFilter Filter(IFilter filter) => new(
-        filter is InFilter pair ? pair.IsOther ? FilterKind.InOther : FilterKind.InSame : filter is UnderFilter { IsNot: true } ? FilterKind.Outside : FilterKind.Under, Type(filter.Concept));
+    RuleFilter Filter(IFilter filter) => new(filter switch {
+        InFilter pair => pair.IsOther ? FilterKind.InOther : FilterKind.InSame,
+        UnderFilter { IsNot: true } => FilterKind.Outside,
+        _ => FilterKind.Under,
+    }, Type(filter.Concept));
 
     IReadOnlyList<string> BasesOf(TypeName concept) {
-        if (chains.BasesOf(concept) is { } bases) {
-            return bases;
+        if (bases.TryGetValue(concept.FullName, out var known)) {
+            return known;
         }
-        noFacts.Add(concept);
-        return [concept.FullName];
+        var chain = chains.BasesOf(concept);
+        if (chain is null) {
+            noFacts.Add(concept);
+        }
+        IReadOnlyList<string> found = chain ?? [concept.FullName];
+        bases[concept.FullName] = found;
+        return found;
     }
 
     Api.PartOptions OptionsOf(DataPart row, Api.PartOptions part) {
