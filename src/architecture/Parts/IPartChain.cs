@@ -5,7 +5,7 @@ public interface IPartChain {
 
     PartGroup AddGroup<T>(string? folder = null) where T : Concept, new();
 
-    PartGroup AddGroup<T>(Boundary boundary, string? folder = null) where T : Concept, new();
+    PartGroup AddGroup<T>(UseTags tags, string? folder = null) where T : Concept, new();
 
     PartGroup And<T>() where T : Concept, new();
 

@@ -22,10 +22,14 @@ public sealed class DataResolve {
 
     DataResolution Resolve() {
         var byId = new Dictionary<string, DataNode>(StringComparer.Ordinal);
+        var given = new Dictionary<string, Api.PartOptions>(StringComparer.Ordinal);
         foreach (var row in data.Parts) {
             var cut = row.Id.LastIndexOf(DataPart.Separator);
             var parent = cut < 0 ? null : byId[row.Id.Substring(0, cut)];
-            var node = new DataNode(row, nodes.Count, parent, Type(row.Concept), BasesOf(Type(row.Concept)), OptionsOf(row));
+            var own = ModifierOptions.Read(row.Modifiers);
+            var handed = parent is null ? new Api.PartOptions() : given[parent.Row.Id];
+            given[row.Id] = own.Depth == Api.Depth.WithChildren ? own.Over(handed) : handed;
+            var node = new DataNode(row, nodes.Count, parent, Type(row.Concept), BasesOf(Type(row.Concept)), OptionsOf(row, own.Over(handed)));
             byId[row.Id] = node;
             nodes.Add(node);
         }
@@ -73,9 +77,9 @@ public sealed class DataResolve {
         return [concept.FullName];
     }
 
-    Api.PartOptions OptionsOf(DataPart row) {
+    Api.PartOptions OptionsOf(DataPart row, Api.PartOptions part) {
         var concept = ModifierOptions.Read(data.Types[row.Concept].Modifiers);
-        return ModifierOptions.Read(row.Modifiers).Over(concept).Over(architecture);
+        return part.Over(concept).Over(architecture);
     }
 
     UseRule Use(DataUses uses, DataRule rule) {

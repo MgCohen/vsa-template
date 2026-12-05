@@ -277,8 +277,9 @@ A closed group keeps its instances apart: an allow rule reaches a part in anothe
 
 1. The parameter of the rule call: `Uses<Contracts.Commands>(Boundary.Open)` crosses each closed group.
 2. The parameter of the group: `block.AddGroup<Plugin>(Boundary.Open)`.
-3. The concept body, for example `defaults.Boundary = Boundary.Closed` in `Configure(PartOptions)` of the concept.
-4. `config.Defaults.Boundary` of the architecture. Its default is `Boundary.Open`.
+3. The nearest parent part with the part tag `Depth.WithChildren` (see "Part tags").
+4. The concept body, for example `defaults.Boundary = Boundary.Closed` in `Configure(PartOptions)` of the concept.
+5. `config.Defaults.Boundary` of the architecture. Its default is `Boundary.Open`.
 
 In the example, the first rule reaches the Domain of the own feature, of Kernel and of the plugins. The second rule also reaches the `Domain.Shared` of the other features. A rule with `InOther<T>()` crosses the group `T` and each group inside it. Boundary does not change a deny rule, and it does not apply to a user outside the group: for example `Views` uses the presenters of each feature.
 
@@ -287,6 +288,16 @@ config.Defaults.Boundary = Boundary.Closed;
 rules.For<Infrastructure>().Uses<Domain>();
 rules.For<Feature>().Uses<Domain.Shared>().InOther<Feature>();
 ```
+
+### Part tags
+
+`AddGroup<T>(tags)` takes a `UseTags` set: `Access`, `Depth` and `Boundary`. The tags of a part are its own options. The part tag `Depth.WithChildren` gives all own tags of the part to the parts below it:
+
+```csharp
+app.AddGroup<Plugin>(Boundary.Open & Depth.WithChildren);
+```
+
+The ladder of each option is: rule entry, own part tag, nearest parent with `withChildren`, concept body, architecture, `.umpireconfig`, built-in value. A child that sets its own value wins, because the ladder reads the own part tag first. A parent with `withChildren` also gives the tags that it got from its own parent with `withChildren`. A part tag `Depth` is also the depth of the part as a rule target, as in "Depth".
 
 ## External parts
 

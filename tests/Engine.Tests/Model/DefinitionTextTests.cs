@@ -128,6 +128,15 @@ public sealed class DefinitionTextTests {
     }
 
     [Test]
+    public void A_part_tag_withChildren_is_a_modifier_of_the_part_row() {
+        var data = DefinitionFile.Of(new OutsideDefinition());
+
+        var shelf = data.Parts.Single(part => Short(data, part.Concept) == "Shelf");
+
+        Assert.That(shelf.Modifiers.OfType<Modifier>().Select(m => m.Type), Is.EqualTo(new[] { "open", "withChildren" }));
+    }
+
+    [Test]
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 

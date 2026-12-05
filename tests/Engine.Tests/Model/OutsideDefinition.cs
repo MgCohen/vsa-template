@@ -9,7 +9,7 @@ public sealed class OutsideDefinition : Definition {
     }
 
     protected override void Define(Part root, Part kernel) {
-        root.AddGroup<Shelf>().Add<Item>().Add<Note>();
+        root.AddGroup<Shelf>(Boundary.Open & Depth.WithChildren).Add<Item>().Add<Note>();
         root.AddGroup<Crate>().Add<Item>();
         root.Add<Note>();
     }
