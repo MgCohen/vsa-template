@@ -9862,6 +9862,7 @@
         {"type":"use","target":266},
         {"type":"use","target":326},
         {"type":"use","target":435},
+        {"type":"use","target":496},
         {"type":"use","target":501},
         {"type":"use","target":594},
         {"type":"use","target":663}
@@ -10215,7 +10216,7 @@
       "name":"Umpire.CheckModel.FactsText",
       "assembly":"Umpire.Engine",
       "paths":[
-        "App/Features/Model/Domain/Json/FactsText.cs"
+        "App/Features/Model/Infrastructure/Files/FactsText.cs"
       ],
       "tags":[
         "class",
@@ -10227,10 +10228,12 @@
         {"type":"expose","target":325,"access":"public","member":"Document(System.String)"},
         {"type":"expose","target":325,"access":"public","member":"Read(System.String,System.String,System.String)"},
         {"type":"expose","target":325,"access":"public","member":"Write(Umpire.CheckModel.FactsDocument)"},
+        {"type":"expose","target":325,"access":"public","member":"Write(Umpire.CheckModel.ProjectFacts)"},
         {"type":"expose","target":360,"access":"internal","member":"VersionField"},
         {"type":"expose","target":485,"access":"public","member":"Document(System.String)"},
         {"type":"expose","target":485,"access":"public","member":"Write(Umpire.CheckModel.FactsDocument)"},
         {"type":"expose","target":565,"access":"public","member":"Read(System.String,System.String,System.String)"},
+        {"type":"expose","target":565,"access":"public","member":"Write(Umpire.CheckModel.ProjectFacts)"},
         {"type":"use","target":230},
         {"type":"use","target":234},
         {"type":"use","target":262},

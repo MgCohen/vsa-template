@@ -233,6 +233,22 @@
     },
     {
       "local":true,
+      "name":"Umpire.Config.StatePaths",
+      "assembly":"Umpire",
+      "paths":[
+        "/_/framework/Components/Config/StatePaths.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed"
+      ],
+      "relations":[
+        {"type":"base","target":12}
+      ]
+    },
+    {
+      "local":true,
       "name":"Umpire.Config.TomlCursor",
       "assembly":"Umpire",
       "paths":[
@@ -309,7 +325,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":49}
+        {"type":"implements","target":50}
       ]
     },
     {
@@ -343,8 +359,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[31]},
-        {"type":"use","target":31}
+        {"type":"implements","target":10,"args":[32]},
+        {"type":"use","target":32}
       ]
     },
     {
@@ -460,9 +476,9 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":29},
-        {"type":"implements","target":49},
-        {"type":"implements","target":50}
+        {"type":"base","target":30},
+        {"type":"implements","target":50},
+        {"type":"implements","target":51}
       ]
     },
     {
@@ -542,7 +558,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":56}
+        {"type":"base","target":57}
       ]
     },
     {
@@ -575,7 +591,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":53}
+        {"type":"implements","target":54}
       ]
     },
     {
@@ -608,7 +624,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":51}
+        {"type":"implements","target":52}
       ]
     },
     {
@@ -745,7 +761,7 @@
         "public"
       ],
       "relations":[
-        {"type":"base","target":33},
+        {"type":"base","target":34},
         {"type":"implements","target":9}
       ]
     },
@@ -812,8 +828,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[61]},
-        {"type":"use","target":61}
+        {"type":"implements","target":10,"args":[62]},
+        {"type":"use","target":62}
       ]
     },
     {
@@ -861,7 +877,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":60}
+        {"type":"base","target":61}
       ]
     },
     {
@@ -878,7 +894,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":55}
+        {"type":"implements","target":56}
       ]
     },
     {
@@ -931,8 +947,8 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[68]},
-        {"type":"use","target":68}
+        {"type":"implements","target":10,"args":[69]},
+        {"type":"use","target":69}
       ]
     },
     {
@@ -951,8 +967,8 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[69]},
-        {"type":"use","target":69}
+        {"type":"implements","target":10,"args":[70]},
+        {"type":"use","target":70}
       ]
     },
     {
@@ -986,8 +1002,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[71]},
-        {"type":"use","target":71}
+        {"type":"implements","target":10,"args":[72]},
+        {"type":"use","target":72}
       ]
     },
     {
@@ -1020,7 +1036,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":53}
+        {"type":"implements","target":54}
       ]
     },
     {
@@ -1054,8 +1070,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[75]},
-        {"type":"use","target":75}
+        {"type":"implements","target":10,"args":[76]},
+        {"type":"use","target":76}
       ]
     },
     {
@@ -1072,7 +1088,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":51}
+        {"type":"implements","target":52}
       ]
     },
     {
@@ -1089,7 +1105,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":55}
+        {"type":"implements","target":56}
       ]
     },
     {
@@ -1178,7 +1194,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":88}
+        {"type":"implements","target":89}
       ]
     },
     {
@@ -1232,9 +1248,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":82},
-        {"type":"implements","target":88},
-        {"type":"implements","target":89}
+        {"type":"base","target":83},
+        {"type":"implements","target":89},
+        {"type":"implements","target":90}
       ]
     },
     {
@@ -1252,8 +1268,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[86]},
-        {"type":"use","target":86}
+        {"type":"implements","target":10,"args":[87]},
+        {"type":"use","target":87}
       ]
     },
     {
@@ -1295,7 +1311,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":88}
+        {"type":"implements","target":89}
       ]
     },
     {
@@ -1311,8 +1327,8 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":95,"args":[97]},
-        {"type":"use","target":97}
+        {"type":"implements","target":96,"args":[98]},
+        {"type":"use","target":98}
       ]
     },
     {
@@ -1354,7 +1370,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":92}
+        {"type":"implements","target":93}
       ]
     },
     {
@@ -1399,9 +1415,9 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[96]},
-        {"type":"implements","target":94},
-        {"type":"use","target":96}
+        {"type":"implements","target":10,"args":[97]},
+        {"type":"implements","target":95},
+        {"type":"use","target":97}
       ]
     },
     {
@@ -1420,8 +1436,8 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[97]},
-        {"type":"use","target":97}
+        {"type":"implements","target":10,"args":[98]},
+        {"type":"use","target":98}
       ]
     },
     {
@@ -1439,8 +1455,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[98]},
-        {"type":"use","target":98}
+        {"type":"implements","target":10,"args":[99]},
+        {"type":"use","target":99}
       ]
     },
     {
@@ -1458,8 +1474,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[99]},
-        {"type":"use","target":99}
+        {"type":"implements","target":10,"args":[100]},
+        {"type":"use","target":100}
       ]
     },
     {
@@ -1476,7 +1492,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":116}
+        {"type":"implements","target":117}
       ]
     },
     {
@@ -1492,8 +1508,8 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":100},
-        {"type":"implements","target":116}
+        {"type":"base","target":101},
+        {"type":"implements","target":117}
       ]
     },
     {
@@ -1510,7 +1526,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":117}
+        {"type":"implements","target":118}
       ]
     },
     {
@@ -1526,8 +1542,8 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":102},
-        {"type":"implements","target":117}
+        {"type":"base","target":103},
+        {"type":"implements","target":118}
       ]
     },
     {
@@ -1545,7 +1561,7 @@
       "relations":[
         {"type":"base","target":12},
         {"type":"implements","target":9},
-        {"type":"implements","target":87}
+        {"type":"implements","target":88}
       ]
     },
     {
@@ -1626,7 +1642,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":118}
+        {"type":"implements","target":119}
       ]
     },
     {
@@ -1661,8 +1677,8 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[111]},
-        {"type":"use","target":111}
+        {"type":"implements","target":10,"args":[112]},
+        {"type":"use","target":112}
       ]
     },
     {
@@ -1712,8 +1728,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[114]},
-        {"type":"use","target":114}
+        {"type":"implements","target":10,"args":[115]},
+        {"type":"use","target":115}
       ]
     },
     {
@@ -1813,8 +1829,8 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[121]},
-        {"type":"use","target":121}
+        {"type":"implements","target":10,"args":[122]},
+        {"type":"use","target":122}
       ]
     },
     {
@@ -1831,7 +1847,7 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":119}
+        {"type":"implements","target":120}
       ]
     },
     {
@@ -1868,8 +1884,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[124]},
-        {"type":"use","target":124}
+        {"type":"implements","target":10,"args":[125]},
+        {"type":"use","target":125}
       ]
     },
     {
@@ -1952,8 +1968,8 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[129]},
-        {"type":"use","target":129}
+        {"type":"implements","target":10,"args":[130]},
+        {"type":"use","target":130}
       ]
     },
     {
@@ -2000,7 +2016,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":131}
+        {"type":"base","target":132}
       ]
     },
     {
@@ -2018,9 +2034,9 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[133]},
-        {"type":"implements","target":52},
-        {"type":"use","target":133}
+        {"type":"implements","target":10,"args":[134]},
+        {"type":"implements","target":53},
+        {"type":"use","target":134}
       ]
     },
     {
@@ -2039,8 +2055,8 @@
       ],
       "relations":[
         {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[134]},
-        {"type":"use","target":134}
+        {"type":"implements","target":10,"args":[135]},
+        {"type":"use","target":135}
       ]
     },
     {
@@ -2090,8 +2106,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[137]},
-        {"type":"use","target":137}
+        {"type":"implements","target":10,"args":[138]},
+        {"type":"use","target":138}
       ]
     },
     {
@@ -2157,8 +2173,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[141]},
-        {"type":"use","target":141}
+        {"type":"implements","target":10,"args":[142]},
+        {"type":"use","target":142}
       ]
     },
     {
@@ -2256,8 +2272,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[147]},
-        {"type":"use","target":147}
+        {"type":"implements","target":10,"args":[148]},
+        {"type":"use","target":148}
       ]
     },
     {
@@ -2307,8 +2323,8 @@
       ],
       "relations":[
         {"type":"base","target":12},
-        {"type":"implements","target":120},
-        {"type":"attribute","target":79}
+        {"type":"implements","target":121},
+        {"type":"attribute","target":80}
       ]
     },
     {

@@ -3,9 +3,9 @@ namespace Umpire.CheckModel;
 using Umpire.Utility;
 
 public static class FactsFile {
-    public static bool Save(string file, ProjectFacts facts) => StateFile.Save(file, facts.Write(), touch: true);
+    public static bool Save(string file, ProjectFacts facts) => StateFile.Save(file, FactsText.Write(facts), touch: true);
 
-    public static bool SaveLibrary(string file, ProjectFacts facts) => StateFile.Save(file, facts.Write());
+    public static bool SaveLibrary(string file, ProjectFacts facts) => StateFile.Save(file, FactsText.Write(facts));
 
     public static bool Save(string file, ProjectFacts facts, string root) =>
         Save(file, root.Length == 0 ? facts : RelativeTo(facts, root));

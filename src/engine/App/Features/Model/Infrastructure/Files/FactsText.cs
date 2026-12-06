@@ -20,4 +20,6 @@ public static class FactsText {
     }
 
     public static string Write(FactsDocument document) => JsonWriter.Write(document);
+
+    public static string Write(ProjectFacts facts) => facts.Write();
 }

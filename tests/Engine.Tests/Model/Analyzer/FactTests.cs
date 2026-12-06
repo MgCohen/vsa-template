@@ -160,7 +160,7 @@ public sealed class FactTests {
         build.Write("Ui/All.cs", Source);
         var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
 
-        Assert.That(FactsText.Read(facts.Write()).Write(), Is.EqualTo(facts.Write()));
+        Assert.That(FactsText.Write(FactsText.Read(FactsText.Write(facts))), Is.EqualTo(FactsText.Write(facts)));
     }
 
     static TypeFacts Facts(string name) {
