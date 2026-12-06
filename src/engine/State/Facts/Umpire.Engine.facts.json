@@ -10721,16 +10721,6 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Infrastructure.BlockFolderQuery, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.BlockFolderSource, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Facts.Infrastructure.IFactSource`2, Umpire.Engine",
           "args": []
         },
@@ -10752,11 +10742,6 @@
         {
           "kind": "Use",
           "target": "System.IServiceProvider, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.BlockFolders, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -12034,201 +12019,6 @@
         {
           "kind": "Use",
           "target": "Facts.Infrastructure.BinReader, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Facts.Infrastructure.BlockFolderQuery, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Facts/Infrastructure/BlockFolderQuery.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Facts.Infrastructure.BlockFolderQuery, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Patterns"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Block"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Patterns"
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.BlockFolderQuery, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Facts.Infrastructure.BlockFolderSource, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Facts/Infrastructure/BlockFolderSource.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Facts.Infrastructure.IFactSource`2, Umpire.Engine",
-          "args": [
-            "Facts.Infrastructure.BlockFolderQuery, Umpire.Engine",
-            "Umpire.Architecture.BlockFolders, Umpire.Kernels.Definition"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Facts.Infrastructure.BlockFolderQuery, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Read(Facts.Infrastructure.BlockFolderQuery)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Folders(System.String,System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Subfolders(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Folders(System.String,System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Full(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Join(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Subfolders(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.BlockFolders, Umpire.Kernels.Definition",
-          "args": [],
-          "access": "Public",
-          "member": "Read(Facts.Infrastructure.BlockFolderQuery)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.IEnumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Directory, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.PlaceFolder, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels",
           "args": []
         }
       ]
@@ -26175,13 +25965,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Architecture.BlockFolders, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
       "local": false,
       "paths": [],
@@ -26309,13 +26092,6 @@
     },
     {
       "ref": "Umpire.Architecture.Permission, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.PlaceFolder, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],

@@ -326,38 +326,6 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.BlockFolders, Umpire.Definition",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Definition/Queries/BlockFolders.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.BlockFolders, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.BlockFolders, Umpire.Definition",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Architecture.Block`1, Umpire.Definition",
       "local": true,
       "paths": [
@@ -1847,38 +1815,6 @@
         {
           "kind": "Implements",
           "target": "System.IFormattable, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Architecture.PlaceFolder, Umpire.Definition",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Definition/Queries/PlaceFolder.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.PlaceFolder, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.PlaceFolder, Umpire.Definition",
           "args": []
         }
       ]
