@@ -47,7 +47,7 @@ The reader gets each option from the first level that sets it: the rule entry, t
 
 The reader gets the base types of each concept from an `IConceptChains`. Thus a rule of a base concept applies to the parts of its derived concepts. The check reads the chains from the facts files in `State/Facts/`, then from the library facts that the engine ships, then from the definition that the job loaded (the build job) or from the compilation (the analyzer). A concept with no chain gives a `UMP030802` warning "no facts of concept X", and it matches only itself. The analyzer does not check the types of a project if a concept has no chain (`UMP030807`, info). The build job checks them.
 
-Each rule form of the definition API has a form as data. A new trait needs a line in `TraitKind`, `TraitExport`, `TraitTag` and `TraitFit`, and the export fails until then.
+Each rule form of the definition API has a form as data. A trait is data of `TypeTag` names: `TraitExport` maps each trait of the definition API to them. A new trait needs a line in `TraitExport`, and the export fails until then. If the trait needs a new type fact, add a `TypeTag` record and write it in the facts.
 
 ### Facts file
 
@@ -177,7 +177,7 @@ The findings of the model rules, the diagnostics of the analyzer and the severit
 
 | Topic | DLL facts | Compile facts |
 |---|---|---|
-| Place of a denied use | Line of the sequence point of the use | Line and column of the use |
+| Place of a use | Line of the sequence point of the use | Line and column of the use |
 | Place of a type | First method body | Type name |
 | Razor view | `_razor.g.cs` path | `.razor` file |
 | `nameof`, constants, enum values | Not a use | A use |
