@@ -133,7 +133,7 @@ It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `Desi
 
 The `notCompiled` list of a facts file leaves out the files in the ignored folders.
 
-An editor compile reads `State/` of the last build (`ModelRun.Load`):
+An editor compile reads `State/` of the last build (`ArchitectureLoader.Load`):
 
 | Case | Result |
 |---|---|
