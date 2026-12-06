@@ -121,5 +121,5 @@ sealed class SampleData {
             : new CountTypesVerb(CountTypesVerb.CountTypes, types[count.Counted.Type ?? Object], OptionTags.Set([oneKind]), limits));
     }
 
-    DataRule Trait(TraitRule rule) => new(Select(rule.Subjects), new AreVerb(AreVerb.Are, TraitTag.From(rule.Condition)));
+    DataRule Trait(TraitRule rule) => new(Select(rule.Subjects), new AreVerb(AreVerb.Are, rule.Condition));
 }

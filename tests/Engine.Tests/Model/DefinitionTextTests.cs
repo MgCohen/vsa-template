@@ -24,7 +24,7 @@ public sealed class DefinitionTextTests {
         var text = Samples.LayersData.Write();
         var rules = JsonNode.Parse(text)!["data"]!["rules"]!.AsArray();
 
-        Assert.That(text, Does.Contain("\"version\": 6").And.Not.Contain("Ui uses"));
+        Assert.That(text, Does.Contain("\"version\": 7").And.Not.Contain("Ui uses"));
         Assert.That(rules.Select(rule => rule!.AsObject().ContainsKey("id")), Has.None.True);
     }
 
@@ -40,7 +40,7 @@ public sealed class DefinitionTextTests {
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 
-    [TestCase("\"version\": 6", "\"version\": 9")]
+    [TestCase("\"version\": 7", "\"version\": 9")]
     [TestCase("\"parts\"", "\"pieces\"")]
     [TestCase("\"use\"", "\"never\"")]
     [TestCase("\"concept\"", "\"piece\"")]

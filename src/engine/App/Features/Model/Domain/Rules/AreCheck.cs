@@ -28,10 +28,9 @@ public sealed class AreCheck : ArchCheck {
         var data = model.Inputs.Definition;
         var isNested = type.Ref.FullName.Contains('+', StringComparison.Ordinal);
         foreach (var rule in data.Rules) {
-            if (rule.Verb is not AreVerb { Trait: TraitTag tag } || !Covers(data, rule.Selection, instance.Part)) {
+            if (rule.Verb is not AreVerb { Trait: var trait } || !Covers(data, rule.Selection, instance.Part)) {
                 continue;
             }
-            var trait = tag.ToTrait();
             var fit = new TraitFit(type.Tags);
             if (isNested && !trait.ReadsNestedTypes || fit.Has(trait)) {
                 continue;

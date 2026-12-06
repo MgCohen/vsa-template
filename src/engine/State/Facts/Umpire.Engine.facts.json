@@ -13261,6 +13261,442 @@
       ]
     },
     {
+      "ref": "Facts.Infrastructure.Json.DataNodeConverter, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Infrastructure/Json/DataNodeConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Infrastructure.Json.DataNodeConverter+TagForm, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "FormOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Infrastructure.Json.DataNodeConverter+TagForm, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "forms"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CanConvert(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WordsOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "forms"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "TypeKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WordsField"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WordsOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FormOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WordsOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CanConvert(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.DataNodeConverter+Converter`1, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Activator, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.Assembly, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.BindingFlags, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.FieldInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Facts.Infrastructure.Json.DataNodeConverter+Converter`1, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Infrastructure/Json/DataNodeConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Infrastructure.Json.DataNodeConverter+TagForm, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Facts.Infrastructure.Json.DataNodeConverter+TagForm>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Facts.Infrastructure.Json.DataNodeConverter+TagForm>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonElement, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonElement, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Utf8JsonWriter,T,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Utf8JsonReader, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Utf8JsonWriter, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Utf8JsonWriter,T,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Utf8JsonWriter,T,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.RecordField, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.DataNodeConverter, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.PropertyInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonDocument, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonException, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonProperty, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonSerializer, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonTokenType, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonValueKind, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.RecordShape, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Facts.Infrastructure.Json.DataNodeConverter+TagForm, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Infrastructure/Json/DataNodeConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Facts.Infrastructure.Json.DataNodeConverter+TagForm, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Words"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Words"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Type"
+        },
+        {
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.DataNodeConverter+TagForm, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Facts.Infrastructure.Json.JsonFileRepository`2, Umpire.Engine",
       "local": true,
       "paths": [
@@ -13723,7 +14159,7 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter, Umpire.Engine",
+          "target": "Facts.Infrastructure.Json.DataNodeConverter, Umpire.Engine",
           "args": []
         },
         {
@@ -13734,6 +14170,11 @@
         {
           "kind": "Use",
           "target": "Facts.Infrastructure.Json.TagSetConverter, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.TraitConverter, Umpire.Engine",
           "args": []
         },
         {
@@ -13889,442 +14330,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Facts.Infrastructure.Json.RecordTagConverter, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Facts/Infrastructure/Json/RecordTagConverter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter+TagForm, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "FormOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter+TagForm, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "forms"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CanConvert(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "WordsOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "forms"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "TypeKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "WordsField"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "WordsOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
-          "args": [],
-          "access": "Public",
-          "member": "CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
-          "args": [],
-          "access": "Public",
-          "member": "CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "FormOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "WordsOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CanConvert(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CreateConverter(System.Type,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter+Converter`1, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Activator, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.Assembly, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.BindingFlags, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.FieldInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Facts.Infrastructure.Json.RecordTagConverter+Converter`1, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Facts/Infrastructure/Json/RecordTagConverter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter+TagForm, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Facts.Infrastructure.Json.RecordTagConverter+TagForm>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Facts.Infrastructure.Json.RecordTagConverter+TagForm>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonElement, System.Text.Json",
-          "args": [],
-          "access": "Internal",
-          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonElement, System.Text.Json",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
-          "args": [],
-          "access": "Internal",
-          "member": "Make(System.String,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.Text.Json.Utf8JsonWriter,T,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.Utf8JsonReader, System.Text.Json",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.Utf8JsonWriter, System.Text.Json",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.Text.Json.Utf8JsonWriter,T,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.Text.Json.Utf8JsonWriter,T,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.RecordField, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.String,Umpire.CheckModel.RecordField,System.Nullable`1<System.Text.Json.JsonElement>,System.Text.Json.JsonSerializerOptions)"
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.PropertyInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonDocument, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonException, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonProperty, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonSerializer, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonTokenType, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonValueKind, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.RecordShape, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Facts.Infrastructure.Json.RecordTagConverter+TagForm, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Facts/Infrastructure/Json/RecordTagConverter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Facts.Infrastructure.Json.RecordTagConverter+TagForm, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Words"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Words"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Type"
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter+TagForm, Umpire.Engine",
           "args": []
         }
       ]
@@ -14930,6 +14935,70 @@
         {
           "kind": "Use",
           "target": "System.Text.Json.JsonTokenType, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Facts.Infrastructure.Json.TraitConverter, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Infrastructure/Json/TraitConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Facts.Infrastructure.Json.TextConverter`1, Umpire.Engine",
+          "args": [
+            "Umpire.CheckModel.Trait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Format(Umpire.CheckModel.Trait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Format(Umpire.CheckModel.Trait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.FormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonException, System.Text.Json",
           "args": []
         }
       ]
@@ -27457,11 +27526,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.CheckModel.TraitTag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.CheckModel.Trust, Umpire.Engine",
           "args": []
         },
@@ -27624,7 +27688,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
@@ -27644,7 +27708,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,Umpire.CheckModel.ITraitTag)"
+          "member": ".ctor(System.String,Umpire.CheckModel.Trait)"
         },
         {
           "kind": "Expose",
@@ -27669,14 +27733,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.ITraitTag, Umpire.Engine",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,Umpire.CheckModel.ITraitTag)"
+          "member": ".ctor(System.String,Umpire.CheckModel.Trait)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.ITraitTag, Umpire.Engine",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
           "args": [],
           "access": "Public",
           "member": "Trait"
@@ -29444,7 +29508,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
@@ -29591,7 +29655,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
@@ -34443,11 +34507,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.CheckModel.TraitTag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.CheckModel.UnderFilter, Umpire.Engine",
           "args": []
         },
@@ -38973,6 +39032,27 @@
       ]
     },
     {
+      "ref": "Umpire.CheckModel.IDataNode, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Domain/Shared/ProjectFacts/IDataNode.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Type"
+        }
+      ]
+    },
+    {
       "ref": "Umpire.CheckModel.IFileState, Umpire.Engine",
       "local": true,
       "paths": [
@@ -39084,7 +39164,7 @@
       "relations": [
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
@@ -39110,7 +39190,7 @@
       "relations": [
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
@@ -39136,12 +39216,12 @@
       "relations": [
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
           "args": []
         }
       ]
@@ -39160,52 +39240,12 @@
       "relations": [
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.ITag, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Facts/Domain/Shared/ProjectFacts/ITag.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": [
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Type"
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.ITraitTag, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/ITraitTag.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": [
-        {
-          "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
           "args": []
         }
       ]
@@ -39224,7 +39264,7 @@
       "relations": [
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         }
       ]
@@ -39256,17 +39296,17 @@
         },
         {
           "kind": "Implements",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Implements",
           "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Implements",
           "target": "Umpire.CheckModel.IPairFilter, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
           "args": []
         },
         {
@@ -39596,12 +39636,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ILimit, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.ILimit, Umpire.Engine",
           "args": []
         },
         {
@@ -40377,7 +40417,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {
@@ -49160,6 +49200,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Plain"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
@@ -49177,7 +49224,42 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "And"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "Inside(Umpire.CheckModel.TraitKind)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NotWord"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Or"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Plain"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
         },
         {
           "kind": "Expose",
@@ -49195,6 +49277,34 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait+Words, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Join(Umpire.CheckModel.Trait+Words)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait+Words, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "One(Umpire.CheckModel.Trait+Words)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Join(Umpire.CheckModel.Trait+Words)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "One(Umpire.CheckModel.Trait+Words)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.CheckModel.Trait, Umpire.Engine",
           "args": [],
           "access": "Public",
@@ -49209,10 +49319,24 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
           "args": [],
           "access": "Internal",
           "member": "Inside(Umpire.CheckModel.TraitKind)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Plain"
         },
         {
           "kind": "Expose",
@@ -49235,12 +49359,104 @@
         },
         {
           "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Enum, netstandard",
           "args": []
         },
         {
           "kind": "Use",
+          "target": "System.FormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.CheckModel.Trait+Words, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Model/Domain/Definition/Trait.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed",
+        "mutable:members:'at'"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "at"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "all"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Next"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Take()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Char, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringSplitOptions, netstandard",
           "args": []
         }
       ]
@@ -49461,156 +49677,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.TraitRule, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.TraitTag, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/TraitTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.TraitTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.CheckModel.ITraitTag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ITraitTag>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Words"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ITraitTag>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AllOf"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AnyOf"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Not"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Type"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Words"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ITraitTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ITraitTag>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ITraitTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.CheckModel.Trait)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "ToTrait()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.CheckModel.Trait)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
           "args": []
         }
       ]
@@ -51124,17 +51190,17 @@
         },
         {
           "kind": "Implements",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Implements",
           "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Implements",
           "target": "Umpire.CheckModel.IPartFilter, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
           "args": []
         },
         {
@@ -51505,7 +51571,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.CheckModel.ITag, Umpire.Engine",
+          "target": "Umpire.CheckModel.IDataNode, Umpire.Engine",
           "args": []
         },
         {

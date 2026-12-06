@@ -155,5 +155,5 @@ public sealed class DefinitionExport {
 
     DataRule Trait(Api.TraitRule rule) => new(
         Selection(rule.Subjects),
-        new AreVerb(AreVerb.Are, TraitTag.From(TraitExport.Of(rule.Condition))));
+        new AreVerb(AreVerb.Are, TraitExport.Of(rule.Condition)));
 }

@@ -4,9 +4,9 @@ using System.Text.Json;
 using Facts.Infrastructure.Json;
 using Umpire.CheckModel;
 
-public sealed class RecordTagConverterTests {
+public sealed class DataNodeConverterTests {
     [Test]
-    public void A_tag_with_no_data_is_a_word_and_a_tag_with_data_is_an_object() {
+    public void A_node_with_no_data_is_a_word_and_a_node_with_data_is_an_object() {
         IVerb verb = new CountVerb(CountVerb.Count, 2, OptionTags.Set([DataTag.Depth.Self]), [new Limit(Limit.AtLeast, 1)]);
 
         var text = JsonFiles.Default.Write(verb);

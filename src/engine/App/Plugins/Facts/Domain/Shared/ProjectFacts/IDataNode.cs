@@ -1,5 +1,5 @@
 namespace Umpire.CheckModel;
 
-public interface ITag {
+public interface IDataNode {
     string Type { get; }
 }

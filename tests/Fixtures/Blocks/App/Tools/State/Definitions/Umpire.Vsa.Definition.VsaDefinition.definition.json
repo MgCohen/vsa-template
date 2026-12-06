@@ -1,6 +1,6 @@
 {
   "data": {
-    "version": 6,
+    "version": 7,
     "name": 55,
     "kernel": 28,
     "tags": [
@@ -3452,13 +3452,7 @@
         },
         "verb": {
           "type": "are",
-          "trait": {
-            "type": "anyOf",
-            "of": [
-              "record",
-              "abstract"
-            ]
-          }
+          "trait": "record or abstract"
         }
       },
       {

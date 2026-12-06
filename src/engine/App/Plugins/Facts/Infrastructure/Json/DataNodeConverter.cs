@@ -5,26 +5,26 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Umpire.CheckModel;
 
-public sealed class RecordTagConverter : JsonConverterFactory {
+public sealed class DataNodeConverter : JsonConverterFactory {
     const string TypeKey = "type";
     const string WordsField = "Words";
 
-    readonly IReadOnlyList<TagForm> forms = [.. typeof(ITag).Assembly.GetTypes().Select(FormOf).OfType<TagForm>()];
+    readonly IReadOnlyList<TagForm> forms = [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<TagForm>()];
 
-    public override bool CanConvert(Type typeToConvert) => typeof(ITag).IsAssignableFrom(typeToConvert);
+    public override bool CanConvert(Type typeToConvert) => typeof(IDataNode).IsAssignableFrom(typeToConvert);
 
     public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options) =>
         (JsonConverter)Activator.CreateInstance(typeof(Converter<>).MakeGenericType(typeToConvert), forms)!;
 
     static TagForm? FormOf(Type type) =>
-        !type.IsAbstract && typeof(ITag).IsAssignableFrom(type) && WordsOf(type) is { } words ? new TagForm(type, words) : null;
+        !type.IsAbstract && typeof(IDataNode).IsAssignableFrom(type) && WordsOf(type) is { } words ? new TagForm(type, words) : null;
 
     static IReadOnlyList<string>? WordsOf(Type type) =>
         type.GetField(WordsField, BindingFlags.Public | BindingFlags.Static)?.GetValue(null) as IReadOnlyList<string>;
 
     sealed record TagForm(Type Type, IReadOnlyList<string> Words);
 
-    sealed class Converter<T>(IReadOnlyList<TagForm> forms) : JsonConverter<T> where T : ITag {
+    sealed class Converter<T>(IReadOnlyList<TagForm> forms) : JsonConverter<T> where T : IDataNode {
         public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) {
             if (reader.TokenType == JsonTokenType.String) {
                 return Make(reader.GetString()!, null, options);

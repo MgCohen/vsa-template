@@ -11,7 +11,7 @@ public sealed record DefinitionData(
     IReadOnlyList<FolderAlias> FolderAliases,
     IReadOnlyList<DataPart> Parts,
     IReadOnlyList<DataRule> Rules) {
-    public const int CurrentVersion = 6;
+    public const int CurrentVersion = 7;
 
     public TypeName NameType => Types[Name].TypeName;
 
