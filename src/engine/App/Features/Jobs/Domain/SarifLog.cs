@@ -49,7 +49,7 @@ public sealed class SarifLog : Entity<string> {
 
     public sealed record ArtifactLocation(string Uri, string? UriBaseId = null);
 
-    public sealed record Region(int StartLine, int StartColumn, int? CharLength);
+    public sealed record Region(int StartLine, int? StartColumn, int? CharLength);
 
     public sealed record LogicalLocation(string FullyQualifiedName, string Kind);
 

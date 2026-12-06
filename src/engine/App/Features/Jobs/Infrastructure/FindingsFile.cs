@@ -15,6 +15,7 @@ public static class FindingsFile {
     const string ToolName = "Umpire";
     const string TypeKind = "type";
     const string Here = ".";
+    const string FileScheme = "file:";
 
     // The path of --findings, else findings.sarif in the folder of --bin, if that folder exists. Else no file.
     public static string? PathOf(string findings, string bin) =>
@@ -41,8 +42,7 @@ public static class FindingsFile {
         var blocks = run.Properties?.Umpire.Blocks ?? new Dictionary<string, string>();
         return new SavedFindings(
             [.. run.Results.Select(r => FindingOf(root, r))],
-            blocks.ToDictionary(
-                pair => PathOf(root, new ArtifactLocation(pair.Key, RootId)), pair => pair.Value, StringComparer.OrdinalIgnoreCase));
+            blocks.ToDictionary(pair => FolderOf(root, pair.Key), pair => pair.Value, StringComparer.OrdinalIgnoreCase));
     }
 
     public static SarifLog Of(string root, IReadOnlyList<Finding> findings, IReadOnlyDictionary<string, string> blocks) {
@@ -64,7 +64,7 @@ public static class FindingsFile {
 
     static Result ResultOf(string root, Finding finding) {
         var logical = finding.Subject is { } subject ? new[] { new LogicalLocation(subject.FullName, TypeKind) } : null;
-        var region = finding.Line is { } line ? new Region(line, finding.Column ?? 1, finding.Length) : null;
+        var region = finding.Line is { } line ? new Region(line, finding.Column, finding.Length) : null;
         var physical = finding.File is { } file ? new PhysicalLocation(LocationOf(root, file), region) : null;
         var locations = physical is null && logical is null ? null : new[] { new Location(physical, logical) };
         var block = finding.Block is { } folder ? LocationOf(root, folder).Uri : null;
@@ -88,26 +88,38 @@ public static class FindingsFile {
             Rule = umpire.Rule,
             Part = umpire.Part,
             Instance = umpire.Instance,
-            Block = umpire.Block is { } block ? PathOf(root, new ArtifactLocation(block, RootId)) : null,
+            Block = umpire.Block is { } block ? FolderOf(root, block) : null,
             Lowered = umpire.Lowered,
             Data = umpire.Data,
         };
     }
 
+    // A path under the root: an escaped relative URI with the base id ROOT. Another path: an absolute file URI.
     static ArtifactLocation LocationOf(string root, string path) {
         var folder = Folder(root);
         var full = Path.GetFullPath(path);
         if ((full + Path.DirectorySeparatorChar).Equals(folder, StringComparison.OrdinalIgnoreCase)) {
             return new ArtifactLocation(Here, RootId);
         }
-        return full.StartsWith(folder, StringComparison.OrdinalIgnoreCase)
-            ? new ArtifactLocation(full.Substring(folder.Length).Replace(Path.DirectorySeparatorChar, '/'), RootId)
-            : new ArtifactLocation(new Uri(full).AbsoluteUri);
+        if (!full.StartsWith(folder, StringComparison.OrdinalIgnoreCase)) {
+            return new ArtifactLocation(new Uri(full).AbsoluteUri);
+        }
+        var parts = full.Substring(folder.Length).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        return new ArtifactLocation(string.Join("/", parts.Select(Uri.EscapeDataString)), RootId);
     }
 
     static string PathOf(string root, ArtifactLocation location) => location.UriBaseId == RootId
-        ? Path.GetFullPath(Path.Combine(root, location.Uri.Replace('/', Path.DirectorySeparatorChar)))
+        ? Trimmed(Path.GetFullPath(Path.Combine(root, Uri.UnescapeDataString(location.Uri).Replace('/', Path.DirectorySeparatorChar))))
         : new Uri(location.Uri).LocalPath;
+
+    // The text of a block folder: a relative URI under the root, or an absolute file URI.
+    static string FolderOf(string root, string text) =>
+        PathOf(root, text.StartsWith(FileScheme, StringComparison.Ordinal) ? new ArtifactLocation(text) : new ArtifactLocation(text, RootId));
+
+    static string Trimmed(string path) {
+        var trimmed = path.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        return trimmed.EndsWith(":", StringComparison.Ordinal) || trimmed.Length == 0 ? path : trimmed;
+    }
 
     static string Folder(string root) => Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
         + Path.DirectorySeparatorChar;

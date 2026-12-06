@@ -1,5 +1,6 @@
 namespace Jobs.Infrastructure;
 
+using Changes.Slices.FindBlockStamp;
 using Jobs.Domain;
 using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
@@ -21,21 +22,24 @@ public sealed class FindingsCache {
 
     public string? File { get; }
 
-    // A part of the run text of the block stamp: a run with another findings file has another stamp.
-    public string Run => File ?? "";
+    // A part of the run text of the block stamp: a stamp of a run with a findings file never skips a run with no file.
+    // It has no path, so a stamp does not change with the folder of the clone.
+    public string Run => File is null ? "none" : "file";
 
     public static FindingsCache Of(OperationLog log, string findings, string bin) => new(log, FindingsFile.PathOf(findings, bin));
 
     // True if the block can skip its check: the log gets the findings of the block from the last file.
     public bool Replay(string block, string stamp) {
+        var key = Key(block);
         if (File is null) {
+            log.Add([ChangesCodes.Skipped(block)]);
             return true;
         }
-        var key = Key(block);
         if (last is null || !last.Blocks.TryGetValue(key, out var saved) || saved != stamp) {
             return false;
         }
-        log.Add(last.Findings.Where(f => f.Block is { } folder && Key(folder) == key).Select(Restored));
+        log.Add(last.Findings.Where(f => IsOf(f, key)).Select(Restored));
+        log.Add([ChangesCodes.Skipped(block)]);
         stamps[key] = stamp;
         return true;
     }
@@ -45,10 +49,11 @@ public sealed class FindingsCache {
         if (File is null) {
             return log.OnlyInfoSince(before);
         }
-        if (!log.Findings.Skip(before).All(f => f.Severity == FindingSeverity.Info || f.Kind == FindingKind.Rule && f.Block is not null)) {
+        var key = Key(block);
+        if (!log.Findings.Skip(before).All(f => f.Severity == FindingSeverity.Info || f.Kind == FindingKind.Rule && IsOf(f, key))) {
             return false;
         }
-        stamps[Key(block)] = stamp;
+        stamps[key] = stamp;
         return true;
     }
 
@@ -64,6 +69,9 @@ public sealed class FindingsCache {
     static Finding Restored(Finding finding) => finding.Lowered is { Reason: LoweredReason.Mode } lowered
         ? finding with { Severity = lowered.From, Lowered = null }
         : finding;
+
+    static bool IsOf(Finding finding, string key) =>
+        finding.Block is { } folder && string.Equals(Key(folder), key, StringComparison.OrdinalIgnoreCase);
 
     static string Key(string folder) => Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 }

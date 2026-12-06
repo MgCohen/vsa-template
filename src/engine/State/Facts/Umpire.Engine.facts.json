@@ -4181,14 +4181,33 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Skipped(System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
           "member": "BlockSame"
         },
         {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Skipped(System.String)"
+        },
+        {
           "kind": "Use",
           "target": "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": []
         },
         {
@@ -4373,13 +4392,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Skipped(System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Threading.Tasks.Task`1, netstandard",
           "args": [],
           "access": "Public",
@@ -4428,11 +4440,6 @@
         },
         {
           "kind": "Use",
-          "target": "Changes.Slices.FindBlockStamp.ChangesCodes, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Facts.Domain.Shared.BlockEntry, Umpire.Engine",
           "args": []
         },
@@ -4453,17 +4460,17 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Boolean, netstandard",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.String, netstandard",
           "args": []
         },
         {
@@ -16842,7 +16849,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.Nullable`1<System.Int32>,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -16870,7 +16877,7 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.Nullable`1<System.Int32>,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -16878,6 +16885,13 @@
           "args": [],
           "access": "Public",
           "member": "CharLength"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "StartColumn"
         },
         {
           "kind": "Use",
@@ -17644,6 +17658,13 @@
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
           "access": "Internal",
+          "member": "IsOf(Operations.Domain.Shared.Finding,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
           "member": "Restored(Operations.Domain.Shared.Finding)"
         },
         {
@@ -17666,6 +17687,13 @@
           "args": [],
           "access": "Public",
           "member": "Of(Operations.Infrastructure.OperationLog,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsOf(Operations.Domain.Shared.Finding,System.String)"
         },
         {
           "kind": "Expose",
@@ -17701,6 +17729,13 @@
           "args": [],
           "access": "Internal",
           "member": ".ctor(Operations.Infrastructure.OperationLog,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsOf(Operations.Domain.Shared.Finding,System.String)"
         },
         {
           "kind": "Expose",
@@ -17760,6 +17795,11 @@
         },
         {
           "kind": "Use",
+          "target": "Changes.Slices.FindBlockStamp.ChangesCodes, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Jobs.Infrastructure.FindingsFile, Umpire.Engine",
           "args": []
         },
@@ -17790,6 +17830,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
           "args": []
         },
@@ -17811,6 +17856,11 @@
         {
           "kind": "Use",
           "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
           "args": []
         }
       ]
@@ -17991,6 +18041,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "FileScheme"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "FindingOf(System.String,Jobs.Domain.SarifLog+Result)"
         },
         {
@@ -17999,6 +18056,13 @@
           "args": [],
           "access": "Internal",
           "member": "Folder(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FolderOf(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -18062,6 +18126,13 @@
           "args": [],
           "access": "Internal",
           "member": "ToolName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Trimmed(System.String)"
         },
         {
           "kind": "Expose",

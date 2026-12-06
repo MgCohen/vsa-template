@@ -40,11 +40,11 @@ public sealed class AreCheck : ArchCheck {
                 continue;
             }
             var file = instance.Files[0];
-            var position = input.Files.Find(file, type.Ref.Name.Split('`')[0], 0, true) ?? SourcePosition.None;
+            var position = input.Files.Find(file, type.Ref.Name.Split('`')[0], 0, true);
             var ruleText = $"{Text(data, rule.Selection)} types are {trait}";
             var text = $"{type.Ref.Name} is in {instance.Where}, but {fit.Miss(trait)}, so it breaks the rule "
                 + $"\"{ruleText}\". Change the type, or move it to another part.";
-            var finding = new Finding(wrongTrait.Id, FindingSeverity.Error, text, file, position.Line, position.Column, Subject: type.Ref) {
+            var finding = new Finding(wrongTrait.Id, FindingSeverity.Error, text, file, position?.Line, position?.Column, Subject: type.Ref) {
                 Rule = ruleText,
                 Part = instance.Part.Id,
                 Instance = instance.Path,

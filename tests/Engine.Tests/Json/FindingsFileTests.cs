@@ -1,6 +1,7 @@
 using Engine.Tests.Json.Sarif;
 using Jobs.Infrastructure;
 using Operations.Domain.Shared;
+using Operations.Infrastructure;
 using Umpire.Architecture;
 
 namespace Engine.Tests.Json;
@@ -33,6 +34,10 @@ public sealed class FindingsFileTests {
         new Finding("UMP010101", FindingSeverity.Warning, "A line is long.", Path.Combine(root, "A.cs"), 1, 121, Length: 7),
         new Finding("CS0103", FindingSeverity.Error, "The name does not exist.", Path.Combine(Path.GetTempPath(), "Other.cs"), 2, 1),
         new Finding("UMP030805", FindingSeverity.Info, "The check is not complete.") { Kind = FindingKind.Data },
+        new Finding("UMP020303", FindingSeverity.Error, "A type in a used block.", Path.Combine(root, "My App #1", "A b.cs"), 4) {
+            Kind = FindingKind.Rule,
+            Block = Path.Combine(Path.GetTempPath(), "umpire-used-block"),
+        },
     ];
 
     [Test]
@@ -40,6 +45,25 @@ public sealed class FindingsFileTests {
         FindingsFile.Write(File, root, Findings);
 
         Assert.That(FindingsFile.Read(File), Is.EqualTo(Findings));
+    }
+
+    [Test]
+    public void The_cache_gives_the_findings_of_a_block_with_the_same_stamp_and_their_severity_before_the_mode() {
+        var block = Path.Combine(root, "Game");
+        var lowered = new Finding("UMP020303", FindingSeverity.Warning, "text") {
+            Kind = FindingKind.Rule, Block = block, Lowered = new Lowered(FindingSeverity.Error, LoweredReason.Mode),
+        };
+        FindingsFile.Write(File, root, [lowered], new Dictionary<string, string> { [block] = "s1" });
+        var log = new OperationLog();
+        var cache = FindingsCache.Of(log, File, "");
+
+        Assert.Multiple(() => {
+            Assert.That(cache.Replay(block.ToUpperInvariant(), "s2"), Is.False);
+            Assert.That(cache.Replay(block.ToUpperInvariant(), "s1"), Is.True);
+            Assert.That(log.Findings.Where(f => f.Code == "UMP020303"), Is.EqualTo(new[] {
+                lowered with { Severity = FindingSeverity.Error, Lowered = null },
+            }));
+        });
     }
 
     [Test]
