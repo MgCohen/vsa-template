@@ -9,7 +9,8 @@ public sealed class DataNodeConverter : JsonConverterFactory {
     const string TypeKey = "type";
     const string WordsField = "Words";
 
-    readonly IReadOnlyList<NodeForm> forms = [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<NodeForm>()];
+    readonly IReadOnlyList<NodeForm> forms =
+        [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<NodeForm>()];
 
     public override bool CanConvert(Type typeToConvert) => typeof(IDataNode).IsAssignableFrom(typeToConvert);
 
@@ -17,7 +18,9 @@ public sealed class DataNodeConverter : JsonConverterFactory {
         (JsonConverter)Activator.CreateInstance(typeof(Converter<>).MakeGenericType(typeToConvert), forms)!;
 
     static NodeForm? FormOf(Type type) =>
-        !type.IsAbstract && typeof(IDataNode).IsAssignableFrom(type) && WordsOf(type) is { } words ? new NodeForm(type, words) : null;
+        !type.IsAbstract && typeof(IDataNode).IsAssignableFrom(type) && WordsOf(type) is { } words
+            ? new NodeForm(type, words)
+            : null;
 
     static IReadOnlyList<string>? WordsOf(Type type) =>
         type.GetField(WordsField, BindingFlags.Public | BindingFlags.Static)?.GetValue(null) as IReadOnlyList<string>;
@@ -54,6 +57,15 @@ public sealed class DataNodeConverter : JsonConverterFactory {
             writer.WriteEndObject();
         }
 
+        static object? Value(string word, RecordField field, JsonElement? data, JsonSerializerOptions options) {
+            if (data is { } fields && fields.TryGetProperty(field.Key, out var value)
+                && value.ValueKind != JsonValueKind.Null) {
+                return value.Deserialize(field.Property.PropertyType, options);
+            }
+            return field.Missing
+                ?? (field.IsOptional ? null : throw new JsonException($"{word} has no field {field.Key}."));
+        }
+
         T Make(string word, JsonElement? data, JsonSerializerOptions options) {
             var form = forms.FirstOrDefault(f => typeof(T).IsAssignableFrom(f.Type) && f.Words.Contains(word))
                 ?? throw new JsonException($"{word} is not a {typeof(T).Name}.");
@@ -62,13 +74,6 @@ public sealed class DataNodeConverter : JsonConverterFactory {
                 throw new JsonException($"{word} has the field {unknown}, but {form.Type.Name} does not have it.");
             }
             return (T)shape.Make(field => field.Key == TypeKey ? word : Value(word, field, data, options));
-        }
-
-        static object? Value(string word, RecordField field, JsonElement? data, JsonSerializerOptions options) {
-            if (data is { } fields && fields.TryGetProperty(field.Key, out var value) && value.ValueKind != JsonValueKind.Null) {
-                return value.Deserialize(field.Property.PropertyType, options);
-            }
-            return field.Missing ?? (field.IsOptional ? null : throw new JsonException($"{word} has no field {field.Key}."));
         }
     }
 }

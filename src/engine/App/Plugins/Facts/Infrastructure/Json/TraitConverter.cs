@@ -20,6 +20,9 @@ public sealed class TraitConverter(TagTypes tags) : JsonConverter<Trait> {
         }
         reader.Read();
         var key = reader.TokenType == JsonTokenType.PropertyName ? reader.GetString() : null;
+        if (key is not (AllOfKey or AnyOfKey or NotKey)) {
+            throw new JsonException($"The trait key {key ?? "(none)"} is not allOf, anyOf or not.");
+        }
         reader.Read();
         var of = JsonSerializer.Deserialize<List<Trait>>(ref reader, options)
             ?? throw new JsonException($"The trait key {key} has no list.");
@@ -32,8 +35,7 @@ public sealed class TraitConverter(TagTypes tags) : JsonConverter<Trait> {
             AnyOfKey when of.Count > 1 => new AnyOfTrait(of),
             NotKey when of.Count == 1 => new NotTrait(of[0]),
             AllOfKey or AnyOfKey => throw new JsonException($"The trait key {key} needs two or more traits."),
-            NotKey => throw new JsonException($"The trait key {key} needs one trait."),
-            _ => throw new JsonException($"The trait key {key} is not allOf, anyOf or not."),
+            _ => throw new JsonException($"The trait key {key} needs one trait."),
         };
     }
 
@@ -45,7 +47,7 @@ public sealed class TraitConverter(TagTypes tags) : JsonConverter<Trait> {
         var (key, of) = value switch {
             AllOfTrait all => (AllOfKey, all.Of),
             AnyOfTrait any => (AnyOfKey, any.Of),
-            NotTrait not => (NotKey, (IReadOnlyList<Trait>)[not.Of]),
+            NotTrait not => (NotKey, [not.Of]),
             _ => throw new JsonException($"The trait {value.GetType().Name} has no file form."),
         };
         writer.WriteStartObject();

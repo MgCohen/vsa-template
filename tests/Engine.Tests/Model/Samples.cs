@@ -33,6 +33,8 @@ static class Samples {
 
     public static RuleEntry Entry(TypeName concept) => new(concept);
 
+    public static TraitRule Static(TypeName concept) => new([Entry(concept)], TagTrait.Of<Api.TypeTag.Static>());
+
     public static DataPart Row(int concept, string folder) => new(concept, folder, OptionTags.Set(), [], [], folder);
 
     public static Selection Select(int concept) => new([new SelectionEntry(concept, OptionTags.Set(), [])], []);

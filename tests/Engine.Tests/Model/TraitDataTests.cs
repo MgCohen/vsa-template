@@ -29,7 +29,9 @@ public sealed class TraitDataTests {
     [TestCase("enum", "\"kind:enum\"")]
     [TestCase("delegate", "\"kind:delegate\"")]
     [TestCase("immutable", "{\"not\":[\"mutable\"]}")]
-    [TestCase("sealed and not abstract", "{\"allOf\":[{\"allOf\":[\"sealed\",\"kind:class\"]},{\"not\":[{\"allOf\":[\"abstract\",\"kind:class\"]}]}]}")]
+    [TestCase(
+        "sealed and not abstract",
+        "{\"allOf\":[{\"allOf\":[\"sealed\",\"kind:class\"]},{\"not\":[{\"allOf\":[\"abstract\",\"kind:class\"]}]}]}")]
     [TestCase("not (enum or delegate)", "{\"not\":[{\"anyOf\":[\"kind:enum\",\"kind:delegate\"]}]}")]
     public void A_trait_is_tag_names_in_the_data_and_keeps_its_text(string text, string data) {
         IVerb verb = new AreVerb(AreVerb.Are, TraitExport.Of(traits[text]));
@@ -51,9 +53,19 @@ public sealed class TraitDataTests {
     [TestCase("{\"oneOf\":[\"static\",\"record\"]}", "is not allOf, anyOf or not")]
     [TestCase("{\"not\":[\"static\"],\"anyOf\":[]}", "only one key")]
     [TestCase("3", "is a tag name, or an object")]
+    [TestCase("{}", "The trait key (none) is not allOf, anyOf or not")]
     public void A_wrong_trait_names_the_problem(string trait, string problem) =>
         Assert.That(() => JsonFiles.Default.Read<IVerb>($"{{\"type\":\"are\",\"trait\":{trait}}}"),
             Throws.InstanceOf<Exception>().With.Message.Contains(problem));
+
+    [Test]
+    public void An_all_of_a_record_and_kind_class_keeps_both_halves_in_its_text() {
+        var text = "{\"type\":\"are\",\"trait\":{\"allOf\":[\"record\",\"kind:class\"]}}";
+
+        var read = (AreVerb)JsonFiles.Default.Read<IVerb>(text)!;
+
+        Assert.That(read.Trait.Text, Is.EqualTo("record and class"));
+    }
 
     static string Compact(string text) => string.Concat(text.Where(c => !char.IsWhiteSpace(c)));
 }

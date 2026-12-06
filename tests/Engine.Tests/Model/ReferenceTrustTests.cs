@@ -106,8 +106,11 @@ public sealed class ReferenceTrustTests {
     }
 
     static SampleDefinition Definition => Samples.Layers with {
-        Traits = [new TraitRule([Samples.Entry(Samples.Data)], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())],
-        Uses = [new UseRule([Samples.Entry(Samples.Data)], Umpire.Architecture.Permission.Allow, [Samples.Entry(Samples.Ui)])],
+        Traits = [Samples.Static(Samples.Data)],
+        Uses = [
+            new UseRule(
+                [Samples.Entry(Samples.Data)], Umpire.Architecture.Permission.Allow, [Samples.Entry(Samples.Ui)]),
+        ],
     };
 
     static SampleBuild Built() {

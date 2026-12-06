@@ -80,7 +80,8 @@ public sealed class DefinitionExport {
 
     DataType TypeRow(Type type) {
         var concept = resolved.Parts.FirstOrDefault(p => p.Concept!.GetType() == type);
-        return new DataType(type.FullName!, Assembly(type), OptionTags.Set(concept is null ? [] : OptionTags.Of(concept.ConceptOptions)));
+        var tags = OptionTags.Set(concept is null ? [] : OptionTags.Of(concept.ConceptOptions));
+        return new DataType(type.FullName!, Assembly(type), tags);
     }
 
     DataPart Row(Api.Part part) {
@@ -130,7 +131,9 @@ public sealed class DefinitionExport {
         var shared = entries.Count > 0 && entries.All(e => e.Filters.SequenceEqual(entries[0].Filters));
         return new Selection(
             [.. entries.Select(e => new SelectionEntry(
-                types[e.Target], OptionTags.Set(OptionTags.Of(e.Depth, e.Access, e.Boundary)), shared ? [] : Filters(e.Filters)))],
+                types[e.Target],
+                OptionTags.Set(OptionTags.Of(e.Depth, e.Access, e.Boundary)),
+                shared ? [] : Filters(e.Filters)))],
             shared ? Filters(entries[0].Filters) : []);
     }
 
@@ -144,12 +147,16 @@ public sealed class DefinitionExport {
 
     DataRule Use(Api.Rule rule) => new(
         Selection(rule.From),
-        new UseVerb(UseVerb.Use, Selection(rule.Targets), OptionTags.Set([rule.Permission == Api.Permission.Deny ? rule.Permission : null])));
+        new UseVerb(
+            UseVerb.Use,
+            Selection(rule.Targets),
+            OptionTags.Set([rule.Permission == Api.Permission.Deny ? rule.Permission : null])));
 
     DataRule Count(Api.Count count) => new(
         Selection(count.Subjects),
         count.Types
-            ? new CountTypesVerb(CountTypesVerb.CountTypes, types[count.Counted], OptionTags.Set([OneKind(count)]), Limits(count))
+            ? new CountTypesVerb(
+                CountTypesVerb.CountTypes, types[count.Counted], OptionTags.Set([OneKind(count)]), Limits(count))
             : new CountVerb(CountVerb.Count, types[count.Counted],
                 OptionTags.Set(OptionTags.Of(count.Depth, null, null), [OneKind(count)]), Limits(count)));
 

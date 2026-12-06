@@ -14,7 +14,7 @@ public sealed class RuleTests {
     [Test]
     public void A_finding_names_the_type_that_it_is_about() {
         using var temp = new TempState();
-        var app = temp.Load(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
+        var app = temp.Load(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store")));
 
@@ -38,7 +38,7 @@ public sealed class RuleTests {
     [Test]
     public void A_severity_of_the_block_replaces_the_severity_of_the_rule() {
         using var temp = new TempState();
-        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
+        temp.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
@@ -53,7 +53,7 @@ public sealed class RuleTests {
     [Test]
     public void A_severity_of_none_in_the_block_turns_a_rule_off() {
         using var temp = new TempState();
-        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
+        temp.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "none" } },
@@ -115,7 +115,7 @@ public sealed class RuleTests {
     public void The_immutable_trait_reads_a_nested_type_and_names_the_members() {
         using var temp = new TempState();
         var definition = Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], new NotTrait(TagTrait.Of<Umpire.Architecture.TypeTag.Mutable>()))],
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], new NotTrait(TagTrait.Of<Api.TypeTag.Mutable>()))],
         };
         var plain = Samples.Type("Screen+Part");
         var nested = plain with {

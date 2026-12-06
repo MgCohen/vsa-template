@@ -7,7 +7,8 @@ using Umpire.CheckModel;
 public sealed class DataNodeConverterTests {
     [Test]
     public void A_node_with_no_data_is_a_word_and_a_node_with_data_is_an_object() {
-        IVerb verb = new CountVerb(CountVerb.Count, 2, OptionTags.Set([Umpire.Architecture.Depth.Self]), [new Limit(Limit.AtLeast, 1)]);
+        IVerb verb = new CountVerb(
+            CountVerb.Count, 2, OptionTags.Set([Umpire.Architecture.Depth.Self]), [new Limit(Limit.AtLeast, 1)]);
 
         var text = JsonFiles.Default.Write(verb);
         var read = JsonFiles.Default.Read<IVerb>(text);

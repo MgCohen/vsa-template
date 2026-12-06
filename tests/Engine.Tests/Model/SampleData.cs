@@ -16,9 +16,13 @@ sealed class SampleData {
         }
         var all = new[] { new TypeName(definition.Name, "Sample.Definition") }
             .Concat(parts.SelectMany(p => p.Types.Prepend(p.Concept)))
-            .Concat(definition.Uses.SelectMany(u => u.From.Concat(u.To)).Concat(definition.Traits.SelectMany(t => t.Subjects))
+            .Concat(definition.Uses.SelectMany(u => u.From.Concat(u.To))
+                .Concat(definition.Traits.SelectMany(t => t.Subjects))
                 .Select(e => e.Concept))
-            .Distinct().OrderBy(t => t.FullName, StringComparer.Ordinal).ThenBy(t => t.Assembly, StringComparer.Ordinal).ToList();
+            .Distinct()
+            .OrderBy(t => t.FullName, StringComparer.Ordinal)
+            .ThenBy(t => t.Assembly, StringComparer.Ordinal)
+            .ToList();
         for (var i = 0; i < all.Count; i++) {
             types[all[i]] = i;
         }
@@ -29,9 +33,14 @@ sealed class SampleData {
     public static IEnumerable<TypeName> Concepts(DefinitionData data) =>
         data.Parts.Select(p => data.Types[p.Concept].TypeName).Distinct();
 
+    static IEnumerable<Api.Tag> Options(PartOptions options) =>
+        [
+            options.DefaultPermission, options.Boundary, options.SameConcept,
+            options.Depth, options.Access, options.Presence,
+        ];
+
     DefinitionData Make() => new(
-        DefinitionData.CurrentVersion, types[new TypeName(definition.Name, "Sample.Definition")],
-        definition.Kernel is { } kernel ? types.Keys.ToList().FindIndex(t => t.FullName == kernel) : null, OptionTags.Set(),
+        DefinitionData.CurrentVersion, types[new TypeName(definition.Name, "Sample.Definition")], null, OptionTags.Set(),
         [.. types.Keys.Select(t => new DataType(t.FullName, t.Assembly, OptionTags.Set()))],
         definition.FolderAliases,
         [.. parts.Select((p, i) => Row(p, i))],
@@ -59,14 +68,13 @@ sealed class SampleData {
         part.External is null ? null : DataPart.External,
         part.External);
 
-    static IEnumerable<Api.Tag> Options(PartOptions options) =>
-        [options.DefaultPermission, options.Boundary, options.SameConcept, options.Depth, options.Access, options.Presence];
-
     Selection Select(IReadOnlyList<RuleEntry> entries) =>
         new([.. entries.Select(e => new SelectionEntry(types[e.Concept], OptionTags.Set(), []))], []);
 
     DataRule Use(UseRule rule) => new(Select(rule.From), new UseVerb(
-        UseVerb.Use, Select(rule.To), OptionTags.Set([rule.Permission == Api.Permission.Deny ? rule.Permission : null])));
+        UseVerb.Use,
+        Select(rule.To),
+        OptionTags.Set([rule.Permission == Api.Permission.Deny ? rule.Permission : null])));
 
     DataRule Trait(TraitRule rule) => new(Select(rule.Subjects), new AreVerb(AreVerb.Are, rule.Condition));
 }

@@ -49,7 +49,8 @@ public sealed class BoundaryTests {
     [TestCase("Closed", null, CrossRule.InOther, "Allow")]
     public void A_rule_reaches_another_group_instance_only_when_the_group_is_open_or_the_rule_crosses_it(
         string options, string? group, CrossRule rule, string expected) {
-        var definition = new BoundaryDefinition(OptionValue.Of<Boundary>(options), OptionValue.OrNull<Boundary>(group), rule);
+        var definition = new BoundaryDefinition(
+            OptionValue.Of<Boundary>(options), OptionValue.OrNull<Boundary>(group), rule);
 
         Assert.That(definition.MayUse("a", "b"), Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }

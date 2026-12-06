@@ -63,7 +63,8 @@ public sealed class OptionsTests {
     [TestCase("Closed", true, "Open", "Allow")]
     public void Each_value_comes_from_the_part_then_the_concept_then_the_architecture_then_the_built_in_options(
         string? architecture, bool closedConcept, string? part, string expected) {
-        var definition = new OptionsDefinition(OptionValue.OrNull<Boundary>(architecture), closedConcept, OptionValue.OrNull<Boundary>(part));
+        var definition = new OptionsDefinition(
+            OptionValue.OrNull<Boundary>(architecture), closedConcept, OptionValue.OrNull<Boundary>(part));
 
         Assert.That(definition.MayUse(), Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
@@ -73,8 +74,13 @@ public sealed class OptionsTests {
         var options = new ResolvedDefinition(new EmptyDefinition()).Options;
         var builtIn = PartOptions.BuiltIn;
 
-        Assert.That(new object?[] { options.DefaultPermission, options.Boundary, options.SameConcept, options.Depth, options.Access, options.Presence },
-            Is.EqualTo(new object?[] { builtIn.DefaultPermission, builtIn.Boundary, builtIn.SameConcept, builtIn.Depth, builtIn.Access, builtIn.Presence }));
+        Assert.That(
+            new object?[] {
+                options.DefaultPermission, options.Boundary, options.SameConcept, options.Depth, options.Access, options.Presence,
+            },
+            Is.EqualTo(new object?[] {
+                builtIn.DefaultPermission, builtIn.Boundary, builtIn.SameConcept, builtIn.Depth, builtIn.Access, builtIn.Presence,
+            }));
     }
 
     [TestCase(typeof(User), typeof(OpenConcept), "Allow")]

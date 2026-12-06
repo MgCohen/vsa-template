@@ -44,7 +44,7 @@ public sealed class ModelJobTests {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen);
         SaveDefinition(temp.Block, Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())],
+            Traits = [Samples.Static(Samples.Ui)],
         });
 
         Assert.That((await Run(temp.Block)).Lines, Has.Some.Contains("error UMP020303: Screen is in Ui"));
@@ -98,7 +98,7 @@ public sealed class ModelJobTests {
     [Test]
     public async Task A_finding_in_Warn_mode_is_a_warning() {
         using var temp = new TempState();
-        Save(temp, Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] }, screen, store);
+        Save(temp, Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] }, screen, store);
 
         var result = await Run(temp.Block, mode: ReportMode.Warn);
 

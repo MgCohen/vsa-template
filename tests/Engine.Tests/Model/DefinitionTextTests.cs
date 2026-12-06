@@ -79,7 +79,9 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void Two_values_of_one_key_are_a_data_error() {
-        var data = Samples.LayersData with { Tags = OptionTags.Set([Umpire.Architecture.Permission.Allow, Umpire.Architecture.Permission.Deny]) };
+        var data = Samples.LayersData with {
+            Tags = OptionTags.Set([Umpire.Architecture.Permission.Allow, Umpire.Architecture.Permission.Deny]),
+        };
 
         Assert.That(() => DefinitionJson.Read(data.Write()),
             Throws.TypeOf<FormatException>().With.Message.Contains("more than one Permission tag"));

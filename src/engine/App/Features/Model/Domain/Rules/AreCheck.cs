@@ -76,7 +76,8 @@ public sealed class AreCheck : ArchCheck {
             AnyOfTrait any => any.Of.Any(Has),
             AllOfTrait all => all.Of.All(Has),
             NotTrait not => !Has(not.Of),
-            _ => throw new InvalidOperationException($"The trait {trait.GetType().Name} has no check. Add it to AreCheck."),
+            _ => throw new InvalidOperationException(
+                $"The trait {trait.GetType().Name} has no check. Add it to AreCheck."),
         };
 
         public string Miss(Trait trait) => trait switch {

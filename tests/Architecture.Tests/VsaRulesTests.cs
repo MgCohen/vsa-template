@@ -15,7 +15,9 @@ public sealed class VsaRulesTests {
         var user = Place("Feature", from);
         var target = Place("Feature", to, slice: "other");
 
-        Assert.That(MayUse(user, target).Permission, Is.EqualTo(OptionValue.Of<Permission>(expected)));
+        Assert.That(
+            MayUse(user, target).Permission,
+            Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     [TestCase(typeof(Umpire.Vsa.Handlers.Commands.BeforeCommandHook<>), "Handlers.Commands.Hooks")]
@@ -42,13 +44,17 @@ public sealed class VsaRulesTests {
     [TestCase("Handlers.Requests", "Domain", "Deny")]
     [TestCase("Views", "Handlers.Commands", "Deny")]
     public void A_kernel_layer_uses_only_the_layers_of_its_project_references(string from, string to, string expected) {
-        Assert.That(MayUse(Place("Kernel", from), Place("Kernel", to)).Permission, Is.EqualTo(OptionValue.Of<Permission>(expected)));
+        Assert.That(
+            MayUse(Place("Kernel", from), Place("Kernel", to)).Permission,
+            Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     [TestCase("Feature", "Feature", "Allow")]
     [TestCase("Feature", "Domain", "Deny")]
     public void The_app_host_uses_the_framework_entry_and_only_the_root_class_of_a_module(string group, string to, string expected) {
-        Assert.That(MayUse(Place("App", "Host"), Place(group, to)).Permission, Is.EqualTo(OptionValue.Of<Permission>(expected)));
+        Assert.That(
+            MayUse(Place("App", "Host"), Place(group, to)).Permission,
+            Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     [TestCase("Presenters", "Feature", "Domain.Shared", "B")]
@@ -91,7 +97,9 @@ public sealed class VsaRulesTests {
 
     [TestCase("Feature", "Handlers.Commands", "Allow")]
     public void The_app_class_and_the_modules_use_the_packs_of_the_app(string group, string user, string expected) {
-        Assert.That(MayUse(Place(group, user), Place("Pack", "Pack")).Permission, Is.EqualTo(OptionValue.Of<Permission>(expected)));
+        Assert.That(
+            MayUse(Place(group, user), Place("Pack", "Pack")).Permission,
+            Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     [Test]

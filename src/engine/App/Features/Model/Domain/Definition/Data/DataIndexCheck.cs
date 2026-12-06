@@ -97,7 +97,8 @@ static class DataIndexCheck {
         foreach (var tag in tags) {
             keyed.Add(tag is DataTag or PartOption
                 ? tag
-                : throw new FormatException($"{at} has the tag {tag}, but a data tag set takes only data tags and part options."));
+                : throw new FormatException(
+                    $"{at} has the tag {tag}, but a data tag set takes only data tags and part options."));
         }
         var errors = keyed.Validate();
         if (errors.Count > 0) {

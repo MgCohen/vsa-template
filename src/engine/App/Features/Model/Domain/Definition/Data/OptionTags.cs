@@ -17,9 +17,13 @@ public static class OptionTags {
     }
 
     public static IEnumerable<Tag?> Of(Api.PartOptions options) =>
-        [options.DefaultPermission, options.Boundary, options.SameConcept, options.Depth, options.Access, options.Presence];
+        [
+            options.DefaultPermission, options.Boundary, options.SameConcept,
+            options.Depth, options.Access, options.Presence,
+        ];
 
-    public static IEnumerable<Tag?> Of(Api.Depth? depth, Api.Access? access, Api.Boundary? boundary) => [depth, access, boundary];
+    public static IEnumerable<Tag?> Of(Api.Depth? depth, Api.Access? access, Api.Boundary? boundary) =>
+        [depth, access, boundary];
 
     public static Api.PartOptions Read(IReadOnlyTagSet<Tag> tags) => new() {
         DefaultPermission = tags.Find<Api.Permission>(),
