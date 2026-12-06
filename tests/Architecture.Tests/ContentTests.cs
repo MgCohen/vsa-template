@@ -7,8 +7,6 @@ using Definition = Umpire.Architecture.Definition;
 using static EngineCore.Tests.CountDefinition;
 
 public sealed class ContentTests {
-    static readonly string Mark = typeof(MarkAttribute).FullName!;
-
     [TestCase("ItemHook", true)]
     [TestCase("ItemHook`1", true)]
     [TestCase("ItemA", false)]
@@ -174,80 +172,6 @@ public sealed class ContentTests {
     }
 
     [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void An_attribute_in_another_part_fails() {
-        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
-
-        var results = definition.Places(Item("ItemA") with { Attributes = [Mark] }, MarkedTag());
-
-        Assert.That(results.Single().Message, Is.EqualTo(
-            "TagA in Tag (Boxes/a) has [MarkAttribute], but the rule \"MarkAttribute is only in Item\" keeps it in Item. "
-            + "Move the code with [MarkAttribute] to Item, or remove the attribute."));
-    }
-
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void A_type_with_two_places_can_be_in_each_of_them() {
-        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>().And<Tag>());
-
-        Assert.That(definition.Places(Item("ItemA") with { Attributes = [Mark] }, MarkedTag()), Is.Empty);
-    }
-
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void Two_place_rules_of_one_type_join_their_places() {
-        var definition = new CountDefinition(rules => {
-            rules.Type<MarkAttribute>().OnlyIn<Item>();
-            rules.Type<MarkAttribute>().OnlyIn<Tag>();
-        });
-
-        Assert.That(definition.Places(Item("ItemA") with { Attributes = [Mark] }, MarkedTag()), Is.Empty);
-    }
-
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void A_use_of_a_type_in_another_part_fails() {
-        var used = typeof(System.Text.StringBuilder).FullName!;
-        var definition = new CountDefinition(rules => rules.Type<System.Text.StringBuilder>().OnlyIn<Item>());
-
-        var results = definition.Places(Item("ItemA") with { References = [used] }, Fact("TagA", "a", typeof(ITagged)) with { References = [used] });
-
-        Assert.That(results.Single().Message, Is.EqualTo(
-            "TagA in Tag (Boxes/a) uses StringBuilder, but the rule \"StringBuilder is only in Item\" keeps it in Item. "
-            + "Move the code that uses StringBuilder to Item, or remove the use."));
-    }
-
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void A_base_class_is_a_use() {
-        var definition = new CountDefinition(rules => rules.Type<Tool>().OnlyIn<Item>());
-        var derived = Fact("TagA", "a", typeof(ITagged)) with { Bases = [typeof(ITagged).FullName!, typeof(Tool).FullName!] };
-
-        Assert.That(definition.Places(derived), Has.Count.EqualTo(1));
-    }
-
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void The_type_itself_is_not_a_use() {
-        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
-        var declaration = Fact("MarkAttribute", "a", typeof(ITagged)) with { FullName = Mark, Bases = [Mark] };
-
-        Assert.That(definition.Places(declaration), Is.Empty);
-    }
-
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void A_place_rule_of_a_concept_keeps_the_places_under_the_concept() {
-        var resolved = new ResolvedDefinition(new ShelfDefinition());
-        var onShelf = Marked("ItemA", "Shelves/s/Item");
-        var inCrate = Marked("ItemB", "Crates/c/Item");
-
-        var results = resolved.Places(resolved.Place([onShelf, inCrate], BlockFolder));
-
-        Assert.That(results.Single().Message, Does.StartWith("ItemB in Item (Crates/c/Item) has [MarkAttribute]"));
-    }
-
-    [Test]
     public void A_place_rule_of_a_concept_refuses_a_place_outside_the_concept() {
         var error = Assert.Throws<InvalidOperationException>(() => _ = new ResolvedDefinition(new LooseShelfDefinition()));
 
@@ -267,51 +191,13 @@ public sealed class ContentTests {
         });
     }
 
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void The_place_check_reads_a_nested_type() {
-        var definition = new CountDefinition(rules => rules.Type<MarkAttribute>().OnlyIn<Item>());
-        var nested = MarkedTag() with { IsNested = true };
-
-        Assert.That(definition.Places(nested), Has.Count.EqualTo(1));
-    }
-
-    [Test]
-    [Ignore("T3 PR 2: the type place rules item of the T3 design: the export writes no place rules (F12). See docs/t3-findings.md.")]
-    public void A_generic_attribute_matches_its_closed_form() {
-        var definition = new CountDefinition(rules => rules.Type<GroupMarkAttribute<int>>().OnlyIn<Item>());
-        var tag = Fact("TagA", "a", typeof(ITagged)) with { Attributes = [typeof(GroupMarkAttribute<>).FullName!] };
-
-        Assert.That(definition.Places(tag).Single().Message, Does.StartWith("TagA in Tag (Boxes/a) has [GroupMarkAttribute]"));
-    }
-
     static CountDefinition Named(Func<PartGroup, PartGroup> name) =>
         new(parts: box => name(box.Add<Item>()).And<Tag>().InParentFolder());
 
     static TypeFacts Item(string name, string box = "a") => Fact(name, box, typeof(ICounted));
 
-    static TypeFacts MarkedTag() => Fact("TagA", "a", typeof(ITagged)) with { Attributes = [Mark] };
-
     [AttributeUsage(AttributeTargets.All)]
     public class MarkAttribute : Attribute;
-
-    public sealed class DerivedMarkAttribute : MarkAttribute;
-
-    [AttributeUsage(AttributeTargets.All)]
-    public sealed class GroupMarkAttribute<T> : Attribute;
-
-    [DerivedMark]
-    public sealed class MarkedByDerived;
-
-    public class Tool;
-
-    public sealed record Shelf : Block {
-        public override string Folder => "Shelves";
-
-        protected override void Rules(RuleBook rules) {
-            rules.Type<MarkAttribute>().OnlyIn<Item>();
-        }
-    }
 
     public sealed record LooseShelf : Block {
         public override string Folder => "Shelves";
@@ -323,16 +209,6 @@ public sealed class ContentTests {
 
     public sealed record Crate : Concept {
         public override string Folder => "Crates";
-    }
-
-    static TypeFacts Marked(string name, string folder) =>
-        new($"App.{name}", name, "App", new Source($"{BlockFolder}/{folder}/{name}.cs", 1), [], [], [], []) { Attributes = [Mark] };
-
-    sealed class ShelfDefinition : Definition {
-        protected override void Define(Part block, Part kernel) {
-            block.AddGroup<Shelf>().Add<Item>();
-            block.AddGroup<Crate>().Add<Item>();
-        }
     }
 
     sealed class LooseShelfDefinition : Definition {

@@ -7,7 +7,6 @@ public sealed class Part {
 
     internal Part(
         DataPart row,
-        int position,
         Part? parent,
         TypeName concept,
         IEnumerable<string> bases,
@@ -15,7 +14,6 @@ public sealed class Part {
         TypeName? takenBy) {
         this.row = row;
         this.bases = new HashSet<string>(bases, StringComparer.Ordinal) { concept.FullName };
-        Position = position;
         Parent = parent;
         Concept = concept;
         Types = types;
@@ -26,10 +24,8 @@ public sealed class Part {
         parent?.children.Add(this);
     }
 
-    public int Position { get; }
     public string Id => row.Id;
     public Part? Parent { get; }
-    public IReadOnlyList<Part> Children => children;
     public IReadOnlyList<Part> Ancestry { get; }
     public IReadOnlyList<Part> Groups { get; }
     public TypeName Concept { get; }
@@ -40,7 +36,6 @@ public sealed class Part {
     public bool IsGroup => row.Has(PartTag.Group);
     public bool IsBlockPlace => row.Has(PartTag.BlockPlace);
     public bool IsKernelRoot => row.Has(PartTag.KernelRoot);
-    public bool IsBlock => row.Has(PartTag.Block);
     public bool IsApp => Is(Parts.AppConcept);
     public string? External => row.Type == DataPart.External ? row.Assembly : null;
     public bool IsExternal => External is not null;

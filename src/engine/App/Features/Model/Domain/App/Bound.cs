@@ -5,7 +5,7 @@ sealed record Bound(Part Part, IReadOnlyDictionary<string, string> Values, bool 
 
     public string Path => PathOf(Part);
 
-    public string PathOf(Part part) =>
+    string PathOf(Part part) =>
         Values.Aggregate(part.Path, (path, value) => path.Replace($"{{{value.Key.ToLowerInvariant()}}}", value.Value));
 
     public Bound Follow(Part user) => new(user, Values, FollowsUser: true);

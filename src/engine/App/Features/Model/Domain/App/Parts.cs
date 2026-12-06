@@ -15,7 +15,6 @@ public static class Parts {
             var concept = data.Types[row.Concept].TypeName;
             var part = new Part(
                 row,
-                all.Count,
                 parent,
                 concept,
                 chains.BasesOf(concept) ?? [],
