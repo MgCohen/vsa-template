@@ -26,6 +26,26 @@ public sealed class RuleTests {
     }
 
     [Test]
+    public void A_finding_of_an_are_rule_has_the_rule_the_part_the_instance_and_the_trait() {
+        using var temp = new TempState();
+        var app = temp.Load(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
+            Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+
+        var report = Report.Of(app);
+        new Umpire.CheckModel.AreCheck().Check(app, report);
+
+        var finding = report.Findings.Single();
+        var instance = app.Model.Map.Of(Samples.Ref("Screen"))!;
+        Assert.Multiple(() => {
+            Assert.That(finding.Kind, Is.EqualTo(FindingKind.Rule));
+            Assert.That(finding.Rule, Is.EqualTo("Ui types are static"));
+            Assert.That(finding.Part, Is.EqualTo(instance.Part.Id));
+            Assert.That(finding.Instance, Is.EqualTo(instance.Path));
+            Assert.That(finding.Data, Is.EqualTo(new Dictionary<string, string> { [Umpire.CheckModel.AreCheck.TraitKey] = "static" }));
+        });
+    }
+
+    [Test]
     public void Each_rule_code_has_one_check_and_its_own_title() {
         var codes = StateHelpers.ModelChecks.All.SelectMany(check => check.Codes).ToList();
 

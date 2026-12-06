@@ -20,7 +20,7 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
         }
         var report = Report.Of(loaded.App);
         ArchCheck.Run(checks, loaded.App, new TypeName(type.Ref.FullName, type.Ref.Assembly), report);
-        return report.Findings;
+        return [.. report.Findings.Select(f => f with { Block = loaded.Block })];
     }
 
     public IReadOnlyList<Finding> End(CompileProject project) {
@@ -46,5 +46,5 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
         return findings;
     }
 
-    static Finding Data(string code, string text) => new(code, FindingSeverity.Warning, text);
+    static Finding Data(string code, string text) => new(code, FindingSeverity.Warning, text) { Kind = FindingKind.Data };
 }

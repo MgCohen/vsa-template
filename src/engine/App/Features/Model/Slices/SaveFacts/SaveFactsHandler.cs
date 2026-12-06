@@ -20,7 +20,9 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
 
     static IReadOnlyList<Finding> NotSaved(CompileProject project, string reason) =>
         [new Finding(
-            DataCodes.NotSaved, FindingSeverity.Warning, $"The facts of {project.Name} are not saved: {reason}")];
+            DataCodes.NotSaved, FindingSeverity.Warning, $"The facts of {project.Name} are not saved: {reason}") {
+            Kind = FindingKind.Data,
+        }];
 
     static void SaveLibrary(CompileProject project, ProjectFacts full) {
         if (project.Model.Library is { Length: > 0 } library) {
@@ -36,7 +38,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
             return [new Finding(DataCodes.SameAssembly, FindingSeverity.Error,
                 $"The facts of {project.Name} are not saved: the project in {other} has the same assembly name, "
                 + $"and its facts file is in {place.File}. Give {place.ProjectFile ?? project.Name} "
-                + "another assembly name, or remove the facts file of the old project.")];
+                + "another assembly name, or remove the facts file of the old project.") { Kind = FindingKind.Data }];
         }
         FactsFile.Save(place.File, place.Id, saved);
         return [];

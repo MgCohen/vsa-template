@@ -45,6 +45,8 @@ public sealed class FreshDataTests {
             "Sample.Screen matches First and Second, which share one folder. Give each part a different type."));
         Assert.That(finding.Severity, Is.EqualTo(FindingSeverity.Warning));
         Assert.That(finding.Subject, Is.EqualTo(Samples.Ref("Screen")));
+        Assert.That(finding.Kind, Is.EqualTo(FindingKind.Data));
+        Assert.That(finding.Data?[DataCheck.PartsKey].Split(','), Has.Length.EqualTo(2));
     }
 
     [Test]

@@ -19524,6 +19524,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": []
         },
@@ -19827,6 +19832,11 @@
         {
           "kind": "Use",
           "target": "Model.Infrastructure.CompileLoad+LoadedApp, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
           "args": []
         },
         {
@@ -20774,6 +20784,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": []
         },
@@ -21548,6 +21563,20 @@
         },
         {
           "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FolderKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "KeyKey"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Threading.Tasks.Task`1, netstandard",
           "args": [],
           "access": "Public",
@@ -21607,6 +21636,11 @@
         {
           "kind": "Use",
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
           "args": []
         },
         {
@@ -22718,6 +22752,11 @@
         {
           "kind": "Use",
           "target": "Model.Infrastructure.CompileLoad, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
           "args": []
         },
         {
@@ -28011,6 +28050,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TraitKey"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Internal",
@@ -28171,6 +28217,11 @@
         {
           "kind": "Use",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
           "args": []
         },
         {
@@ -30441,6 +30492,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "PartsKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Text(Umpire.CheckModel.BaseConflict)"
         },
         {
@@ -30576,12 +30634,27 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
           "args": []
         },
         {
@@ -30597,6 +30670,11 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.Map, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.Part, Umpire.Engine",
           "args": []
         },
         {
@@ -40133,6 +40211,11 @@
         {
           "kind": "Use",
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
           "args": []
         },
         {

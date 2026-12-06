@@ -6,6 +6,9 @@ using Umpire.Architecture;
 public sealed class AreCheck : ArchCheck {
     static readonly Code wrongTrait = new(RuleCodes.WrongTrait, "A type does not have the trait of an are rule");
 
+    // The key of the fix data: the trait that the type must have.
+    public const string TraitKey = "trait";
+
     public override IReadOnlyList<Code> Codes => [wrongTrait];
 
     public override void Check(CheckInput input, Report report) {
@@ -38,10 +41,16 @@ public sealed class AreCheck : ArchCheck {
             }
             var file = instance.Files[0];
             var position = input.Files.Find(file, type.Ref.Name.Split('`')[0], 0, true) ?? SourcePosition.None;
+            var ruleText = $"{Text(data, rule.Selection)} types are {trait}";
             var text = $"{type.Ref.Name} is in {instance.Where}, but {fit.Miss(trait)}, so it breaks the rule "
-                + $"\"{Text(data, rule.Selection)} types are {trait}\". Change the type, or move it to another part.";
-            report.Add(new Finding(wrongTrait.Id, FindingSeverity.Error, text, file, position.Line, position.Column, Subject: type.Ref),
-                input.Trust.IsSure(type.Ref));
+                + $"\"{ruleText}\". Change the type, or move it to another part.";
+            var finding = new Finding(wrongTrait.Id, FindingSeverity.Error, text, file, position.Line, position.Column, Subject: type.Ref) {
+                Rule = ruleText,
+                Part = instance.Part.Id,
+                Instance = instance.Path,
+                Data = new Dictionary<string, string> { [TraitKey] = trait.Text },
+            };
+            report.Add(finding, input.Trust.IsSure(type.Ref));
         }
     }
 
