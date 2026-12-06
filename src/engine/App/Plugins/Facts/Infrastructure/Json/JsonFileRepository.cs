@@ -1,12 +1,11 @@
 namespace Facts.Infrastructure.Json;
 
-using System.Text.Json;
 using Umpire.Config;
 using Umpire.Vsa.Domain;
 using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFileRepository<T, TId>(
-    string folder, string pattern, Func<TId, string> valueOf, JsonSerializerOptions options) : IRepository<T, TId>
+    string folder, string pattern, Func<TId, string> valueOf, JsonFiles files) : IRepository<T, TId>
     where T : Entity<TId>
     where TId : notnull {
     const string LockExtension = ".lock";
@@ -32,7 +31,7 @@ public sealed class JsonFileRepository<T, TId>(
     public Task SaveChangesAsync(CancellationToken ct) {
         foreach (var pair in changes) {
             if (pair.Value is { } entity) {
-                Save(FileOf(pair.Key), JsonSerializer.Serialize(entity, options).Replace("\r\n", "\n") + "\n");
+                Save(FileOf(pair.Key), files.Write(entity));
             } else {
                 Retry(() => Delete(FileOf(pair.Key)));
             }
@@ -48,12 +47,18 @@ public sealed class JsonFileRepository<T, TId>(
         return true;
     }
 
+    static bool Touch(string file) {
+        File.SetLastWriteTimeUtc(file, DateTime.UtcNow);
+        return true;
+    }
+
     static string? Text(string file) => File.Exists(file) ? Retry(() => File.ReadAllText(file)) : null;
 
     static void Save(string file, string text) {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         using (Lock(file + LockExtension)) {
             if (Text(file) == text) {
+                Retry(() => Touch(file));
                 return;
             }
             var temporary = $"{file}.{Guid.NewGuid():N}{TemporaryExtension}";
@@ -92,7 +97,7 @@ public sealed class JsonFileRepository<T, TId>(
         e is UnauthorizedAccessException or IOException and not (FileNotFoundException or DirectoryNotFoundException);
 
     T? Read(string file) =>
-        Text(file) is { } text && JsonSerializer.Deserialize<T>(text, options) is { } entity && entity.Id is not null
+        Text(file) is { } text && files.Read<T>(text) is { } entity && entity.Id is not null
             ? entity
             : null;
 }
