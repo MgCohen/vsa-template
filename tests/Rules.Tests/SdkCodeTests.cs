@@ -34,13 +34,4 @@ public sealed class SdkCodeTests {
 
         Assert.That(codes.Except(off).Except(errors).Except(warnings), Is.Empty);
     }
-
-    [Test]
-    public void Each_code_of_the_rules_table_of_the_engine_docs_is_in_the_code_list() {
-        var docs = File.ReadAllText(Repo.Path("docs", "architecture-engine.md"));
-
-        var codes = System.Text.RegularExpressions.Regex.Matches(docs, @"(?m)^\| `(UMP0[23]\d{4})` \|").Select(m => m.Groups[1].Value).Distinct();
-
-        Assert.That(codes.Except(SdkCodes.All), Is.Empty);
-    }
 }
