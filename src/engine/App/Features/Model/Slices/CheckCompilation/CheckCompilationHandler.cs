@@ -36,6 +36,6 @@ sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchChec
         };
         var inModel = compile.Load(project).Loaded is not null;
         return Task.FromResult<Result<CheckCompilationResult>>(
-            new CheckCompilationResult([.. findings.Select(ModelFindings.Converted)], inModel));
+            new CheckCompilationResult(findings, inModel));
     }
 }

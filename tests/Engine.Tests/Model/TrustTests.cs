@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using Operations.Domain.Shared;
 using Facts.Infrastructure;
 using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
@@ -17,7 +18,7 @@ public sealed class TrustTests {
 
         var report = build.Check();
 
-        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { FindingSeverity.Warning }));
     }
 
     [Test]
@@ -67,7 +68,7 @@ public sealed class TrustTests {
         File.SetLastWriteTimeUtc(source, facts.AddSeconds(2));
         var report = build.Check();
 
-        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { FindingSeverity.Warning }));
     }
 
     [Test]
@@ -101,7 +102,7 @@ public sealed class TrustTests {
 
         Assert.Multiple(() => {
             Assert.That(rebuilt.HasErrors, Is.True);
-            Assert.That(changed.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+            Assert.That(changed.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { FindingSeverity.Warning }));
         });
     }
 

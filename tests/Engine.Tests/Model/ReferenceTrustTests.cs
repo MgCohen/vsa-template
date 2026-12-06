@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using Operations.Domain.Shared;
 using Umpire.CheckModel;
 
 public sealed class ReferenceTrustTests {
@@ -12,7 +13,7 @@ public sealed class ReferenceTrustTests {
         build.Write("Ui/Base.cs", "namespace Sample;\n\npublic class Base { public int Run() { return 2; } }\n");
         build.Analyze(build.Compile("Ui", "Ui/Base.cs"));
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Error));
     }
 
     [TestCase("private int Hidden() => 2;")]
@@ -23,7 +24,7 @@ public sealed class ReferenceTrustTests {
         build.Write("Ui/Base.cs", $"namespace Sample;\npublic class Base {{ public int Run() {{ return 1; }} {member} }}\n");
         build.Analyze(build.Compile("Ui", "Ui/Base.cs"));
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Error));
     }
 
     [Test]
@@ -38,13 +39,13 @@ public sealed class ReferenceTrustTests {
         build.Analyze(root);
         build.Options["build_property.ProjectDir"] = Path.Combine(build.Block, "Data");
         build.Analyze(build.Compile("Data", [root], "Data/Store.cs"));
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Error));
 
         build.Write("Data/Store.Part.cs", "namespace Sample;\npublic partial class Store;\n");
         build.Options["build_property.ProjectDir"] = build.Block;
         build.Analyze(root);
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Warning));
     }
 
     [Test]
@@ -60,7 +61,7 @@ public sealed class ReferenceTrustTests {
 
         build.Write("Tests/Second.cs", "class Second;");
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Error));
     }
 
     [Test]
@@ -71,7 +72,7 @@ public sealed class ReferenceTrustTests {
 
         File.Move(Path.Combine(build.Block, "Data", "Store.Part.txt"), Path.Combine(build.Block, "Data", "Store.Part.cs"));
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Warning));
     }
 
     [Test]
@@ -80,7 +81,7 @@ public sealed class ReferenceTrustTests {
 
         build.Write("Data/Store.Part.cs", "namespace Sample;\npublic partial class Store;\n");
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Warning));
     }
 
     [Test]
@@ -90,7 +91,7 @@ public sealed class ReferenceTrustTests {
 
         Fill(build);
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Error));
     }
 
     [Test]
@@ -102,7 +103,7 @@ public sealed class ReferenceTrustTests {
 
         build.Analyze(build.Compile("Data", "Data/Store.cs", "obj/Base.cs"));
 
-        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(FindingSeverity.Error));
     }
 
     static SampleDefinition Definition => Samples.Layers with {
@@ -128,6 +129,6 @@ public sealed class ReferenceTrustTests {
         build.Analyze(build.Compile("Data", [ui], "Data/Store.cs"));
     }
 
-    static Severity WrongTrait(SampleBuild build) =>
+    static FindingSeverity WrongTrait(SampleBuild build) =>
         build.Check().Findings.Single(f => f.Code == RuleCodes.WrongTrait).Severity;
 }

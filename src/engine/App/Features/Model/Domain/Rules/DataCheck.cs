@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Operations.Domain.Shared;
+
 public sealed class DataCheck : ArchCheck {
     const string Fix = "Build the project again, for example with dotnet build --no-incremental.";
 
@@ -32,8 +34,7 @@ public sealed class DataCheck : ArchCheck {
     public override void Check(CheckInput input, Report report) {
         Check(input.Trust, report);
         foreach (var conflict in input.Model.Map.Conflicts) {
-            report.Add(new Finding(DataCodes.SharedFolder, Severity.Warning, conflict.Text, conflict.File,
-                Type: new TypeName(conflict.Type.FullName, conflict.Type.Assembly)));
+            report.Add(new Finding(DataCodes.SharedFolder, FindingSeverity.Warning, conflict.Text, conflict.File, Subject: conflict.Type));
         }
     }
 
@@ -62,6 +63,6 @@ public sealed class DataCheck : ArchCheck {
 
     static void Add(Report report, string code, string text, string? file) {
         report.Doubt();
-        report.Add(new Finding(code, Severity.Warning, text, file));
+        report.Add(new Finding(code, FindingSeverity.Warning, text, file));
     }
 }

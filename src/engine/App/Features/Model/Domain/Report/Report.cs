@@ -1,5 +1,8 @@
 namespace Umpire.CheckModel;
 
+using Operations.Domain.Shared;
+using Umpire.Architecture;
+
 public sealed class Report {
     readonly List<Finding> findings = [];
     readonly Dictionary<string, string> metadata = new(StringComparer.Ordinal);
@@ -14,17 +17,8 @@ public sealed class Report {
     public string? Reason { get; private set; }
     public IReadOnlyList<Finding> Findings => findings;
     public IReadOnlyDictionary<string, string> Metadata => metadata;
-    public bool HasErrors => findings.Any(f => f.Severity == Severity.Error);
-    public bool HasFindings => findings.Any(f => f.Severity != Severity.Info);
-
-    public IReadOnlyList<string> Lines => [.. findings.Distinct()
-        .OrderBy(f => f.File is not null)
-        .ThenBy(f => f.File, StringComparer.Ordinal)
-        .ThenBy(f => f.Line)
-        .ThenBy(f => f.Column)
-        .ThenBy(f => f.Code, StringComparer.Ordinal)
-        .ThenBy(f => f.Text, StringComparer.Ordinal)
-        .Select(f => f.ToString())];
+    public bool HasErrors => findings.Any(f => f.Severity == FindingSeverity.Error);
+    public bool HasFindings => findings.Any(f => f.Severity != FindingSeverity.Info);
 
     public static Report Of(CheckInput input) {
         var report = new Report();
@@ -34,16 +28,16 @@ public sealed class Report {
 
     public void Add(Finding finding) => findings.Add(finding);
 
-    public void Add(string code, string text, string? file, int line, int column, bool isSure, TypeName? type) {
-        if (config.SeverityOf(code, Severity.Error) is not { } severity) {
+    public void Add(string code, string text, string? file, int line, int column, bool isSure, TypeRef? subject) {
+        if (config.SeverityOf(code, FindingSeverity.Error) is not { } severity) {
             return;
         }
         var isCertain = isSure && isBlockCurrent;
         if (!isCertain) {
             Doubt();
         }
-        var shown = severity == Severity.Error && !isCertain ? Severity.Warning : severity;
-        Add(new Finding(code, shown, text, file, line, column, type));
+        var shown = severity == FindingSeverity.Error && !isCertain ? FindingSeverity.Warning : severity;
+        Add(new Finding(code, shown, text, file, file is null ? null : line, file is null ? null : column, Subject: subject));
     }
 
     public void Doubt() => IsComplete = false;

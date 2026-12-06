@@ -24,7 +24,7 @@ public sealed class UsedBaseTests {
 
         var report = build.Check();
 
-        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Type?.Name),
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Subject?.Name),
             Is.EquivalentTo(new[] { "RootBase", "MidBase", "Leaf" }));
     }
 }

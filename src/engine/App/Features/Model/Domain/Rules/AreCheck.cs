@@ -45,7 +45,7 @@ public sealed class AreCheck : ArchCheck {
                 position.Line,
                 position.Column,
                 input.Trust.IsSure(type.Ref),
-                new TypeName(type.Ref.FullName, type.Ref.Assembly));
+                type.Ref);
         }
     }
 

@@ -16,7 +16,7 @@ public sealed class AnalyzerTests {
         var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs", "Data/Store.cs")).Single();
         var finding = build.Check().Findings.Single();
 
-        Assert.That(finding.Text, Is.EqualTo(diagnostic.GetMessage()));
+        Assert.That(finding.Message, Is.EqualTo(diagnostic.GetMessage()));
         Assert.That(finding.Line, Is.EqualTo(diagnostic.Location.GetLineSpan().StartLinePosition.Line + 1));
     }
 

@@ -50,7 +50,7 @@ public sealed class ArchitectureRuleTests {
 
             var settings = StateModel.Config(new StateInput(block), block, state.Files);
 
-            Assert.That(settings.SeverityOf(RuleCodes.WrongTrait, Severity.Error), Is.Null);
+            Assert.That(settings.SeverityOf(RuleCodes.WrongTrait, FindingSeverity.Error), Is.Null);
         } finally {
             Directory.Delete(root, recursive: true);
         }

@@ -19,7 +19,7 @@ sealed class CheckedApp {
             App.Model.Map.Of(t.Ref)))];
         var checks = ModelChecks.All;
         var report = new Lazy<Report>(() => StateCheck.Run(state.Files, input, checks));
-        findings = new(() => [.. report.Value.Findings.Select(Model.Infrastructure.ModelFindings.Converted), .. setup]);
+        findings = new(() => [.. report.Value.Findings, .. setup]);
     }
 
     public StateBlock State { get; }

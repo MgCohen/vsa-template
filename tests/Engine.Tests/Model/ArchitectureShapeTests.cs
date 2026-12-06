@@ -60,7 +60,7 @@ public sealed class ArchitectureShapeTests {
         var report = Report.Of(app);
         new DataCheck().Check(app, report);
 
-        Assert.That(report.Findings.Where(f => f.Code == DataCodes.OldFacts).Select(f => f.Text), Has.One.Contains(
+        Assert.That(report.Findings.Where(f => f.Code == DataCodes.OldFacts).Select(f => f.Message), Has.One.Contains(
             "have two base types: Sample.NewBase in Sample (").And.One.Contains("and Sample.OldBase in Other. The check uses Sample.NewBase."));
     }
 

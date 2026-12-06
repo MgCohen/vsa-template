@@ -44,7 +44,7 @@ public sealed class FixtureFindingsTests {
             Model.ArchCheck.Run(ModelChecks.All, app, typeName, each);
         }
 
-        Assert.That(full.Findings.Where(f => f.Type is null), Is.Empty);
+        Assert.That(full.Findings.Where(f => f.Subject is null), Is.Empty);
         Assert.That(Sorted(each), Is.EqualTo(Sorted(full)));
     }
 
@@ -52,7 +52,7 @@ public sealed class FixtureFindingsTests {
         FixtureApps.Load(definition, AppContext.BaseDirectory, FixtureApps.Block(block));
 
     static IReadOnlyList<string> Sorted(Model.Report report) =>
-        [.. report.Findings.Select(f => f.ToString() + " " + f.Type).OrderBy(l => l, StringComparer.Ordinal)];
+        [.. report.Findings.Select(f => f.ToString()).OrderBy(l => l, StringComparer.Ordinal)];
 
     static string Line(Finding finding) {
         var file = finding.File is null ? "" : Path.GetRelativePath(Repo, finding.File).Replace('\\', '/');

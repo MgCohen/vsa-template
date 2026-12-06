@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
@@ -21,7 +22,7 @@ public sealed class RuleTests {
         var report = Report.Of(app);
         new Umpire.CheckModel.AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { Samples.Name("Screen") }));
+        Assert.That(report.Findings.Select(f => f.Subject), Is.EqualTo(new[] { Samples.Ref("Screen") }));
     }
 
     [Test]
@@ -47,7 +48,7 @@ public sealed class RuleTests {
         var report = Report.Of(app);
         new Umpire.CheckModel.AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Single().Severity, Is.EqualTo(Severity.Warning));
+        Assert.That(report.Findings.Single().Severity, Is.EqualTo(FindingSeverity.Warning));
     }
 
     [Test]
@@ -77,7 +78,7 @@ public sealed class RuleTests {
         var report = Report.Of(app);
         new Umpire.CheckModel.AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
+        Assert.That(report.Findings.Single().Message, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
     }
 
     [TestCase("static", "it is not static")]
@@ -106,7 +107,7 @@ public sealed class RuleTests {
         var report = Report.Of(app);
         new Umpire.CheckModel.AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Select(f => f.Text), miss is null
+        Assert.That(report.Findings.Select(f => f.Message), miss is null
             ? Is.Empty
             : Has.Exactly(1).Contains($"but {miss}, so it breaks the rule \"Ui types are {rule}\""));
     }
@@ -127,13 +128,13 @@ public sealed class RuleTests {
         var report = Report.Of(app);
         new Umpire.CheckModel.AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Single().Text, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));
+        Assert.That(report.Findings.Single().Message, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));
     }
 
     [Test]
     public void A_report_with_findings_succeeded_and_a_failed_report_has_a_reason() {
         var found = new Report();
-        found.Add(new Finding("UMP020101", Severity.Error, "text"));
+        found.Add(new Finding("UMP020101", FindingSeverity.Error, "text"));
         var failed = new Report();
         failed.Fail("the definition is missing");
 

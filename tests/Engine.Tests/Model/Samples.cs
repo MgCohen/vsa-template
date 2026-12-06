@@ -31,6 +31,8 @@ static class Samples {
 
     public static TypeName Name(string name) => new($"Sample.{name}", "Sample");
 
+    public static Umpire.Architecture.TypeRef Ref(string name) => new($"Sample.{name}", "Sample");
+
     public static RuleEntry Entry(TypeName concept) => new(concept);
 
     public static TraitRule Static(TypeName concept) => new([Entry(concept)], TagTrait.Of<Api.TypeTag.Static>());

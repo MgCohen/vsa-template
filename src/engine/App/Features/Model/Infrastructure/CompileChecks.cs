@@ -3,6 +3,7 @@ namespace Model.Infrastructure;
 using System.Runtime.CompilerServices;
 using Facts.Domain.Shared.Compile;
 using Facts.Infrastructure;
+using Operations.Domain.Shared;
 using Umpire.CheckModel;
 
 public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, IEnumerable<ArchCheck> checks) {
@@ -45,5 +46,5 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
         return findings;
     }
 
-    static Finding Data(string code, string text) => new(code, Severity.Warning, text);
+    static Finding Data(string code, string text) => new(code, FindingSeverity.Warning, text);
 }

@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using Operations.Domain.Shared;
 using Facts.Infrastructure;
 using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
@@ -11,11 +12,11 @@ public sealed class FreshDataTests {
     [Test]
     public void A_changed_file_of_the_same_project_lowers_a_trait_finding() {
         using var build = Built();
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Error }));
+        Assert.That(Severities(build), Is.EqualTo(new[] { FindingSeverity.Error }));
 
         build.Write("Data/Other.cs", "namespace Sample;\npublic static class Other { }\n");
 
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Warning }));
+        Assert.That(Severities(build), Is.EqualTo(new[] { FindingSeverity.Warning }));
     }
 
     [Test]
@@ -24,7 +25,7 @@ public sealed class FreshDataTests {
 
         build.Write("Ui/Factory.cs", "namespace Sample;\npublic class Factory { }\n");
 
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Error }));
+        Assert.That(Severities(build), Is.EqualTo(new[] { FindingSeverity.Error }));
     }
 
     [Test]
@@ -40,10 +41,10 @@ public sealed class FreshDataTests {
 
         Assert.That(report.Succeeded, Is.True);
         var finding = report.Findings.Single(f => f.Code == DataCodes.SharedFolder);
-        Assert.That(finding.Text, Is.EqualTo(
+        Assert.That(finding.Message, Is.EqualTo(
             "Sample.Screen matches First and Second, which share one folder. Give each part a different type."));
-        Assert.That(finding.Severity, Is.EqualTo(Severity.Warning));
-        Assert.That(finding.Type, Is.EqualTo(Samples.Name("Screen")));
+        Assert.That(finding.Severity, Is.EqualTo(FindingSeverity.Warning));
+        Assert.That(finding.Subject, Is.EqualTo(Samples.Ref("Screen")));
     }
 
     [Test]
@@ -74,6 +75,6 @@ public sealed class FreshDataTests {
         return build;
     }
 
-    static IEnumerable<Severity> Severities(SampleBuild build) => build.Check().Findings
+    static IEnumerable<FindingSeverity> Severities(SampleBuild build) => build.Check().Findings
         .Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity);
 }

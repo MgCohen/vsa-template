@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using Operations.Domain.Shared;
 using StateHelpers;
 using Umpire.Architecture;
 using Umpire.CheckModel.Export;
@@ -75,7 +76,7 @@ public sealed class DefinitionExportTests {
             new Data.StateInput(temp.Block) { InnerBlocks = [Path.Combine(temp.Block, "Inner")] }, temp.Block, temp.State.Files);
 
         Assert.Multiple(() => {
-            Assert.That(config.SeverityOf("UMP020101", Data.Severity.Error), Is.EqualTo(Data.Severity.Warning));
+            Assert.That(config.SeverityOf("UMP020101", FindingSeverity.Error), Is.EqualTo(FindingSeverity.Warning));
             Assert.That(config.Severities, Has.Count.EqualTo(1));
             Assert.That(config.InnerBlocks, Is.EqualTo(new[] { "Inner" }));
         });
