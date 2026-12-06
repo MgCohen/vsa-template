@@ -1,0 +1,8 @@
+<div class="field">
+    <label class="label" for="@InputId">@Label</label>
+    <select class="input" id="@InputId" value="@Value" @onchange="ChangedAsync">
+        @foreach (var option in Options) {
+            <option @key="option.Value" value="@option.Value">@option.Text</option>
+        }
+    </select>
+</div>

@@ -1,0 +1,12 @@
+<article class="note" data-pinned="@Note.PinnedText">
+    <div class="text">
+        <h2 class="name">@Note.Title</h2>
+        <p class="body">@Note.Body</p>
+        <OpError Op="Note.Copy.Op" />
+        <OpError Op="Note.Delete.Op" />
+    </div>
+    <div class="actions">
+        <IconButton Icon="Icons.Copy" Label="Copy" OnClick="Note.Copy.RunAsync" Op="Note.Copy.Op" />
+        <IconButton Icon="Icons.Delete" Label="Delete" OnClick="Note.Delete.RunAsync" Op="Note.Delete.Op" />
+    </div>
+</article>

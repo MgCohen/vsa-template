@@ -1,0 +1,33 @@
+.note {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: space-between;
+    align-items: start;
+    padding: var(--space-2) 0;
+    border-bottom: var(--border);
+}
+
+.note[data-pinned="true"] {
+    padding-left: var(--space-2);
+    border-left: var(--pin-border);
+}
+
+.text {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.name {
+    margin: 0;
+    font-size: var(--text-md);
+}
+
+.body {
+    margin: 0;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-1);
+}

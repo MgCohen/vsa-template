@@ -1,0 +1,8 @@
+<div class="tabs">
+    <div class="list" role="tablist">
+        @foreach (var tab in Items) {
+            <button @key="tab" type="button" role="tab" class="tab" id="@tab.TabId" aria-controls="@tab.PanelId" aria-selected="@tab.SelectedText" @onclick="tab.Select">@tab.Title</button>
+        }
+    </div>
+    <CascadingValue Value="this" IsFixed>@ChildContent</CascadingValue>
+</div>

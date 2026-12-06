@@ -1,0 +1,22 @@
+.button {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.button[data-variant="danger"] {
+    color: var(--danger);
+}
+
+.button[aria-disabled="true"] {
+    opacity: var(--busy-opacity);
+    cursor: progress;
+}
+
+.button:focus-visible {
+    outline: var(--focus-ring);
+}

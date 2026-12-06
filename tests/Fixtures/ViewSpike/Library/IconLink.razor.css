@@ -1,0 +1,8 @@
+.icon-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.glyph {
+    font-size: var(--text-md);
+}

@@ -1,0 +1,22 @@
+.shell {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: var(--space-4);
+}
+
+.nav {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.link {
+    color: var(--accent);
+}
+
+.main {
+    display: grid;
+    gap: var(--space-4);
+}

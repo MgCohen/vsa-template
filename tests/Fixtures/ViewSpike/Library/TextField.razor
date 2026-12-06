@@ -1,0 +1,7 @@
+<div class="field">
+    <label class="label" for="@InputId">@Label</label>
+    <input class="input" id="@InputId" value="@Value" placeholder="@Placeholder" aria-invalid="@InvalidText" aria-describedby="@DescribedBy" @oninput="ChangedAsync" />
+    @if (HasError) {
+        <p class="error" id="@ErrorId" role="alert">@Error</p>
+    }
+</div>

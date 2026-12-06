@@ -1,0 +1,13 @@
+.check {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.box:focus-visible {
+    outline: var(--focus-ring);
+}
+
+.text {
+    color: var(--text);
+}

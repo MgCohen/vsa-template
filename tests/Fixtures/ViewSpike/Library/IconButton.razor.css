@@ -1,0 +1,20 @@
+.icon-button {
+    padding: var(--space-1);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.icon-button[aria-disabled="true"] {
+    opacity: var(--busy-opacity);
+}
+
+.icon-button:focus-visible {
+    outline: var(--focus-ring);
+}
+
+.glyph {
+    font-size: var(--text-md);
+}

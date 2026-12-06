@@ -1,0 +1,19 @@
+.field {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.label {
+    font-weight: var(--weight-strong);
+}
+
+.input {
+    padding: var(--space-1) var(--space-2);
+    border: var(--border);
+    border-radius: var(--radius);
+    font: inherit;
+}
+
+.input:focus-visible {
+    outline: var(--focus-ring);
+}

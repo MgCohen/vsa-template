@@ -1,0 +1,15 @@
+.list {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.empty {
+    margin: 0;
+    color: var(--muted);
+}
+
+.items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

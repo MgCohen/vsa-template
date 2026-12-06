@@ -1,0 +1,13 @@
+@inherits PresenterComponent<NotebookPresenter>
+
+<section class="list" aria-label="Notes">
+    <OpError Op="Presenter.Load" />
+    @if (Presenter.ShowEmpty) {
+        <p class="empty">No notes yet.</p>
+    }
+    <ul class="items">
+        @foreach (var note in Presenter.Notes) {
+            <li @key="note.Id"><NoteRow Note="note" /></li>
+        }
+    </ul>
+</section>

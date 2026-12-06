@@ -1,0 +1,8 @@
+@inherits PresenterComponent<NotebookPresenter>
+
+<form class="form" @onsubmit="Presenter.CreateAsync">
+    <TextField Label="Title" Placeholder="Title of the note" @bind-Value="Presenter.Draft.Title" Error="@Presenter.TitleError" />
+    <TextArea Label="Text" @bind-Value="Presenter.Draft.Body" />
+    <Checkbox Label="Pin this note" @bind-Value="Presenter.Draft.Pinned" />
+    <OpButton Op="Presenter.Create" Submit>Add</OpButton>
+</form>

@@ -1,0 +1,14 @@
+.usage {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.label {
+    color: var(--muted);
+}
+
+.bar {
+    height: var(--space-2);
+    border-radius: var(--radius);
+    background: linear-gradient(to right, var(--accent) calc(var(--value) * 1%), var(--track) 0);
+}

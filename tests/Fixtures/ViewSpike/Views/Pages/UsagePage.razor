@@ -1,0 +1,8 @@
+@page "/usage"
+@inherits PresenterPage<UsagePresenter>
+
+<PageTitle>Usage</PageTitle>
+<h1>Usage</h1>
+<OpError Op="Presenter.Load" />
+<UsageBar Label="Storage used" Value="Presenter.UsedPercent" />
+<p>@Presenter.UsedText</p>

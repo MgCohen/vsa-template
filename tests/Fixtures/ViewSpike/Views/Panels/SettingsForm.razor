@@ -1,0 +1,16 @@
+@inherits PresenterComponent<SettingsPresenter>
+
+<form class="form" @onsubmit="Presenter.SaveAsync">
+    <OpError Op="Presenter.Load" />
+    <Tabs>
+        <Tab Title="Display">
+            <Select Label="Theme" Options="Presenter.Themes" @bind-Value="Presenter.Draft.Theme" />
+            <Checkbox Label="Compact list" @bind-Value="Presenter.Draft.Compact" />
+        </Tab>
+        <Tab Title="Signature">
+            <TextArea Label="Signature" @bind-Value="Presenter.Draft.Signature" />
+        </Tab>
+    </Tabs>
+    <OpError Op="Presenter.Save" />
+    <OpButton Op="Presenter.Save" Submit>Save</OpButton>
+</form>
