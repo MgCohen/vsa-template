@@ -6,8 +6,21 @@ public sealed class RuleTests {
     [Test]
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>
         Assert.That(Model.ModelModule.Checks, Is.EqualTo(new[] {
-            typeof(DataCheck),
+            typeof(DataCheck), typeof(Umpire.CheckModel.Arch.AreCheck),
         }));
+
+    [Test]
+    public void A_finding_names_the_type_that_it_is_about() {
+        using var temp = new TempState();
+        var app = temp.Load(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
+            Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
+            Samples.File("Data/Store.cs", Samples.Type("Store")));
+
+        var report = Report.Of(app);
+        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+
+        Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { app.Find(Samples.Name("Screen"))!.Name }));
+    }
 
     [Test]
     public void Each_rule_code_has_one_check_and_its_own_title() {
@@ -18,6 +31,55 @@ public sealed class RuleTests {
             Assert.That(codes.Select(c => c.Id), Is.Unique);
             Assert.That(codes.Select(c => c.Title), Is.Unique);
         });
+    }
+
+    [Test]
+    public void A_severity_of_the_block_replaces_the_severity_of_the_rule() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
+            Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+        var app = temp.Load(new StateInput(temp.Block) {
+            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
+        });
+
+        var report = Report.Of(app);
+        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+
+        Assert.That(report.Findings.Single().Severity, Is.EqualTo(Severity.Warning));
+    }
+
+    [Test]
+    public void A_type_with_no_trait_of_its_part_is_a_finding() {
+        using var temp = new TempState();
+        var isStatic = new Trait(TraitKind.Static, []);
+        var definition = Samples.Layers with {
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], isStatic)],
+        };
+        var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+
+        var report = Report.Of(app);
+        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+
+        Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
+    }
+
+    [Test]
+    public void The_immutable_trait_reads_a_nested_type_and_names_the_members() {
+        using var temp = new TempState();
+        var definition = Samples.Layers with {
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Immutable, []))],
+        };
+        var plain = Samples.Type("Screen+Part");
+        var nested = plain with {
+            Location = plain.Location with { DeclaringType = "Sample.Screen" },
+            Content = plain.Content with { MutableMembers = ["first", "Second"] },
+        };
+        var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
+
+        var report = Report.Of(app);
+        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+
+        Assert.That(report.Findings.Single().Text, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));
     }
 
     [Test]

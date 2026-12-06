@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel.Arch;
 
+using Umpire.Architecture;
+
 sealed class Binder {
     readonly IReadOnlyList<Part> parts;
     readonly IReadOnlyList<Part> folderParts;
@@ -31,7 +33,7 @@ sealed class Binder {
     public bool IsInInnerBlock(string file) => innerBlocks.Any(folder => BlockPath.IsUnder(folder, file));
 
     public bool IsBound(SourceType type) =>
-        !type.Ref.Name.StartsWith("<", StringComparison.Ordinal) && IsInBlock(type.File);
+        type.Files.Count > 0 && !type.Ref.Name.StartsWith("<", StringComparison.Ordinal) && IsInBlock(type.File);
 
     public Bound? Bind(SourceType type) {
         var inBlock = paths.Of(type.File);
@@ -50,10 +52,13 @@ sealed class Binder {
         return files.Count > 0 ? files : [type.File];
     }
 
-    public void Follow(IReadOnlyList<SourceType> types, Dictionary<SourceType, Bound> bound) {
+    public IReadOnlyList<IReadOnlyList<TypeRef>> Follow(
+        IReadOnlyList<SourceType> types, Dictionary<SourceType, Bound> bound) {
         var shared = types.Where(t => bound.ContainsKey(t) && IsShared(bound[t].Part));
+        var groups = new List<IReadOnlyList<TypeRef>>();
         foreach (var neighbors in shared.GroupBy(t => bound[t].Path)) {
             var list = neighbors.ToList();
+            groups.Add([.. list.Select(t => t.Ref)]);
             var changed = true;
             while (changed) {
                 changed = false;
@@ -65,6 +70,7 @@ sealed class Binder {
                 }
             }
         }
+        return groups;
     }
 
     static bool IsShared(Part part) => part.IsInParentFolder || part.InThisFolder.Count > 0;

@@ -11,7 +11,7 @@ public abstract class ArchCheck {
         }
     }
 
-    public static void Run(IEnumerable<ArchCheck> checks, Architecture app, AppType type, Report report) {
+    public static void Run(IEnumerable<ArchCheck> checks, Architecture app, TypeName type, Report report) {
         foreach (var check in checks.Where(c => c.OnCompile)) {
             check.Check(type, app, report);
         }
@@ -19,11 +19,11 @@ public abstract class ArchCheck {
 
     public virtual void Check(Architecture app, Report report) {
         foreach (var type in app.Types) {
-            Check(type, app, report);
+            Check(type.Name, app, report);
         }
     }
 
-    protected virtual void Check(AppType type, Architecture app, Report report) {
+    protected virtual void Check(TypeName name, Architecture app, Report report) {
     }
 
     public sealed record Code(string Id, string Title);

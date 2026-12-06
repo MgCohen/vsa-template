@@ -6,7 +6,6 @@ public sealed class Trust {
     readonly Architecture app;
     readonly HelperPlaces helpers;
     readonly ProjectTrust projects;
-    readonly bool hasMissingProject;
     readonly Lazy<bool> isBlockCurrent;
     readonly Lazy<bool> isAllSure;
     readonly ConcurrentDictionary<AppType, bool> sure = new();
@@ -14,9 +13,13 @@ public sealed class Trust {
     internal Trust(Architecture app, FactsSet facts, HelperPlaces helpers) {
         this.app = app;
         this.helpers = helpers;
-        projects = new ProjectTrust(app, facts);
+        projects = new ProjectTrust(
+            facts,
+            app.Files,
+            app.Block,
+            () => app.Files.HasNewSources(app),
+            name => app.Find(new TypeName(name, "")) is not null);
         OldLibraries = [.. facts.Libraries.Where(l => !Freshness.IsCurrent(l.ProjectFacts.Source, app.Block, app.Files))];
-        hasMissingProject = app.Problems.Any(p => !p.IsLibrary);
         isBlockCurrent = new(() => app.Inputs.Sources.Files.Count > 0 && OldInputs.Count == 0);
         isAllSure = new(() => projects.AreAllSure);
     }
@@ -31,19 +34,21 @@ public sealed class Trust {
         : app.Inputs.Sources.Files.Count == 0 ? "the definition file has no sources"
         : $"these files changed: {string.Join(", ", OldInputs.Select(mark => mark.Path))}";
 
+    internal ProjectTrust Projects => projects;
+
     public bool IsSure(string project) => projects.IsSure(project);
 
     public bool IsSure(AppType type) => sure.GetOrAdd(type, t => HasSureBases(t) && HasSureNeighbors(t));
 
     public bool IsSure(TypeName name) => projects.IsSure(name.Assembly)
-        && projects.IsFound(name)
+        && projects.IsFound(name.FullName, name.Assembly)
         && (app.Find(name) is not { } type || IsSure(type));
 
     public bool AreSure(IEnumerable<TypeName> names) => names.Distinct().All(IsSure);
 
     bool HasSureBases(AppType type) => projects.IsSure(type.Project)
-        && type.Content.Bases.All(b => projects.IsSure(b.Assembly) && projects.IsFound(b));
+        && type.Content.Bases.All(b => projects.IsSure(b.Assembly) && projects.IsFound(b.FullName, b.Assembly));
 
     bool HasSureNeighbors(AppType type) => helpers.NeighborsOf(type) is not { } neighbors
-        || !hasMissingProject && neighbors.All(HasSureBases);
+        || !projects.HasMissingProject && neighbors.All(HasSureBases);
 }

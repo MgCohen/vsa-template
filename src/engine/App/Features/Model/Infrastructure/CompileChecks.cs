@@ -17,7 +17,7 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
             return [];
         }
         var report = Report.Of(loaded.App);
-        ArchCheck.Run(checks, loaded.App, type, report);
+        ArchCheck.Run(checks, loaded.App, type.Name, report);
         return report.Findings;
     }
 

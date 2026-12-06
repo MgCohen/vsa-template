@@ -8,7 +8,7 @@ using Umpire.Utility;
 
 public sealed class ModelModule : Module {
     static readonly Type[] runOrder = [
-        typeof(DataCheck),
+        typeof(DataCheck), typeof(Umpire.CheckModel.Arch.AreCheck),
     ];
 
     public static IReadOnlyList<Type> Checks { get; } = [
@@ -23,7 +23,8 @@ public sealed class ModelModule : Module {
         }
     }
 
-    static bool IsCheck(Type type) => type.IsSubclassOf(typeof(ArchCheck)) && !type.IsAbstract;
+    static bool IsCheck(Type type) =>
+        type.IsSubclassOf(typeof(ArchCheck)) && !type.IsAbstract;
 
     static int RankOf(Type type) => Array.IndexOf(runOrder, type) is var rank and >= 0 ? rank : runOrder.Length;
 }

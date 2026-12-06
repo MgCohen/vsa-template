@@ -62,10 +62,7 @@ public static class StateModel {
 
     public static Architecture Load(StateFiles state, StateInput input) => Prepare(state, input).Old;
 
-    public static Arch.Architecture LoadArch(StateFiles state, StateInput input) {
-        var prepared = Prepare(state, input);
-        return Arch.Architecture.Of(prepared.Old.Inputs, prepared.Old.Block, prepared.Chains);
-    }
+    public static Arch.Architecture LoadArch(StateFiles state, StateInput input) => Prepare(state, input).Old.Slim.Model;
 
     static Prepared Prepare(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
@@ -111,10 +108,13 @@ public static class StateModel {
                 .Select(l => l.ProjectFacts.Project)],
             IgnoresUnknown = input.IgnoresUnknown,
         };
-        return new Prepared(new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance), chains);
+        var old = new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
+        var slim = Arch.Architecture.Of(inputs, block, chains);
+        old.Slim = new Arch.CheckInput(slim, new Arch.Trust(slim, old.Trust.Projects), DiskState.Instance);
+        return new Prepared(old);
     }
 
-    sealed record Prepared(Architecture Old, IConceptChains Chains);
+    sealed record Prepared(Architecture Old);
 
     public static CheckConfig Config(StateInput input, string block, StateFiles state) {
         if (input.Config is { } given) {

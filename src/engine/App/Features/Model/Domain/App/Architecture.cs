@@ -65,6 +65,7 @@ public sealed class Architecture {
     public IReadOnlyList<AppType> Types { get; }
     public Trust Trust { get; }
     public IFileState Files { get; }
+    public Arch.CheckInput Slim { get; internal set; } = null!;
     public IReadOnlyList<LoadedFacts> Saved { get; }
     public IReadOnlyList<LoadedFacts> Loaded { get; }
 

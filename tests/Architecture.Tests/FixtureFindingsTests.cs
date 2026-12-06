@@ -41,7 +41,7 @@ public sealed class FixtureFindingsTests {
         Model.ArchCheck.Run(ModelChecks.All, app, full, compile: true);
         var each = Model.Report.Of(app);
         foreach (var type in app.Types) {
-            Model.ArchCheck.Run(ModelChecks.All, app, type, each);
+            Model.ArchCheck.Run(ModelChecks.All, app, type.Name, each);
         }
 
         Assert.That(full.Findings.Where(f => f.Type is null), Is.Empty);
