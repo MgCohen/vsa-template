@@ -1,6 +1,6 @@
 # Architecture engine
 
-The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedDefinition(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries (`src/framework/Kernel/Definition/Queries/`, in `Umpire.Definition`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedDefinition.DecisionFor`). The counts, the matches and the block places are model rules only (`CountCheck`, `MatchCheck` and `BlockPlaceCheck` in `src/engine/App/Features/Model/Domain/Rules/`). The engine app (`src/engine/`) writes the definition as data, reads the facts files of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
+The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedDefinition(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries (`src/framework/Kernel/Definition/Queries/`, in `Umpire.Definition`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedDefinition.DecisionFor`). No check examines the counts, the matches and the block places. The engine app (`src/engine/`) writes the definition as data, reads the facts files of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
 
 ```mermaid
 flowchart LR
@@ -319,7 +319,7 @@ The framework can require a public exposure, so the check ignores two exposures:
 | A base type or an interface of an `External` part, with its generic arguments | `: Presenter(bus), IIntegrationEventHandler<Rang>` |
 | A member that implements a member of such an interface. The name and the signature must match. An explicit implementation also matches | `public Task<Result<Unit>> HandleAsync(IEnvelope<Rang> e)` |
 
-An interface of the app or of .NET is not of an `External` part, so it counts. For example, `: IEquatable<Note>` and `public bool Equals(Note? other)` give `UMP020102` if the rule limits `Note`.
+An interface of the app or of .NET is not of an `External` part, so it counts.
 
 The first access that is set wins:
 
@@ -329,13 +329,13 @@ The first access that is set wins:
 
 ## Counts and matches
 
-`Rules` has three kinds of statement. A use rule gives a decision for each use. A count and a match fail for each instance or type that does not obey them.
+`Rules` has three kinds of statement: a use rule, a count and a match. No check examines these statements.
 
-| Kind | Call | Fails when | Code |
+| Kind | Call | Breaks when | Code |
 |---|---|---|---|
-| Use | `For<S>().Uses<T>()`, `Denies<T>()` | A type of `S` uses a type of `T`, and the decision is `Deny` | `UMP020101` |
-| Count | `For<S>().Has<T>()` or `For<S>().HasTypes<T>()` with `AtLeast(n)`, `AtMost(n)`, `Exactly(n)`, `OfOneKind()` | The number of types is not in the limit, or the types are in more than one part | `UMP020301` |
-| Match | In `Define`: `part.Add<S>().Takes<T>()` or `.TakenBy<T>()`, optional `InSame<G>()` | A type of `S` has no type argument in `T` (with `TakenBy`: no type of `T` has it as a type argument), or the other type is in another instance of `G`. `TakenBy<T>()` with a runtime type `T` is a binding filter: a type binds to the part when a type that inherits `T` has it as a type argument | `UMP020302` |
+| Use | `For<S>().Uses<T>()`, `Denies<T>()` | A type of `S` uses a type of `T`, and the decision is `Deny` | Not checked |
+| Count | `For<S>().Has<T>()` or `For<S>().HasTypes<T>()` with `AtLeast(n)`, `AtMost(n)`, `Exactly(n)`, `OfOneKind()` | The number of types is not in the limit, or the types are in more than one part | Not checked |
+| Match | In `Define`: `part.Add<S>().Takes<T>()` or `.TakenBy<T>()`, optional `InSame<G>()` | A type of `S` has no type argument in `T` (with `TakenBy`: no type of `T` has it as a type argument), or the other type is in another instance of `G`. `TakenBy<T>()` with a runtime type `T` is a binding filter: a type binds to the part when a type that inherits `T` has it as a type argument | Not checked |
 
 `Has<T>()` has two meanings. The subject `S` selects the meaning:
 
@@ -354,13 +354,9 @@ The rules of a count:
 
 `Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`TypeFacts.BaseArguments`), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
 
-```text
-error UMP020301: Slice App/Features/Notebook/Slices/Draft has 0 Handlers types: the rule "Slice has Handlers at least 1" needs at least 1. Add one, or move the other types to another part.
-```
-
 ### Required
 
-`OfType(type, required: true)` makes the base type required. Each instance of the nearest group of the part then has at least one type of that base in the part. If the part is in no group, the app is one instance. The engine checks it as a count, so it gives `UMP020301`.
+`OfType(type, required: true)` makes the base type required. Each instance of the nearest group of the part then has at least one type of that base in the part. If the part is in no group, the app is one instance. It is a count, so no check examines it.
 
 ```csharp
 part.OfType(typeof(RequestHandler<,>), required: true);
@@ -377,13 +373,13 @@ part.OfType(typeof(RequestHandler<,>), required: true);
 
 ## Content of a part
 
-A name rule is a call on the part, in `Define`. A trait rule and a place rule are statements in `Rules`, next to the counts.
+A name rule is a call on the part, in `Define`. A trait rule and a place rule are statements in `Rules`, next to the counts. Only the trait rule has a check.
 
 | Rule | Call | Fails when | Code |
 |---|---|---|---|
-| Name | `part.NameEndsWith("Hook")` | The type name does not obey the rule | `UMP020204` |
+| Name | `part.NameEndsWith("Hook")` | The type name does not obey the rule | Not checked |
 | Traits | `rules.For<S>().Are<Static>()` | A type of `S` does not have the traits | `UMP020303` |
-| Type place | `rules.Type<T>().OnlyIn<S>()` | Code outside `S` uses `T` | `UMP020304` |
+| Type place | `rules.Type<T>().OnlyIn<S>()` | Code outside `S` uses `T` | Not checked |
 
 ```csharp
 protected override void Define(Part root, Part kernel) {
@@ -542,13 +538,13 @@ The build job and the check job check with the check model: ExportModel, then Ch
 At each run, the check reads the severity of each code from the nearest `.umpireconfig` file at or above the block folder. The key `umpire.<code>.severity` has no case. It is the same key as for the analyzers:
 
 ```toml
-umpire.UMP020101.severity = "warning"   # error, warning, suggestion, or none (the rule does not run)
+umpire.UMP020303.severity = "warning"   # error, warning, suggestion, or none (the rule does not run)
 ```
 
 Each finding is a `Finding(Code, Severity, Message, File, Line)` of the Operations plugin. `File` is the full path. The engine app writes one line for each finding:
 
 ```text
-C:/app/App/Features/Notes/Slices/Read/ReadHandler.cs(6,1): error UMP020101: ReadHandler in Handlers.Requests (App/Features/Notes/Slices/Read) uses Invoice in Domain (App/Features/Billing/Domain): no rule allows it (DefaultPermission = Deny). Remove the use, or change the rule in Rules.
+C:/app/App/Features/Notes/Domain/Shared/NoteTitle.cs(3,15): error UMP020303: NoteTitle is in Domain.Shared (App/Features/Notes/Domain/Shared), but it is not immutable (Text can change), so it breaks the rule "Domain.Shared types are immutable". Change the type, or move it to another part.
 ```
 
 ## The checks of an app
@@ -796,7 +792,7 @@ A block is a folder tree of code with one check entry. The check entry names the
 - A folder alias of the block root moves a definition too: with `"Assets/Game" = [""]`, the definition in `Assets/Game/Definition/` is the definition of the block.
 - The nearest block wins: a source file belongs to the deepest block folder above it.
 - The outer definition does not check the types of an inner block. If a place (`AddBlock<T>()`, `AddBlockGroup<T>()`) marks the folder, the types bind to the place part, so outer rules can name the inner block as one part. The place gets the body of its record, and an overlay (`For<T>().Add<TPart>()` or `For<T>().ExtendedBy<TBlock>()`) can add parts to it. The outer definition adds no other part to a place. The engine does not check their uses: the inner block checks them. With no place, the outer definition does not see the types.
-- An outer part whose folder is at, above or below the folder of an inner block gives `UMP020401`, unless a place marks that folder. One finding names the deepest part at or above the folder of the inner block, else the nearest part below it. A block in another inner block is a problem of that inner block. A place folder with no check entry gives `UMP020402`. A place of a block with a body and no folder is the DLL form: its types bind by their PDB path (see "Binding"). A place with no body and no folder gives `UMP020402`.
+- No check examines the block places: an outer part at the folder of an inner block, or a place folder with no check entry. A place of a block with a body and no folder is the DLL form: its types bind by their PDB path (see "Binding").
 - The check also reads the library facts of the DLLs of the host output that the app DLLs reference, so a base type chain is complete. The check of the block does not check the types of these DLLs.
 - After the check of the block, the run checks each used block with its own definition, the same bin and the same operations (FindBlocks, Versions, LoadApp, ExportModel, CheckBlock). A used block is an inner block, or a block with a check entry in a DLL that the block references through a project reference (`deps.json` type `project`, transitive). A DLL of a package is the block of another repository, so the run skips it. With no `deps.json` (Unity), only the inner blocks are used. The run does not check the projects of a used block (`UMP0303xx`), and it does not look for the blocks that a used block uses: the reference walk is already transitive.
 - Each checked folder has one stamp in `State/Stamps/` (see "State files"). The Changes operation reads it before the check of the block. The check writes it after a check with no error and no warning. The inputs have the content of the definition DLLs and of the app DLLs of the block, but no bin path. So two bins with the same DLLs share the stamp of a block (`UMP030202`). A stamp that cannot be read counts as no stamp. Delete the stamp file in `State/Stamps/` to check the block again. All blocks under one root config share `State/Stamps/`.

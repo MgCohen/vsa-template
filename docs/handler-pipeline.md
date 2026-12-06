@@ -192,7 +192,7 @@ services.AddHubStep<MaintenanceStep>();
 
 | Rule | Detail |
 |---|---|
-| Who adds one | Only the kernel and plugin modules. A feature module adds steps to its own pipeline. A `HubStep` type in a feature module gives `UMP020301` (`Feature` has at most 0 types of `HubStep`) |
+| Who adds one | Only the kernel and plugin modules. A feature module adds steps to its own pipeline. The rule `Feature` has at most 0 types of `HubStep` states it. No check examines it |
 | Order | `AddHubStep<T>(priority)`: the lowest priority first, then the order of registration. Each step is added one time |
 | Before | It returns `null` to go on, or an `Error`: then the message does not run, the sender gets the error, and the later hub steps do not run |
 | After | It runs for each hub step whose before part ran, in reverse order, also after a reject or a throw. The result is `null` after a throw. A throw in one after part does not stop the others: the first exception goes to the sender |
@@ -222,7 +222,7 @@ sealed class ArmorHook : BeforeCommandHook<StrikeCommand> {
 }
 ```
 
-- Put each hook in its own slice, in a module of the app. Its name ends with `Hook` (`UMP020204`).
+- Put each hook in its own slice, in a module of the app. Its name ends with `Hook`.
 - A hook binds to the handlers part of its target kind: `Handlers.Commands` or `Handlers.Events`.
 - The constraint of each hook base takes only a command or an event, so no hook runs for a request.
 - Module code uses only the four hook bases. `IBeforeCall` and `IAfterCall` are public for the hook bases. No pipeline runs a class of a module that implements them for a request.

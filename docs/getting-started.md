@@ -173,27 +173,20 @@ Each slice is one folder with its request, its response and its handler. A slice
 
 ### Plant the error
 
-Make the handler of `CreateInvoice` use the response of the slice `GetStatus`. Replace the content of `App/Features/Billing/Slices/CreateInvoice/CreateInvoiceHandler.cs`:
+The VSA rules make each `Domain.Shared` type immutable: `rules.For<Domain.Shared>().Are<Immutable>()`. Give `BillingKey` a property that can change. Replace the content of `App/Features/Billing/Domain/Shared/BillingKey.cs`:
 
 ```csharp
-namespace Hello.Features.Billing.Slices.CreateInvoice;
+namespace Hello.Features.Billing.Domain.Shared;
 
-using Hello.Features.Billing.Slices.GetStatus;
-using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
-
-sealed class CreateInvoiceHandler : RequestHandler<CreateInvoiceRequest, CreateInvoiceResponse> {
-    public override Task<Result<CreateInvoiceResponse>> HandleAsync(IEnvelope<CreateInvoiceRequest> envelope) {
-        var status = new GetStatusResponse("Billing", "Open");
-        return Task.FromResult<Result<CreateInvoiceResponse>>(new CreateInvoiceResponse());
-    }
+public sealed record BillingKey {
+    public string Name { get; set; } = "";
 }
 ```
 
 Build again. The build passes, with one warning of the rule engine:
 
 ```text
-C:\src\Hello\App\Features\Billing\Slices\CreateInvoice\CreateInvoiceHandler.cs(8,1): warning UMP020101: CreateInvoiceHandler in Handlers.Requests (App/Features/Billing/Slices/CreateInvoice) uses GetStatusResponse in Contracts.Requests (App/Features/Billing/Slices/GetStatus): no rule allows it (DefaultPermission = Deny). Remove the use, or change the rule in Rules. [C:\src\Hello\Hello.csproj]
+C:\src\Hello\App\Features\Billing\Domain\Shared\BillingKey.cs(3,22): warning UMP020303: BillingKey is in Domain.Shared (App/Features/Billing/Domain/Shared), but it is not immutable (Name can change), so it breaks the rule "Domain.Shared types are immutable". Change the type, or move it to another part. [C:\src\Hello\Hello.csproj]
   umpire-engine: 0 errors, 1 warnings, 3583 ms.
 ```
 
@@ -203,16 +196,15 @@ To make a finding fail the build, write `umpire.check.mode = "Error"` in `.umpir
 
 | Part | Value | Meaning |
 |---|---|---|
-| Place | `CreateInvoiceHandler.cs(8,1)` | The file, and the member with the use |
-| Code | `UMP020101` | A type uses a part that the rules deny |
-| From | `CreateInvoiceHandler in Handlers.Requests` | The type, and the part of its folder |
-| From instance | `(App/Features/Billing/Slices/CreateInvoice)` | The folder of that part |
-| To | `GetStatusResponse in Contracts.Requests` | The used type, and its part |
-| To instance | `(App/Features/Billing/Slices/GetStatus)` | A different slice |
-| Rule | `no rule allows it (DefaultPermission = Deny)` | A use is denied when no rule allows it |
-| Fix | `Remove the use, or change the rule in Rules.` | The two ways to fix it |
+| Place | `BillingKey.cs(3,22)` | The file, and the name of the type |
+| Code | `UMP020303` | A type does not have the trait of an `Are` rule |
+| Type | `BillingKey in Domain.Shared` | The type, and the part of its folder |
+| Instance | `(App/Features/Billing/Domain/Shared)` | The folder of that part |
+| Miss | `it is not immutable (Name can change)` | The trait that the type does not have |
+| Rule | `"Domain.Shared types are immutable"` | The `Are` rule of the part |
+| Fix | `Change the type, or move it to another part.` | The two ways to fix it |
 
-The folders select the parts. Two slices are two instances of the group `Slice`, and the VSA rules let a slice use only its own types and `Slices/Shared/`. The codes of all checks are in [architecture-engine.md](architecture-engine.md) ("The architecture findings").
+The folders select the parts. Other modules read the `Domain.Shared` types, so the VSA rules make them immutable. The codes of all checks are in [architecture-engine.md](architecture-engine.md) ("The architecture findings").
 
 ### Fix the error
 
@@ -220,16 +212,16 @@ Select one fix:
 
 | Fix | When |
 |---|---|
-| Remove the use | The slice does not need the type |
-| Move the type to `Slices/Shared/` | Two or more slices need the type |
-| Change the rule in `Rules` | The architecture of the app allows the use |
+| Make the type immutable | Other modules read the type |
+| Move the type to `Domain/` | Only its own module uses the type |
+| Change the rule in `Rules` | The architecture of the app permits a mutable shared type |
 
-To remove the use:
+To make the type immutable:
 
-1. In `CreateInvoiceHandler.cs`, delete the line `var status = ...` and the `using` of `GetStatus`.
+1. In `BillingKey.cs`, change `set` to `init`.
 2. Build again. The engine gives `0 errors, 0 warnings`.
 
-To share the type, move `GetStatusResponse.cs` to `App/Features/Billing/Slices/Shared/`. The engine then binds it to the part `Slice.Shared`, and each slice of `Billing` can use it. To change a rule, see [architecture-rules.md](architecture-rules.md).
+To change a rule, see [architecture-rules.md](architecture-rules.md).
 
 ## Next
 

@@ -58,7 +58,7 @@ For an app, the app class is the check entry: a closed class that implements `IA
 | Core | `AssemblyMetadata` | `Core.Install` (the class `Umpire.Kernels.Core`) | Checked: folders only (`KernelDefinition`) |
 | Kernel root of a pack | None: the `kernel` part of `Define`. `PackDefinition` gets the kernel body of the packed architecture | `VsaKernel.Configure` | Checked with the pack: the kernel body and rules |
 | Component | `AssemblyMetadata`, optional | An `Add<Name>` extension, or none | Checked: folders only (`MessagesDefinition`, `ComponentDefinition`, `ApiDefinition`) |
-| Module | None: the app owns it | A `Module` class at the top of the module folder. Each module kind derives from it, for example `Plugin` | Checked (`UMP020301`, host startup) |
+| Module | None: the app owns it | A `Module` class at the top of the module folder. Each module kind derives from it, for example `Plugin` | Checked (host startup) |
 
 The check entry has five forms. The kinds above give the default form. Each form is possible for each independent block.
 
@@ -93,7 +93,7 @@ protected override void Configure(IServiceCollection services, AppTypes types) {
 | Core | Free: one folder for each topic | Not enforced in 0.1.0 |
 | Component | Free | Not enforced in 0.1.0 |
 | Kernel root of a pack | The folder `Kernel/` of the pack, with the kernel body of the packed architecture | Checked: the kernel body and the kernel rules |
-| App, module | The shapes of `VsaDefinition` | Checked (`UMP0201xx`-`UMP0203xx`) |
+| App, module | The shapes of `VsaDefinition` | Traits checked (`UMP020303`) |
 
 The core and each component have one install point. **Not enforced in 0.1.0.**
 
@@ -105,8 +105,8 @@ The core and each component have one install point. **Not enforced in 0.1.0.**
 | `AddBlock<T>()` marks a place, and the place gets the body of the record `T` | Checked (binding) |
 | The outer definition adds no part to a block place directly. An overlay `For<T>().Add<TPart>()` adds a part to each placed part of concept `T` | Checked (`Define` error) |
 | A block that places itself, directly or through another block, is an error | Checked (`Define` error) |
-| A part that covers the folder of an inner block is an error | Checked (`UMP020401`) |
-| A place folder with no check entry is an error. A place with no folder is the DLL form | Checked (`UMP020402`) |
+| A part that covers the folder of an inner block is an error | Not checked |
+| A place folder with no check entry is an error. A place with no folder is the DLL form | Not checked |
 | A type of a DLL that an `External` names binds to the body of its placed block by the source path in its library facts. It is a target only | Checked (binding) |
 | The block of the type that makes a use decides that use | Checked (binding) |
 | A module with a different style is a new module kind of a pack variant | Not enforced in 0.1.0 |
