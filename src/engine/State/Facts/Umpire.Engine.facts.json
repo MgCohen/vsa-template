@@ -10699,20 +10699,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsTextConverter(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsTextConverter(System.Type)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Public",
@@ -10755,27 +10741,12 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Infrastructure.Json.RecordTagConverter, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.Json.TagSetConverter, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.Json.TextConverter`1, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
           "args": []
         },
         {
@@ -10785,37 +10756,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.Assembly, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Architecture.BlockFolders, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Architecture.TagTypes, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Utility.LoadedTypes, Umpire.Kernels",
           "args": []
         }
       ]
@@ -13898,7 +13844,35 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsRequired(System.Reflection.ParameterInfo)"
+          "member": "IsNullable(System.Reflection.ParameterInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ContextOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FlagOf(System.Collections.Generic.IEnumerable`1<System.Reflection.CustomAttributeData>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NotNull"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FlagOf(System.Collections.Generic.IEnumerable`1<System.Reflection.CustomAttributeData>,System.String)"
         },
         {
           "kind": "Expose",
@@ -13909,10 +13883,31 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ConvertersOf(Umpire.Architecture.TagTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TagAssemblies"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Func`2, netstandard",
           "args": [],
           "access": "Public",
           "member": "In(System.String,System.String,System.Func`2<TId,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "VersionOf(System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
@@ -13923,6 +13918,27 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ContextOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FlagOf(System.Collections.Generic.IEnumerable`1<System.Reflection.CustomAttributeData>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.Assembly, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TagAssemblies"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Reflection.ConstructorInfo, netstandard",
           "args": [],
           "access": "Internal",
@@ -13930,10 +13946,17 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Reflection.CustomAttributeData, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FlagOf(System.Collections.Generic.IEnumerable`1<System.Reflection.CustomAttributeData>,System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Reflection.ParameterInfo, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsRequired(System.Reflection.ParameterInfo)"
+          "member": "IsNullable(System.Reflection.ParameterInfo)"
         },
         {
           "kind": "Expose",
@@ -13947,7 +13970,35 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "FlagOf(System.Collections.Generic.IEnumerable`1<System.Reflection.CustomAttributeData>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "LineFeed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NullableContextName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NullableName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "VersionKey"
         },
         {
           "kind": "Expose",
@@ -13955,6 +14006,13 @@
           "args": [],
           "access": "Public",
           "member": "In(System.String,System.String,System.Func`2<TId,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
         },
         {
           "kind": "Expose",
@@ -13979,6 +14037,27 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Text.Json.Nodes.JsonNode)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "VersionOf(System.Text.Json.Nodes.JsonNode)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
           "args": [],
           "access": "Public",
@@ -13986,10 +14065,24 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "ConvertersOf(Umpire.Architecture.TagTypes)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Text.Json.Serialization.Metadata.JsonTypeInfo, System.Text.Json",
           "args": [],
           "access": "Internal",
           "member": "OnlyRecordFields(System.Text.Json.Serialization.Metadata.JsonTypeInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ContextOf(System.Type)"
         },
         {
           "kind": "Expose",
@@ -14004,6 +14097,13 @@
           "args": [],
           "access": "Internal",
           "member": "OnlyRecordFields(System.Text.Json.Serialization.Metadata.JsonTypeInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TagTypes, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "ConvertersOf(Umpire.Architecture.TagTypes)"
         },
         {
           "kind": "Use",
@@ -14047,12 +14147,22 @@
         },
         {
           "kind": "Use",
+          "target": "System.Collections.Generic.IList`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Collections.Generic.List`1, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Int32, netstandard",
+          "target": "System.FormatException, netstandard",
           "args": []
         },
         {
@@ -14067,7 +14177,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Reflection.Assembly, netstandard",
+          "target": "System.Reflection.CustomAttributeTypedArgument, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
           "args": []
         },
         {
@@ -14087,6 +14202,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.Text.Json.JsonException, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Text.Json.JsonNamingPolicy, System.Text.Json",
           "args": []
         },
@@ -14097,12 +14217,27 @@
         },
         {
           "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Text.Json.Serialization.JsonIgnoreCondition, System.Text.Json",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
           "args": []
         },
         {
@@ -14123,11 +14258,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.TagTypes, Umpire.Architecture",
           "args": []
         },
         {
@@ -25861,6 +25991,13 @@
       "relations": []
     },
     {
+      "ref": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver, System.Text.Json",
       "local": false,
       "paths": [],
@@ -34093,21 +34230,14 @@
           "target": "Facts.Infrastructure.Json.JsonFiles, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Text(Facts.Infrastructure.Json.JsonFiles,System.String,Umpire.CheckModel.DefinitionData)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Facts.Infrastructure.Json.JsonFiles, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Text(Facts.Infrastructure.Json.JsonFiles,Umpire.CheckModel.DefinitionData)"
+          "member": "Read(Facts.Infrastructure.Json.JsonFiles,System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IsCurrent(System.String)"
+          "member": "IsCurrent(System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
@@ -34120,22 +34250,8 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "VersionKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
           "access": "Public",
           "member": "In(Facts.Infrastructure.Json.JsonFiles,Umpire.Config.StateLayout)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsCurrent(System.String)"
         },
         {
           "kind": "Expose",
@@ -34146,31 +34262,17 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
           "args": [],
           "access": "Public",
-          "member": "Text(Facts.Infrastructure.Json.JsonFiles,System.String,Umpire.CheckModel.DefinitionData)"
+          "member": "IsCurrent(System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
           "args": [],
           "access": "Public",
-          "member": "Text(Facts.Infrastructure.Json.JsonFiles,Umpire.CheckModel.DefinitionData)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DefinitionData, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Text(Facts.Infrastructure.Json.JsonFiles,System.String,Umpire.CheckModel.DefinitionData)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DefinitionData, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Text(Facts.Infrastructure.Json.JsonFiles,Umpire.CheckModel.DefinitionData)"
+          "member": "Read(Facts.Infrastructure.Json.JsonFiles,System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
@@ -34185,6 +34287,13 @@
           "args": [],
           "access": "Public",
           "member": "Read(Facts.Infrastructure.Json.JsonFiles,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.DefinitionEntry, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Read(Facts.Infrastructure.Json.JsonFiles,System.Text.Json.Nodes.JsonNode)"
         },
         {
           "kind": "Expose",
@@ -34195,32 +34304,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.FormatException, netstandard",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Int32, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonException, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
+          "target": "Umpire.CheckModel.DefinitionData, Umpire.Engine",
           "args": []
         },
         {
@@ -36576,20 +36665,6 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Save(System.String,Umpire.CheckModel.ProjectFacts)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Save(System.String,Umpire.CheckModel.ProjectFacts,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "SaveLibrary(System.String,Umpire.CheckModel.ProjectFacts)"
         },
         {
@@ -36660,20 +36735,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Save(System.String,Umpire.CheckModel.ProjectFacts)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Save(System.String,Umpire.CheckModel.ProjectFacts,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "SaveLibrary(System.String,Umpire.CheckModel.ProjectFacts)"
         },
         {
@@ -36738,20 +36799,6 @@
           "args": [],
           "access": "Public",
           "member": "Save(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Save(System.String,Umpire.CheckModel.ProjectFacts)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Save(System.String,Umpire.CheckModel.ProjectFacts,System.String)"
         },
         {
           "kind": "Expose",
@@ -38377,27 +38424,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Umpire.CheckModel.ProjectFacts)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "VersionField"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.CheckModel.FactsDocument, Umpire.Engine",
           "args": [],
           "access": "Public",
@@ -38412,31 +38438,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
           "args": [],
           "access": "Public",
           "member": "Read(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Umpire.CheckModel.ProjectFacts)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
         },
         {
           "kind": "Use",
@@ -38450,52 +38455,17 @@
         },
         {
           "kind": "Use",
-          "target": "System.Globalization.CultureInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Int32, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Text.Json.JsonException, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Capture, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Group, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.GroupCollection, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Match, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.RegexOptions, netstandard",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.FactsReader, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.FactsWriter, Umpire.Engine",
           "args": []
         }
       ]
@@ -38516,6 +38486,13 @@
           "kind": "Base",
           "target": "System.Object, netstandard",
           "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "HasNoRef(Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
@@ -38866,6 +38843,13 @@
           "args": [],
           "access": "Internal",
           "member": "Entry(Umpire.CheckModel.TypeName)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TypeName, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "HasNoRef(Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
@@ -50971,6 +50955,11 @@
         {
           "kind": "Use",
           "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
           "args": []
         },
         {

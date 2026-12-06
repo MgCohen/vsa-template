@@ -1,5 +1,7 @@
 {
   "version": 8,
+  "notCompiled": [],
+  "filesWithNoType": [],
   "types": [
     {
       "ref": "System.IDisposable, System.Runtime",

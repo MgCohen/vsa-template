@@ -19,7 +19,9 @@ public sealed class StateRoundTripTests {
     public void A_facts_file_is_the_same_text_after_a_read_and_a_write(string file) {
         var text = File.ReadAllText(file);
 
-        Assert.That(FactsText.Write(FactsText.Document(text)), Is.EqualTo(text));
+        var document = FactsText.Document(text);
+
+        Assert.That(FactsText.Write(FactsWriter.Document(FactsReader.Read(document), document.Id)), Is.EqualTo(text));
     }
 
     [TestCaseSource(nameof(DefinitionFiles))]

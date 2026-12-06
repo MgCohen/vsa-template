@@ -12,5 +12,5 @@ static class DefinitionJson {
 
     public static DefinitionData Read(string text) => DefinitionFiles.Read(JsonFiles.Default, text).Data;
 
-    public static bool IsCurrent(string text) => DefinitionFiles.IsCurrent(text);
+    public static bool IsCurrent(string text) => DefinitionFiles.IsCurrent(JsonFiles.Parse(text));
 }

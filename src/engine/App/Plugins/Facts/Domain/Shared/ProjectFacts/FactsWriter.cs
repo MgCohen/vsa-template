@@ -105,6 +105,8 @@ public sealed class FactsWriter {
 
     static bool IsCompilerMade(TypeName name) => name.FullName.IndexOf(CompilerName, StringComparison.Ordinal) >= 0;
 
+    static bool HasNoRef(TypeName name) => IsCompilerMade(name) || name.Assembly.Length == 0;
+
     static bool IsExposed(MemberFact member, TypeName owner) =>
         !member.IsImplicit && !member.Name.StartsWith(CompilerName, StringComparison.Ordinal)
         && member.Implements.All(i => i.Assembly == owner.Assembly);
@@ -125,7 +127,7 @@ public sealed class FactsWriter {
     }
 
     void Add(TypeName from, RelationKind kind, TypeName target, IReadOnlyList<TypeName> args, Umpire.Architecture.Access? access = null, string? member = null) {
-        if (IsCompilerMade(from) || IsCompilerMade(target) || args.Any(IsCompilerMade)) {
+        if (HasNoRef(from) || HasNoRef(target) || args.Any(HasNoRef)) {
             return;
         }
         named.Add(from);

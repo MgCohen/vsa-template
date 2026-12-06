@@ -48,9 +48,23 @@ public sealed class ArchTypeJsonTests {
     }
 
     [Test]
-    public void A_tag_of_another_family_is_an_error() =>
+    public void A_tag_of_another_family_is_an_error() {
+        var files = new JsonFiles(JsonFiles.ConvertersOf(TagTypes.Scan([typeof(TypeTag).Assembly, typeof(OtherTag).Assembly])));
+
+        Assert.Multiple(() => {
+            Assert.That(files.Read<ITag>("\"gate\""), Is.TypeOf<OtherTag.Gate>());
+            Assert.Throws<JsonException>(() => files.Read<ArchType>("{\"ref\":\"A, B\",\"tags\":[\"gate\"],\"relations\":[]}"));
+        });
+    }
+
+    [Test]
+    public void A_tag_that_does_not_exist_is_an_error() =>
         Assert.Throws<JsonException>(() => JsonFiles.Default.Read<ArchType>(
             "{\"ref\":\"A, B\",\"tags\":[\"no-such-tag\"],\"relations\":[]}"));
+
+    public abstract record OtherTag : Tag<OtherTag> {
+        public sealed record Gate : OtherTag;
+    }
 
     static bool Same(Relation a, Relation b) =>
         a.Kind == b.Kind && a.Target == b.Target && a.Args.SequenceEqual(b.Args)

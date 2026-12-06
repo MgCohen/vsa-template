@@ -66,8 +66,9 @@ public sealed class DefinitionTextTests {
     [TestCase("{\"version\":\"1\"}")]
     [TestCase("{\"version\":{}}")]
     [TestCase("{\"version\":4,\"name\":{\"a\":1}}")]
-    public void A_text_that_is_not_the_JSON_of_definition_data_fails(string text) =>
-        Assert.That(() => DefinitionJson.Read(text), Throws.TypeOf<FormatException>());
+    [TestCase("{\"version\":5,\"name\":\"A\",\"extra\":1}")]
+    public void A_text_that_is_not_the_JSON_of_definition_data_fails(string data) =>
+        Assert.That(() => DefinitionJson.Read("{\"id\":\"A\",\"data\":" + data + "}"), Throws.TypeOf<FormatException>());
 
     [Test]
     public void A_name_with_special_characters_is_the_same_after_a_read() {

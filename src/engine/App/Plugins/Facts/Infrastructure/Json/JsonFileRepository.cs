@@ -1,5 +1,6 @@
 namespace Facts.Infrastructure.Json;
 
+using System.Text.Json;
 using Umpire.Config;
 using Umpire.Vsa.Domain;
 using Umpire.Vsa.Infrastructure;
@@ -102,8 +103,13 @@ public sealed class JsonFileRepository<T, TId>(
     static bool CanPass(Exception e) =>
         e is UnauthorizedAccessException or IOException and not (FileNotFoundException or DirectoryNotFoundException);
 
-    T? Read(string file) =>
-        Text(file) is { } text && files.Read<T>(text) is { } entity && entity.Id is not null
-            ? entity
-            : null;
+    T? Read(string file) => Text(file) is { } text ? EntityOf(text) : null;
+
+    T? EntityOf(string text) {
+        try {
+            return files.Read<T>(text);
+        } catch (JsonException) {
+            return null;
+        }
+    }
 }

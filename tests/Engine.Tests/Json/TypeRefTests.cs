@@ -2,7 +2,7 @@ namespace Engine.Tests;
 
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Text.Json.Serialization;
+
 using Facts.Infrastructure.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Architecture;
@@ -57,14 +57,14 @@ public sealed class TypeRefTests {
         Assert.Throws<JsonException>(() => JsonSerializer.Deserialize<TypeRef>(json, options));
 
     [Test]
-    public void The_engine_registers_each_text_converter() {
+    public void The_engine_json_files_read_a_type_ref() {
         var host = new EngineConsoleHost(["jobs", "check"]);
         try {
             var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
-            var converters = services.GetServices<JsonConverter>().Select(c => c.GetType());
+            var files = services.GetRequiredService<JsonFiles>();
 
-            Assert.That(converters, Does.Contain(typeof(TypeRefConverter)));
+            Assert.That(files.Read<TypeRef>("\"Ns.Name, Asm\""), Is.EqualTo(TypeRef.Parse("Ns.Name, Asm")));
         } finally {
             host.Dispose();
         }

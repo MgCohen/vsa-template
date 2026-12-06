@@ -36,7 +36,7 @@ public static class FactsBundle {
             .Distinct(StringComparer.Ordinal).OrderBy(path => path, StringComparer.Ordinal).ToList();
         return new FactsDocument(
             new FactsId(bundle.Assembly), ProjectFacts.CurrentFormat,
-            filesWithNoType: noType.Count == 0 ? null : noType, types: entries);
+            notCompiled: [], filesWithNoType: noType, types: entries);
     }
 
     static void Add(

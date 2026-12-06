@@ -161,10 +161,14 @@ public sealed class StateFiles {
         var definitions = DefinitionFiles.In(JsonFiles.Default, Layout);
         foreach (var file in Files(Layout.Definitions, StateLayout.DefinitionExtension)) {
             try {
-                if (definitions.TextOf(file) is not { } text || !DefinitionFiles.IsCurrent(text)) {
+                if (definitions.TextOf(file) is not { } text) {
                     continue;
                 }
-                var entry = DefinitionFiles.Read(JsonFiles.Default, text);
+                var node = JsonFiles.Parse(text);
+                if (!DefinitionFiles.IsCurrent(node)) {
+                    continue;
+                }
+                var entry = DefinitionFiles.Read(JsonFiles.Default, node);
                 found.Add(new SavedDefinition(entry.Id, file, entry.Data));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;

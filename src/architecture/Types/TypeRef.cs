@@ -6,6 +6,10 @@ using System.Linq;
 public sealed record TypeRef(string FullName, string Assembly) {
     const string Separator = ", ";
 
+    public string FullName { get; init; } = Checked(FullName, nameof(FullName));
+
+    public string Assembly { get; init; } = Checked(Assembly, nameof(Assembly));
+
     public string Name => FullName.Split('.').Last().Split('+').Last();
 
     public string Display => FullName.Split('.').Last().Replace('+', '.');
@@ -21,6 +25,9 @@ public sealed record TypeRef(string FullName, string Assembly) {
     }
 
     public override string ToString() => FullName + Separator + Assembly;
+
+    static string Checked(string value, string name) =>
+        string.IsNullOrEmpty(value) ? throw new ArgumentException($"A type ref must have a {name}.", name) : value;
 
     static int NamespaceEnd(string fullName) {
         var nested = fullName.IndexOf('+');

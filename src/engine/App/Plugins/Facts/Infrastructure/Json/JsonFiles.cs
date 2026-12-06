@@ -3,6 +3,7 @@ namespace Facts.Infrastructure.Json;
 using System.Reflection;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Umpire.Architecture;
@@ -11,13 +12,12 @@ using Umpire.Vsa.Domain;
 public sealed class JsonFiles {
     const string CarriageReturn = "\r\n";
     const string LineFeed = "\n";
+    const string VersionKey = "version";
+    const string NullableName = "System.Runtime.CompilerServices.NullableAttribute";
+    const string NullableContextName = "System.Runtime.CompilerServices.NullableContextAttribute";
+    const byte NotNull = 1;
 
-    static readonly Lazy<JsonFiles> shared = new(() => {
-        var tags = TagTypes.Scan([typeof(ITag).Assembly, typeof(JsonFiles).Assembly]);
-        return new JsonFiles([
-            new TypeRefConverter(), new TagConverter(tags), new TagSetConverter(tags), new RecordTagConverter(),
-        ]);
-    });
+    static readonly Lazy<JsonFiles> shared = new(() => new JsonFiles(ConvertersOf(TagTypes.Scan(TagAssemblies))));
 
     readonly JsonSerializerOptions options;
 
@@ -27,6 +27,7 @@ public sealed class JsonFiles {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
             TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { OnlyRecordFields } },
         };
         foreach (var converter in converters) {
@@ -37,6 +38,22 @@ public sealed class JsonFiles {
 
     public static JsonFiles Default => shared.Value;
 
+    public static IReadOnlyList<Assembly> TagAssemblies => [typeof(ITag).Assembly, typeof(JsonFiles).Assembly];
+
+    public static IReadOnlyList<JsonConverter> ConvertersOf(TagTypes tags) =>
+        [new TypeRefConverter(), new TagConverter(tags), new TagSetConverter(tags), new RecordTagConverter()];
+
+    public static JsonNode Parse(string text) {
+        try {
+            return JsonNode.Parse(text) ?? throw new FormatException("The file is empty.");
+        } catch (JsonException e) {
+            throw new FormatException(e.Message, e);
+        }
+    }
+
+    public static int VersionOf(JsonNode? node) =>
+        (node as JsonObject)?[VersionKey] is JsonValue value && value.TryGetValue<int>(out var version) ? version : 0;
+
     public JsonFileRepository<T, TId> In<T, TId>(string folder, string pattern, Func<TId, string> valueOf)
         where T : Entity<TId>
         where TId : notnull => new(folder, pattern, valueOf, this);
@@ -46,23 +63,61 @@ public sealed class JsonFiles {
 
     public T? Read<T>(string text) => JsonSerializer.Deserialize<T>(text, options);
 
+    public T Read<T>(JsonNode node) {
+        try {
+            return node.Deserialize<T>(options) ?? throw new FormatException($"The file has no {typeof(T).Name}.");
+        } catch (JsonException e) {
+            throw new FormatException(e.Message, e);
+        }
+    }
+
     static void OnlyRecordFields(JsonTypeInfo info) {
         if (info.Kind != JsonTypeInfoKind.Object || WidestConstructorOf(info.Type) is not { } constructor) {
             return;
         }
         var parameters = constructor.GetParameters().ToDictionary(p => p.Name!, StringComparer.OrdinalIgnoreCase);
+        var notNull = new List<JsonPropertyInfo>();
         foreach (var property in info.Properties.ToList()) {
-            if (parameters.TryGetValue(property.Name, out var parameter)) {
-                property.IsRequired = property.Set is not null && IsRequired(parameter);
-            } else {
+            if (!parameters.TryGetValue(property.Name, out var parameter)) {
                 info.Properties.Remove(property);
+                continue;
             }
+            property.IsRequired = property.Set is not null && !parameter.HasDefaultValue && !IsNullable(parameter);
+            if (!parameter.HasDefaultValue && !IsNullable(parameter) && !parameter.ParameterType.IsValueType) {
+                notNull.Add(property);
+            }
+        }
+        if (notNull.Count > 0) {
+            info.OnDeserialized = value => {
+                if (notNull.FirstOrDefault(property => property.Get!(value) is null) is { } missing) {
+                    throw new JsonException($"The {info.Type.Name} has no \"{missing.Name}\".");
+                }
+            };
         }
     }
 
     static ConstructorInfo? WidestConstructorOf(Type type) =>
         type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).FirstOrDefault();
 
-    static bool IsRequired(ParameterInfo parameter) =>
-        !parameter.HasDefaultValue && Nullable.GetUnderlyingType(parameter.ParameterType) is null;
+    static bool IsNullable(ParameterInfo parameter) {
+        if (parameter.ParameterType.IsValueType) {
+            return Nullable.GetUnderlyingType(parameter.ParameterType) is not null;
+        }
+        var flag = FlagOf(parameter.CustomAttributes, NullableName)
+            ?? FlagOf(parameter.Member.CustomAttributes, NullableContextName)
+            ?? ContextOf(parameter.Member.DeclaringType);
+        return flag != NotNull;
+    }
+
+    static byte? ContextOf(Type? type) =>
+        type is null ? null : FlagOf(type.CustomAttributes, NullableContextName) ?? ContextOf(type.DeclaringType);
+
+    static byte? FlagOf(IEnumerable<CustomAttributeData> attributes, string name) =>
+        attributes.FirstOrDefault(a => a.AttributeType.FullName == name) is { } attribute
+            ? attribute.ConstructorArguments[0].Value switch {
+                byte flag => flag,
+                IReadOnlyCollection<CustomAttributeTypedArgument> flags => flags.First().Value as byte?,
+                _ => null,
+            }
+            : null;
 }
