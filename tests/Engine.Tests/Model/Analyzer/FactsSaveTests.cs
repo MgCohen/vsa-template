@@ -1,6 +1,7 @@
 namespace CheckModel.Tests;
 
 using Microsoft.CodeAnalysis;
+using StateHelpers;
 using Umpire.CheckModel;
 
 public sealed class FactsSaveTests {
@@ -63,7 +64,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", [new FileFacts("Other/Data.cs", false, [])]));
+        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Other/Data.cs", false, [])]));
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.cs"), "");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -82,7 +83,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        StateText.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -100,7 +101,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", [new FileFacts("Moved/Data.cs", false, [])]));
+        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Moved/Data.cs", false, [])]));
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
@@ -116,8 +117,8 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         var data = build.Saved("Data");
         File.Delete(build.FactsFileOf("Data"));
-        FactsFile.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
-        FactsFile.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
 
         var report = build.Check();
 

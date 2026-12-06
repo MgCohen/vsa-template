@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
 
@@ -16,7 +17,7 @@ static class SampleState {
             [])).ToList();
         var files = (sources ?? [NoSuchSource]).Select((path, i) => new FileFacts(path, false, i == 0 ? concepts : [])).ToList();
         var facts = layout.FactsFile(DefinitionProject, null, null);
-        FactsFile.Save(facts, ProjectFacts.Of(DefinitionProject, files));
+        StateText.Save(facts, ProjectFacts.Of(DefinitionProject, files));
         var file = layout.DefinitionFile(name);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         File.WriteAllText(file, data.Write(name));

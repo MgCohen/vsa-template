@@ -56,7 +56,7 @@ sealed class SampleBuild : IDisposable {
     }
 
     public void SaveFacts(ProjectFacts facts) =>
-        FactsFile.Save(FactsFileOf(facts.Project), facts);
+        StateText.Save(FactsFileOf(facts.Project), facts);
 
     public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 

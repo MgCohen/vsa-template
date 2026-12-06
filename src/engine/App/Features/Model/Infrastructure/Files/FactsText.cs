@@ -26,8 +26,4 @@ public static class FactsText {
     }
 
     public static string Write(FactsDocument document) => JsonFiles.Default.Write(document);
-
-    public static string Write(ProjectFacts facts) => Write(facts, new FactsId(facts.Project, facts.Target));
-
-    public static string Write(ProjectFacts facts, FactsId id) => Write(FactsWriter.Document(facts, id));
 }

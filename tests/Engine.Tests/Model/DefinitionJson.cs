@@ -1,13 +1,14 @@
 namespace CheckModel.Tests;
 
 using Facts.Infrastructure.Json;
+using StateHelpers;
 using Umpire.CheckModel;
 
 static class DefinitionJson {
-    public static string Write(this DefinitionData data) => DefinitionFiles.Text(JsonFiles.Default, data);
+    public static string Write(this DefinitionData data) => StateText.Definition(data);
 
     public static string Write(this DefinitionData data, string id) =>
-        DefinitionFiles.Text(JsonFiles.Default, id, data);
+        StateText.Definition(id, data);
 
     public static DefinitionData Read(string text) => DefinitionFiles.Read(JsonFiles.Default, text).Data;
 

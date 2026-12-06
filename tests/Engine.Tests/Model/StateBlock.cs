@@ -25,11 +25,11 @@ sealed class StateBlock : IDisposable {
     public string Save(string definition, DefinitionData data) {
         var file = Layout.DefinitionFile(definition);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, DefinitionFiles.Text(JsonFiles.Default, definition, data));
+        File.WriteAllText(file, StateText.Definition(definition, data));
         return file;
     }
 
-    public bool Save(ProjectFacts facts) => FactsFile.Save(FactsFileOf(facts.Project), facts, Block);
+    public bool Save(ProjectFacts facts) => StateText.Save(FactsFileOf(facts.Project), facts, Block);
 
     public Architecture Load(string definition, StateInput? input = null) =>
         StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = definition });

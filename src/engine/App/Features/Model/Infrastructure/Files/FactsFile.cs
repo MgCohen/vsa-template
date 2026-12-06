@@ -5,8 +5,6 @@ using Umpire.Config;
 using Umpire.Utility;
 
 public static class FactsFile {
-    public static bool Save(string file, ProjectFacts facts) => Save(file, new FactsId(facts.Project, facts.Target), facts);
-
     public static bool Save(string file, FactsId id, ProjectFacts facts) => Write(file, id, facts, keepsTime: false);
 
     public static bool SaveLibrary(string file, ProjectFacts facts) =>
@@ -18,9 +16,6 @@ public static class FactsFile {
 
     public static JsonFileRepository<FactsDocument, FactsId> In(string folder) =>
         JsonFiles.Default.In<FactsDocument, FactsId>(folder, StatePaths.Value + StateLayout.FactsExtension, id => id.Name);
-
-    public static bool Save(string file, ProjectFacts facts, string root) =>
-        Save(file, root.Length == 0 ? facts : RelativeTo(facts, root));
 
     public static ProjectFacts RelativeTo(ProjectFacts facts, string root) {
         var from = facts.Root is { Length: > 0 } given ? given : root;

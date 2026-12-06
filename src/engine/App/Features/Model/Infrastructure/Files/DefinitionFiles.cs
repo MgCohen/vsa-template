@@ -12,11 +12,6 @@ public static class DefinitionFiles {
     public static JsonFileRepository<DefinitionEntry, string> In(JsonFiles files, StateLayout layout) =>
         files.In<DefinitionEntry, string>(layout.Definitions, layout.Paths.Definitions, name => name);
 
-    public static string Text(JsonFiles files, DefinitionData data) => files.Write(DefinitionEntry.Of(data));
-
-    public static string Text(JsonFiles files, string id, DefinitionData data) =>
-        files.Write(new DefinitionEntry(id, data));
-
     public static DefinitionEntry Read(JsonFiles files, string text) {
         DefinitionEntry? entry;
         try {

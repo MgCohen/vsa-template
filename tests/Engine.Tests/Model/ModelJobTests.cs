@@ -4,6 +4,7 @@ using Engine.Tests;
 using Jobs.Slices.CheckJob;
 using Microsoft.Extensions.DependencyInjection;
 using Operations.Domain.Shared;
+using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
 using Umpire.Vsa.Contracts.Requests;
@@ -136,7 +137,7 @@ public sealed class ModelJobTests {
         SampleState.Save(state ?? Path.Combine(block, RootConfig.DefaultStatePath), Name, definition);
     }
 
-    static void SaveFacts(string file, ProjectFacts facts) => FactsFile.Save(file, facts);
+    static void SaveFacts(string file, ProjectFacts facts) => StateText.Save(file, facts);
 
     static string FactsFileOf(string block) =>
         new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).FactsFile("Sample", null, null);
