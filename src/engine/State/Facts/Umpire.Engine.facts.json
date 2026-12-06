@@ -15031,7 +15031,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Facts.Infrastructure.Json.TextConverter`1, Umpire.Engine",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
           "args": [
             "Umpire.CheckModel.Trait, Umpire.Engine"
           ]
@@ -15040,43 +15040,163 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
-          "access": "Public",
-          "member": "Format(Umpire.CheckModel.Trait)"
+          "access": "Internal",
+          "member": "AllOfKey"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
+          "access": "Internal",
+          "member": "AnyOfKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Leaf(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NotKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
           "access": "Public",
-          "member": "Parse(System.String)"
+          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Utf8JsonWriter,Umpire.CheckModel.Trait,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Utf8JsonReader, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Utf8JsonWriter, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Utf8JsonWriter,Umpire.CheckModel.Trait,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Utf8JsonWriter,Umpire.CheckModel.Trait,System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TagTypes, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.TagTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TagTrait, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Leaf(System.String)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.Trait, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Format(Umpire.CheckModel.Trait)"
+          "member": "Read(System.Text.Json.Utf8JsonReader&,System.Type,System.Text.Json.JsonSerializerOptions)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.Trait, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Parse(System.String)"
+          "member": "Write(System.Text.Json.Utf8JsonWriter,Umpire.CheckModel.Trait,System.Text.Json.JsonSerializerOptions)"
         },
         {
           "kind": "Use",
-          "target": "System.Exception, netstandard",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.FormatException, netstandard",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Text.Json.JsonException, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonSerializer, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonTokenType, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.AllOfTrait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.AnyOfTrait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.NotTrait, Umpire.Engine",
           "args": []
         }
       ]
@@ -26620,6 +26740,233 @@
       ]
     },
     {
+      "ref": "Umpire.CheckModel.AllOfTrait, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Model/Domain/Definition/Trait.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.AllOfTrait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.Trait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ReadsNestedTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Trait>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Inside(Umpire.CheckModel.Trait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TagTrait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "OfAClass"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Inside(Umpire.CheckModel.Trait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Trait>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Kind, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.AllOfTrait, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.CheckModel.AnyOfTrait, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Model/Domain/Definition/Trait.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.AnyOfTrait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.Trait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ReadsNestedTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Trait>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Inside(Umpire.CheckModel.Trait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Inside(Umpire.CheckModel.Trait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Trait>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.AnyOfTrait, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.CheckModel.AppKernels, Umpire.Engine",
       "local": true,
       "paths": [
@@ -27717,11 +28064,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.InvalidOperationException, netstandard",
           "args": []
         },
@@ -27732,12 +28074,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Architecture.TypeTag+Abstract, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.TypeTag+Kind, Umpire.Architecture",
+          "target": "System.Reflection.MemberInfo, netstandard",
           "args": []
         },
         {
@@ -27747,22 +28084,22 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Architecture.TypeTag+Record, Umpire.Architecture",
+          "target": "Umpire.CheckModel.AllOfTrait, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Architecture.TypeTag+Sealed, Umpire.Architecture",
+          "target": "Umpire.CheckModel.AnyOfTrait, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Architecture.TypeTag+Static, Umpire.Architecture",
+          "target": "Umpire.CheckModel.NotTrait, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
+          "target": "Umpire.CheckModel.TagTrait, Umpire.Engine",
           "args": []
         }
       ]
@@ -33935,10 +34272,17 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "target": "Umpire.CheckModel.AllOfTrait, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Plain(Umpire.CheckModel.TraitKind)"
+          "member": "OfAClass(Umpire.CheckModel.TagTrait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TagTrait, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "OfAClass(Umpire.CheckModel.TagTrait)"
         },
         {
           "kind": "Expose",
@@ -33946,13 +34290,6 @@
           "args": [],
           "access": "Public",
           "member": "Of(Umpire.Architecture.Trait)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Plain(Umpire.CheckModel.TraitKind)"
         },
         {
           "kind": "Use",
@@ -34032,6 +34369,46 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Traits.Struct, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Abstract, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Kind, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Mutable, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Record, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Sealed, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Static, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.AnyOfTrait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.NotTrait, Umpire.Engine",
           "args": []
         }
       ]
@@ -40727,6 +41104,95 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.NameRule, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.CheckModel.NotTrait, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Model/Domain/Definition/Trait.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.NotTrait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.Trait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsImmutable"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ReadsNestedTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.CheckModel.Trait)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Type, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Mutable, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.NotTrait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.TagTrait, Umpire.Engine",
           "args": []
         }
       ]
@@ -48001,7 +48467,7 @@
       ]
     },
     {
-      "ref": "Umpire.CheckModel.Trait, Umpire.Engine",
+      "ref": "Umpire.CheckModel.TagTrait, Umpire.Engine",
       "local": true,
       "paths": [
         "App/Features/Model/Domain/Definition/Trait.cs"
@@ -48010,6 +48476,144 @@
         "kind:class",
         "visibility:public",
         "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.TagTrait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.Trait, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsIn(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.TypeTag>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ReadsNestedTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type,Umpire.Architecture.ITag)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Type"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "IsIn(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.TypeTag>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type,Umpire.Architecture.ITag)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Value"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeTag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "IsIn(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.TypeTag>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeTag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Architecture.TypeTag)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TagTrait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of()"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TagTrait, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Architecture.TypeTag)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeTag+Mutable, Umpire.Architecture",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.CheckModel.Trait, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Model/Domain/Definition/Trait.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract",
         "record"
       ],
       "relations": [
@@ -48034,66 +48638,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.Dictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "plain"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.TraitKind,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Trait>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "And"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Inside(Umpire.CheckModel.TraitKind)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "NotWord"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Or"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "plain"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
+          "member": "Inside(Umpire.CheckModel.Trait)"
         },
         {
           "kind": "Expose",
@@ -48111,300 +48659,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait+Words, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Join(Umpire.CheckModel.Trait+Words)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait+Words, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "One(Umpire.CheckModel.Trait+Words)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.CheckModel.Trait, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Join(Umpire.CheckModel.Trait+Words)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "One(Umpire.CheckModel.Trait+Words)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.TraitKind,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Trait>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Trait, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Inside(Umpire.CheckModel.TraitKind)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "plain"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.TraitKind,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Trait>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Kind"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Enum, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.FormatException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.Trait+Words, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Trait.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "mutable:members:'at'"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "at"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "all"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Next"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Take()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Text"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringSplitOptions, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/TraitKind.cs"
-      ],
-      "tags": [
-        "kind:enum",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Enum, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IComparable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IConvertible, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IFormattable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Abstract"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "AllOf"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "AnyOf"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Delegate"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Enum"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Immutable"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Interface"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Not"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Record"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Sealed"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Static"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.TraitKind, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Struct"
+          "member": "Inside(Umpire.CheckModel.Trait)"
         }
       ]
     },

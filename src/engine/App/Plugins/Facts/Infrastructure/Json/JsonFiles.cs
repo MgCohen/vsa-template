@@ -43,7 +43,7 @@ public sealed class JsonFiles {
     public static IReadOnlyList<JsonConverter> ConvertersOf(TagTypes tags) =>
         [
             new TypeRefConverter(), new AccessConverter(), new TagConverter(tags), new TagSetConverter(tags),
-            new TraitConverter(), new DataNodeConverter(),
+            new TraitConverter(tags), new DataNodeConverter(),
         ];
 
     public static JsonNode Parse(string text) {

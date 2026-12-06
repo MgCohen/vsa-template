@@ -6,7 +6,7 @@ using Umpire.CheckModel;
 
 public sealed class TrustTests {
     static Definition Traited => Samples.Layers with {
-        Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))],
+        Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())],
     };
 
     [Test]
@@ -23,7 +23,7 @@ public sealed class TrustTests {
     [Test]
     public void A_type_with_an_old_base_type_gives_a_warning() {
         using var build = new SampleBuild("Ui", "Data");
-        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))] });
+        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] });
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store : Base;\n");
         var ui = build.Compile("Ui", "Ui/Base.cs");
@@ -41,7 +41,7 @@ public sealed class TrustTests {
         using var build = new SampleBuild("First", "Second");
         var parent = Samples.Part(Samples.Data, "Data", Samples.Part(Samples.Ui, "Ui") with { Folder = null, Types = [Samples.Name("IUser")] });
         build.Save(Samples.Layers with {
-            Parts = [parent], Uses = [], Traits = [new TraitRule([Samples.Entry(Samples.Data)], [0], new Trait(TraitKind.Static, []))],
+            Parts = [parent], Uses = [], Traits = [new TraitRule([Samples.Entry(Samples.Data)], [0], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())],
         });
         build.Write("Data/Helper.cs", "namespace Sample;\npublic class Helper;\n");
         build.Write("Data/User.cs", "namespace Sample;\npublic interface IUser;\npublic class User : IUser;\n");

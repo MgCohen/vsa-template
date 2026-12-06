@@ -10,7 +10,7 @@ public sealed class AnalyzerTests {
     [Test]
     public void A_build_saves_the_facts_file_and_the_command_gives_the_same_finding() {
         using var build = new SampleBuild();
-        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] });
+        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] });
         build.Write("Ui/Screen.cs", Screen);
         build.Write("Data/Store.cs", Store);
 

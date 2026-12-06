@@ -24,7 +24,7 @@ public sealed class DefinitionTextTests {
         var text = Samples.LayersData.Write();
         var rules = JsonNode.Parse(text)!["data"]!["rules"]!.AsArray();
 
-        Assert.That(text, Does.Contain("\"version\": 8").And.Not.Contain("Ui uses"));
+        Assert.That(text, Does.Contain("\"version\": 9").And.Not.Contain("Ui uses"));
         Assert.That(rules.Select(rule => rule!.AsObject().ContainsKey("id")), Has.None.True);
     }
 
@@ -40,7 +40,7 @@ public sealed class DefinitionTextTests {
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 
-    [TestCase("\"version\": 8", "\"version\": 9")]
+    [TestCase("\"version\": 9", "\"version\": 10")]
     [TestCase("\"parts\"", "\"pieces\"")]
     [TestCase("\"use\"", "\"never\"")]
     [TestCase("\"concept\"", "\"piece\"")]
@@ -73,6 +73,7 @@ public sealed class DefinitionTextTests {
 
     [TestCase(5, "\"modifiers\": [\"self\"]")]
     [TestCase(6, "\"trait\": { \"type\": \"not\", \"of\": [\"static\"] }")]
+    [TestCase(8, "\"trait\": \"not static\"")]
     public void A_file_of_an_old_version_gives_the_version_error(int version, string field) {
         var text = $"{{\"id\":\"A\",\"data\":{{\"version\":{version},\"rules\":[{{{field}}}]}}}}";
 

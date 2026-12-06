@@ -1,6 +1,6 @@
 {
   "data": {
-    "version": 8,
+    "version": 9,
     "name": 9,
     "kernel": 32,
     "tags": [
@@ -3597,7 +3597,17 @@
         },
         "verb": {
           "type": "are",
-          "trait": "record or abstract"
+          "trait": {
+            "anyOf": [
+              "record",
+              {
+                "allOf": [
+                  "abstract",
+                  "kind:class"
+                ]
+              }
+            ]
+          }
         }
       },
       {
@@ -3613,7 +3623,11 @@
         },
         "verb": {
           "type": "are",
-          "trait": "immutable"
+          "trait": {
+            "not": [
+              "mutable"
+            ]
+          }
         }
       }
     ]

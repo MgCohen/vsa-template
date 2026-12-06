@@ -62,7 +62,7 @@ public sealed class FreshDataTests {
     static SampleBuild Built() {
         var build = new SampleBuild("Ui", "Data");
         build.Save(Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))],
+            Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())],
         });
         build.Write("Ui/Screen.cs", Screen);
         build.Write("Ui/Factory.cs", "namespace Sample;\npublic class Factory;\n");

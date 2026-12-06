@@ -30,15 +30,25 @@ public abstract record TypeTag : Tag {
 
         public static Kind Delegate { get; } = new DelegateValue();
 
-        sealed record ClassValue : Kind;
+        sealed record ClassValue : Kind {
+            public override string ToString() => nameof(Class);
+        }
 
-        sealed record StructValue : Kind;
+        sealed record StructValue : Kind {
+            public override string ToString() => nameof(Struct);
+        }
 
-        sealed record InterfaceValue : Kind;
+        sealed record InterfaceValue : Kind {
+            public override string ToString() => nameof(Interface);
+        }
 
-        sealed record EnumValue : Kind;
+        sealed record EnumValue : Kind {
+            public override string ToString() => nameof(Enum);
+        }
 
-        sealed record DelegateValue : Kind;
+        sealed record DelegateValue : Kind {
+            public override string ToString() => nameof(Delegate);
+        }
     }
 
     public abstract record Visibility : TypeTag {
@@ -54,16 +64,28 @@ public abstract record TypeTag : Tag {
 
         public static Visibility Private { get; } = new PrivateValue();
 
-        sealed record PublicValue : Visibility;
+        sealed record PublicValue : Visibility {
+            public override string ToString() => nameof(Public);
+        }
 
-        sealed record InternalValue : Visibility;
+        sealed record InternalValue : Visibility {
+            public override string ToString() => nameof(Internal);
+        }
 
-        sealed record ProtectedValue : Visibility;
+        sealed record ProtectedValue : Visibility {
+            public override string ToString() => nameof(Protected);
+        }
 
-        sealed record ProtectedInternalValue : Visibility;
+        sealed record ProtectedInternalValue : Visibility {
+            public override string ToString() => nameof(ProtectedInternal);
+        }
 
-        sealed record PrivateProtectedValue : Visibility;
+        sealed record PrivateProtectedValue : Visibility {
+            public override string ToString() => nameof(PrivateProtected);
+        }
 
-        sealed record PrivateValue : Visibility;
+        sealed record PrivateValue : Visibility {
+            public override string ToString() => nameof(Private);
+        }
     }
 }

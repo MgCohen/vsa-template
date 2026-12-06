@@ -106,7 +106,7 @@ public sealed class ReferenceTrustTests {
     }
 
     static Definition Definition => Samples.Layers with {
-        Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))],
+        Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())],
         Uses = [new UseRule(false, [Samples.Entry(Samples.Data)], Permission.Allow, [Samples.Entry(Samples.Ui)],
             [new UsePair(1, 0, Access.Public, [], [])])],
     };

@@ -1,74 +1,56 @@
 namespace Umpire.CheckModel;
 
-public sealed record Trait(TraitKind Kind, IReadOnlyList<Trait> Of) {
-    const string And = "and";
-    const string Or = "or";
-    const string NotWord = "not";
+using Umpire.Architecture;
 
-    static readonly Dictionary<string, TraitKind> plain = Enum.GetValues(typeof(TraitKind)).Cast<TraitKind>()
-        .Where(kind => kind is not (TraitKind.AnyOf or TraitKind.AllOf or TraitKind.Not))
-        .ToDictionary(kind => kind.ToString().ToLowerInvariant(), StringComparer.Ordinal);
+public abstract record Trait {
+    public abstract string Text { get; }
 
-    public string Text => Kind switch {
-        TraitKind.AnyOf => string.Join($" {Or} ", Of.Select(t => t.Inside(Kind))),
-        TraitKind.AllOf => string.Join($" {And} ", Of.Select(t => t.Inside(Kind))),
-        TraitKind.Not => $"{NotWord} {Of[0].Inside(Kind)}",
-        _ => Kind.ToString().ToLowerInvariant(),
-    };
+    public virtual bool ReadsNestedTypes => false;
 
-    public bool ReadsNestedTypes => Kind == TraitKind.Immutable || Of.Count > 0 && Of.All(t => t.ReadsNestedTypes);
+    public sealed override string ToString() => Text;
 
-    public static Trait Parse(string text) {
-        var words = new Words(text);
-        var trait = Join(words);
-        return words.Next is null ? trait : throw new FormatException($"\"{text}\" has more words after \"{trait.Text}\".");
-    }
+    internal virtual string Inside(Trait join) => Text;
+}
 
-    public override string ToString() => Text;
+public sealed record TagTrait(Type Type, ITag? Value) : Trait {
+    public override string Text => (Value?.ToString() ?? Type.Name).ToLowerInvariant();
 
-    string Inside(TraitKind join) => Kind is TraitKind.AnyOf or TraitKind.AllOf && Kind != join ? $"({Text})" : Text;
+    public override bool ReadsNestedTypes => Type == typeof(TypeTag.Mutable);
 
-    static Trait Join(Words words) {
-        var first = One(words);
-        var join = words.Next;
-        if (join is not (And or Or)) {
-            return first;
-        }
-        var all = new List<Trait> { first };
-        while (words.Next is And or Or) {
-            if (words.Take() != join) {
-                throw new FormatException($"\"{words.Text}\" mixes \"{And}\" and \"{Or}\". Put one of them in brackets.");
-            }
-            all.Add(One(words));
-        }
-        return new Trait(join == And ? TraitKind.AllOf : TraitKind.AnyOf, all);
-    }
+    public static TagTrait Of<T>() where T : TypeTag => new(typeof(T), null);
 
-    static Trait One(Words words) {
-        var word = words.Take() ?? throw new FormatException($"\"{words.Text}\" ends before a trait.");
-        if (word == NotWord) {
-            return new Trait(TraitKind.Not, [One(words)]);
-        }
-        if (word == "(") {
-            var inside = Join(words);
-            return words.Take() == ")"
-                ? inside
-                : throw new FormatException($"\"{words.Text}\" has no \")\" after \"{inside.Text}\".");
-        }
-        return plain.TryGetValue(word, out var kind)
-            ? new Trait(kind, [])
-            : throw new FormatException($"\"{word}\" in \"{words.Text}\" is not a trait.");
-    }
+    public static TagTrait Of(TypeTag value) => new(value.GetType(), value);
 
-    sealed class Words(string text) {
-        readonly string[] all = text.Replace("(", " ( ").Replace(")", " ) ")
-            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        int at;
+    public bool IsIn(IReadOnlyTagSet<TypeTag> tags) => Value is { } value ? tags.Has(value) : tags.Any(Type.IsInstanceOfType);
+}
 
-        public string Text => text;
+public sealed record AllOfTrait(IReadOnlyList<Trait> Of) : Trait {
+    public override string Text => OfAClass is { } kind
+        ? kind.Text
+        : string.Join(" and ", Of.Select(t => t.Inside(this)));
 
-        public string? Next => at < all.Length ? all[at] : null;
+    public override bool ReadsNestedTypes => Of.All(t => t.ReadsNestedTypes);
 
-        public string? Take() => at < all.Length ? all[at++] : null;
-    }
+    public TagTrait? OfAClass => Of.Count == 2 && Of[0] is TagTrait { Value: null } kind
+        && Of[1] is TagTrait { Value: var value } && Equals(value, TypeTag.Kind.Class)
+            ? kind
+            : null;
+
+    internal override string Inside(Trait join) => OfAClass is null && join is not AllOfTrait ? $"({Text})" : Text;
+}
+
+public sealed record AnyOfTrait(IReadOnlyList<Trait> Of) : Trait {
+    public override string Text => string.Join(" or ", Of.Select(t => t.Inside(this)));
+
+    public override bool ReadsNestedTypes => Of.All(t => t.ReadsNestedTypes);
+
+    internal override string Inside(Trait join) => join is not AnyOfTrait ? $"({Text})" : Text;
+}
+
+public sealed record NotTrait(Trait Of) : Trait {
+    public override string Text => IsImmutable ? "immutable" : $"not {Of.Inside(this)}";
+
+    public override bool ReadsNestedTypes => Of.ReadsNestedTypes;
+
+    public bool IsImmutable => Of is TagTrait { Value: null } tag && tag.Type == typeof(TypeTag.Mutable);
 }

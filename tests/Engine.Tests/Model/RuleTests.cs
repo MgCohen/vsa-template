@@ -1,6 +1,8 @@
 namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
+using Umpire.CheckModel.Export;
+using Api = Umpire.Architecture;
 
 public sealed class RuleTests {
     [Test]
@@ -12,7 +14,7 @@ public sealed class RuleTests {
     [Test]
     public void A_finding_names_the_type_that_it_is_about() {
         using var temp = new TempState();
-        var app = temp.Load(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
+        var app = temp.Load(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store")));
 
@@ -36,7 +38,7 @@ public sealed class RuleTests {
     [Test]
     public void A_severity_of_the_block_replaces_the_severity_of_the_rule() {
         using var temp = new TempState();
-        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
+        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
@@ -51,7 +53,7 @@ public sealed class RuleTests {
     [Test]
     public void A_severity_of_none_in_the_block_turns_a_rule_off() {
         using var temp = new TempState();
-        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
+        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "none" } },
@@ -66,7 +68,7 @@ public sealed class RuleTests {
     [Test]
     public void A_type_with_no_trait_of_its_part_is_a_finding() {
         using var temp = new TempState();
-        var isStatic = new Trait(TraitKind.Static, []);
+        var isStatic = TagTrait.Of<Umpire.Architecture.TypeTag.Static>();
         var definition = Samples.Layers with {
             Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], isStatic)],
         };
@@ -78,11 +80,42 @@ public sealed class RuleTests {
         Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
     }
 
+    [TestCase("static", "it is not static")]
+    [TestCase("abstract", "it is not abstract")]
+    [TestCase("sealed", null)]
+    [TestCase("record", "it is not record")]
+    [TestCase("struct", "it is not struct")]
+    [TestCase("interface", "it is not interface")]
+    [TestCase("enum", "it is not enum")]
+    [TestCase("delegate", "it is not delegate")]
+    [TestCase("immutable", null)]
+    [TestCase("sealed and record", "it is not record")]
+    [TestCase("sealed and not record", null)]
+    [TestCase("static or enum", "it is not static or enum")]
+    [TestCase("static or sealed", null)]
+    [TestCase("not sealed", "it is sealed")]
+    [TestCase("not immutable", "it is immutable")]
+    [TestCase("not abstract", null)]
+    public void An_are_rule_reads_the_type_tags_of_a_sealed_class(string rule, string? miss) {
+        using var temp = new TempState();
+        var definition = Samples.Layers with {
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], TraitExport.Of(TraitOf(rule)))],
+        };
+        var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+
+        var report = Report.Of(app);
+        new Umpire.CheckModel.AreCheck().Check(app, report);
+
+        Assert.That(report.Findings.Select(f => f.Text), miss is null
+            ? Is.Empty
+            : Has.Exactly(1).Contains($"but {miss}, so it breaks the rule \"Ui types are {rule}\""));
+    }
+
     [Test]
     public void The_immutable_trait_reads_a_nested_type_and_names_the_members() {
         using var temp = new TempState();
         var definition = Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Immutable, []))],
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new NotTrait(TagTrait.Of<Umpire.Architecture.TypeTag.Mutable>()))],
         };
         var plain = Samples.Type("Screen+Part");
         var nested = plain with {
@@ -110,4 +143,23 @@ public sealed class RuleTests {
             Assert.That(failed.Reason, Is.EqualTo("the definition is missing"));
         });
     }
+
+    static Api.Trait TraitOf(string rule) => rule switch {
+        "static" => Api.Trait.Static,
+        "abstract" => Api.Trait.Abstract,
+        "sealed" => Api.Trait.Sealed,
+        "record" => Api.Trait.Record,
+        "struct" => Api.Trait.Struct,
+        "interface" => Api.Trait.Interface,
+        "enum" => Api.Trait.Enum,
+        "delegate" => Api.Trait.Delegate,
+        "immutable" => Api.Trait.Immutable,
+        "sealed and record" => Api.Trait.Sealed & Api.Trait.Record,
+        "sealed and not record" => Api.Trait.Sealed & !Api.Trait.Record,
+        "static or enum" => Api.Trait.Static | Api.Trait.Enum,
+        "static or sealed" => Api.Trait.Static | Api.Trait.Sealed,
+        "not sealed" => !Api.Trait.Sealed,
+        "not immutable" => !Api.Trait.Immutable,
+        _ => !Api.Trait.Abstract,
+    };
 }
