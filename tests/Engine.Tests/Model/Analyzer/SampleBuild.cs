@@ -61,7 +61,7 @@ sealed class SampleBuild : IDisposable {
     public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
     public Report Check(CheckMode? mode = null) =>
-        StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, new BlockFolderSource(), ModelChecks.All);
+        StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, ModelChecks.All);
 
     public string Write(string path, string text) {
         var file = Path.Combine(Block, path);

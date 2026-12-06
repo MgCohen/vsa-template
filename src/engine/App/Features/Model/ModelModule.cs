@@ -8,7 +8,8 @@ using Umpire.Utility;
 
 public sealed class ModelModule : Module {
     static readonly Type[] runOrder = [
-        typeof(LocationCheck), typeof(ContentCheck), typeof(AreCheck), typeof(ReferenceCheck),
+        typeof(DataCheck), typeof(LocationCheck), typeof(ContentCheck), typeof(AreCheck), typeof(ReferenceCheck),
+        typeof(BlockPlaceCheck),
     ];
 
     public static IReadOnlyList<Type> Checks { get; } = [
@@ -18,6 +19,7 @@ public sealed class ModelModule : Module {
 
     protected override void Configure(IServiceCollection services) {
         services.AddSingleton<ModelRuns>();
+        services.AddSingleton<IBlockFolders, BlockFolderPort>();
         foreach (var check in Checks) {
             services.AddSingleton(typeof(ArchCheck), check);
         }

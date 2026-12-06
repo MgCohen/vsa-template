@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Facts.Infrastructure;
+using Model.Infrastructure;
 using StateHelpers;
 using Umpire.Architecture;
 using Umpire.CheckModel.Export;
@@ -23,8 +24,8 @@ public static class ModelRules {
         });
 
     public static IReadOnlyList<RuleFinding> BlockPlaces(Definition definition, string block, IReadOnlyList<string> innerBlocks) =>
-        Run(definition, block, [], innerBlocks, (app, report) => Model.BlockPlaceCheck.Run(
-            app, new BlockFolderSource().Read(new BlockFolderQuery(app.Block, Model.BlockPlaceCheck.Patterns(app))), report));
+        Run(definition, block, [], innerBlocks, (app, report) =>
+            new Model.BlockPlaceCheck(new BlockFolderPort(new BlockFolderSource())).Check(app, report));
 
     static IReadOnlyList<RuleFinding> Run(
         Definition definition, string block, IReadOnlyList<TypeFacts> types, IReadOnlyList<string> innerBlocks,

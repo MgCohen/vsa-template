@@ -142,7 +142,7 @@ public sealed class ArchitectureShapeTests {
         var other = ProjectFacts.Of("Other", []) with { Externals = [WithBase("OldBase")] };
 
         var app = temp.Load(new StateInput(temp.Block) { Libraries = [other] });
-        DataCheck.Run(app, report);
+        new DataCheck().Check(app, report);
 
         Assert.Multiple(() => {
             Assert.That(app.MergedTypes.Single(t => t.Name == Samples.Name("Screen")).Base, Is.EqualTo(Samples.Name("NewBase")));

@@ -1,7 +1,6 @@
 namespace EngineCore.Tests;
 
 using Facts.Domain.Shared.Dll;
-using Facts.Infrastructure;
 using Model.Slices.CheckModel;
 using StateHelpers;
 using Umpire.CheckModel;
@@ -15,7 +14,7 @@ sealed class CheckedApp {
         Facts = facts;
         Architecture = StateModel.Load(state.Files, input);
         var checks = ModelChecks.All;
-        var report = new Lazy<Report>(() => StateCheck.Run(state.Files, input, new BlockFolderSource(), checks));
+        var report = new Lazy<Report>(() => StateCheck.Run(state.Files, input, checks));
         findings = new(() => [.. report.Value.Findings.Select(CheckModelHandler.Converted), .. setup]);
     }
 

@@ -4,6 +4,13 @@ using Umpire.CheckModel;
 
 public sealed class RuleTests {
     [Test]
+    public void The_model_module_runs_the_checks_in_a_fixed_order() =>
+        Assert.That(Model.ModelModule.Checks, Is.EqualTo(new[] {
+            typeof(DataCheck), typeof(LocationCheck), typeof(ContentCheck), typeof(AreCheck), typeof(ReferenceCheck),
+            typeof(BlockPlaceCheck),
+        }));
+
+    [Test]
     public void The_block_place_check_takes_its_folders_from_the_given_data_and_reads_no_folder() {
         using var temp = new TempState();
         var report = new Report();
@@ -12,7 +19,7 @@ public sealed class RuleTests {
         var pattern = BlockPlaceCheck.Patterns(app).Single();
         var folders = new Umpire.Architecture.BlockFolders([new Umpire.Architecture.PlaceFolder(pattern, "Packs/Ghost", true)]);
 
-        BlockPlaceCheck.Run(app, folders, report);
+        new BlockPlaceCheck(new GivenFolders(folders)).Check(app, report);
 
         Assert.That(Directory.Exists(Path.Combine(temp.Block, "Packs")), Is.False);
         Assert.That(report.Findings.Select(f => (f.Code, f.File)),
@@ -121,5 +128,9 @@ public sealed class RuleTests {
             Assert.That(failed.Succeeded, Is.False);
             Assert.That(failed.Reason, Is.EqualTo("the definition is missing"));
         });
+    }
+
+    sealed class GivenFolders(Umpire.Architecture.BlockFolders folders) : IBlockFolders {
+        public Umpire.Architecture.BlockFolders Read(string block, IReadOnlyList<string> patterns) => folders;
     }
 }

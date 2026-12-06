@@ -2,11 +2,19 @@ namespace Umpire.CheckModel;
 
 using BlockFolders = Umpire.Architecture.BlockFolders;
 
-public static class BlockPlaceCheck {
+public sealed class BlockPlaceCheck(IBlockFolders source) : ArchCheck {
+    static readonly Code coveredBlock = new(RuleCodes.CoveredBlock, "A part covers the folder of an inner block");
+    static readonly Code emptyBlockPlace = new(RuleCodes.EmptyBlockPlace, "A block place has a folder with no entry");
+
+    public override IReadOnlyList<Code> Codes => [coveredBlock, emptyBlockPlace];
+
+    public override bool OnCompile => false;
+
     public static IReadOnlyList<string> Patterns(Architecture app) =>
         [.. app.Parts.Where(p => !p.IsExternal && p.IsBlockPlace).Select(p => p.Path).Concat(Inner(app)).Distinct(StringComparer.Ordinal)];
 
-    public static void Run(Architecture app, BlockFolders folders, Report report) {
+    public override void Check(Architecture app, Report report) {
+        var folders = source.Read(app.Block, Patterns(app));
         var inner = Inner(app);
         var parts = app.Parts.Where(p => !p.IsExternal && (p.HasFolder || p.IsGroup)).ToList();
         Covered(app, parts, inner, folders, report);
@@ -20,7 +28,7 @@ public static class BlockPlaceCheck {
         foreach (var folder in inner.Where(f => !inner.Any(o => f.StartsWith(o + "/", StringComparison.OrdinalIgnoreCase)))) {
             var segments = folder.Split('/');
             if (CoveringPart(parts, segments) is { } part) {
-                Rules.Add(app, report, RuleCodes.CoveredBlock,
+                Rules.Add(app, report, coveredBlock.Id,
                     $"{part.Name} ({part.Path}) covers the folder {folder}, "
                     + $"but a check entry makes {folder} another block. Mark the folder with AddBlock<T>() "
                     + "or AddBlockGroup<T>() in Define, or remove the check entry of the inner block.",
@@ -38,7 +46,7 @@ public static class BlockPlaceCheck {
                 if (hasDllForm && !Exists(folders, place.Path, folder)) {
                     continue;
                 }
-                Rules.Add(app, report, RuleCodes.EmptyBlockPlace,
+                Rules.Add(app, report, emptyBlockPlace.Id,
                     $"{place.Name} ({place.Path}) marks the folder {folder} as the place of a block, "
                     + "but no check entry is in it. Add a check entry to the folder, or remove the place from Define.",
                     BlockPath.In(app.Block, folder), 1, 1, app.Trust.IsAllSure);
