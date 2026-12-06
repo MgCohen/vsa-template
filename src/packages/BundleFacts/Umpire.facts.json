@@ -1,2410 +1,3277 @@
 {
-  "version":7,
-  "types":[
+  "version": 8,
+  "types": [
     {
-      "name":"Microsoft.Extensions.DependencyInjection.ServiceDescriptor",
-      "assembly":"Microsoft.Extensions.DependencyInjection.Abstractions"
+      "ref": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Attribute",
-      "assembly":"netstandard",
-      "relations":[
-        {"type":"base","target":12}
+      "ref": "System.Attribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.AttributeUsageAttribute",
-      "assembly":"netstandard",
-      "relations":[
-        {"type":"base","target":1}
+      "ref": "System.AttributeUsageAttribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.Collections.Generic.IEqualityComparer`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IEqualityComparer`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Enum",
-      "assembly":"netstandard",
-      "relations":[
-        {"type":"base","target":16}
+      "ref": "System.Enum, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.Exception",
-      "assembly":"netstandard",
-      "relations":[
-        {"type":"base","target":12}
+      "ref": "System.Exception, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.FormatException",
-      "assembly":"netstandard",
-      "relations":[
-        {"type":"base","target":15}
+      "ref": "System.FormatException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.SystemException, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.IComparable",
-      "assembly":"netstandard"
+      "ref": "System.IComparable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IConvertible",
-      "assembly":"netstandard"
+      "ref": "System.IConvertible, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IDisposable",
-      "assembly":"netstandard"
+      "ref": "System.IDisposable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IEquatable`1",
-      "assembly":"netstandard"
+      "ref": "System.IEquatable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IFormattable",
-      "assembly":"netstandard"
+      "ref": "System.IFormattable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"netstandard"
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"System.Runtime.CompilerServices.IsExternalInit",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire",
+      "local": true,
+      "paths": [
         "/_/packages/Umpire/build/Polyfills~/IsExternalInit.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.Runtime.Serialization.ISerializable",
-      "assembly":"netstandard"
+      "ref": "System.Runtime.Serialization.ISerializable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.SystemException",
-      "assembly":"netstandard",
-      "relations":[
-        {"type":"base","target":5}
+      "ref": "System.SystemException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Exception, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.ValueType",
-      "assembly":"netstandard"
+      "ref": "System.ValueType, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Config.ConfigBinder",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.ConfigBinder, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/ConfigBinder.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.ConfigFloat",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.ConfigFloat, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/ConfigFloat.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.ConfigFormatException",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.ConfigFormatException, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/ConfigFormatException.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":6},
-        {"type":"implements","target":14}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.FormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.Runtime.Serialization.ISerializable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.ConfigTable",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.ConfigTable, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/ConfigTable.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.FactsFileParts",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.FactsFileParts, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/FactsFileParts.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[21]},
-        {"type":"use","target":21}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Config.FactsFileParts, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.FactsFileParts, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.FactsPaths",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.FactsPaths, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/FactsPaths.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.RootConfig",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.RootConfig, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/RootConfig.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.StateLayout",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.StateLayout, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/StateLayout.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.StatePaths",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.StatePaths, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/StatePaths.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.TomlCursor",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.TomlCursor, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/TomlCursor.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.TomlReader",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.TomlReader, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/TomlReader.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.TomlValues",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.TomlValues, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/TomlValues.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Config.UmpireConfig",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Config.UmpireConfig, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Config/UmpireConfig.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.App",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.App, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/App.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":50}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IApp, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppAssemblies",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppAssemblies, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/AppAssemblies.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppAssemblies+AssemblyFile",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppAssemblies+AssemblyFile, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/AppAssemblies.cs"
       ],
-      "tags":[
-        "class",
-        "private",
+      "tags": [
+        "kind:class",
+        "visibility:private",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[32]},
-        {"type":"use","target":32}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.AppAssemblies+AssemblyFile, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.AppAssemblies+AssemblyFile, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppBuilder`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppBuilder`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/AppBuilder.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppHost",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppHost, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Hosts/AppHost.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppSignals",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppSignals, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Hosts/AppSignals.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppState",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppState, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/AppState.cs"
       ],
-      "tags":[
-        "enum",
-        "public",
+      "tags": [
+        "kind:enum",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":7},
-        {"type":"implements","target":8},
-        {"type":"implements","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppStop",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppStop, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/AppStop.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AppTypes",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AppTypes, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/AppTypes.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.App`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.App`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/AppOfTKernel.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":30},
-        {"type":"implements","target":50},
-        {"type":"implements","target":51}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.App, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IApp, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IAppEntry`1, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AutoRegistration",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AutoRegistration, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Kernels/AutoRegistration.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.AutoRegistration+Forward",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.AutoRegistration+Forward, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Kernels/AutoRegistration.cs"
       ],
-      "tags":[
-        "class",
-        "private",
+      "tags": [
+        "kind:class",
+        "visibility:private",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.Composer",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.Composer, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/Composer.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ConstraintTypeArguments",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ConstraintTypeArguments, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/ConstraintTypeArguments.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.Core",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.Core, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Core.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":57}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Kernel, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.DefaultLogging",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.DefaultLogging, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/DefaultLogging.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.FixedModules",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.FixedModules, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/FixedModules.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":54}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IModuleProvider, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.HostArguments",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.HostArguments, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Hosts/HostArguments.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.HostStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.HostStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/HostStep.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":52}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.ICompositionStep, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.HostWork",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.HostWork, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Hosts/HostWork.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.IApp",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.IApp, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/IApp.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.IAppEntry`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.IAppEntry`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/IAppEntry.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ICompositionStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ICompositionStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/ICompositionStep.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.IDispatchClose",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.IDispatchClose, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/IDispatchClose.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.IModuleProvider",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.IModuleProvider, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/IModuleProvider.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.IOperationConverter",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.IOperationConverter, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Operations/IOperationConverter.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ISettingsProvider",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ISettingsProvider, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/ISettingsProvider.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.Kernel",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.Kernel, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Kernels/Kernel.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.LocalHost",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.LocalHost, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Hosts/LocalHost.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":34},
-        {"type":"implements","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.AppHost, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.LocalHostApps",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.LocalHostApps, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Hosts/LocalHostApps.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.MarkedTypes",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.MarkedTypes, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/MarkedTypes.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.Module",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.Module, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/Module.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ModuleRoot",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ModuleRoot, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/ModuleRoot.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[62]},
-        {"type":"use","target":62}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.ModuleRoot, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ModuleRoot, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ModuleScan",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ModuleScan, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/ModuleScan.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ModuleSettings",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ModuleSettings, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/ModuleSettings.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.Module`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.Module`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/ModuleOfTSettings.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":61}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Module, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.NoSettings",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.NoSettings, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/NoSettings.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":56}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.ISettingsProvider, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.OpenDescriptors",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.OpenDescriptors, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Kernels/OpenDescriptors.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.OpenDescriptors+ByReference",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.OpenDescriptors+ByReference, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Kernels/OpenDescriptors.cs"
       ],
-      "tags":[
-        "class",
-        "private",
+      "tags": [
+        "kind:class",
+        "visibility:private",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":3,"args":[0]},
-        {"type":"use","target":0}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.Collections.Generic.IEqualityComparer`1, netstandard",
+          "args": [
+            "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.OpenDescriptors+DispatchShape",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.OpenDescriptors+DispatchShape, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Kernels/OpenDescriptors.cs"
       ],
-      "tags":[
-        "struct",
-        "private",
+      "tags": [
+        "kind:struct",
+        "visibility:private",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[69]},
-        {"type":"use","target":69}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.OpenDescriptors+DispatchShape, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.OpenDescriptors+DispatchShape, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.OpenDescriptors+ServicePair",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.OpenDescriptors+ServicePair, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Kernels/OpenDescriptors.cs"
       ],
-      "tags":[
-        "struct",
-        "private",
+      "tags": [
+        "kind:struct",
+        "visibility:private",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[70]},
-        {"type":"use","target":70}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.OpenDescriptors+ServicePair, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.OpenDescriptors+ServicePair, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.OpenGenerics",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.OpenGenerics, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/OpenGenerics.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.Operation",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.Operation, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Operations/Operation.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[72]},
-        {"type":"use","target":72}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.Operation, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Operation, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.OperationSends",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.OperationSends, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Operations/OperationSends.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ScannedModules",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ScannedModules, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/ScannedModules.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":54}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IModuleProvider, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ServiceCollectionExtensions",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ServiceCollectionExtensions, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Services/ServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ServiceImplementation",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ServiceImplementation, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Scan/ServiceImplementation.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[76]},
-        {"type":"use","target":76}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.ServiceImplementation, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ServiceImplementation, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.ServicesStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.ServicesStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/App/ServicesStep.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":52}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.ICompositionStep, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Kernels.UmpireConfigSettings",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Kernels.UmpireConfigSettings, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Modules/UmpireConfigSettings.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":56}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.ISettingsProvider, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Markers.AutoCloseAttribute",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Markers.AutoCloseAttribute, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Markers/AutoCloseAttribute.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":1},
-        {"type":"attribute","target":2}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "System.AttributeUsageAttribute, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Markers.AutoRegisterAttribute",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Markers/AutoRegisterAttribute.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":1},
-        {"type":"attribute","target":2}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "System.AttributeUsageAttribute, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Markers.Lifetime",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Markers.Lifetime, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Markers/Lifetime.cs"
       ],
-      "tags":[
-        "enum",
-        "public",
+      "tags": [
+        "kind:enum",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":7},
-        {"type":"implements","target":8},
-        {"type":"implements","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.Effect",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.Effect, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/Effect.cs"
       ],
-      "tags":[
-        "enum",
-        "public",
+      "tags": [
+        "kind:enum",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":7},
-        {"type":"implements","target":8},
-        {"type":"implements","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.Envelope",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.Envelope, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/Envelope.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":89}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.EnvelopeStage",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.EnvelopeStage, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/EnvelopeStage.cs"
       ],
-      "tags":[
-        "enum",
-        "public",
+      "tags": [
+        "kind:enum",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":7},
-        {"type":"implements","target":8},
-        {"type":"implements","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.EnvelopeState",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.EnvelopeState, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/EnvelopeState.cs"
       ],
-      "tags":[
-        "enum",
-        "public",
+      "tags": [
+        "kind:enum",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":7},
-        {"type":"implements","target":8},
-        {"type":"implements","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.Envelope`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.Envelope`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/Envelope.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":83},
-        {"type":"implements","target":89},
-        {"type":"implements","target":90}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.Error",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.Error, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/Error.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[87]},
-        {"type":"use","target":87}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Contracts.Error, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Error, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IBus",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IBus, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IBus.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IEnvelope",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IEnvelope, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IEnvelope.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IEnvelope`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IEnvelope`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IEnvelope.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"implements","target":89}
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IEvent",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IEvent, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IEvent.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"implements","target":96,"args":[98]},
-        {"type":"use","target":98}
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IExitCode",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IExitCode, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IExitCode.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IHandler",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IHandler, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IHandler.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IHandler`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IHandler.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"implements","target":93}
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IMessageResult",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IMessageResult.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.IMessage`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/IMessage.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.Result`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.Result`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/Result.cs"
       ],
-      "tags":[
-        "struct",
-        "public",
+      "tags": [
+        "kind:struct",
+        "visibility:public",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[97]},
-        {"type":"implements","target":95},
-        {"type":"use","target":97}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Contracts.Result`1, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Contracts.Unit",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Contracts.Unit, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Messages/Contracts/Unit.cs"
       ],
-      "tags":[
-        "struct",
-        "public",
+      "tags": [
+        "kind:struct",
+        "visibility:public",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[98]},
-        {"type":"use","target":98}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.AddedStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.AddedStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/AddedStep.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[99]},
-        {"type":"use","target":99}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.AddedStep, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.AddedStep, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.AfterHandledCall",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.AfterHandledCall, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/AfterHandledCall.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[100]},
-        {"type":"use","target":100}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.AfterHandledCall, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.AfterHandledCall, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.AfterStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.AfterStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/AfterStep.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":117}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IAfterCall, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.AfterStep`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.AfterStep`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/AfterStep.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":101},
-        {"type":"implements","target":117}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.AfterStep, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IAfterCall, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.BeforeStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.BeforeStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/BeforeStep.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":118}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.BeforeStep`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.BeforeStep`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/BeforeStep.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":103},
-        {"type":"implements","target":118}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.BeforeStep, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Bus",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Bus, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/Bus.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":9},
-        {"type":"implements","target":88}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IBus, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Chain",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Chain, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/Chain.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.CurrentEnvelope",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.CurrentEnvelope, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Envelopes/CurrentEnvelope.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.EnvelopeResults",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.EnvelopeResults, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Envelopes/EnvelopeResults.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.FirstFault",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.FirstFault, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/FirstFault.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.HandlerCall`2",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.HandlerCall`2, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/HandlerCall.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":119}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IHandlerCall, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.HandlerCalls",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.HandlerCalls, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/HandlerCalls.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.HandlerKey",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.HandlerKey, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineKeys.cs"
       ],
-      "tags":[
-        "struct",
-        "internal",
+      "tags": [
+        "kind:struct",
+        "visibility:internal",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[112]},
-        {"type":"use","target":112}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.HandlerKey, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.HandlerKey, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.HandlerSource",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.HandlerSource, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/HandlerSource.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.HubStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.HubStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Hub/HubStep.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.HubStepEntry",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.HubStepEntry, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Hub/HubStepEntry.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[115]},
-        {"type":"use","target":115}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.HubStepEntry, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.HubStepEntry, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.HubSteps",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.HubSteps, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Hub/HubSteps.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.IAfterCall",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.IAfterCall, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/IAfterCall.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.IBeforeCall",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/IBeforeCall.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.IHandlerCall",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.IHandlerCall, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/IHandlerCall.cs"
       ],
-      "tags":[
-        "interface",
-        "internal",
+      "tags": [
+        "kind:interface",
+        "visibility:internal",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.IRunner",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.IRunner, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Runners/IRunner.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.IValidation",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.IValidation, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/IValidation.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.IndexedPipeline",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.IndexedPipeline, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineKeys.cs"
       ],
-      "tags":[
-        "struct",
-        "internal",
+      "tags": [
+        "kind:struct",
+        "visibility:internal",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[122]},
-        {"type":"use","target":122}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.IndexedPipeline, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.IndexedPipeline, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.InlineRunner",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.InlineRunner, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Runners/InlineRunner.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":120}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IRunner, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.MessageCheckLevel",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.MessageCheckLevel, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/MessageCheckLevel.cs"
       ],
-      "tags":[
-        "enum",
-        "public",
+      "tags": [
+        "kind:enum",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":7},
-        {"type":"implements","target":8},
-        {"type":"implements","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.MessageChecks",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.MessageChecks, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/MessageChecks.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[125]},
-        {"type":"use","target":125}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.MessageChecks, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.MessageChecks, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.MessageRoute",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.MessageRoute, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/MessageRoute.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.MessageScan",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.MessageScan, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/MessageScan.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.MessageStart",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.MessageStart, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/MessageStart.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.MessageTypes",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.MessageTypes, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/MessageTypes.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.OwnedHandler",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.OwnedHandler, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineKeys.cs"
       ],
-      "tags":[
-        "struct",
-        "internal",
+      "tags": [
+        "kind:struct",
+        "visibility:internal",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[130]},
-        {"type":"use","target":130}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.OwnedHandler, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.OwnedHandler, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Pipeline",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Pipeline, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/Pipeline.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PipelineBuilder",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PipelineBuilder, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineBuilder.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PipelineBuilder`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PipelineBuilder`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineBuilder.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":132}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PipelineDefinition",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PipelineDefinition, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineDefinition.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[134]},
-        {"type":"implements","target":53},
-        {"type":"use","target":134}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.PipelineDefinition, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IDispatchClose, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.PipelineDefinition, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PipelineMessage",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PipelineMessage, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineKeys.cs"
       ],
-      "tags":[
-        "struct",
-        "internal",
+      "tags": [
+        "kind:struct",
+        "visibility:internal",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":10,"args":[135]},
-        {"type":"use","target":135}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.PipelineMessage, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.PipelineMessage, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PipelineRun",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PipelineRun, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineRun.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PipelineServiceCollectionExtensions",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PipelineStep",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PipelineStep, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/PipelineStep.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[138]},
-        {"type":"use","target":138}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.PipelineStep, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.PipelineStep, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Pipelines",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Pipelines, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/Pipelines.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.PostedRun",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.PostedRun, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/PostedRun.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.RootBus",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.RootBus, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/RootBus.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.RouteHandler",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.RouteHandler, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/RouteHandler.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[142]},
-        {"type":"use","target":142}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.RouteHandler, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Routed",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Routed, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/Routed.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.RoutedHandlers",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.RoutedHandlers, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Pipeline/Routed.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.ScopeContext",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.ScopeContext, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/ScopeContext.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.ScopeRouter",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.ScopeRouter, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/ScopeRouter.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.ScopeRouting",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.ScopeRouting, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/ScopeRouting.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.ScopeRun",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.ScopeRun, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/ScopeRun.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":10,"args":[148]},
-        {"type":"use","target":148}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Handlers.ScopeRun, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.ScopeRun, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Subscription",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Subscription, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/Subscription.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Unsubscribe",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Unsubscribe, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Bus/Unsubscribe.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Messages.Handlers.Validator`1",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Messages.Handlers.Validator`1, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Messages/Stages/Validator.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":12},
-        {"type":"implements","target":121},
-        {"type":"attribute","target":80}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IValidation, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Utility.BuildOutput",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Utility.BuildOutput, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Paths/BuildOutput.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Utility.ClosedBase",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Utility.ClosedBase, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Utility/ClosedBase.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Utility.CompilerNames",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Utility.CompilerNames, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Paths/CompilerNames.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Utility.LoadedTypes",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Utility.LoadedTypes, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Utility/LoadedTypes.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Utility.RelativePath",
-      "assembly":"Umpire",
-      "paths":[
+      "ref": "Umpire.Utility.RelativePath, Umpire",
+      "local": true,
+      "paths": [
         "/_/framework/Kernel/Paths/RelativePath.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     }
   ]

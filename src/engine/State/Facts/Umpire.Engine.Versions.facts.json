@@ -1,868 +1,2793 @@
 {
-  "version":7,
-  "projectFile":"Versions/Umpire.Engine.Versions.csproj",
-  "types":[
+  "version": 8,
+  "projectFile": "Versions/Umpire.Engine.Versions.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
     {
-      "name":"System.Action",
-      "assembly":"netstandard"
+      "ref": "System.Action, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Action`1",
-      "assembly":"netstandard"
+      "ref": "System.Action`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.ArgumentException",
-      "assembly":"netstandard"
+      "ref": "System.ArgumentException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Array",
-      "assembly":"netstandard"
+      "ref": "System.Array, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Boolean",
-      "assembly":"netstandard"
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Byte",
-      "assembly":"netstandard"
+      "ref": "System.Byte, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Char",
-      "assembly":"netstandard"
+      "ref": "System.Char, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.Dictionary`2",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.Dictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.HashSet`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.HashSet`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.IComparer`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IComparer`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.IDictionary`2",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IDictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.IEnumerable`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IEnumerable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.IEqualityComparer`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IEqualityComparer`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.IReadOnlyCollection`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.IReadOnlyDictionary`2",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.IReadOnlyList`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.KeyValuePair`2",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.KeyValuePair`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.List`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.List`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.Generic.Queue`1",
-      "assembly":"netstandard"
+      "ref": "System.Collections.Generic.Queue`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Collections.IEnumerable",
-      "assembly":"netstandard"
+      "ref": "System.Collections.IEnumerable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Diagnostics.FileVersionInfo",
-      "assembly":"netstandard"
+      "ref": "System.Diagnostics.FileVersionInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Diagnostics.Process",
-      "assembly":"netstandard"
+      "ref": "System.Diagnostics.Process, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.EventArgs",
-      "assembly":"netstandard"
+      "ref": "System.EventArgs, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Exception",
-      "assembly":"netstandard"
+      "ref": "System.Exception, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Func`2",
-      "assembly":"netstandard"
+      "ref": "System.Func`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Globalization.CultureInfo",
-      "assembly":"netstandard"
+      "ref": "System.Globalization.CultureInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IEquatable`1",
-      "assembly":"netstandard"
+      "ref": "System.IEquatable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.Directory",
-      "assembly":"netstandard"
+      "ref": "System.IO.Directory, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.DirectoryInfo",
-      "assembly":"netstandard"
+      "ref": "System.IO.DirectoryInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.DirectoryNotFoundException",
-      "assembly":"netstandard"
+      "ref": "System.IO.DirectoryNotFoundException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.File",
-      "assembly":"netstandard"
+      "ref": "System.IO.File, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.FileAttributes",
-      "assembly":"netstandard"
+      "ref": "System.IO.FileAttributes, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.FileInfo",
-      "assembly":"netstandard"
+      "ref": "System.IO.FileInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.FileSystemInfo",
-      "assembly":"netstandard"
+      "ref": "System.IO.FileSystemInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.IOException",
-      "assembly":"netstandard"
+      "ref": "System.IO.IOException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.Path",
-      "assembly":"netstandard"
+      "ref": "System.IO.Path, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.SearchOption",
-      "assembly":"netstandard"
+      "ref": "System.IO.SearchOption, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IO.Stream",
-      "assembly":"netstandard"
+      "ref": "System.IO.Stream, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Int32",
-      "assembly":"netstandard"
+      "ref": "System.Int32, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Linq.Enumerable",
-      "assembly":"netstandard"
+      "ref": "System.Linq.Enumerable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Linq.IGrouping`2",
-      "assembly":"netstandard"
+      "ref": "System.Linq.IGrouping`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Linq.IOrderedEnumerable`1",
-      "assembly":"netstandard"
+      "ref": "System.Linq.IOrderedEnumerable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Math",
-      "assembly":"netstandard"
+      "ref": "System.Math, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Nullable`1",
-      "assembly":"netstandard"
+      "ref": "System.Nullable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"netstandard"
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Reflection.Assembly",
-      "assembly":"netstandard"
+      "ref": "System.Reflection.Assembly, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Reflection.AssemblyInformationalVersionAttribute",
-      "assembly":"netstandard"
+      "ref": "System.Reflection.AssemblyInformationalVersionAttribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Reflection.CustomAttributeExtensions",
-      "assembly":"netstandard"
+      "ref": "System.Reflection.CustomAttributeExtensions, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"System.Runtime.CompilerServices.IsExternalInit",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.Runtime.InteropServices.OSPlatform",
-      "assembly":"netstandard"
+      "ref": "System.Runtime.InteropServices.OSPlatform, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Runtime.InteropServices.RuntimeInformation",
-      "assembly":"netstandard"
+      "ref": "System.Runtime.InteropServices.RuntimeInformation, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Security.Cryptography.HashAlgorithm",
-      "assembly":"netstandard"
+      "ref": "System.Security.Cryptography.HashAlgorithm, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Security.Cryptography.SHA256",
-      "assembly":"netstandard"
+      "ref": "System.Security.Cryptography.SHA256, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Security.SecurityException",
-      "assembly":"netstandard"
+      "ref": "System.Security.SecurityException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.String",
-      "assembly":"netstandard"
+      "ref": "System.String, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.StringComparer",
-      "assembly":"netstandard"
+      "ref": "System.StringComparer, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.StringComparison",
-      "assembly":"netstandard"
+      "ref": "System.StringComparison, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.StringSplitOptions",
-      "assembly":"netstandard"
+      "ref": "System.StringSplitOptions, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Text.Json.JsonCommentHandling",
-      "assembly":"System.Text.Json"
+      "ref": "System.Text.Json.JsonCommentHandling, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Text.Json.JsonDocumentOptions",
-      "assembly":"System.Text.Json"
+      "ref": "System.Text.Json.JsonDocumentOptions, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Text.Json.Nodes.JsonNode",
-      "assembly":"System.Text.Json"
+      "ref": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Text.Json.Nodes.JsonObject",
-      "assembly":"System.Text.Json"
+      "ref": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Text.StringBuilder",
-      "assembly":"netstandard"
+      "ref": "System.Text.StringBuilder, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Text.UTF8Encoding",
-      "assembly":"netstandard"
+      "ref": "System.Text.UTF8Encoding, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.CancellationToken",
-      "assembly":"netstandard"
+      "ref": "System.Threading.CancellationToken, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.CancellationTokenRegistration",
-      "assembly":"netstandard"
+      "ref": "System.Threading.CancellationTokenRegistration, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.Task",
-      "assembly":"netstandard"
+      "ref": "System.Threading.Tasks.Task, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.TaskCompletionSource`1",
-      "assembly":"netstandard"
+      "ref": "System.Threading.Tasks.TaskCompletionSource`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.TaskContinuationOptions",
-      "assembly":"netstandard"
+      "ref": "System.Threading.Tasks.TaskContinuationOptions, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.TaskCreationOptions",
-      "assembly":"netstandard"
+      "ref": "System.Threading.Tasks.TaskCreationOptions, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.TaskExtensions",
-      "assembly":"netstandard"
+      "ref": "System.Threading.Tasks.TaskExtensions, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.TaskScheduler",
-      "assembly":"netstandard"
+      "ref": "System.Threading.Tasks.TaskScheduler, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.Task`1",
-      "assembly":"netstandard"
+      "ref": "System.Threading.Tasks.Task`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.UnauthorizedAccessException",
-      "assembly":"netstandard"
+      "ref": "System.UnauthorizedAccessException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Void",
-      "assembly":"netstandard"
+      "ref": "System.Void, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.IXmlLineInfo",
-      "assembly":"netstandard"
+      "ref": "System.Xml.IXmlLineInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.Linq.LoadOptions",
-      "assembly":"netstandard"
+      "ref": "System.Xml.Linq.LoadOptions, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.Linq.XAttribute",
-      "assembly":"netstandard"
+      "ref": "System.Xml.Linq.XAttribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.Linq.XContainer",
-      "assembly":"netstandard"
+      "ref": "System.Xml.Linq.XContainer, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.Linq.XDocument",
-      "assembly":"netstandard"
+      "ref": "System.Xml.Linq.XDocument, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.Linq.XElement",
-      "assembly":"netstandard"
+      "ref": "System.Xml.Linq.XElement, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.Linq.XName",
-      "assembly":"netstandard"
+      "ref": "System.Xml.Linq.XName, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.NewLineHandling",
-      "assembly":"netstandard"
+      "ref": "System.Xml.NewLineHandling, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.XmlException",
-      "assembly":"netstandard"
+      "ref": "System.Xml.XmlException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.XmlWriter",
-      "assembly":"netstandard"
+      "ref": "System.Xml.XmlWriter, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Xml.XmlWriterSettings",
-      "assembly":"netstandard"
+      "ref": "System.Xml.XmlWriterSettings, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Config.UmpireConfig",
-      "assembly":"Umpire.Config"
+      "ref": "Umpire.Config.UmpireConfig, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Polyfills.CollectionPolyfills",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Polyfills.CollectionPolyfills, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Polyfills~/CollectionPolyfills.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":4,"access":"public","member":"TryAdd(System.Collections.Generic.IDictionary`2<TKey,TValue>,TKey,TValue)"},
-        {"type":"expose","target":4,"access":"public","member":"TryDequeue(System.Collections.Generic.Queue`1<T>,T&)"},
-        {"type":"expose","target":8,"access":"public","member":"ToHashSet(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IEqualityComparer`1<T>)"},
-        {"type":"expose","target":9,"access":"public","member":"Order(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IComparer`1<T>)"},
-        {"type":"expose","target":10,"access":"public","member":"TryAdd(System.Collections.Generic.IDictionary`2<TKey,TValue>,TKey,TValue)"},
-        {"type":"expose","target":11,"access":"public","member":"DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>)"},
-        {"type":"expose","target":11,"access":"public","member":"DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>,System.Collections.Generic.IEqualityComparer`1<TKey>)"},
-        {"type":"expose","target":11,"access":"public","member":"Order(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IComparer`1<T>)"},
-        {"type":"expose","target":11,"access":"public","member":"TakeLast(System.Collections.Generic.IReadOnlyList`1<T>,System.Int32)"},
-        {"type":"expose","target":11,"access":"public","member":"ToHashSet(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IEqualityComparer`1<T>)"},
-        {"type":"expose","target":12,"access":"public","member":"DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>,System.Collections.Generic.IEqualityComparer`1<TKey>)"},
-        {"type":"expose","target":12,"access":"public","member":"ToHashSet(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IEqualityComparer`1<T>)"},
-        {"type":"expose","target":14,"access":"public","member":"GetValueOrDefault(System.Collections.Generic.IReadOnlyDictionary`2<TKey,TValue>,TKey)"},
-        {"type":"expose","target":14,"access":"public","member":"GetValueOrDefault(System.Collections.Generic.IReadOnlyDictionary`2<TKey,TValue>,TKey,TValue)"},
-        {"type":"expose","target":15,"access":"public","member":"TakeLast(System.Collections.Generic.IReadOnlyList`1<T>,System.Int32)"},
-        {"type":"expose","target":16,"access":"public","member":"Deconstruct(System.Collections.Generic.KeyValuePair`2<TKey,TValue>,TKey&,TValue&)"},
-        {"type":"expose","target":18,"access":"public","member":"TryDequeue(System.Collections.Generic.Queue`1<T>,T&)"},
-        {"type":"expose","target":24,"access":"public","member":"DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>)"},
-        {"type":"expose","target":24,"access":"public","member":"DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>,System.Collections.Generic.IEqualityComparer`1<TKey>)"},
-        {"type":"expose","target":38,"access":"public","member":"TakeLast(System.Collections.Generic.IReadOnlyList`1<T>,System.Int32)"},
-        {"type":"expose","target":41,"access":"public","member":"Order(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IComparer`1<T>)"},
-        {"type":"expose","target":74,"access":"public","member":"Deconstruct(System.Collections.Generic.KeyValuePair`2<TKey,TValue>,TKey&,TValue&)"},
-        {"type":"use","target":13},
-        {"type":"use","target":39},
-        {"type":"use","target":42}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TryAdd(System.Collections.Generic.IDictionary`2<TKey,TValue>,TKey,TValue)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TryDequeue(System.Collections.Generic.Queue`1<T>,T&)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.HashSet`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ToHashSet(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IEqualityComparer`1<T>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IComparer`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Order(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IComparer`1<T>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TryAdd(System.Collections.Generic.IDictionary`2<TKey,TValue>,TKey,TValue)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>,System.Collections.Generic.IEqualityComparer`1<TKey>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Order(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IComparer`1<T>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TakeLast(System.Collections.Generic.IReadOnlyList`1<T>,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ToHashSet(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IEqualityComparer`1<T>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEqualityComparer`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>,System.Collections.Generic.IEqualityComparer`1<TKey>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEqualityComparer`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ToHashSet(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IEqualityComparer`1<T>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "GetValueOrDefault(System.Collections.Generic.IReadOnlyDictionary`2<TKey,TValue>,TKey)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "GetValueOrDefault(System.Collections.Generic.IReadOnlyDictionary`2<TKey,TValue>,TKey,TValue)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TakeLast(System.Collections.Generic.IReadOnlyList`1<T>,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Deconstruct(System.Collections.Generic.KeyValuePair`2<TKey,TValue>,TKey&,TValue&)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Queue`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TryDequeue(System.Collections.Generic.Queue`1<T>,T&)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Func`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Func`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DistinctBy(System.Collections.Generic.IEnumerable`1<T>,System.Func`2<T,TKey>,System.Collections.Generic.IEqualityComparer`1<TKey>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TakeLast(System.Collections.Generic.IReadOnlyList`1<T>,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Linq.IOrderedEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Order(System.Collections.Generic.IEnumerable`1<T>,System.Collections.Generic.IComparer`1<T>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Deconstruct(System.Collections.Generic.KeyValuePair`2<TKey,TValue>,TKey&,TValue&)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Math, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Polyfills.FolderSearch",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Polyfills.FolderSearch, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Polyfills~/FolderSearch.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":4,"access":"internal","member":"Matches(System.String,System.Int32,System.String,System.Int32)"},
-        {"type":"expose","target":4,"access":"internal","member":"Matches(System.String,System.String)"},
-        {"type":"expose","target":4,"access":"public","member":"RecurseSubdirectories"},
-        {"type":"expose","target":11,"access":"internal","member":"Entries(System.String)"},
-        {"type":"expose","target":11,"access":"public","member":"Files(System.String,System.String)"},
-        {"type":"expose","target":11,"access":"public","member":"Folders(System.String,System.String)"},
-        {"type":"expose","target":28,"access":"internal","member":"Read(System.IO.DirectoryInfo)"},
-        {"type":"expose","target":31,"access":"public","member":"AttributesToSkip"},
-        {"type":"expose","target":33,"access":"internal","member":"Entries(System.String)"},
-        {"type":"expose","target":33,"access":"internal","member":"Read(System.IO.DirectoryInfo)"},
-        {"type":"expose","target":38,"access":"internal","member":"Matches(System.String,System.Int32,System.String,System.Int32)"},
-        {"type":"expose","target":54,"access":"internal","member":"Entries(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"Matches(System.String,System.Int32,System.String,System.Int32)"},
-        {"type":"expose","target":54,"access":"internal","member":"Matches(System.String,System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Files(System.String,System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Folders(System.String,System.String)"},
-        {"type":"expose","target":56,"access":"internal","member":"NameComparison"},
-        {"type":"use","target":6},
-        {"type":"use","target":18},
-        {"type":"use","target":19},
-        {"type":"use","target":23},
-        {"type":"use","target":29},
-        {"type":"use","target":32},
-        {"type":"use","target":39},
-        {"type":"use","target":49},
-        {"type":"use","target":50},
-        {"type":"use","target":53},
-        {"type":"use","target":73}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.String,System.Int32,System.String,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "RecurseSubdirectories"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Entries(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Files(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Folders(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IO.DirectoryInfo, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(System.IO.DirectoryInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IO.FileAttributes, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "AttributesToSkip"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IO.FileSystemInfo, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Entries(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IO.FileSystemInfo, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(System.IO.DirectoryInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.String,System.Int32,System.String,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Entries(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.String,System.Int32,System.String,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Files(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Folders(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringComparison, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NameComparison"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Char, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.Queue`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.IEnumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.DirectoryNotFoundException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.InteropServices.OSPlatform, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.InteropServices.RuntimeInformation, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Security.SecurityException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.UnauthorizedAccessException, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Polyfills.PlatformPolyfills",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Polyfills~/PlatformPolyfills.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":4,"access":"internal","member":"IsSeparator(System.Char)"},
-        {"type":"expose","target":4,"access":"public","member":"IsAsciiLetter(System.Char)"},
-        {"type":"expose","target":4,"access":"public","member":"IsWindows"},
-        {"type":"expose","target":5,"access":"public","member":"Hex(System.Byte[])"},
-        {"type":"expose","target":5,"access":"public","member":"Sha256Hex(System.Byte[])"},
-        {"type":"expose","target":6,"access":"internal","member":"IsSeparator(System.Char)"},
-        {"type":"expose","target":6,"access":"public","member":"IsAsciiLetter(System.Char)"},
-        {"type":"expose","target":11,"access":"public","member":"CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"},
-        {"type":"expose","target":21,"access":"public","member":"WaitForExitAsync(System.Diagnostics.Process,System.Threading.CancellationToken)"},
-        {"type":"expose","target":37,"access":"public","member":"Sha256Hex(System.IO.Stream)"},
-        {"type":"expose","target":54,"access":"internal","member":"Quoted(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"},
-        {"type":"expose","target":54,"access":"public","member":"Hex(System.Byte[])"},
-        {"type":"expose","target":54,"access":"public","member":"MoveOver(System.String,System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Sha256Hex(System.Byte[])"},
-        {"type":"expose","target":54,"access":"public","member":"Sha256Hex(System.IO.Stream)"},
-        {"type":"expose","target":54,"access":"public","member":"TrimEndingDirectorySeparator(System.String)"},
-        {"type":"expose","target":64,"access":"public","member":"WaitForExitAsync(System.Diagnostics.Process,System.Threading.CancellationToken)"},
-        {"type":"expose","target":66,"access":"public","member":"WaitForExitAsync(System.Diagnostics.Process,System.Threading.CancellationToken)"},
-        {"type":"expose","target":74,"access":"public","member":"MoveOver(System.String,System.String)"},
-        {"type":"use","target":3},
-        {"type":"use","target":19},
-        {"type":"use","target":22},
-        {"type":"use","target":25},
-        {"type":"use","target":30},
-        {"type":"use","target":34},
-        {"type":"use","target":35},
-        {"type":"use","target":38},
-        {"type":"use","target":39},
-        {"type":"use","target":49},
-        {"type":"use","target":50},
-        {"type":"use","target":51},
-        {"type":"use","target":52},
-        {"type":"use","target":56},
-        {"type":"use","target":62},
-        {"type":"use","target":65},
-        {"type":"use","target":67},
-        {"type":"use","target":68},
-        {"type":"use","target":69},
-        {"type":"use","target":70},
-        {"type":"use","target":71},
-        {"type":"use","target":72}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsSeparator(System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsAsciiLetter(System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsWindows"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Hex(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Sha256Hex(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsSeparator(System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsAsciiLetter(System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.Process, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "WaitForExitAsync(System.Diagnostics.Process,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IO.Stream, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Sha256Hex(System.IO.Stream)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Quoted(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Hex(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "MoveOver(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Sha256Hex(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Sha256Hex(System.IO.Stream)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TrimEndingDirectorySeparator(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "WaitForExitAsync(System.Diagnostics.Process,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "WaitForExitAsync(System.Diagnostics.Process,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "MoveOver(System.String,System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.IEnumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.EventArgs, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Globalization.CultureInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.IOException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.InteropServices.OSPlatform, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.InteropServices.RuntimeInformation, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Security.Cryptography.HashAlgorithm, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Security.Cryptography.SHA256, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.StringBuilder, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.CancellationTokenRegistration, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.TaskCompletionSource`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.TaskContinuationOptions, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.TaskCreationOptions, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.TaskExtensions, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.TaskScheduler, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task`1, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Polyfills.TextPolyfills",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Polyfills.TextPolyfills, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Polyfills~/TextPolyfills.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":4,"access":"public","member":"Contains(System.String,System.Char)"},
-        {"type":"expose","target":4,"access":"public","member":"Contains(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":4,"access":"public","member":"Contains(System.String,System.String,System.StringComparison)"},
-        {"type":"expose","target":4,"access":"public","member":"EndsWith(System.String,System.Char)"},
-        {"type":"expose","target":4,"access":"public","member":"StartsWith(System.String,System.Char)"},
-        {"type":"expose","target":6,"access":"public","member":"Contains(System.String,System.Char)"},
-        {"type":"expose","target":6,"access":"public","member":"Contains(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":6,"access":"public","member":"EndsWith(System.String,System.Char)"},
-        {"type":"expose","target":6,"access":"public","member":"IndexOf(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":6,"access":"public","member":"Split(System.String,System.Char,System.Int32)"},
-        {"type":"expose","target":6,"access":"public","member":"Split(System.String,System.Char,System.StringSplitOptions)"},
-        {"type":"expose","target":6,"access":"public","member":"StartsWith(System.String,System.Char)"},
-        {"type":"expose","target":38,"access":"public","member":"IndexOf(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":38,"access":"public","member":"Split(System.String,System.Char,System.Int32)"},
-        {"type":"expose","target":54,"access":"public","member":"Contains(System.String,System.Char)"},
-        {"type":"expose","target":54,"access":"public","member":"Contains(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":54,"access":"public","member":"Contains(System.String,System.String,System.StringComparison)"},
-        {"type":"expose","target":54,"access":"public","member":"EndsWith(System.String,System.Char)"},
-        {"type":"expose","target":54,"access":"public","member":"IndexOf(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":54,"access":"public","member":"Replace(System.String,System.String,System.String,System.StringComparison)"},
-        {"type":"expose","target":54,"access":"public","member":"Split(System.String,System.Char,System.Int32)"},
-        {"type":"expose","target":54,"access":"public","member":"Split(System.String,System.Char,System.StringSplitOptions)"},
-        {"type":"expose","target":54,"access":"public","member":"Split(System.String,System.String,System.StringSplitOptions)"},
-        {"type":"expose","target":54,"access":"public","member":"StartsWith(System.String,System.Char)"},
-        {"type":"expose","target":56,"access":"public","member":"Contains(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":56,"access":"public","member":"Contains(System.String,System.String,System.StringComparison)"},
-        {"type":"expose","target":56,"access":"public","member":"IndexOf(System.String,System.Char,System.StringComparison)"},
-        {"type":"expose","target":56,"access":"public","member":"Replace(System.String,System.String,System.String,System.StringComparison)"},
-        {"type":"expose","target":57,"access":"public","member":"Split(System.String,System.Char,System.StringSplitOptions)"},
-        {"type":"expose","target":57,"access":"public","member":"Split(System.String,System.String,System.StringSplitOptions)"},
-        {"type":"use","target":2},
-        {"type":"use","target":62}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.String,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "EndsWith(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "StartsWith(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "EndsWith(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IndexOf(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.Char,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.Char,System.StringSplitOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "StartsWith(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IndexOf(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.Char,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.String,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "EndsWith(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IndexOf(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Replace(System.String,System.String,System.String,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.Char,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.Char,System.StringSplitOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.String,System.StringSplitOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "StartsWith(System.String,System.Char)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringComparison, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringComparison, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String,System.String,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringComparison, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IndexOf(System.String,System.Char,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringComparison, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Replace(System.String,System.String,System.String,System.StringComparison)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringSplitOptions, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.Char,System.StringSplitOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringSplitOptions, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Split(System.String,System.String,System.StringSplitOptions)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.ArgumentException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.StringBuilder, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.AppFolder",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.AppFolder, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/AppFolder.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":4,"access":"internal","member":"HasUmpireProject(System.String)"},
-        {"type":"expose","target":11,"access":"internal","member":"Above(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"Above(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"HasUmpireProject(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Find(System.String)"},
-        {"type":"use","target":17},
-        {"type":"use","target":27},
-        {"type":"use","target":28},
-        {"type":"use","target":30},
-        {"type":"use","target":33},
-        {"type":"use","target":35},
-        {"type":"use","target":39},
-        {"type":"use","target":86},
-        {"type":"use","target":96}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "HasUmpireProject(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Above(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Above(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "HasUmpireProject(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Find(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.DirectoryInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileSystemInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Engine.Versions.VersionSlots, Umpire.Engine.Versions",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.PackageVersion",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.PackageVersion, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/PackageVersion.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":45,"access":"public","member":"Of(System.Reflection.Assembly)"},
-        {"type":"expose","target":54,"access":"internal","member":"WithoutBuildHash(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Of(System.Reflection.Assembly)"},
-        {"type":"expose","target":54,"access":"public","member":"Of(System.String)"},
-        {"type":"use","target":20},
-        {"type":"use","target":38},
-        {"type":"use","target":46},
-        {"type":"use","target":47}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.Assembly, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Reflection.Assembly)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WithoutBuildHash(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Reflection.Assembly)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Diagnostics.FileVersionInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.AssemblyInformationalVersionAttribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.CustomAttributeExtensions, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.VersionCheck",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.VersionCheck, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/VersionCheck.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":11,"access":"public","member":"Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"},
-        {"type":"expose","target":15,"access":"public","member":"Message(System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.String)"},
-        {"type":"expose","target":15,"access":"public","member":"Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"Found(Umpire.Engine.Versions.VersionSlot)"},
-        {"type":"expose","target":54,"access":"public","member":"Code"},
-        {"type":"expose","target":54,"access":"public","member":"Message(System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Shown(Umpire.Engine.Versions.VersionSlot)"},
-        {"type":"expose","target":95,"access":"internal","member":"Found(Umpire.Engine.Versions.VersionSlot)"},
-        {"type":"expose","target":95,"access":"public","member":"Message(System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.String)"},
-        {"type":"expose","target":95,"access":"public","member":"Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"},
-        {"type":"expose","target":95,"access":"public","member":"Shown(Umpire.Engine.Versions.VersionSlot)"},
-        {"type":"use","target":39}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Message(System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Found(Umpire.Engine.Versions.VersionSlot)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Code"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Message(System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Shown(Umpire.Engine.Versions.VersionSlot)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Internal",
+          "member": "Found(Umpire.Engine.Versions.VersionSlot)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": "Message(System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": "Mismatches(System.Collections.Generic.IEnumerable`1<Umpire.Engine.Versions.VersionSlot>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": "Shown(Umpire.Engine.Versions.VersionSlot)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.VersionFile",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.VersionFile, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/VersionFile.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":0,"access":"public","member":".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"},
-        {"type":"expose","target":4,"access":"public","member":"SetVersion(System.String)"},
-        {"type":"expose","target":15,"access":"public","member":".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"},
-        {"type":"expose","target":15,"access":"public","member":"Slots"},
-        {"type":"expose","target":54,"access":"public","member":".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"},
-        {"type":"expose","target":54,"access":"public","member":"File"},
-        {"type":"expose","target":54,"access":"public","member":"SetVersion(System.String)"},
-        {"type":"expose","target":95,"access":"public","member":".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"},
-        {"type":"expose","target":95,"access":"public","member":"Slots"},
-        {"type":"use","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Action, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SetVersion(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Slots"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "File"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SetVersion(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Engine.Versions.VersionSlot>,System.Action)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": "Slots"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.VersionSlot",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/VersionSlot.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
-        {"type":"mutable","members":["Text"]}
+        "mutable:members:'Text'"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":1,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"},
-        {"type":"expose","target":4,"access":"internal","member":"IsExactRange(System.String)"},
-        {"type":"expose","target":4,"access":"public","member":"IsChecked"},
-        {"type":"expose","target":4,"access":"public","member":"Set(System.String)"},
-        {"type":"expose","target":38,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"},
-        {"type":"expose","target":38,"access":"public","member":"Line"},
-        {"type":"expose","target":43,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"},
-        {"type":"expose","target":43,"access":"public","member":"Line"},
-        {"type":"expose","target":54,"access":"internal","member":"IsExactRange(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"PropertyStart"},
-        {"type":"expose","target":54,"access":"public","member":".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"},
-        {"type":"expose","target":54,"access":"public","member":"File"},
-        {"type":"expose","target":54,"access":"public","member":"Package"},
-        {"type":"expose","target":54,"access":"public","member":"Set(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Text"},
-        {"type":"expose","target":54,"access":"public","member":"Version"},
-        {"type":"use","target":56},
-        {"type":"use","target":90}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Action`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsExactRange(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsChecked"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Set(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Line"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Line"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsExactRange(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PropertyStart"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<System.Int32>,System.Action`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "File"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Package"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Set(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Version"
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Engine.Polyfills.TextPolyfills, Umpire.Engine.Versions",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.VersionSlots",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.VersionSlots, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/VersionSlots.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"expose","target":4,"access":"internal","member":"IsPackage(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":4,"access":"internal","member":"IsUmpire(System.String)"},
-        {"type":"expose","target":4,"access":"internal","member":"NamesRemovedSdk(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":4,"access":"public","member":"IsRemovedSdk(System.String)"},
-        {"type":"expose","target":4,"access":"public","member":"UsesRemovedSdk(System.String)"},
-        {"type":"expose","target":4,"access":"public","member":"UsesUmpire(System.String)"},
-        {"type":"expose","target":7,"access":"internal","member":"CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"},
-        {"type":"expose","target":11,"access":"internal","member":"CentralAbove(System.String)"},
-        {"type":"expose","target":11,"access":"internal","member":"CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"},
-        {"type":"expose","target":11,"access":"internal","member":"Folders(System.String)"},
-        {"type":"expose","target":11,"access":"internal","member":"Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":11,"access":"internal","member":"PackagesOfDeps(System.String)"},
-        {"type":"expose","target":14,"access":"internal","member":"Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":14,"access":"internal","member":"ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":15,"access":"public","member":"InApp(System.String)"},
-        {"type":"expose","target":15,"access":"public","member":"InBin(System.String)"},
-        {"type":"expose","target":15,"access":"public","member":"ProjectFiles(System.String)"},
-        {"type":"expose","target":15,"access":"public","member":"RemovedSdks(System.String)"},
-        {"type":"expose","target":38,"access":"internal","member":"Line(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":43,"access":"internal","member":"Line(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":54,"access":"internal","member":"CentralAbove(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"CentralFile"},
-        {"type":"expose","target":54,"access":"internal","member":"CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"},
-        {"type":"expose","target":54,"access":"internal","member":"Folders(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"GlobalJsonAbove(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"Id(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":54,"access":"internal","member":"IsUmpire(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"Json(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":54,"access":"internal","member":"PackagesOfDeps(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"ParsedOrNull(System.String)"},
-        {"type":"expose","target":54,"access":"internal","member":"ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":54,"access":"internal","member":"Save(System.Xml.Linq.XDocument,System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"CorePackage"},
-        {"type":"expose","target":54,"access":"public","member":"InApp(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"InBin(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"IsRemovedSdk(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"PackagePrefix"},
-        {"type":"expose","target":54,"access":"public","member":"ProjectFiles(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"RemovedSdk"},
-        {"type":"expose","target":54,"access":"public","member":"RemovedSdks(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"RemovedWebSdk"},
-        {"type":"expose","target":54,"access":"public","member":"UsesRemovedSdk(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"UsesUmpire(System.String)"},
-        {"type":"expose","target":59,"access":"internal","member":"JsonAsDotnetReadsIt"},
-        {"type":"expose","target":60,"access":"internal","member":"Json(System.String)"},
-        {"type":"expose","target":74,"access":"internal","member":"Save(System.Xml.Linq.XDocument,System.String)"},
-        {"type":"expose","target":76,"access":"internal","member":"KeepLayout"},
-        {"type":"expose","target":77,"access":"internal","member":"VersionAttribute(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":79,"access":"internal","member":"CentralAbove(System.String)"},
-        {"type":"expose","target":79,"access":"internal","member":"CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"},
-        {"type":"expose","target":79,"access":"internal","member":"ParsedOrNull(System.String)"},
-        {"type":"expose","target":79,"access":"internal","member":"Save(System.Xml.Linq.XDocument,System.String)"},
-        {"type":"expose","target":80,"access":"internal","member":"Id(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":80,"access":"internal","member":"IsPackage(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":80,"access":"internal","member":"Line(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":80,"access":"internal","member":"NamesRemovedSdk(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":80,"access":"internal","member":"Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":80,"access":"internal","member":"VersionAttribute(System.Xml.Linq.XElement)"},
-        {"type":"expose","target":94,"access":"internal","member":"ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":94,"access":"public","member":"InApp(System.String)"},
-        {"type":"expose","target":95,"access":"internal","member":"Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"expose","target":95,"access":"internal","member":"PackagesOfDeps(System.String)"},
-        {"type":"expose","target":95,"access":"public","member":"InBin(System.String)"},
-        {"type":"expose","target":97,"access":"internal","member":"ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"},
-        {"type":"use","target":3},
-        {"type":"use","target":16},
-        {"type":"use","target":17},
-        {"type":"use","target":27},
-        {"type":"use","target":28},
-        {"type":"use","target":30},
-        {"type":"use","target":33},
-        {"type":"use","target":35},
-        {"type":"use","target":36},
-        {"type":"use","target":39},
-        {"type":"use","target":40},
-        {"type":"use","target":55},
-        {"type":"use","target":56},
-        {"type":"use","target":58},
-        {"type":"use","target":61},
-        {"type":"use","target":63},
-        {"type":"use","target":75},
-        {"type":"use","target":78},
-        {"type":"use","target":81},
-        {"type":"use","target":82},
-        {"type":"use","target":83},
-        {"type":"use","target":84},
-        {"type":"use","target":85},
-        {"type":"use","target":87},
-        {"type":"use","target":90},
-        {"type":"use","target":98},
-        {"type":"use","target":99},
-        {"type":"use","target":100}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPackage(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsUmpire(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NamesRemovedSdk(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsRemovedSdk(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UsesRemovedSdk(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UsesUmpire(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralAbove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Folders(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PackagesOfDeps(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "InApp(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "InBin(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ProjectFiles(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "RemovedSdks(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Line(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Line(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralAbove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralFile"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Folders(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "GlobalJsonAbove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Id(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsUmpire(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Json(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PackagesOfDeps(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ParsedOrNull(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Save(System.Xml.Linq.XDocument,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CorePackage"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "InApp(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "InBin(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsRemovedSdk(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "PackagePrefix"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ProjectFiles(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "RemovedSdk"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "RemovedSdks(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "RemovedWebSdk"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UsesRemovedSdk(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UsesUmpire(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonDocumentOptions, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "JsonAsDotnetReadsIt"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Json(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Save(System.Xml.Linq.XDocument,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.LoadOptions, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "KeepLayout"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XAttribute, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "VersionAttribute(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralAbove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ParsedOrNull(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Save(System.Xml.Linq.XDocument,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Id(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPackage(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Line(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NamesRemovedSdk(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "VersionAttribute(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionFile, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Internal",
+          "member": "ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionFile, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": "InApp(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Internal",
+          "member": "Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Internal",
+          "member": "PackagesOfDeps(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlot, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": "InBin(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlots+ProjectDocument, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Internal",
+          "member": "ProjectFile(System.String,Umpire.Engine.Versions.VersionSlots+ProjectDocument,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.DirectoryInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileSystemInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.SearchOption, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.IGrouping`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonCommentHandling, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.UTF8Encoding, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.IXmlLineInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XContainer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XName, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.NewLineHandling, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.XmlException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.XmlWriter, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.XmlWriterSettings, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Engine.Polyfills.CollectionPolyfills, Umpire.Engine.Versions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Engine.Polyfills.TextPolyfills, Umpire.Engine.Versions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.VersionSlots+ProjectDocument",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.VersionSlots+ProjectDocument, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/VersionSlots.cs"
       ],
-      "tags":[
-        "class",
-        "private",
+      "tags": [
+        "kind:class",
+        "visibility:private",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"implements","target":26,"args":[97]},
-        {"type":"expose","target":54,"access":"public","member":".ctor(System.String,System.Xml.Linq.XDocument)"},
-        {"type":"expose","target":54,"access":"public","member":"File"},
-        {"type":"expose","target":79,"access":"public","member":".ctor(System.String,System.Xml.Linq.XDocument)"},
-        {"type":"expose","target":79,"access":"public","member":"Document"},
-        {"type":"use","target":97}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Engine.Versions.VersionSlots+ProjectDocument, Umpire.Engine.Versions"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "File"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Document"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Engine.Versions.VersionSlots+ProjectDocument, Umpire.Engine.Versions",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Engine.Versions.VersionSlots+TextContent",
-      "assembly":"Umpire.Engine.Versions",
-      "paths":[
+      "ref": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
+      "local": true,
+      "paths": [
         "Versions/VersionSlots.cs"
       ],
-      "tags":[
-        "class",
-        "private",
+      "tags": [
+        "kind:class",
+        "visibility:private",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":44},
-        {"type":"implements","target":26,"args":[98]},
-        {"type":"expose","target":4,"access":"public","member":".ctor(System.String,System.Boolean)"},
-        {"type":"expose","target":4,"access":"public","member":"Bom"},
-        {"type":"expose","target":54,"access":"public","member":".ctor(System.String,System.Boolean)"},
-        {"type":"expose","target":54,"access":"public","member":"Read(System.String)"},
-        {"type":"expose","target":54,"access":"public","member":"Text"},
-        {"type":"expose","target":98,"access":"public","member":"Read(System.String)"},
-        {"type":"use","target":3},
-        {"type":"use","target":5},
-        {"type":"use","target":30}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Bom"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Byte, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Utility.BuildOutput",
-      "assembly":"Umpire.Kernels"
+      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Utility.RelativePath",
-      "assembly":"Umpire.Kernels"
+      "ref": "Umpire.Utility.RelativePath, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     }
   ]
 }

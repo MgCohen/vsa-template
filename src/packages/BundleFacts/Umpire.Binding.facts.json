@@ -1,176 +1,212 @@
 {
-  "version":7,
-  "types":[
+  "version": 8,
+  "types": [
     {
-      "name":"System.Object",
-      "assembly":"netstandard"
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"System.Runtime.CompilerServices.IsExternalInit",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/packages/Umpire/build/Polyfills~/IsExternalInit.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":0}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.BindPlan",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.BindPlan, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/BindPlan.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":0}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.Binder",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.Binder, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/Binder.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":0},
-        {"type":"implements","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Binding.IBinder, Umpire.Binding",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.BindingServiceCollectionExtensions",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.BindingServiceCollectionExtensions, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/BindingServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":0}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/BindingServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "private",
+      "tags": [
+        "kind:class",
+        "visibility:private",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":0},
-        {"type":"implements","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Binding.IFactory`1, Umpire.Binding",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/BindingServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "private",
+      "tags": [
+        "kind:class",
+        "visibility:private",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":0},
-        {"type":"implements","target":11}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Binding.IFactory`2, Umpire.Binding",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.FactoryRegistry",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.FactoryRegistry, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/FactoryRegistry.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":0}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.IBindable`1",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.IBindable`1, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/IBindable.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.IBinder",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.IBinder, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/IBinder.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.IFactory`1",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.IFactory`1, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/IFactory.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Binding.IFactory`2",
-      "assembly":"Umpire.Binding",
-      "paths":[
+      "ref": "Umpire.Binding.IFactory`2, Umpire.Binding",
+      "local": true,
+      "paths": [
         "/_/framework/Components/Binding/IFactory.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     }
   ]
 }

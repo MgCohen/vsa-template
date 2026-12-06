@@ -16,8 +16,6 @@ static class TagJson {
         new(typeof(CountTypesVerb), CountTypesVerb.Words),
         new(typeof(AreVerb), AreVerb.Words),
         new(typeof(MatchVerb), MatchVerb.Words),
-        new(typeof(TypeTag), TypeTag.Words),
-        new(typeof(MutableTag), MutableTag.Words),
     ];
 
     public static TagData? Of(Type role, object value) {

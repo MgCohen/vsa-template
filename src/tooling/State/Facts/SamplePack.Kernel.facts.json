@@ -1,54 +1,77 @@
 {
-  "version":7,
-  "projectFile":"Templates/App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj",
-  "types":[
+  "version": 8,
+  "projectFile": "Templates/App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
     {
-      "local":true,
-      "name":"SampleApp.Packs.SamplePack.Kernel.SamplePackKernel",
-      "assembly":"SamplePack.Kernel",
-      "paths":[
+      "ref": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel, SamplePack.Kernel",
+      "local": true,
+      "paths": [
         "Templates/App/Packs/SamplePack/Kernel/SamplePackKernel.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.Object",
-      "assembly":"netstandard"
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"System.Runtime.CompilerServices.IsExternalInit",
-      "assembly":"SamplePack.Kernel",
-      "paths":[
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, SamplePack.Kernel",
+      "local": true,
+      "paths": [
         "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":1}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.Kernel",
-      "assembly":"Umpire.Kernels",
-      "relations":[
-        {"type":"base","target":1}
+      "ref": "Umpire.Kernels.Kernel, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Vsa.Composition.VsaKernel",
-      "assembly":"Umpire.Vsa.Composition",
-      "relations":[
-        {"type":"base","target":3}
+      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Kernel, Umpire.Kernels",
+          "args": []
+        }
       ]
     }
   ]

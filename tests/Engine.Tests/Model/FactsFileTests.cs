@@ -30,14 +30,14 @@ public sealed class FactsFileTests {
     }
 
     [Test]
-    public void A_type_reference_is_an_index_into_the_sorted_types_list_and_no_entry_has_an_id() {
+    public void A_type_reference_is_a_type_name_with_its_assembly_and_no_entry_has_an_id() {
         var text = FactsText.Write(Sample());
 
         Assert.Multiple(() => {
             Assert.That(text, Does.Not.Contain("\"id\""));
-            Assert.That(text, Does.Contain("\"version\":7"));
+            Assert.That(text, Does.Contain("\"version\": 8"));
             Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
-            Assert.That(text, Does.Contain("{\"type\":\"base\",\"target\":0,\"args\":[3]}"));
+            Assert.That(text, Does.Contain("\"kind\": \"Base\"").And.Contain("\"target\": \"Kit.Base`1, "));
         });
     }
 
@@ -86,6 +86,6 @@ public sealed class FactsFileTests {
     }
 
     static IEnumerable<string> Names(string text) => text.Split('\n')
-        .Where(line => line.TrimStart().StartsWith("\"name\":", StringComparison.Ordinal))
-        .Select(line => line.Trim().Substring("\"name\":\"".Length).TrimEnd(',').TrimEnd('"'));
+        .Where(line => line.TrimStart().StartsWith("\"ref\": ", StringComparison.Ordinal))
+        .Select(line => line.Trim().Substring("\"ref\": \"".Length).Split(',')[0]);
 }

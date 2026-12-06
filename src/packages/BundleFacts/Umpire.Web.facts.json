@@ -1,293 +1,482 @@
 {
-  "version":7,
-  "types":[
+  "version": 8,
+  "types": [
     {
-      "name":"Microsoft.AspNetCore.Components.ComponentBase",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":10}
+      "ref": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Microsoft.AspNetCore.Components.EditorRequiredAttribute",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":8}
+      "ref": "Microsoft.AspNetCore.Components.EditorRequiredAttribute, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Microsoft.AspNetCore.Components.IComponent",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.IHandleAfterRender",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.IHandleEvent",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.ParameterAttribute",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":8}
+      "ref": "Microsoft.AspNetCore.Components.ParameterAttribute, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler",
-      "assembly":"Microsoft.AspNetCore.Components.Server",
-      "relations":[
-        {"type":"base","target":10}
+      "ref": "Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, Microsoft.AspNetCore.Components.Server",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Microsoft.Extensions.Hosting.IHostLifetime",
-      "assembly":"Microsoft.Extensions.Hosting.Abstractions"
+      "ref": "Microsoft.Extensions.Hosting.IHostLifetime, Microsoft.Extensions.Hosting.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Attribute",
-      "assembly":"System.Runtime"
+      "ref": "System.Attribute, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IDisposable",
-      "assembly":"System.Runtime"
+      "ref": "System.IDisposable, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"System.Runtime"
+      "ref": "System.Object, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Web.AppLifetime",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Hosts.Web.AppLifetime, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Web/AppLifetime.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":10},
-        {"type":"implements","target":7}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.Extensions.Hosting.IHostLifetime, Microsoft.Extensions.Hosting.Abstractions",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Web.CircuitContext",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Hosts.Web.CircuitContext, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Web/CircuitContext.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":6}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, Microsoft.AspNetCore.Components.Server",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Web.HttpApi",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Hosts.Web.HttpApi, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Web/HttpApi.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Web.HttpValues",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Hosts.Web.HttpValues, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Web/HttpValues.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Web.Views",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Hosts.Web.Views, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Web/Views.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Web.ViewsRoot",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Hosts.Web.ViewsRoot, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Web/ViewsRoot.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":0},
-        {"type":"implements","target":2},
-        {"type":"implements","target":3},
-        {"type":"implements","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Web.WebHost",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Hosts.Web.WebHost, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Web/WebHost.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":18},
-        {"type":"implements","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.AppHost, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.AppHost",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":10}
+      "ref": "Umpire.Kernels.AppHost, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.Module",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":10}
+      "ref": "Umpire.Kernels.Module, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Contracts.IHandler",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Contracts.IHandler, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IHandler`1",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Composition.Plugin",
-      "assembly":"Umpire.Vsa",
-      "relations":[
-        {"type":"base","target":19}
+      "ref": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Module, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Vsa.Handlers.Commands.CommandHandler`2",
-      "assembly":"Umpire.Vsa",
-      "relations":[
-        {"type":"base","target":10}
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.Handlers.Commands.JsCommandHandler`1",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Handlers.Commands.JsCommandHandler`1, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/Handlers/Commands/JsCommandHandler.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":23,"args":[24]},
-        {"type":"implements","target":20},
-        {"type":"implements","target":21,"args":[24]},
-        {"type":"use","target":24}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.JsInteropPlugin",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.JsInteropPlugin, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/JsInteropPlugin.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":22}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Views.PresenterComponent`1",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Views/PresenterComponent.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":28},
-        {"type":"implements","target":2},
-        {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":9},
-        {"type":"member-attribute","target":1,"member":"Presenter"},
-        {"type":"member-attribute","target":5,"member":"Presenter"}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Views.PresenterWatcher, Umpire.Web",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "MemberAttribute",
+          "target": "Microsoft.AspNetCore.Components.EditorRequiredAttribute, Microsoft.AspNetCore.Components",
+          "args": [],
+          "member": "Presenter"
+        },
+        {
+          "kind": "MemberAttribute",
+          "target": "Microsoft.AspNetCore.Components.ParameterAttribute, Microsoft.AspNetCore.Components",
+          "args": [],
+          "member": "Presenter"
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Views.PresenterWatcher",
-      "assembly":"Umpire.Web",
-      "paths":[
+      "ref": "Umpire.Vsa.Views.PresenterWatcher, Umpire.Web",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Views/PresenterWatcher.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":0},
-        {"type":"implements","target":2},
-        {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, System.Runtime",
+          "args": []
+        }
       ]
     }
   ]

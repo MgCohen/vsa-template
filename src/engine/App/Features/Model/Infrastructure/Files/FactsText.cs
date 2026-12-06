@@ -1,6 +1,9 @@
 namespace Umpire.CheckModel;
 
+using System.Globalization;
+using System.Text.Json;
 using System.Text.RegularExpressions;
+using Facts.Infrastructure.Json;
 
 public static class FactsText {
     static readonly Regex VersionField = new(@"""version""\s*:\s*(?<value>\d+)", RegexOptions.Compiled);
@@ -10,16 +13,20 @@ public static class FactsText {
 
     public static FactsDocument Document(string text) {
         var version = VersionField.Match(text) is { Success: true } match
-            ? int.Parse(match.Groups["value"].Value, System.Globalization.CultureInfo.InvariantCulture)
+            ? int.Parse(match.Groups["value"].Value, CultureInfo.InvariantCulture)
             : 0;
         if (version != ProjectFacts.CurrentFormat) {
             throw new FormatException(
                 $"The facts file has the version {version}. This tool reads {ProjectFacts.CurrentFormat}.");
         }
-        return JsonReader.Read<FactsDocument>(text);
+        try {
+            return JsonFiles.Default.Read<FactsDocument>(text) ?? throw new FormatException("The facts file is empty.");
+        } catch (JsonException e) {
+            throw new FormatException(e.Message, e);
+        }
     }
 
-    public static string Write(FactsDocument document) => JsonWriter.Write(document);
+    public static string Write(FactsDocument document) => JsonFiles.Default.Write(document);
 
-    public static string Write(ProjectFacts facts) => facts.Write();
+    public static string Write(ProjectFacts facts) => Write(FactsWriter.Document(facts));
 }

@@ -1,815 +1,1336 @@
 {
-  "version":7,
-  "types":[
+  "version": 8,
+  "types": [
     {
-      "name":"System.Attribute",
-      "assembly":"netstandard"
+      "ref": "System.Attribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Boolean",
-      "assembly":"netstandard"
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IDisposable",
-      "assembly":"netstandard"
+      "ref": "System.IDisposable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IEquatable`1",
-      "assembly":"netstandard"
+      "ref": "System.IEquatable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"netstandard"
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"System.Runtime.CompilerServices.IsExternalInit",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packages/Umpire/build/Polyfills~/IsExternalInit.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.String",
-      "assembly":"netstandard"
+      "ref": "System.String, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.IOperationConverter",
-      "assembly":"Umpire"
+      "ref": "Umpire.Kernels.IOperationConverter, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.Kernel",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":4}
+      "ref": "Umpire.Kernels.Kernel, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.Module",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":4}
+      "ref": "Umpire.Kernels.Module, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Markers.AutoRegisterAttribute",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":0}
+      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Contracts.IEvent",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Contracts.IEvent, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IHandler",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Contracts.IHandler, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IHandler`1",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IMessage`1",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.Unit",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Contracts.Unit, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Handlers.HandlerCall`2",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":4}
+      "ref": "Umpire.Messages.Handlers.HandlerCall`2, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Handlers.IAfterCall",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Handlers.IAfterCall, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Handlers.IBeforeCall",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Handlers.IHandlerCall",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Handlers.IHandlerCall, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.LocalRequests",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Composition/LocalRequests.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.Plugin",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Composition/Plugin.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Module, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.Plugin`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.Plugin`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Composition/PluginOfTSettings.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":21}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.RequestBinder",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.RequestBinder, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Composition/RequestBinder.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.RequestConverter",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Composition/RequestConverter.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":7}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IOperationConverter, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.RequestConverterServiceCollectionExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.RequestConverterServiceCollectionExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Composition/RequestConverterServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.RequestNames",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.RequestNames, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Composition/RequestNames.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Composition.VsaKernel",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/VsaKernel.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":8}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Kernel, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Contracts.Commands.ICommand`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Contracts/Commands/ICommand.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"implements","target":14}
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Contracts.Events.IntegrationEvent",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Contracts/Events/IntegrationEvent.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":3,"args":[29]},
-        {"type":"implements","target":11},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":29}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEvent, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Contracts.Requests.IRequest`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Contracts/Requests/IRequest.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"implements","target":14}
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Contracts.Requests.IResponse",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Domain.Entity`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Domain/Entity.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Commands.AfterCommandHook`2",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Commands/AfterCommandHook.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":17},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IAfterCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Commands/BeforeCommandHook.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":18},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandlerCall.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":16,"args":[37]},
-        {"type":"implements","target":19},
-        {"type":"use","target":37}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.HandlerCall`2, Umpire",
+          "args": [
+            "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IHandlerCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandlerServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Commands.CommandHandler`2",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandler.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":12},
-        {"type":"implements","target":13},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Commands/CommandPipelineBuilderExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Events.AfterEventHook`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Events.AfterEventHook`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Events/AfterEventHook.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":17},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IAfterCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Events.BeforeEventHook`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Events.BeforeEventHook`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Events/BeforeEventHook.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":18},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Events.EventHandlerCall`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerCall`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Events/EventHandlerCall.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":16,"args":[44]},
-        {"type":"implements","target":19},
-        {"type":"use","target":44}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.HandlerCall`2, Umpire",
+          "args": [
+            "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IHandlerCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Events/EventHandlerServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Events/EventPipelineBuilderExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Events/IIntegrationEventHandler.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"implements","target":12},
-        {"type":"implements","target":13}
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Events/IntegrationEventHandler.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":12},
-        {"type":"implements","target":13},
-        {"type":"implements","target":44},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Requests.RequestHandlerCall`2",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandlerCall`2, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Requests/RequestHandlerCall.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":16,"args":[48]},
-        {"type":"implements","target":19},
-        {"type":"use","target":48}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.HandlerCall`2, Umpire",
+          "args": [
+            "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IHandlerCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Requests/RequestHandlerServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Requests.RequestHandler`2",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Requests/RequestHandler.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":12},
-        {"type":"implements","target":13},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Handlers.Requests.RequestPipelineBuilderExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestPipelineBuilderExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Handlers/Requests/RequestPipelineBuilderExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Infrastructure.IRepository`2",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Infrastructure/IRepository.cs"
       ],
-      "tags":[
-        "interface",
-        "public",
+      "tags": [
+        "kind:interface",
+        "visibility:public",
         "abstract"
-      ]
+      ],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/Contracts/Commands/AskConfirm.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":53,"args":[1]},
-        {"type":"implements","target":3,"args":[51]},
-        {"type":"implements","target":3,"args":[53,1]},
-        {"type":"implements","target":14,"args":[1]},
-        {"type":"implements","target":28,"args":[1]},
-        {"type":"use","target":1},
-        {"type":"use","target":51}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+          "args": [
+            "System.Boolean, netstandard"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+            "System.Boolean, netstandard"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": [
+            "System.Boolean, netstandard"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa",
+          "args": [
+            "System.Boolean, netstandard"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "System.Boolean, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/Contracts/Commands/CopyText.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":53,"args":[15]},
-        {"type":"implements","target":3,"args":[52]},
-        {"type":"implements","target":3,"args":[53,15]},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"implements","target":28,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":52}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/Contracts/Commands/JsCommand.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":3,"args":[53]},
-        {"type":"implements","target":14},
-        {"type":"implements","target":28},
-        {"type":"use","target":53}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/Contracts/Commands/OpenTab.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":53,"args":[15]},
-        {"type":"implements","target":3,"args":[53,15]},
-        {"type":"implements","target":3,"args":[54]},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"implements","target":28,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":54}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/Contracts/Commands/ReadLocal.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":53,"args":[6]},
-        {"type":"implements","target":3,"args":[53,6]},
-        {"type":"implements","target":3,"args":[55]},
-        {"type":"implements","target":14,"args":[6]},
-        {"type":"implements","target":28,"args":[6]},
-        {"type":"use","target":6},
-        {"type":"use","target":55}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+          "args": [
+            "System.String, netstandard"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+            "System.String, netstandard"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": [
+            "System.String, netstandard"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa",
+          "args": [
+            "System.String, netstandard"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "System.String, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Plugins/JsInterop/Contracts/Commands/WriteLocal.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":53,"args":[15]},
-        {"type":"implements","target":3,"args":[53,15]},
-        {"type":"implements","target":3,"args":[56]},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"implements","target":28,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":56}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa",
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Presenters.OpState",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Presenters/OpState.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Presenters.Presenter",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Presenters/Presenter.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":2},
-        {"type":"attribute","target":10}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions",
-      "assembly":"Umpire.Vsa",
-      "paths":[
+      "ref": "Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Kernel/Presenters/PresenterServiceCollectionExtensions.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
       ]
     }
   ]

@@ -10,6 +10,7 @@ using Model = Umpire.CheckModel;
 
 public static class ModelRules {
     const string Project = "App";
+    const string Outside = "Outside";
 
     public static IReadOnlyList<RuleFinding> Counts(Definition definition, string block, params TypeFacts[] types) =>
         Run(definition, block, types, [], (app, report) => Model.CountCheck.Run(app, app.Types, report));
@@ -55,7 +56,7 @@ public static class ModelRules {
         var name = new Model.TypeName(type.FullName, type.Assembly);
         var content = new Model.TypeContent(
             Model.TypeKind.Class, Model.MemberAccess.Public, type.IsAbstract, type.IsStatic, type.IsSealed, type.IsRecord,
-            false, false, false, [], [], [], [name, .. type.Bases.Select(b => new Model.TypeName(b, ""))],
+            false, false, false, [], [], [], [name, .. type.Bases.Select(b => new Model.TypeName(b, Outside))],
             [.. type.BaseArguments.Select(a => new Model.TypeName(a, type.Assembly))], [], [], []);
         var references = type.Mentions
             .Select(mention => new Model.ReferenceFact(new Model.TypeName(mention, type.Assembly), Model.ReferenceKind.Create, 1, 1))
