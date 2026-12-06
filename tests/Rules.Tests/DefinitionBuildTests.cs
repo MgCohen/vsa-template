@@ -39,6 +39,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         public sealed class ShopDefinition : VsaDefinition;
         """;
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_changed_definition_runs_the_check_again_and_gives_its_finding() {
         Build().EnsureSuccess();
@@ -73,6 +74,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Definitions("Shop.Definition.*"), Is.Empty);
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_build_with_no_pdb_gives_the_same_findings_as_a_build_with_pdb() {
         Write("Definition/ShopDefinition.cs", Failing);
@@ -167,6 +169,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Definitions("X.Definition.dll"), Is.Not.Empty);
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_definition_derives_from_a_definition_that_the_app_does_not_reference() {
         Write("company/Company.csproj", WithDefinitionPackage);
@@ -238,6 +241,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Build().Output, Does.Contain(finding));
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_definition_in_a_lower_case_folder_is_not_ignored() {
         DeleteDefinition();

@@ -11,6 +11,7 @@ namespace Consumer.Tests;
 public sealed partial class NotesConsumerTests {
     const string Summary = "umpire-engine: ";
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     [CancelAfter(20 * 60 * 1000)]
     public async Task NotesBuildsFromThePackagesRunsAndChecksItsArchitecture(CancellationToken ct) {

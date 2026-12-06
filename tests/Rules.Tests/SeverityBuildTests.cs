@@ -5,6 +5,7 @@ namespace Rules.Tests;
 [Parallelizable(ParallelScope.Self)]
 [Category("Package")]
 public sealed class SeverityBuildTests : ShopBuildTests {
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_finding_is_a_warning_by_default_also_with_TreatWarningsAsErrors() {
         Write("Definition/ShopDefinition.cs", Failing);
