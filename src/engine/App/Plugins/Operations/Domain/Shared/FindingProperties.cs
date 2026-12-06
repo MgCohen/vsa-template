@@ -1,8 +1,9 @@
 namespace Operations.Domain.Shared;
 
-// The Umpire fields of a finding as flat text properties, for the diagnostic of a code fix in the IDE. The keys are the
-// paths of the SARIF property bag "umpire" (umpire.part, umpire.data.trait), so a fix reads the same keys in the IDE and
-// in the findings file.
+// The Umpire fields of a finding as flat text properties, for the diagnostic of a code fix in the IDE. The keys use the
+// names of the SARIF property bag "umpire" (umpire.part, umpire.data.trait). They have only the fields that a fix uses:
+// no block and no lowered severity. umpire.exact is true if the finding has an exact span (a length); the file does not
+// have it.
 public static class FindingProperties {
     const string Prefix = "umpire.";
     const string DataPrefix = Prefix + "data.";

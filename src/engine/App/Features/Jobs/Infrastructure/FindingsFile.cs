@@ -31,6 +31,7 @@ public static class FindingsFile {
         repository.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();
     }
 
+    // Null: no file, or a file that is not an Umpire findings file.
     public static IReadOnlyList<Finding>? Read(string path) => ReadSaved(path)?.Findings;
 
     public static SavedFindings? ReadSaved(string path) {
@@ -38,6 +39,10 @@ public static class FindingsFile {
             return null;
         }
         var run = log.Runs[0];
+        // A SARIF file of another tool has no base id ROOT or no Umpire fields: it is not a cache.
+        if (!run.OriginalUriBaseIds.ContainsKey(RootId) || run.Results.Any(r => r.Properties?.Umpire is null)) {
+            return null;
+        }
         var root = RootOf(run);
         var blocks = run.Properties?.Umpire.Blocks ?? new Dictionary<string, string>();
         return new SavedFindings(

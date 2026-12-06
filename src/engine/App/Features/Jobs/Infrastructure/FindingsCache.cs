@@ -57,8 +57,9 @@ public sealed class FindingsCache {
     // the check, so it can differ from the value that the job read before the check.
     public void Stamped(string block, string stamp) => stamps[Key(block)] = stamp;
 
+    // Folder: the folder of the job. With no folder (no project and no block), the job writes no findings file.
     public TReport Save<TReport>(TReport report, string folder) where TReport : JobReport {
-        if (File is not null) {
+        if (File is not null && folder.Length > 0) {
             var root = Directory.Exists(folder) ? folder : Path.GetDirectoryName(Path.GetFullPath(folder))!;
             FindingsFile.Write(File, root, report.Reported, stamps);
         }

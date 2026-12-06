@@ -74,6 +74,25 @@ public sealed class FindingsFileTests {
     }
 
     [Test]
+    public void A_SARIF_file_of_another_tool_is_no_cache() {
+        System.IO.File.WriteAllText(File, """
+            {
+              "version": "2.1.0",
+              "runs": [{
+                "tool": { "driver": { "name": "Other", "rules": [] } },
+                "originalUriBaseIds": {},
+                "results": [{ "ruleId": "X1", "level": "error", "message": { "text": "m" }, "properties": {} }]
+              }]
+            }
+            """);
+
+        Assert.Multiple(() => {
+            Assert.That(FindingsFile.Read(File), Is.Null);
+            Assert.That(FindingsCache.Of(new OperationLog(), File, "").Replay(root, "s1"), Is.False);
+        });
+    }
+
+    [Test]
     public void Two_writes_of_the_same_findings_give_the_same_bytes() {
         FindingsFile.Write(File, root, Findings);
         var first = System.IO.File.ReadAllBytes(File);
