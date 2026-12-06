@@ -100,10 +100,7 @@ sealed class SampleBuild : IDisposable {
 
     public ProjectFacts Saved(string project = "Sample") => Read(FactsFileOf(project));
 
-    public static ProjectFacts Read(string file) {
-        var name = StateLayout.PartsOf(file);
-        return FactsText.Read(File.ReadAllText(file), name.Project, name.Target);
-    }
+    public static ProjectFacts Read(string file) => FactsText.Read(File.ReadAllText(file));
 
     public void Dispose() => temp.Dispose();
 

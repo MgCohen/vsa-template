@@ -40,7 +40,7 @@ public sealed record FactsTarget(
             return null;
         }
         try {
-            var read = FactsText.Read(StateFile.Read(File));
+            var read = FactsFile.Read(File);
             if (read.ProjectFile is { } project && ProjectFile is not null) {
                 return !string.Equals(project, ProjectFile, RelativePath.Comparison) && System.IO.File.Exists(Path.Combine(RootFolder, project))
                     ? project

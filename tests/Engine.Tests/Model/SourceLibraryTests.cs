@@ -33,7 +33,7 @@ public sealed class SourceLibraryTests {
     public void The_compile_of_an_Umpire_project_writes_its_facts_next_to_its_DLL_with_paths_under_the_mapped_root() {
         var file = Path.Combine(EngineBin, "Umpire.Kernels.facts.json");
 
-        var facts = FactsText.Read(File.ReadAllText(file), "Umpire.Kernels");
+        var facts = FactsText.Read(File.ReadAllText(file));
 
         Assert.Multiple(() => {
             Assert.That(File.Exists(Path.Combine(EngineBin, "Umpire.Kernels.dll")), Is.True);

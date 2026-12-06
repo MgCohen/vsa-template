@@ -13,18 +13,17 @@ sealed class FactsReader {
     readonly string project;
     readonly string? target;
 
-    FactsReader(FactsDocument document, string project, string? target) {
+    FactsReader(FactsDocument document) {
         this.document = document;
-        this.project = project;
-        this.target = target;
+        project = document.Id.Project;
+        target = document.Id.Target;
         types = document.Types ?? [];
         foreach (var type in types) {
             byRef[type.Ref] = type;
         }
     }
 
-    public static ProjectFacts Read(FactsDocument document, string project, string? target) =>
-        new FactsReader(document, project, target).ProjectFacts();
+    public static ProjectFacts Read(FactsDocument document) => new FactsReader(document).ProjectFacts();
 
     ProjectFacts ProjectFacts() {
         var local = types.Where(t => t.Local).ToList();

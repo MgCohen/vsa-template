@@ -158,10 +158,10 @@ public sealed class StateFiles {
 
     List<SavedDefinition> ReadDefinitions() {
         var found = new List<SavedDefinition>();
+        var definitions = DefinitionFiles.In(JsonFiles.Default, Layout);
         foreach (var file in Files(Layout.Definitions, StateLayout.DefinitionExtension)) {
             try {
-                var text = StateFile.Read(file);
-                if (!DefinitionFiles.IsCurrent(text)) {
+                if (definitions.TextOf(file) is not { } text || !DefinitionFiles.IsCurrent(text)) {
                     continue;
                 }
                 var entry = DefinitionFiles.Read(JsonFiles.Default, text);

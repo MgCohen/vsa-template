@@ -250,38 +250,6 @@
       ]
     },
     {
-      "ref": "Umpire.Config.FactsFileParts, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Components/Config/FactsFileParts.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Config.FactsFileParts, Umpire"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.FactsFileParts, Umpire",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Config.FactsPaths, Umpire",
       "local": true,
       "paths": [
