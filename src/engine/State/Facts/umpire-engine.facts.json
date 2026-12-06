@@ -110,13 +110,6 @@
       "relations": []
     },
     {
-      "ref": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
       "local": false,
       "paths": [],
@@ -198,13 +191,6 @@
     },
     {
       "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.List`1, System.Collections",
       "local": false,
       "paths": [],
       "tags": [],
@@ -379,20 +365,6 @@
     },
     {
       "ref": "System.String, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringComparer, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringComparison, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -805,13 +777,6 @@
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "IsOfBuild(Operations.Domain.Shared.Finding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
           "member": "Line(Operations.Domain.Shared.Finding)"
         },
         {
@@ -841,13 +806,6 @@
           "args": [],
           "access": "Public",
           "member": "Write(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsOfBuild(Operations.Domain.Shared.Finding)"
         },
         {
           "kind": "Expose",
@@ -889,21 +847,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "BuildFailed"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
           "member": "Line(Operations.Domain.Shared.Finding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Umpire"
         },
         {
           "kind": "Expose",
@@ -933,17 +877,7 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
           "args": []
         },
         {
@@ -969,16 +903,6 @@
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, System.Runtime",
           "args": []
         },
         {

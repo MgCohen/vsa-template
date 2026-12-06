@@ -21596,6 +21596,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": []
         },
@@ -23093,6 +23098,13 @@
           "kind": "Expose",
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
+          "access": "Internal",
+          "member": "IsOfBuild(Operations.Domain.Shared.Finding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
           "access": "Public",
           "member": ".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
         },
@@ -23102,6 +23114,20 @@
           "args": [],
           "access": "Public",
           "member": "Findings"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Reported"
         },
         {
           "kind": "Expose",
@@ -23119,6 +23145,20 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsOfBuild(Operations.Domain.Shared.Finding)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
@@ -23132,8 +23172,71 @@
           "member": "Findings"
         },
         {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Reported"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "BuildFailed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Umpire"
+        },
+        {
           "kind": "Use",
           "target": "Operations.Contracts.Requests.JobReport, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.LoweredReason, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
           "args": []
         }
       ]
@@ -23331,6 +23434,27 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Lower(Operations.Domain.Shared.FindingSeverity,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Kind"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Rank(Operations.Domain.Shared.FindingSeverity)"
+        },
+        {
+          "kind": "Expose",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": [],
           "access": "Public",
@@ -23341,7 +23465,56 @@
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": [],
           "access": "Public",
+          "member": "Lower(Operations.Domain.Shared.FindingSeverity,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": [],
+          "access": "Public",
           "member": "Severity"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Lowered, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Lowered"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "SameData(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "SameData(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Data"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Hash(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Rank(Operations.Domain.Shared.FindingSeverity)"
         },
         {
           "kind": "Expose",
@@ -23356,6 +23529,13 @@
           "args": [],
           "access": "Public",
           "member": "Column"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "GetHashCode()"
         },
         {
           "kind": "Expose",
@@ -23403,8 +23583,29 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
+          "access": "Internal",
+          "member": "Hash(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "SameData(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
           "access": "Public",
           "member": ".ctor(System.String,Operations.Domain.Shared.FindingSeverity,System.String,System.String,System.Nullable`1<System.Int32>,System.Nullable`1<System.Int32>,System.Nullable`1<System.Int32>,Umpire.Architecture.TypeRef)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Block"
         },
         {
           "kind": "Expose",
@@ -23418,6 +23619,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Data"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "File"
         },
         {
@@ -23425,7 +23633,35 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Instance"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Lower(Operations.Domain.Shared.FindingSeverity,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Message"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Part"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Rule"
         },
         {
           "kind": "Expose",
@@ -23442,8 +23678,30 @@
           "member": "Subject"
         },
         {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Target"
+        },
+        {
           "kind": "Use",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
           "args": []
         }
       ]
@@ -23519,6 +23777,61 @@
           "kind": "Use",
           "target": "Operations.Domain.Shared.FindingCode, Umpire.Engine",
           "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Operations/Domain/Shared/FindingKind.cs"
+      ],
+      "tags": [
+        "kind:enum",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Data"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Rule"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Run"
         }
       ]
     },
@@ -23628,6 +23941,99 @@
           "args": [],
           "access": "Public",
           "member": "Findings"
+        }
+      ]
+    },
+    {
+      "ref": "Operations.Domain.Shared.Lowered, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Operations/Domain/Shared/Lowered.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Operations.Domain.Shared.Lowered, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Operations.Domain.Shared.FindingSeverity,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "From"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Operations.Domain.Shared.FindingSeverity,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Reason"
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.Lowered, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Operations.Domain.Shared.LoweredReason, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Operations/Domain/Shared/LoweredReason.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Mode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "OldFacts"
         }
       ]
     },
@@ -27759,6 +28165,16 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": []
         },
@@ -29083,6 +29499,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Apply(Operations.Domain.Shared.Finding)"
+        },
+        {
+          "kind": "Expose",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": [],
           "access": "Internal",
@@ -29255,6 +29678,11 @@
           "args": [],
           "access": "Public",
           "member": "FolderAliases"
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.LoweredReason, Umpire.Engine",
+          "args": []
         },
         {
           "kind": "Use",
@@ -41922,6 +42350,13 @@
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
           "access": "Public",
+          "member": "Add(Operations.Domain.Shared.Finding,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
           "member": "Findings"
         },
         {
@@ -41936,7 +42371,7 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Add(System.String,System.String,System.String,System.Int32,System.Int32,System.Boolean,Umpire.Architecture.TypeRef)"
+          "member": "Add(Operations.Domain.Shared.Finding,System.Boolean)"
         },
         {
           "kind": "Expose",
@@ -41996,24 +42431,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.String,System.String,System.String,System.Int32,System.Int32,System.Boolean,Umpire.Architecture.TypeRef)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
           "member": "metadata"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.String,System.String,System.String,System.Int32,System.Int32,System.Boolean,Umpire.Architecture.TypeRef)"
         },
         {
           "kind": "Expose",
@@ -42055,7 +42476,7 @@
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Add(System.String,System.String,System.String,System.Int32,System.Int32,System.Boolean,Umpire.Architecture.TypeRef)"
+          "member": "Add(Operations.Domain.Shared.Finding,System.Boolean)"
         },
         {
           "kind": "Expose",
@@ -42094,13 +42515,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.String,System.String,System.String,System.Int32,System.Int32,System.Boolean,Umpire.Architecture.TypeRef)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.CheckModel.CheckConfig, Umpire.Engine",
           "args": [],
           "access": "Internal",
@@ -42136,7 +42550,17 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.LoweredReason, Umpire.Engine",
           "args": []
         },
         {

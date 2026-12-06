@@ -42,8 +42,8 @@ sealed class ExportModelHandler(RunOptions options)
                 $"The folder alias {key} in {FolderAliasConfig.Key} is not a list of folders, so the checks do not use it. "
                 + $"Write it as \"{key}\" = [\"\", \"App\"], with quotes on the key.")));
         foreach (var finding in found) {
-            if (checkConfig.SeverityOf(finding.Code, FindingSeverity.Warning) is { } severity) {
-                yield return finding with { Severity = severity };
+            if (checkConfig.Apply(finding with { Kind = FindingKind.Data }) is { } applied) {
+                yield return applied;
             }
         }
     }

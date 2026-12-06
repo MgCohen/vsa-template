@@ -1,5 +1,6 @@
 namespace Umpire.CheckModel;
 
+using Operations.Domain.Shared;
 using Umpire.Architecture;
 
 public sealed class AreCheck : ArchCheck {
@@ -37,15 +38,10 @@ public sealed class AreCheck : ArchCheck {
             }
             var file = instance.Files[0];
             var position = input.Files.Find(file, type.Ref.Name.Split('`')[0], 0, true) ?? SourcePosition.None;
-            report.Add(
-                wrongTrait.Id,
-                $"{type.Ref.Name} is in {instance.Where}, but {fit.Miss(trait)}, so it breaks the rule "
-                + $"\"{Text(data, rule.Selection)} types are {trait}\". Change the type, or move it to another part.",
-                file,
-                position.Line,
-                position.Column,
-                input.Trust.IsSure(type.Ref),
-                type.Ref);
+            var text = $"{type.Ref.Name} is in {instance.Where}, but {fit.Miss(trait)}, so it breaks the rule "
+                + $"\"{Text(data, rule.Selection)} types are {trait}\". Change the type, or move it to another part.";
+            report.Add(new Finding(wrongTrait.Id, FindingSeverity.Error, text, file, position.Line, position.Column, Subject: type.Ref),
+                input.Trust.IsSure(type.Ref));
         }
     }
 

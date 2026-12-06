@@ -1,7 +1,6 @@
 namespace Umpire.CheckModel;
 
 using Operations.Domain.Shared;
-using Umpire.Architecture;
 
 public sealed class Report {
     readonly List<Finding> findings = [];
@@ -28,16 +27,17 @@ public sealed class Report {
 
     public void Add(Finding finding) => findings.Add(finding);
 
-    public void Add(string code, string text, string? file, int line, int column, bool isSure, TypeRef? subject) {
-        if (config.SeverityOf(code, FindingSeverity.Error) is not { } severity) {
+    // A finding of a rule check. Its severity is the default of the code: the report applies umpire.<code>.severity,
+    // the mode, and the doubt of old facts (isSure false, or an old block).
+    public void Add(Finding finding, bool isSure) {
+        if (config.Apply(finding with { Kind = FindingKind.Rule }) is not { } applied) {
             return;
         }
-        var isCertain = isSure && isBlockCurrent;
-        if (!isCertain) {
+        if (!isSure || !isBlockCurrent) {
             Doubt();
+            applied = applied.Lower(FindingSeverity.Warning, LoweredReason.OldFacts);
         }
-        var shown = severity == FindingSeverity.Error && !isCertain ? FindingSeverity.Warning : severity;
-        Add(new Finding(code, shown, text, file, file is null ? null : line, file is null ? null : column, Subject: subject));
+        Add(applied);
     }
 
     public void Doubt() => IsComplete = false;
