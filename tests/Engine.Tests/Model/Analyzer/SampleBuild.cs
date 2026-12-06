@@ -6,6 +6,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
+using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
 using UmpireEngine;
@@ -60,7 +61,7 @@ sealed class SampleBuild : IDisposable {
     public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
     public Report Check(CheckMode? mode = null) =>
-        StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, new BlockFolderSource());
+        StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, new BlockFolderSource(), ModelChecks.All);
 
     public string Write(string path, string text) {
         var file = Path.Combine(Block, path);

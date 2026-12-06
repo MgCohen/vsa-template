@@ -6,7 +6,8 @@ using BlockFolders = Umpire.Architecture.BlockFolders;
 public static class StateCheck {
     // The check of one block from State/. In the build job (Projects given), a block with no facts file in State/ is not checked:
     // the analyzer of its projects writes no facts file (no .umpireconfig). With no compile (--model true), it is a failure.
-    public static Report Run(StateFiles state, StateInput input, IFactSource<BlockFolderQuery, BlockFolders> folders) {
+    public static Report Run(
+        StateFiles state, StateInput input, IFactSource<BlockFolderQuery, BlockFolders> folders, IEnumerable<ArchCheck> checks) {
         var report = new Report();
         report.Describe("state", state.Folder);
         try {
@@ -23,13 +24,13 @@ public static class StateCheck {
             var targets = own.Select(s => s.ProjectFacts.Target).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(t => t, StringComparer.Ordinal).ToList();
             if (targets.Count < 2) {
-                Run(StateModel.Load(state, input), folders, report);
+                Run(StateModel.Load(state, input), folders, checks, report);
                 return report;
             }
             report.Describe("targets", string.Join(", ", targets));
             foreach (var target in targets) {
                 var one = new Report();
-                Run(StateModel.Load(state, input with { Target = target }), folders, one);
+                Run(StateModel.Load(state, input with { Target = target }), folders, checks, one);
                 report.Join(one);
             }
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException) {
@@ -37,6 +38,7 @@ public static class StateCheck {
         }
         return report;
     }
-    static void Run(Architecture app, IFactSource<BlockFolderQuery, BlockFolders> folders, Report report) =>
-        ModelCheck.Run(app, folders.Read(new BlockFolderQuery(app.Block, BlockPlaceCheck.Patterns(app))), report);
+    static void Run(
+        Architecture app, IFactSource<BlockFolderQuery, BlockFolders> folders, IEnumerable<ArchCheck> checks, Report report) =>
+        ModelCheck.Run(checks, app, folders.Read(new BlockFolderQuery(app.Block, BlockPlaceCheck.Patterns(app))), report);
 }

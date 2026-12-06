@@ -2,9 +2,28 @@ namespace Model;
 
 using Microsoft.Extensions.DependencyInjection;
 using Model.Infrastructure;
+using Umpire.CheckModel;
 using Umpire.Kernels;
+using Umpire.Utility;
 
 public sealed class ModelModule : Module {
-    protected override void Configure(IServiceCollection services) =>
+    static readonly Type[] runOrder = [
+        typeof(LocationCheck), typeof(ContentCheck), typeof(AreCheck), typeof(ReferenceCheck),
+    ];
+
+    public static IReadOnlyList<Type> Checks { get; } = [
+        .. LoadedTypes.Of(typeof(ArchCheck).Assembly).Where(IsCheck)
+            .OrderBy(RankOf).ThenBy(type => type.FullName, StringComparer.Ordinal),
+    ];
+
+    protected override void Configure(IServiceCollection services) {
         services.AddSingleton<ModelRuns>();
+        foreach (var check in Checks) {
+            services.AddSingleton(typeof(ArchCheck), check);
+        }
+    }
+
+    static bool IsCheck(Type type) => type.IsSubclassOf(typeof(ArchCheck)) && !type.IsAbstract;
+
+    static int RankOf(Type type) => Array.IndexOf(runOrder, type) is var rank and >= 0 ? rank : runOrder.Length;
 }

@@ -28,14 +28,14 @@ public sealed class ModelRun {
 
     public bool IsLoaded => loaded is not null;
 
-    public static ModelRun Start(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
+    public static ModelRun Start(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, IEnumerable<ArchCheck> checks) {
         try {
             var target = FactsTarget.Of(project);
             if (target is null && Skipped(project) is { } skipped) {
                 return new ModelRun(project, null, [skipped]);
             }
             var notices = new List<Finding>();
-            var loaded = target is null ? null : Load(project, source, target, notices);
+            var loaded = target is null ? null : Load(project, source, target, notices, checks);
             return loaded is null && SavesOnly(project.Model, target)
                 ? new ModelRun(project, null, notices, source, target)
                 : new ModelRun(project, loaded, notices, source, target);
@@ -158,7 +158,9 @@ public sealed class ModelRun {
     // outside the block folder is not checked (no project file, for example Unity: checked): State/ does not tell which other project is in an inner block. The
     // compile reads no DLL, so it does not check a use of an external type with no source path (IgnoresUnknown). A block with
     // no definition file yet (the first build) is not checked: the compile only saves the facts.
-    static Loaded? Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source, FactsTarget target, List<Finding> notices) {
+    static Loaded? Load(
+        CompileProject project, IFactSource<ModelQuery, IModelFacts> source, FactsTarget target, List<Finding> notices,
+        IEnumerable<ArchCheck> checks) {
         var block = target.BlockFolder;
         if (!project.Model.ChecksTypes) {
             return null;
@@ -190,7 +192,7 @@ public sealed class ModelRun {
                 + $"({string.Join(", ", app.NoFacts.Select(t => t.FullName))}). The build job checks them."));
             return null;
         }
-        return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block, FactsScope.IgnoredFolders(block)) : []);
+        return new Loaded(block, facts, app, project.Model.Saves ? NotCompiled(facts, block, FactsScope.IgnoredFolders(block)) : [], checks);
     }
     static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IReadOnlyList<string> ignored) {
         try {
@@ -221,10 +223,11 @@ public sealed class ModelRun {
             ? Severity.Warning
             : finding.Severity;
 
-    sealed class Loaded(string block, IModelFacts facts, Architecture app, IReadOnlyList<string>? notCompiled) {
+    sealed class Loaded(
+        string block, IModelFacts facts, Architecture app, IReadOnlyList<string>? notCompiled, IEnumerable<ArchCheck> checks) {
         readonly Lazy<ILookup<TypeName?, Finding>> findings = new(() => {
             var report = new Report();
-            ArchCheck.Run(ModelCheck.Checks, app, report, compile: true);
+            ArchCheck.Run(checks, app, report, compile: true);
             return report.Findings.ToLookup(f => f.Type);
         });
 

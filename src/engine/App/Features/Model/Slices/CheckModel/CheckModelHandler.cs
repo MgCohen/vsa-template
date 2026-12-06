@@ -13,7 +13,8 @@ using ModelFinding = Umpire.CheckModel.Finding;
 
 // The check reads only State/: the definition files and the facts. It makes the block settings from .umpireconfig at
 // each run. First it deletes each facts file whose project file does not exist (the clean step).
-sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folders, RunOptions options)
+sealed class CheckModelHandler(
+    IFactSource<BlockFolderQuery, BlockFolders> folders, IEnumerable<ArchCheck> checks, RunOptions options)
     : CommandHandler<CheckModelCommand, CheckModelResult> {
     public override Task<Result<CheckModelResult>> HandleAsync(IEnvelope<CheckModelCommand> envelope) =>
         Task.FromResult<Result<CheckModelResult>>(Check(envelope.Message));
@@ -38,7 +39,7 @@ sealed class CheckModelHandler(IFactSource<BlockFolderQuery, BlockFolders> folde
                     IgnoredFolders = options.IgnoredFolders.Count > 0 ? options.IgnoredFolders : null,
                     Definition = command.Definition,
                     Bin = command.Bin,
-                }, folders);
+                }, folders, checks);
             }
         } catch (Exception e) when (e is not OperationCanceledException) {
             report = new Report();

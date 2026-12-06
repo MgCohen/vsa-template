@@ -34,7 +34,7 @@ sealed class StateBlock : IDisposable {
         StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = definition });
 
     public Report Check(string definition, StateInput? input = null) =>
-        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = definition }, new BlockFolderSource());
+        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = definition }, new BlockFolderSource(), ModelChecks.All);
 
     public void Dispose() => TempFolder.Delete(root);
 }

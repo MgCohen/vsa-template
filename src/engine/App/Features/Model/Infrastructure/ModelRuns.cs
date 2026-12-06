@@ -5,8 +5,8 @@ using Facts.Domain.Shared.Compile;
 using Facts.Infrastructure;
 using Umpire.CheckModel;
 
-public sealed class ModelRuns(IFactSource<ModelQuery, IModelFacts> facts) {
+public sealed class ModelRuns(IFactSource<ModelQuery, IModelFacts> facts, IEnumerable<ArchCheck> checks) {
     readonly ConditionalWeakTable<CompileProject, ModelRun> runs = new();
 
-    public ModelRun Of(CompileProject project) => runs.GetValue(project, given => ModelRun.Start(given, facts));
+    public ModelRun Of(CompileProject project) => runs.GetValue(project, given => ModelRun.Start(given, facts, checks));
 }
