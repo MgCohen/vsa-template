@@ -316,18 +316,21 @@ The clean step (`StampFiles.Clean`) deletes each stamp whose folder does not exi
 The Architecture is memory only. `StateModel.Load` makes it for one block at the start of each check.
 
 ```csharp
+public sealed record Architecture(Inputs Inputs, IReadOnlyList<ArchType> Types, Map Map);
 public sealed record Inputs(Sources Sources, CheckConfig Config, DefinitionData Definition, IReadOnlyList<LoadedFacts> Facts);
-public sealed record MergedType(TypeName Name, TypeName? Base, IReadOnlyList<TypeName> Bases, MergedData Data, string Source);
-public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string> Paths);
+public sealed record ArchType(TypeRef Ref, IReadOnlyTagSet<TypeTag> Tags, IReadOnlyList<Relation> Relations);
+public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyList<string> Files);
 ```
 
 | Member | Contains |
 |---|---|
 | `Inputs` | The source files, the check config, the definition data, the facts files as read |
-| `MergedTypes` | One `MergedType` for each full name and assembly, from all facts files and the types of the definition data |
-| `Definition` | The resolved definition: counts added. A rule of a base concept applies to the parts of its derived concepts (see F17) |
-| `Map.Bindings` | One `TypeBinding` for each type in the block |
-| `Map.Instances`, `Map.GroupInstances` | Computed from the bindings |
+| `Types` | One `ArchType` for each type of the block that binds to a part |
+| `Map.Of(type)` | The `Instance` of a type: its part, folder and files |
+| `Map.FollowsUser(type)` | True for a helper that gets the part of its user |
+| `Map.NeighborsOf(type)` | The types that share the folder of the type |
+| `Map.Conflicts` | Each `SharedFolder`: a type that fits two parts in one folder |
+| `Lineage` | The base chain of each type, from all facts files |
 
 ## Where to add a fact
 

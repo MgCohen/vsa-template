@@ -842,14 +842,14 @@ static CompileHost Start() {
 | `CheckCompilationCommand` | `App/Features/Model/Slices/CheckCompilation/` | The type checks of the check model, type scope only |
 | `SaveFactsCommand` | `App/Features/Model/Slices/SaveFacts/` | The facts file of the project, at the end stage only |
 | Compile facts | `App/Plugins/Facts/Domain/Shared/Compile/` | Plain records: `CompileProject`, `CodeFile`, `CodeType` |
-| Facts file facts | `App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file (`ProjectFacts`, `TypeFacts`, `TypeContent`, `MemberFact` and the others), `TypeName`, `BlockPath`, `Surface` and the JSON writer. The fact readers of the entry make them. They keep the namespace `Umpire.CheckModel` |
+| Facts file facts | `App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file (`ProjectFacts`, `TypeFacts`, `TypeContent`, `MemberFact` and the others), `TypeName`, `BlockPath` and `FactsWriter`. The fact readers of the entry make them. They keep the namespace `Umpire.CheckModel` |
 | `PackSource`, `ModelSource` | `src/engine/Entries/Analyzer/` | The fact sources of the compilation (`PackQuery`, `ModelQuery` and `IModelFacts` are in `App/Plugins/Facts/Infrastructure/`) |
 
 The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckCompilation operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
 
 The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the VSA composition (`LocalRequests`), the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin. `BlockStampTests` checks the bin of `Engine.Tests`, which has the analyzer DLL.
 
-The rules with app scope (counts of a block, block places, the setup findings) run only in the build job and in the check job. In the compile job, the check model checks each type of its project: the place, the content and the uses of the type. A `nameof`, a constant and an enum value of a type are a use of that type. `CompileHost` has a fixed module list and no module settings, and `CompileHost.Modules()` names each module of the engine assembly (`RunEngineTests`).
+The data findings (`DataCheck`) and the setup findings run only in the build job and in the check job. In the compile job, the check model checks the traits of each type of its project (`AreCheck`). `CompileHost` has a fixed module list and no module settings, and `CompileHost.Modules()` names each module of the engine assembly (`RunEngineTests`).
 
 ## One version
 
@@ -884,7 +884,7 @@ The console report (`ConsoleReport`) sorts the findings: the findings with no fi
 
 ## Tests of the engine
 
-`tests/Architecture.Tests` uses the fixture apps in `tests/Fixtures/Architecture/` (`GoodApp`, `BadApp`, and the marker DLL `Kit`) with a small test definition. The test harness (`FixtureApps`, `CheckedApp`) reads the DLLs of the test bin with the DLL reader of the Facts plugin, writes a state folder and runs `ModelCheck`: it is the path of a reference folder. `BadApp` has one known problem for each rule ID. `VsaApp` is in the VSA layout and uses `VsaDefinition`: it has one case for each VSA check, and `VsaAppTests` lists each finding that it expects. `CountTests`, `MatchTests` and `BlockPlaceTests` check the counts, the matches, `Required` and the block places with the model rules (`CountCheck`, `MatchCheck`, `BlockPlaceCheck`): the helper `ModelRules` writes a facts file of plain type facts to a temporary state folder, with no DLL.
+`tests/Architecture.Tests` uses the fixture apps in `tests/Fixtures/Architecture/` (`GoodApp`, `BadApp`, and the marker DLL `Kit`) with a small test definition. The test harness (`FixtureApps`, `CheckedApp`) reads the DLLs of the test bin with the DLL reader of the Facts plugin, writes a state folder and runs `ModelCheck`: it is the path of a reference folder. `BadApp` has one known problem for each rule ID. `VsaApp` is in the VSA layout and uses `VsaDefinition`: it has one case for each VSA check, and `VsaAppTests` lists each finding that it expects. `CountTests` and `MatchTests` check that the compiler of the definition stops a count or a match that is not valid. `BlockPlaceTests` checks the binding of the types of an inner block.
 
 ## Tests of a definition
 
