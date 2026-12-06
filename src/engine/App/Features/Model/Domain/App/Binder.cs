@@ -10,6 +10,7 @@ sealed class Binder {
     readonly FolderPaths paths;
     readonly Lineage lineage;
     readonly Dictionary<string, HashSet<string>> takenBy = new(StringComparer.Ordinal);
+    readonly Dictionary<TypeRef, SharedFolder> conflicts = [];
 
     public Binder(IReadOnlyList<Part> parts, FolderPaths paths, IReadOnlyList<string> innerBlocks, Lineage lineage,
         IReadOnlyList<SourceType> types) {
@@ -27,6 +28,8 @@ sealed class Binder {
                 StringComparer.Ordinal);
         }
     }
+
+    public IReadOnlyList<SharedFolder> Conflicts => [.. conflicts.Values];
 
     public bool IsInBlock(string file) => paths.IsRead(file) && !paths.IsIgnored(file) && paths.Of(file).Count > 0;
 
@@ -80,8 +83,13 @@ sealed class Binder {
         return new Bound(part, match.ValuesOf(part));
     }
 
-    Part? Shared(IReadOnlyList<Part> inFolder, SourceType type) =>
-        inFolder.FirstOrDefault(p => p.Types.Any(t => lineage.Is(type.Type, t.FullName)) || IsTaken(p, type));
+    Part? Shared(IReadOnlyList<Part> inFolder, SourceType type) {
+        var shared = inFolder.Where(p => p.Types.Any(t => lineage.Is(type.Type, t.FullName)) || IsTaken(p, type)).ToList();
+        if (shared.Count > 1) {
+            conflicts.TryAdd(type.Ref, new SharedFolder(type.Ref, type.File, shared));
+        }
+        return shared.FirstOrDefault();
+    }
 
     bool IsTaken(Part part, SourceType type) =>
         part.TakenBy is { } taker

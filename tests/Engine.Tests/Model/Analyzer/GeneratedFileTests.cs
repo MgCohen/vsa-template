@@ -19,7 +19,8 @@ public sealed class GeneratedFileTests {
         var facts = new CompileFacts(compilation, build.Block, build.Block);
         build.SaveFacts(facts.Full());
 
-        var type = StateModel.Load(StateFiles.Of(build.Block)!, new StateInput(build.Block)).Model.Map.Instances.Single();
+        var model = StateModel.Load(StateFiles.Of(build.Block)!, new StateInput(build.Block)).Model;
+        var type = model.Types.Select(t => model.Map.Of(t.Ref)).OfType<Instance>().Single();
 
         Assert.That(type.Files, Has.Count.EqualTo(1));
         Assert.That(BlockPath.Of(build.Block, type.Files[0]), Is.EqualTo("Data/Store.cs"));

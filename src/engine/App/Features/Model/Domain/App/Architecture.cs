@@ -22,7 +22,7 @@ public sealed record Architecture(Inputs Inputs, IReadOnlyList<ArchType> Types, 
         var inner = config.InnerBlocks.Select(folder => BlockPath.In(block, folder)).ToList();
         var binder = new Binder(parts, paths, inner, lineage, source.Local);
         var types = source.Local.Where(binder.IsBound).ToList();
-        var map = Map.Of(parts, types, binder);
+        var map = Map.Of(types, binder);
         return new Architecture(inputs, [.. types.Select(t => t.Type)], map) {
             Lineage = lineage,
             Block = block,

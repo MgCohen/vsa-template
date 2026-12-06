@@ -8,4 +8,5 @@ public static class DataCodes {
     public const string NotComplete = "UMP030805";
     public const string SameAssembly = "UMP030806";
     public const string NotInScope = "UMP030807";
+    public const string SharedFolder = "UMP030808";
 }
