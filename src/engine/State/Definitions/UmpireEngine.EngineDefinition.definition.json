@@ -1151,6 +1151,12 @@
     },
     {
       "selection":{
+        "entries":[{"concept":39}]
+      },
+      "verb":{"type":"use","selection":{"entries":[{"concept":38}],"filters":[{"type":"under","concept":3}]}}
+    },
+    {
+      "selection":{
         "entries":[{"concept":48,"modifiers":["self"]}]
       },
       "verb":{"type":"use","selection":{"entries":[{"concept":64}]}}

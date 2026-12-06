@@ -1,3 +1,4 @@
+using Facts.Infrastructure.Json;
 using Tests.Shared;
 using Umpire.CheckModel;
 
@@ -41,14 +42,14 @@ public sealed class BlockStampTests {
             var block = Directory.CreateDirectory(Path.Combine(root, "src", "engine")).FullName;
             var scope = Scope(root, block);
 
-            StampFiles.Write(scope.File, new StampRecord(scope.Path, "one"));
-            StampFiles.Write(scope.File, new StampRecord(scope.Path, "two"));
+            StampFiles.Write(In(scope), new StampRecord(scope.Path, "one"));
+            StampFiles.Write(In(scope), new StampRecord(scope.Path, "two"));
 
             var files = Directory.GetFiles(Stamps(root, ""));
             Assert.That(files.Select(Path.GetFileName), Is.EqualTo(new[] { "src.engine.stamp" }));
             Assert.That(
-                File.ReadAllText(files[0]), Is.EqualTo("{\n  \"path\":\"src/engine\",\n  \"value\":\"two\"\n}\n"));
-            Assert.That(StampFiles.Read(files[0]), Is.EqualTo(new StampRecord("src/engine", "two")));
+                File.ReadAllText(files[0]), Is.EqualTo("{\n  \"value\": \"two\",\n  \"id\": \"src/engine\"\n}\n"));
+            Assert.That(StampFiles.Read(In(scope), "src/engine")?.Value, Is.EqualTo("two"));
         } finally {
             TempFolder.Delete(root);
         }
@@ -73,11 +74,11 @@ public sealed class BlockStampTests {
         try {
             var kept = Scope(root, Directory.CreateDirectory(Path.Combine(root, "Kept")).FullName);
             var gone = Scope(root, Directory.CreateDirectory(Path.Combine(root, "Gone")).FullName);
-            StampFiles.Write(kept.File, new StampRecord(kept.Path, "value"));
-            StampFiles.Write(gone.File, new StampRecord(gone.Path, "value"));
+            StampFiles.Write(In(kept), new StampRecord(kept.Path, "value"));
+            StampFiles.Write(In(gone), new StampRecord(gone.Path, "value"));
             Directory.Delete(Path.Combine(root, "Gone"));
 
-            var removed = StampFiles.Clean(kept.Folder, root);
+            var removed = StampFiles.Clean(In(kept), root);
 
             Assert.That(removed, Is.EqualTo(new[] { gone.File }));
             Assert.That(File.Exists(kept.File), Is.True);
@@ -91,10 +92,10 @@ public sealed class BlockStampTests {
         var root = TempFolder.Create();
         try {
             var scope = Scope(root, root);
-            var file = StampFiles.Write(scope.File, new StampRecord(scope.Path, "value"));
+            var file = StampFiles.Write(In(scope), new StampRecord(scope.Path, "value"));
             using var locked = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
 
-            Assert.That(StampFiles.Read(file), Is.Null);
+            Assert.That(StampFiles.Read(In(scope), scope.Path), Is.Null);
         } finally {
             TempFolder.Delete(root);
         }
@@ -130,9 +131,9 @@ public sealed class BlockStampTests {
             File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
             File.WriteAllText(Path.Combine(used, ".umpireconfig"), "");
             var scope = Scope(root, used);
-            StampFiles.Write(scope.File, new StampRecord(scope.Path, "value"));
+            StampFiles.Write(In(scope), new StampRecord(scope.Path, "value"));
 
-            var removed = StampFiles.Clean(scope.Folder, scope.Root);
+            var removed = StampFiles.Clean(In(scope), scope.Root);
 
             Assert.That(scope.Path, Is.EqualTo("../packs/Vsa"));
             Assert.That(Path.GetFileName(scope.File), Is.Not.EqualTo("root.stamp"));
@@ -141,6 +142,9 @@ public sealed class BlockStampTests {
             TempFolder.Delete(top);
         }
     }
+
+    static JsonFileRepository<StampRecord, string> In(StampScope scope) =>
+        StampFiles.In(new JsonFiles([]), scope.Folder);
 
     static StampScope Scope(string root, string block) =>
         StampScope.Of(block, Path.Combine(root, "State"), Stamps(root, ""), root, []);
