@@ -615,7 +615,7 @@ State/
 
 | Folder | Contains | Only writer |
 |---|---|---|
-| `Definitions/` | The definition data (version 5) with its `id`, `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
+| `Definitions/` | The definition data (version 9) and its `id` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
 | `Facts/` | The facts of a project (version 8) with its `id`, paths relative to the job root | The analyzer entry, at the end of a compile |
 | `Stamps/` | The stamp of each checked folder: `value` and `id` (the folder path) | The check, after a clean check |
 
@@ -629,7 +629,7 @@ State/
 | `umpire.paths.state` in the root config | The State folder. A relative value starts at the folder of that `.umpireconfig` | 2 |
 | The default | `State` in the folder of the root config | 3 |
 
-The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The `block` field of each facts file gives its block folder, relative to the folder of the root config.
+The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The check finds the block of a facts file: the nearest `.umpireconfig` from the project folder up, relative to the folder of the root config (see `data-model.md`).
 
 `umpire.paths.facts`, `umpire.paths.definitions` and `umpire.paths.stamps` give the folder of each file kind, relative to the State folder. The defaults are `Facts`, `Definitions` and `Stamps`. The file names do not change. `StateLayout.For` takes these keys from the root config that owns the State folder.
 
@@ -640,26 +640,20 @@ umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the arch
 
 **Files.**
 
-- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 5, in `data`, and the full type name in `id` (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
+- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 9, in `data`, and the full type name in `id` (see "Definition file" in `check-model.md`). `data.kernel` is the index of the `TKernel` type of `Definition<TKernel>` in `types`. The data has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
 - **Facts file name.** The name is `<Assembly>.facts.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.facts.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one facts file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a facts file (see "Analyzer" in `check-model.md`).
 - **Stamp file.** The name comes from the folder path relative to the job root (see the Changes operation above). For a path with only letters, digits, `_`, `-`, spaces and `/`, each `/` becomes `.`, for example `src.engine.stamp`. The job root has `root.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, or the folder name `root`) also gets `-` and the first 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp` for `../packs/Vsa`. A character that a file name cannot have becomes `_`. The file holds one JSON object: `value` (the hex SHA-256 hash of the inputs) and `id` (the path relative to the job root, `/` separators, `.` for the root). The compare uses both fields. `StampFiles.Write` writes it with `JsonFileRepository`: a fixed property order, LF and no BOM. Only the save of a project facts file touches an unchanged file. The other writers keep its time.
 
-**Architecture of a facts file.**
+**Architecture of a block.**
 
-The analyzer writes the full type name of the selected architecture to the `architecture` field of the facts file. The check reads it. The analyzer selects the first match in this order:
+A facts file does not name an architecture. The analyzer (`FactsTarget.DefinitionNameOf`) and the check (`StateModel.DefinitionNameOf`) select the architecture of a block. The first match wins:
 
 | Order | Source | Example |
 |---|---|---|
 | 1 | The block has a `Definition/` folder: the architecture whose type is in the facts of the definition project, else the architecture that names a type of that project | `EngineDefinition` |
-| 2 | The app class `App<T>`: its kernel chain (Roslyn symbols) matches the `kernel` field of a file in `State/Definitions/`. On the first build, with no file: the root architecture of the kernel in the referenced assemblies | `NotesApp : App<VsaKernel>` → `VsaDefinition` |
+| 2 | The app class `App<T>`: its kernel chain matches the `kernel` of a file in `State/Definitions/`. On the first build, with no file, the analyzer uses the root architecture of the kernel in the referenced assemblies | `NotesApp : App<VsaKernel>` → `VsaDefinition` |
 | 3 | `umpire.architecture` in `.umpireconfig` | `umpire.architecture = "..."` |
-
-The check (`StateModel.DefinitionNameOf`) finds the architecture of a block in this order:
-
-1. The `architecture` field of the block facts files that has a file in `State/Definitions/`. If the facts files name more than one, the most frequent wins.
-2. The architecture whose type is in the facts of the definition project of the block (the facts file with all its files in `Definition/`), else the architecture that names a type of that project.
-3. `umpire.architecture` in `.umpireconfig`.
-4. The architecture that LoadApp loaded in the same job (the first build, before the analyzer can read the file).
+| 4 | Check only: the architecture that LoadApp loaded in the same job (the first build, before the analyzer can read the file) | None |
 
 **Errors and clean step.**
 
