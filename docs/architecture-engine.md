@@ -849,7 +849,7 @@ The entry gets the codes of its descriptors from the engine. When the compiler l
 
 The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the VSA composition (`LocalRequests`), the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin. `BlockStampTests` checks the bin of `Engine.Tests`, which has the analyzer DLL.
 
-The data findings (`DataCheck`) and the setup findings run only in the build job and in the check job. In the compile job, the check model checks the traits of each type of its project (`AreCheck`). `CompileHost` has a fixed module list and no module settings, and `CompileHost.Modules()` names each module of the engine assembly (`RunEngineTests`).
+`DataCheck` and the setup findings run only in the build job and in the check job. In the compile job, the check model checks the traits of each type of its project (`AreCheck`). At the end of the compile, `CompileChecks.End` gives the data findings `UMP030802` and `UMP030803` of the project and its references. `CompileHost` has a fixed module list and no module settings, and `CompileHost.Modules()` names each module of the engine assembly (`RunEngineTests`).
 
 ## One version
 
