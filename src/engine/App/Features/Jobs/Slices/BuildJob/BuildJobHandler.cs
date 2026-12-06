@@ -4,6 +4,7 @@ using Blocks.Domain.Shared;
 using Blocks.Slices.FindBlocks;
 using Changes.Slices.FindBlockStamp;
 using Changes.Slices.WriteBlockStamp;
+using Jobs.Infrastructure;
 using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
 using Model.Slices.CheckBlock;
@@ -23,7 +24,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));
         options.Use(job.State, job.Bin);
         await Check(job, envelope.Cancellation);
-        return new BuildJobReport(job.Mode!.Value, [.. log.Findings]);
+        return FindingsFile.Saved(new BuildJobReport(job.Mode!.Value, [.. log.Findings]), job.Findings, job.Bin, job.Folder);
     }
 
     async Task Check(BuildJobRequest job, CancellationToken ct) {

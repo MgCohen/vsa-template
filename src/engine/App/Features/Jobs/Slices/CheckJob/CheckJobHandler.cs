@@ -5,6 +5,7 @@ using Blocks.Slices.FindBlocks;
 using Build.Slices.BuildApp;
 using Changes.Slices.FindBlockStamp;
 using Changes.Slices.WriteBlockStamp;
+using Jobs.Infrastructure;
 using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
 using Model.Slices.CheckBlock;
@@ -23,7 +24,8 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
                 given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks));
             options.Use(given.State, given.Bin);
             var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), envelope.Cancellation);
-            return new CheckJobReport(model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder), [.. log.Findings]);
+            var mode = model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder);
+            return FindingsFile.Saved(new CheckJobReport(mode, [.. log.Findings]), given.Findings, given.Bin, given.Folder);
         }
         var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
         options.FailFast = job.FailFast;
@@ -36,7 +38,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         } else {
             log.Skip<FindBlocksCommand, FindBlocksResult>();
         }
-        return new CheckJobReport(job.Mode!.Value, [.. log.Findings]);
+        return FindingsFile.Saved(new CheckJobReport(job.Mode!.Value, [.. log.Findings]), job.Findings, job.Bin, job.Folder);
     }
 
     async Task Check(CheckJobRequest job, CancellationToken ct) {
