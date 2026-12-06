@@ -46,24 +46,26 @@ public sealed class TrustTests {
     [Test]
     public void A_type_with_an_old_base_type_gives_a_warning() {
         using var build = new SampleBuild("Ui", "Data");
-        build.Save(Samples.Layers with { Parts = [Samples.Layers.Parts[0], Samples.Layers.Parts[1] with { Types = [Samples.Name("IStore")] }] });
+        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))] });
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store : Base;\n");
         var ui = build.Compile("Ui", "Ui/Base.cs");
         build.Analyze(ui);
-        Assert.That(build.Analyze(build.Compile("Data", [ui], "Data/Store.cs")).Single(d => d.Id == RuleCodes.WrongType).Severity, Is.EqualTo(DiagnosticSeverity.Error));
+        Assert.That(build.Analyze(build.Compile("Data", [ui], "Data/Store.cs")).Single(d => d.Id == RuleCodes.WrongTrait).Severity, Is.EqualTo(DiagnosticSeverity.Error));
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base { }\n");
 
         var diagnostics = build.Analyze(build.Compile("Data", [ui], "Data/Store.cs"));
 
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongType).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
+        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongTrait).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
     }
 
     [Test]
     public void A_helper_with_an_old_user_gives_a_warning() {
         using var build = new SampleBuild("First", "Second");
         var parent = Samples.Part(Samples.Data, "Data", Samples.Part(Samples.Ui, "Ui") with { Folder = null, Types = [Samples.Name("IUser")] });
-        build.Save(Samples.Layers with { Parts = [parent with { Types = [Samples.Name("INothing")] }], Uses = [] });
+        build.Save(Samples.Layers with {
+            Parts = [parent], Uses = [], Traits = [new TraitRule([Samples.Entry(Samples.Data)], [0], new Trait(TraitKind.Static, []))],
+        });
         build.Write("Data/Helper.cs", "namespace Sample;\npublic class Helper;\n");
         build.Write("Data/User.cs", "namespace Sample;\npublic interface IUser;\npublic class User : IUser;\n");
         build.Analyze(build.Compile("Second", "Data/User.cs"));
@@ -72,7 +74,7 @@ public sealed class TrustTests {
 
         var diagnostics = build.Analyze(build.Compile("First", "Data/Helper.cs"));
 
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongType).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
+        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongTrait).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
     }
 
     [Test]

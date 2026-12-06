@@ -19,14 +19,14 @@ public sealed class BadAppTests {
     [Test]
     [Ignore("The DLL facts of FixtureApps have no members, so no exposure names its member (F5). B2 moves the fixture to analyzer facts.")]
     public void The_bad_app_has_only_the_known_findings() {
-        Assert.That(AllFindings.Value, Has.Count.EqualTo(19), Lines(null));
+        Assert.That(AllFindings.Value, Has.Count.EqualTo(17), Lines(null));
     }
 
     [Test]
     public void A_finding_gives_the_full_path_of_its_file_and_its_line() {
-        var finding = AllFindings.Value.Single(f => f.Code == "UMP020202");
+        var finding = AllFindings.Value.Single(f => f.Code == "UMP020303");
 
-        Assert.That(finding.File, Is.EqualTo(Path.Combine(FixtureApps.Root, "BadApp", "Features", "Billing", "Utils", "Clock.cs")));
+        Assert.That(finding.File, Is.EqualTo(Path.Combine(FixtureApps.Root, "BadApp", "Features", "Billing", "Commands", "Invoices.cs")));
         Assert.That((finding.Severity, finding.Line), Is.EqualTo((FindingSeverity.Error, (int?)3)));
     }
 
@@ -105,13 +105,6 @@ public sealed class BadAppTests {
     }
 
     [Test]
-    public void A_type_that_is_not_the_type_of_its_part_fails_with_UMP020201() {
-        Assert.That(Lines("UMP020201"), Is.EqualTo(
-            $"{Billing}/Presenters/Formatting.cs(3): error UMP020201: Formatting is in Presenters ({BillingPart}/Presenters), "
-            + "but it is not IPresenter. Move it, or change its base type."));
-    }
-
-    [Test]
     [Ignore("The DLL facts of FixtureApps have no members, so no exposure names its member (F5). B2 moves the fixture to analyzer facts.")]
     public void A_public_member_that_exposes_a_use_only_part_gives_UMP020102() {
         Assert.That(ExposureFailures, Does.Contain(
@@ -143,13 +136,6 @@ public sealed class BadAppTests {
     [Ignore("The DLL facts of FixtureApps have no members, so no exposure names its member (F5). B2 moves the fixture to analyzer facts.")]
     public void The_bad_app_has_only_the_known_exposure_failures() {
         Assert.That(ExposureFailures.Split(Environment.NewLine), Has.Length.EqualTo(6), ExposureFailures);
-    }
-
-    [Test]
-    public void A_type_in_an_undeclared_folder_gives_UMP020202() {
-        Assert.That(Lines("UMP020202"), Is.EqualTo(
-            $"{Billing}/Utils/Clock.cs(3): error UMP020202: Clock is in a folder that the definition does not have. "
-            + "Move it to a part, or add the folder in Define."));
     }
 
     [Test]

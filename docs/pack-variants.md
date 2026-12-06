@@ -169,7 +169,7 @@ Write each real type with its full name, for example `HasTypes<Umpire.Kernels.Mo
 
 ## A plugin with its own folders
 
-A plugin module has the layer folders of the framework. Another folder gives `UMP020202`. The definition is in the architecture, not in the module, so the app architecture adds the folder:
+A plugin module has the layer folders of the framework. A type in another folder is unmapped: it has no part. The definition is in the architecture, not in the module, so the app architecture adds the folder:
 
 | Case | Form |
 |---|---|

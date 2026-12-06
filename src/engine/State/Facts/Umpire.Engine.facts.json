@@ -20269,11 +20269,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.CheckModel.LocationCheck, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.CheckModel.ReferenceCheck, Umpire.Engine",
           "args": []
         },
@@ -41257,170 +41252,6 @@
       ]
     },
     {
-      "ref": "Umpire.CheckModel.LocationCheck, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Rules/LocationCheck.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.ArchCheck, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsWrong(Umpire.CheckModel.AppType,Umpire.CheckModel.Placement)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "CountOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Codes"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "CountOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "NameOf(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Check(Umpire.CheckModel.AppType,Umpire.CheckModel.Architecture,Umpire.CheckModel.Report)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.AppType, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "IsWrong(Umpire.CheckModel.AppType,Umpire.CheckModel.Placement)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.AppType, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Check(Umpire.CheckModel.AppType,Umpire.CheckModel.Architecture,Umpire.CheckModel.Report)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ArchCheck+Code, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "splitType"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ArchCheck+Code, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "unmappedType"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ArchCheck+Code, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "wrongType"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ArchCheck+Code, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Codes"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Architecture, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Check(Umpire.CheckModel.AppType,Umpire.CheckModel.Architecture,Umpire.CheckModel.Report)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Placement, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "IsWrong(Umpire.CheckModel.AppType,Umpire.CheckModel.Placement)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Report, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Check(Umpire.CheckModel.AppType,Umpire.CheckModel.Architecture,Umpire.CheckModel.Report)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.Part, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.RuleCodes, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.Rules, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.Trust, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.TypeName, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.CheckModel.Map, Umpire.Engine",
       "local": true,
       "paths": [
@@ -47785,21 +47616,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "SplitType"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "TypePlace"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "UnmappedType"
         },
         {
           "kind": "Expose",
@@ -47821,13 +47638,6 @@
           "args": [],
           "access": "Public",
           "member": "WrongTrait"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "WrongType"
         }
       ]
     },

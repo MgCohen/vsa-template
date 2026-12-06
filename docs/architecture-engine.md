@@ -466,7 +466,7 @@ rules.Type<HttpClient>().OnlyIn<Infrastructure>();       // only Infrastructure 
 | Source file only in `obj/` or `bin/`, or in a folder whose name starts with `.` or ends with `~` (for example `Polyfills~/`) | Not checked |
 | Helper type in a `InParentFolder` folder | The part of the first type that uses it ("follows user") |
 | Helper type with no user in a `InParentFolder` folder | The part of its nearest base type in the same folder ("follows base"). For example, a rule class that the engine finds by reflection follows its base class |
-| Source file in no part folder | None: `UMP020202` |
+| Source file in no part folder | None. The type has no part |
 | Source file out of the block folder | Not checked |
 | Source file in no folder alias (if the definition has aliases) | Not checked. If an `External` part names its assembly, the `External` part, as for a source file out of the block folder |
 
@@ -537,9 +537,6 @@ The build job and the check job check with the check model: ExportModel, then Ch
 |---|---|---|---|
 | `UMP020101` | `ReferenceCheck` | Error | A type uses a part that the rules deny |
 | `UMP020102` | `ReferenceCheck` | Error | A type exposes a part with more access than its rule allows |
-| `UMP020201` | `LocationCheck` | Error | A type is not assignable to the `OfType` of its part |
-| `UMP020202` | `LocationCheck` | Error | A type is in a folder that the definition does not have |
-| `UMP020207` | `LocationCheck` | Error | A partial type has files in two instances. A generated file and a file outside the block do not count |
 | `UMP020204` | `ContentCheck` | Error | A type name does not obey the name rule of its part (see "Content of a part") |
 | `UMP020205` | ExportModel | Warning | A reference folder (`umpire.check.references`, `--references`) does not exist, so the checks do not read its DLLs |
 | `UMP020206` | ExportModel | Warning | A value in `umpire.check.folder_aliases` is not a list of folders, so the checks do not use it |
@@ -823,7 +820,7 @@ After it finds the block, the operation `FindBlocks` reads the `.csproj` files o
 | Each project has an Umpire package | `UMP030305` | The project file has a `PackageReference` to `Umpire` or to an `Umpire.*` package, with or without a version, so it gets the build files of the package `Umpire` |
 | A block with more than one project has a `.umpireconfig` file | `UMP030306` | The file is in the block folder |
 
-`PackDefinition` (Umpire.Kernels.Definition) is the shape of a pack: the folders `Definition/` (at least one `Definition` class), `Kernel/` and `Tests/`. A file in another folder is unmapped (`UMP020202`). `Definition/` uses `Kernel/`, and `Tests/` uses both. `Kernel/` uses no other part of the pack. In the check of a pack, `Kernel/` has the kernel body of that architecture, and it has at most one `Kernel` class.
+`PackDefinition` (Umpire.Kernels.Definition) is the shape of a pack: the folders `Definition/` (at least one `Definition` class), `Kernel/` and `Tests/`. A file in another folder is unmapped: it has no part. `Definition/` uses `Kernel/`, and `Tests/` uses both. `Kernel/` uses no other part of the pack. In the check of a pack, `Kernel/` has the kernel body of that architecture, and it has at most one `Kernel` class.
 
 `VsaDefinition` marks `Packs/` of the `App` root with `AddBlockGroup<Pack>("Packs")`, so each `App/Packs/<Name>/` of a VSA app is the place of a pack block. The app host and each module may use `Pack`. A pack variant in that folder inherits `VsaDefinition` and adds parts and rules: see `pack-variants.md`.
 
@@ -925,7 +922,7 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 | `MayUse(from, to)` | The `Decision`: `Permission` and the rule. If a place is not mapped, it throws |
 | `Place.Part` | The part name, for example `Handlers.Requests`, or `None` |
 | `Place.Path`, `Place.Values` | The path of the part instance and the group values, for example `Feature` = `Notebook` |
-| `Place.IsMapped` | `false` if the engine does not bind the type: `UMP020202`, a folder outside the block, a build output folder, or an inner block folder with no block place |
+| `Place.IsMapped` | `false` if the engine does not bind the type: a folder that the definition does not have, a folder outside the block, a build output folder, or an inner block folder with no block place |
 
 The base reads the base types and the member types of each type by reflection, and it binds with `ResolvedDefinition.Place` of the engine queries. A helper type follows its user (`FollowsUser`) only if the user is in `neighbors`. `FollowsUser` is also true for a type with no user that follows its base type in the same folder. `ArchitectureTestEngineTests` checks that the base and the engine bind each type of `VsaApp` to the same part, and that the base does not map a type that the engine does not map. Reflection does not see the types that a method body uses, so a helper that only a method body uses does not follow its user.
 

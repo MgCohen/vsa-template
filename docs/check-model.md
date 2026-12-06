@@ -83,11 +83,10 @@ Merge rule of the types:
 
 The load resolves the definition data. It adds the required counts (`DataCounts.Required`) and expands each rule of a base concept to the parts of its sub concepts. The chain of a concept comes first from the bridge (`StateFiles.Bridge`, see F21 in [t3-findings.md](t3-findings.md)), if the job gives one, because it is exact. Else it comes from the base relations of the merged types, then from the library facts that the engine ships. The merged types are found by full name and assembly first, then by full name only. A concept with no chain matches only itself and gives `UMP030802`.
 
-A type gets its part from its file. A partial type is one type with one binding. If the files of a partial type are in two instances, `LocationCheck` gives `UMP020207`. A type with no part of its own in a shared folder gets the part of the type that uses it. The findings are in the report of the check run, not in the architecture.
+A type gets its part from its file. A partial type is one type with one binding. A type with no part of its own in a shared folder gets the part of the type that uses it. The findings are in the report of the check run, not in the architecture.
 
 | Model rule | Findings |
 |---|---|
-| `LocationCheck` | `UMP020201`, `UMP020202`, `UMP020207` |
 | `ContentCheck` | `UMP020204` |
 | `AreCheck` | `UMP020303` |
 | `ReferenceCheck` | `UMP020101`, `UMP020102`, `UMP020301`, `UMP020302`, `UMP020304` |

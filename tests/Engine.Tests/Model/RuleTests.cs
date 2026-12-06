@@ -6,7 +6,7 @@ public sealed class RuleTests {
     [Test]
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>
         Assert.That(Model.ModelModule.Checks, Is.EqualTo(new[] {
-            typeof(DataCheck), typeof(LocationCheck), typeof(ContentCheck), typeof(AreCheck), typeof(ReferenceCheck),
+            typeof(DataCheck), typeof(ContentCheck), typeof(AreCheck), typeof(ReferenceCheck),
             typeof(BlockPlaceCheck),
         }));
 
@@ -69,26 +69,16 @@ public sealed class RuleTests {
     }
 
     [Test]
-    public void A_type_in_a_folder_with_no_part_is_a_finding() {
-        using var temp = new TempState();
-        var app = temp.Load(Samples.Layers, Samples.File("Tools/Clock.cs", Samples.Type("Clock")));
-
-        var report = Report.Of(app);
-        new LocationCheck().Check(app, report);
-
-        Assert.That(report.Findings.Single().Code, Is.EqualTo("UMP020202"));
-    }
-
-    [Test]
     public void A_severity_of_the_block_replaces_the_severity_of_the_rule() {
         using var temp = new TempState();
-        temp.Save(Samples.Layers, Samples.File("Tools/Clock.cs", Samples.Type("Clock")));
+        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
+            Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
-            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { ["UMP020202"] = "warning" } },
+            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
         });
 
         var report = Report.Of(app);
-        new LocationCheck().Check(app, report);
+        new AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Severity, Is.EqualTo(Severity.Warning));
     }

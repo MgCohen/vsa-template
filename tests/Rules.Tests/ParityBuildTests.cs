@@ -16,14 +16,13 @@ public sealed class ParityBuildTests : ShopBuildTests {
         Write("App/Features/Billing/Domain/Invoice.cs", "namespace Shop.Features.Billing.Domain;\n\npublic sealed class Invoice;\n");
         Write("App/Features/Orders/Domain/Order.cs", "namespace Shop.Features.Orders.Domain;\n\n"
             + "public sealed class Order {\n    public object Bill() => new Shop.Features.Billing.Domain.Invoice();\n}\n");
-        Write("App/Features/Orders/Utils/Clock.cs", "namespace Shop.Features.Orders.Utils;\n\npublic sealed class Clock;\n");
 
         var compile = BuildWithNoRestore("-p:UmpireEngine=false", "--no-incremental");
         var job = Workspace.Dotnet("exec", "--roll-forward", "LatestMajor", Engine, "jobs", "check", "--project", Workspace.Src,
             "--bin", Path.Combine(Workspace.Src, "artifacts", "bin", "Shop", "debug"));
 
         Assert.Multiple(() => {
-            Assert.That(Findings(compile), Has.Some.StartsWith("Order.cs UMP020101").And.Some.StartsWith("Clock.cs UMP020202"), compile.Output);
+            Assert.That(Findings(compile), Has.Some.StartsWith("Order.cs UMP020101"), compile.Output);
             Assert.That(Findings(job), Is.EqualTo(Findings(compile)), job.Output);
         });
     }

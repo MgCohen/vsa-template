@@ -12,12 +12,10 @@ public sealed class VsaAppTests {
 
     static readonly string[] Known = [
         "VsaApp/App/Host/LeakyHost.cs(7): error UMP020101",
-        Notebook + "Contracts/StrayContract.cs(3): error UMP020202",
         Notebook + "Slices/Archive/ArchiveAuditHook.cs(6): error UMP020301",
         Notebook + "Slices/Count/CountRequest.cs(6): error UMP020301",
         Notebook + "Slices/Count/CountResponse.cs(5): error UMP020301",
         Notebook + "Slices/Draft/DraftNote.cs(3): error UMP020301",
-        Notebook + "Slices/LooseRecord.cs(3): error UMP020202",
         Notebook + "Slices/Peek/PeekRequest.cs(8): error UMP020101",
         Notebook + "Slices/Ping/PingRequest.cs(6): error UMP020301",
         Notebook + "Slices/Pong/PongHandler.cs(7): error UMP020302",
@@ -37,7 +35,6 @@ public sealed class VsaAppTests {
         "VsaApp/App/Features/Helped/HelpedModule.cs(5): error UMP020301",
         "VsaApp/App/Plugins/Stray/StrayModule.cs(5): error UMP020301",
         "VsaApp/App/Plugins/Tools/Infrastructure/NoteReader.cs(6): error UMP020101",
-        "VsaApp/App/Plugins/Tools/Slices/Run/RunStep.cs(3): error UMP020202",
     ];
 
     static IReadOnlyList<string> Findings => [.. VsaMap.Value.Findings().Select(FixtureApps.Line)];
@@ -51,9 +48,6 @@ public sealed class VsaAppTests {
         Assert.That(Findings,
             Has.One.StartsWith("VsaApp/App/Host/LeakyHost.cs(7): error UMP020101: LeakyHost in Host (App/Host) uses Note in Domain"));
 
-    [TestCase(Notebook + "Contracts/StrayContract.cs", "UMP020202", "StrayContract is in a folder")]
-    [TestCase("VsaApp/App/Plugins/Tools/Slices/Run/RunStep.cs", "UMP020202", "RunStep is in a folder")]
-    [TestCase(Notebook + "Slices/LooseRecord.cs", "UMP020202", "LooseRecord is in a folder")]
     [TestCase(Notebook + "Slices/Peek/PeekRequest.cs", "UMP020101", "PeekRequest in Contracts.Requests")]
     [TestCase(Notebook + "Slices/Draft/DraftNote.cs", "UMP020301", "Slice App/Features/Notebook/Slices/Draft has 0 Handlers types")]
     [TestCase(Notebook + "Slices/Archive/ArchiveAuditHook.cs", "UMP020301", "has Handlers types of 2 kinds")]

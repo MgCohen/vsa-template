@@ -43,9 +43,11 @@ public sealed class ModelJobTests {
     public async Task A_changed_rule_is_found_with_no_compile() {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen);
-        SaveDefinition(temp.Block, Samples.Layers with { Parts = [Samples.Part(Samples.Data, "Data"), Samples.Part(Samples.Ui, "Screens")] });
+        SaveDefinition(temp.Block, Samples.Layers with {
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))],
+        });
 
-        Assert.That((await Run(temp.Block)).Lines, Has.Some.Contains("error UMP020202: Screen is in a folder"));
+        Assert.That((await Run(temp.Block)).Lines, Has.Some.Contains("error UMP020303: Screen is in Ui"));
     }
 
     [Test]
