@@ -106,7 +106,7 @@ A plugin module has the layers of a module and the folder layout of the framewor
 | The module class of a plugin inherits `Plugin` (`For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().Exactly(1)`) | Not checked |
 | The module class of a feature module does not inherit `Plugin` (`For<Feature>(Depth.Self).Denies<Composition>()`) | Not checked |
 | A feature module has a `HubStep` type (`For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`). Move the step to a plugin module | Not checked |
-| A module has exactly one module class (`For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`) | The host at startup |
+| A module has exactly one module class (`For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`) | The host at startup, for two module classes |
 | A plugin layer uses the same layer of another plugin module (the plugin group is open) | Permitted |
 
 ## The host part
@@ -294,7 +294,7 @@ The VSA definition has these count and match lines. No check examines them. S1 t
 | S3a | A request handler handles a request of its own slice | `part.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>()` in `Slice.Define` | Not checked |
 | S3b | Each request and each response of a feature has exactly one handler | `For<Contracts.Requests>().Has<Handlers.Requests>(Depth.Self).Exactly(1)` | Not checked |
 | S3c, S3d | The same two lines for the commands | `Handlers.Commands`, `Contracts.Commands` | Not checked |
-| M1 | Each module has exactly one module class | `For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`, in the record `Module` | The host at startup |
+| M1 | Each module has exactly one module class | `For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`, in the record `Module` | The host at startup, for two module classes |
 | M2 | A plugin module has exactly one `Plugin` class | `For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().Exactly(1)`, in the record `Plugin` | Not checked |
 | M3 | A feature module has no hub step: only the kernel and the plugin modules add hub steps | `For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`, in the record `Feature`. The finding is on the first hub step | Not checked |
 

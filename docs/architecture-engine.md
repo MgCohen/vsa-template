@@ -544,7 +544,7 @@ umpire.UMP020303.severity = "warning"   # error, warning, suggestion, or none (t
 Each finding is a `Finding(Code, Severity, Message, File, Line)` of the Operations plugin. `File` is the full path. The engine app writes one line for each finding:
 
 ```text
-C:/app/App/Features/Notes/Domain/Shared/NoteTitle.cs(3,15): error UMP020303: NoteTitle is in Domain.Shared (App/Features/Notes/Domain/Shared), but it is not immutable (Text can change), so it breaks the rule "Domain.Shared types are immutable". Change the type, or move it to another part.
+C:/app/App/Features/Notes/Domain/Shared/NoteTitle.cs(3,22): error UMP020303: NoteTitle is in Domain.Shared (App/Features/Notes/Domain/Shared), but it is not immutable (Text can change), so it breaks the rule "Domain.Shared types are immutable". Change the type, or move it to another part.
 ```
 
 ## The checks of an app
