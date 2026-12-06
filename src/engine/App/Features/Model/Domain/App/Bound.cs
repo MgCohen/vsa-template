@@ -1,4 +1,4 @@
-namespace Umpire.CheckModel.Arch;
+namespace Umpire.CheckModel;
 
 sealed record Bound(Part Part, IReadOnlyDictionary<string, string> Values, bool FollowsUser = false) {
     public static readonly IReadOnlyDictionary<string, string> NoValues = new Dictionary<string, string>();

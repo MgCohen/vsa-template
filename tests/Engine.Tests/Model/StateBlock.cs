@@ -1,7 +1,5 @@
 namespace StateHelpers;
 
-using Facts.Infrastructure;
-using Facts.Infrastructure.Json;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
@@ -31,7 +29,7 @@ sealed class StateBlock : IDisposable {
 
     public bool Save(ProjectFacts facts) => StateText.Save(FactsFileOf(facts.Project), facts, Block);
 
-    public Architecture Load(string definition, StateInput? input = null) =>
+    public CheckInput Load(string definition, StateInput? input = null) =>
         StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = definition });
 
     public Report Check(string definition, StateInput? input = null) =>

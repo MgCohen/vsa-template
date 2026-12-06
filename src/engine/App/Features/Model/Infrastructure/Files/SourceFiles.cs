@@ -17,7 +17,7 @@ public static class SourceFiles {
         ? Folders(folder, sub => Directory.GetFiles(sub, ProjectFile).Length == 0).SelectMany(sub => Patterns.SelectMany(p => Directory.GetFiles(sub, p)))
         : [];
 
-    public static bool HasNew(Arch.SourceScope sources) {
+    public static bool HasNew(SourceScope sources) {
         var block = sources.Block;
         var compiled = new HashSet<string>(
             sources.Loaded.SelectMany(s => s.ProjectFacts.Files.Select(s.FileOf)), StringComparer.OrdinalIgnoreCase);

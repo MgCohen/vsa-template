@@ -1,7 +1,10 @@
-namespace Umpire.CheckModel.Arch;
+namespace Umpire.CheckModel;
 
 public static class Parts {
     public const string AppConcept = "Umpire.Architecture.Blocks.App";
+
+    public static IReadOnlyList<TypeName> NoFacts(DefinitionData data, IConceptChains chains) => [.. data.Parts
+        .Select(row => data.Types[row.Concept].TypeName).Distinct().Where(concept => chains.BasesOf(concept) is null)];
 
     public static IReadOnlyList<Part> Of(DefinitionData data, IConceptChains chains) {
         var all = new List<Part>();

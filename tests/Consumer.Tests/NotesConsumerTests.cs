@@ -49,7 +49,6 @@ public sealed partial class NotesConsumerTests {
         Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     [CancelAfter(20 * 60 * 1000)]
     public void ATypeThatBreaksARuleFailsTheBuildInErrorModeOnly() {

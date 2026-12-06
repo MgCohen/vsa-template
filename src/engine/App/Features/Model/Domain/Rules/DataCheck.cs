@@ -15,7 +15,7 @@ public sealed class DataCheck : ArchCheck {
         + $"{conflict.KeptSource} and {conflict.Other.FullName} in {conflict.OtherSource}. The check uses {conflict.Kept.FullName}. "
         + $"One facts file is old. {Fix}";
 
-    public static string? BlockText(Arch.Trust trust) => trust.BlockProblem is { } problem
+    public static string? BlockText(Trust trust) => trust.BlockProblem is { } problem
         ? $"The definition or the block file is old: {problem}. Each finding is a warning. Write the files again."
         : null;
 
@@ -28,9 +28,9 @@ public sealed class DataCheck : ArchCheck {
         $"The facts of {problem.Project} ({problem.File}) cannot be read: {problem.Reason} "
         + $"The check has no types of {problem.Project}. {Fix}";
 
-    public override void Check(Architecture app, Report report) => Check(app.Slim.Trust, report);
+    public override void Check(CheckInput input, Report report) => Check(input.Trust, report);
 
-    static void Check(Arch.Trust trust, Report report) {
+    static void Check(Trust trust, Report report) {
         foreach (var problem in trust.Problems) {
             Add(report, DataCodes.NoFacts, Text(problem), null);
         }

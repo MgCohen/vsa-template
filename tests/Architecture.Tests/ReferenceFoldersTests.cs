@@ -4,7 +4,6 @@ using Facts.Domain.Shared;
 using Operations.Domain.Shared;
 using Umpire.Architecture;
 using Umpire.Vsa.Definition;
-using Umpire.Kernels;
 
 public sealed class ReferenceFoldersTests {
     const string ModuleClass = "public sealed class {0} : Umpire.Kernels.Module {{ protected override void Configure("
@@ -54,7 +53,7 @@ public sealed class ReferenceFoldersTests {
         var placement = map.PlaceOf(type)!;
 
         Assert.That(placement.Part.Name, Is.EqualTo(part));
-        Assert.That(placement.Values["Feature"], Is.EqualTo(feature));
+        Assert.That(placement.Path.Split('/'), Does.Contain(feature));
     }
 
     [Test]

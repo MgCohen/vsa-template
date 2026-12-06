@@ -1,4 +1,4 @@
-namespace Umpire.CheckModel.Arch;
+namespace Umpire.CheckModel;
 
 public sealed record SourceScope(
     string Block,

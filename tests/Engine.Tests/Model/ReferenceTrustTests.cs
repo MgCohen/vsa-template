@@ -5,7 +5,6 @@ using Umpire.CheckModel;
 public sealed class ReferenceTrustTests {
     const string Store = "namespace Sample;\npublic class Store : Base;\n";
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_changed_method_body_of_the_reference_does_not_lower_the_finding() {
         using var build = Built();
@@ -16,7 +15,6 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [TestCase("private int Hidden() => 2;")]
     [TestCase("internal int Hidden() => 2;")]
     public void A_member_that_a_dependent_project_does_not_see_does_not_lower_the_finding(string member) {
@@ -28,7 +26,6 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_new_file_of_a_nested_project_is_not_hidden_by_a_compile_of_the_root() {
         using var build = new SampleBuild("Root", "Data");
@@ -50,7 +47,6 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_new_file_of_a_nested_project_with_no_facts_file_does_not_lower_a_finding() {
         using var build = new SampleBuild("Ui", "Data");
@@ -67,7 +63,6 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_file_with_an_old_time_that_moves_into_the_project_lowers_the_finding() {
         using var build = new SampleBuild("Ui", "Data");
@@ -79,7 +74,6 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_new_file_lowers_the_finding_of_a_saved_type() {
         using var build = Built();
@@ -89,7 +83,6 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void An_older_file_that_no_project_compiles_does_not_lower_a_finding() {
         using var build = new SampleBuild("Ui", "Data");
@@ -100,7 +93,6 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_generated_base_with_no_file_does_not_lower_the_finding() {
         using var build = new SampleBuild("Data");

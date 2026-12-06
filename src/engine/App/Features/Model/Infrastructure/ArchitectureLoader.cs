@@ -85,14 +85,13 @@ public static class ArchitectureLoader {
             Selected = name,
             Target = project.Model.Target,
             Current = facts.Current,
-            IgnoresUnknown = true,
             Libraries = ReferenceFacts(project, block),
         });
-        if (app.NoFacts.Count > 0) {
+        if (app.Trust.NoFacts.Count > 0) {
             notices.Add(new Finding(DataCodes.NotInScope, Severity.Info,
                 $"The compile does not check the types of {project.Name}: "
                 + $"the compile has no facts of the concepts of {name} "
-                + $"({string.Join(", ", app.NoFacts.Select(t => t.FullName))}). The build job checks them."));
+                + $"({string.Join(", ", app.Trust.NoFacts.Select(t => t.FullName))}). The build job checks them."));
             return null;
         }
         var notCompiled = project.Model.Saves ? NotCompiled(facts, block, FactsScope.IgnoredFolders(block)) : [];

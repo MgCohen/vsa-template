@@ -5,25 +5,21 @@ public abstract class ArchCheck {
 
     public virtual bool OnCompile => true;
 
-    public static void Run(IEnumerable<ArchCheck> checks, Architecture app, Report report, bool compile) {
+    public static void Run(IEnumerable<ArchCheck> checks, CheckInput input, Report report, bool compile) {
         foreach (var check in checks.Where(c => !compile || c.OnCompile)) {
-            check.Check(app, report);
+            check.Check(input, report);
         }
     }
 
-    public static void Run(IEnumerable<ArchCheck> checks, Architecture app, TypeName type, Report report) {
+    public static void Run(IEnumerable<ArchCheck> checks, CheckInput input, TypeName type, Report report) {
         foreach (var check in checks.Where(c => c.OnCompile)) {
-            check.Check(type, app, report);
+            check.Check(type, input, report);
         }
     }
 
-    public virtual void Check(Architecture app, Report report) {
-        foreach (var type in app.Types) {
-            Check(type.Name, app, report);
-        }
-    }
+    public abstract void Check(CheckInput input, Report report);
 
-    protected virtual void Check(TypeName name, Architecture app, Report report) {
+    protected virtual void Check(TypeName name, CheckInput input, Report report) {
     }
 
     public sealed record Code(string Id, string Title);

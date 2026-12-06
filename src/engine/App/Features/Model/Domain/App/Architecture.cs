@@ -1,115 +1,41 @@
 namespace Umpire.CheckModel;
 
-using System.Collections.Concurrent;
+using Umpire.Architecture;
 
-public sealed class Architecture {
-    readonly ConcurrentDictionary<object, Lazy<object>> once = new();
-    readonly Dictionary<string, AppType> byName = new(StringComparer.Ordinal);
-    readonly Dictionary<TypeName, AppType> byType = [];
-    readonly HelperPlaces helpers;
-    readonly Places places;
-    readonly FolderPaths paths;
-    readonly HashSet<string> pathless;
-    readonly bool ignoresUnknown;
+public sealed record Architecture(Inputs Inputs, IReadOnlyList<ArchType> Types, Map Map) {
+    readonly Dictionary<TypeRef, ArchType> byRef = Types.ToDictionary(t => t.Ref);
+    readonly ILookup<string, ArchType> byName = Types.ToLookup(t => t.Ref.FullName, StringComparer.Ordinal);
 
-    internal Architecture(
-        Inputs inputs, MergedFacts merged, DataResolution resolution, string block, FactsSet facts,
-        CurrentProject? current, IFileState files) {
-        Inputs = inputs;
-        MergedTypes = merged.Types;
-        BaseConflicts = merged.Conflicts;
-        Definition = resolution.Definition;
-        NoFacts = resolution.NoFacts;
-        Files = files;
-        Block = block;
+    public Lineage Lineage { get; private init; } = new(Types);
+    public string Block { get; private init; } = "";
+
+    internal HashSet<string> Declared { get; private init; } = new(StringComparer.Ordinal);
+    internal FolderPaths? Paths { get; private init; }
+
+    public static Architecture Of(Inputs inputs, string block, IConceptChains chains) {
         var config = inputs.Config;
-        Parts = Part.All(Definition);
-        Facts = facts.Own;
-        Problems = facts.Problems;
-        InnerBlocks = [.. config.InnerBlocks.Select(folder => BlockPath.In(block, folder))];
-        paths = new FolderPaths(block, [.. Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders);
-        places = new Places(Parts, paths, InnerBlocks);
-        Known = [.. facts.All.SelectMany(facts => TypesOf(facts, current))];
-        pathless = new HashSet<string>(facts.Pathless, StringComparer.OrdinalIgnoreCase);
-        ignoresUnknown = facts.IgnoresUnknown;
-        places.ReadTakers(Known);
-        foreach (var type in Known) {
-            places.Place(type);
-            if (ignoresUnknown && pathless.Contains(type.Project)) {
-                type.Placement = null;
-            }
-            byType[type.Name] = type;
-            if (!byName.ContainsKey(type.Name.FullName)) {
-                byName.Add(type.Name.FullName, type);
-            }
-        }
-        helpers = new HelperPlaces(Known);
-        Saved = facts.Saved;
-        Loaded = facts.All;
-        Types = [.. Known.Where(t => t.IsUnmapped || t.Placement is { IsExternal: false })];
-        Map = new Map(Bindings(), name => byType.TryGetValue(name, out var type) ? helpers.Of(type) : null);
-        Trust = new Trust(this, helpers);
+        var source = SourceTypes.Of(inputs.Facts);
+        var lineage = new Lineage(source.All);
+        var parts = Parts.Of(inputs.Definition, chains);
+        var paths = new FolderPaths(
+            block, [.. inputs.Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders);
+        var inner = config.InnerBlocks.Select(folder => BlockPath.In(block, folder)).ToList();
+        var binder = new Binder(parts, paths, inner, lineage, source.Local);
+        var types = source.Local.Where(binder.IsBound).ToList();
+        var map = Map.Of(parts, types, binder);
+        return new Architecture(inputs, [.. types.Select(t => t.Type)], map) {
+            Lineage = lineage,
+            Block = block,
+            Declared = source.Local.Where(t => t.Files.Count > 0)
+                .Select(t => t.Ref.FullName).ToHashSet(StringComparer.Ordinal),
+            Paths = paths,
+        };
     }
 
-    public Inputs Inputs { get; }
-    public IReadOnlyList<MergedType> MergedTypes { get; }
-    public IReadOnlyList<BaseConflict> BaseConflicts { get; }
-    public Map Map { get; }
-    public Definition Definition { get; }
-    public IReadOnlyList<TypeName> NoFacts { get; }
-    public string Block { get; }
-    public IReadOnlyList<Part> Parts { get; }
-    public IReadOnlyList<LoadedFacts> Facts { get; }
-    public IReadOnlyList<FactsProblem> Problems { get; }
-    public IReadOnlyList<string> InnerBlocks { get; }
-    public IReadOnlyList<AppType> Types { get; }
-    public Trust Trust { get; }
-    public IFileState Files { get; }
-    public Arch.CheckInput Slim { get; internal set; } = null!;
-    public IReadOnlyList<LoadedFacts> Saved { get; }
-    public IReadOnlyList<LoadedFacts> Loaded { get; }
+    public ArchType? Find(TypeRef type) =>
+        byRef.TryGetValue(type, out var exact) ? exact : byName[type.FullName].FirstOrDefault();
 
-    IReadOnlyList<AppType> Known { get; }
+    internal bool Declares(string fullName) => Declared.Contains(fullName);
 
-    public IReadOnlyList<AppType> TypesOf(string project) => [.. Types.Where(t => t.Project == project)];
-
-    public AppType? Find(TypeName name) =>
-        byType.TryGetValue(name, out var exact) ? exact : byName.TryGetValue(name.FullName, out var named) ? named : null;
-
-    public Placement? PlacementOf(AppType type) => helpers.Of(type);
-
-    public Target? TargetOf(TypeName name) {
-        if (Find(name) is { } type) {
-            return PlacementOf(type) is { } placement ? new Target(name, placement, type) : null;
-        }
-        return !ignoresUnknown && places.Outside(name) is { } outside ? new Target(name, outside, null) : null;
-    }
-
-
-
-    internal T Once<T>(object key, Func<T> make) where T : class =>
-        (T)once.GetOrAdd(key, _ => new Lazy<object>(make)).Value;
-
-    List<TypeBinding> Bindings() {
-        var bindings = new List<TypeBinding>();
-        foreach (var type in Known.Where(t => t.Placement is { IsExternal: false })) {
-            var files = type.Files.Where(f => !f.IsGenerated && places.IsInBlock(f.File)).Select(f => f.File)
-                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
-            bindings.Add(new TypeBinding((helpers.Of(type) ?? type.Placement!).Part, type.Name, files.Count > 0 ? files : [type.File]));
-            var instances = places.InstancesOf(type, files);
-            if (instances.Count > 1) {
-                type.SplitInstances = instances;
-            }
-        }
-        return bindings;
-    }
-
-    static IEnumerable<AppType> TypesOf(LoadedFacts loaded, CurrentProject? current) {
-        var isCurrent = ReferenceEquals(loaded.ProjectFacts, current?.ProjectFacts);
-        return loaded.ProjectFacts.Files
-            .SelectMany(file => file.Types.Select(facts => new TypeFile(loaded.FileOf(file), facts, file.IsGenerated)))
-            .GroupBy(file => file.Facts.Name)
-            .Select(group => new AppType(
-                loaded.ProjectFacts.Project, [.. group], isCurrent ? () => current!.References(group.Key) : null));
-    }
+    internal bool IsIgnored(string file) => Paths?.IsIgnored(file) ?? false;
 }

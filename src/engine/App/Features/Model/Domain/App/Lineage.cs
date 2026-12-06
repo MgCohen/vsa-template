@@ -1,4 +1,4 @@
-namespace Umpire.CheckModel.Arch;
+namespace Umpire.CheckModel;
 
 using Umpire.Architecture;
 

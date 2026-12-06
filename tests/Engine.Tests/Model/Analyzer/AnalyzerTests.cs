@@ -7,7 +7,6 @@ public sealed class AnalyzerTests {
     const string Screen = "namespace Sample;\npublic class Screen;\n";
     const string Store = "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n";
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_build_saves_the_facts_file_and_the_command_gives_the_same_finding() {
         using var build = new SampleBuild();

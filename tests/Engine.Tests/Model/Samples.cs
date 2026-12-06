@@ -14,7 +14,16 @@ static class Samples {
         [Row(2, "Ui"), Row(1, "Data")],
         [new DataRule(Select(2), new UseVerb(UseVerb.Use, Select(1), []))]);
 
-    public static Definition Layers => DataResolve.Of(LayersData, new SelfChains()).Definition;
+    public static Definition Layers => new(
+        Definition.CurrentFormat,
+        "Layers",
+        [],
+        [Part(Ui, "Ui"), Part(Data, "Data")],
+        [new UseRule(false, [Entry(Ui)], Permission.Allow, [Entry(Data)], [new UsePair(0, 1, Access.Public, [], [])])],
+        [],
+        [],
+        [],
+        []);
 
     public static TypeName Concept(string name) => new($"Sample.Definition.{name}", "Sample.Definition");
 

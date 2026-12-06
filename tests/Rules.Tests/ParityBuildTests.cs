@@ -11,7 +11,6 @@ public sealed class ParityBuildTests : ShopBuildTests {
 
     string Engine => Path.Combine(Workspace.Env["NUGET_PACKAGES"], "umpire.engine", LocalFeed.Version, "tools", "net8.0", "umpire-engine.dll");
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void The_type_check_of_the_compile_and_the_check_of_the_job_give_the_same_findings() {
         Write("App/Features/Orders/Domain/Shared/Order.cs", "namespace Shop.Features.Orders.Domain.Shared;\n\n"

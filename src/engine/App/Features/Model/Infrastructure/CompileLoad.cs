@@ -11,5 +11,5 @@ public sealed record CompileLoad(
     bool CanSave = false,
     CompileLoad.LoadedApp? Loaded = null) {
     public sealed record LoadedApp(
-        string Block, IModelFacts Facts, Architecture App, IReadOnlyList<string>? NotCompiled);
+        string Block, IModelFacts Facts, CheckInput App, IReadOnlyList<string>? NotCompiled);
 }

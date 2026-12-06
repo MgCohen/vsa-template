@@ -153,6 +153,6 @@ public sealed class StateFileTests {
 
         var app = temp.Load();
 
-        Assert.That(app.Problems, Is.Empty);
+        Assert.That(app.Trust.Problems, Is.Empty);
     }
 }

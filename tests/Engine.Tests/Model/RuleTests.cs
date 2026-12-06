@@ -6,7 +6,7 @@ public sealed class RuleTests {
     [Test]
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>
         Assert.That(Model.ModelModule.Checks, Is.EqualTo(new[] {
-            typeof(DataCheck), typeof(Umpire.CheckModel.Arch.AreCheck),
+            typeof(DataCheck), typeof(Umpire.CheckModel.AreCheck),
         }));
 
     [Test]
@@ -16,10 +16,10 @@ public sealed class RuleTests {
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store")));
 
-        var report = Report.Of(app.Slim);
-        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+        var report = Report.Of(app);
+        new Umpire.CheckModel.AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { app.Find(Samples.Name("Screen"))!.Name }));
+        Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { Samples.Name("Screen") }));
     }
 
     [Test]
@@ -42,10 +42,25 @@ public sealed class RuleTests {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
         });
 
-        var report = Report.Of(app.Slim);
-        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+        var report = Report.Of(app);
+        new Umpire.CheckModel.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Severity, Is.EqualTo(Severity.Warning));
+    }
+
+    [Test]
+    public void A_severity_of_none_in_the_block_turns_a_rule_off() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
+            Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+        var app = temp.Load(new StateInput(temp.Block) {
+            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "none" } },
+        });
+
+        var report = Report.Of(app);
+        new Umpire.CheckModel.AreCheck().Check(app, report);
+
+        Assert.That(report.Findings, Is.Empty);
     }
 
     [Test]
@@ -57,8 +72,8 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
-        var report = Report.Of(app.Slim);
-        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+        var report = Report.Of(app);
+        new Umpire.CheckModel.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
     }
@@ -76,8 +91,8 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
 
-        var report = Report.Of(app.Slim);
-        new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
+        var report = Report.Of(app);
+        new Umpire.CheckModel.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));
     }

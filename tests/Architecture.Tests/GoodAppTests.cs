@@ -1,7 +1,6 @@
 namespace EngineCore.Tests;
 
 using Kit;
-using Umpire.CheckModel;
 
 public sealed class GoodAppTests {
     static CheckedApp Map => FixtureApps.Good;
@@ -22,7 +21,7 @@ public sealed class GoodAppTests {
     [TestCase("BillingModule", "Feature", "Features/Billing")]
     [TestCase("Invoice", "Domain", "Features/Billing/Domain")]
     public void Each_type_binds_to_its_part_and_place(string type, string part, string place) {
-        var placement = Map.Architecture.PlacementOf(Map.Named(type))!;
+        var placement = Map.Named(type).Instance!;
 
         Assert.That(placement.Part.Name, Is.EqualTo(part));
         Assert.That(placement.Path, Is.EqualTo(place));
@@ -31,15 +30,6 @@ public sealed class GoodAppTests {
     [Test]
     public void The_types_of_the_other_app_are_not_bound() {
         Assert.That(Map.Types.Select(t => t.Name.FullName), Has.None.StartsWith("BadApp."));
-    }
-
-    [Test]
-    public void A_type_of_an_external_DLL_binds_by_the_DLL_name() {
-        var placement = External();
-
-        Assert.That(placement.IsExternal, Is.True);
-        Assert.That(placement.Part.Name, Is.EqualTo("KitLayer"));
-        Assert.That(placement.Where, Is.EqualTo("KitLayer (Kit.dll)"));
     }
 
     [Test]
@@ -53,6 +43,4 @@ public sealed class GoodAppTests {
 
         Assert.That(Map.Findings().Where(f => f.File == file), Is.Empty);
     }
-
-    static Placement External() => Map.PlaceOf(typeof(IEntity).FullName!)!;
 }

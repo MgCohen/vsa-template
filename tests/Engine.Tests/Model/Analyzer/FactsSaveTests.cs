@@ -112,7 +112,6 @@ public sealed class FactsSaveTests {
         });
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_finding_that_two_targets_give_is_in_the_report_one_time() {
         using var build = Wrong();

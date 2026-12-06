@@ -12,12 +12,13 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
         loads.GetValue(project, given => ArchitectureLoader.Load(given, source));
 
     public IReadOnlyList<Finding> Check(CompileProject project, TypeName name) {
-        if (Load(project).Loaded is not { } loaded || loaded.App.Find(name) is not { } type
-            || type.Project != project.Name) {
+        if (Load(project).Loaded is not { } loaded
+            || loaded.App.Model.Find(new Umpire.Architecture.TypeRef(name.FullName, name.Assembly)) is not { } type
+            || type.Ref.Assembly != project.Name) {
             return [];
         }
-        var report = Report.Of(loaded.App.Slim);
-        ArchCheck.Run(checks, loaded.App, type.Name, report);
+        var report = Report.Of(loaded.App);
+        ArchCheck.Run(checks, loaded.App, new TypeName(type.Ref.FullName, type.Ref.Assembly), report);
         return report.Findings;
     }
 
@@ -26,7 +27,7 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
         if (load.Loaded is not { } loaded) {
             return load.Notices;
         }
-        var trust = loaded.App.Slim.Trust;
+        var trust = loaded.App.Trust;
         var referenced = project.References;
         var findings = new List<Finding>();
         findings.AddRange(trust.Problems.Where(p => p.IsLibrary || referenced.Contains(p.Project))

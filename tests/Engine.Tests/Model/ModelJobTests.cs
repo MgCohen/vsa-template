@@ -39,7 +39,6 @@ public sealed class ModelJobTests {
             $"{Path.Combine(temp.Block, "Data", "Store.cs")}(12,9): error UMP020101: Store in Data (Data) uses Screen in Ui (Ui): "));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public async Task A_changed_rule_is_found_with_no_compile() {
         using var temp = new TempState();
@@ -96,7 +95,6 @@ public sealed class ModelJobTests {
         Assert.That((await Run(temp.Block, mode: ReportMode.Warn)).Lines, Has.Some.StartsWith("umpire-engine: warning UMP030801: "));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public async Task A_finding_in_Warn_mode_is_a_warning() {
         using var temp = new TempState();

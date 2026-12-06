@@ -22,8 +22,6 @@ public sealed record StateInput(string Block) {
     public string? Selected { get; init; }
     public CheckConfig? Config { get; init; }
 
-    // The compile check: no DLL facts, so a type with no source path is not placed, and a use of an unknown type is not checked.
-    public bool IgnoresUnknown { get; init; }
 }
 
 // The check model of one block, made at each run from State/ and .umpireconfig. No block file and no definition file.
@@ -60,11 +58,7 @@ public static class StateModel {
             && !DefinitionFolder.IsSkippedSource(block, folder, ignoredFolders);
     }
 
-    public static Architecture Load(StateFiles state, StateInput input) => Prepare(state, input).Old;
-
-    public static Arch.Architecture LoadArch(StateFiles state, StateInput input) => Prepare(state, input).Old.Slim.Model;
-
-    static Prepared Prepare(StateFiles state, StateInput input) {
+    public static CheckInput Load(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
         var config = Config(input, block, state);
         var own = OwnOf(state, block, input.Projects, config.IgnoredFolders);
@@ -98,23 +92,16 @@ public static class StateModel {
         var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.ProjectFacts.Project));
         var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
         var chains = new MergedChains(merged.Types, assembly => LibraryNextTo(input.Bin, block, assembly), state.Bridge);
-        var resolution = DataResolve.Of(architecture.Data, chains);
-        problems.AddRange(resolution.NoFacts.Select(concept => new FactsProblem(
+        var noFacts = Parts.NoFacts(architecture.Data, chains);
+        problems.AddRange(noFacts.Select(concept => new FactsProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
         var inputs = new Inputs(
             new Sources(DefinitionSources(state, block, architecture)), config, architecture.Data, facts);
-        var set = new FactsSet(current, loadedOwn, others, libraries, problems) {
-            Pathless = [.. libraries.Where(l => l.ProjectFacts.Files.All(f => f.Path.StartsWith(ExternalRoot, StringComparison.Ordinal)))
-                .Select(l => l.ProjectFacts.Project)],
-            IgnoresUnknown = input.IgnoresUnknown,
-        };
-        var old = new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
-        var slim = Arch.Architecture.Of(inputs, block, chains);
-        old.Slim = new Arch.CheckInput(slim, new Arch.Trust(slim, set, merged.Conflicts, DiskState.Instance), DiskState.Instance);
-        return new Prepared(old);
+        var set = new FactsSet(current, loadedOwn, others, libraries, problems);
+        var model = Architecture.Of(inputs, block, chains);
+        var trust = new Trust(model, set, merged.Conflicts, DiskState.Instance) { NoFacts = noFacts };
+        return new CheckInput(model, trust, DiskState.Instance);
     }
-
-    sealed record Prepared(Architecture Old);
 
     public static CheckConfig Config(StateInput input, string block, StateFiles state) {
         if (input.Config is { } given) {

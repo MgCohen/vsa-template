@@ -21,7 +21,6 @@ public sealed class FixtureFindingsTests {
 
     static IEnumerable<string> Names => Fixtures.Keys;
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [TestCaseSource(nameof(Names))]
     public void The_findings_of_a_fixture_do_not_change(string name) {
         var lines = Fixtures[name]().Findings().Select(Line).OrderBy(l => l, StringComparer.Ordinal).ToList();
@@ -36,12 +35,13 @@ public sealed class FixtureFindingsTests {
 
     [TestCaseSource(nameof(Names))]
     public void The_compile_path_gives_the_findings_of_one_full_run(string name) {
-        var app = Fixtures[name]().Architecture;
-        var full = Model.Report.Of(app.Slim);
+        var app = Fixtures[name]().App;
+        var full = Model.Report.Of(app);
         Model.ArchCheck.Run(ModelChecks.All, app, full, compile: true);
-        var each = Model.Report.Of(app.Slim);
-        foreach (var type in app.Types) {
-            Model.ArchCheck.Run(ModelChecks.All, app, type.Name, each);
+        var each = Model.Report.Of(app);
+        foreach (var type in app.Model.Types) {
+            var typeName = new Umpire.CheckModel.TypeName(type.Ref.FullName, type.Ref.Assembly);
+            Model.ArchCheck.Run(ModelChecks.All, app, typeName, each);
         }
 
         Assert.That(full.Findings.Where(f => f.Type is null), Is.Empty);

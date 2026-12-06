@@ -21,7 +21,7 @@ public static class StateCheck {
                 .OrderBy(t => t, StringComparer.Ordinal).ToList();
             if (targets.Count < 2) {
                 var app = StateModel.Load(state, input);
-                report.Use(app.Slim);
+                report.Use(app);
                 ModelCheck.Run(checks, app, report);
                 return report;
             }
@@ -35,8 +35,8 @@ public static class StateCheck {
         return report;
     }
 
-    static Report Check(IEnumerable<ArchCheck> checks, Architecture app) {
-        var report = Report.Of(app.Slim);
+    static Report Check(IEnumerable<ArchCheck> checks, CheckInput app) {
+        var report = Report.Of(app);
         ModelCheck.Run(checks, app, report);
         return report;
     }

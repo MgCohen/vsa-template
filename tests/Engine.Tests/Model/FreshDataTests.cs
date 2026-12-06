@@ -8,9 +8,8 @@ public sealed class FreshDataTests {
     const string Screen = "namespace Sample;\npublic class Screen;\n";
     const string Store = "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n";
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
-    public void A_changed_file_of_the_same_project_lowers_a_use() {
+    public void A_changed_file_of_the_same_project_lowers_a_trait_finding() {
         using var build = Built();
         Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Error }));
 
@@ -19,14 +18,13 @@ public sealed class FreshDataTests {
         Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Warning }));
     }
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
-    public void A_changed_file_of_a_referenced_project_lowers_a_use() {
+    public void A_changed_file_of_a_referenced_project_does_not_lower_a_trait_finding() {
         using var build = Built();
 
         build.Write("Ui/Factory.cs", "namespace Sample;\npublic class Factory { }\n");
 
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Warning }));
+        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Error }));
     }
 
     [Test]

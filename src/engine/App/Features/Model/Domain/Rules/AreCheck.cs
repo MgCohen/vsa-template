@@ -1,23 +1,21 @@
-namespace Umpire.CheckModel.Arch;
+namespace Umpire.CheckModel;
 
 using Umpire.Architecture;
-using Old = Umpire.CheckModel.Architecture;
-using Trait = Umpire.CheckModel.Trait;
 
 public sealed class AreCheck : ArchCheck {
     static readonly Code wrongTrait = new(RuleCodes.WrongTrait, "A type does not have the trait of an are rule");
 
     public override IReadOnlyList<Code> Codes => [wrongTrait];
 
-    public override void Check(Old app, Report report) {
-        foreach (var type in app.Slim.Model.Types) {
-            Check(app.Slim, type, report);
+    public override void Check(CheckInput input, Report report) {
+        foreach (var type in input.Model.Types) {
+            Check(input, type, report);
         }
     }
 
-    protected override void Check(TypeName name, Old app, Report report) {
-        if (app.Slim.Model.Find(new TypeRef(name.FullName, name.Assembly)) is { } type) {
-            Check(app.Slim, type, report);
+    protected override void Check(TypeName name, CheckInput input, Report report) {
+        if (input.Model.Find(new TypeRef(name.FullName, name.Assembly)) is { } type) {
+            Check(input, type, report);
         }
     }
 
@@ -56,7 +54,7 @@ public sealed class AreCheck : ArchCheck {
         part.Is(data.Types[entry.Concept].Name)
         && selection.Filters.Concat(entry.Filters).All(f => part.IsUnder(data.Types[f.Concept].Name)));
 
-    static string Text(DefinitionData data, Selection selection) =>
+    internal static string Text(DefinitionData data, Selection selection) =>
         string.Join(" and ", selection.Entries.Select(entry => Text(data, selection, entry)));
 
     static string Text(DefinitionData data, Selection selection, SelectionEntry entry) {
