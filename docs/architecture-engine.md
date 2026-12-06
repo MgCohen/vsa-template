@@ -537,7 +537,6 @@ The build job and the check job check with the check model: ExportModel, then Ch
 |---|---|---|---|
 | `UMP020101` | `ReferenceCheck` | Error | A type uses a part that the rules deny |
 | `UMP020102` | `ReferenceCheck` | Error | A type exposes a part with more access than its rule allows |
-| `UMP020204` | `ContentCheck` | Error | A type name does not obey the name rule of its part (see "Content of a part") |
 | `UMP020205` | ExportModel | Warning | A reference folder (`umpire.check.references`, `--references`) does not exist, so the checks do not read its DLLs |
 | `UMP020206` | ExportModel | Warning | A value in `umpire.check.folder_aliases` is not a list of folders, so the checks do not use it |
 | `UMP020301` | `ReferenceCheck` | Error | A count of the definition is not in its limit (see "Counts and matches") |

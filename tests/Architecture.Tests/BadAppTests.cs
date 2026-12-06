@@ -139,13 +139,6 @@ public sealed class BadAppTests {
     }
 
     [Test]
-    public void A_type_with_a_name_that_breaks_its_name_rule_gives_UMP020204() {
-        Assert.That(Lines("UMP020204"), Is.EqualTo(
-            $"{Billing}/Commands/Invoices.cs(3): error UMP020204: Invoices is in Commands ({BillingPart}/Commands), "
-            + "but the name of a Commands type is <group>. Rename it to Billing, or move it."));
-    }
-
-    [Test]
     public void A_count_counts_a_static_class() {
         Assert.That(Lines("UMP020301"), Does.Contain("Feature Features/Billing has 2 Commands types (Billing, Invoices)"));
     }

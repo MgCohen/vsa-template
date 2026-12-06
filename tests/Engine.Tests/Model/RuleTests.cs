@@ -6,7 +6,7 @@ public sealed class RuleTests {
     [Test]
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>
         Assert.That(Model.ModelModule.Checks, Is.EqualTo(new[] {
-            typeof(DataCheck), typeof(ContentCheck), typeof(AreCheck), typeof(ReferenceCheck),
+            typeof(DataCheck), typeof(AreCheck), typeof(ReferenceCheck),
             typeof(BlockPlaceCheck),
         }));
 

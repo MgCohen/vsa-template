@@ -3,7 +3,6 @@ namespace Umpire.CheckModel;
 public static class RuleCodes {
     public const string DeniedUse = "UMP020101";
     public const string WideExposure = "UMP020102";
-    public const string WrongName = "UMP020204";
     public const string MissingReference = "UMP020205";
     public const string BadFolderAlias = "UMP020206";
     public const string Count = "UMP020301";
@@ -14,6 +13,6 @@ public static class RuleCodes {
     public const string EmptyBlockPlace = "UMP020402";
 
     public static IReadOnlyList<string> All { get; } = [
-        DeniedUse, WideExposure, WrongName, Count, Match, WrongTrait, TypePlace, CoveredBlock, EmptyBlockPlace,
+        DeniedUse, WideExposure, Count, Match, WrongTrait, TypePlace, CoveredBlock, EmptyBlockPlace,
     ];
 }
