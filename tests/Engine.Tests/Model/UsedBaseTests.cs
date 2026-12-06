@@ -13,7 +13,7 @@ public sealed class UsedBaseTests {
         build.Save(Samples.Layers with {
             Parts = [Samples.Layers.Parts[0], Samples.Part(Samples.Data, "Data", part)],
             Uses = [],
-            Traits = [new TraitRule([Samples.Entry(shared)], [2], new Trait(TraitKind.Static, []))],
+            Traits = [new TraitRule([Samples.Entry(shared)], [2], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())],
         });
         build.Write("Data/Base.cs",
             "namespace Sample;\npublic class RootBase;\npublic class MidBase : RootBase;\npublic class Leaf : MidBase;\n");
