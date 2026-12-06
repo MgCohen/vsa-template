@@ -116,9 +116,9 @@ public sealed class TagTypesTests {
 
     [Test]
     public void A_tag_under_two_abstract_bases_has_its_own_type_name() {
-        var scanned = TagTypes.Of([typeof(BadTags.Outer), typeof(BadTags.Inner), typeof(BadTags.Deep)]);
+        var scanned = TagTypes.Of([typeof(SampleTags.Outer), typeof(SampleTags.Inner), typeof(SampleTags.Deep)]);
 
-        Assert.That(scanned.Name(new BadTags.Deep()), Is.EqualTo("deep"));
+        Assert.That(scanned.Name(new SampleTags.Deep()), Is.EqualTo("deep"));
     }
 
     [Test]

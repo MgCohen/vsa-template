@@ -58,4 +58,10 @@ public static class SampleTags {
     public sealed record Self : UseTag;
 
     public sealed record Required : PartTag;
+
+    public abstract record Outer : SampleTypeTag;
+
+    public abstract record Inner : Outer;
+
+    public sealed record Deep : Inner;
 }

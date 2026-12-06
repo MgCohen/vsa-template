@@ -13,6 +13,10 @@ public sealed class TraitTextTests {
         Assert.That(Trait.Parse(text).Text, Is.EqualTo(text));
 
     [Test]
+    public void A_tab_or_a_new_line_separates_two_words() =>
+        Assert.That(Trait.Parse("sealed\tand\nrecord").Text, Is.EqualTo("sealed and record"));
+
+    [Test]
     public void An_are_verb_writes_its_trait_as_one_text() {
         IVerb verb = new AreVerb(AreVerb.Are, Trait.Parse("sealed and not abstract"));
 

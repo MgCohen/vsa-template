@@ -13,13 +13,19 @@ public static class DefinitionFiles {
     public static DefinitionEntry Read(JsonFiles files, string text) => Read(files, JsonFiles.Parse(text));
 
     public static DefinitionEntry Read(JsonFiles files, JsonNode node) {
+        var version = VersionOf(node);
+        if (version != DefinitionData.CurrentVersion) {
+            throw new FormatException(DefinitionData.VersionText(version));
+        }
         var entry = files.Read<DefinitionEntry>(node);
         return new DefinitionEntry(entry.Id, DefinitionData.Checked(entry.Data));
     }
 
-    public static bool IsCurrent(JsonNode node) {
+    public static bool IsCurrent(JsonNode node) => VersionOf(node) == DefinitionData.CurrentVersion;
+
+    static int VersionOf(JsonNode node) {
         try {
-            return JsonFiles.VersionOf((node as JsonObject)?[DataKey]) == DefinitionData.CurrentVersion;
+            return JsonFiles.VersionOf((node as JsonObject)?[DataKey]);
         } catch (ArgumentException e) {
             throw new FormatException(e.Message, e);
         }

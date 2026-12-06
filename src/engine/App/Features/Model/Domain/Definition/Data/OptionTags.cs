@@ -4,6 +4,10 @@ using Umpire.Architecture;
 using Api = Umpire.Architecture;
 
 public static class OptionTags {
+    public static TagSetOptions<DataTag> Keys { get; } = new TagSetOptions<DataTag>()
+        .One<DataTag.Use>().One<DataTag.Boundary>().One<DataTag.SameConcept>()
+        .One<DataTag.Depth>().One<DataTag.Access>().One<DataTag.Required>();
+
     public static IReadOnlyTagSet<DataTag> Set(params IEnumerable<DataTag?>[] groups) {
         var tags = new TagSet<DataTag>();
         foreach (var tag in groups.SelectMany(group => group).OfType<DataTag>()) {

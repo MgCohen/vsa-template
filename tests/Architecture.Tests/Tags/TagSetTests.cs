@@ -17,6 +17,13 @@ public sealed class TagSetTests {
     }
 
     [Test]
+    public void An_and_of_type_tags_is_a_set_of_type_tags() {
+        TagSet<TypeTag> tags = new TypeTag.Sealed() & TypeTag.Kind.Class;
+
+        Assert.That(tags.Has<TypeTag.Sealed>() && tags.Has(TypeTag.Kind.Class), Is.True);
+    }
+
+    [Test]
     public void A_set_of_a_nested_family_is_a_read_only_set_of_its_parent_family() {
         TagSet<UseTag> uses = new Self() & Gate.Open;
 

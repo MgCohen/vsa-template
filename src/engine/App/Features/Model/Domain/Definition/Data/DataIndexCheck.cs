@@ -93,6 +93,14 @@ static class DataIndexCheck {
     }
 
     static void Tags(int count, IReadOnlyTagSet<DataTag> tags, string at) {
+        var keyed = new TagSet<DataTag>(OptionTags.Keys);
+        foreach (var tag in tags) {
+            keyed.Add(tag);
+        }
+        var errors = keyed.Validate();
+        if (errors.Count > 0) {
+            throw new FormatException($"{at} has more than one {errors[0].Key.Name} tag.");
+        }
         foreach (var required in tags.All<DataTag.RequiredType>()) {
             Index(count, required.Of, $"{at}.required-type");
         }
