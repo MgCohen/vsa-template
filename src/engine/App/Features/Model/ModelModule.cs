@@ -18,7 +18,7 @@ public sealed class ModelModule : Module {
     ];
 
     protected override void Configure(IServiceCollection services) {
-        services.AddSingleton<ModelRuns>();
+        services.AddSingleton<CompileChecks>();
         services.AddSingleton<IBlockFolders, BlockFolderPort>();
         foreach (var check in Checks) {
             services.AddSingleton(typeof(ArchCheck), check);

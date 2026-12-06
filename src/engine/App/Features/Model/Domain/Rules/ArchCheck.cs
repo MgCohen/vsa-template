@@ -11,6 +11,12 @@ public abstract class ArchCheck {
         }
     }
 
+    public static void Run(IEnumerable<ArchCheck> checks, Architecture app, AppType type, Report report) {
+        foreach (var check in checks.Where(c => c.OnCompile)) {
+            check.Check(type, app, report);
+        }
+    }
+
     public virtual void Check(Architecture app, Report report) {
         foreach (var type in app.Types) {
             Check(type, app, report);

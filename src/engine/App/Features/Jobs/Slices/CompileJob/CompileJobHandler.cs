@@ -3,6 +3,7 @@ namespace Jobs.Slices.CompileJob;
 using CodeCheck.Slices.CheckCode;
 using Facts.Domain.Shared.Compile;
 using Model.Slices.CheckCompilation;
+using Model.Slices.SaveFacts;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
@@ -20,8 +21,12 @@ sealed class CompileJobHandler(IBus bus, OperationLog log)
             && await bus.Publish(new CheckCodeCommand(job.Project, job.Stage, job.File, job.Type), ct) is { IsSuccess: true } code
             && code.Value.ChecksTypes;
         var inModel = job.Stage != CompileStage.File
-            && await bus.Publish(new CheckCompilationCommand(job.Project, job.Stage, job.Type, job.HasErrors), ct) is { IsSuccess: true } types
+            && await bus.Publish(new CheckCompilationCommand(job.Project, job.Stage, job.Type), ct)
+                is { IsSuccess: true } types
             && types.Value.InModel;
+        if (job.Stage == CompileStage.End) {
+            await bus.Publish(new SaveFactsCommand(job.Project, job.HasErrors), ct);
+        }
         return new CompileJobReport(ReportMode.Warn, [.. log.Findings], inModel, checksTypes || inModel);
     }
 

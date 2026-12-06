@@ -853,6 +853,7 @@ static CompileHost Start() {
 | `CompileJobRequest` | `App/Features/Jobs/Slices/CompileJob/` | The project facts, the stage, the facts of one file or one type |
 | `CheckCodeCommand` | `App/Features/CodeCheck/Slices/CheckCode/` | The code rules (`CodeRule`, `UMP01xxxx`) |
 | `CheckCompilationCommand` | `App/Features/Model/Slices/CheckCompilation/` | The type checks of the check model, type scope only |
+| `SaveFactsCommand` | `App/Features/Model/Slices/SaveFacts/` | The facts file of the project, at the end stage only |
 | Compile facts | `App/Plugins/Facts/Domain/Shared/Compile/` | Plain records: `CompileProject`, `CodeFile`, `CodeType` |
 | Facts file facts | `App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file (`ProjectFacts`, `TypeFacts`, `TypeContent`, `MemberFact` and the others), `TypeName`, `BlockPath`, `Surface` and the JSON writer. The fact readers of the entry make them. They keep the namespace `Umpire.CheckModel` |
 | `PackSource`, `ModelSource` | `src/engine/Entries/Analyzer/` | The fact sources of the compilation (`PackQuery`, `ModelQuery` and `IModelFacts` are in `App/Plugins/Facts/Infrastructure/`) |

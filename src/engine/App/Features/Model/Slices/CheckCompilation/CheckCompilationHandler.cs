@@ -8,12 +8,13 @@ using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
 using ModelFinding = Umpire.CheckModel.Finding;
 
-sealed class CheckCompilationHandler(ModelRuns runs, IEnumerable<ArchCheck> checks)
+sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchCheck> checks)
     : CommandHandler<CheckCompilationCommand, CheckCompilationResult> {
     const string DataTitle = "The data of the check model";
 
     static readonly IReadOnlyList<string> dataIds = [
-        DataCodes.NoModel, DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.NotSaved, DataCodes.SameAssembly, DataCodes.NotInScope,
+        DataCodes.NoModel, DataCodes.NoFacts, DataCodes.OldFacts,
+        DataCodes.NotSaved, DataCodes.SameAssembly, DataCodes.NotInScope,
     ];
 
     IReadOnlyList<FindingCode> Codes => [
@@ -27,13 +28,16 @@ sealed class CheckCompilationHandler(ModelRuns runs, IEnumerable<ArchCheck> chec
         if (command.Stage == CompileStage.Load) {
             return Task.FromResult<Result<CheckCompilationResult>>(new CheckCompilationResult([], false) { Codes = Codes });
         }
-        var run = runs.Of(command.Project);
+        var project = command.Project;
         var findings = command.Stage switch {
-            CompileStage.Type when command.Type is { } type => run.Check(new TypeName(type.FullName, type.Assembly)),
-            CompileStage.End => run.End(command.HasErrors),
+            CompileStage.Type when command.Type is { } type =>
+                compile.Check(project, new TypeName(type.FullName, type.Assembly)),
+            CompileStage.End => compile.End(project),
             _ => [],
         };
-        return Task.FromResult<Result<CheckCompilationResult>>(new CheckCompilationResult([.. findings.Select(Converted)], run.IsLoaded));
+        var inModel = compile.Load(project).Loaded is not null;
+        return Task.FromResult<Result<CheckCompilationResult>>(
+            new CheckCompilationResult([.. findings.Select(Converted)], inModel));
     }
 
     static Operations.Domain.Shared.Finding Converted(ModelFinding finding) => new(

@@ -24,7 +24,9 @@ flowchart LR
 | Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The definition file and the library facts (`LibraryExport`). Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`) and the writer of the definition file (`DefinitionFile`, public) are in `Infrastructure/` |
 | ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the definition files in the build job and the check job |
 | CheckBlock operation | `src/engine/App/Features/Model/Slices/CheckBlock/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
+| Compile load | `src/engine/App/Features/Model/Infrastructure/` | `ArchitectureLoader` (the architecture of a compile project from `State/`), `CompileLoad` (its result) and `CompileChecks` (one load for each project, and the compile checks of one type) |
 | CheckCompilation operation | `src/engine/App/Features/Model/Slices/CheckCompilation/` | The checks of each type in a compile (the compile job) |
+| SaveFacts operation | `src/engine/App/Features/Model/Slices/SaveFacts/` | Writes the facts file of the project at the end of a compile (the compile job) |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | The facts from symbols (`Facts/`, `CompileFacts`). It sends the compile job |
 
 The model domain is generic: no part of it knows a slice or a feature. The domain uses no Roslyn and no package, so the compiler can load the engine core for the analyzer. No part is a package.
@@ -120,11 +122,11 @@ A changed definition file is not current (`UMP030803`). The definition file is o
 
 ## Analyzer
 
-The analyzer entry of the engine sends the compile job, and the CheckCompilation operation does the work:
+The analyzer entry of the engine sends the compile job. The CheckCompilation and SaveFacts operations do the work:
 
-1. At the start the engine finds `State/` from the nearest `.umpireconfig` and asks the entry for the declarations of its project (`ModelSource`). It loads the architecture with them.
-2. For each type the entry gives the name, and the engine runs the three checks with the references of that type.
-3. At the end the engine writes `State/Facts/<Assembly>.facts.json` of the project.
+1. At the start the engine finds `State/` from the nearest `.umpireconfig` and asks the entry for the declarations of its project (`ModelSource`). `ArchitectureLoader` loads the architecture with them.
+2. For each type the entry gives the name. `CompileChecks` runs each check with `OnCompile` on that type only, with `Check(type, app, report)`. A type of another project gets no check.
+3. At the end the SaveFacts operation writes `State/Facts/<Assembly>.facts.json` of the project.
 
 It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `DesignTimeBuild` or a compile error. `UmpireSaveFacts` selects another answer for one run. The compile does steps 1 and 2 when `State/Definitions/` has the definition of the block and `UmpireCheck` is not `false`, in an editor and in a build. In the first build of a block it only writes the facts, because the build job writes the definition file after the compile. The analyzer writes a facts file only for a compilation that obeys the two rules below (`FactsScope`). Reason: a Unity project has many package assemblies, and their facts files are large.
 
