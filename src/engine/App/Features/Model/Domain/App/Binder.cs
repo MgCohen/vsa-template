@@ -31,9 +31,9 @@ sealed class Binder {
 
     public IReadOnlyList<SharedFolder> Conflicts => [.. conflicts.Values];
 
-    public bool IsInBlock(string file) => paths.IsRead(file) && !paths.IsIgnored(file) && paths.Of(file).Count > 0;
+    bool IsInBlock(string file) => paths.IsRead(file) && !paths.IsIgnored(file) && paths.Of(file).Count > 0;
 
-    public bool IsInInnerBlock(string file) => innerBlocks.Any(folder => BlockPath.IsUnder(folder, file));
+    bool IsInInnerBlock(string file) => innerBlocks.Any(folder => BlockPath.IsUnder(folder, file));
 
     public bool IsBound(SourceType type) =>
         type.Files.Count > 0 && !type.Ref.Name.StartsWith("<", StringComparison.Ordinal) && IsInBlock(type.File);

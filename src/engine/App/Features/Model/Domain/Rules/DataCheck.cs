@@ -32,7 +32,8 @@ public sealed class DataCheck : ArchCheck {
     public override void Check(CheckInput input, Report report) {
         Check(input.Trust, report);
         foreach (var conflict in input.Model.Map.Conflicts) {
-            report.Add(new Finding(DataCodes.SharedFolder, Severity.Warning, conflict.Text, conflict.File));
+            report.Add(new Finding(DataCodes.SharedFolder, Severity.Warning, conflict.Text, conflict.File,
+                Type: new TypeName(conflict.Type.FullName, conflict.Type.Assembly)));
         }
     }
 

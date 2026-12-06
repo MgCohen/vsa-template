@@ -27866,6 +27866,20 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "IsInBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "IsShared(Umpire.CheckModel.Part)"
         },
         {
@@ -27881,20 +27895,6 @@
           "args": [],
           "access": "Public",
           "member": "IsBound(Umpire.CheckModel.SourceType)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInBlock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInInnerBlock(System.String)"
         },
         {
           "kind": "Expose",
@@ -28013,6 +28013,20 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "IsInBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "TopPart(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.CheckModel.SourceType)"
         },
         {
@@ -28042,20 +28056,6 @@
           "args": [],
           "access": "Public",
           "member": "FilesOf(Umpire.CheckModel.SourceType)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInBlock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInInnerBlock(System.String)"
         },
         {
           "kind": "Expose",
@@ -28575,13 +28575,6 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "PathOf(Umpire.CheckModel.Part)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
           "access": "Public",
           "member": ".ctor(Umpire.CheckModel.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Boolean)"
         },
@@ -28612,13 +28605,6 @@
           "args": [],
           "access": "Public",
           "member": "Follow(Umpire.CheckModel.Part)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Part, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "PathOf(Umpire.CheckModel.Part)"
         },
         {
           "kind": "Expose",
@@ -30111,6 +30097,11 @@
         {
           "kind": "Use",
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
           "args": []
         },
         {
