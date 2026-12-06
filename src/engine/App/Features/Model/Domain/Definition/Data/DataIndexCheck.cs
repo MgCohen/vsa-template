@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Architecture;
+
 static class DataIndexCheck {
     public static DefinitionData Run(DefinitionData data) {
         var count = data.Types.Count;
@@ -7,9 +9,9 @@ static class DataIndexCheck {
         if (data.Kernel is { } kernel) {
             Index(count, kernel, "kernel");
         }
-        Modifiers(count, data.Modifiers, "modifiers");
+        Tags(count, data.Tags, "tags");
         for (var i = 0; i < count; i++) {
-            Modifiers(count, data.Types[i].Modifiers, $"types[{i}]");
+            Tags(count, data.Types[i].Tags, $"types[{i}]");
         }
         var ids = new HashSet<string>(StringComparer.Ordinal);
         for (var i = 0; i < data.Parts.Count; i++) {
@@ -30,7 +32,7 @@ static class DataIndexCheck {
             throw new FormatException($"{at} has the id {part.Id}, and an earlier part has the same id.");
         }
         Index(count, part.Concept, $"{at}.concept");
-        Modifiers(count, part.Modifiers, $"{at}.modifiers");
+        Tags(count, part.Tags, $"{at}.tags");
         foreach (var type in part.Types) {
             Index(count, type, $"{at}.types");
         }
@@ -53,7 +55,7 @@ static class DataIndexCheck {
     static void Selection(int count, Selection selection, string at) {
         foreach (var entry in selection.Entries) {
             Index(count, entry.Concept, $"{at}.entries");
-            Modifiers(count, entry.Modifiers, $"{at}.entries");
+            Tags(count, entry.Tags, $"{at}.entries");
             Filters(count, entry.Filters, $"{at}.entries");
         }
         Filters(count, selection.Filters, $"{at}.filters");
@@ -63,19 +65,19 @@ static class DataIndexCheck {
         switch (verb) {
             case UseVerb use:
                 Selection(count, use.Selection, $"{at}.selection");
-                Modifiers(count, use.Modifiers, at);
+                Tags(count, use.Tags, at);
                 break;
             case CountVerb counted:
                 Index(count, counted.Concept, $"{at}.concept");
-                Modifiers(count, counted.Modifiers, at);
+                Tags(count, counted.Tags, at);
                 break;
             case CountTypesVerb types:
                 Index(count, types.Of, $"{at}.of");
-                Modifiers(count, types.Modifiers, at);
+                Tags(count, types.Tags, at);
                 break;
             case MatchVerb match:
                 Index(count, match.Concept, $"{at}.concept");
-                Modifiers(count, match.Modifiers, at);
+                Tags(count, match.Tags, at);
                 Filters(count, match.Filters, at);
                 break;
         }
@@ -85,14 +87,17 @@ static class DataIndexCheck {
         foreach (var filter in filters) {
             Index(count, filter.Concept, $"{at}.filters");
             if (filter is InFilter pair) {
-                Modifiers(count, pair.Modifiers, $"{at}.filters");
+                Tags(count, pair.Tags, $"{at}.filters");
             }
         }
     }
 
-    static void Modifiers(int count, IReadOnlyList<IModifier> modifiers, string at) {
-        foreach (var required in modifiers.OfType<TypeRequired>()) {
-            Index(count, required.Of, $"{at}.{required.Type}");
+    static void Tags(int count, IReadOnlyTagSet<DataTag> tags, string at) {
+        foreach (var required in tags.All<DataTag.RequiredType>()) {
+            Index(count, required.Of, $"{at}.required-type");
+        }
+        foreach (var required in tags.All<DataTag.NotRequiredType>()) {
+            Index(count, required.Of, $"{at}.not-required-type");
         }
     }
 

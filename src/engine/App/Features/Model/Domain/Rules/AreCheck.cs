@@ -59,7 +59,7 @@ public sealed class AreCheck : ArchCheck {
 
     static string Text(DefinitionData data, Selection selection, SelectionEntry entry) {
         var concept = data.Types[entry.Concept].TypeName.Display;
-        var options = ModifierOptions.Read(entry.Modifiers);
+        var options = OptionTags.Read(entry.Tags);
         var named = new object?[] { options.Access, options.Depth, options.Boundary }.OfType<object>().ToList();
         var filters = selection.Filters.Concat(entry.Filters)
             .Select(f => $"{FilterWord(f)}<{data.Types[f.Concept].TypeName.Display}>");

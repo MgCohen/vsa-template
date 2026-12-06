@@ -1,35 +1,35 @@
 {
   "data": {
-    "version": 5,
+    "version": 6,
     "name": 4,
-    "modifiers": [
-      "allow"
+    "tags": [
+      "use:allow"
     ],
     "types": [
       {
         "name": "System.Object",
         "assembly": "System.Private.CoreLib",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.App",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Component",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Definition",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.ComponentDefinition",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       }
     ],
     "folderAliases": [],
@@ -40,7 +40,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": []
       },
@@ -50,7 +49,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [
           0
         ],
@@ -62,7 +60,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Definition"

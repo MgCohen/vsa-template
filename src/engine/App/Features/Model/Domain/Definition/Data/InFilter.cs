@@ -1,9 +1,11 @@
 namespace Umpire.CheckModel;
 
-public sealed record InFilter(string Type, int Concept, IReadOnlyList<IModifier> Modifiers) : IPairFilter {
+using Umpire.Architecture;
+
+public sealed record InFilter(string Type, int Concept, IReadOnlyTagSet<DataTag> Tags) : IPairFilter {
     public const string In = "in";
 
     public static readonly IReadOnlyList<string> Words = [In];
 
-    public bool IsOther => Modifiers.Any(m => m.Type == Modifier.Other);
+    public bool IsOther => Tags.Has<DataTag.Other>();
 }

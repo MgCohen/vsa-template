@@ -1,10 +1,11 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Architecture;
+
 public sealed record DataPart(
     int Concept,
     string Id,
-    IReadOnlyList<IPartTag> Tags,
-    IReadOnlyList<IModifier> Modifiers,
+    IReadOnlyTagSet<DataTag> Tags,
     IReadOnlyList<int> Types,
     IReadOnlyList<MatchVerb> Matches,
     string? Folder = null,
@@ -14,6 +15,4 @@ public sealed record DataPart(
     int? TakenBy = null) {
     public const string External = "external";
     public const char Separator = ':';
-
-    public bool Has(string tag) => Tags.Any(t => t.Type == tag);
 }

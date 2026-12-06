@@ -1,331 +1,331 @@
 {
   "data": {
-    "version": 5,
+    "version": 6,
     "name": 55,
     "kernel": 28,
-    "modifiers": [
-      "closed",
-      "sameConcept"
+    "tags": [
+      "boundary:closed",
+      "same-concept:yes"
     ],
     "types": [
       {
         "name": "System.Object",
         "assembly": "System.Private.CoreLib",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.App",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Definition",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Kernel",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Definition",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Host",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Hosts",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.Blocks.Core",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.Blocks.Module",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.Blocks.Module+Settings",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.Blocks.Pack",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Analyzers",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+App",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Kernels",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Markers",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Messages",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Modules",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Operations",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Paths",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Scan",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Services",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Utility",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.MessagesComponent",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.MessagesParts+Contracts",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.Module",
         "assembly": "Umpire.Kernels",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Messages.Handlers.HubStep",
         "assembly": "Umpire.Kernels",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Messages.Handlers.Validator`1",
         "assembly": "Umpire.Kernels",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Composition.Plugin",
         "assembly": "Umpire.Vsa.Composition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Composition.VsaKernel",
         "assembly": "Umpire.Vsa.Composition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Contracts.Commands.ICommand`1",
         "assembly": "Umpire.Vsa.Contracts.Commands",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Contracts.Events.IntegrationEvent",
         "assembly": "Umpire.Vsa.Contracts.Events",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Contracts.Requests.IRequest`1",
         "assembly": "Umpire.Vsa.Contracts.Requests",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Contracts.Requests.IResponse",
         "assembly": "Umpire.Vsa.Contracts.Requests",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Composition",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts",
         "assembly": "Umpire.Vsa",
-        "modifiers": [
-          "self"
+        "tags": [
+          "depth:self"
         ]
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts+Commands",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts+Events",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts+Requests",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Domain",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Domain+Shared",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Feature",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers",
         "assembly": "Umpire.Vsa",
-        "modifiers": [
-          "self"
+        "tags": [
+          "depth:self"
         ]
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Commands",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Commands+Hooks",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Events",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Events+Hooks",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Requests",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Infrastructure",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Plugin",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Presenters",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Slice",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Slice+Shared",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Slice+Validators",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.UmpireLibraries",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Views",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.VsaDefinition",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2",
         "assembly": "Umpire.Vsa.Handlers.Commands",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1",
         "assembly": "Umpire.Vsa.Handlers.Commands",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.CommandHandler`2",
         "assembly": "Umpire.Vsa.Handlers.Commands",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Events.AfterEventHook`1",
         "assembly": "Umpire.Vsa.Handlers.Events",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Events.BeforeEventHook`1",
         "assembly": "Umpire.Vsa.Handlers.Events",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1",
         "assembly": "Umpire.Vsa.Handlers.Events",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Requests.RequestHandler`2",
         "assembly": "Umpire.Vsa.Handlers.Requests",
-        "modifiers": []
+        "tags": []
       }
     ],
     "folderAliases": [],
@@ -336,7 +336,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "App"
@@ -348,7 +347,6 @@
           "block",
           "block-place"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Messages"
@@ -357,7 +355,6 @@
         "concept": 23,
         "id": "App:MessagesComponent:MessagesParts.Contracts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Contracts"
@@ -366,7 +363,6 @@
         "concept": 5,
         "id": "App:Host",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Host"
@@ -379,7 +375,6 @@
           "block",
           "block-place"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Packs"
@@ -389,10 +384,8 @@
         "id": "App:{Plugin}",
         "tags": [
           "group",
-          "block"
-        ],
-        "modifiers": [
-          "open"
+          "block",
+          "boundary:open"
         ],
         "types": [],
         "matches": [],
@@ -402,7 +395,6 @@
         "concept": 9,
         "id": "App:{Plugin}:Module.Settings",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "takenBy": 24
@@ -411,7 +403,6 @@
         "concept": 38,
         "id": "App:{Plugin}:Domain",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Domain"
@@ -420,7 +411,6 @@
         "concept": 39,
         "id": "App:{Plugin}:Domain:Domain.Shared",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Shared"
@@ -429,7 +419,6 @@
         "concept": 47,
         "id": "App:{Plugin}:Infrastructure",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Infrastructure"
@@ -438,7 +427,6 @@
         "concept": 49,
         "id": "App:{Plugin}:Presenters",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Presenters"
@@ -447,7 +435,6 @@
         "concept": 34,
         "id": "App:{Plugin}:Contracts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Contracts"
@@ -456,7 +443,6 @@
         "concept": 37,
         "id": "App:{Plugin}:Contracts:Contracts.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [
           31,
           32
@@ -468,7 +454,6 @@
         "concept": 36,
         "id": "App:{Plugin}:Contracts:Contracts.Events",
         "tags": [],
-        "modifiers": [],
         "types": [
           30
         ],
@@ -479,7 +464,6 @@
         "concept": 35,
         "id": "App:{Plugin}:Contracts:Contracts.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [
           29
         ],
@@ -490,7 +474,6 @@
         "concept": 41,
         "id": "App:{Plugin}:Handlers",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Handlers"
@@ -499,7 +482,6 @@
         "concept": 46,
         "id": "App:{Plugin}:Handlers:Handlers.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [
           62
         ],
@@ -510,7 +492,6 @@
         "concept": 44,
         "id": "App:{Plugin}:Handlers:Handlers.Events",
         "tags": [],
-        "modifiers": [],
         "types": [
           61
         ],
@@ -521,7 +502,6 @@
         "concept": 45,
         "id": "App:{Plugin}:Handlers:Handlers.Events:Handlers.Events.Hooks",
         "tags": [],
-        "modifiers": [],
         "types": [
           60,
           59
@@ -537,7 +517,6 @@
         "concept": 42,
         "id": "App:{Plugin}:Handlers:Handlers.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [
           58
         ],
@@ -548,7 +527,6 @@
         "concept": 43,
         "id": "App:{Plugin}:Handlers:Handlers.Commands:Handlers.Commands.Hooks",
         "tags": [],
-        "modifiers": [],
         "types": [
           57,
           56
@@ -567,7 +545,6 @@
           "group",
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Features"
@@ -576,7 +553,6 @@
         "concept": 9,
         "id": "App:{Feature}:Module.Settings",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "takenBy": 24
@@ -585,7 +561,6 @@
         "concept": 38,
         "id": "App:{Feature}:Domain",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Domain"
@@ -594,7 +569,6 @@
         "concept": 39,
         "id": "App:{Feature}:Domain:Domain.Shared",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Shared"
@@ -603,7 +577,6 @@
         "concept": 47,
         "id": "App:{Feature}:Infrastructure",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Infrastructure"
@@ -612,7 +585,6 @@
         "concept": 49,
         "id": "App:{Feature}:Presenters",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Presenters"
@@ -621,7 +593,6 @@
         "concept": 51,
         "id": "App:{Feature}:Slice.Shared",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Slices/Shared"
@@ -633,7 +604,6 @@
           "group",
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Slices"
@@ -642,7 +612,6 @@
         "concept": 37,
         "id": "App:{Feature}:{Slice}:Contracts.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [
           31,
           32
@@ -653,7 +622,6 @@
         "concept": 36,
         "id": "App:{Feature}:{Slice}:Contracts.Events",
         "tags": [],
-        "modifiers": [],
         "types": [
           30
         ],
@@ -663,7 +631,6 @@
         "concept": 35,
         "id": "App:{Feature}:{Slice}:Contracts.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [
           29
         ],
@@ -673,7 +640,6 @@
         "concept": 46,
         "id": "App:{Feature}:{Slice}:Handlers.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [
           62
         ],
@@ -694,7 +660,6 @@
         "concept": 44,
         "id": "App:{Feature}:{Slice}:Handlers.Events",
         "tags": [],
-        "modifiers": [],
         "types": [
           61
         ],
@@ -704,7 +669,6 @@
         "concept": 42,
         "id": "App:{Feature}:{Slice}:Handlers.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [
           58
         ],
@@ -725,7 +689,6 @@
         "concept": 45,
         "id": "App:{Feature}:{Slice}:Handlers.Events.Hooks",
         "tags": [],
-        "modifiers": [],
         "types": [
           60,
           59
@@ -741,7 +704,6 @@
         "concept": 43,
         "id": "App:{Feature}:{Slice}:Handlers.Commands.Hooks",
         "tags": [],
-        "modifiers": [],
         "types": [
           57,
           56
@@ -757,7 +719,6 @@
         "concept": 52,
         "id": "App:{Feature}:{Slice}:Slice.Validators",
         "tags": [],
-        "modifiers": [],
         "types": [
           26
         ],
@@ -769,7 +730,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Definition"
@@ -781,7 +741,6 @@
           "block",
           "block-place"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "framework/Kernel"
@@ -790,7 +749,6 @@
         "concept": 12,
         "id": "Core:KernelParts.App",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "App"
@@ -799,7 +757,6 @@
         "concept": 13,
         "id": "Core:KernelParts.Kernels",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Kernels"
@@ -808,7 +765,6 @@
         "concept": 6,
         "id": "Core:Hosts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Hosts"
@@ -817,7 +773,6 @@
         "concept": 17,
         "id": "Core:KernelParts.Operations",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Operations"
@@ -826,7 +781,6 @@
         "concept": 15,
         "id": "Core:KernelParts.Messages",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Messages"
@@ -835,7 +789,6 @@
         "concept": 16,
         "id": "Core:KernelParts.Modules",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Modules"
@@ -844,7 +797,6 @@
         "concept": 19,
         "id": "Core:KernelParts.Scan",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Scan"
@@ -853,7 +805,6 @@
         "concept": 20,
         "id": "Core:KernelParts.Services",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Services"
@@ -862,7 +813,6 @@
         "concept": 21,
         "id": "Core:KernelParts.Utility",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Utility"
@@ -871,7 +821,6 @@
         "concept": 18,
         "id": "Core:KernelParts.Paths",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Paths"
@@ -880,7 +829,6 @@
         "concept": 11,
         "id": "Core:KernelParts.Analyzers",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Analyzers"
@@ -889,7 +837,6 @@
         "concept": 14,
         "id": "Core:KernelParts.Markers",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Markers"
@@ -898,7 +845,6 @@
         "concept": 54,
         "id": "Views",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Views"
@@ -910,7 +856,6 @@
           "block",
           "kernel-root"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Kernel"
@@ -919,7 +864,6 @@
         "concept": 38,
         "id": "Kernel:Domain",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Domain"
@@ -928,7 +872,6 @@
         "concept": 47,
         "id": "Kernel:Infrastructure",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Infrastructure"
@@ -937,7 +880,6 @@
         "concept": 49,
         "id": "Kernel:Presenters",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Presenters"
@@ -946,7 +888,6 @@
         "concept": 34,
         "id": "Kernel:Contracts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Contracts"
@@ -955,7 +896,6 @@
         "concept": 37,
         "id": "Kernel:Contracts:Contracts.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [
           31,
           32
@@ -967,7 +907,6 @@
         "concept": 36,
         "id": "Kernel:Contracts:Contracts.Events",
         "tags": [],
-        "modifiers": [],
         "types": [
           30
         ],
@@ -978,7 +917,6 @@
         "concept": 35,
         "id": "Kernel:Contracts:Contracts.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [
           29
         ],
@@ -989,7 +927,6 @@
         "concept": 41,
         "id": "Kernel:Handlers",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Handlers"
@@ -998,7 +935,6 @@
         "concept": 46,
         "id": "Kernel:Handlers:Handlers.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [
           62
         ],
@@ -1009,7 +945,6 @@
         "concept": 44,
         "id": "Kernel:Handlers:Handlers.Events",
         "tags": [],
-        "modifiers": [],
         "types": [
           61
         ],
@@ -1020,7 +955,6 @@
         "concept": 42,
         "id": "Kernel:Handlers:Handlers.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [
           58
         ],
@@ -1031,7 +965,6 @@
         "concept": 54,
         "id": "Kernel:Views",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Views"
@@ -1040,7 +973,6 @@
         "concept": 33,
         "id": "Kernel:Composition",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Composition"
@@ -1049,7 +981,6 @@
         "concept": 53,
         "id": "UmpireLibraries",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "UmpireLibraries",
@@ -1063,7 +994,7 @@
           "entries": [
             {
               "concept": 52,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1080,39 +1011,39 @@
             "entries": [
               {
                 "concept": 41,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 34,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 23,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 51,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 38,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               },
               {
                 "concept": 39,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1125,7 +1056,7 @@
           "entries": [
             {
               "concept": 52,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1142,17 +1073,17 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1170,7 +1101,7 @@
           "entries": [
             {
               "concept": 52,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1187,37 +1118,37 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 46,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               },
               {
                 "concept": 44,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               },
               {
                 "concept": 42,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               }
@@ -1236,7 +1167,7 @@
           "entries": [
             {
               "concept": 52,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1253,37 +1184,37 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 46,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               },
               {
                 "concept": 44,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               },
               {
                 "concept": 42,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               }
@@ -1302,7 +1233,7 @@
           "entries": [
             {
               "concept": 3,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1314,7 +1245,7 @@
             "entries": [
               {
                 "concept": 3,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1327,7 +1258,7 @@
           "entries": [
             {
               "concept": 38,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1339,7 +1270,7 @@
             "entries": [
               {
                 "concept": 39,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1352,7 +1283,7 @@
           "entries": [
             {
               "concept": 47,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1364,7 +1295,7 @@
             "entries": [
               {
                 "concept": 38,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1377,7 +1308,7 @@
           "entries": [
             {
               "concept": 47,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1389,26 +1320,26 @@
             "entries": [
               {
                 "concept": 41,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               },
               {
                 "concept": 34,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               },
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 23,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1421,7 +1352,7 @@
           "entries": [
             {
               "concept": 34,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1433,7 +1364,7 @@
             "entries": [
               {
                 "concept": 23,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1446,7 +1377,7 @@
           "entries": [
             {
               "concept": 41,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1458,7 +1389,7 @@
             "entries": [
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1471,7 +1402,7 @@
           "entries": [
             {
               "concept": 49,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1483,39 +1414,39 @@
             "entries": [
               {
                 "concept": 34,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 23,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 37,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               },
               {
                 "concept": 39,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               },
               {
                 "concept": 51,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               }
@@ -1529,7 +1460,7 @@
           "entries": [
             {
               "concept": 49,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1541,7 +1472,7 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1559,7 +1490,7 @@
           "entries": [
             {
               "concept": 49,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1571,7 +1502,7 @@
             "entries": [
               {
                 "concept": 44,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1589,22 +1520,22 @@
           "entries": [
             {
               "concept": 37,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 36,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 35,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 51,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1616,22 +1547,22 @@
             "entries": [
               {
                 "concept": 34,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 23,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 39,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 51,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1644,7 +1575,7 @@
           "entries": [
             {
               "concept": 51,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1656,17 +1587,17 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1684,7 +1615,7 @@
           "entries": [
             {
               "concept": 51,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1696,17 +1627,17 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1724,27 +1655,27 @@
           "entries": [
             {
               "concept": 46,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 44,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 42,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 45,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 43,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1756,50 +1687,50 @@
             "entries": [
               {
                 "concept": 41,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 34,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 23,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 51,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 38,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               },
               {
                 "concept": 47,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               }
@@ -1813,7 +1744,7 @@
           "entries": [
             {
               "concept": 46,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1825,7 +1756,7 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1838,7 +1769,7 @@
           "entries": [
             {
               "concept": 45,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1850,7 +1781,7 @@
             "entries": [
               {
                 "concept": 44,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1863,7 +1794,7 @@
           "entries": [
             {
               "concept": 43,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1875,7 +1806,7 @@
             "entries": [
               {
                 "concept": 42,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1888,7 +1819,7 @@
           "entries": [
             {
               "concept": 48,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1900,14 +1831,14 @@
             "entries": [
               {
                 "concept": 40,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
             "filters": []
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -1916,7 +1847,7 @@
           "entries": [
             {
               "concept": 38,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1933,8 +1864,8 @@
             "entries": [
               {
                 "concept": 38,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               }
@@ -1943,14 +1874,14 @@
               {
                 "type": "in",
                 "concept": 48,
-                "modifiers": [
+                "tags": [
                   "other"
                 ]
               }
             ]
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -1959,7 +1890,7 @@
           "entries": [
             {
               "concept": 40,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -1971,7 +1902,7 @@
             "entries": [
               {
                 "concept": 39,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -1979,7 +1910,7 @@
               {
                 "type": "in",
                 "concept": 40,
-                "modifiers": [
+                "tags": [
                   "other"
                 ]
               }
@@ -1992,13 +1923,13 @@
           "entries": [
             {
               "concept": 49,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 40,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -2016,8 +1947,8 @@
             "entries": [
               {
                 "concept": 39,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               }
@@ -2026,7 +1957,7 @@
               {
                 "type": "in",
                 "concept": 40,
-                "modifiers": [
+                "tags": [
                   "other"
                 ]
               }
@@ -2039,27 +1970,27 @@
           "entries": [
             {
               "concept": 46,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 44,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 42,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 45,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 43,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2076,15 +2007,15 @@
             "entries": [
               {
                 "concept": 35,
-                "modifiers": [
-                  "open"
+                "tags": [
+                  "boundary:open"
                 ],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [
-                  "open"
+                "tags": [
+                  "boundary:open"
                 ],
                 "filters": []
               }
@@ -2098,8 +2029,8 @@
           "entries": [
             {
               "concept": 8,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -2112,28 +2043,28 @@
             "entries": [
               {
                 "concept": 3,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 22,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 53,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 48,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               }
@@ -2147,8 +2078,8 @@
           "entries": [
             {
               "concept": 8,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -2161,16 +2092,16 @@
             "entries": [
               {
                 "concept": 48,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               }
             ],
             "filters": []
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -2179,8 +2110,8 @@
           "entries": [
             {
               "concept": 40,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -2193,8 +2124,8 @@
             "entries": [
               {
                 "concept": 40,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               }
@@ -2208,8 +2139,8 @@
           "entries": [
             {
               "concept": 8,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -2222,8 +2153,8 @@
             "entries": [
               {
                 "concept": 9,
-                "modifiers": [
-                  "public"
+                "tags": [
+                  "access:public"
                 ],
                 "filters": []
               }
@@ -2242,7 +2173,7 @@
           "entries": [
             {
               "concept": 9,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2254,22 +2185,22 @@
             "entries": [
               {
                 "concept": 3,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 22,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 53,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2282,7 +2213,7 @@
           "entries": [
             {
               "concept": 9,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2294,8 +2225,8 @@
             "entries": [
               {
                 "concept": 8,
-                "modifiers": [
-                  "internal"
+                "tags": [
+                  "access:internal"
                 ],
                 "filters": []
               }
@@ -2314,8 +2245,8 @@
           "entries": [
             {
               "concept": 40,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -2328,14 +2259,14 @@
             "entries": [
               {
                 "concept": 33,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
             "filters": []
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -2344,7 +2275,7 @@
           "entries": [
             {
               "concept": 5,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2356,17 +2287,17 @@
             "entries": [
               {
                 "concept": 33,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 7,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 53,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2379,7 +2310,7 @@
           "entries": [
             {
               "concept": 54,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2391,7 +2322,7 @@
             "entries": [
               {
                 "concept": 49,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2404,7 +2335,7 @@
           "entries": [
             {
               "concept": 54,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2416,7 +2347,7 @@
             "entries": [
               {
                 "concept": 6,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2434,7 +2365,7 @@
           "entries": [
             {
               "concept": 54,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2446,7 +2377,7 @@
             "entries": [
               {
                 "concept": 53,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2459,7 +2390,7 @@
           "entries": [
             {
               "concept": 5,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2471,7 +2402,7 @@
             "entries": [
               {
                 "concept": 10,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2484,8 +2415,8 @@
           "entries": [
             {
               "concept": 1,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -2498,32 +2429,32 @@
             "entries": [
               {
                 "concept": 5,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 2,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 33,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 7,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 53,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 10,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2536,7 +2467,7 @@
           "entries": [
             {
               "concept": 2,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2548,12 +2479,12 @@
             "entries": [
               {
                 "concept": 7,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 53,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2566,7 +2497,7 @@
           "entries": [
             {
               "concept": 5,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2578,7 +2509,7 @@
             "entries": [
               {
                 "concept": 2,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2591,7 +2522,7 @@
           "entries": [
             {
               "concept": 5,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2603,8 +2534,8 @@
             "entries": [
               {
                 "concept": 8,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               }
@@ -2618,12 +2549,12 @@
           "entries": [
             {
               "concept": 40,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 48,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2635,7 +2566,7 @@
             "entries": [
               {
                 "concept": 10,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2648,40 +2579,40 @@
           "entries": [
             {
               "concept": 38,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 47,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 49,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 54,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 33,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 34,
-              "modifiers": [
-                "withChildren"
+              "tags": [
+                "depth:with-children"
               ],
               "filters": []
             },
             {
               "concept": 41,
-              "modifiers": [
-                "withChildren"
+              "tags": [
+                "depth:with-children"
               ],
               "filters": []
             }
@@ -2699,40 +2630,40 @@
             "entries": [
               {
                 "concept": 38,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 47,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 49,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 54,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 33,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 34,
-                "modifiers": [
-                  "withChildren"
+                "tags": [
+                  "depth:with-children"
                 ],
                 "filters": []
               },
               {
                 "concept": 41,
-                "modifiers": [
-                  "withChildren"
+                "tags": [
+                  "depth:with-children"
                 ],
                 "filters": []
               }
@@ -2744,8 +2675,8 @@
               }
             ]
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -2754,7 +2685,7 @@
           "entries": [
             {
               "concept": 47,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2771,7 +2702,7 @@
             "entries": [
               {
                 "concept": 38,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2789,7 +2720,7 @@
           "entries": [
             {
               "concept": 36,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2806,7 +2737,7 @@
             "entries": [
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2824,7 +2755,7 @@
           "entries": [
             {
               "concept": 46,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2841,7 +2772,7 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2859,7 +2790,7 @@
           "entries": [
             {
               "concept": 44,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2876,7 +2807,7 @@
             "entries": [
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2894,7 +2825,7 @@
           "entries": [
             {
               "concept": 42,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2911,7 +2842,7 @@
             "entries": [
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2929,17 +2860,17 @@
           "entries": [
             {
               "concept": 49,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 54,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 33,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -2956,17 +2887,17 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 36,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 44,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -2984,12 +2915,12 @@
           "entries": [
             {
               "concept": 54,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 33,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3006,7 +2937,7 @@
             "entries": [
               {
                 "concept": 49,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -3024,7 +2955,7 @@
           "entries": [
             {
               "concept": 33,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3041,17 +2972,17 @@
             "entries": [
               {
                 "concept": 35,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 46,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 42,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -3069,25 +3000,25 @@
           "entries": [
             {
               "concept": 1,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             },
             {
               "concept": 5,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 2,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 3,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -3100,14 +3031,14 @@
             "entries": [
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
             "filters": []
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -3116,23 +3047,23 @@
           "entries": [
             {
               "concept": 38,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 54,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 33,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             },
             {
               "concept": 34,
-              "modifiers": [
-                "withChildren"
+              "tags": [
+                "depth:with-children"
               ],
               "filters": []
             }
@@ -3150,14 +3081,14 @@
             "entries": [
               {
                 "concept": 15,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
             "filters": []
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -3166,7 +3097,7 @@
           "entries": [
             {
               "concept": 15,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3178,16 +3109,16 @@
             "entries": [
               {
                 "concept": 3,
-                "modifiers": [
-                  "self"
+                "tags": [
+                  "depth:self"
                 ],
                 "filters": []
               }
             ],
             "filters": []
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -3196,7 +3127,7 @@
           "entries": [
             {
               "concept": 15,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3208,40 +3139,40 @@
             "entries": [
               {
                 "concept": 38,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 47,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 49,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 54,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 33,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 34,
-                "modifiers": [
-                  "withChildren"
+                "tags": [
+                  "depth:with-children"
                 ],
                 "filters": []
               },
               {
                 "concept": 41,
-                "modifiers": [
-                  "withChildren"
+                "tags": [
+                  "depth:with-children"
                 ],
                 "filters": []
               }
@@ -3253,8 +3184,8 @@
               }
             ]
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -3263,7 +3194,7 @@
           "entries": [
             {
               "concept": 44,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3275,14 +3206,14 @@
             "entries": [
               {
                 "concept": 37,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
             "filters": []
           },
-          "modifiers": [
-            "deny"
+          "tags": [
+            "use:deny"
           ]
         }
       },
@@ -3291,7 +3222,7 @@
           "entries": [
             {
               "concept": 10,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3313,8 +3244,8 @@
           "entries": [
             {
               "concept": 8,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -3337,8 +3268,8 @@
           "entries": [
             {
               "concept": 8,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -3361,8 +3292,8 @@
           "entries": [
             {
               "concept": 48,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }
@@ -3385,7 +3316,7 @@
           "entries": [
             {
               "concept": 40,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3407,7 +3338,7 @@
           "entries": [
             {
               "concept": 50,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3429,7 +3360,7 @@
           "entries": [
             {
               "concept": 50,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3438,8 +3369,8 @@
         "verb": {
           "type": "count",
           "concept": 41,
-          "modifiers": [
-            "oneKind"
+          "tags": [
+            "one-kind"
           ]
         }
       },
@@ -3448,7 +3379,7 @@
           "entries": [
             {
               "concept": 37,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3462,8 +3393,8 @@
         "verb": {
           "type": "count",
           "concept": 46,
-          "modifiers": [
-            "self"
+          "tags": [
+            "depth:self"
           ],
           "limits": [
             {
@@ -3478,7 +3409,7 @@
           "entries": [
             {
               "concept": 35,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3492,8 +3423,8 @@
         "verb": {
           "type": "count",
           "concept": 42,
-          "modifiers": [
-            "self"
+          "tags": [
+            "depth:self"
           ],
           "limits": [
             {
@@ -3508,7 +3439,7 @@
           "entries": [
             {
               "concept": 37,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -3535,7 +3466,7 @@
           "entries": [
             {
               "concept": 39,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],

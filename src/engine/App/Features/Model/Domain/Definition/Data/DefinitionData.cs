@@ -1,15 +1,17 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Architecture;
+
 public sealed record DefinitionData(
     int Version,
     int Name,
     int? Kernel,
-    IReadOnlyList<IModifier> Modifiers,
+    IReadOnlyTagSet<DataTag> Tags,
     IReadOnlyList<DataType> Types,
     IReadOnlyList<FolderAlias> FolderAliases,
     IReadOnlyList<DataPart> Parts,
     IReadOnlyList<DataRule> Rules) {
-    public const int CurrentVersion = 5;
+    public const int CurrentVersion = 6;
 
     public TypeName NameType => Types[Name].TypeName;
 

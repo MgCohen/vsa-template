@@ -1,90 +1,90 @@
 {
   "data": {
-    "version": 5,
+    "version": 6,
     "name": 4,
-    "modifiers": [
-      "allow"
+    "tags": [
+      "use:allow"
     ],
     "types": [
       {
         "name": "Umpire.Architecture.Blocks.App",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Definition",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Hosts",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.Blocks.Core",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelDefinition",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Analyzers",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+App",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Kernels",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Markers",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Messages",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Modules",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Operations",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Paths",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Scan",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Services",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.KernelParts+Utility",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       }
     ],
     "folderAliases": [],
@@ -95,7 +95,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": []
       },
@@ -105,7 +104,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": []
       },
@@ -113,7 +111,6 @@
         "concept": 6,
         "id": "App:Core:KernelParts.App",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "App"
@@ -122,7 +119,6 @@
         "concept": 7,
         "id": "App:Core:KernelParts.Kernels",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Kernels"
@@ -131,7 +127,6 @@
         "concept": 2,
         "id": "App:Core:Hosts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Hosts"
@@ -140,7 +135,6 @@
         "concept": 11,
         "id": "App:Core:KernelParts.Operations",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Operations"
@@ -149,7 +143,6 @@
         "concept": 9,
         "id": "App:Core:KernelParts.Messages",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Messages"
@@ -158,7 +151,6 @@
         "concept": 10,
         "id": "App:Core:KernelParts.Modules",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Modules"
@@ -167,7 +159,6 @@
         "concept": 13,
         "id": "App:Core:KernelParts.Scan",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Scan"
@@ -176,7 +167,6 @@
         "concept": 14,
         "id": "App:Core:KernelParts.Services",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Services"
@@ -185,7 +175,6 @@
         "concept": 15,
         "id": "App:Core:KernelParts.Utility",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Utility"
@@ -194,7 +183,6 @@
         "concept": 12,
         "id": "App:Core:KernelParts.Paths",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Paths"
@@ -203,7 +191,6 @@
         "concept": 5,
         "id": "App:Core:KernelParts.Analyzers",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Analyzers"
@@ -212,7 +199,6 @@
         "concept": 8,
         "id": "App:Core:KernelParts.Markers",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Markers"
@@ -223,7 +209,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Definition"

@@ -29,7 +29,7 @@ public sealed class DefinitionExport {
         : [.. new[] { count.Min is { } low ? new Limit(Limit.AtLeast, low) : null, count.Max is { } high ? new Limit(Limit.AtMost, high) : null }
             .OfType<Limit>()];
 
-    static IReadOnlyList<IModifier> OneKind(Api.Count count) => count.OneKind ? [new Modifier(Modifier.OneKind)] : [];
+    static DataTag.OneKind? OneKind(Api.Count count) => count.OneKind ? new DataTag.OneKind() : null;
 
     DefinitionData Make() {
         var compiled = resolved.Compiled;
@@ -44,7 +44,7 @@ public sealed class DefinitionExport {
             DefinitionData.CurrentVersion,
             types[resolved.Definition.GetType()],
             kernel is null ? null : types[kernel],
-            ModifierOptions.Of(resolved.Config.Defaults),
+            OptionTags.Set(OptionTags.Of(resolved.Config.Defaults)),
             [.. types.Keys.OrderBy(t => types[t]).Select(TypeRow)],
             [.. resolved.Config.FolderAliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
             rows,
@@ -80,7 +80,7 @@ public sealed class DefinitionExport {
 
     DataType TypeRow(Type type) {
         var concept = resolved.Parts.FirstOrDefault(p => p.Concept!.GetType() == type);
-        return new DataType(type.FullName!, Assembly(type), concept is null ? [] : ModifierOptions.Of(concept.ConceptOptions));
+        return new DataType(type.FullName!, Assembly(type), OptionTags.Set(concept is null ? [] : OptionTags.Of(concept.ConceptOptions)));
     }
 
     DataPart Row(Api.Part part) {
@@ -88,8 +88,7 @@ public sealed class DefinitionExport {
         return new DataPart(
             types[part.Concept!.GetType()],
             id,
-            Tags(part),
-            [.. ModifierOptions.Of(part.OwnOptions), .. part.RequiredAtCallSite.Select(Required)],
+            OptionTags.Set(Tags(part), OptionTags.Of(part.OwnOptions), part.RequiredAtCallSite.Select(Required)),
             [.. part.Types.Select(t => types[t])],
             [.. part.Matches.Select(Match)],
             part.Folder,
@@ -112,25 +111,26 @@ public sealed class DefinitionExport {
         return id;
     }
 
-    static IReadOnlyList<IPartTag> Tags(Api.Part part) => [.. new[] {
-        part.IsGroup ? PartTag.Group : null,
-        part.Concept is Api.Blocks.Block ? PartTag.Block : null,
-        part.IsBlockPlace ? PartTag.BlockPlace : null,
-        part.IsKernelRoot ? PartTag.KernelRoot : null,
-    }.OfType<string>().Select(tag => new PartTag(tag))];
+    static IEnumerable<DataTag?> Tags(Api.Part part) => [
+        part.IsGroup ? new DataTag.Group() : null,
+        part.Concept is Api.Blocks.Block ? new DataTag.Block() : null,
+        part.IsBlockPlace ? new DataTag.BlockPlace() : null,
+        part.IsKernelRoot ? new DataTag.KernelRoot() : null,
+    ];
 
-    IModifier Required(KeyValuePair<Type, bool> required) =>
-        new TypeRequired(required.Value ? TypeRequired.Required : TypeRequired.NotRequired, types[required.Key]);
+    DataTag? Required(KeyValuePair<Type, bool> required) => required.Value
+        ? new DataTag.RequiredType(types[required.Key])
+        : new DataTag.NotRequiredType(types[required.Key]);
 
     MatchVerb Match(Api.Match match) => new(
-        MatchVerb.Match, types[match.Taken], match.IsReverse ? [new Modifier(Modifier.Reverse)] : [],
-        match.Group is { } group ? [new InFilter(InFilter.In, types[group], [])] : []);
+        MatchVerb.Match, types[match.Taken], OptionTags.Set([match.IsReverse ? new DataTag.Reverse() : null]),
+        match.Group is { } group ? [new InFilter(InFilter.In, types[group], OptionTags.Set())] : []);
 
     Selection Selection(IReadOnlyList<Api.Entry> entries) {
         var shared = entries.Count > 0 && entries.All(e => e.Filters.SequenceEqual(entries[0].Filters));
         return new Selection(
             [.. entries.Select(e => new SelectionEntry(
-                types[e.Target], ModifierOptions.Of(e.Depth, e.Access, e.Boundary), shared ? [] : Filters(e.Filters)))],
+                types[e.Target], OptionTags.Set(OptionTags.Of(e.Depth, e.Access, e.Boundary)), shared ? [] : Filters(e.Filters)))],
             shared ? Filters(entries[0].Filters) : []);
     }
 
@@ -138,20 +138,20 @@ public sealed class DefinitionExport {
 
     IFilter Filter(Api.Filter filter) => filter.Kind switch {
         Api.FilterKind.Under => new UnderFilter(UnderFilter.Under, types[filter.Target]),
-        Api.FilterKind.InSame => new InFilter(InFilter.In, types[filter.Target], []),
-        _ => new InFilter(InFilter.In, types[filter.Target], [new Modifier(Modifier.Other)]),
+        Api.FilterKind.InSame => new InFilter(InFilter.In, types[filter.Target], OptionTags.Set()),
+        _ => new InFilter(InFilter.In, types[filter.Target], OptionTags.Set([new DataTag.Other()])),
     };
 
     DataRule Use(Api.Rule rule) => new(
         Selection(rule.From),
-        new UseVerb(UseVerb.Use, Selection(rule.Targets), rule.Permission == Api.Permission.Deny ? [new Modifier(Modifier.Deny)] : []));
+        new UseVerb(UseVerb.Use, Selection(rule.Targets), OptionTags.Set([rule.Permission == Api.Permission.Deny ? DataTag.Use.Deny : null])));
 
     DataRule Count(Api.Count count) => new(
         Selection(count.Subjects),
         count.Types
-            ? new CountTypesVerb(CountTypesVerb.CountTypes, types[count.Counted], OneKind(count), Limits(count))
+            ? new CountTypesVerb(CountTypesVerb.CountTypes, types[count.Counted], OptionTags.Set([OneKind(count)]), Limits(count))
             : new CountVerb(CountVerb.Count, types[count.Counted],
-                [.. ModifierOptions.Of(count.Depth, null, null), .. OneKind(count)], Limits(count)));
+                OptionTags.Set(OptionTags.Of(count.Depth, null, null), [OneKind(count)]), Limits(count)));
 
     DataRule Trait(Api.TraitRule rule) => new(
         Selection(rule.Subjects),

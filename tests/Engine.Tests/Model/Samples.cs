@@ -8,11 +8,15 @@ static class Samples {
     public static readonly TypeName Data = Concept("Data");
 
     public static DefinitionData LayersData => new(
-        DefinitionData.CurrentVersion, 0, null, [],
-        [new DataType("Layers", "Sample.Definition", []), new DataType(Data.FullName, Data.Assembly, []), new DataType(Ui.FullName, Ui.Assembly, [])],
+        DefinitionData.CurrentVersion, 0, null, OptionTags.Set(),
+        [
+            new DataType("Layers", "Sample.Definition", OptionTags.Set()),
+            new DataType(Data.FullName, Data.Assembly, OptionTags.Set()),
+            new DataType(Ui.FullName, Ui.Assembly, OptionTags.Set()),
+        ],
         [],
         [Row(2, "Ui"), Row(1, "Data")],
-        [new DataRule(Select(2), new UseVerb(UseVerb.Use, Select(1), []))]);
+        [new DataRule(Select(2), new UseVerb(UseVerb.Use, Select(1), OptionTags.Set()))]);
 
     public static Definition Layers => new(
         Definition.CurrentFormat,
@@ -31,9 +35,9 @@ static class Samples {
 
     public static RuleEntry Entry(TypeName concept) => new(concept, []);
 
-    public static DataPart Row(int concept, string folder) => new(concept, folder, [], [], [], [], folder);
+    public static DataPart Row(int concept, string folder) => new(concept, folder, OptionTags.Set(), [], [], folder);
 
-    public static Selection Select(int concept) => new([new SelectionEntry(concept, [], [])], []);
+    public static Selection Select(int concept) => new([new SelectionEntry(concept, OptionTags.Set(), [])], []);
 
     public static PartDefinition Part(TypeName concept, string folder, params PartDefinition[] children) =>
         new(concept, false, false, false, false, false, Deny, [], children, folder);

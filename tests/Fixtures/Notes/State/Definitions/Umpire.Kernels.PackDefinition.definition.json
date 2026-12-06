@@ -1,114 +1,114 @@
 {
   "data": {
-    "version": 5,
+    "version": 6,
     "name": 5,
-    "modifiers": [
-      "sameConcept"
+    "tags": [
+      "same-concept:yes"
     ],
     "types": [
       {
         "name": "Umpire.Architecture.Blocks.App",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Definition",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Kernel",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Definition",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.Kernel",
         "assembly": "Umpire.Kernels",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.PackDefinition",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.PackParts+Tests",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Composition",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts",
         "assembly": "Umpire.Vsa",
-        "modifiers": [
-          "self"
+        "tags": [
+          "depth:self"
         ]
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts+Commands",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts+Events",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Contracts+Requests",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Domain",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers",
         "assembly": "Umpire.Vsa",
-        "modifiers": [
-          "self"
+        "tags": [
+          "depth:self"
         ]
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Commands",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Events",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Handlers+Requests",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Infrastructure",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Presenters",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Vsa.Definition.Views",
         "assembly": "Umpire.Vsa",
-        "modifiers": []
+        "tags": []
       }
     ],
     "folderAliases": [],
@@ -119,7 +119,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": []
       },
@@ -127,7 +126,6 @@
         "concept": 6,
         "id": "App:PackParts.Tests",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Tests"
@@ -138,7 +136,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Definition"
@@ -150,7 +147,6 @@
           "block",
           "kernel-root"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Kernel"
@@ -159,7 +155,6 @@
         "concept": 12,
         "id": "Kernel:Domain",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Domain"
@@ -168,7 +163,6 @@
         "concept": 17,
         "id": "Kernel:Infrastructure",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Infrastructure"
@@ -177,7 +171,6 @@
         "concept": 18,
         "id": "Kernel:Presenters",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Presenters"
@@ -186,7 +179,6 @@
         "concept": 8,
         "id": "Kernel:Contracts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Contracts"
@@ -195,7 +187,6 @@
         "concept": 11,
         "id": "Kernel:Contracts:Contracts.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Requests"
@@ -204,7 +195,6 @@
         "concept": 10,
         "id": "Kernel:Contracts:Contracts.Events",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Events"
@@ -213,7 +203,6 @@
         "concept": 9,
         "id": "Kernel:Contracts:Contracts.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Commands"
@@ -222,7 +211,6 @@
         "concept": 13,
         "id": "Kernel:Handlers",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Handlers"
@@ -231,7 +219,6 @@
         "concept": 16,
         "id": "Kernel:Handlers:Handlers.Requests",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Requests"
@@ -240,7 +227,6 @@
         "concept": 15,
         "id": "Kernel:Handlers:Handlers.Events",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Events"
@@ -249,7 +235,6 @@
         "concept": 14,
         "id": "Kernel:Handlers:Handlers.Commands",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Commands"
@@ -258,7 +243,6 @@
         "concept": 19,
         "id": "Kernel:Views",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Views"
@@ -267,7 +251,6 @@
         "concept": 7,
         "id": "Kernel:Composition",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Composition"
@@ -279,7 +262,7 @@
           "entries": [
             {
               "concept": 1,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -291,7 +274,7 @@
             "entries": [
               {
                 "concept": 2,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -304,7 +287,7 @@
           "entries": [
             {
               "concept": 6,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -316,12 +299,12 @@
             "entries": [
               {
                 "concept": 1,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               },
               {
                 "concept": 2,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -334,7 +317,7 @@
           "entries": [
             {
               "concept": 2,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -346,7 +329,7 @@
             "entries": [
               {
                 "concept": 2,
-                "modifiers": [],
+                "tags": [],
                 "filters": []
               }
             ],
@@ -359,7 +342,7 @@
           "entries": [
             {
               "concept": 1,
-              "modifiers": [],
+              "tags": [],
               "filters": []
             }
           ],
@@ -381,8 +364,8 @@
           "entries": [
             {
               "concept": 2,
-              "modifiers": [
-                "self"
+              "tags": [
+                "depth:self"
               ],
               "filters": []
             }

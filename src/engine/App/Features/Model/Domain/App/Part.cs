@@ -33,9 +33,9 @@ public sealed class Part {
     public string Path { get; }
     public string Folder => row.Folder ?? "";
     public bool HasFolder => row.Folder is not null;
-    public bool IsGroup => row.Has(PartTag.Group);
-    public bool IsBlockPlace => row.Has(PartTag.BlockPlace);
-    public bool IsKernelRoot => row.Has(PartTag.KernelRoot);
+    public bool IsGroup => row.Tags.Has<DataTag.Group>();
+    public bool IsBlockPlace => row.Tags.Has<DataTag.BlockPlace>();
+    public bool IsKernelRoot => row.Tags.Has<DataTag.KernelRoot>();
     public bool IsApp => Is(Parts.AppConcept);
     public string? External => row.Type == DataPart.External ? row.Assembly : null;
     public bool IsExternal => External is not null;
@@ -52,7 +52,7 @@ public sealed class Part {
     public override string ToString() => Name;
 
     static string PathOf(DataPart row, TypeName concept, Part? parent) {
-        var own = row.Has(PartTag.Group) ? $"{row.Folder}/{{{concept.Display.ToLowerInvariant()}}}" : row.Folder;
+        var own = row.Tags.Has<DataTag.Group>() ? $"{row.Folder}/{{{concept.Display.ToLowerInvariant()}}}" : row.Folder;
         if (parent is null || own is null) {
             return own ?? parent?.Path ?? "";
         }
