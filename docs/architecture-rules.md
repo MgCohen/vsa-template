@@ -157,7 +157,7 @@ compiler (Roslyn 4.10 or later)
      └─ CompileApp: EngineApp on a CompileHost, composed one time for each compiler process (static Lazy)
          └─ host.SendAsync(CompileJobRequest): the compile job
              ├─ CheckCode: the code rules (CodeRule) on the facts of one file or one type
-             └─ CheckTypes: the type checks of the check model (only with a state folder)
+             └─ CheckCompilation: the type checks of the check model (only with a state folder)
 ```
 
 | Stage | The entry sends | The engine gives |

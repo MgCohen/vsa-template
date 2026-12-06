@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Model.Infrastructure;
-using Model.Slices.CheckModel;
+using Model.Slices.CheckBlock;
 using Model.Slices.ExportModel;
 using Operations.Domain.Shared;
 using StateHelpers;

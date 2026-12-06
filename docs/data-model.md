@@ -28,7 +28,7 @@ flowchart LR
 | Facts file | `State/Facts/<Assembly>.facts.json` | Analyzer entry (`FactsFile.Save`) | End of each compile | `StateModel.Load`, `StampScope` |
 | Library facts | `<Assembly>.facts.json` next to each Umpire DLL; for a bundle, `src/packages/BundleFacts/<Bundle>.facts.json`, packed in `lib/<tfm>/` | Compile of an `Umpire.*` project (`UmpireLibrary`); for a bundle, `jobs bundle` (`BundleFactsFiles`) | Each build | `StateModel.Load` |
 | Facts next to a DLL | `<bin>/<Assembly>.facts.json`, next to each Umpire DLL in source mode. MSBuild copies it with the DLL (`AllowedReferenceRelatedFileExtensions`), also to `umpire-definitions/` with a definition DLL | Analyzer of each `Umpire.*` project under `src/` (`UmpireLibrary`, `Directory.Build.targets`) | Each compile of the project | `StateModel.Load`: the build job through `StateInput.Bin`, the compile through the additional files of the references and of the definition DLL (`_UmpireReferenceFacts`, `Umpire.Facts.targets`) |
-| Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckTypes`, `Trust` |
+| Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckCompilation`, `Trust` |
 | Stamp | `State/Stamps/<dotted path>.stamp` | Changes (`WriteBlockStamp`) | After a clean check | Changes (`FindBlockStamp`) |
 
 A facts file name gets a `.<tfm>` suffix only for a project with two or more target frameworks. A library facts file has the shape of a facts file. A stamp name is the block path with `.` in place of `/`, for example `src.engine.stamp`. If the path is not plain, the name also gets `-<hash8>`. The stamp of the job root is `root.stamp`.

@@ -6,7 +6,7 @@ using Changes.Slices.FindBlockStamp;
 using Changes.Slices.WriteBlockStamp;
 using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
-using Model.Slices.CheckModel;
+using Model.Slices.CheckBlock;
 using Model.Slices.ExportModel;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
@@ -64,11 +64,11 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             : log.Skip<ExportModelCommand, ExportModelResult>();
         if (export.IsSuccess) {
             var projects = found.ProjectsToCheck(find.IsUsed, app.Value.Projects);
-            await bus.Publish(new CheckModelCommand(
+            await bus.Publish(new CheckBlockCommand(
                 tree.Current.Folder, export.Value.State, job.Mode, projects, tree.InnerFolders, export.Value.Definition,
                 Bin: job.Bin), ct);
         } else {
-            log.Skip<CheckModelCommand, CheckModelResult>();
+            log.Skip<CheckBlockCommand, CheckBlockResult>();
         }
     }
 }

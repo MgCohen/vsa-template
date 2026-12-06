@@ -8,13 +8,13 @@ using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.Engine.Versions;
 using Versions.Slices.CheckVersions;
-using Model.Slices.CheckModel;
+using Model.Slices.CheckBlock;
 using Model.Slices.ExportModel;
 
 namespace Engine.Tests;
 
 public sealed class CodeTests {
-    static readonly Assembly Engine = typeof(CheckModelCommand).Assembly;
+    static readonly Assembly Engine = typeof(CheckBlockCommand).Assembly;
 
     static IEnumerable<Type> EngineTypes => Engine.GetTypes().Where(t => !t.IsAbstract && !t.IsInterface);
 
@@ -34,8 +34,8 @@ public sealed class CodeTests {
             Assert.That(CheckVersionsCommand.Group, Is.EqualTo(4));
             Assert.That(LoadAppCommand.Group, Is.EqualTo(5));
             Assert.That(ExportModelCommand.Group, Is.EqualTo(7));
-            Assert.That(CheckModelCommand.Group, Is.EqualTo(8));
-            Assert.That(OperationCode.Of<CheckModelCommand>(1), Is.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
+            Assert.That(CheckBlockCommand.Group, Is.EqualTo(8));
+            Assert.That(OperationCode.Of<CheckBlockCommand>(1), Is.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
         });
     }
 

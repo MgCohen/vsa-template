@@ -4851,10 +4851,10 @@
     },
     {
       "local":true,
-      "name":"Model.Slices.CheckModel.CheckModelCommand",
+      "name":"Model.Slices.CheckBlock.CheckBlockCommand",
       "assembly":"Umpire.Engine",
       "paths":[
-        "App/Features/Model/Slices/CheckModel/CheckModelCommand.cs"
+        "App/Features/Model/Slices/CheckBlock/CheckBlockCommand.cs"
       ],
       "tags":[
         "class",
@@ -4891,10 +4891,10 @@
     },
     {
       "local":true,
-      "name":"Model.Slices.CheckModel.CheckModelHandler",
+      "name":"Model.Slices.CheckBlock.CheckBlockHandler",
       "assembly":"Umpire.Engine",
       "paths":[
-        "App/Features/Model/Slices/CheckModel/CheckModelHandler.cs"
+        "App/Features/Model/Slices/CheckBlock/CheckBlockHandler.cs"
       ],
       "tags":[
         "class",
@@ -4905,22 +4905,22 @@
         {"type":"base","target":621,"args":[144,146]},
         {"type":"implements","target":602},
         {"type":"implements","target":603,"args":[144]},
-        {"type":"expose","target":144,"access":"internal","member":"Check(Model.Slices.CheckModel.CheckModelCommand)"},
-        {"type":"expose","target":144,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
-        {"type":"expose","target":146,"access":"internal","member":"Check(Model.Slices.CheckModel.CheckModelCommand)"},
-        {"type":"expose","target":146,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
+        {"type":"expose","target":144,"access":"internal","member":"Check(Model.Slices.CheckBlock.CheckBlockCommand)"},
+        {"type":"expose","target":144,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckBlock.CheckBlockCommand>)"},
+        {"type":"expose","target":146,"access":"internal","member":"Check(Model.Slices.CheckBlock.CheckBlockCommand)"},
+        {"type":"expose","target":146,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckBlock.CheckBlockCommand>)"},
         {"type":"expose","target":163,"access":"internal","member":"Converted(Umpire.CheckModel.Finding)"},
         {"type":"expose","target":165,"access":"internal","member":"SeverityOf(Umpire.CheckModel.Severity)"},
         {"type":"expose","target":178,"access":"public","member":".ctor(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ArchCheck>,Operations.Infrastructure.RunOptions)"},
         {"type":"expose","target":196,"access":"public","member":".ctor(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ArchCheck>,Operations.Infrastructure.RunOptions)"},
         {"type":"expose","target":307,"access":"internal","member":"ConfiguredMode(System.String)"},
-        {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
+        {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckBlock.CheckBlockCommand>)"},
         {"type":"expose","target":382,"access":"public","member":".ctor(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ArchCheck>,Operations.Infrastructure.RunOptions)"},
         {"type":"expose","target":394,"access":"internal","member":"ConfiguredMode(System.String)"},
         {"type":"expose","target":458,"access":"internal","member":"Converted(Umpire.CheckModel.Finding)"},
         {"type":"expose","target":535,"access":"internal","member":"SeverityOf(Umpire.CheckModel.Severity)"},
-        {"type":"expose","target":601,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
-        {"type":"expose","target":606,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckModel.CheckModelCommand>)"},
+        {"type":"expose","target":601,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckBlock.CheckBlockCommand>)"},
+        {"type":"expose","target":606,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckBlock.CheckBlockCommand>)"},
         {"type":"use","target":170},
         {"type":"use","target":199},
         {"type":"use","target":204},
@@ -4941,10 +4941,10 @@
     },
     {
       "local":true,
-      "name":"Model.Slices.CheckModel.CheckModelResult",
+      "name":"Model.Slices.CheckBlock.CheckBlockResult",
       "assembly":"Umpire.Engine",
       "paths":[
-        "App/Features/Model/Slices/CheckModel/CheckModelResult.cs"
+        "App/Features/Model/Slices/CheckBlock/CheckBlockResult.cs"
       ],
       "tags":[
         "class",
@@ -4967,10 +4967,10 @@
     },
     {
       "local":true,
-      "name":"Model.Slices.CheckTypes.CheckTypesCommand",
+      "name":"Model.Slices.CheckCompilation.CheckCompilationCommand",
       "assembly":"Umpire.Engine",
       "paths":[
-        "App/Features/Model/Slices/CheckTypes/CheckTypesCommand.cs"
+        "App/Features/Model/Slices/CheckCompilation/CheckCompilationCommand.cs"
       ],
       "tags":[
         "class",
@@ -5001,10 +5001,10 @@
     },
     {
       "local":true,
-      "name":"Model.Slices.CheckTypes.CheckTypesHandler",
+      "name":"Model.Slices.CheckCompilation.CheckCompilationHandler",
       "assembly":"Umpire.Engine",
       "paths":[
-        "App/Features/Model/Slices/CheckTypes/CheckTypesHandler.cs"
+        "App/Features/Model/Slices/CheckCompilation/CheckCompilationHandler.cs"
       ],
       "tags":[
         "class",
@@ -5016,8 +5016,8 @@
         {"type":"implements","target":602},
         {"type":"implements","target":603,"args":[147]},
         {"type":"expose","target":139,"access":"public","member":".ctor(Model.Infrastructure.ModelRuns,System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ArchCheck>)"},
-        {"type":"expose","target":147,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
-        {"type":"expose","target":149,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
+        {"type":"expose","target":147,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckCompilation.CheckCompilationCommand>)"},
+        {"type":"expose","target":149,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckCompilation.CheckCompilationCommand>)"},
         {"type":"expose","target":163,"access":"internal","member":"Converted(Umpire.CheckModel.Finding)"},
         {"type":"expose","target":164,"access":"internal","member":"Codes"},
         {"type":"expose","target":165,"access":"internal","member":"SeverityOf(Umpire.CheckModel.Severity)"},
@@ -5026,12 +5026,12 @@
         {"type":"expose","target":201,"access":"internal","member":"dataIds"},
         {"type":"expose","target":307,"access":"internal","member":"DataTitle"},
         {"type":"expose","target":307,"access":"internal","member":"dataIds"},
-        {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
+        {"type":"expose","target":333,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckCompilation.CheckCompilationCommand>)"},
         {"type":"expose","target":382,"access":"public","member":".ctor(Model.Infrastructure.ModelRuns,System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ArchCheck>)"},
         {"type":"expose","target":458,"access":"internal","member":"Converted(Umpire.CheckModel.Finding)"},
         {"type":"expose","target":535,"access":"internal","member":"SeverityOf(Umpire.CheckModel.Severity)"},
-        {"type":"expose","target":601,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
-        {"type":"expose","target":606,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckTypes.CheckTypesCommand>)"},
+        {"type":"expose","target":601,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckCompilation.CheckCompilationCommand>)"},
+        {"type":"expose","target":606,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Model.Slices.CheckCompilation.CheckCompilationCommand>)"},
         {"type":"use","target":76},
         {"type":"use","target":79},
         {"type":"use","target":137},
@@ -5044,10 +5044,10 @@
     },
     {
       "local":true,
-      "name":"Model.Slices.CheckTypes.CheckTypesResult",
+      "name":"Model.Slices.CheckCompilation.CheckCompilationResult",
       "assembly":"Umpire.Engine",
       "paths":[
-        "App/Features/Model/Slices/CheckTypes/CheckTypesResult.cs"
+        "App/Features/Model/Slices/CheckCompilation/CheckCompilationResult.cs"
       ],
       "tags":[
         "class",

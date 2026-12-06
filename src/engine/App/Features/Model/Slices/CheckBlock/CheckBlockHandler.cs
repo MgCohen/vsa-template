@@ -1,4 +1,4 @@
-namespace Model.Slices.CheckModel;
+namespace Model.Slices.CheckBlock;
 
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
@@ -11,12 +11,12 @@ using ModelFinding = Umpire.CheckModel.Finding;
 
 // The check reads only State/: the definition files and the facts. It makes the block settings from .umpireconfig at
 // each run. First it deletes each facts file whose project file does not exist (the clean step).
-sealed class CheckModelHandler(IEnumerable<ArchCheck> checks, RunOptions options)
-    : CommandHandler<CheckModelCommand, CheckModelResult> {
-    public override Task<Result<CheckModelResult>> HandleAsync(IEnvelope<CheckModelCommand> envelope) =>
-        Task.FromResult<Result<CheckModelResult>>(Check(envelope.Message));
+sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options)
+    : CommandHandler<CheckBlockCommand, CheckBlockResult> {
+    public override Task<Result<CheckBlockResult>> HandleAsync(IEnvelope<CheckBlockCommand> envelope) =>
+        Task.FromResult<Result<CheckBlockResult>>(Check(envelope.Message));
 
-    CheckModelResult Check(CheckModelCommand command) {
+    CheckBlockResult Check(CheckBlockCommand command) {
         CheckMode? given = command.Mode is { } mode ? mode == ReportMode.Error ? CheckMode.Error : CheckMode.Warn : null;
         var block = Path.GetFullPath(command.Block);
         Report report;
@@ -49,7 +49,7 @@ sealed class CheckModelHandler(IEnumerable<ArchCheck> checks, RunOptions options
                 effective == CheckMode.Warn ? FindingSeverity.Warning : FindingSeverity.Error,
                 $"The check did not run to its end: {reason}"));
         }
-        return new CheckModelResult(findings, effective == CheckMode.Error ? ReportMode.Error : ReportMode.Warn);
+        return new CheckBlockResult(findings, effective == CheckMode.Error ? ReportMode.Error : ReportMode.Warn);
     }
 
     static CheckMode ConfiguredMode(string block) {

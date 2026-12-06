@@ -1,6 +1,6 @@
 # Check model
 
-The check model is the check side of the K3 decision (#293). It is a part of the engine core: the feature module `src/engine/App/Features/Model/`. The build job checks with it after each build (ExportModel, then CheckModel). The names and the packages of the check model are working names (K4, K6).
+The check model is the check side of the K3 decision (#293). It is a part of the engine core: the feature module `src/engine/App/Features/Model/`. The build job checks with it after each build (ExportModel, then CheckBlock). The names and the packages of the check model are working names (K4, K6).
 
 ```mermaid
 flowchart LR
@@ -23,8 +23,8 @@ flowchart LR
 | State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the architecture of a block from `State/` and `.umpireconfig`), `StateFile`, `FactsTarget` (with `FactsScope`), `FactsCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) `StateCheck` (it loads the state and runs `ModelCheck` for each target), `FactsFile` (the writer of a facts file), `StampScope` (the inputs of the stamp of a block) and `StampFiles` (the stamp files). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
 | Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The definition file and the library facts (`LibraryExport`). Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`) and the writer of the definition file (`DefinitionFile`, public) are in `Infrastructure/` |
 | ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the definition files in the build job and the check job |
-| CheckModel operation | `src/engine/App/Features/Model/Slices/CheckModel/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
-| CheckTypes operation | `src/engine/App/Features/Model/Slices/CheckTypes/` | The checks of each type in a compile (the compile job) |
+| CheckBlock operation | `src/engine/App/Features/Model/Slices/CheckBlock/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
+| CheckCompilation operation | `src/engine/App/Features/Model/Slices/CheckCompilation/` | The checks of each type in a compile (the compile job) |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | The facts from symbols (`Facts/`, `CompileFacts`). It sends the compile job |
 
 The model domain is generic: no part of it knows a slice or a feature. The domain uses no Roslyn and no package, so the compiler can load the engine core for the analyzer. No part is a package.
@@ -120,7 +120,7 @@ A changed definition file is not current (`UMP030803`). The definition file is o
 
 ## Analyzer
 
-The analyzer entry of the engine sends the compile job, and the CheckTypes operation does the work:
+The analyzer entry of the engine sends the compile job, and the CheckCompilation operation does the work:
 
 1. At the start the engine finds `State/` from the nearest `.umpireconfig` and asks the entry for the declarations of its project (`ModelSource`). It loads the architecture with them.
 2. For each type the entry gives the name, and the engine runs the three checks with the references of that type.
@@ -160,7 +160,7 @@ The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors
 
 ## Check job with the model
 
-`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckModel operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning.
+`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckBlock operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning.
 
 | Exit code | Meaning |
 |---|---|
