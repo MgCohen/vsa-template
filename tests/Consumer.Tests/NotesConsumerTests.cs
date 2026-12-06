@@ -11,7 +11,6 @@ namespace Consumer.Tests;
 public sealed partial class NotesConsumerTests {
     const string Summary = "umpire-engine: ";
 
-    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     [CancelAfter(20 * 60 * 1000)]
     public async Task NotesBuildsFromThePackagesRunsAndChecksItsArchitecture(CancellationToken ct) {
@@ -46,15 +45,17 @@ public sealed partial class NotesConsumerTests {
             await app.WaitForExitAsync(CancellationToken.None);
         }
 
-        TheBuildRunsTheRuleEngine(workspace);
+        var again = Build(workspace).EnsureSuccess();
+        Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
     }
 
-    static void TheBuildRunsTheRuleEngine(Workspace workspace) {
-        DotnetResult Build(params string[] args) =>
-            workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", "-nodeReuse:false", .. args]);
-
-        var again = Build().EnsureSuccess();
-        Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
+    [Test]
+    [CancelAfter(20 * 60 * 1000)]
+    public void ATypeThatBreaksARuleFailsTheBuildInErrorModeOnly() {
+        using var workspace = CopyOfNotes();
+        UsePackages(workspace.Src);
+        workspace.Dotnet("build", "Notes.csproj", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
 
         var shared = Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Features", "Notebook", "Domain", "Shared")).FullName;
         var probe = Path.Combine(shared, "Probe.cs");
@@ -67,21 +68,24 @@ public sealed partial class NotesConsumerTests {
             """);
         var finding = $"{probe}(3,21): error UMP020303: Probe is in Domain.Shared";
 
-        var build = Build("-p:UmpireCheckMode=Error");
+        var build = Build(workspace, "-p:UmpireCheckMode=Error");
         Assert.That(build.Succeeded, Is.False, build.Output);
         Assert.That(build.Output, Does.Contain(finding));
         Assert.That(build.Output, Does.Not.Contain("UMP030004"), "A finding is not an engine crash.");
 
-        var warned = Build().EnsureSuccess();
+        var warned = Build(workspace).EnsureSuccess();
         Assert.That(warned.Output, Does.Contain($"{probe}(3,21): warning UMP020303: Probe is in Domain.Shared"));
 
-        var skipped = Build("-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
+        var skipped = Build(workspace, "-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
         Assert.That(skipped.Succeeded, Is.True, skipped.Output);
         Assert.That(skipped.Output, Does.Not.Contain("UMP020303"), "UmpireCheck=false runs no check.");
 
         File.Delete(probe);
-        Build().EnsureSuccess();
+        Build(workspace).EnsureSuccess();
     }
+
+    static DotnetResult Build(Workspace workspace, params string[] args) =>
+        workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", "-nodeReuse:false", .. args]);
 
     internal static void UsePackages(string root) {
         foreach (var file in Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)) {

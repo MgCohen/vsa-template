@@ -5,7 +5,6 @@ using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
 
 public sealed class TrustTests {
-
     static Definition Traited => Samples.Layers with {
         Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))],
     };
@@ -73,6 +72,20 @@ public sealed class TrustTests {
         var report = build.Check();
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+    }
+
+    [Test]
+    public void An_old_definition_file_gives_old_facts_and_an_incomplete_report() {
+        using var build = Wrong();
+        var source = build.Write("Definition/Layers.cs", "first");
+        build.Save(Traited, sources: ["Definition/Layers.cs"]);
+        var facts = File.GetLastWriteTimeUtc(build.FactsFileOf(SampleState.DefinitionProject));
+        File.SetLastWriteTimeUtc(source, facts.AddSeconds(-2));
+
+        build.Write("Definition/Layers.cs", "second");
+        File.SetLastWriteTimeUtc(source, facts.AddSeconds(2));
+        var report = build.Check();
+
         Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldFacts).And.Member(DataCodes.NotComplete));
         Assert.That(report.IsComplete, Is.False);
     }
@@ -93,8 +106,25 @@ public sealed class TrustTests {
 
         Assert.Multiple(() => {
             Assert.That(rebuilt.HasErrors, Is.True);
-            Assert.That(rebuilt.Findings.Select(f => f.Code), Has.No.Member(DataCodes.OldFacts));
             Assert.That(changed.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+        });
+    }
+
+    [Test]
+    public void A_definition_source_newer_than_the_definition_file_gives_old_facts_and_a_rebuild_with_no_change_does_not() {
+        using var build = Wrong();
+        var source = build.Write("Definition/Layers.cs", "first");
+        build.Save(Traited, sources: ["Definition/Layers.cs"]);
+        var definition = File.GetLastWriteTimeUtc(build.DefinitionFile);
+        File.SetLastWriteTimeUtc(source, definition.AddSeconds(-2));
+        File.SetLastWriteTimeUtc(build.FactsFileOf(SampleState.DefinitionProject), definition.AddSeconds(2));
+
+        var rebuilt = build.Check();
+        File.SetLastWriteTimeUtc(source, definition.AddSeconds(1));
+        var changed = build.Check();
+
+        Assert.Multiple(() => {
+            Assert.That(rebuilt.Findings.Select(f => f.Code), Has.No.Member(DataCodes.OldFacts));
             Assert.That(changed.Findings.Select(f => f.Code), Has.Member(DataCodes.OldFacts));
         });
     }

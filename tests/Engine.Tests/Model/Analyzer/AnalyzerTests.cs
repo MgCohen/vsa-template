@@ -20,6 +20,17 @@ public sealed class AnalyzerTests {
 
         Assert.That(finding.Text, Is.EqualTo(diagnostic.GetMessage()));
         Assert.That(finding.Line, Is.EqualTo(diagnostic.Location.GetLineSpan().StartLinePosition.Line + 1));
+    }
+
+    [Test]
+    public void A_build_saves_the_facts_file() {
+        using var build = new SampleBuild();
+        build.Save(Samples.Layers);
+        build.Write("Ui/Screen.cs", Screen);
+        build.Write("Data/Store.cs", Store);
+
+        build.Analyze(build.Compile("Sample", "Ui/Screen.cs", "Data/Store.cs"));
+
         Assert.That(build.Saved().Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs", "Ui/Screen.cs" }));
     }
 

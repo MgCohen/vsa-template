@@ -123,10 +123,20 @@ public sealed class FactsSaveTests {
 
         var report = build.Check();
 
-        Assert.Multiple(() => {
-            Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait), Has.Exactly(1).Items);
-            Assert.That(report.Metadata["targets"], Is.EqualTo("net10.0, net8.0"));
-        });
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait), Has.Exactly(1).Items);
+    }
+
+    [Test]
+    public void A_report_of_two_targets_names_both_targets() {
+        using var build = Wrong();
+        var data = build.Saved("Data");
+        File.Delete(build.FactsFileOf("Data"));
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
+
+        var report = build.Check();
+
+        Assert.That(report.Metadata["targets"], Is.EqualTo("net10.0, net8.0"));
     }
 
     [Test]

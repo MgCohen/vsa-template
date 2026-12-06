@@ -39,8 +39,6 @@ public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<PartG
     public const string BlockFolder = "C:/count-app/App";
     public const string OutsideFolder = "C:/count-app/Other";
 
-
-
     public IReadOnlyList<ContentResult> Names(params TypeFacts[] types) {
         var resolved = new ResolvedDefinition(this);
         return resolved.Names(resolved.Place(types, BlockFolder));
