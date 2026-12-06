@@ -16,33 +16,43 @@ public static class FindingsFile {
     const string TypeKind = "type";
     const string Here = ".";
 
-    // Writes the reported findings of a job to the path of --findings, else to findings.sarif in the folder of --bin, if
-    // that folder exists. Else it writes no file.
-    public static TReport Saved<TReport>(TReport report, string findings, string bin, string folder) where TReport : JobReport {
-        var path = findings is { Length: > 0 } ? findings
+    // The path of --findings, else findings.sarif in the folder of --bin, if that folder exists. Else no file.
+    public static string? PathOf(string findings, string bin) =>
+        findings is { Length: > 0 } ? findings
             : bin is { Length: > 0 } && Directory.Exists(bin) ? Path.Combine(bin, Name)
             : null;
-        if (path is not null) {
-            Write(path, Directory.Exists(folder) ? folder : Path.GetDirectoryName(Path.GetFullPath(folder))!, report.Reported);
-        }
-        return report;
-    }
 
-    public static void Write(string path, string root, IReadOnlyList<Finding> findings) {
+    // Blocks: the stamp of each checked block, by its full folder path.
+    public static void Write(
+        string path, string root, IReadOnlyList<Finding> findings, IReadOnlyDictionary<string, string>? blocks = null) {
         var repository = RepositoryOf(path);
-        repository.Add(Of(root, findings));
+        repository.Add(Of(root, findings, blocks ?? new Dictionary<string, string>()));
         repository.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();
     }
 
-    public static IReadOnlyList<Finding>? Read(string path) =>
-        RepositoryOf(path).Read(path) is { Runs.Count: > 0 } log ? [.. log.Runs[0].Results.Select(r => FindingOf(log.Runs[0], r))] : null;
+    public static IReadOnlyList<Finding>? Read(string path) => ReadSaved(path)?.Findings;
 
-    public static SarifLog Of(string root, IReadOnlyList<Finding> findings) {
+    public static SavedFindings? ReadSaved(string path) {
+        if (RepositoryOf(path).Read(path) is not { Runs.Count: > 0 } log) {
+            return null;
+        }
+        var run = log.Runs[0];
+        var root = RootOf(run);
+        var blocks = run.Properties?.Umpire.Blocks ?? new Dictionary<string, string>();
+        return new SavedFindings(
+            [.. run.Results.Select(r => FindingOf(root, r))],
+            blocks.ToDictionary(
+                pair => PathOf(root, new ArtifactLocation(pair.Key, RootId)), pair => pair.Value, StringComparer.OrdinalIgnoreCase));
+    }
+
+    public static SarifLog Of(string root, IReadOnlyList<Finding> findings, IReadOnlyDictionary<string, string> blocks) {
         var rules = findings.GroupBy(f => f.Code, StringComparer.Ordinal).OrderBy(g => g.Key, StringComparer.Ordinal)
             .Select(g => new Rule(g.Key, new Configuration(LevelOf(g.First().Lowered?.From ?? g.First().Severity))));
         var baseIds = new Dictionary<string, ArtifactLocation> { [RootId] = new(new Uri(Folder(root)).AbsoluteUri) };
         return new SarifLog(SarifVersion, [
-            new Run(new Tool(new Driver(ToolName, VersionOf(), [.. rules])), baseIds, [.. findings.Select(f => ResultOf(root, f))]),
+            new Run(new Tool(new Driver(ToolName, VersionOf(), [.. rules])), baseIds, [.. findings.Select(f => ResultOf(root, f))],
+                new RunProperties(new RunUmpire(new SortedDictionary<string, string>(
+                    blocks.ToDictionary(pair => LocationOf(root, pair.Key).Uri, pair => pair.Value), StringComparer.Ordinal)))),
         ]);
     }
 
@@ -63,8 +73,10 @@ public static class FindingsFile {
         return new Result(finding.Code, LevelOf(finding.Severity), new Message(finding.Message), locations, new ResultProperties(umpire));
     }
 
-    static Finding FindingOf(Run run, Result result) {
-        var root = run.OriginalUriBaseIds.TryGetValue(RootId, out var location) ? new Uri(location.Uri).LocalPath : "";
+    static string RootOf(Run run) =>
+        run.OriginalUriBaseIds.TryGetValue(RootId, out var location) ? new Uri(location.Uri).LocalPath : "";
+
+    static Finding FindingOf(string root, Result result) {
         var physical = result.Locations is { Count: > 0 } locations ? locations[0].PhysicalLocation : null;
         var region = physical?.Region;
         var umpire = result.Properties.Umpire;

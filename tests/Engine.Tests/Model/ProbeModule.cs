@@ -6,11 +6,11 @@ using Umpire.CheckModel;
 using Umpire.Kernels;
 
 // The module of the probe check. Its namespace gives it its own module name.
-sealed class ProbeModule : Module {
+public sealed class ProbeModule : Module {
     protected override void Configure(IServiceCollection services) => services.AddSingleton<ArchCheck, ProbeCheck>();
 }
 
-sealed class ProbeCheck : ArchCheck {
+public sealed class ProbeCheck : ArchCheck {
     public const string ProbeCode = "UMP029901";
 
     static readonly Code probe = new(ProbeCode, "A type is a probe");

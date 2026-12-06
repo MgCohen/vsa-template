@@ -29,5 +29,5 @@ sealed class FindBlockStampHandler(IBus bus, RunOptions options) : CommandHandle
     }
 
     static string Skipped(string folder) =>
-        $"The block {folder} did not change since its last clean check, so its check did not run.";
+        $"The block {folder} did not change since its last check, so its check did not run, and its findings come from the findings file.";
 }

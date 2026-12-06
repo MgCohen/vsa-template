@@ -17131,7 +17131,7 @@
           "target": "Jobs.Domain.SarifLog+ArtifactLocation, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>)"
+          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>,Jobs.Domain.SarifLog+RunProperties)"
         },
         {
           "kind": "Expose",
@@ -17145,7 +17145,7 @@
           "target": "Jobs.Domain.SarifLog+Result, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>)"
+          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>,Jobs.Domain.SarifLog+RunProperties)"
         },
         {
           "kind": "Expose",
@@ -17156,10 +17156,24 @@
         },
         {
           "kind": "Expose",
+          "target": "Jobs.Domain.SarifLog+RunProperties, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>,Jobs.Domain.SarifLog+RunProperties)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Domain.SarifLog+RunProperties, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Properties"
+        },
+        {
+          "kind": "Expose",
           "target": "Jobs.Domain.SarifLog+Tool, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>)"
+          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>,Jobs.Domain.SarifLog+RunProperties)"
         },
         {
           "kind": "Expose",
@@ -17173,7 +17187,7 @@
           "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>)"
+          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>,Jobs.Domain.SarifLog+RunProperties)"
         },
         {
           "kind": "Expose",
@@ -17187,7 +17201,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>)"
+          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>,Jobs.Domain.SarifLog+RunProperties)"
         },
         {
           "kind": "Expose",
@@ -17201,7 +17215,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>)"
+          "member": ".ctor(Jobs.Domain.SarifLog+Tool,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Jobs.Domain.SarifLog+ArtifactLocation>,System.Collections.Generic.IReadOnlyList`1<Jobs.Domain.SarifLog+Result>,Jobs.Domain.SarifLog+RunProperties)"
         },
         {
           "kind": "Expose",
@@ -17213,6 +17227,112 @@
         {
           "kind": "Use",
           "target": "Jobs.Domain.SarifLog+Run, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Jobs.Domain.SarifLog+RunProperties, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Jobs/Domain/SarifLog.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Jobs.Domain.SarifLog+RunProperties, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Domain.SarifLog+RunUmpire, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Jobs.Domain.SarifLog+RunUmpire)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Domain.SarifLog+RunUmpire, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Umpire"
+        },
+        {
+          "kind": "Use",
+          "target": "Jobs.Domain.SarifLog+RunProperties, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Jobs.Domain.SarifLog+RunUmpire, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Jobs/Domain/SarifLog.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Jobs.Domain.SarifLog+RunUmpire, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Blocks"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Blocks"
+        },
+        {
+          "kind": "Use",
+          "target": "Jobs.Domain.SarifLog+RunUmpire, Umpire.Engine",
           "args": []
         }
       ]
@@ -17401,6 +17521,301 @@
       ]
     },
     {
+      "ref": "Jobs.Domain.SavedFindings, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Jobs/Domain/SavedFindings.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Jobs.Domain.SavedFindings, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Findings"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Blocks"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Findings"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Blocks"
+        },
+        {
+          "kind": "Use",
+          "target": "Jobs.Domain.SavedFindings, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Jobs.Infrastructure.FindingsCache, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Jobs/Infrastructure/FindingsCache.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Domain.SavedFindings, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "last"
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Infrastructure.FindingsCache, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Operations.Infrastructure.OperationLog,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Restored(Operations.Domain.Shared.Finding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Infrastructure.OperationLog, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Operations.Infrastructure.OperationLog,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Infrastructure.OperationLog, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "log"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Infrastructure.OperationLog, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Operations.Infrastructure.OperationLog,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Replay(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Stamps(System.String,System.String,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "stamps"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Stamps(System.String,System.String,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Operations.Infrastructure.OperationLog,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Key(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "stamps"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "File"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Operations.Infrastructure.OperationLog,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Replay(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Run"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Save(TReport,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Stamps(System.String,System.String,System.Int32)"
+        },
+        {
+          "kind": "Use",
+          "target": "Jobs.Infrastructure.FindingsFile, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Contracts.Requests.JobReport, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.Lowered, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.LoweredReason, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Jobs.Infrastructure.FindingsFile, Umpire.Engine",
       "local": true,
       "paths": [
@@ -17443,7 +17858,7 @@
           "target": "Jobs.Domain.SarifLog+Result, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "FindingOf(Jobs.Domain.SarifLog+Run,Jobs.Domain.SarifLog+Result)"
+          "member": "FindingOf(System.String,Jobs.Domain.SarifLog+Result)"
         },
         {
           "kind": "Expose",
@@ -17457,7 +17872,7 @@
           "target": "Jobs.Domain.SarifLog+Run, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "FindingOf(Jobs.Domain.SarifLog+Run,Jobs.Domain.SarifLog+Result)"
+          "member": "RootOf(Jobs.Domain.SarifLog+Run)"
         },
         {
           "kind": "Expose",
@@ -17471,14 +17886,21 @@
           "target": "Jobs.Domain.SarifLog, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Domain.SavedFindings, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "ReadSaved(System.String)"
         },
         {
           "kind": "Expose",
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "FindingOf(Jobs.Domain.SarifLog+Run,Jobs.Domain.SarifLog+Result)"
+          "member": "FindingOf(System.String,Jobs.Domain.SarifLog+Result)"
         },
         {
           "kind": "Expose",
@@ -17492,7 +17914,7 @@
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
         },
         {
           "kind": "Expose",
@@ -17506,7 +17928,7 @@
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
         },
         {
           "kind": "Expose",
@@ -17524,10 +17946,24 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
         },
         {
           "kind": "Expose",
@@ -17541,7 +17977,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
         },
         {
           "kind": "Expose",
@@ -17549,6 +17985,13 @@
           "args": [],
           "access": "Internal",
           "member": "Extension"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FindingOf(System.String,Jobs.Domain.SarifLog+Result)"
         },
         {
           "kind": "Expose",
@@ -17604,6 +18047,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "RootOf(Jobs.Domain.SarifLog+Run)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "SeverityOf(System.String)"
         },
         {
@@ -17639,7 +18089,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "PathOf(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -17653,21 +18110,21 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Saved(TReport,System.String,System.String,System.String)"
+          "member": "ReadSaved(System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
         },
         {
           "kind": "Expose",
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
+          "member": "Write(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
         },
         {
           "kind": "Use",
@@ -17721,17 +18178,22 @@
         },
         {
           "kind": "Use",
+          "target": "Jobs.Domain.SarifLog+RunProperties, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Jobs.Domain.SarifLog+RunUmpire, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Jobs.Domain.SarifLog+Tool, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Jobs.Domain.SarifLog+Umpire, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Contracts.Requests.JobReport, Umpire.Engine",
           "args": []
         },
         {
@@ -17756,7 +18218,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.SortedDictionary`2, netstandard",
           "args": []
         },
         {
@@ -17864,7 +18331,8 @@
       "tags": [
         "kind:class",
         "visibility:internal",
-        "sealed"
+        "sealed",
+        "mutable:members:'cache'"
       ],
       "relations": [
         {
@@ -17907,6 +18375,13 @@
           "args": [],
           "access": "Internal",
           "member": "Check(Jobs.Slices.BuildJob.BuildJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Infrastructure.FindingsCache, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "cache"
         },
         {
           "kind": "Expose",
@@ -18074,11 +18549,6 @@
         {
           "kind": "Use",
           "target": "Facts.Domain.Shared.BlockEntry, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Jobs.Infrastructure.FindingsFile, Umpire.Engine",
           "args": []
         },
         {
@@ -18625,7 +19095,8 @@
       "tags": [
         "kind:class",
         "visibility:internal",
-        "sealed"
+        "sealed",
+        "mutable:members:'cache'"
       ],
       "relations": [
         {
@@ -18668,6 +19139,13 @@
           "args": [],
           "access": "Internal",
           "member": "Check(Jobs.Slices.CheckJob.CheckJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Jobs.Infrastructure.FindingsCache, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "cache"
         },
         {
           "kind": "Expose",
@@ -18845,11 +19323,6 @@
         {
           "kind": "Use",
           "target": "Facts.Domain.Shared.BlockEntry, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Jobs.Infrastructure.FindingsFile, Umpire.Engine",
           "args": []
         },
         {
@@ -27112,6 +27585,13 @@
     },
     {
       "ref": "System.Collections.Generic.Queue`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.SortedDictionary`2, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
