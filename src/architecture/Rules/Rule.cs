@@ -1,7 +1,7 @@
 namespace Umpire.Architecture;
 
 public sealed class Rule : Chain<Rule> {
-    internal Permission Permission;
+    internal Permission Permission = Permission.Allow;
     internal List<Entry> From = [];
 
     internal List<Entry> Targets => Entries;

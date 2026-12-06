@@ -41,7 +41,10 @@ public sealed class JsonFiles {
     public static IReadOnlyList<Assembly> TagAssemblies => [typeof(ITag).Assembly, typeof(JsonFiles).Assembly];
 
     public static IReadOnlyList<JsonConverter> ConvertersOf(TagTypes tags) =>
-        [new TypeRefConverter(), new TagConverter(tags), new TagSetConverter(tags), new RecordTagConverter()];
+        [
+            new TypeRefConverter(), new AccessConverter(), new TagConverter(tags), new TagSetConverter(tags),
+            new TraitConverter(tags), new DataNodeConverter(),
+        ];
 
     public static JsonNode Parse(string text) {
         try {

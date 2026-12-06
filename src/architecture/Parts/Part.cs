@@ -201,7 +201,8 @@ public class Part : IPartChain {
         requiredAtCallSite.Clear();
     }
 
-    public bool? RequiredOf(Type type) => requiredAtCallSite.TryGetValue(type, out var value) ? value : Options.Required;
+    public bool? RequiredOf(Type type) =>
+        requiredAtCallSite.TryGetValue(type, out var value) ? value : Options.Presence is { } presence ? presence == Presence.Required : null;
 
     IPartChain IPartChain.Add<T>() => Add<T>();
 

@@ -105,10 +105,12 @@ public sealed class ReferenceTrustTests {
         Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
-    static Definition Definition => Samples.Layers with {
-        Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))],
-        Uses = [new UseRule(false, [Samples.Entry(Samples.Data)], Permission.Allow, [Samples.Entry(Samples.Ui)],
-            [new UsePair(1, 0, Access.Public, [], [])])],
+    static SampleDefinition Definition => Samples.Layers with {
+        Traits = [Samples.Static(Samples.Data)],
+        Uses = [
+            new UseRule(
+                [Samples.Entry(Samples.Data)], Umpire.Architecture.Permission.Allow, [Samples.Entry(Samples.Ui)]),
+        ],
     };
 
     static SampleBuild Built() {

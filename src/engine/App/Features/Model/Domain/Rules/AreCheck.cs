@@ -28,10 +28,9 @@ public sealed class AreCheck : ArchCheck {
         var data = model.Inputs.Definition;
         var isNested = type.Ref.FullName.Contains('+', StringComparison.Ordinal);
         foreach (var rule in data.Rules) {
-            if (rule.Verb is not AreVerb { Trait: TraitTag tag } || !Covers(data, rule.Selection, instance.Part)) {
+            if (rule.Verb is not AreVerb { Trait: var trait } || !Covers(data, rule.Selection, instance.Part)) {
                 continue;
             }
-            var trait = tag.ToTrait();
             var fit = new TraitFit(type.Tags);
             if (isNested && !trait.ReadsNestedTypes || fit.Has(trait)) {
                 continue;
@@ -59,7 +58,7 @@ public sealed class AreCheck : ArchCheck {
 
     static string Text(DefinitionData data, Selection selection, SelectionEntry entry) {
         var concept = data.Types[entry.Concept].TypeName.Display;
-        var options = ModifierOptions.Read(entry.Modifiers);
+        var options = OptionTags.Read(entry.Tags);
         var named = new object?[] { options.Access, options.Depth, options.Boundary }.OfType<object>().ToList();
         var filters = selection.Filters.Concat(entry.Filters)
             .Select(f => $"{FilterWord(f)}<{data.Types[f.Concept].TypeName.Display}>");
@@ -72,26 +71,19 @@ public sealed class AreCheck : ArchCheck {
     sealed class TraitFit(IReadOnlyTagSet<TypeTag> tags) {
         IReadOnlyList<string> Mutable => tags.Find<TypeTag.Mutable>()?.Members ?? [];
 
-        public bool Has(Trait trait) => trait.Kind switch {
-            TraitKind.Static => tags.Has<TypeTag.Static>(),
-            TraitKind.Abstract => tags.Has<TypeTag.Abstract>() && tags.Has(TypeTag.Kind.Class),
-            TraitKind.Sealed => tags.Has<TypeTag.Sealed>() && tags.Has(TypeTag.Kind.Class),
-            TraitKind.Record => tags.Has<TypeTag.Record>(),
-            TraitKind.Struct => tags.Has(TypeTag.Kind.Struct),
-            TraitKind.Interface => tags.Has(TypeTag.Kind.Interface),
-            TraitKind.Enum => tags.Has(TypeTag.Kind.Enum),
-            TraitKind.Delegate => tags.Has(TypeTag.Kind.Delegate),
-            TraitKind.Immutable => Mutable.Count == 0,
-            TraitKind.AnyOf => trait.Of.Any(Has),
-            TraitKind.AllOf => trait.Of.All(Has),
-            TraitKind.Not => !Has(trait.Of[0]),
-            _ => throw new InvalidOperationException($"The trait {trait.Kind} has no check. Add it to AreCheck."),
+        public bool Has(Trait trait) => trait switch {
+            TagTrait tag => tag.IsIn(tags),
+            AnyOfTrait any => any.Of.Any(Has),
+            AllOfTrait all => all.Of.All(Has),
+            NotTrait not => !Has(not.Of),
+            _ => throw new InvalidOperationException(
+                $"The trait {trait.GetType().Name} has no check. Add it to AreCheck."),
         };
 
-        public string Miss(Trait trait) => trait.Kind switch {
-            TraitKind.AllOf => Miss(trait.Of.First(t => !Has(t))),
-            TraitKind.Immutable => $"it is not immutable ({string.Join(", ", Mutable)} can change)",
-            TraitKind.Not => $"it is {trait.Of[0].Text}",
+        public string Miss(Trait trait) => trait switch {
+            AllOfTrait { OfAClass: null } all => Miss(all.Of.First(t => !Has(t))),
+            NotTrait { IsImmutable: true } => $"it is not immutable ({string.Join(", ", Mutable)} can change)",
+            NotTrait not => $"it is {not.Of.Text}",
             _ => $"it is not {trait.Text}",
         };
     }

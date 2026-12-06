@@ -12,12 +12,6 @@ public static class BadTags {
 
     public sealed class Plain : ITag;
 
-    public abstract record Outer : SampleTypeTag;
-
-    public abstract record Inner : Outer;
-
-    public sealed record Deep : Inner;
-
     public sealed record Weight(double Value) : SampleTypeTag;
 
     public sealed record Unique(HashSet<string> Names) : SampleTypeTag;
@@ -50,7 +44,7 @@ public static class BadTags {
         sealed record FastValue : Mode;
     }
 
-    public abstract record Shape : Tag<Shape> {
+    public abstract record Shape : Tag {
         public static Shape Default { get; } = new Round();
     }
 

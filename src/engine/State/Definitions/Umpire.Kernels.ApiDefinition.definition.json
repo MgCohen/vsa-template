@@ -1,55 +1,55 @@
 {
   "data": {
-    "version": 5,
+    "version": 9,
     "name": 4,
-    "modifiers": [
-      "allow"
+    "tags": [
+      "permission:allow"
     ],
     "types": [
       {
         "name": "System.Object",
         "assembly": "System.Private.CoreLib",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.App",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Component",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Definition",
         "assembly": "Umpire.Architecture",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.ApiDefinition",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.ApiParts+Concepts",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.ApiParts+Options",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.ApiParts+Parts",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.ApiParts+Rules",
         "assembly": "Umpire.Kernels.Definition",
-        "modifiers": []
+        "tags": []
       }
     ],
     "folderAliases": [],
@@ -60,7 +60,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": []
       },
@@ -70,7 +69,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [
           0
         ],
@@ -80,7 +78,6 @@
         "concept": 5,
         "id": "App:ApiParts.Concepts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Concepts"
@@ -89,7 +86,6 @@
         "concept": 6,
         "id": "App:ApiParts.Options",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Options"
@@ -98,7 +94,6 @@
         "concept": 7,
         "id": "App:ApiParts.Parts",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Parts"
@@ -107,7 +102,6 @@
         "concept": 8,
         "id": "App:ApiParts.Rules",
         "tags": [],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Rules"
@@ -118,7 +112,6 @@
         "tags": [
           "block"
         ],
-        "modifiers": [],
         "types": [],
         "matches": [],
         "folder": "Definition"

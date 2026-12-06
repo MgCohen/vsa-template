@@ -4,16 +4,17 @@ using System.Text.Json;
 using Facts.Infrastructure.Json;
 using Umpire.CheckModel;
 
-public sealed class RecordTagConverterTests {
+public sealed class DataNodeConverterTests {
     [Test]
-    public void A_tag_with_no_data_is_a_word_and_a_tag_with_data_is_an_object() {
-        IVerb verb = new CountVerb(CountVerb.Count, 2, [new Modifier(Modifier.Self)], [new Limit(Limit.AtLeast, 1)]);
+    public void A_node_with_no_data_is_a_word_and_a_node_with_data_is_an_object() {
+        IVerb verb = new CountVerb(
+            CountVerb.Count, 2, OptionTags.Set([Umpire.Architecture.Depth.Self]), [new Limit(Limit.AtLeast, 1)]);
 
         var text = JsonFiles.Default.Write(verb);
         var read = JsonFiles.Default.Read<IVerb>(text);
 
         Assert.Multiple(() => {
-            Assert.That(text, Does.Contain("\"type\": \"count\"").And.Contain("\"self\""));
+            Assert.That(text, Does.Contain("\"type\": \"count\"").And.Contain("\"depth:self\""));
             Assert.That(text, Does.Contain("\"type\": \"atLeast\""));
             Assert.That(read, Is.InstanceOf<CountVerb>());
             Assert.That(JsonFiles.Default.Write(read), Is.EqualTo(text));

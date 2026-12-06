@@ -7,7 +7,7 @@ using Definition = Umpire.Architecture.Definition;
 
 public sealed class EveryFormDefinition : Definition {
     protected override void Configure(DefinitionConfig config) {
-        config.Defaults.UseSameConcept = true;
+        config.Defaults.SameConcept = SameConcept.Uses;
         config.FolderAliases.Add(new FolderAlias("Assets", ""));
     }
 

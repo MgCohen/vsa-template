@@ -9,11 +9,11 @@ public sealed class SameConceptDefinition(bool useSameConcept) : Definition {
         var resolved = new ResolvedDefinition(this);
         var sameGroups = resolved.Parts.Where(p => p.IsGroup).Select(p => p.Name).Distinct().ToDictionary(name => name, _ => "one");
         return resolved.ActingRule(resolved.Parts.First(p => p.Path == fromPath), sameGroups, resolved.Parts.First(p => p.Path == toPath), sameGroups)
-            ?.Permission ?? resolved.Options.DefaultPermission!.Value;
+            ?.Permission ?? resolved.Options.DefaultPermission!;
     }
 
     protected override void Configure(DefinitionConfig config) {
-        config.Defaults.UseSameConcept = useSameConcept;
+        config.Defaults.SameConcept = useSameConcept ? SameConcept.Uses : SameConcept.Ignores;
     }
 
     protected override void Define(Part block, Part kernel) {
@@ -61,11 +61,11 @@ public sealed class DenyingSameLayerDefinition : Definition {
         var resolved = new ResolvedDefinition(this);
         var sameGroups = resolved.Parts.Where(p => p.IsGroup).Select(p => p.Name).Distinct().ToDictionary(name => name, _ => "one");
         return resolved.ActingRule(resolved.Parts.First(p => p.Path == fromPath), sameGroups, resolved.Parts.First(p => p.Path == toPath), sameGroups)
-            ?.Permission ?? resolved.Options.DefaultPermission!.Value;
+            ?.Permission ?? resolved.Options.DefaultPermission!;
     }
 
     protected override void Configure(DefinitionConfig config) {
-        config.Defaults.UseSameConcept = true;
+        config.Defaults.SameConcept = SameConcept.Uses;
     }
 
     protected override void Define(Part block, Part kernel) {

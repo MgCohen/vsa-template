@@ -18,21 +18,14 @@ internal sealed class TagScan {
             Problems.Add($"{type.FullName} is an ITag, but it is not a Tag record");
         }
         var tags = types.Where(IsTagType).ToList();
-        var keys = tags.Where(IsKey).ToList();
-        foreach (var key in keys) {
-            Claim(TagNames.Of(key.Name), key);
-        }
         foreach (var type in tags.Where(t => !t.IsAbstract && IsVisible(t))) {
             AddType(type);
         }
-        foreach (var key in keys) {
-            AddInstances(key);
-        }
-        foreach (var type in tags.Where(t => !IsKey(t) && ValuesOf(t).Any())) {
-            Problems.Add($"{type.FullName} has static tag values, but only a key can hold values");
+        foreach (var owner in tags) {
+            AddInstances(owner);
         }
         foreach (var type in tags.Where(t => !t.IsAbstract && !IsVisible(t) && !this.types.ContainsKey(t))) {
-            Problems.Add($"{type.FullName} is not public and is not a value of a key, so it has no name");
+            Problems.Add($"{type.FullName} is not public and is not a static value, so it has no name");
         }
     }
 
@@ -65,41 +58,12 @@ internal sealed class TagScan {
         return property.DeclaringType!.GetField($"<{property.Name}>k__BackingField", flags) is not null;
     }
 
-    static bool IsFamily(Type type) => type.IsAbstract && (IsTagOf(type.BaseType, type) || HasOwnAnd(type));
-
-    static bool IsTagOf(Type? parent, Type type) =>
-        parent is { IsGenericType: true } && IsTagOfT(parent) && parent.GetGenericArguments()[0] == type;
-
-    static bool HasOwnAnd(Type type) =>
-        type.GetMethods(Statics).Any(m => m.Name == "op_BitwiseAnd" && m.ReturnType == SetOf(type));
-
-    static Type SetOf(Type type) => typeof(TagSet<>).MakeGenericType(type);
-
-    static bool IsKey(Type type) => type.IsAbstract && !IsFamily(type) && !IsTagOfT(type);
-
-    static bool IsTagOfT(Type type) => type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Tag<>);
-
-    static IReadOnlyList<Type> KeysOf(Type type) {
-        var keys = new List<Type>();
-        for (var parent = type.BaseType; parent is not null && IsKey(parent); parent = parent.BaseType) {
-            keys.Add(parent);
-        }
-        return keys;
-    }
-
     void AddType(Type type) {
         if (type.BaseType is { IsAbstract: false } parent && parent != typeof(Tag)) {
             Problems.Add($"{type.FullName} has the tag {parent.FullName} as its base, but a tag base must be abstract");
             return;
         }
-        var keys = KeysOf(type);
-        if (keys.Count > 1) {
-            var names = string.Join(", ", keys.Select(k => k.Name));
-            Problems.Add($"{type.FullName} is under two keys ({names}), but a tag has one level");
-            return;
-        }
-        var own = TagNames.Of(type.Name);
-        var name = keys.Count == 0 ? own : $"{TagNames.Of(keys[0].Name)}:{own}";
+        var name = TagNames.Of(type.Name);
         var constructor = type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).FirstOrDefault();
         IReadOnlyList<TagField> fields = constructor is null
             ? []
@@ -120,13 +84,13 @@ internal sealed class TagScan {
         Add(new TagEntry(name, type, null, fields.Count == 0 ? null : constructor, fields));
     }
 
-    void AddInstances(Type key) {
-        foreach (var (member, value) in ValuesOf(key)) {
-            if (value is ITag tag && key.IsInstanceOfType(tag)) {
-                var name = $"{TagNames.Of(key.Name)}:{TagNames.Of(member)}";
+    void AddInstances(Type owner) {
+        foreach (var (member, value) in ValuesOf(owner)) {
+            if (value is ITag tag && owner.IsInstanceOfType(tag)) {
+                var name = $"{TagNames.Of(owner.Name)}:{TagNames.Of(member)}";
                 Add(new TagEntry(name, tag.GetType(), tag, null, []));
             } else {
-                Problems.Add($"the static value {member} of {key.FullName} is null or is not a {key.Name}");
+                Problems.Add($"the static value {member} of {owner.FullName} is null or is not a {owner.Name}");
             }
         }
     }

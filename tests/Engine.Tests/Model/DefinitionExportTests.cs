@@ -27,7 +27,7 @@ public sealed class DefinitionExportTests {
         var resolved = new ResolvedDefinition(definition);
         var data = Read(resolved);
         var traits = data.Rules.Where(r => r.Verb is Data.AreVerb)
-            .Select(r => $"{Data.AreCheck.Text(data, r.Selection)} types are {((Data.TraitTag)((Data.AreVerb)r.Verb).Trait).ToTrait()}");
+            .Select(r => $"{Data.AreCheck.Text(data, r.Selection)} types are {((Data.AreVerb)r.Verb).Trait}");
 
         Assert.That(traits, Is.EqualTo(resolved.Compiled.Traits.Select(t => t.Rule)));
     }

@@ -44,7 +44,7 @@ public sealed class ModelJobTests {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen);
         SaveDefinition(temp.Block, Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))],
+            Traits = [Samples.Static(Samples.Ui)],
         });
 
         Assert.That((await Run(temp.Block)).Lines, Has.Some.Contains("error UMP020303: Screen is in Ui"));
@@ -98,7 +98,7 @@ public sealed class ModelJobTests {
     [Test]
     public async Task A_finding_in_Warn_mode_is_a_warning() {
         using var temp = new TempState();
-        Save(temp, Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] }, screen, store);
+        Save(temp, Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] }, screen, store);
 
         var result = await Run(temp.Block, mode: ReportMode.Warn);
 
@@ -119,10 +119,10 @@ public sealed class ModelJobTests {
     }
 
     // The State/ files of the block: the definition file and one facts file (block "."), as the build writes them.
-    static void Save(TempState temp, Definition definition, params FileFacts[] files) =>
+    static void Save(TempState temp, SampleDefinition definition, params FileFacts[] files) =>
         Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
 
-    static void Save(TempState temp, Definition definition, string state, params FileFacts[] files) {
+    static void Save(TempState temp, SampleDefinition definition, string state, params FileFacts[] files) {
         var config = Path.Combine(temp.Block, ".umpireconfig");
         if (!File.Exists(config)) {
             File.WriteAllText(config, $"umpire.check.mode = \"Error\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
@@ -135,7 +135,7 @@ public sealed class ModelJobTests {
             ProjectFacts.Of("Sample", files) with { Root = temp.Block });
     }
 
-    static void SaveDefinition(string block, Definition definition, string? state = null) {
+    static void SaveDefinition(string block, SampleDefinition definition, string? state = null) {
         SampleState.Save(state ?? Path.Combine(block, RootConfig.DefaultStatePath), Name, definition);
     }
 

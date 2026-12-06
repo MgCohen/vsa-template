@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
+using global::Tests.Shared;
 
 public record ClosedPackage : Concept {
     protected override void Configure(PartOptions defaults) {
@@ -16,7 +17,7 @@ public record OpenConcept : Concept {
 
 public record SameConceptConcept : Concept {
     protected override void Configure(PartOptions defaults) {
-        defaults.UseSameConcept = true;
+        defaults.SameConcept = SameConcept.Uses;
     }
 }
 
@@ -56,15 +57,16 @@ public sealed class EmptyDefinition : Definition {
 public sealed class OptionsTests {
     static readonly Dictionary<string, string> NoValues = [];
 
-    [TestCase(null, false, null, Permission.Allow)]
-    [TestCase(Boundary.Closed, false, null, Permission.Deny)]
-    [TestCase(Boundary.Open, true, null, Permission.Deny)]
-    [TestCase(Boundary.Closed, true, Boundary.Open, Permission.Allow)]
+    [TestCase(null, false, null, "Allow")]
+    [TestCase("Closed", false, null, "Deny")]
+    [TestCase("Open", true, null, "Deny")]
+    [TestCase("Closed", true, "Open", "Allow")]
     public void Each_value_comes_from_the_part_then_the_concept_then_the_architecture_then_the_built_in_options(
-        Boundary? architecture, bool closedConcept, Boundary? part, Permission expected) {
-        var definition = new OptionsDefinition(architecture, closedConcept, part);
+        string? architecture, bool closedConcept, string? part, string expected) {
+        var definition = new OptionsDefinition(
+            OptionValue.OrNull<Boundary>(architecture), closedConcept, OptionValue.OrNull<Boundary>(part));
 
-        Assert.That(definition.MayUse(), Is.EqualTo(expected));
+        Assert.That(definition.MayUse(), Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     [Test]
@@ -72,14 +74,19 @@ public sealed class OptionsTests {
         var options = new ResolvedDefinition(new EmptyDefinition()).Options;
         var builtIn = PartOptions.BuiltIn;
 
-        Assert.That(new object?[] { options.DefaultPermission, options.Boundary, options.UseSameConcept, options.Depth, options.Access, options.Required },
-            Is.EqualTo(new object?[] { builtIn.DefaultPermission, builtIn.Boundary, builtIn.UseSameConcept, builtIn.Depth, builtIn.Access, builtIn.Required }));
+        Assert.That(
+            new object?[] {
+                options.DefaultPermission, options.Boundary, options.SameConcept, options.Depth, options.Access, options.Presence,
+            },
+            Is.EqualTo(new object?[] {
+                builtIn.DefaultPermission, builtIn.Boundary, builtIn.SameConcept, builtIn.Depth, builtIn.Access, builtIn.Presence,
+            }));
     }
 
-    [TestCase(typeof(User), typeof(OpenConcept), Permission.Allow)]
-    [TestCase(typeof(User), typeof(Target), Permission.Deny)]
-    [TestCase(typeof(OpenConcept), typeof(Target), Permission.Deny)]
-    public void The_default_permission_of_a_use_comes_from_the_target(Type user, Type target, Permission expected) {
+    [TestCase(typeof(User), typeof(OpenConcept), "Allow")]
+    [TestCase(typeof(User), typeof(Target), "Deny")]
+    [TestCase(typeof(OpenConcept), typeof(Target), "Deny")]
+    public void The_default_permission_of_a_use_comes_from_the_target(Type user, Type target, string expected) {
         var resolved = new ResolvedDefinition(new InlineDefinition(block => {
             block.Add<User>();
             block.Add<OpenConcept>();
@@ -91,18 +98,18 @@ public sealed class OptionsTests {
         var decision = resolved.DecisionFor(from, NoValues, to, NoValues);
 
         Assert.That(decision.Rule, Is.Null);
-        Assert.That(decision.Permission, Is.EqualTo(expected));
+        Assert.That(decision.Permission, Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
-    [TestCase(typeof(SameConceptConcept), Permission.Allow)]
-    [TestCase(typeof(Target), Permission.Deny)]
-    public void A_concept_that_sets_UseSameConcept_lets_its_parts_use_each_other(Type concept, Permission expected) {
+    [TestCase(typeof(SameConceptConcept), "Allow")]
+    [TestCase(typeof(Target), "Deny")]
+    public void A_concept_that_sets_SameConcept_lets_its_parts_use_each_other(Type concept, string expected) {
         var resolved = new ResolvedDefinition(new InlineDefinition(block => block.AddGroup<Package>().Add<SameConceptConcept>().And<Target>()));
         var part = resolved.Parts.Single(p => p.Is(concept));
 
         var decision = resolved.DecisionFor(part, Package("a"), part, Package("b"));
 
-        Assert.That(decision.Permission, Is.EqualTo(expected));
+        Assert.That(decision.Permission, Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     static Dictionary<string, string> Package(string name) => new() { [nameof(EngineCore.Tests.Package)] = name };

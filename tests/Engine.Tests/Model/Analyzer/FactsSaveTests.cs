@@ -166,7 +166,7 @@ public sealed class FactsSaveTests {
 
     static SampleBuild Wrong() {
         var build = new SampleBuild("Ui", "Data");
-        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))] });
+        build.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Data)] });
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n");
         var ui = build.Compile("Ui", "Ui/Screen.cs");

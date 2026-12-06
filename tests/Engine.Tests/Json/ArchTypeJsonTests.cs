@@ -62,7 +62,7 @@ public sealed class ArchTypeJsonTests {
         Assert.Throws<JsonException>(() => JsonFiles.Default.Read<ArchType>(
             "{\"ref\":\"A, B\",\"tags\":[\"no-such-tag\"],\"relations\":[]}"));
 
-    public abstract record OtherTag : Tag<OtherTag> {
+    public abstract record OtherTag : Tag {
         public sealed record Gate : OtherTag;
     }
 

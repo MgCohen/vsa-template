@@ -28,7 +28,7 @@ public record Tag : Concept {
 
 public record NeededByConcept : Concept {
     protected override void Configure(PartOptions defaults) {
-        defaults.Required = true;
+        defaults.Presence = Presence.Required;
     }
 
     public override IReadOnlyList<Type> OfTypes => [typeof(INeeded)];
@@ -59,7 +59,7 @@ public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<PartG
     public static TypeFacts Using(TypeFacts user, TypeFacts helper) => user with { Mentions = [helper.FullName] };
 
     protected override void Configure(DefinitionConfig config) {
-        config.Defaults.Required = required;
+        config.Defaults.Presence = required is { } value ? value ? Presence.Required : Presence.Optional : null;
     }
 
     protected override void Define(Part block, Part kernel) {

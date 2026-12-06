@@ -40,6 +40,14 @@ public sealed class TagTypes {
 
     public IReadOnlyList<string> Write(IEnumerable<ITag> tags) => [.. tags.Select(Name)];
 
+    public Type? TypeOf(string name) => byName.TryGetValue(name, out var entry) ? entry.Type : null;
+
+    public ITag? ValueOf(string name) => byName.TryGetValue(name, out var entry) ? entry.Instance : null;
+
+    public string NameOf(Type type) => byType.TryGetValue(type, out var entry)
+        ? entry.Name
+        : throw new ArgumentException($"{type.Name} is not in the scanned assemblies.", nameof(type));
+
     internal static TagTypes Of(IReadOnlyList<Type> types) {
         var scan = new TagScan();
         scan.Read(types);

@@ -55,11 +55,7 @@ internal sealed class Compiler {
     public IReadOnlyList<TraitStatement> Traits { get; }
     public IReadOnlyList<PlaceStatement> Places { get; }
 
-    static IEnumerable<Part> Expand(Part part, Depth depth) => depth switch {
-        Depth.Self => [part],
-        Depth.WithChildren => part.Walk(),
-        _ => throw new InvalidOperationException($"Depth {depth} has no expansion. Add it to Expand."),
-    };
+    static IEnumerable<Part> Expand(Part part, Depth depth) => depth == Depth.Self ? [part] : part.Walk();
 
     static bool PassesFilters(Part part, Entry entry) => entry.Filters.All(f => part.Under(f.Target));
 
@@ -138,8 +134,8 @@ internal sealed class Compiler {
 
     void AddSameConcept(List<PartRule> all) {
         foreach (var from in Parts) {
-            foreach (var to in Parts.Where(t => t.Concept!.GetType() == from.Concept!.GetType() && OptionsOf(t).UseSameConcept == true)) {
-                all.Add(new PartRule(from, to, Boundaries(from, to, Condition.Always, null), Permission.Allow, SameConceptText, OptionsOf(to).Access!.Value));
+            foreach (var to in Parts.Where(t => t.Concept!.GetType() == from.Concept!.GetType() && OptionsOf(t).SameConcept == SameConcept.Uses)) {
+                all.Add(new PartRule(from, to, Boundaries(from, to, Condition.Always, null), Permission.Allow, SameConceptText, OptionsOf(to).Access!));
             }
         }
     }
@@ -178,7 +174,7 @@ internal sealed class Compiler {
                     if (rule.Permission == Permission.Allow) {
                         condition = Boundaries(from, to, condition, entry);
                     }
-                    all.Add(new PartRule(from, to, condition, rule.Permission, text, entry.Access ?? OptionsOf(to).Access!.Value));
+                    all.Add(new PartRule(from, to, condition, rule.Permission, text, entry.Access ?? OptionsOf(to).Access!));
                     matched = true;
                 }
             }
@@ -190,7 +186,7 @@ internal sealed class Compiler {
     }
 
     IEnumerable<Part> Branch(Entry entry) =>
-        Parts.Where(p => p.Is(entry.Target)).SelectMany(p => Expand(p, entry.Depth ?? OptionsOf(p).Depth!.Value)).Distinct();
+        Parts.Where(p => p.Is(entry.Target)).SelectMany(p => Expand(p, entry.Depth ?? OptionsOf(p).Depth!)).Distinct();
 
     Condition Boundaries(Part from, Part to, Condition condition, Entry? entry) {
         if (entry?.Boundary == Boundary.Open) {
@@ -261,7 +257,7 @@ internal sealed class Compiler {
 
     IEnumerable<CountStatement> Required() {
         foreach (var part in Parts.Where(p => !p.IsExternal)) {
-            foreach (var type in part.Types.Where(t => (part.RequiredOf(t) ?? OptionsOf(part).Required) == true)) {
+            foreach (var type in part.Types.Where(t => (part.RequiredOf(t) ?? OptionsOf(part).Presence == Presence.Required))) {
                 var group = part.Groups.FirstOrDefault();
                 var name = type.Name.Split('`')[0];
                 var counted = $"{part.Name} types with base {name}";

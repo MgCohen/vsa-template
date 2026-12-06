@@ -5,26 +5,29 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Umpire.CheckModel;
 
-public sealed class RecordTagConverter : JsonConverterFactory {
+public sealed class DataNodeConverter : JsonConverterFactory {
     const string TypeKey = "type";
     const string WordsField = "Words";
 
-    readonly IReadOnlyList<TagForm> forms = [.. typeof(ITag).Assembly.GetTypes().Select(FormOf).OfType<TagForm>()];
+    readonly IReadOnlyList<NodeForm> forms =
+        [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<NodeForm>()];
 
-    public override bool CanConvert(Type typeToConvert) => typeof(ITag).IsAssignableFrom(typeToConvert);
+    public override bool CanConvert(Type typeToConvert) => typeof(IDataNode).IsAssignableFrom(typeToConvert);
 
     public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options) =>
         (JsonConverter)Activator.CreateInstance(typeof(Converter<>).MakeGenericType(typeToConvert), forms)!;
 
-    static TagForm? FormOf(Type type) =>
-        !type.IsAbstract && typeof(ITag).IsAssignableFrom(type) && WordsOf(type) is { } words ? new TagForm(type, words) : null;
+    static NodeForm? FormOf(Type type) =>
+        !type.IsAbstract && typeof(IDataNode).IsAssignableFrom(type) && WordsOf(type) is { } words
+            ? new NodeForm(type, words)
+            : null;
 
     static IReadOnlyList<string>? WordsOf(Type type) =>
         type.GetField(WordsField, BindingFlags.Public | BindingFlags.Static)?.GetValue(null) as IReadOnlyList<string>;
 
-    sealed record TagForm(Type Type, IReadOnlyList<string> Words);
+    sealed record NodeForm(Type Type, IReadOnlyList<string> Words);
 
-    sealed class Converter<T>(IReadOnlyList<TagForm> forms) : JsonConverter<T> where T : ITag {
+    sealed class Converter<T>(IReadOnlyList<NodeForm> forms) : JsonConverter<T> where T : IDataNode {
         public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) {
             if (reader.TokenType == JsonTokenType.String) {
                 return Make(reader.GetString()!, null, options);
@@ -54,6 +57,15 @@ public sealed class RecordTagConverter : JsonConverterFactory {
             writer.WriteEndObject();
         }
 
+        static object? Value(string word, RecordField field, JsonElement? data, JsonSerializerOptions options) {
+            if (data is { } fields && fields.TryGetProperty(field.Key, out var value)
+                && value.ValueKind != JsonValueKind.Null) {
+                return value.Deserialize(field.Property.PropertyType, options);
+            }
+            return field.Missing
+                ?? (field.IsOptional ? null : throw new JsonException($"{word} has no field {field.Key}."));
+        }
+
         T Make(string word, JsonElement? data, JsonSerializerOptions options) {
             var form = forms.FirstOrDefault(f => typeof(T).IsAssignableFrom(f.Type) && f.Words.Contains(word))
                 ?? throw new JsonException($"{word} is not a {typeof(T).Name}.");
@@ -62,13 +74,6 @@ public sealed class RecordTagConverter : JsonConverterFactory {
                 throw new JsonException($"{word} has the field {unknown}, but {form.Type.Name} does not have it.");
             }
             return (T)shape.Make(field => field.Key == TypeKey ? word : Value(word, field, data, options));
-        }
-
-        static object? Value(string word, RecordField field, JsonElement? data, JsonSerializerOptions options) {
-            if (data is { } fields && fields.TryGetProperty(field.Key, out var value) && value.ValueKind != JsonValueKind.Null) {
-                return value.Deserialize(field.Property.PropertyType, options);
-            }
-            return field.Missing ?? (field.IsOptional ? null : throw new JsonException($"{word} has no field {field.Key}."));
         }
     }
 }

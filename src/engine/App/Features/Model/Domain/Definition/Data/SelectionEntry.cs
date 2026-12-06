@@ -1,3 +1,5 @@
 namespace Umpire.CheckModel;
 
-public sealed record SelectionEntry(int Concept, IReadOnlyList<IModifier> Modifiers, IReadOnlyList<IFilter> Filters);
+using Umpire.Architecture;
+
+public sealed record SelectionEntry(int Concept, IReadOnlyTagSet<Tag> Tags, IReadOnlyList<IFilter> Filters);

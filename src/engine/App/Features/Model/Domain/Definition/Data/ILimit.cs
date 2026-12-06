@@ -1,5 +1,5 @@
 namespace Umpire.CheckModel;
 
-public interface ILimit : ITag {
+public interface ILimit : IDataNode {
     int Value { get; }
 }

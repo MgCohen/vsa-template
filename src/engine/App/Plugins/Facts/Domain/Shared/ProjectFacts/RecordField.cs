@@ -33,6 +33,11 @@ sealed class RecordField {
         if (type == typeof(IReadOnlyDictionary<string, string>)) {
             return new Dictionary<string, string>();
         }
+        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Umpire.Architecture.IReadOnlyTagSet<>)) {
+            var set = typeof(Umpire.Architecture.TagSet<>).MakeGenericType(type.GetGenericArguments()[0]);
+            return set.GetMethod(nameof(Umpire.Architecture.TagSet<Umpire.Architecture.Tag>.ToReadOnly))!
+                .Invoke(Activator.CreateInstance(set, [null, null]), null);
+        }
         return ItemOf(type) is { } item ? Array.CreateInstance(item, 0) : null;
     }
 }

@@ -4,18 +4,18 @@ public sealed class PartOptions {
     public static PartOptions BuiltIn => new() {
         DefaultPermission = Permission.Deny,
         Boundary = Umpire.Architecture.Boundary.Open,
-        UseSameConcept = false,
+        SameConcept = Umpire.Architecture.SameConcept.Ignores,
         Depth = Umpire.Architecture.Depth.WithChildren,
         Access = Umpire.Architecture.Access.Public,
-        Required = false,
+        Presence = Umpire.Architecture.Presence.Optional,
     };
 
     public Permission? DefaultPermission { get; set; }
     public Boundary? Boundary { get; set; }
-    public bool? UseSameConcept { get; set; }
+    public SameConcept? SameConcept { get; set; }
     public Depth? Depth { get; set; }
     public Access? Access { get; set; }
-    public bool? Required { get; set; }
+    public Presence? Presence { get; set; }
 
     internal static PartOptions From(Action<PartOptions> configure) {
         var options = new PartOptions();
@@ -26,9 +26,9 @@ public sealed class PartOptions {
     internal PartOptions Over(PartOptions fallback) => new() {
         DefaultPermission = DefaultPermission ?? fallback.DefaultPermission,
         Boundary = Boundary ?? fallback.Boundary,
-        UseSameConcept = UseSameConcept ?? fallback.UseSameConcept,
+        SameConcept = SameConcept ?? fallback.SameConcept,
         Depth = Depth ?? fallback.Depth,
         Access = Access ?? fallback.Access,
-        Required = Required ?? fallback.Required,
+        Presence = Presence ?? fallback.Presence,
     };
 }

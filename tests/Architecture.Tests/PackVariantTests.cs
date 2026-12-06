@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using PackVariant.Packs.Ecs.Definition;
+using global::Tests.Shared;
 using Umpire.Architecture;
 using Umpire.Architecture.Blocks;
 using Umpire.Kernels.Blocks;
@@ -24,13 +25,13 @@ public sealed class PackVariantTests {
         Assert.That(paths, Is.SupersetOf(new[] { "App/EcsFeatures/{ecsfeature}/Components", "App/EcsFeatures/{ecsfeature}/Systems" }));
     }
 
-    [TestCase("Systems", "Components", "a", Permission.Allow)]
-    [TestCase("Systems", "Components", "b", Permission.Deny)]
-    [TestCase("Components", "Systems", "a", Permission.Deny)]
-    public void A_system_uses_the_components_of_its_own_module(string user, string target, string module, Permission expected) {
+    [TestCase("Systems", "Components", "a", "Allow")]
+    [TestCase("Systems", "Components", "b", "Deny")]
+    [TestCase("Components", "Systems", "a", "Deny")]
+    public void A_system_uses_the_components_of_its_own_module(string user, string target, string module, string expected) {
         var decision = Resolved.DecisionFor(Part(user), Module("a"), Part(target), Module(module));
 
-        Assert.That(decision.Permission, Is.EqualTo(expected));
+        Assert.That(decision.Permission, Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     [Test]

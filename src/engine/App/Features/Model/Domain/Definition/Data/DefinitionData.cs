@@ -1,15 +1,17 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Architecture;
+
 public sealed record DefinitionData(
     int Version,
     int Name,
     int? Kernel,
-    IReadOnlyList<IModifier> Modifiers,
+    IReadOnlyTagSet<Tag> Tags,
     IReadOnlyList<DataType> Types,
     IReadOnlyList<FolderAlias> FolderAliases,
     IReadOnlyList<DataPart> Parts,
     IReadOnlyList<DataRule> Rules) {
-    public const int CurrentVersion = 5;
+    public const int CurrentVersion = 9;
 
     public TypeName NameType => Types[Name].TypeName;
 
@@ -17,5 +19,8 @@ public sealed record DefinitionData(
 
     public static DefinitionData Checked(DefinitionData data) => data.Version == CurrentVersion
         ? DataIndexCheck.Run(data)
-        : throw new FormatException($"The definition data has the version {data.Version}. This tool reads {CurrentVersion}.");
+        : throw new FormatException(VersionText(data.Version));
+
+    public static string VersionText(int version) =>
+        $"The definition data has the version {version}. This tool reads {CurrentVersion}.";
 }

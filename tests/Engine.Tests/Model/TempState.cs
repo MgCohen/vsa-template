@@ -10,12 +10,12 @@ sealed class TempState : IDisposable {
 
     public string Block => State.Block;
 
-    public CheckInput Load(Definition definition, params FileFacts[] files) {
+    public CheckInput Load(SampleDefinition definition, params FileFacts[] files) {
         Save(definition, files);
         return Load();
     }
 
-    public void Save(Definition definition, params FileFacts[] files) {
+    public void Save(SampleDefinition definition, params FileFacts[] files) {
         SampleState.Save(State.Layout.Folder, Definition, definition);
         State.Save(ProjectFacts.Of("Sample", files));
     }
