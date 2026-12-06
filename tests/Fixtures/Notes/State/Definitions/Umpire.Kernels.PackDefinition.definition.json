@@ -1,223 +1,406 @@
 {
-  "version":4,
-  "name":5,
-  "modifiers":[
-    "sameConcept"
-  ],
-  "types":[
-    {
-      "name":"Umpire.Architecture.Blocks.App",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.Definition",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.Kernel",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Definition",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Kernels.Kernel",
-      "assembly":"Umpire.Kernels"
-    },
-    {
-      "name":"Umpire.Kernels.PackDefinition",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.PackParts+Tests",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Composition",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts",
-      "assembly":"Umpire.Vsa",
-      "modifiers":[
-        "self"
-      ]
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts+Commands",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts+Events",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts+Requests",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Domain",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers",
-      "assembly":"Umpire.Vsa",
-      "modifiers":[
-        "self"
-      ]
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Commands",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Events",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Requests",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Infrastructure",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Presenters",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Views",
-      "assembly":"Umpire.Vsa"
-    }
-  ],
-  "parts":[
-    {
-      "concept":0,
-      "id":"App",
-      "tags":[
-        "block"
-      ]
-    },
-    {
-      "concept":6,
-      "id":"App:PackParts.Tests",
-      "folder":"Tests"
-    },
-    {
-      "concept":1,
-      "id":"Definition",
-      "tags":[
-        "block"
-      ],
-      "folder":"Definition"
-    },
-    {
-      "concept":2,
-      "id":"Kernel",
-      "tags":[
-        "block",
-        "kernel-root"
-      ],
-      "folder":"Kernel"
-    },
-    {
-      "concept":12,
-      "id":"Kernel:Domain",
-      "folder":"Domain"
-    },
-    {
-      "concept":17,
-      "id":"Kernel:Infrastructure",
-      "folder":"Infrastructure"
-    },
-    {
-      "concept":18,
-      "id":"Kernel:Presenters",
-      "folder":"Presenters"
-    },
-    {
-      "concept":8,
-      "id":"Kernel:Contracts",
-      "folder":"Contracts"
-    },
-    {
-      "concept":11,
-      "id":"Kernel:Contracts:Contracts.Requests",
-      "folder":"Requests"
-    },
-    {
-      "concept":10,
-      "id":"Kernel:Contracts:Contracts.Events",
-      "folder":"Events"
-    },
-    {
-      "concept":9,
-      "id":"Kernel:Contracts:Contracts.Commands",
-      "folder":"Commands"
-    },
-    {
-      "concept":13,
-      "id":"Kernel:Handlers",
-      "folder":"Handlers"
-    },
-    {
-      "concept":16,
-      "id":"Kernel:Handlers:Handlers.Requests",
-      "folder":"Requests"
-    },
-    {
-      "concept":15,
-      "id":"Kernel:Handlers:Handlers.Events",
-      "folder":"Events"
-    },
-    {
-      "concept":14,
-      "id":"Kernel:Handlers:Handlers.Commands",
-      "folder":"Commands"
-    },
-    {
-      "concept":19,
-      "id":"Kernel:Views",
-      "folder":"Views"
-    },
-    {
-      "concept":7,
-      "id":"Kernel:Composition",
-      "folder":"Composition"
-    }
-  ],
-  "rules":[
-    {
-      "selection":{
-        "entries":[{"concept":1}]
+  "data": {
+    "version": 5,
+    "name": 5,
+    "modifiers": [
+      "sameConcept"
+    ],
+    "types": [
+      {
+        "name": "Umpire.Architecture.Blocks.App",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
       },
-      "verb":{"type":"use","selection":{"entries":[{"concept":2}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":6}]
+      {
+        "name": "Umpire.Architecture.Blocks.Definition",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
       },
-      "verb":{"type":"use","selection":{"entries":[{"concept":1},{"concept":2}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":2}]
+      {
+        "name": "Umpire.Architecture.Blocks.Kernel",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
       },
-      "verb":{"type":"use","selection":{"entries":[{"concept":2}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":1}]
+      {
+        "name": "Umpire.Architecture.Definition",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
       },
-      "verb":{"type":"countTypes","of":3,"limits":[{"type":"atLeast","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":2,"modifiers":["self"]}]
+      {
+        "name": "Umpire.Kernels.Kernel",
+        "assembly": "Umpire.Kernels",
+        "modifiers": []
       },
-      "verb":{"type":"countTypes","of":4,"limits":[{"type":"atMost","value":1}]}
-    }
-  ]
+      {
+        "name": "Umpire.Kernels.PackDefinition",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.PackParts+Tests",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Composition",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts",
+        "assembly": "Umpire.Vsa",
+        "modifiers": [
+          "self"
+        ]
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts+Commands",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts+Events",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts+Requests",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Domain",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers",
+        "assembly": "Umpire.Vsa",
+        "modifiers": [
+          "self"
+        ]
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Commands",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Events",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Requests",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Infrastructure",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Presenters",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Views",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      }
+    ],
+    "folderAliases": [],
+    "parts": [
+      {
+        "concept": 0,
+        "id": "App",
+        "tags": [
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": []
+      },
+      {
+        "concept": 6,
+        "id": "App:PackParts.Tests",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Tests"
+      },
+      {
+        "concept": 1,
+        "id": "Definition",
+        "tags": [
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Definition"
+      },
+      {
+        "concept": 2,
+        "id": "Kernel",
+        "tags": [
+          "block",
+          "kernel-root"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Kernel"
+      },
+      {
+        "concept": 12,
+        "id": "Kernel:Domain",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Domain"
+      },
+      {
+        "concept": 17,
+        "id": "Kernel:Infrastructure",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": 18,
+        "id": "Kernel:Presenters",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Presenters"
+      },
+      {
+        "concept": 8,
+        "id": "Kernel:Contracts",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Contracts"
+      },
+      {
+        "concept": 11,
+        "id": "Kernel:Contracts:Contracts.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Requests"
+      },
+      {
+        "concept": 10,
+        "id": "Kernel:Contracts:Contracts.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Events"
+      },
+      {
+        "concept": 9,
+        "id": "Kernel:Contracts:Contracts.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Commands"
+      },
+      {
+        "concept": 13,
+        "id": "Kernel:Handlers",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Handlers"
+      },
+      {
+        "concept": 16,
+        "id": "Kernel:Handlers:Handlers.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Requests"
+      },
+      {
+        "concept": 15,
+        "id": "Kernel:Handlers:Handlers.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Events"
+      },
+      {
+        "concept": 14,
+        "id": "Kernel:Handlers:Handlers.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Commands"
+      },
+      {
+        "concept": 19,
+        "id": "Kernel:Views",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Views"
+      },
+      {
+        "concept": 7,
+        "id": "Kernel:Composition",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Composition"
+      }
+    ],
+    "rules": [
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 1,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 2,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 6,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 1,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 2,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 2,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 2,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 1,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "countTypes",
+          "of": 3,
+          "limits": [
+            {
+              "type": "atLeast",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 2,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "countTypes",
+          "of": 4,
+          "limits": [
+            {
+              "type": "atMost",
+              "value": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.PackDefinition"
 }

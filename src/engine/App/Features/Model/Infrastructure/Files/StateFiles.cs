@@ -1,5 +1,6 @@
 namespace Umpire.CheckModel;
 
+using Facts.Infrastructure.Json;
 using Umpire.Config;
 using Umpire.Utility;
 
@@ -159,12 +160,12 @@ public sealed class StateFiles {
         var found = new List<SavedDefinition>();
         foreach (var file in Files(Layout.Definitions, StateLayout.DefinitionExtension)) {
             try {
-                var name = Path.GetFileName(file).Substring(0, Path.GetFileName(file).Length - StateLayout.DefinitionExtension.Length);
                 var text = StateFile.Read(file);
-                if (!DefinitionData.IsCurrent(text)) {
+                if (!DefinitionFiles.IsCurrent(text)) {
                     continue;
                 }
-                found.Add(new SavedDefinition(name, file, DefinitionData.Read(text)));
+                var entry = DefinitionFiles.Read(JsonFiles.Default, text);
+                found.Add(new SavedDefinition(entry.Id, file, entry.Data));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
             } catch (FormatException e) {

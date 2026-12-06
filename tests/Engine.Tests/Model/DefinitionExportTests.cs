@@ -124,7 +124,7 @@ public sealed class DefinitionExportTests {
     }
 
     static Data.Definition Resolve(ResolvedDefinition resolved) =>
-        Data.DataResolve.Of(Data.DefinitionData.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved)).Definition;
+        Data.DataResolve.Of(DefinitionJson.Read(DefinitionExport.Of(resolved).Write()), TypeChains.Of(resolved)).Definition;
 
     static Data.PartOptions Options(PartOptions options) => new(
         Enum.Parse<Data.Permission>(options.DefaultPermission!.Value.ToString()),

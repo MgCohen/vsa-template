@@ -1,6 +1,7 @@
 namespace StateHelpers;
 
 using Facts.Infrastructure;
+using Facts.Infrastructure.Json;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
@@ -24,7 +25,7 @@ sealed class StateBlock : IDisposable {
     public string Save(string definition, DefinitionData data) {
         var file = Layout.DefinitionFile(definition);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, data.Write());
+        File.WriteAllText(file, DefinitionFiles.Text(JsonFiles.Default, definition, data));
         return file;
     }
 

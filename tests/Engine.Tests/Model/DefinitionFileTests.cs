@@ -13,7 +13,7 @@ public sealed class DefinitionFileTests {
         var file = DefinitionFile.Write(new VsaDefinition(), root.State);
 
         var text = File.ReadAllText(file);
-        var saved = DefinitionData.Read(text);
+        var saved = DefinitionJson.Read(text);
         Assert.Multiple(() => {
             Assert.That(file, Is.EqualTo(Path.Combine(root.State, "Definitions", "Umpire.Vsa.Definition.VsaDefinition.definition.json")));
             Assert.That(saved.Version, Is.EqualTo(DefinitionData.CurrentVersion));
@@ -56,13 +56,13 @@ public sealed class DefinitionFileTests {
         Assert.That(text, Does.Not.Contain("\"kernel\""));
     }
 
-    [TestCase("\"concept\":1", "\"concept\":99", "type index 99")]
-    [TestCase("\"id\":\"Ui\"", "\"id\":\"Missing:Ui\"", "parent id Missing")]
+    [TestCase("\"concept\": 1", "\"concept\": 99", "type index 99")]
+    [TestCase("\"id\": \"Ui\"", "\"id\": \"Missing:Ui\"", "parent id Missing")]
     public void A_bad_architecture_file_gives_a_format_error(string from, string to, string text) {
         var file = SampleData.Of(Samples.Layers).Write();
         Assert.That(file, Does.Contain(from));
 
-        var error = Assert.Throws<FormatException>(() => DefinitionData.Read(new Regex(Regex.Escape(from)).Replace(file, to, 1)));
+        var error = Assert.Throws<FormatException>(() => DefinitionJson.Read(new Regex(Regex.Escape(from)).Replace(file, to, 1)));
 
         Assert.That(error!.Message, Does.Contain(text));
     }

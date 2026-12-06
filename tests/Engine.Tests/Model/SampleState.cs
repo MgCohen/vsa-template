@@ -19,7 +19,7 @@ static class SampleState {
         FactsFile.Save(facts, ProjectFacts.Of(DefinitionProject, files));
         var file = layout.DefinitionFile(name);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, data.Write());
+        File.WriteAllText(file, data.Write(name));
         File.SetLastWriteTimeUtc(file, File.GetLastWriteTimeUtc(facts).AddSeconds(1));
     }
 }
