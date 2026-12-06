@@ -2674,50 +2674,6 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Tag`1, Umpire.Definition",
-      "local": true,
-      "paths": [
-        "/_/architecture/Tags/TagOfT.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Architecture.Trait, Umpire.Definition",
       "local": true,
       "paths": [
@@ -3281,10 +3237,8 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
-          "args": [
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
+          "target": "Umpire.Architecture.Tag, Umpire.Definition",
+          "args": []
         },
         {
           "kind": "Implements",
@@ -3297,25 +3251,12 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag, Umpire.Definition"
           ]
         },
         {
           "kind": "Implements",
           "target": "Umpire.Architecture.ITag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Definition",
           "args": []
         },
         {
@@ -3354,14 +3295,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Abstract, Umpire.Definition"
           ]
         },
@@ -3380,11 +3313,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3423,14 +3351,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Kind, Umpire.Definition"
           ]
         },
@@ -3449,11 +3369,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3492,14 +3407,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Kind+ClassValue, Umpire.Definition"
           ]
         },
@@ -3525,11 +3432,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3573,14 +3475,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Kind+DelegateValue, Umpire.Definition"
           ]
         },
@@ -3606,11 +3500,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3654,14 +3543,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Kind+EnumValue, Umpire.Definition"
           ]
         },
@@ -3687,11 +3568,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3735,14 +3611,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Kind+InterfaceValue, Umpire.Definition"
           ]
         },
@@ -3768,11 +3636,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3816,14 +3679,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Kind+StructValue, Umpire.Definition"
           ]
         },
@@ -3849,11 +3704,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3897,14 +3747,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Mutable, Umpire.Definition"
           ]
         },
@@ -3923,11 +3765,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -3966,14 +3803,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Partial, Umpire.Definition"
           ]
         },
@@ -3992,11 +3821,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4035,14 +3859,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+ReadOnly, Umpire.Definition"
           ]
         },
@@ -4061,11 +3877,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4104,14 +3915,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Record, Umpire.Definition"
           ]
         },
@@ -4130,11 +3933,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4173,14 +3971,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+RefLike, Umpire.Definition"
           ]
         },
@@ -4199,11 +3989,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4242,14 +4027,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Sealed, Umpire.Definition"
           ]
         },
@@ -4268,11 +4045,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4311,14 +4083,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Static, Umpire.Definition"
           ]
         },
@@ -4337,11 +4101,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4380,14 +4139,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Visibility, Umpire.Definition"
           ]
         },
@@ -4406,11 +4157,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4449,14 +4195,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Visibility+InternalValue, Umpire.Definition"
           ]
         },
@@ -4482,11 +4220,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4530,14 +4263,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Visibility+PrivateProtectedValue, Umpire.Definition"
           ]
         },
@@ -4563,11 +4288,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4611,14 +4331,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Visibility+PrivateValue, Umpire.Definition"
           ]
         },
@@ -4644,11 +4356,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4692,14 +4399,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Visibility+ProtectedInternalValue, Umpire.Definition"
           ]
         },
@@ -4725,11 +4424,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4773,14 +4467,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Visibility+ProtectedValue, Umpire.Definition"
           ]
         },
@@ -4806,11 +4492,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {
@@ -4854,14 +4535,6 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.Architecture.Tag`1, Umpire.Definition",
-            "Umpire.Architecture.TypeTag, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
             "Umpire.Architecture.TypeTag+Visibility+PublicValue, Umpire.Definition"
           ]
         },
@@ -4887,11 +4560,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Tag, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag`1, Umpire.Definition",
           "args": []
         },
         {

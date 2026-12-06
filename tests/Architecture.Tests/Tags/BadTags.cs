@@ -50,7 +50,7 @@ public static class BadTags {
         sealed record FastValue : Mode;
     }
 
-    public abstract record Shape : Tag<Shape> {
+    public abstract record Shape : Tag {
         public static Shape Default { get; } = new Round();
     }
 

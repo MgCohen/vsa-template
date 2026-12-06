@@ -3,13 +3,11 @@ namespace TagTests;
 using Umpire.Architecture;
 
 public static class SampleTags {
-    public abstract record SampleTypeTag : Tag<SampleTypeTag>;
+    public abstract record SampleTypeTag : Tag;
 
-    public abstract record PartTag : Tag<PartTag>;
+    public abstract record PartTag : Tag;
 
-    public abstract record UseTag : PartTag {
-        public static TagSet<UseTag> operator &(UseTag a, UseTag b) => new TagSet<UseTag>().Add(a).Add(b);
-    }
+    public abstract record UseTag : PartTag;
 
     public sealed record Sealed : SampleTypeTag;
 

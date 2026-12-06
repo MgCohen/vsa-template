@@ -12,22 +12,22 @@ public sealed class TagSetTests {
     }
 
     [Test]
-    public void Two_tags_of_a_nested_family_give_a_set_of_the_nested_family() {
-        var tags = new Self() & Gate.Open;
-
-        Assert.That(tags, Is.TypeOf<TagSet<UseTag>>());
+    public void A_parameter_of_a_family_set_takes_two_tags_of_the_family() {
+        Assert.That(Count(new Self() & Gate.Open), Is.EqualTo(2));
     }
 
     [Test]
     public void A_set_of_a_nested_family_is_a_read_only_set_of_its_parent_family() {
-        IReadOnlyTagSet<PartTag> parts = new Self() & Gate.Open;
+        TagSet<UseTag> uses = new Self() & Gate.Open;
+
+        IReadOnlyTagSet<PartTag> parts = uses;
 
         Assert.That(parts.Has(Gate.Open), Is.True);
     }
 
     [Test]
-    public void Two_tags_of_two_families_give_a_set_of_tags() {
-        var tags = new Sealed() & new Required();
+    public void Two_tags_give_a_set_of_tags() {
+        var tags = new Sealed() & new Billing();
 
         Assert.That(tags, Is.TypeOf<TagSet<Tag>>());
     }
@@ -111,9 +111,9 @@ public sealed class TagSetTests {
 
     [Test]
     public void A_set_of_tags_converts_to_a_family_set() {
-        var tags = new Sealed() & (Tag)new Billing();
+        var tags = new Sealed() & new Billing();
 
-        var typed = (TagSet<SampleTypeTag>)tags;
+        TagSet<SampleTypeTag> typed = tags;
 
         Assert.That(typed.Has<Billing>(), Is.True);
     }
@@ -122,6 +122,10 @@ public sealed class TagSetTests {
     public void A_set_of_tags_with_a_tag_of_another_family_does_not_convert() {
         var tags = new Sealed() & new Required();
 
-        Assert.That(() => (TagSet<SampleTypeTag>)tags, Throws.TypeOf<InvalidCastException>());
+        Assert.That(() => Typed(tags), Throws.TypeOf<InvalidCastException>());
     }
+
+    static int Count(TagSet<UseTag> tags) => tags.Count;
+
+    static TagSet<SampleTypeTag> Typed(TagSet<Tag> tags) => tags;
 }

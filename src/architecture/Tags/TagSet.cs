@@ -22,7 +22,7 @@ public sealed class TagSet<T> : IReadOnlyTagSet<T> where T : ITag {
 
     public static implicit operator TagSet<T>(T tag) => new TagSet<T>().Add(tag);
 
-    public static explicit operator TagSet<T>(TagSet<Tag> set) {
+    public static implicit operator TagSet<T>(TagSet<Tag> set) {
         var typed = new TagSet<T>();
         foreach (var tag in set) {
             typed.Add(tag is T own ? own : throw NotOf(tag));

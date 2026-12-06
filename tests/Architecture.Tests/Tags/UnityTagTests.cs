@@ -9,11 +9,9 @@ public sealed class UnityTagTests {
     internal const string Tags = """
         using Umpire.Architecture;
 
-        public abstract record SampleTypeTag : Tag<SampleTypeTag>;
-        public abstract record PartTag : Tag<PartTag>;
-        public abstract record UseTag : PartTag {
-            public static TagSet<UseTag> operator &(UseTag a, UseTag b) => new TagSet<UseTag>().Add(a).Add(b);
-        }
+        public abstract record SampleTypeTag : Tag;
+        public abstract record PartTag : Tag;
+        public abstract record UseTag : PartTag;
         public sealed record Sealed : SampleTypeTag;
         public abstract record Feature : SampleTypeTag;
         public sealed record Billing : Feature;
@@ -27,7 +25,8 @@ public sealed class UnityTagTests {
             public static bool Run() {
                 TagSet<SampleTypeTag> tags = new Sealed() & new Billing();
                 tags &= new Sealed();
-                IReadOnlyTagSet<PartTag> parts = new Self() & Gate.Open;
+                TagSet<UseTag> uses = new Self() & Gate.Open;
+                IReadOnlyTagSet<PartTag> parts = uses;
                 IReadOnlyTagSet<SampleTypeTag> copy = tags.ToReadOnly();
                 var options = new TagSetOptions<UseTag>().One<Self>().Only<Gate>(Gate.Open)
                     with { OnConflict = TagConflict.Replace };
@@ -44,7 +43,7 @@ public sealed class UnityTagTests {
         using System.Collections.Generic;
         using Umpire.Architecture;
 
-        public abstract record SampleTypeTag : Tag<SampleTypeTag>;
+        public abstract record SampleTypeTag : Tag;
         public sealed record Mutable(IReadOnlyList<string> Members) : SampleTypeTag;
         """;
 

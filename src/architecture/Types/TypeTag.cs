@@ -2,7 +2,7 @@ namespace Umpire.Architecture;
 
 using System.Collections.Generic;
 
-public abstract record TypeTag : Tag<TypeTag> {
+public abstract record TypeTag : Tag {
     public sealed record Abstract : TypeTag;
 
     public sealed record Static : TypeTag;

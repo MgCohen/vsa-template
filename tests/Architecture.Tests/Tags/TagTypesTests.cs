@@ -10,7 +10,7 @@ public sealed class TagTypesTests {
     static readonly TagTypes types = TagTypes.Of(typeof(SampleTags).GetNestedTypes());
 
     [TestCase("sealed")]
-    [TestCase("feature:billing")]
+    [TestCase("billing")]
     [TestCase("gate:open")]
     [TestCase("reach:with-children")]
     [TestCase("kind:interface")]
@@ -23,7 +23,7 @@ public sealed class TagTypesTests {
     public void A_flag_reads_as_its_record() {
         Assert.Multiple(() => {
             Assert.That(types.Parse("sealed"), Is.EqualTo(new Sealed()));
-            Assert.That(types.Parse("feature:auth"), Is.EqualTo(new Auth()));
+            Assert.That(types.Parse("auth"), Is.EqualTo(new Auth()));
         });
     }
 
@@ -115,9 +115,10 @@ public sealed class TagTypesTests {
     }
 
     [Test]
-    public void The_scan_refuses_a_tag_under_two_keys() {
-        Assert.That(Problems(typeof(BadTags.Outer), typeof(BadTags.Inner), typeof(BadTags.Deep)),
-            Has.Some.Contains("is under two keys"));
+    public void A_tag_under_two_abstract_bases_has_its_own_type_name() {
+        var scanned = TagTypes.Of([typeof(BadTags.Outer), typeof(BadTags.Inner), typeof(BadTags.Deep)]);
+
+        Assert.That(scanned.Name(new BadTags.Deep()), Is.EqualTo("deep"));
     }
 
     [Test]
@@ -158,10 +159,10 @@ public sealed class TagTypesTests {
     }
 
     [Test]
-    public void The_scan_refuses_static_values_out_of_a_key() {
+    public void The_scan_refuses_a_static_value_with_the_type_of_a_named_tag() {
         var problems = Problems(typeof(BadTags.Shape), typeof(BadTags.Round));
 
-        Assert.That(problems, Has.Some.Contains("only a key can hold values"));
+        Assert.That(problems, Has.Some.Contains("each name needs its own type"));
     }
 
     [Test]
@@ -183,7 +184,7 @@ public sealed class TagTypesTests {
         var scanned = TagTypes.Scan([assembly]);
 
         Assert.Multiple(() => {
-            Assert.That(scanned.Name(scanned.Parse("feature:billing")), Is.EqualTo("feature:billing"));
+            Assert.That(scanned.Name(scanned.Parse("billing")), Is.EqualTo("billing"));
             Assert.That(scanned.Name(scanned.Parse("gate:open")), Is.EqualTo("gate:open"));
         });
     }
