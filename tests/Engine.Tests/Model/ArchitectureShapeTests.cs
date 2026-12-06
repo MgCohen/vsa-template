@@ -25,7 +25,7 @@ public sealed class ArchitectureShapeTests {
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")), Samples.File("Data/Screen.Part.cs", Samples.Type("Screen")));
 
-        LocationCheck.Run(app, app.Types, report);
+        new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text),
             Is.EqualTo(new[] { "Screen has parts in two instances: Data and Ui. Move the parts to one instance." }));
@@ -38,7 +38,7 @@ public sealed class ArchitectureShapeTests {
         var app = temp.Load(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         app.Types[0].SplitInstances = ["", "Ui"];
 
-        LocationCheck.Run(app, app.Types, report);
+        new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text),
             Is.EqualTo(new[] { "Screen has parts in two instances: the block root and Ui. Move the parts to one instance." }));
@@ -72,7 +72,7 @@ public sealed class ArchitectureShapeTests {
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")), Samples.File("Ui/Screen.Part.cs", Samples.Type("Screen")));
 
-        LocationCheck.Run(app, app.Types, report);
+        new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType), Is.Empty);
     }
@@ -97,7 +97,7 @@ public sealed class ArchitectureShapeTests {
         var generated = Samples.File("Data/Screen.g.cs", Samples.Type("Screen")) with { IsGenerated = true };
         var app = temp.Load(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")), generated);
 
-        LocationCheck.Run(app, app.Types, report);
+        new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType), Is.Empty);
     }
@@ -214,7 +214,7 @@ public sealed class ArchitectureShapeTests {
         temp.Save(Samples.Layers, [.. files.Select(file => Samples.File(file, Samples.Type("Screen")))]);
         var app = temp.Load(input with { Block = temp.Block });
 
-        LocationCheck.Run(app, app.Types, report);
+        new LocationCheck().Check(app, report);
 
         return [.. report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text)];
     }

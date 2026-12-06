@@ -49,11 +49,7 @@ public sealed class ModelRun {
         if (loaded is not { } run || run.Architecture.Find(name) is not { } type || type.Project != project.Name) {
             return [];
         }
-        var report = new Report();
-        LocationCheck.Run(run.Architecture, [type], report);
-        ContentCheck.Run(run.Architecture, [type], report);
-        ReferenceCheck.Run(run.Architecture, [type], report);
-        return [.. report.Findings.Select(finding => finding with { Severity = SeverityOf(run.Architecture, finding) })];
+        return [.. run.Findings[type.Name].Select(finding => finding with { Severity = SeverityOf(run.Architecture, finding) })];
     }
 
     public IReadOnlyList<Finding> End(bool hasErrors) {
@@ -226,6 +222,12 @@ public sealed class ModelRun {
             : finding.Severity;
 
     sealed class Loaded(string block, IModelFacts facts, Architecture app, IReadOnlyList<string>? notCompiled) {
+        readonly Lazy<ILookup<TypeName?, Finding>> findings = new(() => {
+            var report = new Report();
+            ArchCheck.Run(ModelCheck.Checks, app, report, compile: true);
+            return report.Findings.ToLookup(f => f.Type);
+        });
+
         public string Block { get; } = block;
 
         public IModelFacts Facts { get; } = facts;
@@ -233,5 +235,7 @@ public sealed class ModelRun {
         public Architecture Architecture { get; } = app;
 
         public IReadOnlyList<string>? NotCompiled { get; } = notCompiled;
+
+        public ILookup<TypeName?, Finding> Findings => findings.Value;
     }
 }

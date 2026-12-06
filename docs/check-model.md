@@ -86,12 +86,13 @@ A type gets its part from its file. A partial type is one type with one binding.
 | Model rule | Findings |
 |---|---|
 | `LocationCheck` | `UMP020201`, `UMP020202`, `UMP020207` |
-| `ContentCheck` | `UMP020204`, `UMP020303` |
+| `ContentCheck` | `UMP020204` |
+| `AreCheck` | `UMP020303` |
 | `ReferenceCheck` | `UMP020101`, `UMP020102`, `UMP020301`, `UMP020302`, `UMP020304` |
 | `BlockPlaceCheck` | `UMP020401`, `UMP020402`, all types only. It gets the folders of each block place and of each inner block from the fact source `BlockFolderSource` (`BlockFolders`), so it reads no folder |
 | `DataCheck` | `UMP030802`, `UMP030803`, all saved data |
 
-A model rule gets the architecture, the types and the report. A report that did not run to its end has `Succeeded` false and a reason. A report with findings can succeed.
+Each model rule is an `ArchCheck`. It declares its codes in `Codes`: a `Code` has the id and its own title. `OnCompile` is false for a check that runs only in the full check. `Check(app, report)` checks all types, and by default it calls `Check(type, app, report)` for each type of `app.Types`. A check of one type overrides the second method, and a check of all types overrides the first. `ArchCheck.Run` runs the checks. A report that did not run to its end has `Succeeded` false and a reason. A report with findings can succeed.
 
 ## Trust
 

@@ -28,7 +28,7 @@ public sealed class RuleTests {
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
 
-        ReferenceCheck.Run(app, app.Types, report);
+        new ReferenceCheck().Check(app, report);
 
         var file = Path.Combine(temp.Block, "Data", "Store.cs");
         Assert.That(report.Lines, Is.EqualTo(new[] {
@@ -38,16 +38,16 @@ public sealed class RuleTests {
     }
 
     [Test]
-    public void An_operation_checks_only_the_given_types() {
+    public void A_finding_names_the_type_that_it_is_about() {
         using var temp = new TempState();
         var report = new Report();
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
 
-        ReferenceCheck.Run(app, [app.Find(Samples.Name("Screen"))!], report);
+        new ReferenceCheck().Check(app, report);
 
-        Assert.That(report.Findings, Is.Empty);
+        Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { app.Find(Samples.Name("Store"))!.Name }));
     }
 
     [Test]
@@ -56,7 +56,7 @@ public sealed class RuleTests {
         var report = new Report();
         var app = temp.Load(Samples.Layers, Samples.File("Tools/Clock.cs", Samples.Type("Clock")));
 
-        LocationCheck.Run(app, app.Types, report);
+        new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Code, Is.EqualTo("UMP020202"));
     }
@@ -70,7 +70,7 @@ public sealed class RuleTests {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { ["UMP020202"] = "warning" } },
         });
 
-        LocationCheck.Run(app, app.Types, report);
+        new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Severity, Is.EqualTo(Severity.Warning));
     }
@@ -85,7 +85,7 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
-        ContentCheck.Run(app, app.Types, report);
+        new AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
     }
@@ -104,7 +104,7 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
 
-        ContentCheck.Run(app, app.Types, report);
+        new AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));
     }

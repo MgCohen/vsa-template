@@ -1,20 +1,26 @@
 namespace Umpire.CheckModel;
 
-public static class ReferenceCheck {
+public sealed class ReferenceCheck : ArchCheck {
     const string RootType = "System.Object";
 
-    public static void Run(Architecture app, IReadOnlyList<AppType> types, Report report) {
-        foreach (var type in types) {
-            if (app.PlacementOf(type) is { } placement && Rules.IsChecked(placement)) {
-                DeniedUses(app, type, placement, report);
-                WideExposures(app, type, placement, report);
-                TypePlaces(app, type, placement, report);
-            }
-            if (app.PlacementOf(type) is { IsExternal: false } subject) {
-                MatchCheck.Run(app, type, subject, report);
-            }
+    static readonly Code deniedUse = new(RuleCodes.DeniedUse, "A type uses a type that no rule allows");
+    static readonly Code wideExposure = new(RuleCodes.WideExposure, "A member exposes a type with more access than the rule allows");
+    static readonly Code typePlace = new(RuleCodes.TypePlace, "A type uses a type that a place rule keeps in other parts");
+    static readonly Code match = new(RuleCodes.Match, "A type does not match the type that a match rule needs");
+    static readonly Code count = new(RuleCodes.Count, "A part has a count of types that a count rule does not allow");
+
+    public override IReadOnlyList<Code> Codes => [deniedUse, wideExposure, typePlace, match, count];
+
+    protected override void Check(AppType type, Architecture app, Report report) {
+        if (app.PlacementOf(type) is { } placement && Rules.IsChecked(placement)) {
+            DeniedUses(app, type, placement, report);
+            WideExposures(app, type, placement, report);
+            TypePlaces(app, type, placement, report);
         }
-        CountCheck.Run(app, types, report);
+        if (app.PlacementOf(type) is { IsExternal: false } subject) {
+            MatchCheck.Run(app, type, subject, report);
+        }
+        CountCheck.Run(app, [type], report);
     }
 
     static void DeniedUses(Architecture app, AppType type, Placement from, Report report) {
@@ -31,10 +37,10 @@ public static class ReferenceCheck {
                 : $"the rule \"{decision.Rule}\" denies it";
             var first = use.First();
             var position = Rules.PositionOf(app, type, first);
-            Rules.Add(app, report, RuleCodes.DeniedUse,
+            Rules.Add(app, report, deniedUse.Id,
                 $"{type.Name.Name} in {from.Where} uses {to.Name.Name} in {to.Placement.Where}: {why}. "
                 + "Remove the use, or change the rule in Rules.", first.File, position.Line, position.Column,
-                app.Trust.IsSure(type) && app.Trust.IsSure(use.Key));
+                app.Trust.IsSure(type) && app.Trust.IsSure(use.Key), type.Name);
         }
     }
 
@@ -47,7 +53,7 @@ public static class ReferenceCheck {
             if (decision is not { Permission: Permission.Allow, Rule: { } rule, Access: { } limit } || exposure.Access <= limit) {
                 continue;
             }
-            Rules.Add(app, report, RuleCodes.WideExposure,
+            Rules.Add(app, report, wideExposure.Id,
                 $"{type.Name.Name} in {from.Where} exposes {to.Name.Name} in {to.Placement.Where} "
                 + $"in {exposure.Member} with {exposure.Access} access, but the rule \"{rule}\" allows {limit} at most. "
                 + "Make the member less visible, or change the rule in Rules.", type,
@@ -64,7 +70,7 @@ public static class ReferenceCheck {
             var text = string.Join("; ", kept);
             var names = string.Join(" or ", kept.SelectMany(r => r.Parts).Distinct().Select(p => app.Parts[p].Name).Distinct());
             var shown = rule.IsAttribute ? $"[{rule.Shown}]" : rule.Shown;
-            Rules.Add(app, report, RuleCodes.TypePlace, rule.IsAttribute
+            Rules.Add(app, report, typePlace.Id, rule.IsAttribute
                 ? $"{type.Name.Name} in {at.Where} has {shown}, but the rule \"{text}\" keeps it in {names}. "
                     + $"Move the code with {shown} to {names}, or remove the attribute."
                 : $"{type.Name.Name} in {at.Where} uses {shown}, but the rule \"{text}\" keeps it in {names}. "

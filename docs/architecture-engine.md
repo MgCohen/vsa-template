@@ -545,7 +545,7 @@ The build job and the check job check with the check model: ExportModel, then Ch
 | `UMP020206` | ExportModel | Warning | A value in `umpire.check.folder_aliases` is not a list of folders, so the checks do not use it |
 | `UMP020301` | `ReferenceCheck` | Error | A count of the definition is not in its limit (see "Counts and matches") |
 | `UMP020302` | `ReferenceCheck` | Error | A match of the definition does not hold (see "Counts and matches") |
-| `UMP020303` | `ContentCheck` | Error | A type does not have the traits that `Are` of its part needs (see "Content of a part") |
+| `UMP020303` | `AreCheck` | Error | A type does not have the traits that `Are` of its part needs (see "Content of a part") |
 | `UMP020304` | `ReferenceCheck` | Error | Code outside the parts of `Type<T>().OnlyIn<S>()` uses `T` (see "Content of a part") |
 | `UMP020401` | `BlockPlaceCheck` | Error | A part of the definition covers the folder of another block (see "Blocks and check entries") |
 | `UMP020402` | `BlockPlaceCheck` | Error | A block place folder (`AddBlock<T>()`, `AddBlockGroup<T>()`) holds no check entry. A place with no folder is the DLL form |

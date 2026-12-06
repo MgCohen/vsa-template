@@ -26,7 +26,7 @@ public sealed class PlaceTests {
             Samples.File("Ui/Screen.cs", Type("Screen")),
             Samples.File("Data/Store.cs", Type("Store", Use("Screen", 12))));
 
-        ReferenceCheck.Run(app, app.Types, report);
+        new ReferenceCheck().Check(app, report);
 
         Assert.That(report.Findings.Select(f => f.Code), Is.EqualTo(new[] { RuleCodes.DeniedUse }));
         Assert.That(report.Findings.Single().Text, Does.StartWith("Store in Data (Data) uses Screen in Ui (Ui)"));
