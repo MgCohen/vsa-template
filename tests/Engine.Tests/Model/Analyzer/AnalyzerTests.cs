@@ -21,6 +21,26 @@ public sealed class AnalyzerTests {
     }
 
     [Test]
+    public void A_diagnostic_has_the_fix_data_and_the_fields_of_its_finding() {
+        using var build = new SampleBuild();
+        build.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] });
+        build.Write("Ui/Screen.cs", Screen);
+
+        var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs")).Single();
+        var finding = build.Check().Findings.Single();
+
+        Assert.That(diagnostic.Properties, Is.EquivalentTo(new Dictionary<string, string?> {
+            ["umpire.kind"] = "Rule",
+            ["umpire.exact"] = "false",
+            ["umpire.subject"] = finding.Subject!.ToString(),
+            ["umpire.rule"] = finding.Rule,
+            ["umpire.part"] = finding.Part,
+            ["umpire.instance"] = finding.Instance,
+            ["umpire.data.trait"] = "static",
+        }));
+    }
+
+    [Test]
     public void A_build_saves_the_facts_file() {
         using var build = new SampleBuild();
         build.Save(Samples.Layers);

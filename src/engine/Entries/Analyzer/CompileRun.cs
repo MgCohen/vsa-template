@@ -1,6 +1,7 @@
 namespace UmpireEngine;
 
 using System.Collections.Concurrent;
+using System.Collections.Immutable;
 using Facts.Domain.Shared.Compile;
 using Jobs.Slices.CompileJob;
 using Microsoft.CodeAnalysis;
@@ -165,9 +166,10 @@ sealed class CompileRun {
                 yield return Descriptors.Failure($"{finding.Code}: {finding.Message}", location);
                 continue;
             }
+            var properties = FindingProperties.Of(finding).ToImmutableDictionary(pair => pair.Key, pair => (string?)pair.Value);
             yield return finding.Severity == FindingSeverity.Warning || finding.Code == RunCodes.CouldNotRun
-                ? Diagnostic.Create(descriptor, location, finding.Message)
-                : Diagnostic.Create(descriptor, location, SeverityOf(finding.Severity), additionalLocations: null, properties: null, finding.Message);
+                ? Diagnostic.Create(descriptor, location, properties, finding.Message)
+                : Diagnostic.Create(descriptor, location, SeverityOf(finding.Severity), additionalLocations: null, properties, finding.Message);
         }
     }
 
