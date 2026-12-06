@@ -16,7 +16,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Definition | The C# class of an architecture: concepts, parts and rules | `VsaDefinition : Definition`, `Definition<TKernel>` |
 | Definition data | The data form of a definition that the build writes | `State/Definitions/<Name>.definition.json`, `DefinitionData` |
 | Facts | The facts of the types of one project that each compile writes | `State/Facts/<Project>.facts.json`, `ProjectFacts` |
-| Architecture | The loaded model of a block: the definition data and the facts | `Umpire.CheckModel.Architecture` |
+| Architecture | The loaded model of a block: the inputs, the types and the map | `Umpire.CheckModel.Architecture` |
 
 ## Apps and hosts
 
@@ -70,8 +70,8 @@ Each block kind has a record on the base `Block`. `Umpire.Architecture.Blocks` h
 | Module class | The one class at the top of a module folder that inherits `Umpire.Kernels.Module`. It binds to the module part | `HasTypes<Umpire.Kernels.Module>().Exactly(1)` |
 | System assembly | A .NET assembly that the engine does not load from the app: `System.*`, `Microsoft.*`, `netstandard`, `mscorlib` | `BinDll.IsSystem` |
 | Rule | Who may use whom | `rules.For<A>().Uses<B>()` |
-| Model rule | One check of the check model that gives the findings of some codes (`RuleCodes`) | `ReferenceCheck` |
-| Queries | The answers of the rules on plain facts (`src/framework/Kernel/Definition/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `Counts`, `Matches` |
+| Model rule | One check of the check model that gives the findings of some codes (`RuleCodes`) | `AreCheck` |
+| Queries | The answers of the rules on plain facts (`src/framework/Kernel/Definition/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `ContentCheck` |
 | Count | A rule statement that counts the types of a concept in each instance of a group, the types that take each type of a part, or the types that inherit a runtime type | `Has<T>()`, `HasTypes<T>()` |
 | Match | A rule statement that a type takes a type argument of a concept, in the same instance of a group | `Takes<T>().InSame<G>()` |
 

@@ -42,49 +42,57 @@ A facts file name gets a `.<tfm>` suffix only for a project with two or more tar
 - `name` and `kernel` of the definition.
 - `concept`, `types`, `takenBy` and `namePattern.group` of a part.
 - `concept` of a selection entry, a filter, a `count` verb and a `match` verb.
-- `of` of a `countTypes` verb and of a `requiredType` or `notRequiredType` modifier.
+- `of` of a `countTypes` verb and of a `required-type` or `not-required-type` tag.
 
-The other fields, for example `version`, `modifiers`, `folderAliases` and `id`, are not type indexes. Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`.
+The other fields, for example `version`, `tags`, `folderAliases` and `id`, are not type indexes. Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`.
 
-The examples show one value on each line. The writer puts a tag object and each item below level 4 on one line. It writes no space after a colon.
+The examples are copies of the files.
 
 ```json
 {
   "data": {
-    "version": 5,
+    "version": 9,
     "name": 4,
-    "modifiers": [
-      "allow"
+    "tags": [
+      "permission:allow"
     ],
     "types": [
       {
         "name": "System.Object",
-        "assembly": "System.Private.CoreLib"
+        "assembly": "System.Private.CoreLib",
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.App",
-        "assembly": "Umpire.Architecture"
+        "assembly": "Umpire.Architecture",
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Component",
-        "assembly": "Umpire.Architecture"
+        "assembly": "Umpire.Architecture",
+        "tags": []
       },
       {
         "name": "Umpire.Architecture.Blocks.Definition",
-        "assembly": "Umpire.Architecture"
+        "assembly": "Umpire.Architecture",
+        "tags": []
       },
       {
         "name": "Umpire.Kernels.ComponentDefinition",
-        "assembly": "Umpire.Kernels.Definition"
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
       }
     ],
+    "folderAliases": [],
     "parts": [
       {
         "concept": 1,
         "id": "App",
         "tags": [
           "block"
-        ]
+        ],
+        "types": [],
+        "matches": []
       },
       {
         "concept": 2,
@@ -94,7 +102,8 @@ The examples show one value on each line. The writer puts a tag object and each 
         ],
         "types": [
           0
-        ]
+        ],
+        "matches": []
       },
       {
         "concept": 3,
@@ -102,9 +111,12 @@ The examples show one value on each line. The writer puts a tag object and each 
         "tags": [
           "block"
         ],
+        "types": [],
+        "matches": [],
         "folder": "Definition"
       }
-    ]
+    ],
+    "rules": []
   },
   "id": "Umpire.Kernels.ComponentDefinition"
 }
@@ -114,11 +126,11 @@ The examples show one value on each line. The writer puts a tag object and each 
 |---|---|
 | `id` | The full type name of the definition. The file name is `<id>.definition.json` |
 | `data` | The definition data: the fields below |
-| `version` | 5 |
+| `version` | 9 |
 | `name` | Index of the definition type |
 | `kernel` | Index of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
-| `modifiers` | The options of the definition |
-| `types` | `DataType`: `name`, `assembly`, `modifiers` of a concept `Configure` |
+| `tags` | The option tags of the definition, for example `permission:allow` |
+| `types` | `DataType`: `name`, `assembly`, the option `tags` of a concept `Configure` |
 | `folderAliases` | `FolderAlias`: `folder`, `as` |
 | `parts` | `DataPart` rows, in preorder |
 | `rules` | `DataRule` rows, in code order: uses, counts, traits |
@@ -129,19 +141,20 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 ```json
 {
-  "concept": 45,
+  "concept": 46,
   "id": "App:{Feature}:{Slice}:Handlers.Requests",
+  "tags": [],
   "types": [
-    60
+    61
   ],
   "matches": [
     {
       "type": "match",
-      "concept": 36,
+      "concept": 37,
       "filters": [
         {
           "type": "in",
-          "concept": 49
+          "concept": 50
         }
       ]
     }
@@ -153,8 +166,7 @@ The examples show one value on each line. The writer puts a tag object and each 
 |---|---|
 | `concept` | Index of the concept type |
 | `id` | Concept names from the root, `:` between them, `{X}` for a group |
-| `tags` | Part tags: `group`, `block`, `block-place`, `kernel-root` |
-| `modifiers` | Options of `Define`, `requiredType`, `notRequiredType` |
+| `tags` | Data tags (`group`, `block`, `block-place`, `kernel-root`, `required-type`, `not-required-type`) and the option tags of `Define` |
 | `types`, `takenBy` | Indexes of the `OfType` types and of the `TakenBy<T>` type |
 | `matches` | `match` verbs of `Takes` and `TakenBy` |
 | `namePattern` | `start`, `end`, `afterGroup`, `group` |
@@ -170,16 +182,18 @@ The examples show one value on each line. The writer puts a tag object and each 
   "selection": {
     "entries": [
       {
-        "concept": 7,
-        "modifiers": [
-          "self"
-        ]
+        "concept": 8,
+        "tags": [
+          "depth:self"
+        ],
+        "filters": []
       }
-    ]
+    ],
+    "filters": []
   },
   "verb": {
     "type": "countTypes",
-    "of": 23,
+    "of": 24,
     "limits": [
       {
         "type": "exactly",
@@ -192,15 +206,35 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 ### Tags
 
-| Tag | Role interface | Words |
+A tag in a definition file is the name of a tag record (see [tags.md](tags.md)). A data node is an object with `type`, or a word.
+
+| Kind | Code | Names in the file |
 |---|---|---|
-| Part tag | `IPartTag` | `group`, `block`, `block-place`, `kernel-root` |
-| Modifier | `IModifier` | `allow`, `deny`, `open`, `closed`, `self`, `internal`, `other` and more |
-| Part filter | `IPartFilter` | `under` (`concept`) |
-| Pair filter | `IPairFilter` | `in` (`concept`, `modifiers`) |
-| Limit | `ILimit` | `atLeast`, `atMost`, `exactly` (`value`) |
-| Trait | `ITraitTag` | `static`, `sealed`, `immutable`, `anyOf`, `allOf`, `not` and more |
-| Verb | `IVerb` | `use`, `count`, `countTypes`, `are`, `match` |
+| Option tag | `PartOption` records (Umpire.Architecture): `Permission`, `Access`, `Depth`, `Boundary`, `SameConcept`, `Presence` | `permission:deny`, `access:internal`, `depth:self`, `boundary:open`, `same-concept:uses` |
+| Data tag | `DataTag` records | `group`, `block`, `block-place`, `kernel-root`, `other`, `reverse`, `one-kind`, `required-type:of:<n>` |
+| Filter | `IFilter` (an `IDataNode`) | `under` (`concept`), `in` (`concept`, `tags`) |
+| Limit | `ILimit` (an `IDataNode`) | `atLeast`, `atMost`, `exactly` (`value`) |
+| Verb | `IVerb` (an `IDataNode`) | `use`, `count`, `countTypes`, `are`, `match` |
+| Trait | `Trait` of an `are` verb | A `TypeTag` name (`static`, `kind:struct`), or `anyOf`, `allOf`, `not` |
+
+An `are` verb gives its trait as type tag names:
+
+```json
+"verb": {
+  "type": "are",
+  "trait": {
+    "anyOf": [
+      "record",
+      {
+        "allOf": [
+          "abstract",
+          "kind:class"
+        ]
+      }
+    ]
+  }
+}
+```
 
 ### Facts file
 
@@ -276,7 +310,7 @@ The clean step of the check deletes a facts file whose project file does not exi
 | `ref` | The type name text `<full metadata name>, <assembly>` (`TypeRef`) |
 | `local` | `true` for a type of this compile |
 | `paths` | The written source files, relative to the job root |
-| `tags` | The tag names of the `TypeTag` family (Umpire.Architecture): `kind:<kind>`, `visibility:<access>`, then `abstract`, `static`, `sealed`, `record`, `partial`, `read-only`, `ref-like`, then `mutable:members:'<name>'` with the fields and setters that can change |
+| `tags` | The names of the `TypeTag` records (Umpire.Architecture): `kind:<kind>`, `visibility:<visibility>`, then `abstract`, `static`, `sealed`, `record`, `partial`, `read-only`, `ref-like`, then `mutable:members:'<name>'` with the fields and setters that can change |
 | `relations` | `Relation` rows (Umpire.Architecture) |
 
 | Relation field | Contains |
@@ -316,18 +350,21 @@ The clean step (`StampFiles.Clean`) deletes each stamp whose folder does not exi
 The Architecture is memory only. `StateModel.Load` makes it for one block at the start of each check.
 
 ```csharp
+public sealed record Architecture(Inputs Inputs, IReadOnlyList<ArchType> Types, Map Map);
 public sealed record Inputs(Sources Sources, CheckConfig Config, DefinitionData Definition, IReadOnlyList<LoadedFacts> Facts);
-public sealed record MergedType(TypeName Name, TypeName? Base, IReadOnlyList<TypeName> Bases, MergedData Data, string Source);
-public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string> Paths);
+public sealed record ArchType(TypeRef Ref, IReadOnlyTagSet<TypeTag> Tags, IReadOnlyList<Relation> Relations);
+public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyList<string> Files);
 ```
 
 | Member | Contains |
 |---|---|
 | `Inputs` | The source files, the check config, the definition data, the facts files as read |
-| `MergedTypes` | One `MergedType` for each full name and assembly, from all facts files and the types of the definition data |
-| `Definition` | The resolved definition: counts added. A rule of a base concept applies to the parts of its derived concepts (see F17) |
-| `Map.Bindings` | One `TypeBinding` for each type in the block |
-| `Map.Instances`, `Map.GroupInstances` | Computed from the bindings |
+| `Types` | One `ArchType` for each type of the block that binds to a part |
+| `Map.Of(type)` | The `Instance` of a type: its part, folder and files |
+| `Map.FollowsUser(type)` | True for a helper that gets the part of its user |
+| `Map.NeighborsOf(type)` | The types that share the folder of the type |
+| `Map.Conflicts` | Each `SharedFolder`: a type that fits two parts in one folder |
+| `Lineage` | The base chain of each type, from all facts files |
 
 ## Where to add a fact
 
@@ -335,8 +372,8 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 |---|---|---|
 | A fact of one type (kind, access, trait) | Facts file | A tag on the type entry |
 | A link between two types | Facts file | A relation |
-| A fact of a part | Definition data | A part tag, a modifier or a `DataPart` field |
-| A fact of a rule | Definition data | A modifier, a filter or a verb field |
+| A fact of a part | Definition data | A data tag, an option tag or a `DataPart` field |
+| A fact of a rule | Definition data | An option tag, a filter or a verb field |
 | A value that the check derives | Architecture | A member, memory only |
 | An input of the skip decision | Stamp | A line in `StampInputs` |
 
@@ -351,20 +388,20 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 
 | The fact is | Use | Example |
 |---|---|---|
-| Yes or no | A tag word | `"sealed"`, `"closed"` |
-| A small fact with a role | A tag object with `type` | `{"type": "exactly", "value": 1}` |
+| Yes or no | A tag record with no data | `"sealed"`, `"block"` |
+| One value of a closed list | A static value of a tag record | `"depth:self"`, `"kind:class"` |
+| A small fact with a role | A data node with `type` | `{"type": "exactly", "value": 1}` |
 | A structured value | A record field | `namePattern`, `paths` |
 
-- Give each tag the base `ITag` and one role interface. The role sets where the tag can be.
-- The definition data reads each tag with `RecordTagConverter`: a word, or an object with `type`. Give the record a static `Words` field.
-- A facts file writes each tag of the `TypeTag` family as one string with `TagConverter` and `TagSetConverter`, for example `kind:class`. `TagTypes.Scan` finds the tag records.
-- A tag with no data is a word. A tag with data is an object.
+- A tag is a record on `Tag`. `TagTypes.Scan` finds the tag records and gives each one its name. `TagConverter` and `TagSetConverter` write each tag as one string.
+- A data node implements `IDataNode` and has a static `Words` field. `DataNodeConverter` reads a word or an object with `type`.
+- `TraitConverter` writes the trait of an `are` verb. `JsonFiles` holds all converters.
 
 ## Versions and stable write
 
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
-| Definition data | `data.version` | 5 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
+| Definition data | `data.version` | 9 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
 | Facts file | `version` | 8 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
 | Library facts | `version` | 8 | Refuses the file |
 | Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |

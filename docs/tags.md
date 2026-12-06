@@ -1,6 +1,6 @@
 # Tags
 
-A tag is a record type. The type of the tag is its key. The tag code is in `src/architecture/Tags/`, in the namespace `Umpire.Architecture`.
+A tag is a record type. The type of the tag is its name. An abstract tag record is a key: its subtypes and its static values are the values of the key. The tag code is in `src/architecture/Tags/`, in the namespace `Umpire.Architecture`.
 
 ## Types
 
@@ -8,8 +8,7 @@ A tag is a record type. The type of the tag is its key. The tag code is in `src/
 |---|---|
 | `ITag` | The base of all tags. A `TagSet<T>` takes only an `ITag` |
 | `Tag` | The base record of all tag types. `&` of two tags gives a `TagSet<Tag>` |
-| `Tag<TFamily>` | The base record of a family. `&` of two members gives a `TagSet<TFamily>` |
-| `TagSet<T>` | A set of tags that can change |
+| `TagSet<T>` | A set of tags that can change. A `T` and a `TagSet<Tag>` convert to it |
 | `TagSetOptions<T>` | The options of a set |
 | `TagError` | One error of `Validate()` |
 | `IReadOnlyTagSet<out T>` | The reads of a set. A reader takes this interface |
@@ -20,11 +19,9 @@ A tag is a record type. The type of the tag is its key. The tag code is in `src/
 ## Declare tags
 
 ```csharp
-public abstract record TypeTag : Tag<TypeTag>;          // a family
-public abstract record PartTag : Tag<PartTag>;          // a family
-public abstract record UseTag : PartTag {                // a nested family
-    public static TagSet<UseTag> operator &(UseTag a, UseTag b) => new TagSet<UseTag>().Add(a).Add(b);
-}
+public abstract record TypeTag : Tag;                    // a base of tags
+public abstract record PartTag : Tag;                    // a base of tags
+public abstract record UseTag : PartTag;                 // a nested base
 
 public sealed record Sealed : TypeTag;                   // a flag
 public abstract record Feature : TypeTag;                // a key with value types
@@ -42,7 +39,7 @@ public abstract record Reach : UseTag {                  // a key with value ins
 public sealed record Mutable(IReadOnlyList<string> Members) : TypeTag;   // a tag with data
 ```
 
-A nested family declares its own `&`. Else `&` of two members gives a set of the parent family.
+`&` of two tags gives a `TagSet<Tag>`. It converts to a `TagSet<T>` of the tag base, so `TagSet<UseTag> tags = Reach.Self & Gate.Open` compiles. The conversion throws for a tag that is not a `T`.
 
 ## Make and read a set
 
@@ -60,7 +57,7 @@ tags.Find<Mutable>();                                    // the first, or null
 
 IReadOnlyTagSet<TypeTag> copy = tags.ToReadOnly();       // a copy that does not change
 IReadOnlyTagSet<PartTag> parts = new TagSet<UseTag>();   // the interface is covariant
-var typed = (TagSet<TypeTag>)(new Sealed() & (Tag)new Billing());   // throws on a tag of another family
+TagSet<TypeTag> bad = new Sealed() & Gate.Open;          // throws: Gate.Open is not a TypeTag
 ```
 
 | Rule | Value |
@@ -98,7 +95,7 @@ var closed = new TagSetOptions<UseTag>().Only(Gate.Open);              // Gate.O
 ```csharp
 var types = TagTypes.Scan([typeof(TypeTag).Assembly]);
 
-types.Parse("feature:billing");                          // new Billing()
+types.Parse("billing");                                  // new Billing()
 types.Name(Gate.Open);                                   // "gate:open"
 types.Write([new Sealed(), new Mutable(["Names"])]);     // ["sealed", "mutable:members:'Names'"]
 
@@ -108,8 +105,8 @@ TagRead<TypeTag> read = types.Read<TypeTag>(texts);      // read.Tags and read.E
 | Tag | Name |
 |---|---|
 | A flag | The type name: `sealed` |
-| A value type of a key | `key:value`: `feature:billing` |
-| A value instance of a key | The key and the name of the static property or field: `gate:open` |
+| A value type of a key | The type name: `billing` |
+| A static value of a key | The key and the name of the static property or field: `gate:open` |
 | A tag with data | The name, then each field name and its values: `mutable:members:'Names':'Ids'` |
 
 | Rule | Value |
@@ -118,7 +115,7 @@ TagRead<TypeTag> read = types.Read<TypeTag>(texts);      // read.Tags and read.E
 | Text value | In single quotes. `\'` is a quote and `\\` is a backslash in the text. A quoted value can hold `:` |
 | Value types of a field | `string`, `bool`, `int`, and an array, a `List<T>` or a list interface of one of them. A field type that can be null (`string?`) has no file form |
 | Data of a tag | All data is in the widest public constructor. A property with a setter or an `init`, an auto-property or a public field out of that constructor has no file form |
-| Level | A tag is under one key maximum. A tag base is abstract |
+| Tag base | A tag base is abstract |
 
 `Read<T>` gives all errors and keeps the good tags. `Parse` throws a `FormatException` for an error. `Name` and `Write` throw an `ArgumentException` for a tag type out of the scan, and a `FormatException` for a null field value (only code with no nullable context can make one).
 
@@ -132,7 +129,6 @@ The scan refuses the assemblies, with an `InvalidOperationException` that gives 
 
 - Two tag types have one name.
 - An `ITag` type is not a `Tag` record.
-- A tag type is under two keys.
 - A tag type has a concrete tag as its base.
 - Two names have one type, for example two static instances of one private type.
 - A field has a value type with no file form, or its type can be null.
@@ -142,4 +138,4 @@ The scan refuses the assemblies, with an `InvalidOperationException` that gives 
 
 ## Unity
 
-The tag forms compile with C# 9, the C# version of Unity. A tag with data (a positional record) needs `System.Runtime.CompilerServices.IsExternalInit` in the Unity code. Flags, keys and families do not need it. The test is `UnityTagTests` in `tests/Architecture.Tests/Tags/`.
+The tag forms compile with C# 9, the C# version of Unity. A tag with data (a positional record) needs `System.Runtime.CompilerServices.IsExternalInit` in the Unity code. Flags and keys do not need it. The test is `UnityTagTests` in `tests/Architecture.Tests/Tags/`.
