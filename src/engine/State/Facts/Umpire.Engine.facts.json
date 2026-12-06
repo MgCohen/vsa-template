@@ -27866,6 +27866,20 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "IsInBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "IsShared(Umpire.CheckModel.Part)"
         },
         {
@@ -27884,24 +27898,17 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
           "args": [],
-          "access": "Public",
-          "member": "IsInBlock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInInnerBlock(System.String)"
+          "access": "Internal",
+          "member": "UserPart(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.SourceType,System.Collections.Generic.Dictionary`2<Umpire.CheckModel.SourceType,Umpire.CheckModel.Bound>)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Generic.Dictionary`2, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "UserPart(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.SourceType,System.Collections.Generic.Dictionary`2<Umpire.CheckModel.SourceType,Umpire.CheckModel.Bound>)"
+          "member": "conflicts"
         },
         {
           "kind": "Expose",
@@ -27985,6 +27992,13 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Conflicts"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "FilesOf(Umpire.CheckModel.SourceType)"
         },
         {
@@ -27993,6 +28007,20 @@
           "args": [],
           "access": "Public",
           "member": "Follow(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,System.Collections.Generic.Dictionary`2<Umpire.CheckModel.SourceType,Umpire.CheckModel.Bound>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(System.String)"
         },
         {
           "kind": "Expose",
@@ -28031,17 +28059,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
+          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
           "args": [],
-          "access": "Public",
-          "member": "IsInBlock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInInnerBlock(System.String)"
+          "access": "Internal",
+          "member": "conflicts"
         },
         {
           "kind": "Expose",
@@ -28178,6 +28199,20 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.CheckModel.SharedFolder, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "conflicts"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.SharedFolder, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Conflicts"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.CheckModel.SourceType, Umpire.Engine",
           "args": [],
           "access": "Internal",
@@ -28294,6 +28329,11 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.TypeName, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Engine.Polyfills.CollectionPolyfills, Umpire.Engine",
           "args": []
         },
         {
@@ -28557,13 +28597,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "PathOf(Umpire.CheckModel.Part)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "Values"
         },
         {
@@ -28593,13 +28626,6 @@
           "args": [],
           "access": "Public",
           "member": "Part"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Part, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "PathOf(Umpire.CheckModel.Part)"
         },
         {
           "kind": "Use",
@@ -29995,6 +30021,13 @@
           "kind": "Expose",
           "target": "Umpire.CheckModel.ArchCheck+Code, Umpire.Engine",
           "args": [],
+          "access": "Internal",
+          "member": "sharedFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.ArchCheck+Code, Umpire.Engine",
+          "args": [],
           "access": "Public",
           "member": "Codes"
         },
@@ -30068,6 +30101,16 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.Architecture, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.CheckModel.DataCodes, Umpire.Engine",
           "args": []
         },
@@ -30078,12 +30121,22 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.CheckModel.Map, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.Severity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.SharedFolder, Umpire.Engine",
           "args": []
         },
         {
@@ -30158,6 +30211,13 @@
           "args": [],
           "access": "Public",
           "member": "SameAssembly"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SharedFolder"
         }
       ]
     },
@@ -37995,17 +38055,17 @@
         },
         {
           "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Umpire.Architecture.Relation, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Engine.Polyfills.CollectionPolyfills, Umpire.Engine",
           "args": []
         }
       ]
@@ -38155,21 +38215,21 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SharedFolder>)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SharedFolder>)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
+          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
         },
         {
           "kind": "Expose",
@@ -38183,7 +38243,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Instances"
+          "member": "Conflicts"
         },
         {
           "kind": "Expose",
@@ -38194,24 +38254,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Parts"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Unmapped"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SharedFolder>)"
         },
         {
           "kind": "Expose",
@@ -38257,24 +38303,17 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": "Unmapped"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.CheckModel.Binder, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
+          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.Instance, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SharedFolder>)"
         },
         {
           "kind": "Expose",
@@ -38288,13 +38327,6 @@
           "target": "Umpire.CheckModel.Instance, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Instances"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Instance, Umpire.Engine",
-          "args": [],
-          "access": "Public",
           "member": "Of(Umpire.Architecture.TypeRef)"
         },
         {
@@ -38302,35 +38334,28 @@
           "target": "Umpire.CheckModel.Map, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
+          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.Part, Umpire.Engine",
+          "target": "Umpire.CheckModel.SharedFolder, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Instance>,System.Collections.Generic.IEnumerable`1<Umpire.Architecture.TypeRef>,System.Collections.Generic.IReadOnlyList`1<System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeRef>>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SharedFolder>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.Part, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Part, Umpire.Engine",
+          "target": "Umpire.CheckModel.SharedFolder, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Parts"
+          "member": "Conflicts"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.SourceType, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
+          "member": "Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.SourceType>,Umpire.CheckModel.Binder)"
         },
         {
           "kind": "Use",
@@ -40428,13 +40453,6 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IsBlock"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "IsBlockPlace"
         },
         {
@@ -40484,14 +40502,14 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(Umpire.CheckModel.DataPart,System.Int32,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
+          "member": ".ctor(Umpire.CheckModel.DataPart,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(Umpire.CheckModel.DataPart,System.Int32,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
+          "member": ".ctor(Umpire.CheckModel.DataPart,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
@@ -40499,13 +40517,6 @@
           "args": [],
           "access": "Public",
           "member": "Ancestry"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Children"
         },
         {
           "kind": "Expose",
@@ -40537,24 +40548,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": ".ctor(Umpire.CheckModel.DataPart,System.Int32,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Position"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(Umpire.CheckModel.DataPart,System.Int32,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
+          "member": ".ctor(Umpire.CheckModel.DataPart,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
@@ -40631,7 +40628,7 @@
           "target": "Umpire.CheckModel.DataPart, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(Umpire.CheckModel.DataPart,System.Int32,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
+          "member": ".ctor(Umpire.CheckModel.DataPart,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
@@ -40652,7 +40649,7 @@
           "target": "Umpire.CheckModel.Part, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(Umpire.CheckModel.DataPart,System.Int32,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
+          "member": ".ctor(Umpire.CheckModel.DataPart,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
@@ -40680,13 +40677,6 @@
           "target": "Umpire.CheckModel.Part, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Children"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.Part, Umpire.Engine",
-          "args": [],
-          "access": "Public",
           "member": "Groups"
         },
         {
@@ -40708,7 +40698,7 @@
           "target": "Umpire.CheckModel.TypeName, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(Umpire.CheckModel.DataPart,System.Int32,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
+          "member": ".ctor(Umpire.CheckModel.DataPart,Umpire.CheckModel.Part,Umpire.CheckModel.TypeName,System.Collections.Generic.IEnumerable`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.CheckModel.TypeName)"
         },
         {
           "kind": "Expose",
@@ -43601,6 +43591,106 @@
           "args": [],
           "access": "Public",
           "member": "Warning"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.CheckModel.SharedFolder, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Model/Domain/App/SharedFolder.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.SharedFolder, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.TypeRef,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parts"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.TypeRef,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "File"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.TypeRef,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Type"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Part, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.TypeRef,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Part>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.Part, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Parts"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.SharedFolder, Umpire.Engine",
+          "args": []
         }
       ]
     },

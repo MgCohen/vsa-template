@@ -5,8 +5,9 @@ public sealed class DataCheck : ArchCheck {
 
     static readonly Code noFacts = new(DataCodes.NoFacts, "The facts of a project cannot be read");
     static readonly Code oldFacts = new(DataCodes.OldFacts, "The facts of a project are old");
+    static readonly Code sharedFolder = new(DataCodes.SharedFolder, "A type fits two parts that share one folder");
 
-    public override IReadOnlyList<Code> Codes => [noFacts, oldFacts];
+    public override IReadOnlyList<Code> Codes => [noFacts, oldFacts, sharedFolder];
 
     public override bool OnCompile => false;
 
@@ -28,7 +29,13 @@ public sealed class DataCheck : ArchCheck {
         $"The facts of {problem.Project} ({problem.File}) cannot be read: {problem.Reason} "
         + $"The check has no types of {problem.Project}. {Fix}";
 
-    public override void Check(CheckInput input, Report report) => Check(input.Trust, report);
+    public override void Check(CheckInput input, Report report) {
+        Check(input.Trust, report);
+        foreach (var conflict in input.Model.Map.Conflicts) {
+            report.Add(new Finding(DataCodes.SharedFolder, Severity.Warning, conflict.Text, conflict.File,
+                Type: new TypeName(conflict.Type.FullName, conflict.Type.Assembly)));
+        }
+    }
 
     static void Check(Trust trust, Report report) {
         foreach (var problem in trust.Problems) {

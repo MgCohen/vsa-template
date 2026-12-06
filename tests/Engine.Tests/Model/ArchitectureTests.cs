@@ -8,7 +8,7 @@ public sealed class ArchitectureTests {
         using var temp = new TempState();
         var app = temp.Load(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
-        Assert.That(app.Model.Map.Instances.Single().Where, Is.EqualTo("Ui (Ui)"));
+        Assert.That(app.Model.Types.Select(t => app.Model.Map.Of(t.Ref)).OfType<Instance>().Single().Where, Is.EqualTo("Ui (Ui)"));
     }
 
     [Test]
@@ -49,7 +49,7 @@ public sealed class ArchitectureTests {
             Samples.File("Ui/Screen.cs", Samples.Type("Screen", Samples.Use("First", 5))),
             Samples.File("Ui/Screen.Part.cs", Samples.Type("Screen", Samples.Use("Second", 6))));
 
-        var instance = app.Model.Map.Instances.Single();
+        var instance = app.Model.Types.Select(t => app.Model.Map.Of(t.Ref)).OfType<Instance>().Single();
         var uses = app.Model.Types.Single(t => t.Ref.Name == "Screen").Relations.Where(r => r.Kind == Umpire.Architecture.RelationKind.Use);
         Assert.That(uses.Select(r => r.Target.Name), Is.EquivalentTo(new[] { "First", "Second" }));
         Assert.That(instance.Files.Select(Path.GetFileName), Is.EquivalentTo(new[] { "Screen.cs", "Screen.Part.cs" }));

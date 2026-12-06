@@ -28,7 +28,7 @@ public sealed class FreshDataTests {
     }
 
     [Test]
-    public void A_type_that_fits_two_parts_does_not_stop_the_job() {
+    public void A_type_that_fits_two_parts_is_a_finding_and_the_job_runs_to_its_end() {
         using var build = new SampleBuild();
         var parts = new[] { "First", "Second" }.Select(n =>
             Samples.Part(Samples.Concept(n), "") with { Folder = null, Types = [Samples.Name("Screen")] }).ToArray();
@@ -39,6 +39,11 @@ public sealed class FreshDataTests {
         var report = build.Check();
 
         Assert.That(report.Succeeded, Is.True);
+        var finding = report.Findings.Single(f => f.Code == DataCodes.SharedFolder);
+        Assert.That(finding.Text, Is.EqualTo(
+            "Sample.Screen matches First and Second, which share one folder. Give each part a different type."));
+        Assert.That(finding.Severity, Is.EqualTo(Severity.Warning));
+        Assert.That(finding.Type, Is.EqualTo(Samples.Name("Screen")));
     }
 
     [Test]

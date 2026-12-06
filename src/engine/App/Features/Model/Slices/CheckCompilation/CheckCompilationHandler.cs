@@ -13,7 +13,7 @@ sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchChec
 
     static readonly IReadOnlyList<string> dataIds = [
         DataCodes.NoModel, DataCodes.NoFacts, DataCodes.OldFacts,
-        DataCodes.NotSaved, DataCodes.SameAssembly, DataCodes.NotInScope,
+        DataCodes.NotSaved, DataCodes.SameAssembly, DataCodes.NotInScope, DataCodes.SharedFolder,
     ];
 
     IReadOnlyList<FindingCode> Codes => [

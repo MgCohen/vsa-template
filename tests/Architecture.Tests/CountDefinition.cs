@@ -49,11 +49,6 @@ public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<PartG
         return resolved.Traits(resolved.Place(types, BlockFolder));
     }
 
-    public IReadOnlyList<ContentResult> Places(params TypeFacts[] types) {
-        var resolved = new ResolvedDefinition(this);
-        return resolved.Places(resolved.Place(types, BlockFolder));
-    }
-
     public static TypeFacts Fact(string name, string box, Type? baseType = null, params string[] arguments) =>
         new($"App.{box}.{name}", name, "App", new Source($"{BlockFolder}/Boxes/{box}/{name}.cs", 1),
             baseType is null ? [] : [baseType.FullName!], [], [], []) { BaseArguments = arguments };

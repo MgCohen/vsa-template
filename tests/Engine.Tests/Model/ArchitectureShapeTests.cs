@@ -10,7 +10,7 @@ public sealed class ArchitectureShapeTests {
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")), Samples.File("Ui/Screen.Part.cs", Samples.Type("Screen")));
 
-        var instance = app.Model.Map.Instances.Single();
+        var instance = app.Model.Types.Select(t => app.Model.Map.Of(t.Ref)).OfType<Instance>().Single();
         Assert.Multiple(() => {
             Assert.That(instance.Part.Name, Is.EqualTo("Ui"));
             Assert.That(instance.Files.Select(Path.GetFileName), Is.EquivalentTo(new[] { "Screen.cs", "Screen.Part.cs" }));

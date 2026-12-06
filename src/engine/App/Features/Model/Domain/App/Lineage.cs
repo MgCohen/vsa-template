@@ -8,7 +8,10 @@ public sealed class Lineage {
 
     public Lineage(IEnumerable<ArchType> types) {
         foreach (var type in types) {
-            byRef.TryAdd(type.Ref, type);
+            // A project that only uses a type writes an entry with no relations. The declaring entry has them.
+            if (!byRef.TryGetValue(type.Ref, out var known) || known.Relations.Count == 0) {
+                byRef[type.Ref] = type;
+            }
         }
     }
 
