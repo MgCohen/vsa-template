@@ -66,13 +66,6 @@ public sealed class ReferenceFoldersTests {
     }
 
     [Test]
-    public void The_checks_read_the_uses_of_a_view_in_a_reference_folder() {
-        var file = map.Type("Game.Views.Board").File;
-
-        Assert.That(map.Findings().Where(f => f.File == file).Select(f => f.Code), Has.Some.EqualTo("UMP020101"));
-    }
-
-    [Test]
     public void A_source_file_in_an_ignored_folder_is_not_app_code() {
         Assert.That(map.Types.Select(t => t.Name.FullName), Has.None.EqualTo("Vendor.Tool"));
     }

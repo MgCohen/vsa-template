@@ -31,11 +31,8 @@ public sealed class LayeredAppTests {
         new(() => FixtureApps.Load(new LayeredDefinition(), AppContext.BaseDirectory, FixtureApps.Block("LayeredApp")));
 
     [Test]
-    public void The_engine_checks_an_architecture_with_no_VSA_type() {
-        var findings = LayeredMap.Value.Findings().Select(FixtureApps.Line).ToList();
-
-        Assert.That(findings, Has.Count.EqualTo(1));
-        Assert.That(findings[0], Does.StartWith("LayeredApp/Data/OrderStore.cs").And.Contain("error UMP020101").And.Contain("OrderScreen"));
+    public void The_engine_checks_an_architecture_with_no_VSA_type_and_finds_nothing() {
+        Assert.That(LayeredMap.Value.Findings().Select(FixtureApps.Line), Is.Empty);
     }
 
     [Test]

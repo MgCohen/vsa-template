@@ -18,7 +18,7 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
         }
         var report = Report.Of(loaded.App);
         ArchCheck.Run(checks, loaded.App, type, report);
-        return [.. report.Findings.Select(finding => finding with { Severity = SeverityOf(loaded.App, finding) })];
+        return report.Findings;
     }
 
     public IReadOnlyList<Finding> End(CompileProject project) {
@@ -45,9 +45,4 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
     }
 
     static Finding Data(string code, string text) => new(code, Severity.Warning, text);
-
-    static Severity SeverityOf(Architecture app, Finding finding) =>
-        finding is { Code: RuleCodes.Count, Severity: Severity.Error } && app.HasOthers
-            ? Severity.Warning
-            : finding.Severity;
 }

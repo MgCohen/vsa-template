@@ -6,7 +6,7 @@ public sealed class RuleTests {
     [Test]
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>
         Assert.That(Model.ModelModule.Checks, Is.EqualTo(new[] {
-            typeof(DataCheck), typeof(AreCheck), typeof(ReferenceCheck),
+            typeof(DataCheck), typeof(AreCheck),
             typeof(BlockPlaceCheck),
         }));
 
@@ -27,34 +27,16 @@ public sealed class RuleTests {
     }
 
     [Test]
-    [Ignore("T3 PR 1: the facts have no lines (K11); the check finds a line in the source file, and this test has no file (F3). See docs/t3-findings.md.")]
-    public void A_use_that_no_rule_allows_is_a_finding_at_the_line_of_the_use() {
-        using var temp = new TempState();
-        var app = temp.Load(Samples.Layers,
-            Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
-            Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
-
-        var report = Report.Of(app);
-        new ReferenceCheck().Check(app, report);
-
-        var file = Path.Combine(temp.Block, "Data", "Store.cs");
-        Assert.That(report.Lines, Is.EqualTo(new[] {
-            $"{file}(12,9): error UMP020101: Store in Data (Data) uses Screen in Ui (Ui): no rule allows it "
-            + "(DefaultPermission = Deny). Remove the use, or change the rule in Rules.",
-        }));
-    }
-
-    [Test]
     public void A_finding_names_the_type_that_it_is_about() {
         using var temp = new TempState();
-        var app = temp.Load(Samples.Layers,
+        var app = temp.Load(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
-            Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
+            Samples.File("Data/Store.cs", Samples.Type("Store")));
 
         var report = Report.Of(app);
-        new ReferenceCheck().Check(app, report);
+        new AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { app.Find(Samples.Name("Store"))!.Name }));
+        Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { app.Find(Samples.Name("Screen"))!.Name }));
     }
 
     [Test]

@@ -39,9 +39,7 @@ public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<PartG
     public const string BlockFolder = "C:/count-app/App";
     public const string OutsideFolder = "C:/count-app/Other";
 
-    public IReadOnlyList<ModelRules.RuleFinding> Counts(params TypeFacts[] types) => ModelRules.Counts(this, BlockFolder, types);
 
-    public IReadOnlyList<ModelRules.RuleFinding> Matches(params TypeFacts[] types) => ModelRules.Matches(this, BlockFolder, types);
 
     public IReadOnlyList<ContentResult> Names(params TypeFacts[] types) {
         var resolved = new ResolvedDefinition(this);

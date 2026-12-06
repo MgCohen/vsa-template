@@ -285,15 +285,6 @@ public sealed class ContentTests {
         Assert.That(definition.Places(tag).Single().Message, Does.StartWith("TagA in Tag (Boxes/a) has [GroupMarkAttribute]"));
     }
 
-    [Test]
-    public void A_static_class_counts() {
-        var definition = new CountDefinition(rules => rules.For<Box>().Has<Item>(Depth.Self).AtMost(1));
-
-        var results = definition.Counts(Item("One") with { IsStatic = true }, Item("Two") with { IsStatic = true });
-
-        Assert.That(results.Single().Text, Does.Contain("needs at most 1"));
-    }
-
     static CountDefinition Named(Func<PartGroup, PartGroup> name) =>
         new(parts: box => name(box.Add<Item>()).And<Tag>().InParentFolder());
 

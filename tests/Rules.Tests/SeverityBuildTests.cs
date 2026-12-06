@@ -9,25 +9,25 @@ public sealed class SeverityBuildTests : ShopBuildTests {
     public void A_finding_is_a_warning_by_default_also_with_TreatWarningsAsErrors() {
         Write("Definition/ShopDefinition.cs", Failing);
 
-        Passes(BuildWithNoRestore(), "warning UMP020301");
-        Passes(BuildWithNoRestore("-p:TreatWarningsAsErrors=true"), "warning UMP020301");
-        Passes(BuildWithNoRestore("-p:MSBuildTreatWarningsAsErrors=true"), "warning UMP020301");
-        Passes(BuildWithNoRestore("-warnaserror"), "warning UMP020301");
-        Fails(BuildWithNoRestore("-p:MSBuildWarningsAsErrors=UMP020301"), "error UMP020301");
-        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020301");
-        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error", "-p:TreatWarningsAsErrors=true"), "error UMP020301");
+        Passes(BuildWithNoRestore(), "warning UMP020303");
+        Passes(BuildWithNoRestore("-p:TreatWarningsAsErrors=true"), "warning UMP020303");
+        Passes(BuildWithNoRestore("-p:MSBuildTreatWarningsAsErrors=true"), "warning UMP020303");
+        Passes(BuildWithNoRestore("-warnaserror"), "warning UMP020303");
+        Fails(BuildWithNoRestore("-p:MSBuildWarningsAsErrors=UMP020303"), "error UMP020303");
+        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020303");
+        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error", "-p:TreatWarningsAsErrors=true"), "error UMP020303");
 
         Write(".umpireconfig", "umpire.check.mode = \"Error\"\n");
 
-        Fails(BuildWithNoRestore(), "error UMP020301");
-        Fails(BuildWithNoRestore("-warnaserror"), "error UMP020301");
-        Passes(BuildWithNoRestore("-p:UmpireCheckMode=Warn"), "warning UMP020301");
-        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020301");
+        Fails(BuildWithNoRestore(), "error UMP020303");
+        Fails(BuildWithNoRestore("-warnaserror"), "error UMP020303");
+        Passes(BuildWithNoRestore("-p:UmpireCheckMode=Warn"), "warning UMP020303");
+        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020303");
 
         Write(".umpireconfig", "umpire.check.mode = \"Warn\"\n");
 
-        Passes(BuildWithNoRestore(), "warning UMP020301");
-        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020301");
+        Passes(BuildWithNoRestore(), "warning UMP020303");
+        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Error"), "error UMP020303");
     }
 
     [Test]

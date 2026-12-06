@@ -24,7 +24,6 @@ public sealed class Architecture {
         Block = block;
         var config = inputs.Config;
         Parts = Part.All(Definition);
-        Decisions = new Decisions(Definition, Parts);
         Facts = facts.Own;
         Problems = facts.Problems;
         InnerBlocks = [.. config.InnerBlocks.Select(folder => BlockPath.In(block, folder))];
@@ -47,7 +46,6 @@ public sealed class Architecture {
         helpers = new HelperPlaces(Known);
         Saved = facts.Saved;
         Loaded = facts.All;
-        HasOthers = facts.Own.Count > 1 || facts.All.Count > facts.Own.Count + facts.Libraries.Count;
         Types = [.. Known.Where(t => t.IsUnmapped || t.Placement is { IsExternal: false })];
         Map = new Map(Bindings(), name => byType.TryGetValue(name, out var type) ? helpers.Of(type) : null);
         Trust = new Trust(this, facts, helpers);
@@ -59,10 +57,8 @@ public sealed class Architecture {
     public Map Map { get; }
     public Definition Definition { get; }
     public IReadOnlyList<TypeName> NoFacts { get; }
-    public bool HasOthers { get; }
     public string Block { get; }
     public IReadOnlyList<Part> Parts { get; }
-    public Decisions Decisions { get; }
     public IReadOnlyList<LoadedFacts> Facts { get; }
     public IReadOnlyList<FactsProblem> Problems { get; }
     public IReadOnlyList<string> InnerBlocks { get; }
@@ -88,7 +84,6 @@ public sealed class Architecture {
         return !ignoresUnknown && places.Outside(name) is { } outside ? new Target(name, outside, null) : null;
     }
 
-    public Decision DecisionFor(Placement from, Placement to) => Decisions.Of(from.Part, from.Values, to.Part, to.Values);
 
     internal bool IsIgnored(string file) => paths.IsIgnored(file);
 

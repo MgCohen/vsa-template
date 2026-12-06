@@ -66,17 +66,6 @@ public sealed class AccessTests {
         return first.Narrowest(second);
     }
 
-    [TestCase("PublicMember", ExpectedResult = Access.Public)]
-    [TestCase("ProtectedInternalMember", ExpectedResult = Access.Public)]
-    [TestCase("ProtectedMember", ExpectedResult = Access.Public)]
-    [TestCase("InternalMember", ExpectedResult = Access.Internal)]
-    [TestCase("PrivateProtectedMember", ExpectedResult = Access.Internal)]
-    [TestCase("PrivateMember", ExpectedResult = Access.Internal)]
-    public Access A_member_visibility_maps_to_internal_or_public(string member) {
-        var access = Umpire.CheckModel.Exposure.AccessOf(VisibilityShapes.Type().Content.Members.First(m => m.Name == member).Access);
-        return Enum.Parse<Access>(access.ToString());
-    }
-
     [Test]
     public void With_no_other_access_the_options_decide() {
         Assert.That(new AccessDefinition<OpenTarget>(Access.Internal, null).UserAccess, Is.EqualTo(Access.Internal));

@@ -55,15 +55,16 @@ public sealed partial class NotesConsumerTests {
         var again = Build().EnsureSuccess();
         Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
 
-        var probe = Path.Combine(Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Host")).FullName, "Probe.cs");
+        var shared = Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Features", "Notebook", "Domain", "Shared")).FullName;
+        var probe = Path.Combine(shared, "Probe.cs");
         File.WriteAllText(probe, """
-            namespace Notes.Host;
+            namespace Notes.Features.Notebook.Domain.Shared;
 
-            public static class Probe {
-                public static Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest? Request { get; set; }
+            public sealed class Probe {
+                public int Count { get; set; }
             }
             """);
-        var finding = $"{probe}(4,61): error UMP020101: Probe in Host";
+        var finding = $"{probe}(3,21): error UMP020303: Probe is in Domain.Shared";
 
         var build = Build("-p:UmpireCheckMode=Error");
         Assert.That(build.Succeeded, Is.False, build.Output);
@@ -71,28 +72,13 @@ public sealed partial class NotesConsumerTests {
         Assert.That(build.Output, Does.Not.Contain("UMP030004"), "A finding is not an engine crash.");
 
         var warned = Build().EnsureSuccess();
-        Assert.That(warned.Output, Does.Contain($"{probe}(4,61): warning UMP020101: Probe in Host"));
-
-        File.Delete(probe);
-        var domainProbe = Path.Combine(workspace.Src, "App", "Features", "Notebook", "Domain", "SenderProbe.cs");
-        File.WriteAllText(domainProbe, """
-            namespace Notes.Features.Notebook.Domain;
-
-            public static class SenderProbe {
-                public static Umpire.Vsa.Contracts.Requests.IResponse? Sender { get; set; }
-            }
-            """);
-
-        var layer = Build("-p:UmpireCheckMode=Error");
-        Assert.That(layer.Succeeded, Is.False, layer.Output);
-        Assert.That(layer.Output, Does.Contain($"{domainProbe}(").And.Contain("error UMP020101: SenderProbe in Domain"),
-            "A use of a layer in Umpire.Vsa.dll is a finding.");
+        Assert.That(warned.Output, Does.Contain($"{probe}(3,21): warning UMP020303: Probe is in Domain.Shared"));
 
         var skipped = Build("-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
         Assert.That(skipped.Succeeded, Is.True, skipped.Output);
-        Assert.That(skipped.Output, Does.Not.Contain("UMP020101"), "UmpireCheck=false runs no check.");
+        Assert.That(skipped.Output, Does.Not.Contain("UMP020303"), "UmpireCheck=false runs no check.");
 
-        File.Delete(domainProbe);
+        File.Delete(probe);
         Build().EnsureSuccess();
     }
 

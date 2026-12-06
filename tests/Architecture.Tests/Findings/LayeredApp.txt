@@ -1,1 +1,0 @@
-tests/Fixtures/Architecture/LayeredApp/Data/OrderStore.cs(6,12): Error UMP020101: OrderStore in Data (Data) uses OrderScreen in Ui (Ui): no rule allows it (DefaultPermission = Deny). Remove the use, or change the rule in Rules.

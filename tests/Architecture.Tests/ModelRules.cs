@@ -12,18 +12,6 @@ public static class ModelRules {
     const string Project = "App";
     const string Outside = "Outside";
 
-    public static IReadOnlyList<RuleFinding> Counts(Definition definition, string block, params TypeFacts[] types) =>
-        Run(definition, block, types, [], (app, report) => Model.CountCheck.Run(app, app.Types, report));
-
-    public static IReadOnlyList<RuleFinding> Matches(Definition definition, string block, params TypeFacts[] types) =>
-        Run(definition, block, types, [], (app, report) => {
-            foreach (var type in app.Types) {
-                if (app.PlacementOf(type) is { IsExternal: false } placement) {
-                    Model.MatchCheck.Run(app, type, placement, report);
-                }
-            }
-        });
-
     public static IReadOnlyList<RuleFinding> BlockPlaces(Definition definition, string block, IReadOnlyList<string> innerBlocks) =>
         Run(definition, block, [], innerBlocks, (app, report) =>
             new Model.BlockPlaceCheck(new BlockFolderPort(new BlockFolderSource())).Check(app, report));

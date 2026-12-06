@@ -6,62 +6,6 @@ using Umpire.CheckModel;
 
 public sealed class FreshDataTests {
     const string Screen = "namespace Sample;\npublic class Screen;\n";
-    const string Store = "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n";
-
-    static Definition Counted => Samples.Layers with {
-        Counts = [new CountRule(
-            [Samples.Entry(Samples.Data)], [1], false, true, false, new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
-    };
-
-    [Test]
-    public void A_changed_file_of_the_same_project_lowers_a_use() {
-        using var build = Built();
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Error }));
-
-        build.Write("Data/Other.cs", "namespace Sample;\npublic class Other { }\n");
-
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Warning }));
-    }
-
-    [Test]
-    public void A_changed_file_of_a_referenced_project_lowers_a_use() {
-        using var build = Built();
-
-        build.Write("Ui/Factory.cs", "namespace Sample;\npublic class Factory { }\n");
-
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Warning }));
-    }
-
-    [Test]
-    public void A_type_that_is_not_in_the_old_facts_file_of_its_project_lowers_a_match() {
-        using var build = new SampleBuild("Ui", "Data");
-        build.Save(Samples.Layers with { Matches = [new MatchRule([Samples.Entry(Samples.Data)], [1], Samples.Ui, [0], [])] });
-        build.Write("Ui/Screen.cs", Screen);
-        build.Analyze(build.Compile("Ui", "Ui/Screen.cs"));
-        build.Write("Ui/Request.cs", "namespace Sample;\npublic class Request;\n");
-        build.Write("Data/Handler.cs", "namespace Sample;\npublic interface IHandler<T>;\npublic class Handler : IHandler<Request>;\n");
-
-        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs", "Ui/Request.cs")], "Data/Handler.cs"));
-
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.Match).Select(d => d.Severity),
-            Is.Not.Empty.And.All.EqualTo(DiagnosticSeverity.Warning));
-    }
-
-    [Test]
-    public void A_file_that_is_in_no_facts_file_lowers_a_count() {
-        using var build = new SampleBuild();
-        build.Save(Counted);
-        build.Write("Data/Store.cs", "namespace Sample;\npublic class Store;\n");
-        build.Analyze(build.Compile("Sample", "Data/Store.cs"));
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Error }));
-
-        build.Write("Tests/Tests.csproj", "");
-        build.Write("Tests/Test.cs", "class Test;");
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Error }));
-
-        build.Write("Data/New.cs", "class New;");
-        Assert.That(Severities(build), Is.EqualTo(new[] { Severity.Warning }));
-    }
 
     [Test]
     public void A_folder_with_a_new_file_lowers_an_empty_block_place() {
@@ -103,18 +47,6 @@ public sealed class FreshDataTests {
         File.WriteAllText(Path.Combine(folder, "B.cs"), "");
 
         Assert.That(DiskFiles.IsCurrent(mark, temp.Block), Is.False);
-    }
-
-    static SampleBuild Built() {
-        var build = new SampleBuild("Ui", "Data");
-        build.Write("Ui/Screen.cs", Screen);
-        build.Write("Ui/Factory.cs", "namespace Sample;\npublic class Factory;\n");
-        build.Write("Data/Store.cs", Store);
-        build.Write("Data/Other.cs", "namespace Sample;\npublic class Other;\n");
-        var ui = build.Compile("Ui", "Ui/Screen.cs", "Ui/Factory.cs");
-        build.Analyze(ui);
-        build.Analyze(build.Compile("Data", [ui], "Data/Store.cs", "Data/Other.cs"));
-        return build;
     }
 
     static IEnumerable<Severity> Severities(SampleBuild build) => build.Check().Findings

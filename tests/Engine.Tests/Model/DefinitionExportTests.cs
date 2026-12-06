@@ -15,30 +15,6 @@ public sealed class DefinitionExportTests {
     ];
 
     [TestCaseSource(nameof(definitions))]
-    public void Each_decision_of_the_data_is_the_decision_of_the_definition(Definition definition) {
-        var resolved = new ResolvedDefinition(definition);
-        var data = Resolve(resolved);
-        var parts = Data.Part.All(data);
-        var decisions = new Data.Decisions(data, parts);
-        var positions = resolved.Parts.Select((part, i) => KeyValuePair.Create(part, i)).ToDictionary();
-
-        var different = new List<string>();
-        foreach (var from in resolved.Parts) {
-            foreach (var to in resolved.Parts) {
-                foreach (var values in Scenarios(from, to)) {
-                    var expected = resolved.DecisionFor(from, values.From, to, values.To);
-                    var actual = decisions.Of(parts[positions[from]], values.From, parts[positions[to]], values.To);
-                    if (Text(expected) != Text(actual)) {
-                        different.Add($"{from.Path} -> {to.Path}: {Text(expected)}, not {Text(actual)}");
-                    }
-                }
-            }
-        }
-
-        Assert.That(different, Is.Empty);
-    }
-
-    [TestCaseSource(nameof(definitions))]
     public void The_parts_of_the_data_are_the_parts_of_the_definition(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var parts = Data.Part.All(Resolve(resolved));
@@ -133,24 +109,4 @@ public sealed class DefinitionExportTests {
         Enum.Parse<Data.Depth>(options.Depth!.Value.ToString()),
         Enum.Parse<Data.Access>(options.Access!.Value.ToString()),
         options.Required!.Value);
-
-    static string Text(Decision decision) =>
-        $"{decision.Permission} by {decision.Rule?.Text} at {decision.Rule?.Access}";
-
-    static string Text(Data.Decision decision) => $"{decision.Permission} by {decision.Rule} at {decision.Access}";
-
-    static IEnumerable<Scenario> Scenarios(Part from, Part to) {
-        var fromValues = from.Groups.ToDictionary(g => g.Name, _ => "a");
-        return Values([.. to.Groups]).Select(toValues => new Scenario(fromValues, toValues));
-    }
-
-    static IEnumerable<Dictionary<string, string>> Values(IReadOnlyList<Part> groups) {
-        IEnumerable<Dictionary<string, string>> all = [[]];
-        foreach (var group in groups) {
-            all = all.SelectMany(values => new[] { "a", "b" }.Select(v => new Dictionary<string, string>(values) { [group.Name] = v }));
-        }
-        return all;
-    }
-
-    sealed record Scenario(Dictionary<string, string> From, Dictionary<string, string> To);
 }

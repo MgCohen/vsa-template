@@ -98,11 +98,11 @@ public sealed class ModelJobTests {
     [Test]
     public async Task A_finding_in_Warn_mode_is_a_warning() {
         using var temp = new TempState();
-        Save(temp, Samples.Layers, screen, store);
+        Save(temp, Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] }, screen, store);
 
         var result = await Run(temp.Block, mode: ReportMode.Warn);
 
-        Assert.That(result.Lines, Has.Some.Contains("warning UMP020101").And.None.Contains("error UMP"));
+        Assert.That(result.Lines, Has.Some.Contains("warning UMP020303").And.None.Contains("error UMP"));
     }
 
     [Test]

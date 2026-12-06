@@ -75,21 +75,6 @@ public sealed class ReferenceTrustTests {
     }
 
     [Test]
-    public void An_excluded_file_does_not_lower_a_count_in_the_analyzer_of_one_project() {
-        using var build = new SampleBuild();
-        build.Save(Samples.Layers with {
-            Counts = [new CountRule(
-                [Samples.Entry(Samples.Data)], [1], false, true, false, new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
-        });
-        build.Write("Data/Store.cs", "namespace Sample;\npublic class Store;\n");
-        build.Write("Data/Excluded.cs", "class Excluded;");
-
-        var diagnostic = build.Analyze(build.Compile("Sample", "Data/Store.cs")).Single();
-
-        Assert.That(diagnostic.Severity, Is.EqualTo(Microsoft.CodeAnalysis.DiagnosticSeverity.Error));
-    }
-
-    [Test]
     public void A_new_file_lowers_the_finding_of_a_saved_type() {
         using var build = Built();
 

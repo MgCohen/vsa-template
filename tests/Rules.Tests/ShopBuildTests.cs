@@ -11,7 +11,7 @@ public abstract class ShopBuildTests {
         using Umpire.Vsa.Definition;
 
         public sealed class ShopDefinition : VsaDefinition {
-            protected override void Rules(RuleBook rules) => rules.For<App>(Depth.Self).HasTypes<object>().AtLeast(9);
+            protected override void Rules(RuleBook rules) => rules.For<App>(Depth.Self).Are<Umpire.Architecture.Traits.Sealed>();
         }
         """;
     BuiltCopy template = null!;

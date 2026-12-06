@@ -19,17 +19,17 @@ public sealed class PlaceTests {
     }
 
     [Test]
-    public void A_denied_use_between_in_block_types_of_an_Umpire_assembly_is_a_finding() {
+    public void A_wrong_trait_of_an_in_block_type_of_an_Umpire_assembly_is_a_finding() {
         using var temp = new TempState();
-        var app = temp.Load(WithUmpireLibraries,
+        var app = temp.Load(WithUmpireLibraries with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
             Samples.File("Ui/Screen.cs", Type("Screen")),
-            Samples.File("Data/Store.cs", Type("Store", Use("Screen", 12))));
+            Samples.File("Data/Store.cs", Type("Store")));
 
         var report = Report.Of(app);
-        new ReferenceCheck().Check(app, report);
+        new AreCheck().Check(app, report);
 
-        Assert.That(report.Findings.Select(f => f.Code), Is.EqualTo(new[] { RuleCodes.DeniedUse }));
-        Assert.That(report.Findings.Single().Text, Does.StartWith("Store in Data (Data) uses Screen in Ui (Ui)"));
+        Assert.That(report.Findings.Select(f => f.Code), Is.EqualTo(new[] { RuleCodes.WrongTrait }));
+        Assert.That(report.Findings.Single().Text, Does.StartWith("Screen is in Ui"));
     }
 
     [Test]
@@ -68,6 +68,4 @@ public sealed class PlaceTests {
 
     static TypeFacts Type(string name, params ReferenceFact[] references) =>
         Samples.Type(name, references) with { Name = Name(name) };
-
-    static ReferenceFact Use(string name, int line) => Samples.Use(name, line) with { Target = Name(name) };
 }
