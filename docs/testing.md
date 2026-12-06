@@ -7,11 +7,29 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 | Set | When | Commands | Budget on 4 cores |
 |---|---|---|---|
 | None | During the edits of a plan step | | |
-| Touched projects | Local checks, before the draft PR (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --project tests/<Name>.Tests --no-build` for each test project of the touched code | |
 | Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | 1 min for the tests |
-| Full set | One time on the top PR of a stack, after main is merged into it (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
+| Full set | Local checks, before the draft PR, and one time on the top PR of a stack, after the rebase onto main (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
+| Done set | Before the done report of a worker | `pwsh scripts/done-gate.ps1` (see "The done gate") | 10 min, plus about 3 min if the main cache is new |
 
 One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
+
+## The done gate
+
+`scripts/done-gate.ps1` runs the done set. It writes one result line for each part, and its exit code is 1 if a part fails.
+
+| Part | Check |
+|---|---|
+| a build | `dotnet run solution.cs`, then `dotnet build Umpire.slnx --no-incremental` |
+| b tests | `dotnet test --solution Umpire.slnx --no-build` |
+| c warnings | The warning count of each file is not higher than on main |
+| d state | After a second build, `git status` shows no change in a `State/` folder or in `src/packages/BundleFacts/*.facts.json` |
+
+Part c compares with a cache of the main warnings:
+
+- The cache file is `artifacts/done-gate/main-<sha>.warnings.json`. `<sha>` is the merge base of `HEAD` and `origin/main`. Git ignores the folder.
+- If no cache file exists for that SHA, the script builds main in a temporary worktree (`artifacts/done-gate/.main-wt`), writes the cache file and removes the worktree. It also deletes the cache files of other SHAs.
+- To build main again, run `pwsh scripts/done-gate.ps1 -RefreshMain`.
+- The build logs are in `artifacts/done-gate/`.
 
 ## A test that fails
 

@@ -4,6 +4,14 @@ This guide gives the rules for a session that builds a plan in this repository: 
 
 These rules are the local version for now. Issue #507 moves them into the orchestrator flow.
 
+## Setup
+
+Run this command one time in each clone. It turns on the merge driver of the facts files:
+
+```bash
+git config merge.facts-either.driver true
+```
+
 ## Terms
 
 | Term | Meaning |
@@ -24,6 +32,7 @@ Change a limit here only. All rules below read their values from this table.
 | Work time on one PR | 30 min |
 | Rounds of the local fix loop | 3 |
 | Finding kinds that stop the next PR | design, API, data, scope |
+| PRs between two reviews | 5 |
 
 ## Size of a PR
 
@@ -40,15 +49,15 @@ Change a limit here only. All rules below read their values from this table.
 | 3 | Worker | Open a draft PR on top of the stack, and notify the parent |
 | 4 | Parent | Start an agent for the detailed review (`docs/review.md`) |
 | 5 | Parent | Send the findings to the worker. The worker fixes them. Steps 4 and 5 repeat |
-| 6 | Parent | After each review loop, decide if the next PR of the stack starts |
+| 6 | Worker | Start the next approved step of the plan at once. Do not wait for the review |
+| 7 | Worker | After the last step, rebase the stack one time onto the final base, with `git rebase --update-refs` |
 
 ### Start of the next PR
 
-The next PR can start before all findings of the PR below are fixed.
-
-1. Default: the next PR starts when no open finding has a kind in the limit "Finding kinds that stop the next PR". The rubric can also hold a number, for example a maximum count of open findings.
-2. The parent can decide differently from the rubric. Then it gives the worker the reason in one line.
-3. If the PR below must change completely, cancel the PRs above it and start them again.
+1. The worker starts the next approved step at once, also while findings of the PR below are open.
+2. The parent stops the worker only for a finding with a kind in the limit "Finding kinds that stop the next PR".
+3. The parent does one review after "PRs between two reviews" PRs at most.
+4. If the PR below must change completely, cancel the PRs above it and start them again.
 
 ## Stack and merge
 
@@ -59,7 +68,7 @@ The next PR can start before all findings of the PR below are fixed.
 
 Before the merge of a stack:
 
-1. Merge main HEAD into the top PR of the stack.
+1. Rebase the stack onto main HEAD one time, with `git rebase --update-refs`.
 2. Fix all conflicts and failures on the stack.
 3. Run the full set on the top PR.
 4. Write the SHA of main in the PR text.
@@ -70,6 +79,7 @@ Before the merge of a stack:
 - The State/ files of a PR come from `dotnet build Umpire.slnx` on the top PR. A test run before or after the build does not change them.
 - Never edit a State/ file by hand.
 - If a State/ file has a merge conflict, take either side. Then build again and commit the result.
+- A facts file (`*.facts.json`) uses the merge driver `facts-either` (`.gitattributes`): git keeps the current side with no conflict. Then build again and commit the result.
 
 ## Stop and ask
 
