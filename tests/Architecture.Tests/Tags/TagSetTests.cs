@@ -6,9 +6,9 @@ using static TagTests.SampleTags;
 public sealed class TagSetTests {
     [Test]
     public void Two_tags_of_one_family_give_a_set_of_that_family() {
-        TagSet<TypeTag> tags = new Sealed() & new Billing();
+        TagSet<SampleTypeTag> tags = new Sealed() & new Billing();
 
-        Assert.That(tags, Is.EqualTo(new TypeTag[] { new Sealed(), new Billing() }));
+        Assert.That(tags, Is.EqualTo(new SampleTypeTag[] { new Sealed(), new Billing() }));
     }
 
     [Test]
@@ -34,7 +34,7 @@ public sealed class TagSetTests {
 
     [Test]
     public void And_with_a_set_gives_a_new_set_and_does_not_change_the_old_set() {
-        TagSet<TypeTag> first = new Sealed();
+        TagSet<SampleTypeTag> first = new Sealed();
 
         var second = first & new Billing();
 
@@ -46,7 +46,7 @@ public sealed class TagSetTests {
 
     [Test]
     public void An_equal_tag_is_in_the_set_one_time() {
-        var tags = new TagSet<TypeTag>().Add(new Sealed()).Add(new Sealed());
+        var tags = new TagSet<SampleTypeTag>().Add(new Sealed()).Add(new Sealed());
 
         Assert.That(tags.Count, Is.EqualTo(1));
     }
@@ -66,7 +66,7 @@ public sealed class TagSetTests {
 
     [Test]
     public void All_gives_each_value_of_a_key_and_Find_gives_the_first() {
-        TagSet<TypeTag> tags = new Billing() & new Sealed() & new Auth();
+        TagSet<SampleTypeTag> tags = new Billing() & new Sealed() & new Auth();
 
         Assert.Multiple(() => {
             Assert.That(tags.All<Feature>(), Is.EqualTo(new Feature[] { new Billing(), new Auth() }));
@@ -77,7 +77,7 @@ public sealed class TagSetTests {
 
     [Test]
     public void A_tag_with_data_is_equal_by_value() {
-        var tags = new TagSet<TypeTag>().Add(new Mutable(["Names"])).Add(new Mutable(["Names"]));
+        var tags = new TagSet<SampleTypeTag>().Add(new Mutable(["Names"])).Add(new Mutable(["Names"]));
 
         Assert.Multiple(() => {
             Assert.That(tags.Count, Is.EqualTo(1));
@@ -89,23 +89,23 @@ public sealed class TagSetTests {
 
     [Test]
     public void Remove_removes_each_value_of_a_key() {
-        TagSet<TypeTag> tags = new Billing() & new Sealed() & new Auth();
+        TagSet<SampleTypeTag> tags = new Billing() & new Sealed() & new Auth();
 
         tags.Remove<Feature>();
 
-        Assert.That(tags, Is.EqualTo(new TypeTag[] { new Sealed() }));
+        Assert.That(tags, Is.EqualTo(new SampleTypeTag[] { new Sealed() }));
     }
 
     [Test]
     public void A_read_only_copy_does_not_change_when_the_set_changes() {
-        TagSet<TypeTag> tags = new Sealed();
+        TagSet<SampleTypeTag> tags = new Sealed();
 
         var copy = tags.ToReadOnly();
         tags.Add(new Billing());
 
         Assert.Multiple(() => {
             Assert.That(copy.Count, Is.EqualTo(1));
-            Assert.That(copy, Is.Not.InstanceOf<TagSet<TypeTag>>());
+            Assert.That(copy, Is.Not.InstanceOf<TagSet<SampleTypeTag>>());
         });
     }
 
@@ -113,7 +113,7 @@ public sealed class TagSetTests {
     public void A_set_of_tags_converts_to_a_family_set() {
         var tags = new Sealed() & (Tag)new Billing();
 
-        var typed = (TagSet<TypeTag>)tags;
+        var typed = (TagSet<SampleTypeTag>)tags;
 
         Assert.That(typed.Has<Billing>(), Is.True);
     }
@@ -122,6 +122,6 @@ public sealed class TagSetTests {
     public void A_set_of_tags_with_a_tag_of_another_family_does_not_convert() {
         var tags = new Sealed() & new Required();
 
-        Assert.That(() => (TagSet<TypeTag>)tags, Throws.TypeOf<InvalidCastException>());
+        Assert.That(() => (TagSet<SampleTypeTag>)tags, Throws.TypeOf<InvalidCastException>());
     }
 }

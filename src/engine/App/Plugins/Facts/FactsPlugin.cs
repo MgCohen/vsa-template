@@ -14,6 +14,7 @@ public sealed class FactsPlugin : Plugin {
         services.AddSingleton<IFactSource<BlockFolderQuery, BlockFolders>, BlockFolderSource>();
         services.AddSingleton<JsonFiles>();
         services.AddSingleton<JsonConverter, RecordTagConverter>();
+        services.AddSingleton<JsonConverter, TagSetConverter>();
         services.AddSingleton(_ => TagTypes.Scan([typeof(ITag).Assembly, typeof(FactsPlugin).Assembly]));
         foreach (var converter in LoadedTypes.Of(typeof(TextConverter<>).Assembly).Where(IsTextConverter)) {
             services.AddSingleton(typeof(JsonConverter), converter);

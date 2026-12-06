@@ -9,13 +9,13 @@ public sealed class UnityTagTests {
     internal const string Tags = """
         using Umpire.Architecture;
 
-        public abstract record TypeTag : Tag<TypeTag>;
+        public abstract record SampleTypeTag : Tag<SampleTypeTag>;
         public abstract record PartTag : Tag<PartTag>;
         public abstract record UseTag : PartTag {
             public static TagSet<UseTag> operator &(UseTag a, UseTag b) => new TagSet<UseTag>().Add(a).Add(b);
         }
-        public sealed record Sealed : TypeTag;
-        public abstract record Feature : TypeTag;
+        public sealed record Sealed : SampleTypeTag;
+        public abstract record Feature : SampleTypeTag;
         public sealed record Billing : Feature;
         public sealed record Self : UseTag;
         public abstract record Gate : UseTag {
@@ -25,10 +25,10 @@ public sealed class UnityTagTests {
 
         public static class Use {
             public static bool Run() {
-                TagSet<TypeTag> tags = new Sealed() & new Billing();
+                TagSet<SampleTypeTag> tags = new Sealed() & new Billing();
                 tags &= new Sealed();
                 IReadOnlyTagSet<PartTag> parts = new Self() & Gate.Open;
-                IReadOnlyTagSet<TypeTag> copy = tags.ToReadOnly();
+                IReadOnlyTagSet<SampleTypeTag> copy = tags.ToReadOnly();
                 var options = new TagSetOptions<UseTag>().One<Self>().Only<Gate>(Gate.Open)
                     with { OnConflict = TagConflict.Replace };
                 var checkedTags = new TagSet<UseTag>(options, new Self() & Gate.Open);
@@ -44,8 +44,8 @@ public sealed class UnityTagTests {
         using System.Collections.Generic;
         using Umpire.Architecture;
 
-        public abstract record TypeTag : Tag<TypeTag>;
-        public sealed record Mutable(IReadOnlyList<string> Members) : TypeTag;
+        public abstract record SampleTypeTag : Tag<SampleTypeTag>;
+        public sealed record Mutable(IReadOnlyList<string> Members) : SampleTypeTag;
         """;
 
     const string IsExternalInit =

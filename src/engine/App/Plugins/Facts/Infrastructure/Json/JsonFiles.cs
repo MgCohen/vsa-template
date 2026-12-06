@@ -12,11 +12,12 @@ public sealed class JsonFiles {
     const string CarriageReturn = "\r\n";
     const string LineFeed = "\n";
 
-    static readonly Lazy<JsonFiles> Shared = new(() => new JsonFiles([
-        new TypeRefConverter(),
-        new TagConverter(TagTypes.Scan([typeof(ITag).Assembly, typeof(JsonFiles).Assembly])),
-        new RecordTagConverter(),
-    ]));
+    static readonly Lazy<JsonFiles> shared = new(() => {
+        var tags = TagTypes.Scan([typeof(ITag).Assembly, typeof(JsonFiles).Assembly]);
+        return new JsonFiles([
+            new TypeRefConverter(), new TagConverter(tags), new TagSetConverter(tags), new RecordTagConverter(),
+        ]);
+    });
 
     readonly JsonSerializerOptions options;
 
@@ -34,7 +35,7 @@ public sealed class JsonFiles {
         options.Converters.Add(new JsonStringEnumConverter());
     }
 
-    public static JsonFiles Default => Shared.Value;
+    public static JsonFiles Default => shared.Value;
 
     public JsonFileRepository<T, TId> In<T, TId>(string folder, string pattern, Func<TId, string> valueOf)
         where T : Entity<TId>
