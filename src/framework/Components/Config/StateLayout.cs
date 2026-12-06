@@ -8,22 +8,26 @@ public sealed class StateLayout {
     public const string StampsFolder = "Stamps";
     public const string DefinitionExtension = ".definition.json";
     public const string FactsExtension = ".facts.json";
+    public const string StampExtension = ".stamp";
     const char FrameworkSeparator = ';';
     const string LibraryExtension = ".json";
     static readonly Regex TargetSuffix =
         new(@"^(?<project>.+)\.(?<target>net\d+(\.\d+)?(-[A-Za-z0-9.]+)?|netstandard\d+\.\d+|netcoreapp\d+\.\d+)$", RegexOptions.Compiled);
 
-    public StateLayout(string folder) {
+    public StateLayout(string folder, StatePaths? paths = null) {
         Folder = Path.GetFullPath(folder);
+        Paths = paths ?? new StatePaths();
     }
 
     public string Folder { get; }
 
-    public string Definitions => Path.Combine(Folder, DefinitionsFolder);
+    public StatePaths Paths { get; }
 
-    public string Facts => Path.Combine(Folder, FactsFolder);
+    public string Definitions => Path.Combine(Folder, StatePaths.FolderOf(Paths.Definitions));
 
-    public string Stamps => Path.Combine(Folder, StampsFolder);
+    public string Facts => Path.Combine(Folder, StatePaths.FolderOf(Paths.Facts));
+
+    public string Stamps => Path.Combine(Folder, StatePaths.FolderOf(Paths.Stamps));
 
     public static string DefinitionFileName(string fullTypeName) => fullTypeName + DefinitionExtension;
 

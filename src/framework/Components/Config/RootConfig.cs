@@ -16,9 +16,11 @@ public sealed class RootConfig {
 
     public bool SetsStatePath => Config.Value(StatePathKey) is { Length: > 0 };
 
+    public StatePaths Paths => StatePaths.Of(Config);
+
     public string StateFolder => Path.GetFullPath(Path.Combine(Folder, StatePath));
 
-    string StatePath => Config.Value(StatePathKey) is { Length: > 0 } path ? path : DefaultStatePath;
+    string StatePath => Config.Value(StatePathKey) is { Length: > 0 } path ? path : Paths.State;
 
     public static RootConfig? Find(string folder) {
         UmpireConfig? topmost = null;

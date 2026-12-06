@@ -34,7 +34,7 @@ public sealed class StateFacts {
     public static StateFacts Of(string block) {
         try {
             var config = RootConfig.Find(block);
-            var layout = config is null ? null : new StateLayout(config.StateFolder);
+            var layout = config is null ? null : new StateLayout(config.StateFolder, config.Paths);
             if (config is null || layout is null || !Directory.Exists(layout.Facts)) {
                 return new StateFacts([]);
             }
