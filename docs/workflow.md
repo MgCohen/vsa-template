@@ -47,7 +47,7 @@ Change a limit here only. All rules below read their values from this table.
 | 1 | Worker | Do all edits of the plan step. Run no tests during the edits |
 | 2 | Worker | Run the local checks (`docs/testing.md`) and fix the findings. Repeat until no local finding remains |
 | 3 | Worker | Open a draft PR on top of the stack, and notify the parent |
-| 4 | Parent | Start an agent for the detailed review (`docs/review.md`) |
+| 4 | Parent | When a review is due ("Start of the next PR"), start an agent for the detailed review of the open PRs (`docs/review.md`) |
 | 5 | Parent | Send the findings to the worker. The worker fixes them. Steps 4 and 5 repeat |
 | 6 | Worker | Start the next approved step of the plan at once. Do not wait for the review |
 | 7 | Worker | After the last step, rebase the stack one time onto the final base, with `git rebase --update-refs` |
