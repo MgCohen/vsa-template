@@ -63,7 +63,7 @@ public sealed class LibraryChainTests {
     static IReadOnlyList<string> ModuleCounts(StateBlock state, Definition definition, IReadOnlyList<Model.ProjectFacts> shipped) {
         var input = new Model.StateInput(state.Block) { Mode = Model.CheckMode.Error, Projects = [Project], Libraries = shipped };
         var app = state.Load(definition.GetType().FullName!, input);
-        var report = new Model.Report();
+        var report = Model.Report.Of(app);
         Model.CountCheck.Run(app, app.Types, report);
         return [.. report.Findings.Where(f => f.Code == Model.RuleCodes.Count && f.Text.Contains("Module", StringComparison.Ordinal))
             .Select(f => f.Text)];

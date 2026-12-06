@@ -21,10 +21,10 @@ public sealed class ArchitectureShapeTests {
     [Test]
     public void A_partial_type_with_parts_in_two_instances_is_a_finding() {
         using var temp = new TempState();
-        var report = new Report();
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")), Samples.File("Data/Screen.Part.cs", Samples.Type("Screen")));
 
+        var report = Report.Of(app);
         new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text),
@@ -34,10 +34,10 @@ public sealed class ArchitectureShapeTests {
     [Test]
     public void A_part_at_the_root_of_the_block_names_the_root_instance() {
         using var temp = new TempState();
-        var report = new Report();
         var app = temp.Load(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         app.Types[0].SplitInstances = ["", "Ui"];
 
+        var report = Report.Of(app);
         new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text),
@@ -68,10 +68,10 @@ public sealed class ArchitectureShapeTests {
     [Test]
     public void A_partial_type_with_all_parts_in_one_instance_is_not_a_finding() {
         using var temp = new TempState();
-        var report = new Report();
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")), Samples.File("Ui/Screen.Part.cs", Samples.Type("Screen")));
 
+        var report = Report.Of(app);
         new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType), Is.Empty);
@@ -93,10 +93,10 @@ public sealed class ArchitectureShapeTests {
     [Test]
     public void A_generated_part_of_a_partial_type_does_not_count() {
         using var temp = new TempState();
-        var report = new Report();
         var generated = Samples.File("Data/Screen.g.cs", Samples.Type("Screen")) with { IsGenerated = true };
         var app = temp.Load(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")), generated);
 
+        var report = Report.Of(app);
         new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.SplitType), Is.Empty);
@@ -137,11 +137,11 @@ public sealed class ArchitectureShapeTests {
     [Test]
     public void An_old_base_in_an_outside_entry_is_an_old_facts_finding_and_the_local_base_wins() {
         using var temp = new TempState();
-        var report = new Report();
         temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", WithBase("NewBase")));
         var other = ProjectFacts.Of("Other", []) with { Externals = [WithBase("OldBase")] };
 
         var app = temp.Load(new StateInput(temp.Block) { Libraries = [other] });
+        var report = Report.Of(app);
         new DataCheck().Check(app, report);
 
         Assert.Multiple(() => {
@@ -210,10 +210,10 @@ public sealed class ArchitectureShapeTests {
 
     static IReadOnlyList<string> SplitTexts(StateInput input, params string[] files) {
         using var temp = new TempState();
-        var report = new Report();
         temp.Save(Samples.Layers, [.. files.Select(file => Samples.File(file, Samples.Type("Screen")))]);
         var app = temp.Load(input with { Block = temp.Block });
 
+        var report = Report.Of(app);
         new LocationCheck().Check(app, report);
 
         return [.. report.Findings.Where(f => f.Code == RuleCodes.SplitType).Select(f => f.Text)];

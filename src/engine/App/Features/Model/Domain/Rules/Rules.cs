@@ -18,17 +18,8 @@ static class Rules {
 
     public static void Add(
         Architecture app, Report report, string code, string text, string? file, int line, int column, bool isSure,
-        TypeName? type = null) {
-        if (app.Inputs.Config.SeverityOf(code, Severity.Error) is not { } severity) {
-            return;
-        }
-        var isCertain = isSure && app.Trust.IsBlockCurrent;
-        if (!isCertain) {
-            report.Doubt();
-        }
-        var shown = severity == Severity.Error && !isCertain ? Severity.Warning : severity;
-        report.Add(new Finding(code, shown, text, file, line, column, type));
-    }
+        TypeName? type = null) =>
+        report.Add(code, text, file, line, column, isSure, type);
 
     public static bool IsChecked(Placement placement) => !placement.IsExternal && !placement.Part.IsBlockPlace;
 }

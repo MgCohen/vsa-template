@@ -41,7 +41,7 @@ public static class ModelRules {
                 Projects = [Project],
                 InnerBlocks = innerBlocks,
             });
-            var report = new Model.Report();
+            var report = Model.Report.Of(app);
             check(app, report);
             return [.. report.Findings.Select(f =>
                 new RuleFinding(f.Code, f.Severity, f.Text, f.File is null ? null : Relative(actual, f.File)))];

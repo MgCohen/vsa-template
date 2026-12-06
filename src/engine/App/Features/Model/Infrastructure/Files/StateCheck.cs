@@ -20,18 +20,24 @@ public static class StateCheck {
             var targets = own.Select(s => s.ProjectFacts.Target).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(t => t, StringComparer.Ordinal).ToList();
             if (targets.Count < 2) {
-                ModelCheck.Run(checks, StateModel.Load(state, input), report);
+                var app = StateModel.Load(state, input);
+                report.Use(app);
+                ModelCheck.Run(checks, app, report);
                 return report;
             }
             report.Describe("targets", string.Join(", ", targets));
             foreach (var target in targets) {
-                var one = new Report();
-                ModelCheck.Run(checks, StateModel.Load(state, input with { Target = target }), one);
-                report.Join(one);
+                report.Join(Check(checks, StateModel.Load(state, input with { Target = target })));
             }
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException) {
             report.Fail(e.Message);
         }
+        return report;
+    }
+
+    static Report Check(IEnumerable<ArchCheck> checks, Architecture app) {
+        var report = Report.Of(app);
+        ModelCheck.Run(checks, app, report);
         return report;
     }
 }

@@ -226,7 +226,7 @@ public sealed class ModelRun {
     sealed class Loaded(
         string block, IModelFacts facts, Architecture app, IReadOnlyList<string>? notCompiled, IEnumerable<ArchCheck> checks) {
         readonly Lazy<ILookup<TypeName?, Finding>> findings = new(() => {
-            var report = new Report();
+            var report = Report.Of(app);
             ArchCheck.Run(checks, app, report, compile: true);
             return report.Findings.ToLookup(f => f.Type);
         });

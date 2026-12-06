@@ -13,12 +13,12 @@ public sealed class RuleTests {
     [Test]
     public void The_block_place_check_takes_its_folders_from_the_given_data_and_reads_no_folder() {
         using var temp = new TempState();
-        var report = new Report();
         var place = Samples.Part(Samples.Concept("Pack"), "Packs") with { IsGroup = true, IsBlockPlace = true };
         var app = temp.Load(Samples.Layers with { Parts = [.. Samples.Layers.Parts, place] });
         var pattern = BlockPlaceCheck.Patterns(app).Single();
         var folders = new Umpire.Architecture.BlockFolders([new Umpire.Architecture.PlaceFolder(pattern, "Packs/Ghost", true)]);
 
+        var report = Report.Of(app);
         new BlockPlaceCheck(new GivenFolders(folders)).Check(app, report);
 
         Assert.That(Directory.Exists(Path.Combine(temp.Block, "Packs")), Is.False);
@@ -30,11 +30,11 @@ public sealed class RuleTests {
     [Ignore("T3 PR 1: the facts have no lines (K11); the check finds a line in the source file, and this test has no file (F3). See docs/t3-findings.md.")]
     public void A_use_that_no_rule_allows_is_a_finding_at_the_line_of_the_use() {
         using var temp = new TempState();
-        var report = new Report();
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
 
+        var report = Report.Of(app);
         new ReferenceCheck().Check(app, report);
 
         var file = Path.Combine(temp.Block, "Data", "Store.cs");
@@ -47,11 +47,11 @@ public sealed class RuleTests {
     [Test]
     public void A_finding_names_the_type_that_it_is_about() {
         using var temp = new TempState();
-        var report = new Report();
         var app = temp.Load(Samples.Layers,
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12))));
 
+        var report = Report.Of(app);
         new ReferenceCheck().Check(app, report);
 
         Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { app.Find(Samples.Name("Store"))!.Name }));
@@ -71,9 +71,9 @@ public sealed class RuleTests {
     [Test]
     public void A_type_in_a_folder_with_no_part_is_a_finding() {
         using var temp = new TempState();
-        var report = new Report();
         var app = temp.Load(Samples.Layers, Samples.File("Tools/Clock.cs", Samples.Type("Clock")));
 
+        var report = Report.Of(app);
         new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Code, Is.EqualTo("UMP020202"));
@@ -82,12 +82,12 @@ public sealed class RuleTests {
     [Test]
     public void A_severity_of_the_block_replaces_the_severity_of_the_rule() {
         using var temp = new TempState();
-        var report = new Report();
         temp.Save(Samples.Layers, Samples.File("Tools/Clock.cs", Samples.Type("Clock")));
         var app = temp.Load(new StateInput(temp.Block) {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { ["UMP020202"] = "warning" } },
         });
 
+        var report = Report.Of(app);
         new LocationCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Severity, Is.EqualTo(Severity.Warning));
@@ -96,13 +96,13 @@ public sealed class RuleTests {
     [Test]
     public void A_type_with_no_trait_of_its_part_is_a_finding() {
         using var temp = new TempState();
-        var report = new Report();
         var isStatic = new Trait(TraitKind.Static, []);
         var definition = Samples.Layers with {
             Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], isStatic)],
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
+        var report = Report.Of(app);
         new AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
@@ -111,7 +111,6 @@ public sealed class RuleTests {
     [Test]
     public void The_immutable_trait_reads_a_nested_type_and_names_the_members() {
         using var temp = new TempState();
-        var report = new Report();
         var definition = Samples.Layers with {
             Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Immutable, []))],
         };
@@ -122,6 +121,7 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
 
+        var report = Report.Of(app);
         new AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));

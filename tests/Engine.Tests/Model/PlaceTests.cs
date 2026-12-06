@@ -21,11 +21,11 @@ public sealed class PlaceTests {
     [Test]
     public void A_denied_use_between_in_block_types_of_an_Umpire_assembly_is_a_finding() {
         using var temp = new TempState();
-        var report = new Report();
         var app = temp.Load(WithUmpireLibraries,
             Samples.File("Ui/Screen.cs", Type("Screen")),
             Samples.File("Data/Store.cs", Type("Store", Use("Screen", 12))));
 
+        var report = Report.Of(app);
         new ReferenceCheck().Check(app, report);
 
         Assert.That(report.Findings.Select(f => f.Code), Is.EqualTo(new[] { RuleCodes.DeniedUse }));
