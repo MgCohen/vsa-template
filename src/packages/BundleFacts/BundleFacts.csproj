@@ -14,11 +14,13 @@
     <_UmpireBundleProject Include="../../framework/Kernel/Umpire.Kernels.csproj" Bundle="Umpire" />
     <_UmpireBundleProject Include="../../packs/Vsa/Kernel/*/Umpire.Vsa.*.csproj;../../packs/Vsa/Kernel/*/*/Umpire.Vsa.*.csproj"
                           Exclude="../../packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj" Bundle="Umpire.Vsa" />
+    <_UmpireBundleProject Include="../../packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" Bundle="Umpire.Vsa" />
     <_UmpireBundleProject Include="../../architecture/Umpire.Architecture.csproj" Bundle="Umpire.Definition" />
     <_UmpireBundleProject Include="../../framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" Bundle="Umpire.Definition" />
     <_UmpireBundleProject Include="../../packs/Vsa/Definition/Umpire.Vsa.csproj" Bundle="Umpire.Vsa.Definition" />
     <_UmpireBundleProject Include="../../framework/Hosts/Web/Umpire.Hosts.Web.csproj" Bundle="Umpire.Web" />
     <_UmpireBundleProject Include="../../packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj" Bundle="Umpire.Web" />
+    <_UmpireBundleProject Include="../../packs/Vsa/Plugins/JsInterop/Umpire.Vsa.Plugins.JsInterop.csproj" Bundle="Umpire.Web" />
     <_UmpireBundleProject Include="../../framework/Hosts/Console/Umpire.Hosts.Console.csproj" Bundle="Umpire.Console" />
     <_UmpireBundleProject Include="../../framework/Components/Binding/Umpire.Components.Binding.csproj" Bundle="Umpire.Binding" />
     <_UmpireBundleProject Include="../../packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" Bundle="Umpire.Testing" />

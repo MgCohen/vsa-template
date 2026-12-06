@@ -41,11 +41,12 @@ public sealed class EmbeddedPdbTests {
     }
 
     [Test]
-    public void The_shipped_VSA_assembly_holds_only_the_VSA_kernel() {
+    public void The_shipped_VSA_assembly_holds_only_the_VSA_kernel_and_the_JS_commands() {
         var files = Engine.Tests.PdbSources.Sources([VsaBundle]).Values.Select(source => source.File)
             .Where(file => !file.StartsWith("/_/packages/Umpire/build/Polyfills~/", StringComparison.Ordinal)).ToList();
 
-        Assert.That(files, Is.Not.Empty.And.All.StartsWith("/_/packs/Vsa/Kernel/"));
+        Assert.That(files, Is.Not.Empty.And.All.StartsWith("/_/packs/Vsa/Kernel/")
+            .Or.StartsWith("/_/packs/Vsa/Plugins/JsInterop/Contracts/"));
         Assert.That(files, Has.None.StartsWith("/_/packs/Vsa/Kernel/Views/"));
     }
 

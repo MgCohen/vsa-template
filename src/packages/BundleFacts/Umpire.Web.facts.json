@@ -181,6 +181,74 @@
       ]
     },
     {
+      "name":"Umpire.Kernels.Module",
+      "assembly":"Umpire",
+      "relations":[
+        {"type":"base","target":10}
+      ]
+    },
+    {
+      "name":"Umpire.Messages.Contracts.IHandler",
+      "assembly":"Umpire"
+    },
+    {
+      "name":"Umpire.Messages.Contracts.IHandler`1",
+      "assembly":"Umpire"
+    },
+    {
+      "name":"Umpire.Vsa.Composition.Plugin",
+      "assembly":"Umpire.Vsa",
+      "relations":[
+        {"type":"base","target":19}
+      ]
+    },
+    {
+      "name":"Umpire.Vsa.Handlers.Commands.CommandHandler`2",
+      "assembly":"Umpire.Vsa",
+      "relations":[
+        {"type":"base","target":10}
+      ]
+    },
+    {
+      "name":"Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1",
+      "assembly":"Umpire.Vsa"
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Plugins.JsInterop.Handlers.Commands.JsCommandHandler`1",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/packs/Vsa/Plugins/JsInterop/Handlers/Commands/JsCommandHandler.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed"
+      ],
+      "relations":[
+        {"type":"base","target":23,"args":[24]},
+        {"type":"implements","target":20},
+        {"type":"implements","target":21,"args":[24]},
+        {"type":"use","target":24}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Plugins.JsInterop.JsInteropPlugin",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/packs/Vsa/Plugins/JsInterop/JsInteropPlugin.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed"
+      ],
+      "relations":[
+        {"type":"base","target":22}
+      ]
+    },
+    {
       "local":true,
       "name":"Umpire.Vsa.Views.PresenterComponent`1",
       "assembly":"Umpire.Web",
@@ -193,7 +261,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":20},
+        {"type":"base","target":28},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
         {"type":"implements","target":4},
