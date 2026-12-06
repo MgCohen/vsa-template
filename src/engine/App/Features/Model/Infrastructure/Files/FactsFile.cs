@@ -15,7 +15,7 @@ public static class FactsFile {
     public static FactsDocument Document(string file) => FactsText.Document(TextOf(file));
 
     public static JsonFileRepository<FactsDocument, FactsId> In(string folder) =>
-        JsonFiles.Default.In<FactsDocument, FactsId>(folder, StatePaths.Value + StateLayout.FactsExtension, id => id.Name);
+        JsonFiles.Default.In<FactsDocument, FactsId>(folder, StateLayout.FactsExtension, id => id.Name);
 
     public static ProjectFacts RelativeTo(ProjectFacts facts, string root) {
         var from = facts.Root is { Length: > 0 } given ? given : root;

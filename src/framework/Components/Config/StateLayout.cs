@@ -18,11 +18,14 @@ public sealed class StateLayout {
 
     public StatePaths Paths { get; }
 
-    public string Definitions => Path.Combine(Folder, StatePaths.FolderOf(Paths.Definitions));
+    public string Definitions => Path.GetFullPath(Path.Combine(Folder, Paths.Definitions));
 
-    public string Facts => Path.Combine(Folder, StatePaths.FolderOf(Paths.Facts));
+    public string Facts => Path.GetFullPath(Path.Combine(Folder, Paths.Facts));
 
-    public string Stamps => Path.Combine(Folder, StatePaths.FolderOf(Paths.Stamps));
+    public string Stamps => Path.GetFullPath(Path.Combine(Folder, Paths.Stamps));
+
+    public static StateLayout For(string folder, string? root = null) =>
+        new(folder, (RootConfig.OwnerOf(folder) ?? (root is null ? null : RootConfig.Find(root)))?.Paths);
 
     public static string DefinitionFileName(string fullTypeName) => fullTypeName + DefinitionExtension;
 

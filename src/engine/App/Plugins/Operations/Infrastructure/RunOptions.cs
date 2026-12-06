@@ -38,5 +38,5 @@ public sealed class RunOptions {
     // A used block shares the State/ folder of the job.
     public string StateOf(string block) => State ?? RootConfig.StateFolderOf(block, null) ?? "";
 
-    public string? Stamps => State is null ? null : new StateLayout(State).Stamps;
+    public string? Stamps => State is null ? null : StateLayout.For(State).Stamps;
 }

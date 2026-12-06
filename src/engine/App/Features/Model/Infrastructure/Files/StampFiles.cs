@@ -27,7 +27,7 @@ public static class StampFiles {
         : Dotted(path) + HashSeparator + ShortHash(path);
 
     public static JsonFileRepository<StampRecord, string> In(JsonFiles files, string folder) =>
-        files.In<StampRecord, string>(folder, StatePaths.Value + Extension, NameOf);
+        files.In<StampRecord, string>(folder, Extension, NameOf);
 
     public static StampRecord? Read(JsonFileRepository<StampRecord, string> stamps, string path) {
         try {

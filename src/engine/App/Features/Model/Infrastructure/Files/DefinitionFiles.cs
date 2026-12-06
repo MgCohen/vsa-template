@@ -8,7 +8,7 @@ public static class DefinitionFiles {
     const string DataKey = "data";
 
     public static JsonFileRepository<DefinitionEntry, string> In(JsonFiles files, StateLayout layout) =>
-        files.In<DefinitionEntry, string>(layout.Definitions, layout.Paths.Definitions, name => name);
+        files.In<DefinitionEntry, string>(layout.Definitions, StateLayout.DefinitionExtension, name => name);
 
     public static DefinitionEntry Read(JsonFiles files, string text) => Read(files, JsonFiles.Parse(text));
 

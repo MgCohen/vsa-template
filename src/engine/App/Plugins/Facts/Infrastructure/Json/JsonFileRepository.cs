@@ -1,14 +1,14 @@
 namespace Facts.Infrastructure.Json;
 
 using System.Text.Json;
-using Umpire.Config;
 using Umpire.Vsa.Domain;
 using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFileRepository<T, TId>(
-    string folder, string pattern, Func<TId, string> valueOf, JsonFiles files) : IRepository<T, TId>
+    string folder, string extension, Func<TId, string> nameOf, JsonFiles files) : IRepository<T, TId>
     where T : Entity<TId>
     where TId : notnull {
+    const string Any = "*";
     const string LockExtension = ".lock";
     const string TemporaryExtension = ".tmp";
     const int Tries = 100;
@@ -24,7 +24,7 @@ public sealed class JsonFileRepository<T, TId>(
 
     public Task<List<T>> ListAsync(Func<T, bool> where, CancellationToken ct) =>
         Task.FromResult<List<T>>(Directory.Exists(Folder)
-            ? [.. Directory.GetFiles(Folder, StatePaths.SearchOf(pattern)).Select(Read).OfType<T>().Where(where)]
+            ? [.. Directory.GetFiles(Folder, Any + extension).Select(Read).OfType<T>().Where(where)]
             : []);
 
     public void Add(T entity) => changes[entity.Id] = entity;
@@ -43,7 +43,7 @@ public sealed class JsonFileRepository<T, TId>(
         return Task.CompletedTask;
     }
 
-    public string FileOf(TId id) => Path.Combine(Folder, StatePaths.FileOf(pattern, valueOf(id)));
+    public string FileOf(TId id) => Path.Combine(Folder, nameOf(id) + extension);
 
     public string? TextOf(string file) => Text(file);
 

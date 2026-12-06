@@ -14,7 +14,7 @@ public sealed class StateFiles {
     readonly List<FactsProblem> problems = [];
 
     StateFiles(string folder, string root, IConceptChains? bridge) {
-        Layout = new StateLayout(folder);
+        Layout = StateLayout.For(folder, root);
         Root = BlockPath.Full(root);
         Bridge = bridge;
         facts = new(() => ReadFacts());
@@ -45,11 +45,8 @@ public sealed class StateFiles {
     public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
         var root = RootConfig.Find(block);
         var folder = given is { Length: > 0 } ? Path.GetFullPath(given) : root?.StateFolder;
-        return folder is null ? null : new StateFiles(folder, RootOf(OwnerOf(folder) ?? root, folder), chains);
+        return folder is null ? null : new StateFiles(folder, RootOf(RootConfig.OwnerOf(folder) ?? root, folder), chains);
     }
-
-    static RootConfig? OwnerOf(string folder) =>
-        Path.GetDirectoryName(folder) is { } parent && RootConfig.Find(parent) is { } owner && IsSame(owner.StateFolder, folder) ? owner : null;
 
     public static StateFiles At(string folder, string root, IConceptChains? chains = null) => new(folder, root, chains);
 

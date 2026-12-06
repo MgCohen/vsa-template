@@ -54,9 +54,9 @@ public sealed class JsonFiles {
     public static int VersionOf(JsonNode? node) =>
         (node as JsonObject)?[VersionKey] is JsonValue value && value.TryGetValue<int>(out var version) ? version : 0;
 
-    public JsonFileRepository<T, TId> In<T, TId>(string folder, string pattern, Func<TId, string> valueOf)
+    public JsonFileRepository<T, TId> In<T, TId>(string folder, string extension, Func<TId, string> nameOf)
         where T : Entity<TId>
-        where TId : notnull => new(folder, pattern, valueOf, this);
+        where TId : notnull => new(folder, extension, nameOf, this);
 
     public string Write<T>(T value) =>
         JsonSerializer.Serialize(value, options).Replace(CarriageReturn, LineFeed) + LineFeed;

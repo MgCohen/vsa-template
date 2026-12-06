@@ -37,6 +37,14 @@ public sealed class RootConfig {
         return topmost is null ? null : new RootConfig(topmost);
     }
 
+    public static RootConfig? OwnerOf(string stateFolder) {
+        var full = Trimmed(Path.GetFullPath(stateFolder));
+        return Path.GetDirectoryName(full) is { } parent && Find(parent) is { } owner
+            && string.Equals(Trimmed(owner.StateFolder), full, StringComparison.OrdinalIgnoreCase)
+            ? owner
+            : null;
+    }
+
     public static string? StateFolderOf(string folder, string? given) =>
         given is { Length: > 0 } ? Path.GetFullPath(given) : Find(folder)?.StateFolder;
 
@@ -71,6 +79,8 @@ public sealed class RootConfig {
     public static string ReadText(string file) => File.ReadAllText(file);
     public static string? DefinitionNameOf(UmpireConfig config) =>
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;
+
+    static string Trimmed(string folder) => folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 
     static bool IsSameOrUnder(string folder, string path) =>
         string.Equals(folder, path, StringComparison.OrdinalIgnoreCase)

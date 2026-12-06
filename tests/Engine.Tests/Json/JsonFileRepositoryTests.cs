@@ -6,7 +6,7 @@ using Umpire.CheckModel;
 using Umpire.Config;
 
 public sealed class JsonFileRepositoryTests {
-    const string Pattern = StatePaths.Value + StateLayout.StampExtension;
+    const string Pattern = StateLayout.StampExtension;
 
     [Test]
     public async Task A_saved_entity_reads_back_with_its_id_and_value() {

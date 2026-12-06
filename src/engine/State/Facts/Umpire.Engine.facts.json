@@ -13596,6 +13596,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "Any"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "Delete(System.String)"
         },
         {
@@ -13787,11 +13794,6 @@
         {
           "kind": "Use",
           "target": "System.UnauthorizedAccessException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.StatePaths, Umpire.Config",
           "args": []
         },
         {
@@ -34314,11 +34316,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StatePaths, Umpire.Config",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
           "args": []
         }
@@ -35383,11 +35380,6 @@
         {
           "kind": "Use",
           "target": "Facts.Infrastructure.Json.JsonFiles, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, netstandard",
           "args": []
         },
         {
@@ -36885,11 +36877,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Config.StateLayout, Umpire.Config",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.StatePaths, Umpire.Config",
           "args": []
         },
         {
@@ -49619,11 +49606,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StatePaths, Umpire.Config",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine",
           "args": []
         },
@@ -50610,13 +50592,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "OwnerOf(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "RootOf(Umpire.Config.RootConfig,System.String)"
         },
         {
@@ -50870,13 +50845,6 @@
           "args": [],
           "access": "Public",
           "member": "Of(System.String,System.String,Umpire.CheckModel.IConceptChains)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "OwnerOf(System.String)"
         },
         {
           "kind": "Expose",
@@ -54680,13 +54648,6 @@
     },
     {
       "ref": "Umpire.Config.StateLayout, Umpire.Config",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Config.StatePaths, Umpire.Config",
       "local": false,
       "paths": [],
       "tags": [],
