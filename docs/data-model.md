@@ -50,66 +50,71 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 ```json
 {
-  "version": 4,
-  "name": 4,
-  "modifiers": [
-    "allow"
-  ],
-  "types": [
-    {
-      "name": "System.Object",
-      "assembly": "System.Private.CoreLib"
-    },
-    {
-      "name": "Umpire.Architecture.Blocks.App",
-      "assembly": "Umpire.Architecture"
-    },
-    {
-      "name": "Umpire.Architecture.Blocks.Component",
-      "assembly": "Umpire.Architecture"
-    },
-    {
-      "name": "Umpire.Architecture.Blocks.Definition",
-      "assembly": "Umpire.Architecture"
-    },
-    {
-      "name": "Umpire.Kernels.ComponentDefinition",
-      "assembly": "Umpire.Kernels.Definition"
-    }
-  ],
-  "parts": [
-    {
-      "concept": 1,
-      "id": "App",
-      "tags": [
-        "block"
-      ]
-    },
-    {
-      "concept": 2,
-      "id": "App:Component",
-      "tags": [
-        "block"
-      ],
-      "types": [
-        0
-      ]
-    },
-    {
-      "concept": 3,
-      "id": "Definition",
-      "tags": [
-        "block"
-      ],
-      "folder": "Definition"
-    }
-  ]
+  "data": {
+    "version": 5,
+    "name": 4,
+    "modifiers": [
+      "allow"
+    ],
+    "types": [
+      {
+        "name": "System.Object",
+        "assembly": "System.Private.CoreLib"
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.App",
+        "assembly": "Umpire.Architecture"
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Component",
+        "assembly": "Umpire.Architecture"
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Definition",
+        "assembly": "Umpire.Architecture"
+      },
+      {
+        "name": "Umpire.Kernels.ComponentDefinition",
+        "assembly": "Umpire.Kernels.Definition"
+      }
+    ],
+    "parts": [
+      {
+        "concept": 1,
+        "id": "App",
+        "tags": [
+          "block"
+        ]
+      },
+      {
+        "concept": 2,
+        "id": "App:Component",
+        "tags": [
+          "block"
+        ],
+        "types": [
+          0
+        ]
+      },
+      {
+        "concept": 3,
+        "id": "Definition",
+        "tags": [
+          "block"
+        ],
+        "folder": "Definition"
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.ComponentDefinition"
 }
 ```
 
 | Field | Contains |
 |---|---|
-| `version` | 4 |
+| `id` | The full type name of the definition. The file name is `<id>.definition.json` |
+| `data` | The definition data: the fields below |
+| `version` | 5 |
 | `name` | Index of the definition type |
 | `kernel` | Index of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
 | `modifiers` | The options of the definition |
@@ -279,18 +284,20 @@ The clean step of the check deletes a facts file whose project file does not exi
 | `kind` | `Base`, `Implements`, `Expose`, `Attribute`, `MemberAttribute`, `Use` (`RelationKind`, in this order) |
 | `target`, `args` | Type name texts, as `ref` |
 | `access` | `Public` or `Internal`, only on `Expose` |
-| `member` | The member name, only on `expose` and `member-attribute`. A method has its parameter types, for example `Replay(App.Created)` |
+| `member` | The member name, only on `Expose` and `MemberAttribute`. A method has its parameter types, for example `Replay(App.Created)` |
 
 ### Stamp
 
-`StampRecord` holds the folder path and one SHA-256 value of all inputs of the check. Example: `State/Stamps/...framework.Kernel-505af7a5.stamp`.
+`StampRecord` holds one SHA-256 value of all inputs of the check and its id: the folder path relative to the job root. Example: `State/Stamps/...framework.Kernel-505af7a5.stamp`.
 
 ```json
 {
-  "path": "../framework/Kernel",
-  "value": "DCEC9B734DDC1C880F6786040776F9327A56B6F2F53DB142F72EF9FCFC594017"
+  "value": "DCEC9B734DDC1C880F6786040776F9327A56B6F2F53DB142F72EF9FCFC594017",
+  "id": "../framework/Kernel"
 }
 ```
+
+The clean step (`StampFiles.Clean`) deletes each stamp whose folder does not exist, and each stamp file that is not a `StampRecord` (an old stamp with no `id`, or bad JSON). It keeps a stamp that it cannot read or delete.
 
 | Input line | Source |
 |---|---|
@@ -349,17 +356,18 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 | A structured value | A record field | `namePattern`, `paths` |
 
 - Give each tag the base `ITag` and one role interface. The role sets where the tag can be.
-- One converter (`TagJson`) reads each tag: a word, or an object with `type`. Add the record and its `Words` to `TagJson.Forms`.
+- The definition data reads each tag with `RecordTagConverter`: a word, or an object with `type`. Give the record a static `Words` field.
+- A facts file writes each tag of the `TypeTag` family as one string with `TagConverter` and `TagSetConverter`, for example `kind:class`. `TagTypes.Scan` finds the tag records.
 - A tag with no data is a word. A tag with data is an object.
 
 ## Versions and stable write
 
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
-| Definition data | `version` | 4 (`DefinitionData.CurrentVersion`) | Refuses the file. The next build writes it again |
+| Definition data | `data.version` | 5 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
 | Facts file | `version` | 8 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
 | Library facts | `version` | 8 | Refuses the file |
-| Stamp | None | `StampRecord` (`path`, `value`) | Ignores the stamp. The check runs on the block again |
+| Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.
 

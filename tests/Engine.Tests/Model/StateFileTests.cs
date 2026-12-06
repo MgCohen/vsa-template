@@ -119,6 +119,28 @@ public sealed class StateFileTests {
         Assert.That(FactsText.Read(File.ReadAllText(file)).Files, Has.Count.EqualTo(1));
     }
 
+    [Test]
+    public void A_definition_file_with_the_name_of_another_id_fails() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers);
+        var file = temp.State.Layout.DefinitionFile(TempState.Definition);
+        File.Move(file, Path.Combine(Path.GetDirectoryName(file)!, "Other" + Umpire.Config.StateLayout.DefinitionExtension));
+
+        Assert.That(() => temp.State.Files.Definitions, Throws.TypeOf<FormatException>().With.Message.Contains("file name"));
+    }
+
+    [Test]
+    public void A_library_facts_file_can_have_any_name() {
+        using var temp = new TempState();
+        var file = Path.Combine(temp.Block, "Library.json");
+
+        Assert.Multiple(() => {
+            Assert.That(FactsFile.SaveLibrary(file, ProjectFacts.Of("Sample", [])), Is.True);
+            Assert.That(FactsFile.SaveLibrary(file, ProjectFacts.Of("Sample", [])), Is.False);
+            Assert.That(FactsFile.Read(file).Project, Is.EqualTo("Sample"));
+        });
+    }
+
     [TestCase("definition")]
     [TestCase("facts")]
     public void A_reader_waits_for_a_writer(string name) {

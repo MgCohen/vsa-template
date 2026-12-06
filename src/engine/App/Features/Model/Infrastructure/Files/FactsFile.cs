@@ -5,10 +5,17 @@ using Umpire.Config;
 using Umpire.Utility;
 
 public static class FactsFile {
-    public static bool Save(string file, FactsId id, ProjectFacts facts) => Write(file, id, facts, keepsTime: false);
+    public static bool Save(string file, FactsId id, ProjectFacts facts) {
+        var files = In(FolderOf(file));
+        if (!string.Equals(files.FileOf(id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
+            throw new ArgumentException(
+                $"The facts file {file} does not have the name of its id {id.Name}.", nameof(file));
+        }
+        return SafeFile.Write(file, FactsText.Write(FactsWriter.Document(facts, id)), touches: true);
+    }
 
     public static bool SaveLibrary(string file, ProjectFacts facts) =>
-        Write(file, new FactsId(facts.Project), facts, keepsTime: true);
+        SafeFile.Write(file, FactsText.Write(FactsWriter.Document(facts, new FactsId(facts.Project))), touches: false);
 
     public static ProjectFacts Read(string file) => FactsText.Read(TextOf(file));
 
@@ -26,23 +33,10 @@ public static class FactsFile {
         };
     }
 
-    static string TextOf(string file) => In(FolderOf(file)).TextOf(file)
+    static string TextOf(string file) => SafeFile.Read(file)
         ?? throw new FileNotFoundException($"The facts file {file} does not exist.", file);
 
     static string FolderOf(string file) => Path.GetDirectoryName(Path.GetFullPath(file))!;
-
-    static bool Write(string file, FactsId id, ProjectFacts facts, bool keepsTime) {
-        var files = In(FolderOf(file));
-        if (!string.Equals(files.FileOf(id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
-            throw new ArgumentException($"The facts file {file} does not have the name of its id {id.Name}.", nameof(file));
-        }
-        var document = FactsWriter.Document(facts, id);
-        var before = files.TextOf(file);
-        files.KeepsTime = keepsTime;
-        files.Add(document);
-        files.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();
-        return before != FactsText.Write(document);
-    }
 
     static string PathOf(string from, string root, string path) =>
         RelativePath.Of(root, BlockPath.In(from, path)).Replace(Path.DirectorySeparatorChar, '/');

@@ -1,7 +1,5 @@
 namespace Umpire.CheckModel.Export;
 
-using Umpire.Config;
-
 public static class BundleFactsFiles {
     const char Separator = '|';
 
@@ -22,7 +20,6 @@ public static class BundleFactsFiles {
                 .Select(parts => FactsFile.Document(parts[1]))]))
             .ToList();
         var files = FactsFile.In(output);
-        files.KeepsTime = true;
         var written = new List<string>();
         foreach (var bundle in FactsBundle.Of(bundles)) {
             files.Add(bundle.Document);

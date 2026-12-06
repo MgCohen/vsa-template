@@ -158,7 +158,7 @@ public sealed class StateFiles {
         var definitions = DefinitionFiles.In(JsonFiles.Default, Layout);
         foreach (var file in Files(Layout.Definitions, StateLayout.DefinitionExtension)) {
             try {
-                if (definitions.TextOf(file) is not { } text) {
+                if (SafeFile.Read(file) is not { } text) {
                     continue;
                 }
                 var node = JsonFiles.Parse(text);
@@ -166,6 +166,10 @@ public sealed class StateFiles {
                     continue;
                 }
                 var entry = DefinitionFiles.Read(JsonFiles.Default, node);
+                if (!string.Equals(definitions.FileOf(entry.Id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
+                    throw new FormatException(
+                        $"The id {entry.Id} needs the file name {Path.GetFileName(definitions.FileOf(entry.Id))}.");
+                }
                 found.Add(new SavedDefinition(entry.Id, file, entry.Data));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;

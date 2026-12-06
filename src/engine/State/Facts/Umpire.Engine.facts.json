@@ -13480,7 +13480,7 @@
         "kind:class",
         "visibility:public",
         "sealed",
-        "mutable:members:'KeepsTime'"
+        "mutable:members:'Touches'"
       ],
       "relations": [
         {
@@ -13504,43 +13504,8 @@
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "CanPass(System.Exception)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Delete(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Move(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Save(System.String,System.String,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Touch(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
           "access": "Public",
-          "member": "KeepsTime"
+          "member": "Touches"
         },
         {
           "kind": "Expose",
@@ -13551,17 +13516,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Exception, netstandard",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "CanPass(System.Exception)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Retry(System.Func`1<TResult>)"
+          "access": "Public",
+          "member": "Files"
         },
         {
           "kind": "Expose",
@@ -13572,94 +13530,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.IO.FileStream, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Lock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Tries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "WaitMilliseconds"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
           "member": "Any"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Delete(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Lock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "LockExtension"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Move(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Read(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Save(System.String,System.String,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "TemporaryExtension"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Text(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Touch(System.String)"
         },
         {
           "kind": "Expose",
@@ -13680,6 +13554,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Files"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Folder"
         },
         {
@@ -13687,14 +13568,12 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "TextOf(System.String)"
+          "member": "Read(System.String)"
         },
         {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Save(System.String,System.String,System.Boolean)"
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.SafeFile, Umpire.Engine",
+          "args": []
         },
         {
           "kind": "Use",
@@ -13708,57 +13587,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.DateTime, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Guid, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.Directory, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.DirectoryNotFoundException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileAccess, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileMode, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileNotFoundException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileOptions, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileShare, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.IOException, netstandard",
           "args": []
         },
         {
@@ -13769,6 +13598,11 @@
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonException, System.Text.Json",
           "args": []
         },
         {
@@ -13784,16 +13618,6 @@
         {
           "kind": "Use",
           "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Thread, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.UnauthorizedAccessException, netstandard",
           "args": []
         },
         {
@@ -14701,6 +14525,235 @@
         {
           "kind": "Use",
           "target": "Facts.Infrastructure.Json.RecordTagConverter+TagForm, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Facts.Infrastructure.Json.SafeFile, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Infrastructure/Json/SafeFile.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CanPass(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Move(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Remove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Touch(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CanPass(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Func`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Retry(System.Func`1<TResult>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IO.FileStream, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Lock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Tries"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WaitMilliseconds"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Lock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "LockExtension"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Move(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Remove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "TemporaryExtension"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Touch(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Delete(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Delete(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.DateTime, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Guid, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.DirectoryNotFoundException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileAccess, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileMode, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileNotFoundException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileOptions, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileShare, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.IOException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Thread, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.UnauthorizedAccessException, netstandard",
           "args": []
         }
       ]
@@ -36642,13 +36695,6 @@
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "Write(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
           "access": "Public",
           "member": "Save(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts)"
         },
@@ -36679,13 +36725,6 @@
           "args": [],
           "access": "Internal",
           "member": "TextOf(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Write(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts,System.Boolean)"
         },
         {
           "kind": "Expose",
@@ -36747,13 +36786,6 @@
           "kind": "Expose",
           "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
           "args": [],
-          "access": "Internal",
-          "member": "Write(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
-          "args": [],
           "access": "Public",
           "member": "In(System.String)"
         },
@@ -36763,13 +36795,6 @@
           "args": [],
           "access": "Public",
           "member": "Save(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Write(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts,System.Boolean)"
         },
         {
           "kind": "Expose",
@@ -36806,6 +36831,11 @@
         },
         {
           "kind": "Use",
+          "target": "Facts.Infrastructure.Json.SafeFile, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.ArgumentException, netstandard",
           "args": []
         },
@@ -36831,27 +36861,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Runtime.CompilerServices.TaskAwaiter, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.StringComparer, netstandard",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.CancellationToken, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, netstandard",
           "args": []
         },
         {
@@ -49309,6 +49324,13 @@
           "kind": "Expose",
           "target": "Facts.Infrastructure.Json.JsonFileRepository`2, Umpire.Engine",
           "args": [],
+          "access": "Internal",
+          "member": "IsGone(Facts.Infrastructure.Json.JsonFileRepository`2<Umpire.CheckModel.StampRecord,System.String>,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Infrastructure.Json.JsonFileRepository`2, Umpire.Engine",
+          "args": [],
           "access": "Public",
           "member": "Clean(Facts.Infrastructure.Json.JsonFileRepository`2<Umpire.CheckModel.StampRecord,System.String>,System.String)"
         },
@@ -49339,6 +49361,20 @@
           "args": [],
           "access": "Public",
           "member": "In(Facts.Infrastructure.Json.JsonFiles,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Deleted(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsGone(Facts.Infrastructure.Json.JsonFileRepository`2<Umpire.CheckModel.StampRecord,System.String>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -49401,6 +49437,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "Deleted(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "Dotted(System.String)"
         },
         {
@@ -49409,6 +49452,13 @@
           "args": [],
           "access": "Internal",
           "member": "HashSeparator"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsGone(Facts.Infrastructure.Json.JsonFileRepository`2<Umpire.CheckModel.StampRecord,System.String>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -49505,6 +49555,13 @@
           "kind": "Expose",
           "target": "Umpire.CheckModel.StampRecord, Umpire.Engine",
           "args": [],
+          "access": "Internal",
+          "member": "IsGone(Facts.Infrastructure.Json.JsonFileRepository`2<Umpire.CheckModel.StampRecord,System.String>,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.StampRecord, Umpire.Engine",
+          "args": [],
           "access": "Public",
           "member": "Clean(Facts.Infrastructure.Json.JsonFileRepository`2<Umpire.CheckModel.StampRecord,System.String>,System.String)"
         },
@@ -49531,7 +49588,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.List`1, netstandard",
+          "target": "Facts.Infrastructure.Json.SafeFile, Umpire.Engine",
           "args": []
         },
         {
@@ -49981,6 +50038,11 @@
         },
         {
           "kind": "Use",
+          "target": "Facts.Infrastructure.Json.SafeFile, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Exception, netstandard",
           "args": []
         },
@@ -49997,11 +50059,6 @@
         {
           "kind": "Use",
           "target": "System.IO.Directory, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, netstandard",
           "args": []
         },
         {
@@ -50868,6 +50925,11 @@
         {
           "kind": "Use",
           "target": "Facts.Infrastructure.Json.JsonFiles, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.SafeFile, Umpire.Engine",
           "args": []
         },
         {

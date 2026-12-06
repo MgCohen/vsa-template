@@ -31,7 +31,7 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
 
     static string Text(string file) {
         try {
-            return System.IO.File.Exists(file) ? System.IO.File.ReadAllText(file) : "";
+            return SafeFile.Read(file) ?? "";
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return Guid.NewGuid().ToString();
         }

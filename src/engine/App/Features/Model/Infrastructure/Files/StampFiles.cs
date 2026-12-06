@@ -44,22 +44,30 @@ public static class StampFiles {
     }
 
     public static IReadOnlyList<string> Clean(JsonFileRepository<StampRecord, string> stamps, string root) {
-        List<StampRecord> gone;
+        IReadOnlyList<string> files;
         try {
-            gone = stamps.ListAsync(stamp => !Directory.Exists(BlockPath.In(root, stamp.Id)), CancellationToken.None)
-                .GetAwaiter().GetResult();
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException) {
-            return [];
-        }
-        foreach (var stamp in gone) {
-            stamps.Remove(stamp);
-        }
-        try {
-            stamps.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();
+            files = stamps.Files;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return [];
         }
-        return [.. gone.Select(stamp => stamps.FileOf(stamp.Id))];
+        return [.. files.Where(file => IsGone(stamps, file, root) && Deleted(file))];
+    }
+
+    static bool IsGone(JsonFileRepository<StampRecord, string> stamps, string file, string root) {
+        try {
+            return stamps.Read(file) is not { } stamp || !Directory.Exists(BlockPath.In(root, stamp.Id));
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+            return false;
+        }
+    }
+
+    static bool Deleted(string file) {
+        try {
+            SafeFile.Delete(file);
+            return true;
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+            return false;
+        }
     }
 
     static bool IsPlain(string path) =>

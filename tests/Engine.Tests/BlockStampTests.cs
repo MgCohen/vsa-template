@@ -88,6 +88,30 @@ public sealed class BlockStampTests {
     }
 
     [Test]
+    public void The_clean_step_deletes_an_old_stamp_and_a_bad_stamp_and_keeps_a_locked_stamp() {
+        var root = TempFolder.Create();
+        try {
+            var scope = Scope(root, root);
+            var locked = Scope(root, Directory.CreateDirectory(Path.Combine(root, "Locked")).FullName);
+            StampFiles.Write(In(scope), new StampRecord(scope.Path, "value"));
+            var old = Path.Combine(scope.Folder, "old.stamp");
+            var bad = Path.Combine(scope.Folder, "bad.stamp");
+            File.WriteAllText(old, "{\"path\":\"old\",\"value\":\"one\"}");
+            File.WriteAllText(bad, "{");
+            var file = StampFiles.Write(In(locked), new StampRecord(locked.Path, "value"));
+            Directory.Delete(Path.Combine(root, "Locked"));
+            using var open = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.Read);
+
+            var removed = StampFiles.Clean(In(scope), root);
+
+            Assert.That(removed.Select(Path.GetFileName).Order(), Is.EqualTo(new[] { "bad.stamp", "old.stamp" }));
+            Assert.That(File.Exists(scope.File) && File.Exists(file), Is.True);
+        } finally {
+            TempFolder.Delete(root);
+        }
+    }
+
+    [Test]
     public void A_stamp_that_cannot_be_read_is_no_stamp() {
         var root = TempFolder.Create();
         try {
