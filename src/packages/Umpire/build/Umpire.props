@@ -10,9 +10,10 @@
 
   <!-- No commit SHA in a DLL of a Debug build. A State/ stamp hashes the app DLLs. With the SHA, each commit changes
        each DLL and each stamp, so the State/ files committed from a build are stale after their own commit (#530). The SHA
-       comes from two places: the informational version, and the SourceLink data of the PDB, whose ID is in the DLL. A
-       Release build keeps SourceLink. The SDK sets the default Debug only after this file, so the condition is != Release.
-       A project that sets a property itself keeps its value. -->
+       comes from two places: the informational version (in each configuration), and the SourceLink data of the PDB, whose
+       ID is in the DLL. A Release build keeps SourceLink. The SDK sets the default Debug only after this file, so the
+       condition is != Release. A value that the app sets in its Directory.Build.props wins. An explicit reference to a
+       SourceLink package can set EnableSourceControlManagerQueries before this file, and then its value wins. -->
   <PropertyGroup>
     <IncludeSourceRevisionInInformationalVersion Condition="'$(IncludeSourceRevisionInInformationalVersion)' == ''">false</IncludeSourceRevisionInInformationalVersion>
     <EnableSourceControlManagerQueries Condition="'$(EnableSourceControlManagerQueries)' == '' and '$(Configuration)' != 'Release'">false</EnableSourceControlManagerQueries>
