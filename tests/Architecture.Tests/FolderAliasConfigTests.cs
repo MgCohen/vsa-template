@@ -2,6 +2,7 @@ namespace EngineCore.Tests;
 
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
+using Model.Slices.ExportModel;
 using Operations.Domain.Shared;
 using Umpire.Architecture;
 using Umpire.Vsa.Definition;
@@ -102,6 +103,7 @@ public sealed class FolderAliasConfigTests {
 
         Assert.That(warning.Severity, Is.EqualTo(FindingSeverity.Warning));
         Assert.That(warning.Message, Does.StartWith("The folder alias Assets/Game in umpire.check.folder_aliases is not a list"));
+        Assert.That(warning.Data, Is.EqualTo(new Dictionary<string, string> { [ExportModelHandler.KeyKey] = "Assets/Game" }));
     }
 
     [TestCase(@".\Assets\Game\", "Assets/Game")]

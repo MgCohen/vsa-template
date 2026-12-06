@@ -22,6 +22,6 @@ sealed class WriteBlockStampHandler(IBus bus) : CommandHandler<WriteBlockStampCo
         if (!file.IsSuccess) {
             return file.Error!;
         }
-        return new StampResult(file.Value);
+        return new StampResult(file.Value, value);
     }
 }

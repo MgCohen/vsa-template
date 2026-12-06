@@ -1,6 +1,5 @@
 namespace Model.Slices.CheckBlock;
 
-using Model.Infrastructure;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.CheckModel;
@@ -43,11 +42,14 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
             report.Fail($"{e.GetType().Name}: {e.Message}");
         }
         var effective = given ?? ConfiguredMode(block);
-        var findings = report.Findings.Select(ModelFindings.Converted).ToList();
+        var findings = report.Findings.Select(f => f with { Block = block }).ToList();
         if (report.Reason is { } reason) {
-            findings.Add(new Operations.Domain.Shared.Finding(DataCodes.NoModel,
+            findings.Add(new Finding(DataCodes.NoModel,
                 effective == CheckMode.Warn ? FindingSeverity.Warning : FindingSeverity.Error,
-                $"The check did not run to its end: {reason}"));
+                $"The check did not run to its end: {reason}") {
+                Kind = FindingKind.Data,
+                Block = block,
+            });
         }
         return new CheckBlockResult(findings, effective == CheckMode.Error ? ReportMode.Error : ReportMode.Warn);
     }

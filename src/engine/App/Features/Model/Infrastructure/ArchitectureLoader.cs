@@ -2,6 +2,7 @@ namespace Model.Infrastructure;
 
 using Facts.Domain.Shared.Compile;
 using Facts.Infrastructure;
+using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
 
@@ -17,7 +18,9 @@ public static class ArchitectureLoader {
             return new CompileLoad(project, target, notices, CanSave: true, loaded);
         } catch (Exception e) when (IsLoadError(e)) {
             return new CompileLoad(project, null,
-                [new Finding(DataCodes.NoModel, Severity.Warning, $"The check model cannot load: {e.Message}")]);
+                [new Finding(DataCodes.NoModel, FindingSeverity.Warning, $"The check model cannot load: {e.Message}") {
+                    Kind = FindingKind.Data,
+                }]);
         }
     }
 
@@ -48,7 +51,9 @@ public static class ArchitectureLoader {
         && project.ConfigPath is { Length: > 0 } config
         && Path.GetDirectoryName(Path.GetFullPath(config)) is { } folder
         && FactsScope.SkipReason(project, folder) is { } reason
-            ? new Finding(DataCodes.NotInScope, Severity.Info, $"No facts of {project.Name} are saved: {reason}.")
+            ? new Finding(DataCodes.NotInScope, FindingSeverity.Info, $"No facts of {project.Name} are saved: {reason}.") {
+                Kind = FindingKind.Data,
+            }
             : null;
 
     static string? DefinitionNameOf(FactsTarget place, IModelFacts facts) {
@@ -88,10 +93,12 @@ public static class ArchitectureLoader {
             Libraries = ReferenceFacts(project, block),
         });
         if (app.Trust.NoFacts.Count > 0) {
-            notices.Add(new Finding(DataCodes.NotInScope, Severity.Info,
+            notices.Add(new Finding(DataCodes.NotInScope, FindingSeverity.Info,
                 $"The compile does not check the types of {project.Name}: "
                 + $"the compile has no facts of the concepts of {name} "
-                + $"({string.Join(", ", app.Trust.NoFacts.Select(t => t.FullName))}). The build job checks them."));
+                + $"({string.Join(", ", app.Trust.NoFacts.Select(t => t.FullName))}). The build job checks them.") {
+                    Kind = FindingKind.Data,
+                });
             return null;
         }
         var notCompiled = project.Model.Saves ? NotCompiled(facts, block, FactsScope.IgnoredFolders(block)) : [];

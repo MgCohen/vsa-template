@@ -119,7 +119,7 @@ public sealed class ModelJobTests {
     }
 
     // The State/ files of the block: the definition file and one facts file (block "."), as the build writes them.
-    static void Save(TempState temp, SampleDefinition definition, params FileFacts[] files) =>
+    internal static void Save(TempState temp, SampleDefinition definition, params FileFacts[] files) =>
         Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
 
     static void Save(TempState temp, SampleDefinition definition, string state, params FileFacts[] files) {

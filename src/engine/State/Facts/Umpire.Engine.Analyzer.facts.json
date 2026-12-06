@@ -1249,6 +1249,13 @@
       "relations": []
     },
     {
+      "ref": "Operations.Domain.Shared.FindingProperties, Umpire.Engine",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
       "local": false,
       "paths": [],
@@ -1362,6 +1369,13 @@
     },
     {
       "ref": "System.Collections.Immutable.ImmutableArray`1, System.Collections.Immutable",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Immutable.ImmutableDictionary, System.Collections.Immutable",
       "local": false,
       "paths": [],
       "tags": [],
@@ -4677,7 +4691,27 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingProperties, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Infrastructure.RunCodes, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Immutable.ImmutableDictionary, System.Collections.Immutable",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Immutable.ImmutableDictionary`2, System.Collections.Immutable",
           "args": []
         },
         {

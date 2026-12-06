@@ -3,7 +3,6 @@ namespace Changes.Slices.FindBlockStamp;
 using Changes.Domain.Shared;
 using Changes.Infrastructure;
 using Model.Slices.ReadStamp;
-using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
@@ -22,12 +21,6 @@ sealed class FindBlockStampHandler(IBus bus, RunOptions options) : CommandHandle
         var bin = StampBin.Of(block, command.Bin, root, options.IgnoredFolders);
         var inputs = StampInputs.Of(state.Value, EngineBuild.Id(), StampRun.Of(command.Run, root, options), block.Key, bin);
         var same = state.Value.Saved is { } saved && saved.Id == state.Value.Path && saved.Value == inputs.Value();
-        Finding[] findings = same
-            ? [new Finding(ChangesCodes.BlockSame, FindingSeverity.Info, Skipped(block.Folder))]
-            : [];
-        return new BlockStampResult(findings, same, inputs);
+        return new BlockStampResult([], same, inputs);
     }
-
-    static string Skipped(string folder) =>
-        $"The block {folder} did not change since its last clean check, so its check did not run.";
 }

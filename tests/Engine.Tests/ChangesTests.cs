@@ -1,12 +1,17 @@
 using Changes.Domain.Shared;
 using Changes.Infrastructure;
+using CheckModel.Tests.Probe;
 using Facts.Domain.Shared;
 using Facts.Infrastructure.Json;
+using Jobs.Slices.BuildJob;
+using Microsoft.Extensions.DependencyInjection;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
+using Umpire.Messages.Contracts;
+using UmpireEngine;
 
 namespace Engine.Tests;
 
@@ -37,6 +42,21 @@ public sealed class ChangesTests {
         var result = await RunEngineTests.Run(project: notes, mode: ReportMode.Warn);
 
         Assert.That(result.Lines, Has.Some.Contains("UMP030202").And.Contains(notes), string.Join("\n", result.Lines));
+    }
+
+    [Test]
+    public async Task A_block_with_a_rule_warning_skips_its_check_and_gives_the_same_lines_again() {
+        var findings = Path.Combine(Path.GetTempPath(), $"umpire-replay-{Guid.NewGuid():N}.sarif");
+        try {
+            var first = await RunWithProbe(findings);
+            var second = await RunWithProbe(findings);
+
+            Assert.That(first.Lines, Has.Some.Contains($"warning {ProbeCheck.ProbeCode}").And.None.Contains("UMP030202"));
+            Assert.That(second.Lines, Has.Some.Contains("UMP030202").And.Contains(notes), string.Join(" | ", second.Lines));
+            Assert.That(second.Lines.Where(l => !l.Contains("UMP030202", StringComparison.Ordinal)), Is.EqualTo(first.Lines));
+        } finally {
+            File.Delete(findings);
+        }
     }
 
     [Test]
@@ -184,5 +204,13 @@ public sealed class ChangesTests {
     static StampScope Scope(string block, string root, params string[] jobConfigs) {
         var state = Path.Combine(root, "State");
         return StampScope.Of(block, state, Path.Combine(state, "Stamps"), root, jobConfigs);
+    }
+
+    // A build job on Notes with the probe check, which gives a rule finding for each type.
+    static async Task<ConsoleOutput> RunWithProbe(string findings) {
+        using var host = new EngineTestApp([.. RunEngineTests.EngineModules(), new ProbeModule()]).Build();
+        await using var scope = host.Services.CreateAsyncScope();
+        var request = new BuildJobRequest(notes, AppContext.BaseDirectory, notes, ReportMode.Warn, Findings: findings);
+        return ConsoleReport.Of((await scope.ServiceProvider.GetRequiredService<IBus>().Publish(request, default)).Value);
     }
 }

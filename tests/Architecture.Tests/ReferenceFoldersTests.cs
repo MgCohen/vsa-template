@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Facts.Domain.Shared;
+using Model.Slices.ExportModel;
 using Operations.Domain.Shared;
 using Umpire.Architecture;
 using Umpire.Vsa.Definition;
@@ -82,5 +83,7 @@ public sealed class ReferenceFoldersTests {
 
         Assert.That(warning.Severity, Is.EqualTo(FindingSeverity.Warning));
         Assert.That(warning.Message, Does.StartWith($"The reference folder {Missing} does not exist"));
+        Assert.That(warning.Kind, Is.EqualTo(FindingKind.Data));
+        Assert.That(warning.Data, Is.EqualTo(new Dictionary<string, string> { [ExportModelHandler.FolderKey] = Missing }));
     }
 }

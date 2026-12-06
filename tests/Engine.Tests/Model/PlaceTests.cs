@@ -29,7 +29,7 @@ public sealed class PlaceTests {
         new Umpire.CheckModel.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Select(f => f.Code), Is.EqualTo(new[] { RuleCodes.WrongTrait }));
-        Assert.That(report.Findings.Single().Text, Does.StartWith("Screen is in Ui"));
+        Assert.That(report.Findings.Single().Message, Does.StartWith("Screen is in Ui"));
     }
 
     [Test]

@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Operations.Domain.Shared;
+
 public sealed record CheckConfig(
     CheckMode Mode,
     IReadOnlyDictionary<string, string> Severities,
@@ -9,18 +11,25 @@ public sealed record CheckConfig(
     IReadOnlyList<FileMark> Inputs) {
     public static CheckConfig Of(CheckMode mode) => new(mode, new Dictionary<string, string>(), [], [], [], []);
 
-    public Severity? SeverityOf(string code, Severity usual) {
-        var severity = Configured(code, usual);
-        return severity == Severity.Error && Mode == CheckMode.Warn ? Severity.Warning : severity;
+    public FindingSeverity? SeverityOf(string code, FindingSeverity usual) =>
+        Apply(new Finding(code, usual, ""))?.Severity;
+
+    // The finding with the severity of umpire.<code>.severity, lowered by the mode Warn. Null: the code is off.
+    public Finding? Apply(Finding finding) {
+        if (Configured(finding.Code, finding.Severity) is not { } severity) {
+            return null;
+        }
+        var set = finding with { Severity = severity };
+        return Mode == CheckMode.Warn ? set.Lower(FindingSeverity.Warning, LoweredReason.Mode) : set;
     }
 
-    Severity? Configured(string code, Severity usual) => !Severities.TryGetValue(code, out var text)
+    FindingSeverity? Configured(string code, FindingSeverity usual) => !Severities.TryGetValue(code, out var text)
         ? usual
         : text.Trim().ToLowerInvariant() switch {
             "none" or "silent" => null,
-            "error" => Severity.Error,
-            "warning" => Severity.Warning,
-            "suggestion" or "info" => Severity.Info,
+            "error" => FindingSeverity.Error,
+            "warning" => FindingSeverity.Warning,
+            "suggestion" or "info" => FindingSeverity.Info,
             _ => usual,
         };
 }

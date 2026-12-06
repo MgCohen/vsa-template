@@ -1,11 +1,16 @@
 namespace Umpire.CheckModel;
 
+using Operations.Domain.Shared;
+
 public sealed class DataCheck : ArchCheck {
     const string Fix = "Build the project again, for example with dotnet build --no-incremental.";
 
     static readonly Code noFacts = new(DataCodes.NoFacts, "The facts of a project cannot be read");
     static readonly Code oldFacts = new(DataCodes.OldFacts, "The facts of a project are old");
     static readonly Code sharedFolder = new(DataCodes.SharedFolder, "A type fits two parts that share one folder");
+
+    // The key of the fix data of UMP030808: the ids of the parts that share the folder, with commas.
+    public const string PartsKey = "parts";
 
     public override IReadOnlyList<Code> Codes => [noFacts, oldFacts, sharedFolder];
 
@@ -32,8 +37,10 @@ public sealed class DataCheck : ArchCheck {
     public override void Check(CheckInput input, Report report) {
         Check(input.Trust, report);
         foreach (var conflict in input.Model.Map.Conflicts) {
-            report.Add(new Finding(DataCodes.SharedFolder, Severity.Warning, conflict.Text, conflict.File,
-                Type: new TypeName(conflict.Type.FullName, conflict.Type.Assembly)));
+            report.Add(new Finding(DataCodes.SharedFolder, FindingSeverity.Warning, conflict.Text, conflict.File, Subject: conflict.Type) {
+                Kind = FindingKind.Data,
+                Data = new Dictionary<string, string> { [PartsKey] = string.Join(",", conflict.Parts.Select(p => p.Id)) },
+            });
         }
     }
 
@@ -62,6 +69,6 @@ public sealed class DataCheck : ArchCheck {
 
     static void Add(Report report, string code, string text, string? file) {
         report.Doubt();
-        report.Add(new Finding(code, Severity.Warning, text, file));
+        report.Add(new Finding(code, FindingSeverity.Warning, text, file) { Kind = FindingKind.Data });
     }
 }
