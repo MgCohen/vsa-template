@@ -479,5 +479,8 @@
         }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "Umpire.Web"
+  }
 }

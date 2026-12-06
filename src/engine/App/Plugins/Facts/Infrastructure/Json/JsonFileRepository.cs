@@ -17,6 +17,8 @@ public sealed class JsonFileRepository<T, TId>(
 
     public string Folder { get; } = folder;
 
+    public bool KeepsTime { get; set; }
+
     public Task<T?> GetAsync(TId id, CancellationToken ct) => Task.FromResult(Read(FileOf(id)));
 
     public Task<List<T>> ListAsync(Func<T, bool> where, CancellationToken ct) =>
@@ -31,7 +33,7 @@ public sealed class JsonFileRepository<T, TId>(
     public Task SaveChangesAsync(CancellationToken ct) {
         foreach (var pair in changes) {
             if (pair.Value is { } entity) {
-                Save(FileOf(pair.Key), files.Write(entity));
+                Save(FileOf(pair.Key), files.Write(entity), KeepsTime);
             } else {
                 Retry(() => Delete(FileOf(pair.Key)));
             }
@@ -41,6 +43,8 @@ public sealed class JsonFileRepository<T, TId>(
     }
 
     public string FileOf(TId id) => Path.Combine(Folder, StatePaths.FileOf(pattern, valueOf(id)));
+
+    public string? TextOf(string file) => Text(file);
 
     static bool Delete(string file) {
         File.Delete(file);
@@ -54,11 +58,13 @@ public sealed class JsonFileRepository<T, TId>(
 
     static string? Text(string file) => File.Exists(file) ? Retry(() => File.ReadAllText(file)) : null;
 
-    static void Save(string file, string text) {
+    static void Save(string file, string text, bool keepsTime) {
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         using (Lock(file + LockExtension)) {
             if (Text(file) == text) {
-                Retry(() => Touch(file));
+                if (!keepsTime) {
+                    Retry(() => Touch(file));
+                }
                 return;
             }
             var temporary = $"{file}.{Guid.NewGuid():N}{TemporaryExtension}";

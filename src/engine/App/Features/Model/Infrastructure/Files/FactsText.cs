@@ -8,8 +8,10 @@ using Facts.Infrastructure.Json;
 public static class FactsText {
     static readonly Regex VersionField = new(@"""version""\s*:\s*(?<value>\d+)", RegexOptions.Compiled);
 
-    public static ProjectFacts Read(string text, string project = "", string? target = null) =>
-        FactsReader.Read(Document(text), project, target);
+    public static ProjectFacts Read(string text, string project = "", string? target = null) {
+        var document = Document(text);
+        return FactsReader.Read(document, project.Length > 0 ? project : document.Id.Project, target ?? document.Id.Target);
+    }
 
     public static FactsDocument Document(string text) {
         var version = VersionField.Match(text) is { Success: true } match
@@ -28,5 +30,7 @@ public static class FactsText {
 
     public static string Write(FactsDocument document) => JsonFiles.Default.Write(document);
 
-    public static string Write(ProjectFacts facts) => Write(FactsWriter.Document(facts));
+    public static string Write(ProjectFacts facts) => Write(facts, new FactsId(facts.Project, facts.Target));
+
+    public static string Write(ProjectFacts facts, FactsId id) => Write(FactsWriter.Document(facts, id));
 }

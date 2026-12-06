@@ -38,7 +38,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
                 + $"and its facts file is in {place.File}. Give {place.ProjectFile ?? project.Name} "
                 + "another assembly name, or remove the facts file of the old project.")];
         }
-        FactsFile.Save(place.File, saved);
+        FactsFile.Save(place.File, place.Id, saved);
         return [];
     }
 

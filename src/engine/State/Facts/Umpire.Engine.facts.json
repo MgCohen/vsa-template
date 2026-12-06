@@ -13533,7 +13533,8 @@
       "tags": [
         "kind:class",
         "visibility:public",
-        "sealed"
+        "sealed",
+        "mutable:members:'KeepsTime'"
       ],
       "relations": [
         {
@@ -13579,7 +13580,21 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "Save(System.String,System.String,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "Touch(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "KeepsTime"
         },
         {
           "kind": "Expose",
@@ -13670,7 +13685,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Save(System.String,System.String)"
+          "member": "Save(System.String,System.String,System.Boolean)"
         },
         {
           "kind": "Expose",
@@ -13716,10 +13731,17 @@
         },
         {
           "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TextOf(System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Save(System.String,System.String)"
+          "member": "Save(System.String,System.String,System.Boolean)"
         },
         {
           "kind": "Use",
@@ -35587,6 +35609,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.CheckModel.FactsWriter, Umpire.Engine",
           "args": []
         },
@@ -36257,20 +36284,14 @@
       "tags": [
         "kind:class",
         "visibility:public",
-        "sealed",
-        "record"
+        "sealed"
       ],
       "relations": [
         {
           "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
+          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
           "args": [
-            "Umpire.CheckModel.FactsDocument, Umpire.Engine"
+            "Umpire.CheckModel.FactsId, Umpire.Engine"
           ]
         },
         {
@@ -36278,7 +36299,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
+          "member": ".ctor(Umpire.CheckModel.FactsId,System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
         },
         {
           "kind": "Expose",
@@ -36306,7 +36327,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
+          "member": ".ctor(Umpire.CheckModel.FactsId,System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
         },
         {
           "kind": "Expose",
@@ -36320,7 +36341,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
+          "member": ".ctor(Umpire.CheckModel.FactsId,System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
         },
         {
           "kind": "Expose",
@@ -36348,7 +36369,7 @@
           "target": "Umpire.CheckModel.FactsEntry, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
+          "member": ".ctor(Umpire.CheckModel.FactsId,System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
         },
         {
           "kind": "Expose",
@@ -36358,9 +36379,11 @@
           "member": "Types"
         },
         {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.FactsDocument, Umpire.Engine",
-          "args": []
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.CheckModel.FactsId,System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)"
         }
       ]
     },
@@ -36537,6 +36560,13 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Save(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Save(System.String,Umpire.CheckModel.ProjectFacts)"
         },
         {
@@ -36572,6 +36602,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Save(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Save(System.String,Umpire.CheckModel.ProjectFacts)"
         },
         {
@@ -36590,10 +36627,24 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Save(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
           "args": [],
           "access": "Public",
           "member": "RelativeTo(Umpire.CheckModel.ProjectFacts,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Save(System.String,Umpire.CheckModel.FactsId,Umpire.CheckModel.ProjectFacts)"
         },
         {
           "kind": "Expose",
@@ -36659,6 +36710,73 @@
         {
           "kind": "Use",
           "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.CheckModel.FactsId, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Domain/Shared/ProjectFacts/FactsId.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.CheckModel.FactsId, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Separator"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Name"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Project"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Target"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
           "args": []
         }
       ]
@@ -37900,7 +38018,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.String,System.String,System.String)"
+          "member": ".ctor(System.String,Umpire.CheckModel.FactsId,System.String,System.String,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -37957,6 +38075,20 @@
           "args": [],
           "access": "Public",
           "member": "StateFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,Umpire.CheckModel.FactsId,System.String,System.String,System.String,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Id"
         },
         {
           "kind": "Expose",
@@ -38123,6 +38255,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Write(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Text.RegularExpressions.Regex, netstandard",
           "args": [],
           "access": "Internal",
@@ -38144,6 +38283,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Write(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
           "args": [],
           "access": "Public",
@@ -38155,6 +38301,13 @@
           "args": [],
           "access": "Public",
           "member": "Write(Umpire.CheckModel.ProjectFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Write(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
         },
         {
           "kind": "Use",
@@ -38214,6 +38367,11 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.FactsWriter, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
           "args": []
         }
       ]
@@ -38471,14 +38629,14 @@
           "target": "Umpire.CheckModel.FactsDocument, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Make()"
+          "member": "Make(Umpire.CheckModel.FactsId)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.FactsDocument, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Document(Umpire.CheckModel.ProjectFacts)"
+          "member": "Document(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
         },
         {
           "kind": "Expose",
@@ -38486,6 +38644,20 @@
           "args": [],
           "access": "Internal",
           "member": "Entry(Umpire.CheckModel.TypeName)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Make(Umpire.CheckModel.FactsId)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.FactsId, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Document(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
         },
         {
           "kind": "Expose",
@@ -38534,7 +38706,7 @@
           "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Document(Umpire.CheckModel.ProjectFacts)"
+          "member": "Document(Umpire.CheckModel.ProjectFacts,Umpire.CheckModel.FactsId)"
         },
         {
           "kind": "Expose",
@@ -56249,5 +56421,8 @@
         }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "Umpire.Engine"
+  }
 }

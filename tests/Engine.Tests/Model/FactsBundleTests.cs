@@ -11,14 +11,14 @@ public sealed class FactsBundleTests {
     static readonly TypeRef handler = new("Pack.Handler", "Pack.Handlers");
     static readonly TypeRef objectType = new("System.Object", "netstandard");
 
-    static readonly FactsDocument kernel = new(ProjectFacts.CurrentFormat, Types: [
+    static readonly FactsDocument kernel = new(new FactsId("Core.Kernel"), ProjectFacts.CurrentFormat, types: [
         Local(bus, "/_/Kernel/Bus.cs", Link(RelationKind.Implements, iBus)),
         Outside(iBus),
     ]);
-    static readonly FactsDocument contracts = new(ProjectFacts.CurrentFormat, Types: [
+    static readonly FactsDocument contracts = new(new FactsId("Core.Contracts"), ProjectFacts.CurrentFormat, types: [
         Local(iBus, "/_/Contracts/IBus.cs"),
     ]);
-    static readonly FactsDocument pack = new(ProjectFacts.CurrentFormat, Types: [
+    static readonly FactsDocument pack = new(new FactsId("Pack.Handlers"), ProjectFacts.CurrentFormat, types: [
         Outside(iBus),
         Local(handler, "/_/Pack/Handler.cs", Link(RelationKind.Use, iBus), Link(RelationKind.Base, objectType)),
         Outside(objectType),
@@ -48,7 +48,7 @@ public sealed class FactsBundleTests {
         var attribute = new TypeRef("NUnit.Attribute", "nunit");
         var setUp = new TypeRef("NUnit.SetUp", "nunit");
         var systemAttribute = new TypeRef("System.Attribute", "netstandard");
-        var tests = new FactsDocument(ProjectFacts.CurrentFormat, Types: [
+        var tests = new FactsDocument(new FactsId("Pack.Tests"), ProjectFacts.CurrentFormat, types: [
             Outside(attribute, Link(RelationKind.Base, systemAttribute)),
             Local(new TypeRef("Pack.Test", "Pack.Tests"), "/_/Pack/Test.cs", Link(RelationKind.Attribute, setUp)),
             Outside(systemAttribute),

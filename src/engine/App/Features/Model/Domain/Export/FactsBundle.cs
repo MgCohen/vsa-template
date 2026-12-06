@@ -35,7 +35,8 @@ public static class FactsBundle {
         var noType = projects.SelectMany(project => project.FilesWithNoType ?? [])
             .Distinct(StringComparer.Ordinal).OrderBy(path => path, StringComparer.Ordinal).ToList();
         return new FactsDocument(
-            ProjectFacts.CurrentFormat, FilesWithNoType: noType.Count == 0 ? null : noType, Types: entries);
+            new FactsId(bundle.Assembly), ProjectFacts.CurrentFormat,
+            filesWithNoType: noType.Count == 0 ? null : noType, types: entries);
     }
 
     static void Add(

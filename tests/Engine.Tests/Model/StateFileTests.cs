@@ -78,7 +78,7 @@ public sealed class StateFileTests {
 
         Assert.Multiple(() => {
             Assert.That(text, Does.Contain("\"Ui/Screen.cs\"").And.Not.Contain("\"Screen.cs\""));
-            Assert.That(text, Does.Not.Contain("\"root\"").And.Not.Contain("\"block\"").And.Not.Contain("\"project"));
+            Assert.That(text, Does.Not.Contain("\"root\"").And.Not.Contain("\"block\"").And.Not.Contain("\"projectFile\""));
         });
     }
 

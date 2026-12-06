@@ -32,9 +32,12 @@ public sealed class StateLayout {
     public static string DefinitionFileName(string fullTypeName) => fullTypeName + DefinitionExtension;
 
     public static string FactsFileName(string assembly, string? targetFrameworks, string? targetFramework) =>
-        FrameworkCount(targetFrameworks) > 1 && targetFramework is { Length: > 0 } framework
-            ? assembly + "." + framework.Trim() + FactsExtension
+        FactsTargetOf(targetFrameworks, targetFramework) is { } framework
+            ? assembly + "." + framework + FactsExtension
             : assembly + FactsExtension;
+
+    public static string? FactsTargetOf(string? targetFrameworks, string? targetFramework) =>
+        FrameworkCount(targetFrameworks) > 1 && targetFramework is { Length: > 0 } framework ? framework.Trim() : null;
 
     public static FactsFileParts PartsOf(string file) {
         var name = Path.GetFileName(file);

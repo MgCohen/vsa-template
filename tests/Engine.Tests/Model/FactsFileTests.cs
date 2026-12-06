@@ -30,11 +30,12 @@ public sealed class FactsFileTests {
     }
 
     [Test]
-    public void A_type_reference_is_a_type_name_with_its_assembly_and_no_entry_has_an_id() {
+    public void A_type_reference_is_a_type_name_with_its_assembly_and_only_the_file_has_an_id() {
         var text = FactsText.Write(Sample());
 
         Assert.Multiple(() => {
-            Assert.That(text, Does.Not.Contain("\"id\""));
+            Assert.That(text.Split(["\"id\""], StringSplitOptions.None), Has.Length.EqualTo(2));
+            Assert.That(text, Does.Contain("\"id\": {\n    \"project\": \"Sample\""));
             Assert.That(text, Does.Contain("\"version\": 8"));
             Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
             Assert.That(text, Does.Contain("\"kind\": \"Base\"").And.Contain("\"target\": \"Kit.Base`1, "));

@@ -74,5 +74,8 @@
         }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "SamplePack.Kernel"
+  }
 }

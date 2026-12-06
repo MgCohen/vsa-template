@@ -70,5 +70,8 @@
         }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "Umpire.Console"
+  }
 }

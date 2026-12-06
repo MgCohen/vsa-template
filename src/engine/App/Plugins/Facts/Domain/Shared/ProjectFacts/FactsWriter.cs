@@ -18,9 +18,9 @@ public sealed class FactsWriter {
         declared = [.. facts.Files.SelectMany(f => f.Types.Select(t => t.Name))];
     }
 
-    public static FactsDocument Document(ProjectFacts facts) => new FactsWriter(facts).Make();
+    public static FactsDocument Document(ProjectFacts facts, FactsId id) => new FactsWriter(facts).Make(id);
 
-    FactsDocument Make() {
+    FactsDocument Make(FactsId id) {
         var byName = facts.Files.SelectMany(file => file.Types.Where(type => !IsCompilerMade(type.Name)).Select(type => new Placed(file, type)))
             .GroupBy(p => p.Type.Name);
         foreach (var type in byName) {
@@ -32,7 +32,7 @@ public sealed class FactsWriter {
         }
         var order = named.OrderBy(n => n.FullName, StringComparer.Ordinal).ThenBy(n => n.Assembly, StringComparer.Ordinal).ToList();
         return new FactsDocument(
-            ProjectFacts.CurrentFormat, facts.ProjectFile, facts.NotCompiled,
+            id, ProjectFacts.CurrentFormat, facts.ProjectFile, facts.NotCompiled,
             [.. facts.Files.Where(f => !f.IsGenerated && f.Types.Count == 0).Select(f => f.Path).Distinct().OrderBy(p => p, StringComparer.Ordinal)],
             [.. order.Select(Entry)]);
     }
