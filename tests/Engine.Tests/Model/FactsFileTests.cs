@@ -1,6 +1,7 @@
 namespace CheckModel.Tests;
 
 using System.Text;
+using StateHelpers;
 using Umpire.CheckModel;
 
 public sealed class FactsFileTests {
@@ -30,20 +31,21 @@ public sealed class FactsFileTests {
     }
 
     [Test]
-    public void A_type_reference_is_an_index_into_the_sorted_types_list_and_no_entry_has_an_id() {
-        var text = Sample().Write();
+    public void A_type_reference_is_a_type_name_with_its_assembly_and_only_the_file_has_an_id() {
+        var text = StateText.Write(Sample());
 
         Assert.Multiple(() => {
-            Assert.That(text, Does.Not.Contain("\"id\""));
-            Assert.That(text, Does.Contain("\"version\":7"));
+            Assert.That(text.Split(["\"id\""], StringSplitOptions.None), Has.Length.EqualTo(2));
+            Assert.That(text, Does.Contain("\"id\": {\n    \"project\": \"Sample\""));
+            Assert.That(text, Does.Contain("\"version\": 8"));
             Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
-            Assert.That(text, Does.Contain("{\"type\":\"base\",\"target\":0,\"args\":[3]}"));
+            Assert.That(text, Does.Contain("\"kind\": \"Base\"").And.Contain("\"target\": \"Kit.Base`1, "));
         });
     }
 
     [Test]
     public void A_read_gives_the_base_chain_the_interfaces_and_the_type_arguments_back() {
-        var store = FactsText.Read(Sample().Write()).Files.Single().Types.Single().Content;
+        var store = FactsText.Read(StateText.Write(Sample())).Files.Single().Types.Single().Content;
 
         Assert.Multiple(() => {
             Assert.That(store.Bases, Is.EqualTo(new[] { Store, Base, Root, Object, Handler }));
@@ -56,7 +58,7 @@ public sealed class FactsFileTests {
 
     [Test]
     public void A_type_with_no_file_is_a_local_entry_with_no_path_and_reads_as_unplaced() {
-        var read = FactsText.Read((Sample() with { Unplaced = [new UnplacedType("Sample.Hidden")] }).Write());
+        var read = FactsText.Read(StateText.Write(Sample() with { Unplaced = [new UnplacedType("Sample.Hidden")] }));
 
         Assert.That(read.Unplaced.Select(u => u.Name), Is.EqualTo(new[] { "Sample.Hidden" }));
     }
@@ -68,7 +70,7 @@ public sealed class FactsFileTests {
         var facts = ProjectFacts.Of("Sample", [Samples.File("Data/Parser.cs", user), Samples.File("Data/Regex.g.cs", generated)])
             with { Unplaced = [new UnplacedType("Sample.<RegexGenerator_g>F00__Version_1+Runner")] };
 
-        var text = facts.Write();
+        var text = StateText.Write(facts);
 
         Assert.Multiple(() => {
             Assert.That(text, Does.Not.Contain("<"));
@@ -86,6 +88,6 @@ public sealed class FactsFileTests {
     }
 
     static IEnumerable<string> Names(string text) => text.Split('\n')
-        .Where(line => line.TrimStart().StartsWith("\"name\":", StringComparison.Ordinal))
-        .Select(line => line.Trim().Substring("\"name\":\"".Length).TrimEnd(',').TrimEnd('"'));
+        .Where(line => line.TrimStart().StartsWith("\"ref\": ", StringComparison.Ordinal))
+        .Select(line => line.Trim().Substring("\"ref\": \"".Length).Split(',')[0]);
 }

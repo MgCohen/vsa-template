@@ -1,733 +1,1612 @@
 {
-  "version":7,
-  "projectFile":"Templates/SampleApp.csproj",
-  "types":[
+  "version": 8,
+  "projectFile": "Templates/SampleApp.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
     {
-      "name":"Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.ComponentBase",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":46}
+      "ref": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Microsoft.AspNetCore.Components.IComponent",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.IComponentRenderMode",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.IComponentRenderMode, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.IHandleAfterRender",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.IHandleEvent",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.ImportMap",
-      "assembly":"Microsoft.AspNetCore.Components.Endpoints"
+      "ref": "Microsoft.AspNetCore.Components.ImportMap, Microsoft.AspNetCore.Components.Endpoints",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.InjectAttribute",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":43}
+      "ref": "Microsoft.AspNetCore.Components.InjectAttribute, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Microsoft.AspNetCore.Components.RenderFragment",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.RenderFragment, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.RenderFragment`1",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.RenderFragment`1, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.ResourceAssetCollection",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.ResourceAssetCollection, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.RouteAttribute",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":43}
+      "ref": "Microsoft.AspNetCore.Components.RouteAttribute, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Microsoft.AspNetCore.Components.RouteData",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.RouteData, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.RouteView",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.RouteView, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.Routing.FocusOnNavigate",
-      "assembly":"Microsoft.AspNetCore.Components.Web"
+      "ref": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate, Microsoft.AspNetCore.Components.Web",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.Routing.Router",
-      "assembly":"Microsoft.AspNetCore.Components"
+      "ref": "Microsoft.AspNetCore.Components.Routing.Router, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.Web.HeadOutlet",
-      "assembly":"Microsoft.AspNetCore.Components.Web"
+      "ref": "Microsoft.AspNetCore.Components.Web.HeadOutlet, Microsoft.AspNetCore.Components.Web",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.Web.PageTitle",
-      "assembly":"Microsoft.AspNetCore.Components.Web"
+      "ref": "Microsoft.AspNetCore.Components.Web.PageTitle, Microsoft.AspNetCore.Components.Web",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Microsoft.AspNetCore.Components.Web.RenderMode",
-      "assembly":"Microsoft.AspNetCore.Components.Web"
+      "ref": "Microsoft.AspNetCore.Components.Web.RenderMode, Microsoft.AspNetCore.Components.Web",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Microsoft.CodeAnalysis.EmbeddedAttribute",
-      "assembly":"SampleApp"
+      "ref": "Microsoft.CodeAnalysis.EmbeddedAttribute, SampleApp",
+      "local": true,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Microsoft.Extensions.Validation.Embedded.ValidatableTypeAttribute",
-      "assembly":"SampleApp"
+      "ref": "Microsoft.Extensions.Validation.Embedded.ValidatableTypeAttribute, SampleApp",
+      "local": true,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Program",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "Program, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Program.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "partial"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"use","target":35},
-        {"type":"use","target":54},
-        {"type":"use","target":55},
-        {"type":"use","target":56}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Host.SampleAppApp, SampleApp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.WebHost, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.App, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Domain.Shared.SampleModuleKey",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Domain.Shared.SampleModuleKey, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Domain/Shared/SampleModuleKey.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[23]},
-        {"type":"expose","target":48,"access":"public","member":".ctor(System.String)"},
-        {"type":"expose","target":48,"access":"public","member":"Name"},
-        {"type":"use","target":23}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Features.SampleModule.Domain.Shared.SampleModuleKey, SampleApp"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Name"
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Domain.Shared.SampleModuleKey, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Presenters.SampleModulePresenter",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Presenters.SampleModulePresenter, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Presenters/SampleModulePresenter.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
-        {"type":"mutable","members":["Status"]}
+        "mutable:members:'Status'"
       ],
-      "relations":[
-        {"type":"base","target":76},
-        {"type":"implements","target":44},
-        {"type":"expose","target":48,"access":"public","member":"Status"},
-        {"type":"expose","target":49,"access":"public","member":"LoadAsync()"},
-        {"type":"expose","target":62,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus)"},
-        {"type":"expose","target":75,"access":"public","member":"Load"},
-        {"type":"use","target":27},
-        {"type":"use","target":28},
-        {"type":"use","target":50},
-        {"type":"use","target":67}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Status"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "LoadAsync()"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Messages.Contracts.IBus)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
+          "args": [],
+          "access": "Public",
+          "member": "Load"
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.SampleModuleModule",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.SampleModuleModule, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/SampleModuleModule.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":60}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Module, Umpire.Kernels",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusHandler",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusHandler, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/GetStatus/GetStatusHandler.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":74,"args":[27,28]},
-        {"type":"implements","target":64},
-        {"type":"implements","target":65,"args":[27]},
-        {"type":"expose","target":27,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"},
-        {"type":"expose","target":28,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"},
-        {"type":"expose","target":50,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"},
-        {"type":"expose","target":63,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"},
-        {"type":"expose","target":67,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"},
-        {"type":"use","target":49}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp",
+            "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/GetStatus/GetStatusRequest.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[27]},
-        {"type":"implements","target":66,"args":[28]},
-        {"type":"implements","target":71,"args":[28]},
-        {"type":"expose","target":61,"access":"public","member":"Effect"},
-        {"type":"use","target":27},
-        {"type":"use","target":28}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Effect"
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/GetStatus/GetStatusResponse.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[28]},
-        {"type":"implements","target":72},
-        {"type":"expose","target":48,"access":"public","member":".ctor(System.String,System.String)"},
-        {"type":"expose","target":48,"access":"public","member":"Module"},
-        {"type":"expose","target":48,"access":"public","member":"Status"},
-        {"type":"use","target":28}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Module"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Status"
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionHandler",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionHandler, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/SampleAction/SampleActionHandler.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":74,"args":[30,31]},
-        {"type":"implements","target":64},
-        {"type":"implements","target":65,"args":[30]},
-        {"type":"expose","target":30,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"},
-        {"type":"expose","target":31,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"},
-        {"type":"expose","target":50,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"},
-        {"type":"expose","target":63,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"},
-        {"type":"expose","target":67,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"},
-        {"type":"use","target":49}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest, SampleApp",
+            "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest, SampleApp"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest, SampleApp",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/SampleAction/SampleActionRequest.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[30]},
-        {"type":"implements","target":66,"args":[31]},
-        {"type":"implements","target":71,"args":[31]},
-        {"type":"use","target":30},
-        {"type":"use","target":31}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest, SampleApp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/SampleAction/SampleActionResponse.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[31]},
-        {"type":"implements","target":72},
-        {"type":"use","target":31}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/SampleChange/SampleChangeCommand.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[32]},
-        {"type":"implements","target":66,"args":[34]},
-        {"type":"implements","target":70,"args":[34]},
-        {"type":"use","target":32},
-        {"type":"use","target":34}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand, SampleApp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeHandler",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeHandler, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/SampleChange/SampleChangeHandler.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":73,"args":[32,34]},
-        {"type":"implements","target":64},
-        {"type":"implements","target":65,"args":[32]},
-        {"type":"expose","target":32,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"},
-        {"type":"expose","target":34,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"},
-        {"type":"expose","target":50,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"},
-        {"type":"expose","target":63,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"},
-        {"type":"expose","target":67,"access":"public","member":"HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"},
-        {"type":"use","target":49}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand, SampleApp",
+            "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand, SampleApp"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand, SampleApp",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Features/SampleModule/Slices/SampleChange/SampleChangeResult.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[34]},
-        {"type":"use","target":34}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Host.SampleAppApp",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Host.SampleAppApp, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/SampleAppApp.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":57,"args":[69]},
-        {"type":"implements","target":58},
-        {"type":"implements","target":59,"args":[69]},
-        {"type":"use","target":69}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.App`1, Umpire.Kernels",
+          "args": [
+            "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IApp, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IAppEntry`1, Umpire.Kernels",
+          "args": [
+            "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Plugins.SamplePlugin.Contracts.Commands.SamplePluginStep`1",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Plugins.SamplePlugin.Contracts.Commands.SamplePluginStep`1, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Plugins/SamplePlugin/Contracts/Commands/SamplePluginStep.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"implements","target":45,"args":[36]},
-        {"type":"implements","target":66},
-        {"type":"implements","target":70},
-        {"type":"use","target":36}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "SampleApp.Plugins.SamplePlugin.Contracts.Commands.SamplePluginStep`1, SampleApp"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Plugins.SamplePlugin.Contracts.Commands.SamplePluginStep`1, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Plugins.SamplePlugin.SamplePluginPlugin",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Plugins.SamplePlugin.SamplePluginPlugin, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/App/Plugins/SamplePlugin/SamplePluginPlugin.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":68}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Views.App",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Views.App, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/Views/App.razor"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "partial"
       ],
-      "relations":[
-        {"type":"base","target":53},
-        {"type":"implements","target":2},
-        {"type":"implements","target":4},
-        {"type":"implements","target":5},
-        {"type":"expose","target":10,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"expose","target":52,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"use","target":1},
-        {"type":"use","target":3},
-        {"type":"use","target":6},
-        {"type":"use","target":11},
-        {"type":"use","target":17},
-        {"type":"use","target":19},
-        {"type":"use","target":41}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Hosts.Web.ViewsRoot, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.IComponentRenderMode, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.ImportMap, Microsoft.AspNetCore.Components.Endpoints",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.ResourceAssetCollection, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.Web.HeadOutlet, Microsoft.AspNetCore.Components.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.Web.RenderMode, Microsoft.AspNetCore.Components.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Views.Routes, SampleApp",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Views.Pages.Home",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Views.Pages.Home, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/Views/Pages/Home.razor"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "partial"
       ],
-      "relations":[
-        {"type":"base","target":1},
-        {"type":"implements","target":2},
-        {"type":"implements","target":4},
-        {"type":"implements","target":5},
-        {"type":"expose","target":10,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"expose","target":52,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"attribute","target":12},
-        {"type":"use","target":8},
-        {"type":"use","target":18}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Attribute",
+          "target": "Microsoft.AspNetCore.Components.RouteAttribute, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.RenderFragment, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.Web.PageTitle, Microsoft.AspNetCore.Components.Web",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Views.Pages.SampleModulePage",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Views.Pages.SampleModulePage, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/Views/Pages/SampleModulePage.razor"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "partial",
-        {"type":"mutable","members":["Presenter"]}
+        "mutable:members:'Presenter'"
       ],
-      "relations":[
-        {"type":"base","target":1},
-        {"type":"implements","target":2},
-        {"type":"implements","target":4},
-        {"type":"implements","target":5},
-        {"type":"expose","target":10,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"expose","target":24,"access":"internal","member":"Presenter"},
-        {"type":"expose","target":49,"access":"public","member":"OnInitializedAsync()"},
-        {"type":"expose","target":52,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"attribute","target":12},
-        {"type":"member-attribute","target":7,"member":"Presenter"},
-        {"type":"use","target":8},
-        {"type":"use","target":18},
-        {"type":"use","target":48},
-        {"type":"use","target":75}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Expose",
+          "target": "SampleApp.Features.SampleModule.Presenters.SampleModulePresenter, SampleApp",
+          "args": [],
+          "access": "Internal",
+          "member": "Presenter"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "OnInitializedAsync()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Attribute",
+          "target": "Microsoft.AspNetCore.Components.RouteAttribute, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "MemberAttribute",
+          "target": "Microsoft.AspNetCore.Components.InjectAttribute, Microsoft.AspNetCore.Components",
+          "args": [],
+          "member": "Presenter"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.RenderFragment, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.Web.PageTitle, Microsoft.AspNetCore.Components.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.String, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Views.Routes",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Views.Routes, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/Views/Routes.razor"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "partial"
       ],
-      "relations":[
-        {"type":"base","target":1},
-        {"type":"implements","target":2},
-        {"type":"implements","target":4},
-        {"type":"implements","target":5},
-        {"type":"expose","target":10,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"expose","target":52,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"use","target":0},
-        {"type":"use","target":9},
-        {"type":"use","target":13},
-        {"type":"use","target":14},
-        {"type":"use","target":15},
-        {"type":"use","target":16},
-        {"type":"use","target":38},
-        {"type":"use","target":47},
-        {"type":"use","target":51}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.RenderFragment`1, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.RouteData, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.RouteView, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate, Microsoft.AspNetCore.Components.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.Routing.Router, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "SampleApp.Views.App, SampleApp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.Assembly, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Type, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"SampleApp.Views._Imports",
-      "assembly":"SampleApp",
-      "paths":[
+      "ref": "SampleApp.Views._Imports, SampleApp",
+      "local": true,
+      "paths": [
         "Templates/Views/_Imports.razor"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "partial"
       ],
-      "relations":[
-        {"type":"base","target":46},
-        {"type":"expose","target":52,"access":"public","member":"Execute()"}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Execute()"
+        }
       ]
     },
     {
-      "name":"System.Attribute",
-      "assembly":"System.Runtime"
+      "ref": "System.Attribute, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IDisposable",
-      "assembly":"System.Runtime"
+      "ref": "System.IDisposable, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IEquatable`1",
-      "assembly":"System.Runtime"
+      "ref": "System.IEquatable`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"System.Runtime"
+      "ref": "System.Object, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Reflection.Assembly",
-      "assembly":"System.Runtime"
+      "ref": "System.Reflection.Assembly, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.String",
-      "assembly":"System.Runtime"
+      "ref": "System.String, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.Task",
-      "assembly":"System.Runtime"
+      "ref": "System.Threading.Tasks.Task, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Threading.Tasks.Task`1",
-      "assembly":"System.Runtime"
+      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Type",
-      "assembly":"System.Runtime"
+      "ref": "System.Type, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Void",
-      "assembly":"System.Runtime"
+      "ref": "System.Void, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Hosts.Web.ViewsRoot",
-      "assembly":"Umpire.Hosts.Web",
-      "relations":[
-        {"type":"base","target":1}
+      "ref": "Umpire.Hosts.Web.ViewsRoot, Umpire.Hosts.Web",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Hosts.Web.WebHost",
-      "assembly":"Umpire.Hosts.Web"
+      "ref": "Umpire.Hosts.Web.WebHost, Umpire.Hosts.Web",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.App",
-      "assembly":"Umpire.Kernels",
-      "relations":[
-        {"type":"base","target":46}
+      "ref": "Umpire.Kernels.App, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.AppBuilder`1",
-      "assembly":"Umpire.Kernels"
+      "ref": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.App`1",
-      "assembly":"Umpire.Kernels",
-      "relations":[
-        {"type":"base","target":55}
+      "ref": "Umpire.Kernels.App`1, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.App, Umpire.Kernels",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.IApp",
-      "assembly":"Umpire.Kernels"
+      "ref": "Umpire.Kernels.IApp, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.IAppEntry`1",
-      "assembly":"Umpire.Kernels"
+      "ref": "Umpire.Kernels.IAppEntry`1, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.Module",
-      "assembly":"Umpire.Kernels",
-      "relations":[
-        {"type":"base","target":46}
+      "ref": "Umpire.Kernels.Module, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Contracts.Effect",
-      "assembly":"Umpire.Messages.Contracts"
+      "ref": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IBus",
-      "assembly":"Umpire.Messages.Contracts"
+      "ref": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IEnvelope`1",
-      "assembly":"Umpire.Messages.Contracts"
+      "ref": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IHandler",
-      "assembly":"Umpire.Messages.Contracts"
+      "ref": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IHandler`1",
-      "assembly":"Umpire.Messages.Contracts"
+      "ref": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.IMessage`1",
-      "assembly":"Umpire.Messages.Contracts"
+      "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Messages.Contracts.Result`1",
-      "assembly":"Umpire.Messages.Contracts"
+      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Composition.Plugin",
-      "assembly":"Umpire.Vsa.Composition",
-      "relations":[
-        {"type":"base","target":60}
+      "ref": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Module, Umpire.Kernels",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Vsa.Composition.VsaKernel",
-      "assembly":"Umpire.Vsa.Composition"
+      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Contracts.Commands.ICommand`1",
-      "assembly":"Umpire.Vsa.Contracts.Commands"
+      "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Contracts.Requests.IRequest`1",
-      "assembly":"Umpire.Vsa.Contracts.Requests"
+      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Contracts.Requests.IResponse",
-      "assembly":"Umpire.Vsa.Contracts.Requests"
+      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Handlers.Commands.CommandHandler`2",
-      "assembly":"Umpire.Vsa.Handlers.Commands",
-      "relations":[
-        {"type":"base","target":46}
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Vsa.Handlers.Requests.RequestHandler`2",
-      "assembly":"Umpire.Vsa.Handlers.Requests",
-      "relations":[
-        {"type":"base","target":46}
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Vsa.Presenters.OpState",
-      "assembly":"Umpire.Vsa.Presenters"
+      "ref": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Presenters.Presenter",
-      "assembly":"Umpire.Vsa.Presenters",
-      "relations":[
-        {"type":"base","target":46}
+      "ref": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "SampleApp"
+  }
 }

@@ -1,1213 +1,3700 @@
 {
-  "version":4,
-  "name":9,
-  "kernel":32,
-  "modifiers":[
-    "closed",
-    "sameConcept"
-  ],
-  "types":[
-    {
-      "name":"System.Object",
-      "assembly":"System.Private.CoreLib"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.App",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.Definition",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.Kernel",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Definition",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Host",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Hosts",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Cli.ConfigLibraries",
-      "assembly":"Tool.Definition"
-    },
-    {
-      "name":"Umpire.Cli.FilesLibraries",
-      "assembly":"Tool.Definition"
-    },
-    {
-      "name":"Umpire.Cli.ToolDefinition",
-      "assembly":"Tool.Definition"
-    },
-    {
-      "name":"Umpire.Cli.VersionLibraries",
-      "assembly":"Tool.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.Blocks.Core",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.Blocks.Module",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.Blocks.Module+Settings",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.Blocks.Pack",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Analyzers",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+App",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Kernels",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Markers",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Messages",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Modules",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Operations",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Paths",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Scan",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Services",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.KernelParts+Utility",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.MessagesComponent",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.MessagesParts+Contracts",
-      "assembly":"Umpire.Kernels.Definition"
-    },
-    {
-      "name":"Umpire.Kernels.Module",
-      "assembly":"Umpire.Kernels"
-    },
-    {
-      "name":"Umpire.Messages.Handlers.HubStep",
-      "assembly":"Umpire.Kernels"
-    },
-    {
-      "name":"Umpire.Messages.Handlers.Validator`1",
-      "assembly":"Umpire.Kernels"
-    },
-    {
-      "name":"Umpire.Vsa.Composition.Plugin",
-      "assembly":"Umpire.Vsa.Composition"
-    },
-    {
-      "name":"Umpire.Vsa.Composition.VsaKernel",
-      "assembly":"Umpire.Vsa.Composition"
-    },
-    {
-      "name":"Umpire.Vsa.Contracts.Commands.ICommand`1",
-      "assembly":"Umpire.Vsa.Contracts.Commands"
-    },
-    {
-      "name":"Umpire.Vsa.Contracts.Events.IntegrationEvent",
-      "assembly":"Umpire.Vsa.Contracts.Events"
-    },
-    {
-      "name":"Umpire.Vsa.Contracts.Requests.IRequest`1",
-      "assembly":"Umpire.Vsa.Contracts.Requests"
-    },
-    {
-      "name":"Umpire.Vsa.Contracts.Requests.IResponse",
-      "assembly":"Umpire.Vsa.Contracts.Requests"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Composition",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts",
-      "assembly":"Umpire.Vsa",
-      "modifiers":[
-        "self"
-      ]
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts+Commands",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts+Events",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Contracts+Requests",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Domain",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Domain+Shared",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Feature",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers",
-      "assembly":"Umpire.Vsa",
-      "modifiers":[
-        "self"
-      ]
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Commands",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Commands+Hooks",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Events",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Events+Hooks",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Handlers+Requests",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Infrastructure",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Plugin",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Presenters",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Slice",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Slice+Shared",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Slice+Validators",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.UmpireLibraries",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Definition.Views",
-      "assembly":"Umpire.Vsa"
-    },
-    {
-      "name":"Umpire.Vsa.Handlers.Commands.AfterCommandHook`2",
-      "assembly":"Umpire.Vsa.Handlers.Commands"
-    },
-    {
-      "name":"Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1",
-      "assembly":"Umpire.Vsa.Handlers.Commands"
-    },
-    {
-      "name":"Umpire.Vsa.Handlers.Commands.CommandHandler`2",
-      "assembly":"Umpire.Vsa.Handlers.Commands"
-    },
-    {
-      "name":"Umpire.Vsa.Handlers.Events.AfterEventHook`1",
-      "assembly":"Umpire.Vsa.Handlers.Events"
-    },
-    {
-      "name":"Umpire.Vsa.Handlers.Events.BeforeEventHook`1",
-      "assembly":"Umpire.Vsa.Handlers.Events"
-    },
-    {
-      "name":"Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1",
-      "assembly":"Umpire.Vsa.Handlers.Events"
-    },
-    {
-      "name":"Umpire.Vsa.Handlers.Requests.RequestHandler`2",
-      "assembly":"Umpire.Vsa.Handlers.Requests"
-    }
-  ],
-  "parts":[
-    {
-      "concept":1,
-      "id":"App",
-      "tags":[
-        "block"
-      ],
-      "folder":"App"
-    },
-    {
-      "concept":26,
-      "id":"App:MessagesComponent",
-      "tags":[
-        "block",
-        "block-place"
-      ],
-      "folder":"Messages"
-    },
-    {
-      "concept":27,
-      "id":"App:MessagesComponent:MessagesParts.Contracts",
-      "folder":"Contracts"
-    },
-    {
-      "concept":5,
-      "id":"App:Host",
-      "folder":"Host"
-    },
-    {
-      "concept":14,
-      "id":"App:{Pack}",
-      "tags":[
-        "group",
-        "block",
-        "block-place"
-      ],
-      "folder":"Packs"
-    },
-    {
-      "concept":52,
-      "id":"App:{Plugin}",
-      "tags":[
-        "group",
-        "block"
-      ],
-      "modifiers":[
-        "open"
-      ],
-      "folder":"Plugins"
-    },
-    {
-      "concept":13,
-      "id":"App:{Plugin}:Module.Settings",
-      "takenBy":28
-    },
-    {
-      "concept":42,
-      "id":"App:{Plugin}:Domain",
-      "folder":"Domain"
-    },
-    {
-      "concept":43,
-      "id":"App:{Plugin}:Domain:Domain.Shared",
-      "folder":"Shared"
-    },
-    {
-      "concept":51,
-      "id":"App:{Plugin}:Infrastructure",
-      "folder":"Infrastructure"
-    },
-    {
-      "concept":53,
-      "id":"App:{Plugin}:Presenters",
-      "folder":"Presenters"
-    },
-    {
-      "concept":38,
-      "id":"App:{Plugin}:Contracts",
-      "folder":"Contracts"
-    },
-    {
-      "concept":41,
-      "id":"App:{Plugin}:Contracts:Contracts.Requests",
-      "types":[
-        35,
-        36
-      ],
-      "folder":"Requests"
-    },
-    {
-      "concept":40,
-      "id":"App:{Plugin}:Contracts:Contracts.Events",
-      "types":[
-        34
-      ],
-      "folder":"Events"
-    },
-    {
-      "concept":39,
-      "id":"App:{Plugin}:Contracts:Contracts.Commands",
-      "types":[
-        33
-      ],
-      "folder":"Commands"
-    },
-    {
-      "concept":45,
-      "id":"App:{Plugin}:Handlers",
-      "folder":"Handlers"
-    },
-    {
-      "concept":50,
-      "id":"App:{Plugin}:Handlers:Handlers.Requests",
-      "types":[
-        65
-      ],
-      "folder":"Requests"
-    },
-    {
-      "concept":48,
-      "id":"App:{Plugin}:Handlers:Handlers.Events",
-      "types":[
-        64
-      ],
-      "folder":"Events"
-    },
-    {
-      "concept":49,
-      "id":"App:{Plugin}:Handlers:Handlers.Events:Handlers.Events.Hooks",
-      "types":[
-        63,
-        62
-      ],
-      "namePattern":{
-        "start":"",
-        "end":"Hook"
+  "data": {
+    "version": 5,
+    "name": 9,
+    "kernel": 32,
+    "modifiers": [
+      "closed",
+      "sameConcept"
+    ],
+    "types": [
+      {
+        "name": "System.Object",
+        "assembly": "System.Private.CoreLib",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.App",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Definition",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Kernel",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Definition",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Host",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Hosts",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Cli.ConfigLibraries",
+        "assembly": "Tool.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Cli.FilesLibraries",
+        "assembly": "Tool.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Cli.ToolDefinition",
+        "assembly": "Tool.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Cli.VersionLibraries",
+        "assembly": "Tool.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.Blocks.Core",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.Blocks.Module",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.Blocks.Module+Settings",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.Blocks.Pack",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Analyzers",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+App",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Kernels",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Markers",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Messages",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Modules",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Operations",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Paths",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Scan",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Services",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Utility",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.MessagesComponent",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.MessagesParts+Contracts",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.Module",
+        "assembly": "Umpire.Kernels",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Messages.Handlers.HubStep",
+        "assembly": "Umpire.Kernels",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Messages.Handlers.Validator`1",
+        "assembly": "Umpire.Kernels",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Composition.Plugin",
+        "assembly": "Umpire.Vsa.Composition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Composition.VsaKernel",
+        "assembly": "Umpire.Vsa.Composition",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Contracts.Commands.ICommand`1",
+        "assembly": "Umpire.Vsa.Contracts.Commands",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Contracts.Events.IntegrationEvent",
+        "assembly": "Umpire.Vsa.Contracts.Events",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Contracts.Requests.IRequest`1",
+        "assembly": "Umpire.Vsa.Contracts.Requests",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Contracts.Requests.IResponse",
+        "assembly": "Umpire.Vsa.Contracts.Requests",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Composition",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts",
+        "assembly": "Umpire.Vsa",
+        "modifiers": [
+          "self"
+        ]
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts+Commands",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts+Events",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Contracts+Requests",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Domain",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Domain+Shared",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Feature",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers",
+        "assembly": "Umpire.Vsa",
+        "modifiers": [
+          "self"
+        ]
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Commands",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Commands+Hooks",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Events",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Events+Hooks",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Handlers+Requests",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Infrastructure",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Plugin",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Presenters",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Slice",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Slice+Shared",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Slice+Validators",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.UmpireLibraries",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Definition.Views",
+        "assembly": "Umpire.Vsa",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2",
+        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1",
+        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Handlers.Commands.CommandHandler`2",
+        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Handlers.Events.AfterEventHook`1",
+        "assembly": "Umpire.Vsa.Handlers.Events",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Handlers.Events.BeforeEventHook`1",
+        "assembly": "Umpire.Vsa.Handlers.Events",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1",
+        "assembly": "Umpire.Vsa.Handlers.Events",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Vsa.Handlers.Requests.RequestHandler`2",
+        "assembly": "Umpire.Vsa.Handlers.Requests",
+        "modifiers": []
       }
-    },
-    {
-      "concept":46,
-      "id":"App:{Plugin}:Handlers:Handlers.Commands",
-      "types":[
-        61
-      ],
-      "folder":"Commands"
-    },
-    {
-      "concept":47,
-      "id":"App:{Plugin}:Handlers:Handlers.Commands:Handlers.Commands.Hooks",
-      "types":[
-        60,
-        59
-      ],
-      "namePattern":{
-        "start":"",
-        "end":"Hook"
+    ],
+    "folderAliases": [],
+    "parts": [
+      {
+        "concept": 1,
+        "id": "App",
+        "tags": [
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "App"
+      },
+      {
+        "concept": 26,
+        "id": "App:MessagesComponent",
+        "tags": [
+          "block",
+          "block-place"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Messages"
+      },
+      {
+        "concept": 27,
+        "id": "App:MessagesComponent:MessagesParts.Contracts",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Contracts"
+      },
+      {
+        "concept": 5,
+        "id": "App:Host",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Host"
+      },
+      {
+        "concept": 14,
+        "id": "App:{Pack}",
+        "tags": [
+          "group",
+          "block",
+          "block-place"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Packs"
+      },
+      {
+        "concept": 52,
+        "id": "App:{Plugin}",
+        "tags": [
+          "group",
+          "block"
+        ],
+        "modifiers": [
+          "open"
+        ],
+        "types": [],
+        "matches": [],
+        "folder": "Plugins"
+      },
+      {
+        "concept": 13,
+        "id": "App:{Plugin}:Module.Settings",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "takenBy": 28
+      },
+      {
+        "concept": 42,
+        "id": "App:{Plugin}:Domain",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Domain"
+      },
+      {
+        "concept": 43,
+        "id": "App:{Plugin}:Domain:Domain.Shared",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Shared"
+      },
+      {
+        "concept": 51,
+        "id": "App:{Plugin}:Infrastructure",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": 53,
+        "id": "App:{Plugin}:Presenters",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Presenters"
+      },
+      {
+        "concept": 38,
+        "id": "App:{Plugin}:Contracts",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Contracts"
+      },
+      {
+        "concept": 41,
+        "id": "App:{Plugin}:Contracts:Contracts.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          35,
+          36
+        ],
+        "matches": [],
+        "folder": "Requests"
+      },
+      {
+        "concept": 40,
+        "id": "App:{Plugin}:Contracts:Contracts.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          34
+        ],
+        "matches": [],
+        "folder": "Events"
+      },
+      {
+        "concept": 39,
+        "id": "App:{Plugin}:Contracts:Contracts.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          33
+        ],
+        "matches": [],
+        "folder": "Commands"
+      },
+      {
+        "concept": 45,
+        "id": "App:{Plugin}:Handlers",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Handlers"
+      },
+      {
+        "concept": 50,
+        "id": "App:{Plugin}:Handlers:Handlers.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          65
+        ],
+        "matches": [],
+        "folder": "Requests"
+      },
+      {
+        "concept": 48,
+        "id": "App:{Plugin}:Handlers:Handlers.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          64
+        ],
+        "matches": [],
+        "folder": "Events"
+      },
+      {
+        "concept": 49,
+        "id": "App:{Plugin}:Handlers:Handlers.Events:Handlers.Events.Hooks",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          63,
+          62
+        ],
+        "matches": [],
+        "namePattern": {
+          "start": "",
+          "end": "Hook",
+          "afterGroup": false
+        }
+      },
+      {
+        "concept": 46,
+        "id": "App:{Plugin}:Handlers:Handlers.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          61
+        ],
+        "matches": [],
+        "folder": "Commands"
+      },
+      {
+        "concept": 47,
+        "id": "App:{Plugin}:Handlers:Handlers.Commands:Handlers.Commands.Hooks",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          60,
+          59
+        ],
+        "matches": [],
+        "namePattern": {
+          "start": "",
+          "end": "Hook",
+          "afterGroup": false
+        }
+      },
+      {
+        "concept": 44,
+        "id": "App:{Feature}",
+        "tags": [
+          "group",
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Features"
+      },
+      {
+        "concept": 13,
+        "id": "App:{Feature}:Module.Settings",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "takenBy": 28
+      },
+      {
+        "concept": 42,
+        "id": "App:{Feature}:Domain",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Domain"
+      },
+      {
+        "concept": 43,
+        "id": "App:{Feature}:Domain:Domain.Shared",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Shared"
+      },
+      {
+        "concept": 51,
+        "id": "App:{Feature}:Infrastructure",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": 53,
+        "id": "App:{Feature}:Presenters",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Presenters"
+      },
+      {
+        "concept": 55,
+        "id": "App:{Feature}:Slice.Shared",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Slices/Shared"
+      },
+      {
+        "concept": 54,
+        "id": "App:{Feature}:{Slice}",
+        "tags": [
+          "group",
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Slices"
+      },
+      {
+        "concept": 41,
+        "id": "App:{Feature}:{Slice}:Contracts.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          35,
+          36
+        ],
+        "matches": []
+      },
+      {
+        "concept": 40,
+        "id": "App:{Feature}:{Slice}:Contracts.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          34
+        ],
+        "matches": []
+      },
+      {
+        "concept": 39,
+        "id": "App:{Feature}:{Slice}:Contracts.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          33
+        ],
+        "matches": []
+      },
+      {
+        "concept": 50,
+        "id": "App:{Feature}:{Slice}:Handlers.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          65
+        ],
+        "matches": [
+          {
+            "type": "match",
+            "concept": 41,
+            "filters": [
+              {
+                "type": "in",
+                "concept": 54
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "concept": 48,
+        "id": "App:{Feature}:{Slice}:Handlers.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          64
+        ],
+        "matches": []
+      },
+      {
+        "concept": 46,
+        "id": "App:{Feature}:{Slice}:Handlers.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          61
+        ],
+        "matches": [
+          {
+            "type": "match",
+            "concept": 39,
+            "filters": [
+              {
+                "type": "in",
+                "concept": 54
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "concept": 49,
+        "id": "App:{Feature}:{Slice}:Handlers.Events.Hooks",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          63,
+          62
+        ],
+        "matches": [],
+        "namePattern": {
+          "start": "",
+          "end": "Hook",
+          "afterGroup": false
+        }
+      },
+      {
+        "concept": 47,
+        "id": "App:{Feature}:{Slice}:Handlers.Commands.Hooks",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          60,
+          59
+        ],
+        "matches": [],
+        "namePattern": {
+          "start": "",
+          "end": "Hook",
+          "afterGroup": false
+        }
+      },
+      {
+        "concept": 56,
+        "id": "App:{Feature}:{Slice}:Slice.Validators",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          30
+        ],
+        "matches": []
+      },
+      {
+        "concept": 2,
+        "id": "Definition",
+        "tags": [
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Definition"
+      },
+      {
+        "concept": 11,
+        "id": "Core",
+        "tags": [
+          "block",
+          "block-place"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "framework/Kernel"
+      },
+      {
+        "concept": 16,
+        "id": "Core:KernelParts.App",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "App"
+      },
+      {
+        "concept": 17,
+        "id": "Core:KernelParts.Kernels",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Kernels"
+      },
+      {
+        "concept": 6,
+        "id": "Core:Hosts",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Hosts"
+      },
+      {
+        "concept": 21,
+        "id": "Core:KernelParts.Operations",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Operations"
+      },
+      {
+        "concept": 19,
+        "id": "Core:KernelParts.Messages",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Messages"
+      },
+      {
+        "concept": 20,
+        "id": "Core:KernelParts.Modules",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Modules"
+      },
+      {
+        "concept": 23,
+        "id": "Core:KernelParts.Scan",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Scan"
+      },
+      {
+        "concept": 24,
+        "id": "Core:KernelParts.Services",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Services"
+      },
+      {
+        "concept": 25,
+        "id": "Core:KernelParts.Utility",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Utility"
+      },
+      {
+        "concept": 22,
+        "id": "Core:KernelParts.Paths",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Paths"
+      },
+      {
+        "concept": 15,
+        "id": "Core:KernelParts.Analyzers",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Analyzers"
+      },
+      {
+        "concept": 18,
+        "id": "Core:KernelParts.Markers",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Markers"
+      },
+      {
+        "concept": 58,
+        "id": "Views",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Views"
+      },
+      {
+        "concept": 3,
+        "id": "Kernel",
+        "tags": [
+          "block",
+          "kernel-root"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Kernel"
+      },
+      {
+        "concept": 42,
+        "id": "Kernel:Domain",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Domain"
+      },
+      {
+        "concept": 51,
+        "id": "Kernel:Infrastructure",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Infrastructure"
+      },
+      {
+        "concept": 53,
+        "id": "Kernel:Presenters",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Presenters"
+      },
+      {
+        "concept": 38,
+        "id": "Kernel:Contracts",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Contracts"
+      },
+      {
+        "concept": 41,
+        "id": "Kernel:Contracts:Contracts.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          35,
+          36
+        ],
+        "matches": [],
+        "folder": "Requests"
+      },
+      {
+        "concept": 40,
+        "id": "Kernel:Contracts:Contracts.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          34
+        ],
+        "matches": [],
+        "folder": "Events"
+      },
+      {
+        "concept": 39,
+        "id": "Kernel:Contracts:Contracts.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          33
+        ],
+        "matches": [],
+        "folder": "Commands"
+      },
+      {
+        "concept": 45,
+        "id": "Kernel:Handlers",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Handlers"
+      },
+      {
+        "concept": 50,
+        "id": "Kernel:Handlers:Handlers.Requests",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          65
+        ],
+        "matches": [],
+        "folder": "Requests"
+      },
+      {
+        "concept": 48,
+        "id": "Kernel:Handlers:Handlers.Events",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          64
+        ],
+        "matches": [],
+        "folder": "Events"
+      },
+      {
+        "concept": 46,
+        "id": "Kernel:Handlers:Handlers.Commands",
+        "tags": [],
+        "modifiers": [],
+        "types": [
+          61
+        ],
+        "matches": [],
+        "folder": "Commands"
+      },
+      {
+        "concept": 58,
+        "id": "Kernel:Views",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Views"
+      },
+      {
+        "concept": 37,
+        "id": "Kernel:Composition",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Composition"
+      },
+      {
+        "concept": 57,
+        "id": "UmpireLibraries",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "UmpireLibraries",
+        "type": "external",
+        "assembly": "Umpire"
+      },
+      {
+        "concept": 8,
+        "id": "FilesLibraries",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "FilesLibraries",
+        "type": "external",
+        "assembly": "Umpire.Files"
+      },
+      {
+        "concept": 10,
+        "id": "VersionLibraries",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "VersionLibraries",
+        "type": "external",
+        "assembly": "Umpire.Engine.Versions"
+      },
+      {
+        "concept": 7,
+        "id": "ConfigLibraries",
+        "tags": [],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "ConfigLibraries",
+        "type": "external",
+        "assembly": "Umpire.Config"
       }
-    },
-    {
-      "concept":44,
-      "id":"App:{Feature}",
-      "tags":[
-        "group",
-        "block"
-      ],
-      "folder":"Features"
-    },
-    {
-      "concept":13,
-      "id":"App:{Feature}:Module.Settings",
-      "takenBy":28
-    },
-    {
-      "concept":42,
-      "id":"App:{Feature}:Domain",
-      "folder":"Domain"
-    },
-    {
-      "concept":43,
-      "id":"App:{Feature}:Domain:Domain.Shared",
-      "folder":"Shared"
-    },
-    {
-      "concept":51,
-      "id":"App:{Feature}:Infrastructure",
-      "folder":"Infrastructure"
-    },
-    {
-      "concept":53,
-      "id":"App:{Feature}:Presenters",
-      "folder":"Presenters"
-    },
-    {
-      "concept":55,
-      "id":"App:{Feature}:Slice.Shared",
-      "folder":"Slices/Shared"
-    },
-    {
-      "concept":54,
-      "id":"App:{Feature}:{Slice}",
-      "tags":[
-        "group",
-        "block"
-      ],
-      "folder":"Slices"
-    },
-    {
-      "concept":41,
-      "id":"App:{Feature}:{Slice}:Contracts.Requests",
-      "types":[
-        35,
-        36
-      ]
-    },
-    {
-      "concept":40,
-      "id":"App:{Feature}:{Slice}:Contracts.Events",
-      "types":[
-        34
-      ]
-    },
-    {
-      "concept":39,
-      "id":"App:{Feature}:{Slice}:Contracts.Commands",
-      "types":[
-        33
-      ]
-    },
-    {
-      "concept":50,
-      "id":"App:{Feature}:{Slice}:Handlers.Requests",
-      "types":[
-        65
-      ],
-      "matches":[
-        {"type":"match","concept":41,"filters":[{"type":"in","concept":54}]}
-      ]
-    },
-    {
-      "concept":48,
-      "id":"App:{Feature}:{Slice}:Handlers.Events",
-      "types":[
-        64
-      ]
-    },
-    {
-      "concept":46,
-      "id":"App:{Feature}:{Slice}:Handlers.Commands",
-      "types":[
-        61
-      ],
-      "matches":[
-        {"type":"match","concept":39,"filters":[{"type":"in","concept":54}]}
-      ]
-    },
-    {
-      "concept":49,
-      "id":"App:{Feature}:{Slice}:Handlers.Events.Hooks",
-      "types":[
-        63,
-        62
-      ],
-      "namePattern":{
-        "start":"",
-        "end":"Hook"
+    ],
+    "rules": [
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 56,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 54
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 45,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 38,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 27,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 55,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 42,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 43,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 56,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 54
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "in",
+                "concept": 54
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 56,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 54
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 50,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 48,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 46,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 56,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 54
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 50,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 48,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 46,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 52
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 3,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 3,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 42,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 43,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 51,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 42,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 51,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 45,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 38,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 27,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 38,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 27,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 45,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 53,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 38,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 27,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 41,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 43,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 55,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 53,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 53,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 48,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 41,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 40,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 39,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 55,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 38,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 27,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 43,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 55,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 55,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 55,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 52
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 50,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 48,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 46,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 49,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 47,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 45,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 38,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 27,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 55,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 42,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 51,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 50,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 49,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 48,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 47,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 46,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 52,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 44,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 42,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 52
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 42,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "in",
+                "concept": 52,
+                "modifiers": [
+                  "other"
+                ]
+              }
+            ]
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 44,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 43,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "in",
+                "concept": 44,
+                "modifiers": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 53,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 44,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 44
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 43,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "in",
+                "concept": 44,
+                "modifiers": [
+                  "other"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 50,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 48,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 46,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 49,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 47,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 44
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 39,
+                "modifiers": [
+                  "open"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [
+                  "open"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 12,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 3,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 26,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 57,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 52,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 12,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 52,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 44,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 44,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 12,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 13,
+                "modifiers": [
+                  "public"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "in",
+                "concept": 12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 13,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 3,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 26,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 57,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 13,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 12,
+                "modifiers": [
+                  "internal"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "in",
+                "concept": 12
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 44,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 37,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 5,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 37,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 11,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 57,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 58,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 53,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 58,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 6,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 58,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 57,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 5,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 14,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 1,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 5,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 2,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 37,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 11,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 57,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 14,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 2,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 11,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 57,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 5,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 2,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 5,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 12,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 44,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 52,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 14,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 42,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 51,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 53,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 58,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 37,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 38,
+              "modifiers": [
+                "withChildren"
+              ],
+              "filters": []
+            },
+            {
+              "concept": 45,
+              "modifiers": [
+                "withChildren"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 42,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 51,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 53,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 58,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 37,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 38,
+                "modifiers": [
+                  "withChildren"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 45,
+                "modifiers": [
+                  "withChildren"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 51,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 42,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 40,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 50,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 48,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 46,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 53,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 58,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 37,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 40,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 48,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 58,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 37,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 53,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 37,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 39,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 50,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 46,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 1,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            },
+            {
+              "concept": 5,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 2,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 3,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 42,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 58,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 37,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 38,
+              "modifiers": [
+                "withChildren"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 3
+            }
+          ]
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 19,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 19,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 3,
+                "modifiers": [
+                  "self"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": []
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 19,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 42,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 51,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 53,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 58,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 37,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 38,
+                "modifiers": [
+                  "withChildren"
+                ],
+                "filters": []
+              },
+              {
+                "concept": 45,
+                "modifiers": [
+                  "withChildren"
+                ],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 3
+              }
+            ]
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 48,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          },
+          "modifiers": [
+            "deny"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 42,
+              "modifiers": [],
+              "filters": []
+            },
+            {
+              "concept": 50,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 8,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 10,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 7,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 5,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 41,
+                "modifiers": [],
+                "filters": []
+              },
+              {
+                "concept": 43,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": [
+              {
+                "type": "under",
+                "concept": 52
+              }
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 5,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "use",
+          "selection": {
+            "entries": [
+              {
+                "concept": 27,
+                "modifiers": [],
+                "filters": []
+              }
+            ],
+            "filters": []
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 14,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "countTypes",
+          "of": 4,
+          "limits": [
+            {
+              "type": "atLeast",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 12,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "countTypes",
+          "of": 28,
+          "limits": [
+            {
+              "type": "exactly",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 12,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "countTypes",
+          "of": 0,
+          "limits": [
+            {
+              "type": "atMost",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 52,
+              "modifiers": [
+                "self"
+              ],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "countTypes",
+          "of": 31,
+          "limits": [
+            {
+              "type": "atLeast",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 44,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "countTypes",
+          "of": 29,
+          "limits": [
+            {
+              "type": "atMost",
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 54,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "count",
+          "concept": 45,
+          "limits": [
+            {
+              "type": "atLeast",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 54,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "count",
+          "concept": 45,
+          "modifiers": [
+            "oneKind"
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 41,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 54
+            }
+          ]
+        },
+        "verb": {
+          "type": "count",
+          "concept": 50,
+          "modifiers": [
+            "self"
+          ],
+          "limits": [
+            {
+              "type": "exactly",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 39,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 54
+            }
+          ]
+        },
+        "verb": {
+          "type": "count",
+          "concept": 46,
+          "modifiers": [
+            "self"
+          ],
+          "limits": [
+            {
+              "type": "exactly",
+              "value": 1
+            }
+          ]
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 41,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": [
+            {
+              "type": "under",
+              "concept": 44
+            }
+          ]
+        },
+        "verb": {
+          "type": "are",
+          "trait": {
+            "type": "anyOf",
+            "of": [
+              "record",
+              "abstract"
+            ]
+          }
+        }
+      },
+      {
+        "selection": {
+          "entries": [
+            {
+              "concept": 43,
+              "modifiers": [],
+              "filters": []
+            }
+          ],
+          "filters": []
+        },
+        "verb": {
+          "type": "are",
+          "trait": "immutable"
+        }
       }
-    },
-    {
-      "concept":47,
-      "id":"App:{Feature}:{Slice}:Handlers.Commands.Hooks",
-      "types":[
-        60,
-        59
-      ],
-      "namePattern":{
-        "start":"",
-        "end":"Hook"
-      }
-    },
-    {
-      "concept":56,
-      "id":"App:{Feature}:{Slice}:Slice.Validators",
-      "types":[
-        30
-      ]
-    },
-    {
-      "concept":2,
-      "id":"Definition",
-      "tags":[
-        "block"
-      ],
-      "folder":"Definition"
-    },
-    {
-      "concept":11,
-      "id":"Core",
-      "tags":[
-        "block",
-        "block-place"
-      ],
-      "folder":"framework/Kernel"
-    },
-    {
-      "concept":16,
-      "id":"Core:KernelParts.App",
-      "folder":"App"
-    },
-    {
-      "concept":17,
-      "id":"Core:KernelParts.Kernels",
-      "folder":"Kernels"
-    },
-    {
-      "concept":6,
-      "id":"Core:Hosts",
-      "folder":"Hosts"
-    },
-    {
-      "concept":21,
-      "id":"Core:KernelParts.Operations",
-      "folder":"Operations"
-    },
-    {
-      "concept":19,
-      "id":"Core:KernelParts.Messages",
-      "folder":"Messages"
-    },
-    {
-      "concept":20,
-      "id":"Core:KernelParts.Modules",
-      "folder":"Modules"
-    },
-    {
-      "concept":23,
-      "id":"Core:KernelParts.Scan",
-      "folder":"Scan"
-    },
-    {
-      "concept":24,
-      "id":"Core:KernelParts.Services",
-      "folder":"Services"
-    },
-    {
-      "concept":25,
-      "id":"Core:KernelParts.Utility",
-      "folder":"Utility"
-    },
-    {
-      "concept":22,
-      "id":"Core:KernelParts.Paths",
-      "folder":"Paths"
-    },
-    {
-      "concept":15,
-      "id":"Core:KernelParts.Analyzers",
-      "folder":"Analyzers"
-    },
-    {
-      "concept":18,
-      "id":"Core:KernelParts.Markers",
-      "folder":"Markers"
-    },
-    {
-      "concept":58,
-      "id":"Views",
-      "folder":"Views"
-    },
-    {
-      "concept":3,
-      "id":"Kernel",
-      "tags":[
-        "block",
-        "kernel-root"
-      ],
-      "folder":"Kernel"
-    },
-    {
-      "concept":42,
-      "id":"Kernel:Domain",
-      "folder":"Domain"
-    },
-    {
-      "concept":51,
-      "id":"Kernel:Infrastructure",
-      "folder":"Infrastructure"
-    },
-    {
-      "concept":53,
-      "id":"Kernel:Presenters",
-      "folder":"Presenters"
-    },
-    {
-      "concept":38,
-      "id":"Kernel:Contracts",
-      "folder":"Contracts"
-    },
-    {
-      "concept":41,
-      "id":"Kernel:Contracts:Contracts.Requests",
-      "types":[
-        35,
-        36
-      ],
-      "folder":"Requests"
-    },
-    {
-      "concept":40,
-      "id":"Kernel:Contracts:Contracts.Events",
-      "types":[
-        34
-      ],
-      "folder":"Events"
-    },
-    {
-      "concept":39,
-      "id":"Kernel:Contracts:Contracts.Commands",
-      "types":[
-        33
-      ],
-      "folder":"Commands"
-    },
-    {
-      "concept":45,
-      "id":"Kernel:Handlers",
-      "folder":"Handlers"
-    },
-    {
-      "concept":50,
-      "id":"Kernel:Handlers:Handlers.Requests",
-      "types":[
-        65
-      ],
-      "folder":"Requests"
-    },
-    {
-      "concept":48,
-      "id":"Kernel:Handlers:Handlers.Events",
-      "types":[
-        64
-      ],
-      "folder":"Events"
-    },
-    {
-      "concept":46,
-      "id":"Kernel:Handlers:Handlers.Commands",
-      "types":[
-        61
-      ],
-      "folder":"Commands"
-    },
-    {
-      "concept":58,
-      "id":"Kernel:Views",
-      "folder":"Views"
-    },
-    {
-      "concept":37,
-      "id":"Kernel:Composition",
-      "folder":"Composition"
-    },
-    {
-      "concept":57,
-      "id":"UmpireLibraries",
-      "folder":"UmpireLibraries",
-      "type":"external",
-      "assembly":"Umpire"
-    },
-    {
-      "concept":8,
-      "id":"FilesLibraries",
-      "folder":"FilesLibraries",
-      "type":"external",
-      "assembly":"Umpire.Files"
-    },
-    {
-      "concept":10,
-      "id":"VersionLibraries",
-      "folder":"VersionLibraries",
-      "type":"external",
-      "assembly":"Umpire.Engine.Versions"
-    },
-    {
-      "concept":7,
-      "id":"ConfigLibraries",
-      "folder":"ConfigLibraries",
-      "type":"external",
-      "assembly":"Umpire.Config"
-    }
-  ],
-  "rules":[
-    {
-      "selection":{
-        "entries":[{"concept":56}],
-        "filters":[{"type":"under","concept":54}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":45},{"concept":38},{"concept":19},{"concept":27},{"concept":55},{"concept":42,"modifiers":["internal"]},{"concept":43}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":56}],
-        "filters":[{"type":"under","concept":54}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41},{"concept":39},{"concept":40}],"filters":[{"type":"in","concept":54}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":56}],
-        "filters":[{"type":"under","concept":54}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41},{"concept":40},{"concept":39},{"concept":50,"modifiers":["self"]},{"concept":48,"modifiers":["self"]},{"concept":46,"modifiers":["self"]}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":56}],
-        "filters":[{"type":"under","concept":54}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41},{"concept":40},{"concept":39},{"concept":50,"modifiers":["self"]},{"concept":48,"modifiers":["self"]},{"concept":46,"modifiers":["self"]}],"filters":[{"type":"under","concept":52}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":42}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":43}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":51}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":42}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":51}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":45,"modifiers":["self"]},{"concept":38,"modifiers":["self"]},{"concept":19},{"concept":27}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":38}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":27}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":45}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":19}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":53}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":38},{"concept":27},{"concept":41,"modifiers":["internal"]},{"concept":40,"modifiers":["internal"]},{"concept":43,"modifiers":["internal"]},{"concept":55,"modifiers":["internal"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":53}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":53}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":48}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":41},{"concept":40},{"concept":39},{"concept":55}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":38},{"concept":27},{"concept":43},{"concept":55}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":55}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41},{"concept":40},{"concept":39}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":55}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41},{"concept":40},{"concept":39}],"filters":[{"type":"under","concept":52}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":50},{"concept":48},{"concept":46},{"concept":49},{"concept":47}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":45},{"concept":38},{"concept":19},{"concept":27},{"concept":39},{"concept":40},{"concept":55},{"concept":42,"modifiers":["internal"]},{"concept":51,"modifiers":["internal"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":50}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":49}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":48}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":47}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":46}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":52}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":44}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":42}],
-        "filters":[{"type":"under","concept":52}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":42,"modifiers":["self"]}],"filters":[{"type":"in","concept":52,"modifiers":["other"]}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":44}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":43}],"filters":[{"type":"in","concept":44,"modifiers":["other"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":53},{"concept":44,"modifiers":["self"]}],
-        "filters":[{"type":"under","concept":44}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":43,"modifiers":["internal"]}],"filters":[{"type":"in","concept":44,"modifiers":["other"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":50},{"concept":48},{"concept":46},{"concept":49},{"concept":47}],
-        "filters":[{"type":"under","concept":44}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":39,"modifiers":["open"]},{"concept":40,"modifiers":["open"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":12,"modifiers":["self"]}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":3},{"concept":26},{"concept":19},{"concept":57},{"concept":52,"modifiers":["internal"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":12,"modifiers":["self"]}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":52,"modifiers":["self"]}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":44,"modifiers":["self"]}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":44,"modifiers":["internal"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":12,"modifiers":["self"]}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":13,"modifiers":["public"]}],"filters":[{"type":"in","concept":12}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":13}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":3},{"concept":26},{"concept":19},{"concept":57}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":13}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":12,"modifiers":["internal"]}],"filters":[{"type":"in","concept":12}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":44,"modifiers":["self"]}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":37}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":5}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":37},{"concept":11},{"concept":57}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":58}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":53}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":58}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":6}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":58}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":57}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":5}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":14}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":1,"modifiers":["self"]}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":5},{"concept":2},{"concept":37},{"concept":11},{"concept":57},{"concept":14}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":2}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":11},{"concept":57}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":5}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":2}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":5}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":12,"modifiers":["self"]}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":44},{"concept":52}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":14}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":42},{"concept":51},{"concept":53},{"concept":58},{"concept":37},{"concept":38,"modifiers":["withChildren"]},{"concept":45,"modifiers":["withChildren"]}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":42},{"concept":51},{"concept":53},{"concept":58},{"concept":37},{"concept":38,"modifiers":["withChildren"]},{"concept":45,"modifiers":["withChildren"]}],"filters":[{"type":"under","concept":3}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":51}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":42}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":40}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":40}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":50}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":48}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":40}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":46}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":39}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":53},{"concept":58},{"concept":37}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41},{"concept":40},{"concept":48}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":58},{"concept":37}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":53}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":37}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":39},{"concept":50},{"concept":46}],"filters":[{"type":"under","concept":3}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":1,"modifiers":["self"]},{"concept":5},{"concept":2},{"concept":3,"modifiers":["self"]}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":19}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":42},{"concept":58},{"concept":37},{"concept":38,"modifiers":["withChildren"]}],
-        "filters":[{"type":"under","concept":3}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":19}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":19}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":3,"modifiers":["self"]}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":19}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":42},{"concept":51},{"concept":53},{"concept":58},{"concept":37},{"concept":38,"modifiers":["withChildren"]},{"concept":45,"modifiers":["withChildren"]}],"filters":[{"type":"under","concept":3}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":48}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41}]},"modifiers":["deny"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":42},{"concept":50}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":8},{"concept":10},{"concept":7}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":5}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":41},{"concept":43}],"filters":[{"type":"under","concept":52}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":5}]
-      },
-      "verb":{"type":"use","selection":{"entries":[{"concept":27}]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":14}]
-      },
-      "verb":{"type":"countTypes","of":4,"limits":[{"type":"atLeast","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":12,"modifiers":["self"]}]
-      },
-      "verb":{"type":"countTypes","of":28,"limits":[{"type":"exactly","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":12,"modifiers":["self"]}]
-      },
-      "verb":{"type":"countTypes","of":0,"limits":[{"type":"atMost","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":52,"modifiers":["self"]}]
-      },
-      "verb":{"type":"countTypes","of":31,"limits":[{"type":"atLeast","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":44}]
-      },
-      "verb":{"type":"countTypes","of":29,"limits":[{"type":"atMost","value":0}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":54}]
-      },
-      "verb":{"type":"count","concept":45,"limits":[{"type":"atLeast","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":54}]
-      },
-      "verb":{"type":"count","concept":45,"modifiers":["oneKind"]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":41}],
-        "filters":[{"type":"under","concept":54}]
-      },
-      "verb":{"type":"count","concept":50,"modifiers":["self"],"limits":[{"type":"exactly","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":39}],
-        "filters":[{"type":"under","concept":54}]
-      },
-      "verb":{"type":"count","concept":46,"modifiers":["self"],"limits":[{"type":"exactly","value":1}]}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":41}],
-        "filters":[{"type":"under","concept":44}]
-      },
-      "verb":{"type":"are","trait":{"type":"anyOf","of":["record","abstract"]}}
-    },
-    {
-      "selection":{
-        "entries":[{"concept":43}]
-      },
-      "verb":{"type":"are","trait":"immutable"}
-    }
-  ]
+    ]
+  },
+  "id": "Umpire.Cli.ToolDefinition"
 }

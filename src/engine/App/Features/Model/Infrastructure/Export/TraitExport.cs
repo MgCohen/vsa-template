@@ -17,7 +17,8 @@ public static class TraitExport {
         Api.AllOf all => new Trait(TraitKind.AllOf, [Of(all.Left), Of(all.Right)]),
         Api.Not not => new Trait(TraitKind.Not, [Of(not.Trait)]),
         _ => throw new NotSupportedException(
-            $"The trait {trait.GetType().FullName} has no form as data. Add it to TraitKind, TraitExport and TraitFit."),
+            $"The trait {trait.GetType().FullName} has no form as data. "
+            + "Add it to TraitKind, TraitExport, TraitTag and AreCheck."),
     };
 
     static Trait Plain(TraitKind kind) => new(kind, []);

@@ -1,6 +1,6 @@
 # Check model
 
-The check model is the check side of the K3 decision (#293). It is a part of the engine core: the feature module `src/engine/App/Features/Model/`. The build job checks with it after each build (ExportModel, then CheckModel). The names and the packages of the check model are working names (K4, K6).
+The check model is the check side of the K3 decision (#293). It is a part of the engine core: the feature module `src/engine/App/Features/Model/`. The build job checks with it after each build (ExportModel, then CheckBlock). The names and the packages of the check model are working names (K4, K6).
 
 ```mermaid
 flowchart LR
@@ -18,13 +18,15 @@ flowchart LR
 
 | Part | Folder | Contains |
 |---|---|---|
-| Facts file facts | `src/engine/App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file, `TypeName`, `FileMark`, `BlockPath`, the v5 file records (`FactsDocument`, `FactsEntry`, `FactsRelation`, `FactsTags`) and the JSON writer (`FactsWriter`): the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
+| Facts file facts | `src/engine/App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file, `TypeName`, `FileMark`, `BlockPath`, the file records (`FactsDocument`, `FactsId`, `FactsEntry`) and the writer of a facts document (`FactsWriter`): the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
 | Model domain | `src/engine/App/Features/Model/Domain/` | The definition data, the check config (`CheckConfig`), the architecture, the report, the JSON reader (`FactsText.Read`) and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the architecture asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
-| State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the architecture of a block from `State/` and `.umpireconfig`), `StateFile`, `FactsTarget` (with `FactsScope`), `FactsCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) `StateCheck` (it loads the state and runs `ModelCheck` for each target), `FactsFile` (the writer of a facts file), `StampScope` (the inputs of the stamp of a block) and `StampFiles` (the stamp files). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
+| State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the architecture of a block from `State/` and `.umpireconfig`), `FactsTarget` (with `FactsScope`), `FactsCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) `StateCheck` (it loads the state and runs `ModelCheck` for each target), `FactsFile` (the reader and the writer of a facts file, through `SafeFile`), `StampScope` (the inputs of the stamp of a block) and `StampFiles` (the stamp files). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
 | Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The definition file and the library facts (`LibraryExport`). Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`) and the writer of the definition file (`DefinitionFile`, public) are in `Infrastructure/` |
 | ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the definition files in the build job and the check job |
-| CheckModel operation | `src/engine/App/Features/Model/Slices/CheckModel/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
-| CheckTypes operation | `src/engine/App/Features/Model/Slices/CheckTypes/` | The checks of each type in a compile (the compile job) |
+| CheckBlock operation | `src/engine/App/Features/Model/Slices/CheckBlock/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
+| Compile load | `src/engine/App/Features/Model/Infrastructure/` | `ArchitectureLoader` (the architecture of a compile project from `State/`), `CompileLoad` (its result) and `CompileChecks` (one load for each project, and the compile checks of one type) |
+| CheckCompilation operation | `src/engine/App/Features/Model/Slices/CheckCompilation/` | The checks of each type in a compile (the compile job) |
+| SaveFacts operation | `src/engine/App/Features/Model/Slices/SaveFacts/` | Writes the facts file of the project at the end of a compile (the compile job) |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | The facts from symbols (`Facts/`, `CompileFacts`). It sends the compile job |
 
 The model domain is generic: no part of it knows a slice or a feature. The domain uses no Roslyn and no package, so the compiler can load the engine core for the analyzer. No part is a package.
@@ -81,17 +83,17 @@ Merge rule of the types:
 
 The load resolves the definition data. It adds the required counts (`DataCounts.Required`) and expands each rule of a base concept to the parts of its sub concepts. The chain of a concept comes first from the bridge (`StateFiles.Bridge`, see F21 in [t3-findings.md](t3-findings.md)), if the job gives one, because it is exact. Else it comes from the base relations of the merged types, then from the library facts that the engine ships. The merged types are found by full name and assembly first, then by full name only. A concept with no chain matches only itself and gives `UMP030802`.
 
-A type gets its part from its file. A partial type is one type with one binding. If the files of a partial type are in two instances, `LocationCheck` gives `UMP020207`. A type with no part of its own in a shared folder gets the part of the type that uses it. The findings are in the report of the check run, not in the architecture.
+A type gets its part from its file. A partial type is one type with one binding. A type with no part of its own in a shared folder gets the part of the type that uses it. The findings are in the report of the check run, not in the architecture.
 
 | Model rule | Findings |
 |---|---|
-| `LocationCheck` | `UMP020201`, `UMP020202`, `UMP020207` |
-| `ContentCheck` | `UMP020204`, `UMP020303` |
+| `ContentCheck` | `UMP020204` |
+| `AreCheck` | `UMP020303` |
 | `ReferenceCheck` | `UMP020101`, `UMP020102`, `UMP020301`, `UMP020302`, `UMP020304` |
 | `BlockPlaceCheck` | `UMP020401`, `UMP020402`, all types only. It gets the folders of each block place and of each inner block from the fact source `BlockFolderSource` (`BlockFolders`), so it reads no folder |
 | `DataCheck` | `UMP030802`, `UMP030803`, all saved data |
 
-A model rule gets the architecture, the types and the report. A report that did not run to its end has `Succeeded` false and a reason. A report with findings can succeed.
+Each model rule is an `ArchCheck`. It declares its codes in `Codes`: a `Code` has the id and its own title. `OnCompile` is false for a check that runs only in the full check. `Check(app, report)` checks all types, and by default it calls `Check(type, app, report)` for each type of `app.Types`. A check of one type overrides the second method, and a check of all types overrides the first. `ArchCheck.Run` runs the checks. A report that did not run to its end has `Succeeded` false and a reason. A report with findings can succeed.
 
 ## Trust
 
@@ -119,11 +121,11 @@ A changed definition file is not current (`UMP030803`). The definition file is o
 
 ## Analyzer
 
-The analyzer entry of the engine sends the compile job, and the CheckTypes operation does the work:
+The analyzer entry of the engine sends the compile job. The CheckCompilation and SaveFacts operations do the work:
 
-1. At the start the engine finds `State/` from the nearest `.umpireconfig` and asks the entry for the declarations of its project (`ModelSource`). It loads the architecture with them.
-2. For each type the entry gives the name, and the engine runs the three checks with the references of that type.
-3. At the end the engine writes `State/Facts/<Assembly>.facts.json` of the project.
+1. At the start the engine finds `State/` from the nearest `.umpireconfig` and asks the entry for the declarations of its project (`ModelSource`). `ArchitectureLoader` loads the architecture with them.
+2. For each type the entry gives the name. `CompileChecks` runs each check with `OnCompile` on that type only, with `Check(type, app, report)`. A type of another project gets no check.
+3. At the end the SaveFacts operation writes `State/Facts/<Assembly>.facts.json` of the project.
 
 It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `DesignTimeBuild` or a compile error. `UmpireSaveFacts` selects another answer for one run. The compile does steps 1 and 2 when `State/Definitions/` has the definition of the block and `UmpireCheck` is not `false`, in an editor and in a build. In the first build of a block it only writes the facts, because the build job writes the definition file after the compile. The analyzer writes a facts file only for a compilation that obeys the two rules below (`FactsScope`). Reason: a Unity project has many package assemblies, and their facts files are large.
 
@@ -132,7 +134,7 @@ It writes only in a compiler process (`csc`, `VBCSCompiler`), and not with `Desi
 
 The `notCompiled` list of a facts file leaves out the files in the ignored folders.
 
-An editor compile reads `State/` of the last build (`ModelRun.Load`):
+An editor compile reads `State/` of the last build (`ArchitectureLoader.Load`):
 
 | Case | Result |
 |---|---|
@@ -159,7 +161,7 @@ The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors
 
 ## Check job with the model
 
-`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckModel operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning.
+`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckBlock operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning.
 
 | Exit code | Meaning |
 |---|---|

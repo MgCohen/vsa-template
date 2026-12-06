@@ -1,6 +1,7 @@
 using Changes.Domain.Shared;
 using Changes.Infrastructure;
 using Facts.Domain.Shared;
+using Facts.Infrastructure.Json;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Tests.Shared;
@@ -25,7 +26,8 @@ public sealed class ChangesTests {
 
         Assert.That(result.ExitCode, Is.Zero, string.Join("\n", result.Lines));
         var stamp = RunEngineTests.BlockStampFiles(notes).Single(file => Path.GetFileName(file) == "root.stamp");
-        Assert.That(StampFiles.Read(stamp)?.Path, Is.EqualTo("."));
+        var stamps = StampFiles.In(new JsonFiles([]), Path.GetDirectoryName(stamp)!);
+        Assert.That(StampFiles.Read(stamps, ".")?.Id, Is.EqualTo("."));
     }
 
     [Test]
@@ -64,7 +66,7 @@ public sealed class ChangesTests {
     [Test]
     public async Task The_inputs_have_the_definition_data_the_facts_and_the_config_of_the_block() {
         await RunEngineTests.Run(project: notes);
-        var read = Scope(notes, RootConfig.Find(notes)!.Folder).Read(null);
+        var read = Read(Scope(notes, RootConfig.Find(notes)!.Folder));
 
         Assert.That(read.Definition, Has.Length.EqualTo(64));
         Assert.That(read.Facts.Select(f => f.Name), Has.Some.EqualTo("Notes.facts.json"));
@@ -80,11 +82,11 @@ public sealed class ChangesTests {
             var facts = Directory.CreateDirectory(Path.Combine(root, "State", "Facts")).FullName;
             var other = Path.Combine(facts, "Other.facts.json");
             File.WriteAllText(other, "{\"block\":\"Other\",\"types\":[]}");
-            var before = Scope(block, root).Read(null).Facts;
+            var before = Read(Scope(block, root)).Facts;
 
             File.WriteAllText(other, "{\"block\":\"Other\",\"types\":[1]}");
 
-            Assert.That(Scope(block, root).Read(null).Facts, Is.Not.EqualTo(before));
+            Assert.That(Read(Scope(block, root)).Facts, Is.Not.EqualTo(before));
         } finally {
             TempFolder.Delete(root);
         }
@@ -98,10 +100,10 @@ public sealed class ChangesTests {
             var job = Directory.CreateDirectory(Path.Combine(root, "app")).FullName;
             var config = Path.Combine(job, ".umpireconfig");
             File.WriteAllText(config, "umpire.check.ignored_folders = \"A\"\n");
-            var before = Scope(block, job, config).Read(null).Configs;
+            var before = Read(Scope(block, job, config)).Configs;
 
             File.WriteAllText(config, "umpire.check.ignored_folders = \"B\"\n");
-            var after = Scope(block, job, config).Read(null).Configs;
+            var after = Read(Scope(block, job, config)).Configs;
 
             Assert.That(after, Is.Not.EqualTo(before));
             Assert.That(after.Select(c => c.Name), Is.EqualTo(new[] { ".umpireconfig" }));
@@ -116,10 +118,10 @@ public sealed class ChangesTests {
         try {
             File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
             var inner = Directory.CreateDirectory(Path.Combine(root, "App", "Store")).FullName;
-            var before = Scope(root, root).Read(null).Configs;
+            var before = Read(Scope(root, root)).Configs;
 
             File.WriteAllText(Path.Combine(inner, ".umpireconfig"), "umpire.architecture = \"A, B\"\n");
-            var after = Scope(root, root).Read(null).Configs;
+            var after = Read(Scope(root, root)).Configs;
 
             Assert.That(after, Is.Not.EqualTo(before));
             Assert.That(after.Select(c => c.Name), Is.EquivalentTo(new[] { ".umpireconfig", "App/Store/.umpireconfig" }));
@@ -176,6 +178,8 @@ public sealed class ChangesTests {
 
     static string Deps(string version) =>
         $"{{\"libraries\":{{\"Umpire/{version}\":{{\"type\":\"package\"}}}}}}";
+
+    static StampState Read(StampScope scope) => scope.Read(null, StampFiles.In(new JsonFiles([]), scope.Folder));
 
     static StampScope Scope(string block, string root, params string[] jobConfigs) {
         var state = Path.Combine(root, "State");

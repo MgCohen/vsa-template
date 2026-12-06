@@ -1,66 +1,58 @@
 namespace Umpire.CheckModel;
 
 public sealed class Part {
-    readonly PartDefinition definition;
+    readonly DataPart row;
+    readonly HashSet<string> bases;
     readonly List<Part> children = [];
 
-    Part(PartDefinition definition, Part? parent, int position) {
-        this.definition = definition;
+    internal Part(
+        DataPart row,
+        Part? parent,
+        TypeName concept,
+        IEnumerable<string> bases,
+        IReadOnlyList<TypeName> types,
+        TypeName? takenBy) {
+        this.row = row;
+        this.bases = new HashSet<string>(bases, StringComparer.Ordinal) { concept.FullName };
         Parent = parent;
-        Position = position;
-        Path = PathOf(definition, parent);
+        Concept = concept;
+        Types = types;
+        TakenBy = takenBy;
+        Path = PathOf(row, concept, parent);
         Ancestry = [this, .. parent?.Ancestry ?? []];
         Groups = [.. Ancestry.Where(p => p.IsGroup)];
+        parent?.children.Add(this);
     }
 
-    public int Position { get; }
+    public string Id => row.Id;
     public Part? Parent { get; }
-    public IReadOnlyList<Part> Children => children;
     public IReadOnlyList<Part> Ancestry { get; }
     public IReadOnlyList<Part> Groups { get; }
+    public TypeName Concept { get; }
+    public string Name => Concept.Display;
     public string Path { get; }
-    public string Name => definition.Concept.Display;
-    public TypeName Concept => definition.Concept;
-    public string Folder => definition.Folder ?? "";
-    public TypeName? TakenBy => definition.TakenBy;
-    public string? External => definition.External;
+    public string Folder => row.Folder ?? "";
+    public bool HasFolder => row.Folder is not null;
+    public bool IsGroup => row.Has(PartTag.Group);
+    public bool IsBlockPlace => row.Has(PartTag.BlockPlace);
+    public bool IsKernelRoot => row.Has(PartTag.KernelRoot);
+    public bool IsApp => Is(Parts.AppConcept);
+    public string? External => row.Type == DataPart.External ? row.Assembly : null;
     public bool IsExternal => External is not null;
-    public bool HasFolder => definition.Folder is not null;
-    public bool IsGroup => definition.IsGroup;
-    public bool IsBlockPlace => definition.IsBlockPlace;
-    public bool IsKernelRoot => definition.IsKernelRoot;
-    public bool IsBlock => definition.IsBlock;
-    public bool IsApp => definition.IsApp;
-    public PartOptions Options => definition.Options;
-    public IReadOnlyList<TypeName> Types => definition.Types;
-    public NameRule? NameRule => definition.Name;
+    public IReadOnlyList<TypeName> Types { get; }
+    public TypeName? TakenBy { get; }
     public bool IsInParentFolder => !HasFolder && !IsGroup;
     public IReadOnlyList<Part> InThisFolder =>
         [.. children.Where(c => c.IsInParentFolder).SelectMany(c => new[] { c }.Concat(c.InThisFolder))];
 
-    public static IReadOnlyList<Part> All(Definition definition) {
-        var all = new List<Part>();
-        foreach (var part in definition.Parts) {
-            Add(part, null, all);
-        }
-        return all;
-    }
+    public bool Is(string concept) => bases.Contains(concept);
 
-    public bool Holds(Part other) => other.Ancestry.Contains(this);
+    public bool IsUnder(string concept) => Ancestry.Any(p => p.Is(concept));
 
-    static void Add(PartDefinition definition, Part? parent, List<Part> all) {
-        var part = new Part(definition, parent, all.Count);
-        all.Add(part);
-        parent?.children.Add(part);
-        foreach (var child in definition.Children) {
-            Add(child, part, all);
-        }
-    }
+    public override string ToString() => Name;
 
-    static string PathOf(PartDefinition definition, Part? parent) {
-        var own = definition.IsGroup
-            ? $"{definition.Folder}/{{{definition.Concept.Display.ToLowerInvariant()}}}"
-            : definition.Folder;
+    static string PathOf(DataPart row, TypeName concept, Part? parent) {
+        var own = row.Has(PartTag.Group) ? $"{row.Folder}/{{{concept.Display.ToLowerInvariant()}}}" : row.Folder;
         if (parent is null || own is null) {
             return own ?? parent?.Path ?? "";
         }

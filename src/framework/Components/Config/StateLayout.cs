@@ -1,46 +1,41 @@
 namespace Umpire.Config;
 
-using System.Text.RegularExpressions;
-
 public sealed class StateLayout {
     public const string DefinitionsFolder = "Definitions";
     public const string FactsFolder = "Facts";
     public const string StampsFolder = "Stamps";
     public const string DefinitionExtension = ".definition.json";
     public const string FactsExtension = ".facts.json";
+    public const string StampExtension = ".stamp";
     const char FrameworkSeparator = ';';
-    const string LibraryExtension = ".json";
-    static readonly Regex TargetSuffix =
-        new(@"^(?<project>.+)\.(?<target>net\d+(\.\d+)?(-[A-Za-z0-9.]+)?|netstandard\d+\.\d+|netcoreapp\d+\.\d+)$", RegexOptions.Compiled);
 
-    public StateLayout(string folder) {
+    public StateLayout(string folder, StatePaths? paths = null) {
         Folder = Path.GetFullPath(folder);
+        Paths = paths ?? new StatePaths();
     }
 
     public string Folder { get; }
 
-    public string Definitions => Path.Combine(Folder, DefinitionsFolder);
+    public StatePaths Paths { get; }
 
-    public string Facts => Path.Combine(Folder, FactsFolder);
+    public string Definitions => Path.GetFullPath(Path.Combine(Folder, Paths.Definitions));
 
-    public string Stamps => Path.Combine(Folder, StampsFolder);
+    public string Facts => Path.GetFullPath(Path.Combine(Folder, Paths.Facts));
+
+    public string Stamps => Path.GetFullPath(Path.Combine(Folder, Paths.Stamps));
+
+    public static StateLayout For(string folder, string? root = null) =>
+        new(folder, (RootConfig.OwnerOf(folder) ?? (root is null ? null : RootConfig.Find(root)))?.Paths);
 
     public static string DefinitionFileName(string fullTypeName) => fullTypeName + DefinitionExtension;
 
     public static string FactsFileName(string assembly, string? targetFrameworks, string? targetFramework) =>
-        FrameworkCount(targetFrameworks) > 1 && targetFramework is { Length: > 0 } framework
-            ? assembly + "." + framework.Trim() + FactsExtension
+        FactsTargetOf(targetFrameworks, targetFramework) is { } framework
+            ? assembly + "." + framework + FactsExtension
             : assembly + FactsExtension;
 
-    public static FactsFileParts PartsOf(string file) {
-        var name = Path.GetFileName(file);
-        var stem = name.EndsWith(FactsExtension, StringComparison.OrdinalIgnoreCase)
-            ? name.Substring(0, name.Length - FactsExtension.Length)
-            : name.EndsWith(LibraryExtension, StringComparison.OrdinalIgnoreCase) ? name.Substring(0, name.Length - LibraryExtension.Length) : name;
-        return TargetSuffix.Match(stem) is { Success: true } match
-            ? new FactsFileParts(match.Groups["project"].Value, match.Groups["target"].Value)
-            : new FactsFileParts(stem, null);
-    }
+    public static string? FactsTargetOf(string? targetFrameworks, string? targetFramework) =>
+        FrameworkCount(targetFrameworks) > 1 && targetFramework is { Length: > 0 } framework ? framework.Trim() : null;
 
     public string DefinitionFile(string fullTypeName) =>
         Path.Combine(Definitions, DefinitionFileName(fullTypeName));

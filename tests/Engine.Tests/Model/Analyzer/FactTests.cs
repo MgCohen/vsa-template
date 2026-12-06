@@ -1,5 +1,6 @@
 namespace CheckModel.Tests;
 
+using StateHelpers;
 using Umpire.CheckModel;
 using UmpireEngine;
 
@@ -160,7 +161,7 @@ public sealed class FactTests {
         build.Write("Ui/All.cs", Source);
         var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
 
-        Assert.That(FactsText.Read(facts.Write()).Write(), Is.EqualTo(facts.Write()));
+        Assert.That(StateText.Write(FactsText.Read(StateText.Write(facts))), Is.EqualTo(StateText.Write(facts)));
     }
 
     static TypeFacts Facts(string name) {

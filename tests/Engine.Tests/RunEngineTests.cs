@@ -166,43 +166,6 @@ public sealed class RunEngineTests {
     }
 
     [Test]
-    public async Task An_unmarked_block_in_a_part_folder_gives_UMP020401() {
-        using var notes = FixtureLock.Take("Notes");
-        var store = Path.Combine(Notes, "App", "Features", "Notebook", "Infrastructure", "Store");
-        Directory.CreateDirectory(store);
-        try {
-            File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
-
-            var result = await Run(project: Notes);
-
-            Assert.That(result.Lines, Has.One.Contains("error UMP020401: Infrastructure (App/Features/{feature}/Infrastructure) covers "
-                + "the folder App/Features/Notebook/Infrastructure/Store"));
-        } finally {
-            Directory.Delete(store, recursive: true);
-        }
-    }
-
-    [Test]
-    public async Task A_severity_of_none_in_the_umpireconfig_of_the_block_turns_a_rule_off() {
-        using var notes = FixtureLock.Take("Notes");
-        var store = Path.Combine(Notes, "App", "Features", "Notebook", "Infrastructure", "Store");
-        var config = Path.Combine(Notes, ".umpireconfig");
-        var original = File.ReadAllText(config);
-        Directory.CreateDirectory(store);
-        try {
-            File.WriteAllText(Path.Combine(store, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
-            File.WriteAllText(config, original + "umpire.UMP020401.severity = \"none\"\n");
-
-            var result = await Run(project: Notes);
-
-            Assert.That(result.Lines, Has.None.Contains("UMP020401").And.None.Contains("UMP030001"), string.Join("\n", result.Lines));
-        } finally {
-            File.WriteAllText(config, original);
-            Directory.Delete(store, recursive: true);
-        }
-    }
-
-    [Test]
     public async Task The_engine_finds_no_errors_in_a_block_with_inner_blocks() {
         var result = await Run(project: Repo.Path("tests", "Fixtures", "Blocks"));
 

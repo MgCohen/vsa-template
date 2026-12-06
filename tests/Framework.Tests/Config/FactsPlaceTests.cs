@@ -5,14 +5,13 @@ namespace Framework.Tests.Config;
 using Umpire.Config;
 
 public sealed class FactsPlaceTests {
-    [TestCase("Umpire.Engine.facts.json", "Umpire.Engine", null)]
-    [TestCase("Data.net8.0.facts.json", "Data", "net8.0")]
-    [TestCase("Game.net8.0-windows10.0.19041.0.facts.json", "Game", "net8.0-windows10.0.19041.0")]
-    [TestCase("Kit.netstandard2.0.facts.json", "Kit", "netstandard2.0")]
-    [TestCase("System.Net.Http.json", "System.Net.Http", null)]
-    [TestCase("Unity.Netcode.facts.json", "Unity.Netcode", null)]
-    public void The_file_name_gives_the_project_and_the_target(string file, string project, string? target) =>
-        Assert.That(StateLayout.PartsOf(Path.Combine("State", "Facts", file)), Is.EqualTo(new FactsFileParts(project, target)));
+    [TestCase("Umpire.Engine", null, null, "Umpire.Engine.facts.json")]
+    [TestCase("Data", "net8.0", "net8.0", "Data.facts.json")]
+    [TestCase("Data", "net8.0;net10.0", "net8.0", "Data.net8.0.facts.json")]
+    [TestCase("Game", "net8.0-windows10.0.19041.0;net10.0", "net8.0-windows10.0.19041.0", "Game.net8.0-windows10.0.19041.0.facts.json")]
+    public void The_file_name_has_the_target_only_with_two_or_more_targets(
+        string assembly, string? targets, string? target, string file) =>
+        Assert.That(StateLayout.FactsFileName(assembly, targets, target), Is.EqualTo(file));
 
     [TestCase(new[] { "App/Ui/Screen.cs", "App/Data/Store.cs" }, "App")]
     [TestCase(new[] { "App/Ui/Screen.cs" }, "App/Ui")]

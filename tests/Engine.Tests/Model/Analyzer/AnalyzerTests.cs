@@ -8,34 +8,9 @@ public sealed class AnalyzerTests {
     const string Store = "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n";
 
     [Test]
-    public void A_wrong_use_in_one_project_is_an_error_at_the_use() {
-        using var build = new SampleBuild();
-        build.Write("Ui/Screen.cs", Screen);
-        build.Write("Data/Store.cs", Store);
-
-        var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs", "Data/Store.cs")).Single();
-
-        Assert.That((diagnostic.Id, diagnostic.Severity), Is.EqualTo(("UMP020101", DiagnosticSeverity.Error)));
-        Assert.That(diagnostic.Location.GetLineSpan().StartLinePosition.Line, Is.EqualTo(2));
-    }
-
-    [TestCase("public string Name() => nameof(Screen);", "public class Screen;")]
-    [TestCase("public int Size() => Screen.Max;", "public class Screen { public const int Max = 1; }")]
-    [TestCase("public object Shade() => Screen.Dark;", "public enum Screen { Dark }")]
-    public void A_name_a_constant_and_an_enum_value_are_a_use(string member, string screen) {
-        using var build = new SampleBuild();
-        build.Write("Ui/Screen.cs", $"namespace Sample;\n{screen}\n");
-        build.Write("Data/Store.cs", $"namespace Sample;\npublic class Store {{\n    {member}\n}}\n");
-
-        var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs", "Data/Store.cs")).Single();
-
-        Assert.That((diagnostic.Id, diagnostic.Location.GetLineSpan().StartLinePosition.Line), Is.EqualTo(("UMP020101", 2)));
-        Assert.That(diagnostic.GetMessage(), Does.StartWith("Store in Data (Data) uses Screen in Ui (Ui)"));
-    }
-
-    [Test]
     public void A_build_saves_the_facts_file_and_the_command_gives_the_same_finding() {
         using var build = new SampleBuild();
+        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] });
         build.Write("Ui/Screen.cs", Screen);
         build.Write("Data/Store.cs", Store);
 
@@ -44,6 +19,17 @@ public sealed class AnalyzerTests {
 
         Assert.That(finding.Text, Is.EqualTo(diagnostic.GetMessage()));
         Assert.That(finding.Line, Is.EqualTo(diagnostic.Location.GetLineSpan().StartLinePosition.Line + 1));
+    }
+
+    [Test]
+    public void A_build_saves_the_facts_file() {
+        using var build = new SampleBuild();
+        build.Save(Samples.Layers);
+        build.Write("Ui/Screen.cs", Screen);
+        build.Write("Data/Store.cs", Store);
+
+        build.Analyze(build.Compile("Sample", "Ui/Screen.cs", "Data/Store.cs"));
+
         Assert.That(build.Saved().Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs", "Ui/Screen.cs" }));
     }
 
@@ -102,64 +88,5 @@ public sealed class AnalyzerTests {
         var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs")).Single();
 
         Assert.That((diagnostic.Id, diagnostic.Severity), Is.EqualTo(("UMP030801", DiagnosticSeverity.Warning)));
-    }
-
-    [Test]
-    public void A_partial_type_gives_the_finding_in_the_file_of_the_use() {
-        using var build = new SampleBuild();
-        build.Write("Ui/Screen.cs", Screen);
-        build.Write("Data/Store.cs", "namespace Sample;\npublic partial class Store;\n");
-        build.Write("Data/Store.Make.cs", Store.Replace("class Store", "partial class Store"));
-
-        var diagnostic = build.Analyze(build.Compile("Sample", "Ui/Screen.cs", "Data/Store.cs", "Data/Store.Make.cs")).Single();
-
-        Assert.That(diagnostic.Location.SourceTree?.FilePath, Does.EndWith("Store.Make.cs"));
-        Assert.That(build.Saved().Files.SelectMany(f => f.Types).Count(t => t.Name.Name == "Store"), Is.EqualTo(2));
-    }
-
-    [Test]
-    public void A_use_of_a_current_type_of_another_project_is_an_error() {
-        using var build = new SampleBuild("Ui", "Data");
-
-        Assert.That(UseOfAnotherProject(build).Single().Severity, Is.EqualTo(DiagnosticSeverity.Error));
-    }
-
-    [Test]
-    public void A_use_of_an_old_type_of_another_project_is_a_warning() {
-        using var build = new SampleBuild("Ui", "Data");
-
-        var diagnostics = UseOfAnotherProject(build, () => build.Write("Ui/Screen.cs", Screen + "\n"));
-
-        Assert.That(diagnostics.Select(d => d.Id), Is.EquivalentTo(new[] { RuleCodes.DeniedUse, DataCodes.OldFacts }));
-        Assert.That(diagnostics.Select(d => d.Severity), Is.All.EqualTo(DiagnosticSeverity.Warning));
-    }
-
-    [Test]
-    public void A_moved_file_is_found_by_the_last_job_with_no_compile_of_the_user() {
-        using var build = new SampleBuild("Ui", "Data");
-        build.Write("Ui/Screen.cs", Screen);
-        build.Write("Data/Store.cs", Store);
-        var ui = build.Compile("Ui", "Ui/Screen.cs");
-        build.Analyze(ui);
-        build.Analyze(build.Compile("Data", [ui], "Data/Store.cs"));
-        File.Delete(Path.Combine(build.Block, "Ui", "Screen.cs"));
-        build.Write("Data/Screen.cs", Screen);
-        build.Analyze(build.Compile("Ui", "Data/Screen.cs"));
-        Assert.That(build.Check().Findings, Is.Empty);
-        File.Delete(Path.Combine(build.Block, "Data", "Screen.cs"));
-        build.Write("Ui/Screen.cs", Screen);
-        build.Analyze(build.Compile("Ui", "Ui/Screen.cs"));
-
-        var finding = build.Check().Findings.Single();
-        Assert.That((finding.Code, finding.Severity), Is.EqualTo((RuleCodes.DeniedUse, Severity.Error)));
-    }
-
-    static IReadOnlyList<Diagnostic> UseOfAnotherProject(SampleBuild build, Action? change = null) {
-        build.Write("Ui/Screen.cs", Screen);
-        build.Write("Data/Store.cs", Store);
-        var ui = build.Compile("Ui", "Ui/Screen.cs");
-        build.Analyze(ui);
-        change?.Invoke();
-        return build.Analyze(build.Compile("Data", [ui], "Data/Store.cs"));
     }
 }

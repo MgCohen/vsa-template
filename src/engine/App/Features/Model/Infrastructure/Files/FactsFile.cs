@@ -1,14 +1,28 @@
 namespace Umpire.CheckModel;
 
+using Facts.Infrastructure.Json;
+using Umpire.Config;
 using Umpire.Utility;
 
 public static class FactsFile {
-    public static bool Save(string file, ProjectFacts facts) => StateFile.Save(file, facts.Write(), touch: true);
+    public static bool Save(string file, FactsId id, ProjectFacts facts) {
+        var files = In(FolderOf(file));
+        if (!string.Equals(files.FileOf(id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
+            throw new ArgumentException(
+                $"The facts file {file} does not have the name of its id {id.Name}.", nameof(file));
+        }
+        return SafeFile.Write(file, FactsText.Write(FactsWriter.Document(facts, id)), touches: true);
+    }
 
-    public static bool SaveLibrary(string file, ProjectFacts facts) => StateFile.Save(file, facts.Write());
+    public static bool SaveLibrary(string file, ProjectFacts facts) =>
+        SafeFile.Write(file, FactsText.Write(FactsWriter.Document(facts, new FactsId(facts.Project))), touches: false);
 
-    public static bool Save(string file, ProjectFacts facts, string root) =>
-        Save(file, root.Length == 0 ? facts : RelativeTo(facts, root));
+    public static ProjectFacts Read(string file) => FactsText.Read(TextOf(file));
+
+    public static FactsDocument Document(string file) => FactsText.Document(TextOf(file));
+
+    public static JsonFileRepository<FactsDocument, FactsId> In(string folder) =>
+        JsonFiles.Default.In<FactsDocument, FactsId>(folder, StateLayout.FactsExtension, id => id.Name);
 
     public static ProjectFacts RelativeTo(ProjectFacts facts, string root) {
         var from = facts.Root is { Length: > 0 } given ? given : root;
@@ -18,6 +32,11 @@ public static class FactsFile {
             NotCompiled = [.. facts.NotCompiled.Select(path => PathOf(from, root, path))],
         };
     }
+
+    static string TextOf(string file) => SafeFile.Read(file)
+        ?? throw new FileNotFoundException($"The facts file {file} does not exist.", file);
+
+    static string FolderOf(string file) => Path.GetDirectoryName(Path.GetFullPath(file))!;
 
     static string PathOf(string from, string root, string path) =>
         RelativePath.Of(root, BlockPath.In(from, path)).Replace(Path.DirectorySeparatorChar, '/');

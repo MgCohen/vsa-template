@@ -9,23 +9,13 @@ public sealed record DefinitionData(
     IReadOnlyList<FolderAlias> FolderAliases,
     IReadOnlyList<DataPart> Parts,
     IReadOnlyList<DataRule> Rules) {
-    public const int CurrentVersion = 4;
-    const string VersionKey = "version";
+    public const int CurrentVersion = 5;
 
     public TypeName NameType => Types[Name].TypeName;
 
     public string? KernelName => Kernel is { } kernel ? Types[kernel].Name : null;
 
-    public static bool IsCurrent(string text) =>
-        JsonParser.Parse(text) is Dictionary<string, object?> fields && fields.TryGetValue(VersionKey, out var version)
-        && version is long number && number == CurrentVersion;
-
-    public string Write() => JsonWriter.Write(this);
-
-    public static DefinitionData Read(string text) {
-        var data = JsonReader.Read<DefinitionData>(text);
-        return data.Version == CurrentVersion
-            ? DataIndexCheck.Run(data)
-            : throw new FormatException($"The definition data has the version {data.Version}. This tool reads {CurrentVersion}.");
-    }
+    public static DefinitionData Checked(DefinitionData data) => data.Version == CurrentVersion
+        ? DataIndexCheck.Run(data)
+        : throw new FormatException($"The definition data has the version {data.Version}. This tool reads {CurrentVersion}.");
 }

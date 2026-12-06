@@ -1,6 +1,10 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Architecture;
+
 public sealed record FactsEntry(
-    bool Local, string Name, string Assembly, IReadOnlyList<string> Paths, IReadOnlyList<ITypeTag> Tags, IReadOnlyList<FactsRelation> Relations) {
-    public TypeName TypeName => new(Name, Assembly);
+    TypeRef Ref, bool Local, IReadOnlyList<string> Paths, IReadOnlyTagSet<TypeTag> Tags, IReadOnlyList<Relation> Relations) {
+    public TypeName TypeName => new(Ref.FullName, Ref.Assembly);
+
+    public ArchType Type => new(Ref, Tags, Relations);
 }

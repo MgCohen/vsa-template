@@ -1,30 +1,49 @@
 namespace Umpire.CheckModel;
 
-public sealed class Map {
-    readonly Func<TypeName, Placement?> placementOf;
+using Umpire.Architecture;
 
-    public Map(IReadOnlyList<TypeBinding> bindings, Func<TypeName, Placement?> placementOf) {
-        Bindings = bindings;
-        this.placementOf = placementOf;
+public sealed class Map {
+    readonly Dictionary<TypeRef, Instance> byType = [];
+    readonly HashSet<TypeRef> helpers = [];
+    readonly Dictionary<TypeRef, IReadOnlyList<TypeRef>> neighbors = [];
+
+    Map(
+        IReadOnlyList<Instance> instances,
+        IEnumerable<TypeRef> helpers,
+        IReadOnlyList<IReadOnlyList<TypeRef>> groups,
+        IReadOnlyList<SharedFolder> conflicts) {
+        Conflicts = conflicts;
+        foreach (var instance in instances) {
+            byType[instance.Type] = instance;
+        }
+        this.helpers.UnionWith(helpers);
+        foreach (var group in groups) {
+            foreach (var type in group) {
+                neighbors[type] = group;
+            }
+        }
     }
 
-    public IReadOnlyList<TypeBinding> Bindings { get; }
+    public IReadOnlyList<SharedFolder> Conflicts { get; }
 
-    public IReadOnlyList<Instance> Instances => [.. Bindings
-        .Select(b => placementOf(b.Type) is { } placement ? new Instance(placement.Part, placement.Values, placement.Path) : null)
-        .OfType<Instance>()
-        .GroupBy(i => new InstanceKey(i.Part, i.Path))
-        .Select(g => g.First())];
+    public Instance? Of(TypeRef type) => byType.TryGetValue(type, out var instance) ? instance : null;
 
-    public IReadOnlyList<Instance> GroupInstances => [.. Instances
-        .SelectMany(i => i.Part.Groups.Where(p => i.Values.ContainsKey(p.Name))
-            .Select(group => new Instance(group, ValuesOf(group, i.Values), PathOf(group, i.Values))))
-        .GroupBy(i => new InstanceKey(i.Part, i.Path))
-        .Select(g => g.First())];
+    public bool FollowsUser(TypeRef type) => helpers.Contains(type);
 
-    static Dictionary<string, string> ValuesOf(Part group, IReadOnlyDictionary<string, string> values) =>
-        group.Groups.Where(p => values.ContainsKey(p.Name)).ToDictionary(p => p.Name, p => values[p.Name]);
+    public IReadOnlyList<TypeRef>? NeighborsOf(TypeRef type) =>
+        neighbors.TryGetValue(type, out var group) ? group : null;
 
-    static string PathOf(Part group, IReadOnlyDictionary<string, string> values) =>
-        values.Aggregate(group.Path, (path, value) => path.Replace($"{{{value.Key.ToLowerInvariant()}}}", value.Value));
+    internal static Map Of(IReadOnlyList<SourceType> types, Binder binder) {
+        var bound = new Dictionary<SourceType, Bound>();
+        foreach (var type in types) {
+            if (binder.Bind(type) is { } found) {
+                bound[type] = found;
+            }
+        }
+        var groups = binder.Follow(types, bound);
+        var instances = types.Where(bound.ContainsKey)
+            .Select(t => new Instance(t.Ref, bound[t].Part, bound[t].Path, binder.FilesOf(t))).ToList();
+        var helpers = types.Where(t => bound.TryGetValue(t, out var b) && b.FollowsUser).Select(t => t.Ref);
+        return new Map(instances, helpers, groups, binder.Conflicts);
+    }
 }

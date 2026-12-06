@@ -7,7 +7,7 @@ flowchart LR
     C["compile: analyzer entry"] -->|writes| S["State/Facts/"]
     D[Definition: Umpire.Architecture] --> E["ExportModel"]
     E -->|writes| J["State/Definitions/"]
-    S --> M["CheckModel: architecture"]
+    S --> M["CheckBlock: architecture"]
     J --> M
     M --> F["Finding (code, severity, message, file, line)"]
 ```
@@ -466,7 +466,7 @@ rules.Type<HttpClient>().OnlyIn<Infrastructure>();       // only Infrastructure 
 | Source file only in `obj/` or `bin/`, or in a folder whose name starts with `.` or ends with `~` (for example `Polyfills~/`) | Not checked |
 | Helper type in a `InParentFolder` folder | The part of the first type that uses it ("follows user") |
 | Helper type with no user in a `InParentFolder` folder | The part of its nearest base type in the same folder ("follows base"). For example, a rule class that the engine finds by reflection follows its base class |
-| Source file in no part folder | None: `UMP020202` |
+| Source file in no part folder | None. The type has no part |
 | Source file out of the block folder | Not checked |
 | Source file in no folder alias (if the definition has aliases) | Not checked. If an `External` part names its assembly, the `External` part, as for a source file out of the block folder |
 
@@ -531,24 +531,13 @@ The engine knows no host build system. A host that compiles the app in its own w
 
 ## The architecture findings
 
-The build job and the check job check with the check model: ExportModel, then CheckModel. The model rules are in `src/engine/App/Features/Model/Domain/Rules/`, and `RuleCodes` holds their codes. ExportModel gives the setup findings `UMP020205` and `UMP020206`. See `check-model.md`.
+The build job and the check job check with the check model: ExportModel, then CheckBlock. The model rules are in `src/engine/App/Features/Model/Domain/Rules/`, and `RuleCodes` holds their codes. ExportModel gives the setup findings `UMP020205` and `UMP020206`. See `check-model.md`.
 
 | ID | Model rule | Severity | Problem |
 |---|---|---|---|
-| `UMP020101` | `ReferenceCheck` | Error | A type uses a part that the rules deny |
-| `UMP020102` | `ReferenceCheck` | Error | A type exposes a part with more access than its rule allows |
-| `UMP020201` | `LocationCheck` | Error | A type is not assignable to the `OfType` of its part |
-| `UMP020202` | `LocationCheck` | Error | A type is in a folder that the definition does not have |
-| `UMP020207` | `LocationCheck` | Error | A partial type has files in two instances. A generated file and a file outside the block do not count |
-| `UMP020204` | `ContentCheck` | Error | A type name does not obey the name rule of its part (see "Content of a part") |
 | `UMP020205` | ExportModel | Warning | A reference folder (`umpire.check.references`, `--references`) does not exist, so the checks do not read its DLLs |
 | `UMP020206` | ExportModel | Warning | A value in `umpire.check.folder_aliases` is not a list of folders, so the checks do not use it |
-| `UMP020301` | `ReferenceCheck` | Error | A count of the definition is not in its limit (see "Counts and matches") |
-| `UMP020302` | `ReferenceCheck` | Error | A match of the definition does not hold (see "Counts and matches") |
-| `UMP020303` | `ContentCheck` | Error | A type does not have the traits that `Are` of its part needs (see "Content of a part") |
-| `UMP020304` | `ReferenceCheck` | Error | Code outside the parts of `Type<T>().OnlyIn<S>()` uses `T` (see "Content of a part") |
-| `UMP020401` | `BlockPlaceCheck` | Error | A part of the definition covers the folder of another block (see "Blocks and check entries") |
-| `UMP020402` | `BlockPlaceCheck` | Error | A block place folder (`AddBlock<T>()`, `AddBlockGroup<T>()`) holds no check entry. A place with no folder is the DLL form |
+| `UMP020303` | `AreCheck` | Error | A type does not have the traits that `Are` of its part needs (see "Content of a part") |
 
 At each run, the check reads the severity of each code from the nearest `.umpireconfig` file at or above the block folder. The key `umpire.<code>.severity` has no case. It is the same key as for the analyzers:
 
@@ -577,7 +566,7 @@ umpire-engine jobs build --project <root> --block <block> --bin <output> [--stat
 ├─ 4 Versions
 ├─ 5 LoadApp
 ├─ 7 ExportModel writes State/Definitions/<FullTypeName>.definition.json
-└─ 8 CheckModel  checks all types from State/Definitions/ and State/Facts/
+└─ 8 CheckBlock  checks all types from State/Definitions/ and State/Facts/
 
 dotnet build <root project>
 ├─ CoreCompile of each project: the analyzer entry writes State/Facts/<Assembly>.facts.json
@@ -630,9 +619,9 @@ State/
 
 | Folder | Contains | Only writer |
 |---|---|---|
-| `Definitions/` | The definition data (version 4), `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
-| `Facts/` | The facts of a project (version 7), paths relative to the job root | The analyzer entry, at the end of a compile |
-| `Stamps/` | The stamp of each checked folder: `path` and `value` | The check, after a clean check |
+| `Definitions/` | The definition data (version 5) with its `id`, `kernel` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
+| `Facts/` | The facts of a project (version 8) with its `id`, paths relative to the job root | The analyzer entry, at the end of a compile |
+| `Stamps/` | The stamp of each checked folder: `value` and `id` (the folder path) | The check, after a clean check |
 
 **The State folder.**
 
@@ -646,6 +635,8 @@ State/
 
 The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The `block` field of each facts file gives its block folder, relative to the folder of the root config.
 
+`umpire.paths.facts`, `umpire.paths.definitions` and `umpire.paths.stamps` give the folder of each file kind, relative to the State folder. The defaults are `Facts`, `Definitions` and `Stamps`. The file names do not change. `StateLayout.For` takes these keys from the root config that owns the State folder.
+
 ```toml
 umpire.paths.state = "State"                                  # the default
 umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the architecture of the block
@@ -653,9 +644,9 @@ umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the arch
 
 **Files.**
 
-- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 4 (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
+- **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 5, in `data`, and the full type name in `id` (see "Definition file" in `check-model.md`). `kernel` is the full type name of the `TKernel` of `Definition<TKernel>`; the file has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
 - **Facts file name.** The name is `<Assembly>.facts.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.facts.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one facts file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a facts file (see "Analyzer" in `check-model.md`).
-- **Stamp file.** The name comes from the folder path relative to the job root (see the Changes operation above). For a path with only letters, digits, `_`, `-`, spaces and `/`, each `/` becomes `.`, for example `src.engine.stamp`. The job root has `root.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, or the folder name `root`) also gets `-` and the first 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp` for `../packs/Vsa`. A character that a file name cannot have becomes `_`. The file holds one JSON object: `path` (relative to the job root, `/` separators, `.` for the root) and `value` (the hex SHA-256 hash of the inputs). The compare uses both fields. `StampFiles.Write` writes it with `StateFile.Save`: a fixed property order, LF and no BOM.
+- **Stamp file.** The name comes from the folder path relative to the job root (see the Changes operation above). For a path with only letters, digits, `_`, `-`, spaces and `/`, each `/` becomes `.`, for example `src.engine.stamp`. The job root has `root.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, or the folder name `root`) also gets `-` and the first 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp` for `../packs/Vsa`. A character that a file name cannot have becomes `_`. The file holds one JSON object: `value` (the hex SHA-256 hash of the inputs) and `id` (the path relative to the job root, `/` separators, `.` for the root). The compare uses both fields. `StampFiles.Write` writes it with `JsonFileRepository`: a fixed property order, LF and no BOM. Only the save of a project facts file touches an unchanged file. The other writers keep its time.
 
 **Architecture of a facts file.**
 
@@ -682,7 +673,7 @@ The check (`StateModel.DefinitionNameOf`) finds the architecture of a block in t
 | The `projectFile` of a facts file does not exist (with no `projectFile`: its project folder does not exist) | The clean step deletes the facts file |
 | A newer facts file of another project has a path of the facts file (a new assembly name) | The clean step deletes the older facts file |
 
-The clean step is `StateFiles.Clean`. CheckModel runs it at the start of each check, in `jobs build` and `jobs check`. The project folder is the folder of `projectFile`, else the common folder of the written paths.
+The clean step is `StateFiles.Clean`. CheckBlock runs it at the start of each check, in `jobs build` and `jobs check`. The project folder is the folder of `projectFile`, else the common folder of the written paths.
 
 **State in git.**
 
@@ -690,11 +681,11 @@ Keep all of `State/` in git, the stamps too. The engine writes no `.gitignore`. 
 
 **Other rules.**
 
-The compile writes a facts file with no definition, so the first build also has all files. The compile in a build writes only, and the build job gives all findings. A compile in an editor reads `State/` of the root config and checks each type (see "Analyzer" in `check-model.md`). A project with two target frameworks has one facts file for each target. CheckModel checks each target, and a finding that two targets give is in the report one time. The block settings (projects, mode, severities, marks of the inputs) are not a file: the check reads them from `.umpireconfig` and the project files at each run.
+The compile writes a facts file with no definition, so the first build also has all files. The compile in a build writes only, and the build job gives all findings. A compile in an editor reads `State/` of the root config and checks each type (see "Analyzer" in `check-model.md`). A project with two target frameworks has one facts file for each target. CheckBlock checks each target, and a finding that two targets give is in the report one time. The block settings (projects, mode, severities, marks of the inputs) are not a file: the check reads them from `.umpireconfig` and the project files at each run.
 
 An editor compile selects the architecture with the order of the analyzer above. It checks only if `State/Definitions/` has the file of that architecture.
 
-CheckModel reads only the `State/` files. The analyzer also reads the Roslyn symbols of the current compile.
+CheckBlock reads only the `State/` files. The analyzer also reads the Roslyn symbols of the current compile.
 
 One definition applies to one block: the folder tree of code that the definition checks. The definition applies to its block folder, not to the repository. `Definition.Configure` places the roots in the block folder, and each part path is relative to it. A source file outside the block folder is not checked.
 
@@ -777,7 +768,7 @@ The table gives the severity in the mode `Error`.
 | `UMP030510` | 05 LoadApp | Error | No app class or no definition of the app loads, because an assembly is not in the bin or the reference folders. The message names each class, the type that did not load and its assembly (at most five) |
 | `UMP030505` | 05 LoadApp | Error | A pack names a definition, but the block definition has no constructor that takes it (an old Umpire version) |
 
-A TOML error in `.umpireconfig` throws in the Blocks operation, and the job gives `UMP030001` with the file, the line and the column. CheckModel (group `08`) gives the rule findings of area `02`. Group `06` has no operation. The console report has no code. If `UMP030301` or `UMP030302` is about the block of the project, the run stops. If it is about an inner block, the run continues.
+A TOML error in `.umpireconfig` throws in the Blocks operation, and the job gives `UMP030001` with the file, the line and the column. CheckBlock (group `08`) gives the rule findings of area `02`. Group `06` has no operation. The console report has no code. If `UMP030301` or `UMP030302` is about the block of the project, the run stops. If it is about an inner block, the run continues.
 
 ### Blocks and check entries
 
@@ -807,7 +798,7 @@ A block is a folder tree of code with one check entry. The check entry names the
 - The outer definition does not check the types of an inner block. If a place (`AddBlock<T>()`, `AddBlockGroup<T>()`) marks the folder, the types bind to the place part, so outer rules can name the inner block as one part. The place gets the body of its record, and an overlay (`For<T>().Add<TPart>()` or `For<T>().ExtendedBy<TBlock>()`) can add parts to it. The outer definition adds no other part to a place. The engine does not check their uses: the inner block checks them. With no place, the outer definition does not see the types.
 - An outer part whose folder is at, above or below the folder of an inner block gives `UMP020401`, unless a place marks that folder. One finding names the deepest part at or above the folder of the inner block, else the nearest part below it. A block in another inner block is a problem of that inner block. A place folder with no check entry gives `UMP020402`. A place of a block with a body and no folder is the DLL form: its types bind by their PDB path (see "Binding"). A place with no body and no folder gives `UMP020402`.
 - The check also reads the library facts of the DLLs of the host output that the app DLLs reference, so a base type chain is complete. The check of the block does not check the types of these DLLs.
-- After the check of the block, the run checks each used block with its own definition, the same bin and the same operations (FindBlocks, Versions, LoadApp, ExportModel, CheckModel). A used block is an inner block, or a block with a check entry in a DLL that the block references through a project reference (`deps.json` type `project`, transitive). A DLL of a package is the block of another repository, so the run skips it. With no `deps.json` (Unity), only the inner blocks are used. The run does not check the projects of a used block (`UMP0303xx`), and it does not look for the blocks that a used block uses: the reference walk is already transitive.
+- After the check of the block, the run checks each used block with its own definition, the same bin and the same operations (FindBlocks, Versions, LoadApp, ExportModel, CheckBlock). A used block is an inner block, or a block with a check entry in a DLL that the block references through a project reference (`deps.json` type `project`, transitive). A DLL of a package is the block of another repository, so the run skips it. With no `deps.json` (Unity), only the inner blocks are used. The run does not check the projects of a used block (`UMP0303xx`), and it does not look for the blocks that a used block uses: the reference walk is already transitive.
 - Each checked folder has one stamp in `State/Stamps/` (see "State files"). The Changes operation reads it before the check of the block. The check writes it after a check with no error and no warning. The inputs have the content of the definition DLLs and of the app DLLs of the block, but no bin path. So two bins with the same DLLs share the stamp of a block (`UMP030202`). A stamp that cannot be read counts as no stamp. Delete the stamp file in `State/Stamps/` to check the block again. All blocks under one root config share `State/Stamps/`.
 - The model check of a used block reads the facts files of all projects of the block in `State/Facts/`, also of a project that the host does not reference. The stamp still hashes only the DLLs of the block in the bin of the host (#254, item 2).
 - The expected projects of a block are its project files: the `.asmdef` files if the block has one (Unity), else the `.csproj` files. The operation skips the folders of the inner blocks, the `Definition/` folder, the ignored folders of the run and of the block config, and `Library/` and `Packages/`. A `.csproj` file takes the assembly name of the facts file whose `projectFile` names it, else its file name. A project with no facts file and no DLL in the bin is not expected, for example a test project that the host does not build. An expected project with no facts file gives `UMP030802` (decision Q2 of the T5 plan). The check of the job block reads the facts of the projects in its bin; the check of a used block reads the facts of all its expected projects.
@@ -821,7 +812,7 @@ After it finds the block, the operation `FindBlocks` reads the `.csproj` files o
 | Each project has an Umpire package | `UMP030305` | The project file has a `PackageReference` to `Umpire` or to an `Umpire.*` package, with or without a version, so it gets the build files of the package `Umpire` |
 | A block with more than one project has a `.umpireconfig` file | `UMP030306` | The file is in the block folder |
 
-`PackDefinition` (Umpire.Kernels.Definition) is the shape of a pack: the folders `Definition/` (at least one `Definition` class), `Kernel/` and `Tests/`. A file in another folder is unmapped (`UMP020202`). `Definition/` uses `Kernel/`, and `Tests/` uses both. `Kernel/` uses no other part of the pack. In the check of a pack, `Kernel/` has the kernel body of that architecture, and it has at most one `Kernel` class.
+`PackDefinition` (Umpire.Kernels.Definition) is the shape of a pack: the folders `Definition/` (at least one `Definition` class), `Kernel/` and `Tests/`. A file in another folder is unmapped: it has no part. `Definition/` uses `Kernel/`, and `Tests/` uses both. `Kernel/` uses no other part of the pack. In the check of a pack, `Kernel/` has the kernel body of that architecture, and it has at most one `Kernel` class.
 
 `VsaDefinition` marks `Packs/` of the `App` root with `AddBlockGroup<Pack>("Packs")`, so each `App/Packs/<Name>/` of a VSA app is the place of a pack block. The app host and each module may use `Pack`. A pack variant in that folder inherits `VsaDefinition` and adds parts and rules: see `pack-variants.md`.
 
@@ -852,12 +843,13 @@ static CompileHost Start() {
 |---|---|---|
 | `CompileJobRequest` | `App/Features/Jobs/Slices/CompileJob/` | The project facts, the stage, the facts of one file or one type |
 | `CheckCodeCommand` | `App/Features/CodeCheck/Slices/CheckCode/` | The code rules (`CodeRule`, `UMP01xxxx`) |
-| `CheckTypesCommand` | `App/Features/Model/Slices/CheckTypes/` | The type checks of the check model, type scope only |
+| `CheckCompilationCommand` | `App/Features/Model/Slices/CheckCompilation/` | The type checks of the check model, type scope only |
+| `SaveFactsCommand` | `App/Features/Model/Slices/SaveFacts/` | The facts file of the project, at the end stage only |
 | Compile facts | `App/Plugins/Facts/Domain/Shared/Compile/` | Plain records: `CompileProject`, `CodeFile`, `CodeType` |
 | Facts file facts | `App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file (`ProjectFacts`, `TypeFacts`, `TypeContent`, `MemberFact` and the others), `TypeName`, `BlockPath`, `Surface` and the JSON writer. The fact readers of the entry make them. They keep the namespace `Umpire.CheckModel` |
 | `PackSource`, `ModelSource` | `src/engine/Entries/Analyzer/` | The fact sources of the compilation (`PackQuery`, `ModelQuery` and `IModelFacts` are in `App/Plugins/Facts/Infrastructure/`) |
 
-The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckTypes operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
+The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckCompilation operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
 
 The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the VSA composition (`LocalRequests`), the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin. `BlockStampTests` checks the bin of `Engine.Tests`, which has the analyzer DLL.
 
@@ -922,7 +914,7 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 | `MayUse(from, to)` | The `Decision`: `Permission` and the rule. If a place is not mapped, it throws |
 | `Place.Part` | The part name, for example `Handlers.Requests`, or `None` |
 | `Place.Path`, `Place.Values` | The path of the part instance and the group values, for example `Feature` = `Notebook` |
-| `Place.IsMapped` | `false` if the engine does not bind the type: `UMP020202`, a folder outside the block, a build output folder, or an inner block folder with no block place |
+| `Place.IsMapped` | `false` if the engine does not bind the type: a folder that the definition does not have, a folder outside the block, a build output folder, or an inner block folder with no block place |
 
 The base reads the base types and the member types of each type by reflection, and it binds with `ResolvedDefinition.Place` of the engine queries. A helper type follows its user (`FollowsUser`) only if the user is in `neighbors`. `FollowsUser` is also true for a type with no user that follows its base type in the same folder. `ArchitectureTestEngineTests` checks that the base and the engine bind each type of `VsaApp` to the same part, and that the base does not map a type that the engine does not map. Reflection does not see the types that a method body uses, so a helper that only a method body uses does not follow its user.
 

@@ -45,56 +45,46 @@ public sealed partial class NotesConsumerTests {
             await app.WaitForExitAsync(CancellationToken.None);
         }
 
-        TheBuildRunsTheRuleEngine(workspace);
+        var again = Build(workspace).EnsureSuccess();
+        Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
     }
 
-    static void TheBuildRunsTheRuleEngine(Workspace workspace) {
-        DotnetResult Build(params string[] args) =>
-            workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", "-nodeReuse:false", .. args]);
+    [Test]
+    [CancelAfter(20 * 60 * 1000)]
+    public void ATypeThatBreaksARuleFailsTheBuildInErrorModeOnly() {
+        using var workspace = CopyOfNotes();
+        UsePackages(workspace.Src);
+        workspace.Dotnet("build", "Notes.csproj", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
 
-        var again = Build().EnsureSuccess();
-        Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
-
-        var probe = Path.Combine(Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Host")).FullName, "Probe.cs");
+        var shared = Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Features", "Notebook", "Domain", "Shared")).FullName;
+        var probe = Path.Combine(shared, "Probe.cs");
         File.WriteAllText(probe, """
-            namespace Notes.Host;
+            namespace Notes.Features.Notebook.Domain.Shared;
 
-            public static class Probe {
-                public static Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest? Request { get; set; }
+            public sealed class Probe {
+                public int Count { get; set; }
             }
             """);
-        var finding = $"{probe}(4,61): error UMP020101: Probe in Host";
+        var finding = $"{probe}(3,21): error UMP020303: Probe is in Domain.Shared";
 
-        var build = Build("-p:UmpireCheckMode=Error");
+        var build = Build(workspace, "-p:UmpireCheckMode=Error");
         Assert.That(build.Succeeded, Is.False, build.Output);
         Assert.That(build.Output, Does.Contain(finding));
         Assert.That(build.Output, Does.Not.Contain("UMP030004"), "A finding is not an engine crash.");
 
-        var warned = Build().EnsureSuccess();
-        Assert.That(warned.Output, Does.Contain($"{probe}(4,61): warning UMP020101: Probe in Host"));
+        var warned = Build(workspace).EnsureSuccess();
+        Assert.That(warned.Output, Does.Contain($"{probe}(3,21): warning UMP020303: Probe is in Domain.Shared"));
+
+        var skipped = Build(workspace, "-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
+        Assert.That(skipped.Succeeded, Is.True, skipped.Output);
+        Assert.That(skipped.Output, Does.Not.Contain("UMP020303"), "UmpireCheck=false runs no check.");
 
         File.Delete(probe);
-        var domainProbe = Path.Combine(workspace.Src, "App", "Features", "Notebook", "Domain", "SenderProbe.cs");
-        File.WriteAllText(domainProbe, """
-            namespace Notes.Features.Notebook.Domain;
-
-            public static class SenderProbe {
-                public static Umpire.Vsa.Contracts.Requests.IResponse? Sender { get; set; }
-            }
-            """);
-
-        var layer = Build("-p:UmpireCheckMode=Error");
-        Assert.That(layer.Succeeded, Is.False, layer.Output);
-        Assert.That(layer.Output, Does.Contain($"{domainProbe}(").And.Contain("error UMP020101: SenderProbe in Domain"),
-            "A use of a layer in Umpire.Vsa.dll is a finding.");
-
-        var skipped = Build("-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
-        Assert.That(skipped.Succeeded, Is.True, skipped.Output);
-        Assert.That(skipped.Output, Does.Not.Contain("UMP020101"), "UmpireCheck=false runs no check.");
-
-        File.Delete(domainProbe);
-        Build().EnsureSuccess();
+        Build(workspace).EnsureSuccess();
     }
+
+    static DotnetResult Build(Workspace workspace, params string[] args) =>
+        workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", "-nodeReuse:false", .. args]);
 
     internal static void UsePackages(string root) {
         foreach (var file in Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)) {

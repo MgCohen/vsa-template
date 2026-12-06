@@ -16,9 +16,11 @@ public sealed class RootConfig {
 
     public bool SetsStatePath => Config.Value(StatePathKey) is { Length: > 0 };
 
+    public StatePaths Paths => StatePaths.Of(Config);
+
     public string StateFolder => Path.GetFullPath(Path.Combine(Folder, StatePath));
 
-    string StatePath => Config.Value(StatePathKey) is { Length: > 0 } path ? path : DefaultStatePath;
+    string StatePath => Config.Value(StatePathKey) is { Length: > 0 } path ? path : Paths.State;
 
     public static RootConfig? Find(string folder) {
         UmpireConfig? topmost = null;
@@ -33,6 +35,14 @@ public sealed class RootConfig {
             topmost = config;
         }
         return topmost is null ? null : new RootConfig(topmost);
+    }
+
+    public static RootConfig? OwnerOf(string stateFolder) {
+        var full = Trimmed(Path.GetFullPath(stateFolder));
+        return Path.GetDirectoryName(full) is { } parent && Find(parent) is { } owner
+            && string.Equals(Trimmed(owner.StateFolder), full, StringComparison.OrdinalIgnoreCase)
+            ? owner
+            : null;
     }
 
     public static string? StateFolderOf(string folder, string? given) =>
@@ -69,6 +79,8 @@ public sealed class RootConfig {
     public static string ReadText(string file) => File.ReadAllText(file);
     public static string? DefinitionNameOf(UmpireConfig config) =>
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;
+
+    static string Trimmed(string folder) => folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 
     static bool IsSameOrUnder(string folder, string path) =>
         string.Equals(folder, path, StringComparison.OrdinalIgnoreCase)

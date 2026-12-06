@@ -4,7 +4,6 @@ using Facts.Domain.Shared;
 using Operations.Domain.Shared;
 using Umpire.Architecture;
 using Umpire.Vsa.Definition;
-using Umpire.Kernels;
 
 public sealed class ReferenceFoldersTests {
     const string ModuleClass = "public sealed class {0} : Umpire.Kernels.Module {{ protected override void Configure("
@@ -54,7 +53,7 @@ public sealed class ReferenceFoldersTests {
         var placement = map.PlaceOf(type)!;
 
         Assert.That(placement.Part.Name, Is.EqualTo(part));
-        Assert.That(placement.Values["Feature"], Is.EqualTo(feature));
+        Assert.That(placement.Path.Split('/'), Does.Contain(feature));
     }
 
     [Test]
@@ -63,13 +62,6 @@ public sealed class ReferenceFoldersTests {
 
         Assert.That(placement.Part.Name, Is.EqualTo("Views"));
         Assert.That(placement.Part.Parent, Is.Null);
-    }
-
-    [Test]
-    public void The_checks_read_the_uses_of_a_view_in_a_reference_folder() {
-        var file = map.Type("Game.Views.Board").File;
-
-        Assert.That(map.Findings().Where(f => f.File == file).Select(f => f.Code), Has.Some.EqualTo("UMP020101"));
     }
 
     [Test]

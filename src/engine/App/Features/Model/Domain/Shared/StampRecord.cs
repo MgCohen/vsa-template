@@ -1,3 +1,12 @@
 namespace Umpire.CheckModel;
 
-public sealed record StampRecord(string Path, string Value);
+using Umpire.Vsa.Domain;
+
+public sealed class StampRecord : Entity<string> {
+    public StampRecord(string id, string value) {
+        Id = id;
+        Value = value;
+    }
+
+    public string Value { get; }
+}

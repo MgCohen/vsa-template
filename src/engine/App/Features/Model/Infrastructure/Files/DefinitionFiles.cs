@@ -1,0 +1,27 @@
+namespace Umpire.CheckModel;
+
+using System.Text.Json.Nodes;
+using Facts.Infrastructure.Json;
+using Umpire.Config;
+
+public static class DefinitionFiles {
+    const string DataKey = "data";
+
+    public static JsonFileRepository<DefinitionEntry, string> In(JsonFiles files, StateLayout layout) =>
+        files.In<DefinitionEntry, string>(layout.Definitions, StateLayout.DefinitionExtension, name => name);
+
+    public static DefinitionEntry Read(JsonFiles files, string text) => Read(files, JsonFiles.Parse(text));
+
+    public static DefinitionEntry Read(JsonFiles files, JsonNode node) {
+        var entry = files.Read<DefinitionEntry>(node);
+        return new DefinitionEntry(entry.Id, DefinitionData.Checked(entry.Data));
+    }
+
+    public static bool IsCurrent(JsonNode node) {
+        try {
+            return JsonFiles.VersionOf((node as JsonObject)?[DataKey]) == DefinitionData.CurrentVersion;
+        } catch (ArgumentException e) {
+            throw new FormatException(e.Message, e);
+        }
+    }
+}

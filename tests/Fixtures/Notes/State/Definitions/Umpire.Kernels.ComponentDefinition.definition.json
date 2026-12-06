@@ -1,56 +1,74 @@
 {
-  "version":4,
-  "name":4,
-  "modifiers":[
-    "allow"
-  ],
-  "types":[
-    {
-      "name":"System.Object",
-      "assembly":"System.Private.CoreLib"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.App",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.Component",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Architecture.Blocks.Definition",
-      "assembly":"Umpire.Architecture"
-    },
-    {
-      "name":"Umpire.Kernels.ComponentDefinition",
-      "assembly":"Umpire.Kernels.Definition"
-    }
-  ],
-  "parts":[
-    {
-      "concept":1,
-      "id":"App",
-      "tags":[
-        "block"
-      ]
-    },
-    {
-      "concept":2,
-      "id":"App:Component",
-      "tags":[
-        "block"
-      ],
-      "types":[
-        0
-      ]
-    },
-    {
-      "concept":3,
-      "id":"Definition",
-      "tags":[
-        "block"
-      ],
-      "folder":"Definition"
-    }
-  ]
+  "data": {
+    "version": 5,
+    "name": 4,
+    "modifiers": [
+      "allow"
+    ],
+    "types": [
+      {
+        "name": "System.Object",
+        "assembly": "System.Private.CoreLib",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.App",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Component",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Definition",
+        "assembly": "Umpire.Architecture",
+        "modifiers": []
+      },
+      {
+        "name": "Umpire.Kernels.ComponentDefinition",
+        "assembly": "Umpire.Kernels.Definition",
+        "modifiers": []
+      }
+    ],
+    "folderAliases": [],
+    "parts": [
+      {
+        "concept": 1,
+        "id": "App",
+        "tags": [
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": []
+      },
+      {
+        "concept": 2,
+        "id": "App:Component",
+        "tags": [
+          "block"
+        ],
+        "modifiers": [],
+        "types": [
+          0
+        ],
+        "matches": []
+      },
+      {
+        "concept": 3,
+        "id": "Definition",
+        "tags": [
+          "block"
+        ],
+        "modifiers": [],
+        "types": [],
+        "matches": [],
+        "folder": "Definition"
+      }
+    ],
+    "rules": []
+  },
+  "id": "Umpire.Kernels.ComponentDefinition"
 }

@@ -1,0 +1,51 @@
+namespace Facts.Infrastructure.Json;
+
+using System.Text.Json;
+using Umpire.Vsa.Domain;
+using Umpire.Vsa.Infrastructure;
+
+public sealed class JsonFileRepository<T, TId>(
+    string folder, string extension, Func<TId, string> nameOf, JsonFiles files) : IRepository<T, TId>
+    where T : Entity<TId>
+    where TId : notnull {
+    const string Any = "*";
+
+    readonly Dictionary<TId, T?> changes = [];
+
+    public string Folder { get; } = folder;
+
+    public bool Touches { get; set; }
+
+    public IReadOnlyList<string> Files => Directory.Exists(Folder) ? Directory.GetFiles(Folder, Any + extension) : [];
+
+    public Task<T?> GetAsync(TId id, CancellationToken ct) => Task.FromResult(Read(FileOf(id)));
+
+    public Task<List<T>> ListAsync(Func<T, bool> where, CancellationToken ct) =>
+        Task.FromResult<List<T>>([.. Files.Select(Read).OfType<T>().Where(where)]);
+
+    public void Add(T entity) => changes[entity.Id] = entity;
+
+    public void Remove(T entity) => changes[entity.Id] = null;
+
+    public Task SaveChangesAsync(CancellationToken ct) {
+        foreach (var pair in changes) {
+            if (pair.Value is { } entity) {
+                SafeFile.Write(FileOf(pair.Key), files.Write(entity), Touches);
+            } else {
+                SafeFile.Delete(FileOf(pair.Key));
+            }
+        }
+        changes.Clear();
+        return Task.CompletedTask;
+    }
+
+    public string FileOf(TId id) => Path.Combine(Folder, nameOf(id) + extension);
+
+    public T? Read(string file) {
+        try {
+            return SafeFile.Read(file) is { } text ? files.Read<T>(text) : null;
+        } catch (JsonException) {
+            return null;
+        }
+    }
+}

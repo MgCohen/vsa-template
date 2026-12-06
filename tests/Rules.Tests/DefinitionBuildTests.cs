@@ -45,7 +45,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         Write("Definition/ShopDefinition.cs", Failing);
 
-        Assert.That(Build().Output, Does.Contain("warning UMP020301"));
+        Assert.That(Build().Output, Does.Contain("warning UMP020303"));
     }
 
     [TestCase("<TargetFramework>net8.0</TargetFramework>", "Exe")]
@@ -88,7 +88,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         var bin = Path.Combine(Workspace.Src, "artifacts", "bin");
         Assert.That(Directory.GetFiles(bin, "*.pdb", SearchOption.AllDirectories), Is.Empty);
-        Assert.That(withPdb, Has.Some.StartsWith("UMP020301"));
+        Assert.That(withPdb, Has.Some.StartsWith("UMP020303"));
         Assert.That(Findings(build), Is.EqualTo(withPdb));
     }
 
@@ -190,7 +190,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         var build = Build();
 
-        Assert.That(build.Output, Does.Contain("warning UMP020301"));
+        Assert.That(build.Output, Does.Contain("warning UMP020303"));
         Assert.That(Definitions("Company.dll"), Is.Not.Empty);
         Assert.That(File.Exists(Path.Combine(Workspace.Src, "artifacts", "bin", "Shop", "debug", "Company.dll")), Is.False);
     }
@@ -244,7 +244,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Write("definition/Shop.Definition.csproj", WithDefinitionPackage);
         Write("definition/ShopDefinition.cs", Failing);
 
-        Assert.That(Build().Output, Does.Contain("warning UMP020301"));
+        Assert.That(Build().Output, Does.Contain("warning UMP020303"));
     }
 
     [Test]

@@ -1,0 +1,1 @@
+tests/Fixtures/Architecture/BadApp/Features/Billing/Commands/Invoices.cs(3,21): Error UMP020303: Invoices is in Commands (Features/Billing/Commands), but it is not static, so it breaks the rule "Commands types are static". Change the type, or move it to another part.

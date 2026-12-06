@@ -6,6 +6,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.Text;
+using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
 using UmpireEngine;
@@ -55,12 +56,12 @@ sealed class SampleBuild : IDisposable {
     }
 
     public void SaveFacts(ProjectFacts facts) =>
-        FactsFile.Save(FactsFileOf(facts.Project), facts);
+        StateText.Save(FactsFileOf(facts.Project), facts);
 
     public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
     public Report Check(CheckMode? mode = null) =>
-        StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, new BlockFolderSource());
+        StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, ModelChecks.All);
 
     public string Write(string path, string text) {
         var file = Path.Combine(Block, path);
@@ -99,10 +100,7 @@ sealed class SampleBuild : IDisposable {
 
     public ProjectFacts Saved(string project = "Sample") => Read(FactsFileOf(project));
 
-    public static ProjectFacts Read(string file) {
-        var name = StateLayout.PartsOf(file);
-        return FactsText.Read(File.ReadAllText(file), name.Project, name.Target);
-    }
+    public static ProjectFacts Read(string file) => FactsText.Read(File.ReadAllText(file));
 
     public void Dispose() => temp.Dispose();
 

@@ -72,9 +72,9 @@ public sealed class TagSetOptionsTests {
 
     [Test]
     public void Only_gives_a_not_allowed_error_for_a_value_out_of_the_list() {
-        var options = new TagSetOptions<TypeTag>().One<Kind>().Only(Kind.Class, Kind.Struct);
+        var options = new TagSetOptions<SampleTypeTag>().One<Kind>().Only(Kind.Class, Kind.Struct);
 
-        var tags = new TagSet<TypeTag>(options, Kind.Interface & new Sealed());
+        var tags = new TagSet<SampleTypeTag>(options, Kind.Interface & new Sealed());
 
         var error = tags.Validate().Single();
 
@@ -86,9 +86,9 @@ public sealed class TagSetOptionsTests {
 
     [Test]
     public void Only_gives_no_error_for_a_value_in_the_list() {
-        var options = new TagSetOptions<TypeTag>().Only(Kind.Class, Kind.Struct);
+        var options = new TagSetOptions<SampleTypeTag>().Only(Kind.Class, Kind.Struct);
 
-        Assert.That(new TagSet<TypeTag>(options, Kind.Struct & new Sealed()).Validate(), Is.Empty);
+        Assert.That(new TagSet<SampleTypeTag>(options, Kind.Struct & new Sealed()).Validate(), Is.Empty);
     }
 
     [Test]

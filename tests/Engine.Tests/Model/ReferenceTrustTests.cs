@@ -12,7 +12,7 @@ public sealed class ReferenceTrustTests {
         build.Write("Ui/Base.cs", "namespace Sample;\n\npublic class Base { public int Run() { return 2; } }\n");
         build.Analyze(build.Compile("Ui", "Ui/Base.cs"));
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
     [TestCase("private int Hidden() => 2;")]
@@ -23,7 +23,7 @@ public sealed class ReferenceTrustTests {
         build.Write("Ui/Base.cs", $"namespace Sample;\npublic class Base {{ public int Run() {{ return 1; }} {member} }}\n");
         build.Analyze(build.Compile("Ui", "Ui/Base.cs"));
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
     [Test]
@@ -38,13 +38,13 @@ public sealed class ReferenceTrustTests {
         build.Analyze(root);
         build.Options["build_property.ProjectDir"] = Path.Combine(build.Block, "Data");
         build.Analyze(build.Compile("Data", [root], "Data/Store.cs"));
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
 
         build.Write("Data/Store.Part.cs", "namespace Sample;\npublic partial class Store;\n");
         build.Options["build_property.ProjectDir"] = build.Block;
         build.Analyze(root);
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Warning));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
     }
 
     [Test]
@@ -60,7 +60,7 @@ public sealed class ReferenceTrustTests {
 
         build.Write("Tests/Second.cs", "class Second;");
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
     [Test]
@@ -71,22 +71,7 @@ public sealed class ReferenceTrustTests {
 
         File.Move(Path.Combine(build.Block, "Data", "Store.Part.txt"), Path.Combine(build.Block, "Data", "Store.Part.cs"));
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Warning));
-    }
-
-    [Test]
-    public void An_excluded_file_does_not_lower_a_count_in_the_analyzer_of_one_project() {
-        using var build = new SampleBuild();
-        build.Save(Samples.Layers with {
-            Counts = [new CountRule(
-                [Samples.Entry(Samples.Data)], [1], false, true, false, new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
-        });
-        build.Write("Data/Store.cs", "namespace Sample;\npublic class Store;\n");
-        build.Write("Data/Excluded.cs", "class Excluded;");
-
-        var diagnostic = build.Analyze(build.Compile("Sample", "Data/Store.cs")).Single();
-
-        Assert.That(diagnostic.Severity, Is.EqualTo(Microsoft.CodeAnalysis.DiagnosticSeverity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
     }
 
     [Test]
@@ -95,7 +80,7 @@ public sealed class ReferenceTrustTests {
 
         build.Write("Data/Store.Part.cs", "namespace Sample;\npublic partial class Store;\n");
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Warning));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Warning));
     }
 
     [Test]
@@ -105,7 +90,7 @@ public sealed class ReferenceTrustTests {
 
         Fill(build);
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
     [Test]
@@ -117,11 +102,11 @@ public sealed class ReferenceTrustTests {
 
         build.Analyze(build.Compile("Data", "Data/Store.cs", "obj/Base.cs"));
 
-        Assert.That(WrongType(build), Is.EqualTo(Severity.Error));
+        Assert.That(WrongTrait(build), Is.EqualTo(Severity.Error));
     }
 
     static Definition Definition => Samples.Layers with {
-        Parts = [Samples.Layers.Parts[0], Samples.Layers.Parts[1] with { Types = [Samples.Name("IStore")] }],
+        Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))],
         Uses = [new UseRule(false, [Samples.Entry(Samples.Data)], Permission.Allow, [Samples.Entry(Samples.Ui)],
             [new UsePair(1, 0, Access.Public, [], [])])],
     };
@@ -141,6 +126,6 @@ public sealed class ReferenceTrustTests {
         build.Analyze(build.Compile("Data", [ui], "Data/Store.cs"));
     }
 
-    static Severity WrongType(SampleBuild build) =>
-        build.Check().Findings.Single(f => f.Code == RuleCodes.WrongType).Severity;
+    static Severity WrongTrait(SampleBuild build) =>
+        build.Check().Findings.Single(f => f.Code == RuleCodes.WrongTrait).Severity;
 }

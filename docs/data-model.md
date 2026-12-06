@@ -28,7 +28,7 @@ flowchart LR
 | Facts file | `State/Facts/<Assembly>.facts.json` | Analyzer entry (`FactsFile.Save`) | End of each compile | `StateModel.Load`, `StampScope` |
 | Library facts | `<Assembly>.facts.json` next to each Umpire DLL; for a bundle, `src/packages/BundleFacts/<Bundle>.facts.json`, packed in `lib/<tfm>/` | Compile of an `Umpire.*` project (`UmpireLibrary`); for a bundle, `jobs bundle` (`BundleFactsFiles`) | Each build | `StateModel.Load` |
 | Facts next to a DLL | `<bin>/<Assembly>.facts.json`, next to each Umpire DLL in source mode. MSBuild copies it with the DLL (`AllowedReferenceRelatedFileExtensions`), also to `umpire-definitions/` with a definition DLL | Analyzer of each `Umpire.*` project under `src/` (`UmpireLibrary`, `Directory.Build.targets`) | Each compile of the project | `StateModel.Load`: the build job through `StateInput.Bin`, the compile through the additional files of the references and of the definition DLL (`_UmpireReferenceFacts`, `Umpire.Facts.targets`) |
-| Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckTypes`, `Trust` |
+| Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckCompilation`, `Trust` |
 | Stamp | `State/Stamps/<dotted path>.stamp` | Changes (`WriteBlockStamp`) | After a clean check | Changes (`FindBlockStamp`) |
 
 A facts file name gets a `.<tfm>` suffix only for a project with two or more target frameworks. A library facts file has the shape of a facts file. A stamp name is the block path with `.` in place of `/`, for example `src.engine.stamp`. If the path is not plain, the name also gets `-<hash8>`. The stamp of the job root is `root.stamp`.
@@ -50,66 +50,71 @@ The examples show one value on each line. The writer puts a tag object and each 
 
 ```json
 {
-  "version": 4,
-  "name": 4,
-  "modifiers": [
-    "allow"
-  ],
-  "types": [
-    {
-      "name": "System.Object",
-      "assembly": "System.Private.CoreLib"
-    },
-    {
-      "name": "Umpire.Architecture.Blocks.App",
-      "assembly": "Umpire.Architecture"
-    },
-    {
-      "name": "Umpire.Architecture.Blocks.Component",
-      "assembly": "Umpire.Architecture"
-    },
-    {
-      "name": "Umpire.Architecture.Blocks.Definition",
-      "assembly": "Umpire.Architecture"
-    },
-    {
-      "name": "Umpire.Kernels.ComponentDefinition",
-      "assembly": "Umpire.Kernels.Definition"
-    }
-  ],
-  "parts": [
-    {
-      "concept": 1,
-      "id": "App",
-      "tags": [
-        "block"
-      ]
-    },
-    {
-      "concept": 2,
-      "id": "App:Component",
-      "tags": [
-        "block"
-      ],
-      "types": [
-        0
-      ]
-    },
-    {
-      "concept": 3,
-      "id": "Definition",
-      "tags": [
-        "block"
-      ],
-      "folder": "Definition"
-    }
-  ]
+  "data": {
+    "version": 5,
+    "name": 4,
+    "modifiers": [
+      "allow"
+    ],
+    "types": [
+      {
+        "name": "System.Object",
+        "assembly": "System.Private.CoreLib"
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.App",
+        "assembly": "Umpire.Architecture"
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Component",
+        "assembly": "Umpire.Architecture"
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Definition",
+        "assembly": "Umpire.Architecture"
+      },
+      {
+        "name": "Umpire.Kernels.ComponentDefinition",
+        "assembly": "Umpire.Kernels.Definition"
+      }
+    ],
+    "parts": [
+      {
+        "concept": 1,
+        "id": "App",
+        "tags": [
+          "block"
+        ]
+      },
+      {
+        "concept": 2,
+        "id": "App:Component",
+        "tags": [
+          "block"
+        ],
+        "types": [
+          0
+        ]
+      },
+      {
+        "concept": 3,
+        "id": "Definition",
+        "tags": [
+          "block"
+        ],
+        "folder": "Definition"
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.ComponentDefinition"
 }
 ```
 
 | Field | Contains |
 |---|---|
-| `version` | 4 |
+| `id` | The full type name of the definition. The file name is `<id>.definition.json` |
+| `data` | The definition data: the fields below |
+| `version` | 5 |
 | `name` | Index of the definition type |
 | `kernel` | Index of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
 | `modifiers` | The options of the definition |
@@ -196,81 +201,70 @@ The examples show one value on each line. The writer puts a tag object and each 
 | Limit | `ILimit` | `atLeast`, `atMost`, `exactly` (`value`) |
 | Trait | `ITraitTag` | `static`, `sealed`, `immutable`, `anyOf`, `allOf`, `not` and more |
 | Verb | `IVerb` | `use`, `count`, `countTypes`, `are`, `match` |
-| Type tag (facts) | `ITypeTag` | `class`, `public`, `abstract`, `record` and more (`TypeTag`); `mutable` (`members`, `MutableTag`) |
 
 ### Facts file
 
-`FactsDocument` holds the types of one compile. Example: `State/Facts/Engine.Definition.facts.json`. The example shows one local entry, and the relations are shortened. Thus some `target` values point to entries that the example does not show.
+`FactsDocument` holds the types of one compile. Example: `State/Facts/Engine.Definition.facts.json`. The example shows one local entry, and its relations are shortened.
 
 ```json
 {
-  "version": 7,
+  "version": 8,
   "projectFile": "Definition/Engine.Definition.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
   "types": [
     {
+      "ref": "UmpireEngine.ConfigLibraries, Engine.Definition",
       "local": true,
-      "name": "UmpireEngine.ConfigLibraries",
-      "assembly": "Engine.Definition",
       "paths": [
         "Definition/ConfigLibraries.cs"
       ],
       "tags": [
-        "class",
-        "public",
-        "record",
-        {
-          "type": "mutable",
-          "members": [
-            "Names"
-          ]
-        }
+        "kind:class",
+        "visibility:public",
+        "record"
       ],
       "relations": [
         {
-          "type": "base",
-          "target": 11
+          "kind": "Base",
+          "target": "Umpire.Architecture.External, Umpire.Architecture",
+          "args": []
         },
         {
-          "type": "implements",
-          "target": 0,
-          "args": [
-            11
-          ]
-        },
-        {
-          "type": "expose",
-          "target": 2,
-          "access": "public",
-          "member": "Names"
-        },
-        {
-          "type": "use",
-          "target": 7
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Assembly"
         }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "Engine.Definition"
+  }
 }
 ```
 
 | Field | Contains |
 |---|---|
-| `version` | 7 |
+| `version` | 8 |
 | `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
 | `notCompiled` | Source files of the project folder that the compile does not read |
 | `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs` |
 | `types` | `FactsEntry` rows, sorted by name, then by assembly |
+| `id` | `FactsId`: `project` (the assembly name) and `target` (only for a project with two or more target frameworks). The file name is `<project>.facts.json` or `<project>.<target>.facts.json` |
 
 Each path in a facts file is relative to the job root: the folder of the root `.umpireconfig`. A file outside the job root gets a path with `../`, for example a shared build file; only a file on another drive keeps its full path. So a facts file has no path of the clone. The reader computes the other values of a compile:
 
 | Value | Source on read |
 |---|---|
-| Project | The file name, `<Project>.facts.json` or `<Project>.<tfm>.facts.json` |
-| Target | The `<tfm>` suffix of the file name, if it has one |
+| Project | `id.project` |
+| Target | `id.target`, if the id has one |
 | Project folder | The folder of `projectFile`. With no `projectFile`, the common folder of the written paths. A path outside the job root or in a shared build folder (a name that ends with `~`) does not count |
 | Block | The nearest folder with a `.umpireconfig`, from the project folder up to the job root |
 
-The agreed shape has only `version` and `types`. Two top fields stay:
+The agreed shape has only `version`, `types` and `id`. Two top fields stay:
 
 - `projectFile`: the clean step deletes the facts of a removed project, and the analyzer finds two projects with one assembly name. The facts file name is the assembly name, and a project file can have another name, so the reader cannot find the project file from the facts file name.
 - `notCompiled`: a reader that lists the files of the project folder cannot tell a file that the compile excluded from a file that is new after the compile. The check of old facts needs the list. A list of the compiled files has the same problem.
@@ -279,29 +273,31 @@ The clean step of the check deletes a facts file whose project file does not exi
 
 | Entry field | Contains |
 |---|---|
-| `local` | `true` for a type of this compile. Absent for an outside type |
-| `name`, `assembly` | The full metadata name and the assembly |
+| `ref` | The type name text `<full metadata name>, <assembly>` (`TypeRef`) |
+| `local` | `true` for a type of this compile |
 | `paths` | The written source files, relative to the job root |
-| `tags` | Kind, access, then `abstract`, `static`, `sealed`, `record`, `partial`, `readonly`, `ref` (words, `TypeTag`), then `{"type":"mutable","members":[...]}` (`MutableTag`) with the fields and setters that can change, in the order of the code |
-| `relations` | `FactsRelation` rows |
+| `tags` | The tag names of the `TypeTag` family (Umpire.Architecture): `kind:<kind>`, `visibility:<access>`, then `abstract`, `static`, `sealed`, `record`, `partial`, `read-only`, `ref-like`, then `mutable:members:'<name>'` with the fields and setters that can change |
+| `relations` | `Relation` rows (Umpire.Architecture) |
 
 | Relation field | Contains |
 |---|---|
-| `type` | `base`, `implements`, `expose`, `attribute`, `member-attribute`, `use` (in this order) |
-| `target`, `args` | Indexes into `types` |
-| `access` | `public` or `internal`, only on `expose` |
-| `member` | The member name, only on `expose` and `member-attribute`. A method has its parameter types, for example `Replay(App.Created)` |
+| `kind` | `Base`, `Implements`, `Expose`, `Attribute`, `MemberAttribute`, `Use` (`RelationKind`, in this order) |
+| `target`, `args` | Type name texts, as `ref` |
+| `access` | `Public` or `Internal`, only on `Expose` |
+| `member` | The member name, only on `Expose` and `MemberAttribute`. A method has its parameter types, for example `Replay(App.Created)` |
 
 ### Stamp
 
-`StampRecord` holds the folder path and one SHA-256 value of all inputs of the check. Example: `State/Stamps/...framework.Kernel-505af7a5.stamp`.
+`StampRecord` holds one SHA-256 value of all inputs of the check and its id: the folder path relative to the job root. Example: `State/Stamps/...framework.Kernel-505af7a5.stamp`.
 
 ```json
 {
-  "path": "../framework/Kernel",
-  "value": "DCEC9B734DDC1C880F6786040776F9327A56B6F2F53DB142F72EF9FCFC594017"
+  "value": "DCEC9B734DDC1C880F6786040776F9327A56B6F2F53DB142F72EF9FCFC594017",
+  "id": "../framework/Kernel"
 }
 ```
+
+The clean step (`StampFiles.Clean`) deletes each stamp whose folder does not exist, and each stamp file that is not a `StampRecord` (an old stamp with no `id`, or bad JSON). It keeps a stamp that it cannot read or delete.
 
 | Input line | Source |
 |---|---|
@@ -360,17 +356,18 @@ public sealed record TypeBinding(Part Part, TypeName Type, IReadOnlyList<string>
 | A structured value | A record field | `namePattern`, `paths` |
 
 - Give each tag the base `ITag` and one role interface. The role sets where the tag can be.
-- One converter (`TagJson`) reads each tag: a word, or an object with `type`. Add the record and its `Words` to `TagJson.Forms`.
+- The definition data reads each tag with `RecordTagConverter`: a word, or an object with `type`. Give the record a static `Words` field.
+- A facts file writes each tag of the `TypeTag` family as one string with `TagConverter` and `TagSetConverter`, for example `kind:class`. `TagTypes.Scan` finds the tag records.
 - A tag with no data is a word. A tag with data is an object.
 
 ## Versions and stable write
 
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
-| Definition data | `version` | 4 (`DefinitionData.CurrentVersion`) | Refuses the file. The next build writes it again |
-| Facts file | `version` | 7 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
-| Library facts | `version` | 7 | Refuses the file |
-| Stamp | None | `StampRecord` (`path`, `value`) | Ignores the stamp. The check runs on the block again |
+| Definition data | `data.version` | 5 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
+| Facts file | `version` | 8 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
+| Library facts | `version` | 8 | Refuses the file |
+| Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.
 
@@ -378,6 +375,6 @@ Each writer obeys these rules:
 
 1. Write the fields in the order of the record.
 2. Sort each list, or keep the order of the code (parts, rules).
-3. Do not write a `null`, a `false` or an empty list.
+3. Do not write a `null`.
 4. Write LF line ends and no BOM.
-5. Save with `StateFile.Save`. It writes only if the text is different, under a lock, with a temporary file.
+5. Save with `JsonFileRepository`. It writes only if the text is different, under a lock, with a temporary file.

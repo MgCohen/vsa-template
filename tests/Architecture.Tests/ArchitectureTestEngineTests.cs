@@ -18,13 +18,13 @@ public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition
     [Test]
     public void The_base_binds_each_type_of_the_VSA_fixture_to_the_part_of_the_engine() {
         var placed = Check.Value.Types.Where(t => t.Project == "VsaApp" && !t.IsUnmapped)
-            .Select(t => new Placed(t, Check.Value.Architecture.PlacementOf(t)!)).ToList();
+            .Select(t => new Placed(t, t.Instance!)).ToList();
 
         var differences = placed
-            .Select(p => new Difference(p.Type.Name.FullName, p.Placement.Part.Name, BasePart(p.Type)))
+            .Select(p => new Difference(p.Type.Name.FullName, p.Instance.Part.Name, BasePart(p.Type)))
             .Where(d => d.Engine != d.Base);
 
-        Assert.That(placed.Where(p => p.Placement.FollowsUser), Is.Not.Empty);
+        Assert.That(placed.Where(p => Check.Value.Map.FollowsUser(p.Instance.Type)), Is.Not.Empty);
         Assert.That(differences, Is.Empty);
     }
 
@@ -46,7 +46,7 @@ public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition
     static IEnumerable<string> TypesIn(string folder) =>
         Check.Value.Types.Where(t => FolderOf(t.File) == folder).Select(t => t.Name.FullName);
 
-    string BasePart(AppType type) => BasePlace(type.Name.FullName, FolderOf(type.File)).Part;
+    string BasePart(CheckedType type) => BasePlace(type.Name.FullName, FolderOf(type.File)).Part;
 
     Place BasePlace(string fullName, string folder) {
         var neighbors = TypesIn(folder)
@@ -56,7 +56,7 @@ public sealed class ArchitectureTestEngineTests : ArchitectureTest<VsaDefinition
         return At(App.GetType(fullName, true)!, folder, neighbors);
     }
 
-    sealed record Placed(AppType Type, Placement Placement);
+    sealed record Placed(CheckedType Type, Instance Instance);
 
     sealed record Difference(string Type, string Engine, string Base);
 }

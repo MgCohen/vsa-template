@@ -1,5 +1,6 @@
 namespace Umpire.CheckModel;
 
+using Facts.Infrastructure.Json;
 using Umpire.Config;
 using Umpire.Utility;
 
@@ -13,7 +14,7 @@ public sealed class StateFiles {
     readonly List<FactsProblem> problems = [];
 
     StateFiles(string folder, string root, IConceptChains? bridge) {
-        Layout = new StateLayout(folder);
+        Layout = StateLayout.For(folder, root);
         Root = BlockPath.Full(root);
         Bridge = bridge;
         facts = new(() => ReadFacts());
@@ -44,11 +45,8 @@ public sealed class StateFiles {
     public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
         var root = RootConfig.Find(block);
         var folder = given is { Length: > 0 } ? Path.GetFullPath(given) : root?.StateFolder;
-        return folder is null ? null : new StateFiles(folder, RootOf(OwnerOf(folder) ?? root, folder), chains);
+        return folder is null ? null : new StateFiles(folder, RootOf(RootConfig.OwnerOf(folder) ?? root, folder), chains);
     }
-
-    static RootConfig? OwnerOf(string folder) =>
-        Path.GetDirectoryName(folder) is { } parent && RootConfig.Find(parent) is { } owner && IsSame(owner.StateFolder, folder) ? owner : null;
 
     public static StateFiles At(string folder, string root, IConceptChains? chains = null) => new(folder, root, chains);
 
@@ -157,14 +155,22 @@ public sealed class StateFiles {
 
     List<SavedDefinition> ReadDefinitions() {
         var found = new List<SavedDefinition>();
+        var definitions = DefinitionFiles.In(JsonFiles.Default, Layout);
         foreach (var file in Files(Layout.Definitions, StateLayout.DefinitionExtension)) {
             try {
-                var name = Path.GetFileName(file).Substring(0, Path.GetFileName(file).Length - StateLayout.DefinitionExtension.Length);
-                var text = StateFile.Read(file);
-                if (!DefinitionData.IsCurrent(text)) {
+                if (SafeFile.Read(file) is not { } text) {
                     continue;
                 }
-                found.Add(new SavedDefinition(name, file, DefinitionData.Read(text)));
+                var node = JsonFiles.Parse(text);
+                if (!DefinitionFiles.IsCurrent(node)) {
+                    continue;
+                }
+                var entry = DefinitionFiles.Read(JsonFiles.Default, node);
+                if (!string.Equals(definitions.FileOf(entry.Id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
+                    throw new FormatException(
+                        $"The id {entry.Id} needs the file name {Path.GetFileName(definitions.FileOf(entry.Id))}.");
+                }
+                found.Add(new SavedDefinition(entry.Id, file, entry.Data));
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;
             } catch (FormatException e) {

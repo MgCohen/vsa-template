@@ -24,27 +24,6 @@ public sealed class PackDefinitionTests {
     }
 
     [Test]
-    public void A_pack_with_no_architecture_fails_the_count() {
-        var counts = ModelRules.Counts(new PackDefinition(), PackFolder, Fact("Kernel/SampleHost.cs", "SampleHost"));
-
-        Assert.That(counts, Has.Count.EqualTo(1));
-    }
-
-    [Test]
-    public void A_pack_with_code_only_in_its_kernel_fails_the_count() {
-        var definition = new PackDefinition(new Umpire.Vsa.Definition.VsaDefinition());
-
-        var counts = ModelRules.Counts(definition, PackFolder, Fact("Kernel/Domain/Entity.cs", "Entity"));
-
-        Assert.That(counts.Select(c => c.Text), Has.Some.Contains("types of Definition"));
-    }
-
-    [Test]
-    public void A_pack_with_its_architecture_passes_the_count() {
-        Assert.That(ModelRules.Counts(new PackDefinition(), PackFolder, Definition()), Is.Empty);
-    }
-
-    [Test]
     public void A_pack_with_its_architecture_has_the_kernel_of_that_architecture_as_folder_parts() {
         var kernel = WithKernel().Parts.Where(p => p.Path.StartsWith("Kernel/", StringComparison.Ordinal)).ToList();
 

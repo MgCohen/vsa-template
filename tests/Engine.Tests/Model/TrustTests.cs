@@ -5,32 +5,9 @@ using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
 
 public sealed class TrustTests {
-    const string Request = "namespace Sample;\npublic class Request;\n";
-    const string Handler = "namespace Sample;\npublic interface IHandler<T>;\npublic class Handler : IHandler<Request>;\n";
-
-    static Definition Matched => Samples.Layers with {
-        Matches = [new MatchRule([Samples.Entry(Samples.Data)], [1], Samples.Ui, [0], [])],
+    static Definition Traited => Samples.Layers with {
+        Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))],
     };
-
-    static Definition Counted => Samples.Layers with {
-        Counts = [new CountRule(
-            [Samples.Entry(Samples.Data)], [1], false, true, false,
-            new CountedTypes(false, [0], Samples.Ui), false, Min: 1)],
-    };
-
-    [Test]
-    public void A_match_and_a_count_with_a_missing_facts_file_are_warnings_in_the_command() {
-        using var build = new SampleBuild("Ui", "Data");
-        build.Save(Matched with { Counts = Counted.Counts });
-        build.Write("Ui/Request.cs", Request);
-        build.Write("Data/Handler.cs", Handler);
-        build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Request.cs")], "Data/Handler.cs"));
-
-        var report = build.Check();
-
-        Assert.That(report.Findings.Select(f => f.Code), Has.Member(RuleCodes.Match).And.Member(RuleCodes.Count));
-        Assert.That(report.HasErrors, Is.False);
-    }
 
     [Test]
     public void A_use_of_an_old_type_is_a_warning_in_the_command() {
@@ -40,30 +17,32 @@ public sealed class TrustTests {
 
         var report = build.Check();
 
-        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
     }
 
     [Test]
     public void A_type_with_an_old_base_type_gives_a_warning() {
         using var build = new SampleBuild("Ui", "Data");
-        build.Save(Samples.Layers with { Parts = [Samples.Layers.Parts[0], Samples.Layers.Parts[1] with { Types = [Samples.Name("IStore")] }] });
+        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))] });
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store : Base;\n");
         var ui = build.Compile("Ui", "Ui/Base.cs");
         build.Analyze(ui);
-        Assert.That(build.Analyze(build.Compile("Data", [ui], "Data/Store.cs")).Single(d => d.Id == RuleCodes.WrongType).Severity, Is.EqualTo(DiagnosticSeverity.Error));
+        Assert.That(build.Analyze(build.Compile("Data", [ui], "Data/Store.cs")).Single(d => d.Id == RuleCodes.WrongTrait).Severity, Is.EqualTo(DiagnosticSeverity.Error));
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base { }\n");
 
         var diagnostics = build.Analyze(build.Compile("Data", [ui], "Data/Store.cs"));
 
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongType).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
+        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongTrait).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
     }
 
     [Test]
     public void A_helper_with_an_old_user_gives_a_warning() {
         using var build = new SampleBuild("First", "Second");
         var parent = Samples.Part(Samples.Data, "Data", Samples.Part(Samples.Ui, "Ui") with { Folder = null, Types = [Samples.Name("IUser")] });
-        build.Save(Samples.Layers with { Parts = [parent with { Types = [Samples.Name("INothing")] }], Uses = [] });
+        build.Save(Samples.Layers with {
+            Parts = [parent], Uses = [], Traits = [new TraitRule([Samples.Entry(Samples.Data)], [0], new Trait(TraitKind.Static, []))],
+        });
         build.Write("Data/Helper.cs", "namespace Sample;\npublic class Helper;\n");
         build.Write("Data/User.cs", "namespace Sample;\npublic interface IUser;\npublic class User : IUser;\n");
         build.Analyze(build.Compile("Second", "Data/User.cs"));
@@ -72,14 +51,14 @@ public sealed class TrustTests {
 
         var diagnostics = build.Analyze(build.Compile("First", "Data/Helper.cs"));
 
-        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongType).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
+        Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongTrait).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
     }
 
     [Test]
     public void An_old_definition_file_gives_warnings() {
         using var build = Wrong();
         var source = build.Write("Definition/Layers.cs", "first");
-        build.Save(Samples.Layers, sources: ["Definition/Layers.cs"]);
+        build.Save(Traited, sources: ["Definition/Layers.cs"]);
         var facts = File.GetLastWriteTimeUtc(build.FactsFileOf(SampleState.DefinitionProject));
         File.SetLastWriteTimeUtc(source, facts.AddSeconds(-2));
         Assert.That(build.Check().HasErrors, Is.True);
@@ -88,7 +67,21 @@ public sealed class TrustTests {
         File.SetLastWriteTimeUtc(source, facts.AddSeconds(2));
         var report = build.Check();
 
-        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+    }
+
+    [Test]
+    public void An_old_definition_file_gives_old_facts_and_an_incomplete_report() {
+        using var build = Wrong();
+        var source = build.Write("Definition/Layers.cs", "first");
+        build.Save(Traited, sources: ["Definition/Layers.cs"]);
+        var facts = File.GetLastWriteTimeUtc(build.FactsFileOf(SampleState.DefinitionProject));
+        File.SetLastWriteTimeUtc(source, facts.AddSeconds(-2));
+
+        build.Write("Definition/Layers.cs", "second");
+        File.SetLastWriteTimeUtc(source, facts.AddSeconds(2));
+        var report = build.Check();
+
         Assert.That(report.Findings.Select(f => f.Code), Has.Member(DataCodes.OldFacts).And.Member(DataCodes.NotComplete));
         Assert.That(report.IsComplete, Is.False);
     }
@@ -97,7 +90,7 @@ public sealed class TrustTests {
     public void A_definition_source_newer_than_the_definition_file_gives_warnings_and_a_rebuild_with_no_change_does_not() {
         using var build = Wrong();
         var source = build.Write("Definition/Layers.cs", "first");
-        build.Save(Samples.Layers, sources: ["Definition/Layers.cs"]);
+        build.Save(Traited, sources: ["Definition/Layers.cs"]);
         var definition = File.GetLastWriteTimeUtc(build.DefinitionFile);
         File.SetLastWriteTimeUtc(source, definition.AddSeconds(-2));
         File.SetLastWriteTimeUtc(build.FactsFileOf(SampleState.DefinitionProject), definition.AddSeconds(2));
@@ -108,8 +101,25 @@ public sealed class TrustTests {
 
         Assert.Multiple(() => {
             Assert.That(rebuilt.HasErrors, Is.True);
+            Assert.That(changed.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
+        });
+    }
+
+    [Test]
+    public void A_definition_source_newer_than_the_definition_file_gives_old_facts_and_a_rebuild_with_no_change_does_not() {
+        using var build = Wrong();
+        var source = build.Write("Definition/Layers.cs", "first");
+        build.Save(Traited, sources: ["Definition/Layers.cs"]);
+        var definition = File.GetLastWriteTimeUtc(build.DefinitionFile);
+        File.SetLastWriteTimeUtc(source, definition.AddSeconds(-2));
+        File.SetLastWriteTimeUtc(build.FactsFileOf(SampleState.DefinitionProject), definition.AddSeconds(2));
+
+        var rebuilt = build.Check();
+        File.SetLastWriteTimeUtc(source, definition.AddSeconds(1));
+        var changed = build.Check();
+
+        Assert.Multiple(() => {
             Assert.That(rebuilt.Findings.Select(f => f.Code), Has.No.Member(DataCodes.OldFacts));
-            Assert.That(changed.Findings.Where(f => f.Code == RuleCodes.DeniedUse).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
             Assert.That(changed.Findings.Select(f => f.Code), Has.Member(DataCodes.OldFacts));
         });
     }
@@ -118,7 +128,7 @@ public sealed class TrustTests {
     [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the definition file, so the marks are never empty (F25). See docs/t3-findings.md.")]
     public void A_block_file_with_no_mark_of_the_definition_gives_warnings() {
         using var build = Wrong();
-        build.Save(Samples.Layers, sources: []);
+        build.Save(Traited, sources: []);
 
         Assert.That(build.Check().HasErrors, Is.False);
     }
@@ -126,7 +136,7 @@ public sealed class TrustTests {
     [Test]
     public void The_mode_Warn_gives_warnings_and_the_mode_of_the_caller_wins() {
         using var build = Wrong();
-        build.Save(Samples.Layers, CheckMode.Warn);
+        build.Save(Traited, CheckMode.Warn);
 
         Assert.That(build.Check().HasErrors, Is.False);
         Assert.That(build.Check(CheckMode.Error).HasErrors, Is.True);
@@ -134,6 +144,7 @@ public sealed class TrustTests {
 
     static SampleBuild Wrong() {
         var build = new SampleBuild("Ui", "Data");
+        build.Save(Traited);
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n");
         var ui = build.Compile("Ui", "Ui/Screen.cs");

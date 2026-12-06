@@ -1,7 +1,5 @@
 namespace Umpire.CheckModel.Export;
 
-using Umpire.Config;
-
 public static class BundleFactsFiles {
     const char Separator = '|';
 
@@ -19,15 +17,15 @@ public static class BundleFactsFiles {
             .OrderBy(group => group.Key, StringComparer.Ordinal)
             .Select(group => new BundleSources(group.Key, [.. group
                 .OrderBy(parts => parts[1], StringComparer.OrdinalIgnoreCase)
-                .Select(parts => FactsText.Document(StateFile.Read(parts[1])))]))
+                .Select(parts => FactsFile.Document(parts[1]))]))
             .ToList();
-        Directory.CreateDirectory(output);
+        var files = FactsFile.In(output);
         var written = new List<string>();
         foreach (var bundle in FactsBundle.Of(bundles)) {
-            var file = Path.Combine(output, bundle.Assembly + StateLayout.FactsExtension);
-            StateFile.Save(file, FactsText.Write(bundle.Document));
-            written.Add(file);
+            files.Add(bundle.Document);
+            written.Add(files.FileOf(bundle.Document.Id));
         }
+        files.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();
         return written;
     }
 }

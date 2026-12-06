@@ -89,7 +89,7 @@ public sealed class TagTypesTests {
     [TestCase("sealed:extra")]
     [TestCase("mutable:members:'a':members:'b'")]
     public void A_tag_with_bad_data_gives_a_bad_data_error(string text) {
-        var error = types.Read<TypeTag>([text]).Errors.Single();
+        var error = types.Read<SampleTypeTag>([text]).Errors.Single();
 
         Assert.That(error.Kind, Is.EqualTo(TagReadErrorKind.BadData));
     }
@@ -139,7 +139,7 @@ public sealed class TagTypesTests {
     public void A_constructor_error_is_a_bad_data_error() {
         var checkedTypes = TagTypes.Of([typeof(BadTags.Checked)]);
 
-        var error = checkedTypes.Read<TypeTag>(["checked:name:''"]).Errors.Single();
+        var error = checkedTypes.Read<SampleTypeTag>(["checked:name:''"]).Errors.Single();
 
         Assert.That(error.Kind, Is.EqualTo(TagReadErrorKind.BadData));
     }
@@ -196,7 +196,7 @@ public sealed class TagTypesTests {
 
         Assert.Multiple(() => {
             Assert.That(types.Name(tag), Is.EqualTo(text));
-            Assert.That(new TagSet<TypeTag>().Add((TypeTag)tag).Has(types.Parse(text)), Is.True);
+            Assert.That(new TagSet<SampleTypeTag>().Add((SampleTypeTag)tag).Has(types.Parse(text)), Is.True);
         });
     }
 

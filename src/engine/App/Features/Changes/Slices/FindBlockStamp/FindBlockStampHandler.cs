@@ -21,7 +21,7 @@ sealed class FindBlockStampHandler(IBus bus, RunOptions options) : CommandHandle
         }
         var bin = StampBin.Of(block, command.Bin, root, options.IgnoredFolders);
         var inputs = StampInputs.Of(state.Value, EngineBuild.Id(), StampRun.Of(command.Run, root, options), block.Key, bin);
-        var same = state.Value.Saved is { } saved && saved.Path == state.Value.Path && saved.Value == inputs.Value();
+        var same = state.Value.Saved is { } saved && saved.Id == state.Value.Path && saved.Value == inputs.Value();
         Finding[] findings = same
             ? [new Finding(ChangesCodes.BlockSame, FindingSeverity.Info, Skipped(block.Folder))]
             : [];

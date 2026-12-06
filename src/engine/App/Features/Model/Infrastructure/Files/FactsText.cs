@@ -1,0 +1,19 @@
+namespace Umpire.CheckModel;
+
+using Facts.Infrastructure.Json;
+
+public static class FactsText {
+    public static ProjectFacts Read(string text) => FactsReader.Read(Document(text));
+
+    public static FactsDocument Document(string text) {
+        var node = JsonFiles.Parse(text);
+        var version = JsonFiles.VersionOf(node);
+        if (version != ProjectFacts.CurrentFormat) {
+            throw new FormatException(
+                $"The facts file has the version {version}. This tool reads {ProjectFacts.CurrentFormat}.");
+        }
+        return JsonFiles.Default.Read<FactsDocument>(node);
+    }
+
+    public static string Write(FactsDocument document) => JsonFiles.Default.Write(document);
+}

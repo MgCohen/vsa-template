@@ -1,6 +1,7 @@
 namespace CheckModel.Tests;
 
 using Microsoft.CodeAnalysis;
+using StateHelpers;
 using Umpire.CheckModel;
 
 public sealed class FactsSaveTests {
@@ -63,7 +64,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", [new FileFacts("Other/Data.cs", false, [])]));
+        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Other/Data.cs", false, [])]));
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.cs"), "");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -82,7 +83,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        StateText.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -100,7 +101,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        FactsFile.Save(file, ProjectFacts.Of("Data", [new FileFacts("Moved/Data.cs", false, [])]));
+        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Moved/Data.cs", false, [])]));
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
@@ -116,15 +117,25 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         var data = build.Saved("Data");
         File.Delete(build.FactsFileOf("Data"));
-        FactsFile.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
-        FactsFile.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
 
         var report = build.Check();
 
-        Assert.Multiple(() => {
-            Assert.That(report.Findings.Where(f => f.Code == RuleCodes.DeniedUse), Has.Exactly(1).Items);
-            Assert.That(report.Metadata["targets"], Is.EqualTo("net10.0, net8.0"));
-        });
+        Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait), Has.Exactly(1).Items);
+    }
+
+    [Test]
+    public void A_report_of_two_targets_names_both_targets() {
+        using var build = Wrong();
+        var data = build.Saved("Data");
+        File.Delete(build.FactsFileOf("Data"));
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net8.0"), data with { Target = "net8.0" });
+        StateText.Save(build.Layout.FactsFile("Data", "net8.0;net10.0", "net10.0"), data with { Target = "net10.0" });
+
+        var report = build.Check();
+
+        Assert.That(report.Metadata["targets"], Is.EqualTo("net10.0, net8.0"));
     }
 
     [Test]
@@ -155,6 +166,7 @@ public sealed class FactsSaveTests {
 
     static SampleBuild Wrong() {
         var build = new SampleBuild("Ui", "Data");
+        build.Save(Samples.Layers with { Traits = [new TraitRule([Samples.Entry(Samples.Data)], [1], new Trait(TraitKind.Static, []))] });
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n");
         var ui = build.Compile("Ui", "Ui/Screen.cs");

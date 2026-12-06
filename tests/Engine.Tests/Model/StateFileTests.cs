@@ -1,3 +1,4 @@
+using StateHelpers;
 using Tests.Shared;
 
 namespace CheckModel.Tests;
@@ -43,19 +44,19 @@ public sealed class StateFileTests {
             File.WriteAllText(Path.Combine(other, ".umpireconfig"), "");
             Directory.CreateDirectory(Path.Combine(job, "Ui"));
             var layout = new Umpire.Config.StateLayout(Path.Combine(job, "State"));
-            FactsFile.Save(layout.FactsFile("Kept", null, null), ProjectFacts.Of("Kept", [Samples.File("Ui/Screen.cs")]));
-            FactsFile.Save(layout.FactsFile("Gone", null, null), ProjectFacts.Of("Gone", [Samples.File("Gone/Screen.cs")]));
-            FactsFile.Save(layout.FactsFile("Moved", null, null),
+            StateText.Save(layout.FactsFile("Kept", null, null), ProjectFacts.Of("Kept", [Samples.File("Ui/Screen.cs")]));
+            StateText.Save(layout.FactsFile("Gone", null, null), ProjectFacts.Of("Gone", [Samples.File("Gone/Screen.cs")]));
+            StateText.Save(layout.FactsFile("Moved", null, null),
                 ProjectFacts.Of("Moved", [Samples.File("Ui/Moved.cs")]) with { ProjectFile = "Ui/Moved.csproj" });
-            FactsFile.Save(layout.FactsFile("Old", null, null), ProjectFacts.Of("Old", [Samples.File("Ui/Store.cs")]));
+            StateText.Save(layout.FactsFile("Old", null, null), ProjectFacts.Of("Old", [Samples.File("Ui/Store.cs")]));
             File.SetLastWriteTimeUtc(layout.FactsFile("Old", null, null), DateTime.UtcNow.AddMinutes(-1));
-            FactsFile.Save(layout.FactsFile("New", null, null), ProjectFacts.Of("New", [Samples.File("Ui/Store.cs")]));
+            StateText.Save(layout.FactsFile("New", null, null), ProjectFacts.Of("New", [Samples.File("Ui/Store.cs")]));
             File.WriteAllText(Path.Combine(job, "Ui", "Engine.csproj"), "");
             File.WriteAllText(Path.Combine(job, "Ui", "Analyzer.csproj"), "");
-            FactsFile.Save(layout.FactsFile("Engine", null, null),
+            StateText.Save(layout.FactsFile("Engine", null, null),
                 ProjectFacts.Of("Engine", [Samples.File("Ui/Shared.cs")]) with { ProjectFile = "Ui/Engine.csproj" });
             File.SetLastWriteTimeUtc(layout.FactsFile("Engine", null, null), DateTime.UtcNow.AddMinutes(-1));
-            FactsFile.Save(layout.FactsFile("Analyzer", null, null),
+            StateText.Save(layout.FactsFile("Analyzer", null, null),
                 ProjectFacts.Of("Analyzer", [Samples.File("Ui/Shared.cs")]) with { ProjectFile = "Ui/Analyzer.csproj" });
 
             var removed = StateFiles.Of(other, layout.Folder)!.Clean();
@@ -78,7 +79,7 @@ public sealed class StateFileTests {
 
         Assert.Multiple(() => {
             Assert.That(text, Does.Contain("\"Ui/Screen.cs\"").And.Not.Contain("\"Screen.cs\""));
-            Assert.That(text, Does.Not.Contain("\"root\"").And.Not.Contain("\"block\"").And.Not.Contain("\"project"));
+            Assert.That(text, Does.Not.Contain("\"root\"").And.Not.Contain("\"block\"").And.Not.Contain("\"projectFile\""));
         });
     }
 
@@ -118,6 +119,28 @@ public sealed class StateFileTests {
         Assert.That(FactsText.Read(File.ReadAllText(file)).Files, Has.Count.EqualTo(1));
     }
 
+    [Test]
+    public void A_definition_file_with_the_name_of_another_id_fails() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers);
+        var file = temp.State.Layout.DefinitionFile(TempState.Definition);
+        File.Move(file, Path.Combine(Path.GetDirectoryName(file)!, "Other" + Umpire.Config.StateLayout.DefinitionExtension));
+
+        Assert.That(() => temp.State.Files.Definitions, Throws.TypeOf<FormatException>().With.Message.Contains("file name"));
+    }
+
+    [Test]
+    public void A_library_facts_file_can_have_any_name() {
+        using var temp = new TempState();
+        var file = Path.Combine(temp.Block, "Library.json");
+
+        Assert.Multiple(() => {
+            Assert.That(FactsFile.SaveLibrary(file, ProjectFacts.Of("Sample", [])), Is.True);
+            Assert.That(FactsFile.SaveLibrary(file, ProjectFacts.Of("Sample", [])), Is.False);
+            Assert.That(FactsFile.Read(file).Project, Is.EqualTo("Sample"));
+        });
+    }
+
     [TestCase("definition")]
     [TestCase("facts")]
     public void A_reader_waits_for_a_writer(string name) {
@@ -130,6 +153,6 @@ public sealed class StateFileTests {
 
         var app = temp.Load();
 
-        Assert.That(app.Problems, Is.Empty);
+        Assert.That(app.Trust.Problems, Is.Empty);
     }
 }

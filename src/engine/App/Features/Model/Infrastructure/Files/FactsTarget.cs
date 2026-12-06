@@ -6,7 +6,7 @@ using Umpire.Utility;
 
 // The block root is the folder of the nearest .umpireconfig (P-5).
 public sealed record FactsTarget(
-    string File, string? ProjectFile, string? ConfiguredDefinition, string BlockFolder, string StateFolder,
+    string File, FactsId Id, string? ProjectFile, string? ConfiguredDefinition, string BlockFolder, string StateFolder,
     string RootFolder = "") {
     public static FactsTarget? Of(CompileProject project) {
         if (project.ConfigPath is not { Length: > 0 } config
@@ -20,7 +20,8 @@ public sealed record FactsTarget(
             return null;
         }
         return new FactsTarget(
-            new StateLayout(root.StateFolder).FactsFile(project.Name, model.TargetFrameworks, model.Target),
+            new StateLayout(root.StateFolder, root.Paths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
+            new FactsId(project.Name, StateLayout.FactsTargetOf(model.TargetFrameworks, model.Target)),
             model.ProjectFile is { Length: > 0 } file ? Relative(root.Folder, file) : null,
             RootConfig.DefinitionNameOf(nearest),
             folder,
@@ -39,7 +40,7 @@ public sealed record FactsTarget(
             return null;
         }
         try {
-            var read = FactsText.Read(StateFile.Read(File));
+            var read = FactsFile.Read(File);
             if (read.ProjectFile is { } project && ProjectFile is not null) {
                 return !string.Equals(project, ProjectFile, RelativePath.Comparison) && System.IO.File.Exists(Path.Combine(RootFolder, project))
                     ? project

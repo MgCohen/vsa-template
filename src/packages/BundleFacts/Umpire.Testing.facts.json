@@ -1,343 +1,542 @@
 {
-  "version":7,
-  "types":[
+  "version": 8,
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
     {
-      "name":"NUnit.Framework.NUnitAttribute",
-      "assembly":"nunit.framework",
-      "relations":[
-        {"type":"base","target":3}
+      "ref": "NUnit.Framework.NUnitAttribute, nunit.framework",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"NUnit.Framework.SetUpAttribute",
-      "assembly":"nunit.framework",
-      "relations":[
-        {"type":"base","target":0}
+      "ref": "NUnit.Framework.SetUpAttribute, nunit.framework",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "NUnit.Framework.NUnitAttribute, nunit.framework",
+          "args": []
+        }
       ]
     },
     {
-      "name":"NUnit.Framework.TearDownAttribute",
-      "assembly":"nunit.framework",
-      "relations":[
-        {"type":"base","target":0}
+      "ref": "NUnit.Framework.TearDownAttribute, nunit.framework",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "NUnit.Framework.NUnitAttribute, nunit.framework",
+          "args": []
+        }
       ]
     },
     {
-      "name":"System.Attribute",
-      "assembly":"System.Runtime"
+      "ref": "System.Attribute, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IDisposable",
-      "assembly":"System.Runtime"
+      "ref": "System.IDisposable, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.IEquatable`1",
-      "assembly":"System.Runtime"
+      "ref": "System.IEquatable`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"System.Runtime"
+      "ref": "System.Object, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.ValueType",
-      "assembly":"System.Runtime"
+      "ref": "System.ValueType, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Architecture.ArchitectureTest`1",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Architecture.ArchitectureTest`1, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/ArchitectureTest.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":6}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Architecture.Place",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Architecture.Place, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/Place.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":6},
-        {"type":"implements","target":5,"args":[9]},
-        {"type":"use","target":9}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Architecture.Place, Umpire.Testing"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Place, Umpire.Testing",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Architecture.TypeFactsOf",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Architecture.TypeFactsOf, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/TypeFactsOf.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":6}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.App",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":6}
+      "ref": "Umpire.Kernels.App, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.AppHost",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":6}
+      "ref": "Umpire.Kernels.AppHost, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.App`1",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":11}
+      "ref": "Umpire.Kernels.App`1, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.App, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.IApp",
-      "assembly":"Umpire"
+      "ref": "Umpire.Kernels.IApp, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.IAppEntry`1",
-      "assembly":"Umpire"
+      "ref": "Umpire.Kernels.IAppEntry`1, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Kernels.LocalHost",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":12}
+      "ref": "Umpire.Kernels.LocalHost, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.AppHost, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Handlers.BeforeStep",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":6}
+      "ref": "Umpire.Messages.Handlers.BeforeStep, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Handlers.BeforeStep`1",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":17}
+      "ref": "Umpire.Messages.Handlers.BeforeStep`1, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.BeforeStep, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Handlers.HubStep",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":6}
+      "ref": "Umpire.Messages.Handlers.HubStep, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Messages.Handlers.IBeforeCall",
-      "assembly":"Umpire"
+      "ref": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Contracts.Events.IntegrationEvent",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Definition.VsaDefinition",
-      "assembly":"Umpire.Vsa.Definition"
+      "ref": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Infrastructure.IRepository`2",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.HoldEventHandlers",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.HoldEventHandlers, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/HoldEventHandlers.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":18,"args":[21]},
-        {"type":"implements","target":20},
-        {"type":"use","target":21}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.BeforeStep`1, Umpire",
+          "args": [
+            "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IBeforeCall, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/InMemoryRepository.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":6},
-        {"type":"implements","target":23}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/InMemoryRepository.cs"
       ],
-      "tags":[
-        "struct",
-        "private",
+      "tags": [
+        "kind:struct",
+        "visibility:private",
         "sealed",
         "record",
-        "readonly"
+        "read-only"
       ],
-      "relations":[
-        {"type":"base","target":7},
-        {"type":"implements","target":5,"args":[26]},
-        {"type":"use","target":26}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Testing"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Testing",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.RecordEvents",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.RecordEvents, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/RecordEvents.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":19}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.HubStep, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.RecordedEvents",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/RecordedEvents.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":6}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.UnitTestApp`1",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.UnitTestApp`1, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/UnitTestApp.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":13},
-        {"type":"implements","target":14},
-        {"type":"implements","target":15}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.App`1, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IApp, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IAppEntry`1, Umpire",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.UnitTestHost",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.UnitTestHost, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/UnitTestHost.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":16},
-        {"type":"implements","target":4}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.LocalHost, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.VsaArchitectureTest",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/VsaArchitectureTest.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":32,"args":[22]},
-        {"type":"use","target":22}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Testing",
+          "args": [
+            "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/VsaArchitectureTest.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":8}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Testing",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Vsa.Testing.Unit.VsaUnitTest",
-      "assembly":"Umpire.Testing",
-      "paths":[
+      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Testing",
+      "local": true,
+      "paths": [
         "/_/packs/Vsa/Tests/Unit/VsaUnitTest.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "abstract"
       ],
-      "relations":[
-        {"type":"base","target":6},
-        {"type":"member-attribute","target":1,"member":"CreateServices"},
-        {"type":"member-attribute","target":2,"member":"DisposeServices"}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "MemberAttribute",
+          "target": "NUnit.Framework.SetUpAttribute, nunit.framework",
+          "args": [],
+          "member": "CreateServices"
+        },
+        {
+          "kind": "MemberAttribute",
+          "target": "NUnit.Framework.TearDownAttribute, nunit.framework",
+          "args": [],
+          "member": "DisposeServices"
+        }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "Umpire.Testing"
+  }
 }

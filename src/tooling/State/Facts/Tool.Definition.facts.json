@@ -1,213 +1,480 @@
 {
-  "version":7,
-  "projectFile":"Definition/Tool.Definition.csproj",
-  "types":[
+  "version": 8,
+  "projectFile": "Definition/Tool.Definition.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
     {
-      "name":"System.IEquatable`1",
-      "assembly":"System.Runtime"
+      "ref": "System.IEquatable`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"System.Runtime"
+      "ref": "System.Object, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.String",
-      "assembly":"System.Runtime"
+      "ref": "System.String, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Void",
-      "assembly":"System.Runtime"
+      "ref": "System.Void, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Architecture.Chain`1",
-      "assembly":"Umpire.Architecture"
+      "ref": "Umpire.Architecture.Chain`1, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Architecture.Concept",
-      "assembly":"Umpire.Architecture",
-      "relations":[
-        {"type":"base","target":1}
+      "ref": "Umpire.Architecture.Concept, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Architecture.Definition",
-      "assembly":"Umpire.Architecture",
-      "relations":[
-        {"type":"base","target":1}
+      "ref": "Umpire.Architecture.Definition, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Architecture.External",
-      "assembly":"Umpire.Architecture",
-      "relations":[
-        {"type":"base","target":5}
+      "ref": "Umpire.Architecture.External, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Architecture.From",
-      "assembly":"Umpire.Architecture"
+      "ref": "Umpire.Architecture.From, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Architecture.Host",
-      "assembly":"Umpire.Architecture"
+      "ref": "Umpire.Architecture.Host, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Architecture.Rule",
-      "assembly":"Umpire.Architecture"
+      "ref": "Umpire.Architecture.Rule, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Architecture.RuleBook",
-      "assembly":"Umpire.Architecture"
+      "ref": "Umpire.Architecture.RuleBook, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Cli.ConfigLibraries",
-      "assembly":"Tool.Definition",
-      "paths":[
+      "ref": "Umpire.Cli.ConfigLibraries, Tool.Definition",
+      "local": true,
+      "paths": [
         "Definition/ConfigLibraries.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":7},
-        {"type":"implements","target":0,"args":[12]},
-        {"type":"implements","target":0,"args":[5]},
-        {"type":"implements","target":0,"args":[7]},
-        {"type":"expose","target":2,"access":"public","member":"Assembly"},
-        {"type":"use","target":5},
-        {"type":"use","target":12}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.External, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Architecture.External, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Cli.ConfigLibraries, Tool.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Assembly"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.ConfigLibraries, Tool.Definition",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Cli.FilesLibraries",
-      "assembly":"Tool.Definition",
-      "paths":[
+      "ref": "Umpire.Cli.FilesLibraries, Tool.Definition",
+      "local": true,
+      "paths": [
         "Definition/FilesLibraries.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":7},
-        {"type":"implements","target":0,"args":[13]},
-        {"type":"implements","target":0,"args":[5]},
-        {"type":"implements","target":0,"args":[7]},
-        {"type":"expose","target":2,"access":"public","member":"Assembly"},
-        {"type":"use","target":5},
-        {"type":"use","target":13}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.External, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Architecture.External, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Cli.FilesLibraries, Tool.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Assembly"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.FilesLibraries, Tool.Definition",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Cli.ToolDefinition",
-      "assembly":"Tool.Definition",
-      "paths":[
+      "ref": "Umpire.Cli.ToolDefinition, Tool.Definition",
+      "local": true,
+      "paths": [
         "Definition/ToolDefinition.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed"
       ],
-      "relations":[
-        {"type":"base","target":24,"args":[18]},
-        {"type":"expose","target":3,"access":"public","member":"Rules(Umpire.Architecture.RuleBook)"},
-        {"type":"expose","target":11,"access":"public","member":"Rules(Umpire.Architecture.RuleBook)"},
-        {"type":"use","target":4},
-        {"type":"use","target":8},
-        {"type":"use","target":9},
-        {"type":"use","target":10},
-        {"type":"use","target":12},
-        {"type":"use","target":13},
-        {"type":"use","target":15},
-        {"type":"use","target":17},
-        {"type":"use","target":18},
-        {"type":"use","target":19},
-        {"type":"use","target":20},
-        {"type":"use","target":21},
-        {"type":"use","target":22},
-        {"type":"use","target":23}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
+          "args": [
+            "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.RuleBook, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Chain`1, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.From, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Host, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Rule, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.ConfigLibraries, Tool.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.FilesLibraries, Tool.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.VersionLibraries, Tool.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.MessagesParts+Contracts, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Definition.Contracts+Requests, Umpire.Vsa",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Definition.Domain+Shared, Umpire.Vsa",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Definition.Domain, Umpire.Vsa",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Definition.Handlers+Requests, Umpire.Vsa",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Definition.Plugin, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Cli.VersionLibraries",
-      "assembly":"Tool.Definition",
-      "paths":[
+      "ref": "Umpire.Cli.VersionLibraries, Tool.Definition",
+      "local": true,
+      "paths": [
         "Definition/VersionLibraries.cs"
       ],
-      "tags":[
-        "class",
-        "public",
+      "tags": [
+        "kind:class",
+        "visibility:public",
         "sealed",
         "record"
       ],
-      "relations":[
-        {"type":"base","target":7},
-        {"type":"implements","target":0,"args":[15]},
-        {"type":"implements","target":0,"args":[5]},
-        {"type":"implements","target":0,"args":[7]},
-        {"type":"expose","target":2,"access":"public","member":"Assembly"},
-        {"type":"use","target":5},
-        {"type":"use","target":15}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.External, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Architecture.External, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.Cli.VersionLibraries, Tool.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Assembly"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.VersionLibraries, Tool.Definition",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.Definition`1",
-      "assembly":"Umpire.Kernels.Definition",
-      "relations":[
-        {"type":"base","target":6}
+      "ref": "Umpire.Kernels.Definition`1, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.MessagesParts+Contracts",
-      "assembly":"Umpire.Kernels.Definition"
+      "ref": "Umpire.Kernels.MessagesParts+Contracts, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Composition.VsaKernel",
-      "assembly":"Umpire.Vsa.Composition"
+      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Definition.Contracts+Requests",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Definition.Contracts+Requests, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Definition.Domain",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Definition.Domain, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Definition.Domain+Shared",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Definition.Domain+Shared, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Definition.Handlers+Requests",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Definition.Handlers+Requests, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Definition.Plugin",
-      "assembly":"Umpire.Vsa"
+      "ref": "Umpire.Vsa.Definition.Plugin, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"Umpire.Vsa.Definition.VsaDefinition",
-      "assembly":"Umpire.Vsa",
-      "relations":[
-        {"type":"base","target":25}
+      "ref": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Definition.VsaDefinition`1, Umpire.Vsa",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Vsa.Definition.VsaDefinition`1",
-      "assembly":"Umpire.Vsa",
-      "relations":[
-        {"type":"base","target":16}
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1, Umpire.Vsa",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Definition`1, Umpire.Kernels.Definition",
+          "args": []
+        }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "Tool.Definition"
+  }
 }

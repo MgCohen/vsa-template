@@ -342,7 +342,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 - **Break:** the analyzer does not check the types of a project if a concept of its architecture has no chain. It gives `UMP030807` (info), and the build job checks the types. Example: `Umpire.Cli` in this repository, because its compilation does not reference the definition assemblies.
 - **Cause:** F21. With wrong chains, the compile gave false `UMP020101` errors, for example "Host uses Plugin" (Plugin is a kind of Module).
-- **Disabled:** `ModelRun.Load` returns no architecture when `SavedDefinition.NoFacts` is not empty.
+- **Disabled:** `ArchitectureLoader.Load` returns no architecture when `SavedDefinition.NoFacts` is not empty.
 - **Ignored tests:** none.
 - **PR 4:** the analyzer loads the architecture, then skips the block if `Architecture.NoFacts` is not empty. The behavior does not change, because the bridge stays (F21).
 - **Fixed:** the compile has the facts of the concepts (F21), so it checks the types of `Umpire.Cli` with no false finding. The skip stays as a guard for a compile with no facts.
@@ -530,7 +530,7 @@ The surface compare marked data as old in many runs on main, so the check lowere
 
 ## F42: full load before the NoFacts step in the analyzer
 
-- **Break:** on each compile, the analyzer (`ModelRun.Load`) runs the full `StateModel.Load` (the merge of all facts files in `State/`) before it examines `Architecture.NoFacts`. If the load throws, the analyzer gives `UMP030801` and not the `NotInScope` information.
+- **Break:** on each compile, the analyzer (`ArchitectureLoader.Load`) runs the full `StateModel.Load` (the merge of all facts files in `State/`) before it examines `Architecture.NoFacts`. If the load throws, the analyzer gives `UMP030801` and not the `NotInScope` information.
 - **Cause:** the concept chains come from the merged facts, so the NoFacts list is known only after the merge.
 - **Disabled:** none.
 - **Tests:** none.

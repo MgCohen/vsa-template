@@ -1,3 +1,7 @@
 namespace Umpire.CheckModel;
 
-public sealed record Instance(Part Part, IReadOnlyDictionary<string, string> Values, string Path);
+using Umpire.Architecture;
+
+public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyList<string> Files) {
+    public string Where => $"{Part.Name} ({Path})";
+}

@@ -106,7 +106,7 @@ This table is a guideline. **Not enforced in 0.1.0.**
 ## Where the rule answers are
 
 ```
-engine CheckModel operation (src/engine/App/Features/Model)
+engine CheckBlock operation (src/engine/App/Features/Model)
 ├─ facts files of the compile                    analyzer entry: CompileFacts
 ├─ facts of an External DLL                      library facts: <Assembly>.facts.json next to the DLL
 └─ model rules on the architecture               Model domain: Rules/

@@ -5,7 +5,7 @@ public interface IFileState {
 
     bool IsNewer(string file, long ticks);
 
-    bool HasNewSources(Architecture app);
+    bool HasNewSources(SourceScope sources);
 
     SourcePosition? Find(string file, string word, int fromLine, bool isDeclaration);
 }

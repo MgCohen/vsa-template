@@ -1,6 +1,5 @@
 namespace StateHelpers;
 
-using Facts.Infrastructure;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
@@ -24,17 +23,17 @@ sealed class StateBlock : IDisposable {
     public string Save(string definition, DefinitionData data) {
         var file = Layout.DefinitionFile(definition);
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, data.Write());
+        File.WriteAllText(file, StateText.Definition(definition, data));
         return file;
     }
 
-    public bool Save(ProjectFacts facts) => FactsFile.Save(FactsFileOf(facts.Project), facts, Block);
+    public bool Save(ProjectFacts facts) => StateText.Save(FactsFileOf(facts.Project), facts, Block);
 
-    public Architecture Load(string definition, StateInput? input = null) =>
+    public CheckInput Load(string definition, StateInput? input = null) =>
         StateModel.Load(Files, (input ?? new StateInput(Block)) with { Selected = definition });
 
     public Report Check(string definition, StateInput? input = null) =>
-        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = definition }, new BlockFolderSource());
+        StateCheck.Run(Files, (input ?? new StateInput(Block)) with { Selected = definition }, ModelChecks.All);
 
     public void Dispose() => TempFolder.Delete(root);
 }

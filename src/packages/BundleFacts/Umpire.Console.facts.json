@@ -1,52 +1,79 @@
 {
-  "version":7,
-  "types":[
+  "version": 8,
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
     {
-      "name":"System.IDisposable",
-      "assembly":"System.Runtime"
+      "ref": "System.IDisposable, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "name":"System.Object",
-      "assembly":"System.Runtime"
+      "ref": "System.Object, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Console.CommandLine",
-      "assembly":"Umpire.Console",
-      "paths":[
+      "ref": "Umpire.Hosts.Console.CommandLine, Umpire.Console",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Console/CommandLine.cs"
       ],
-      "tags":[
-        "class",
-        "internal",
+      "tags": [
+        "kind:class",
+        "visibility:internal",
         "static"
       ],
-      "relations":[
-        {"type":"base","target":1}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "local":true,
-      "name":"Umpire.Hosts.Console.ConsoleHost",
-      "assembly":"Umpire.Console",
-      "paths":[
+      "ref": "Umpire.Hosts.Console.ConsoleHost, Umpire.Console",
+      "local": true,
+      "paths": [
         "/_/framework/Hosts/Console/ConsoleHost.cs"
       ],
-      "tags":[
-        "class",
-        "public"
+      "tags": [
+        "kind:class",
+        "visibility:public"
       ],
-      "relations":[
-        {"type":"base","target":4},
-        {"type":"implements","target":0}
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.AppHost, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, System.Runtime",
+          "args": []
+        }
       ]
     },
     {
-      "name":"Umpire.Kernels.AppHost",
-      "assembly":"Umpire",
-      "relations":[
-        {"type":"base","target":1}
+      "ref": "Umpire.Kernels.AppHost, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
       ]
     }
-  ]
+  ],
+  "id": {
+    "project": "Umpire.Console"
+  }
 }
