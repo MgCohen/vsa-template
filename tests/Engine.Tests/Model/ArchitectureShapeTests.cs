@@ -110,7 +110,7 @@ public sealed class ArchitectureShapeTests {
     public void The_definition_keeps_a_required_type_as_written() {
         using var temp = new TempState();
         var required = Samples.Layers with {
-            Parts = [Samples.Layers.Parts[0] with { Types = [Samples.Name("IScreen")], Options = Samples.Deny with { Required = true } }, Samples.Layers.Parts[1]],
+            Parts = [Samples.Layers.Parts[0] with { Types = [Samples.Name("IScreen")], Options = Samples.Deny with { Presence = Umpire.Architecture.Presence.Required } }, Samples.Layers.Parts[1]],
         };
 
         var app = temp.Load(required);

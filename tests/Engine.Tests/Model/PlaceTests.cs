@@ -5,7 +5,7 @@ using Umpire.CheckModel;
 public sealed class PlaceTests {
     const string UmpireAssembly = "Umpire.Sample";
 
-    static Definition WithUmpireLibraries => Samples.Layers with {
+    static SampleDefinition WithUmpireLibraries => Samples.Layers with {
         Parts = [.. Samples.Layers.Parts, Samples.Part(Samples.Concept("UmpireLibraries"), "UmpireLibraries") with { External = "Umpire" }],
     };
 
@@ -21,7 +21,7 @@ public sealed class PlaceTests {
     [Test]
     public void A_wrong_trait_of_an_in_block_type_of_an_Umpire_assembly_is_a_finding() {
         using var temp = new TempState();
-        var app = temp.Load(WithUmpireLibraries with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
+        var app = temp.Load(WithUmpireLibraries with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TagTrait.Of<Umpire.Architecture.TypeTag.Static>())] },
             Samples.File("Ui/Screen.cs", Type("Screen")),
             Samples.File("Data/Store.cs", Type("Store")));
 

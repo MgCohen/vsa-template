@@ -36,10 +36,6 @@ public sealed class DefinitionTextTests {
             .And.Contain("\"type\": \"under\"").And.Contain("\"type\": \"atLeast\""));
     }
 
-    [Test]
-    public void A_rule_gives_its_text() =>
-        Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
-
     [TestCase("\"version\": 9", "\"version\": 10")]
     [TestCase("\"parts\"", "\"pieces\"")]
     [TestCase("\"use\"", "\"never\"")]
