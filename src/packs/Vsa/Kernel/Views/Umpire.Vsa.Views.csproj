@@ -4,6 +4,10 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Presenters/Umpire.Vsa.Presenters.csproj" />
+    <!-- The presenter views derive from View of the web host. -->
+    <ProjectReference Include="../../../../framework/Hosts/Web/Umpire.Hosts.Web.csproj" />
+    <!-- ViewsPlugin registers the web navigator. The module scan finds it, as it finds JsInteropPlugin. -->
+    <ProjectReference Include="../Composition/Umpire.Vsa.Composition.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Framework.Tests" />

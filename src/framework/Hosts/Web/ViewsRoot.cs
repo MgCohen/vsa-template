@@ -1,5 +1,3 @@
 namespace Umpire.Hosts.Web;
 
-using Microsoft.AspNetCore.Components;
-
-public abstract class ViewsRoot : ComponentBase;
+public abstract class ViewsRoot : View;

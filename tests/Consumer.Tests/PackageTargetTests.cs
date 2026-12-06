@@ -7,6 +7,7 @@ namespace Consumer.Tests;
 [Category("Package")]
 public sealed class PackageTargetTests {
     [TestCase("Umpire.Web", "lib/net9.0/Umpire.Web.dll")]
+    [TestCase("Umpire.Web.Library", "lib/net9.0/Umpire.Web.Library.dll")]
     [TestCase("Umpire.Console", "lib/net8.0/Umpire.Console.dll")]
     [TestCase("Umpire.Binding", "lib/netstandard2.0/Umpire.Binding.dll")]
     [TestCase("Umpire.Testing", "lib/net8.0/Umpire.Testing.dll")]

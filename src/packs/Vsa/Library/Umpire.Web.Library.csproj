@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!-- Umpire.Web.Library: the library components of the VSA views (Button, OpButton, TextField and the others). A web app
+       references it if it uses them. It is a Razor class library, so the project is its own package and not a bundle. -->
+  <PropertyGroup>
+    <Description>The Umpire library components for the views of a VSA web app.</Description>
+    <RootNamespace>Umpire.Vsa.Library</RootNamespace>
+    <StaticWebAssetBasePath>_content/Umpire.Web.Library</StaticWebAssetBasePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <!-- The build of this repository uses the runtime projects. A pack uses the bundle, so the package depends on Umpire.Web. -->
+  <ItemGroup Condition="'$(_IsPacking)' != 'true'">
+    <ProjectReference Include="../Kernel/Views/Umpire.Vsa.Views.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(_IsPacking)' == 'true'">
+    <ProjectReference Include="../../../packages/Web/Umpire.Web.csproj" PrivateAssets="none" />
+  </ItemGroup>
+</Project>

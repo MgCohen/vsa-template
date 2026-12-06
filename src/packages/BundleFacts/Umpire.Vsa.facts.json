@@ -22,6 +22,13 @@
       "assembly":"netstandard"
     },
     {
+      "name":"System.Runtime.CompilerServices.CallerMemberNameAttribute",
+      "assembly":"netstandard",
+      "relations":[
+        {"type":"base","target":0}
+      ]
+    },
+    {
       "local":true,
       "name":"System.Runtime.CompilerServices.IsExternalInit",
       "assembly":"Umpire.Vsa",
@@ -39,6 +46,10 @@
     },
     {
       "name":"System.String",
+      "assembly":"netstandard"
+    },
+    {
+      "name":"System.ValueType",
       "assembly":"netstandard"
     },
     {
@@ -134,7 +145,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":9}
+        {"type":"base","target":11}
       ]
     },
     {
@@ -150,7 +161,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":21}
+        {"type":"base","target":23}
       ]
     },
     {
@@ -183,7 +194,7 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":7}
+        {"type":"implements","target":9}
       ]
     },
     {
@@ -230,7 +241,7 @@
         "public"
       ],
       "relations":[
-        {"type":"base","target":8}
+        {"type":"base","target":10}
       ]
     },
     {
@@ -246,7 +257,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":14}
+        {"type":"implements","target":16}
       ]
     },
     {
@@ -264,11 +275,11 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":3,"args":[29]},
-        {"type":"implements","target":11},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":29}
+        {"type":"implements","target":3,"args":[31]},
+        {"type":"implements","target":13},
+        {"type":"implements","target":16,"args":[17]},
+        {"type":"use","target":17},
+        {"type":"use","target":31}
       ]
     },
     {
@@ -284,7 +295,7 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":14}
+        {"type":"implements","target":16}
       ]
     },
     {
@@ -330,8 +341,8 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":17},
-        {"type":"attribute","target":10}
+        {"type":"implements","target":19},
+        {"type":"attribute","target":12}
       ]
     },
     {
@@ -348,8 +359,8 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":18},
-        {"type":"attribute","target":10}
+        {"type":"implements","target":20},
+        {"type":"attribute","target":12}
       ]
     },
     {
@@ -365,9 +376,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":16,"args":[37]},
-        {"type":"implements","target":19},
-        {"type":"use","target":37}
+        {"type":"base","target":18,"args":[39]},
+        {"type":"implements","target":21},
+        {"type":"use","target":39}
       ]
     },
     {
@@ -400,9 +411,9 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":12},
-        {"type":"implements","target":13},
-        {"type":"attribute","target":10}
+        {"type":"implements","target":14},
+        {"type":"implements","target":15},
+        {"type":"attribute","target":12}
       ]
     },
     {
@@ -435,8 +446,8 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":17},
-        {"type":"attribute","target":10}
+        {"type":"implements","target":19},
+        {"type":"attribute","target":12}
       ]
     },
     {
@@ -453,8 +464,8 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":18},
-        {"type":"attribute","target":10}
+        {"type":"implements","target":20},
+        {"type":"attribute","target":12}
       ]
     },
     {
@@ -470,9 +481,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":16,"args":[44]},
-        {"type":"implements","target":19},
-        {"type":"use","target":44}
+        {"type":"base","target":18,"args":[46]},
+        {"type":"implements","target":21},
+        {"type":"use","target":46}
       ]
     },
     {
@@ -520,8 +531,8 @@
         "abstract"
       ],
       "relations":[
-        {"type":"implements","target":12},
-        {"type":"implements","target":13}
+        {"type":"implements","target":14},
+        {"type":"implements","target":15}
       ]
     },
     {
@@ -538,10 +549,10 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":12},
-        {"type":"implements","target":13},
-        {"type":"implements","target":44},
-        {"type":"attribute","target":10}
+        {"type":"implements","target":14},
+        {"type":"implements","target":15},
+        {"type":"implements","target":46},
+        {"type":"attribute","target":12}
       ]
     },
     {
@@ -557,9 +568,9 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":16,"args":[48]},
-        {"type":"implements","target":19},
-        {"type":"use","target":48}
+        {"type":"base","target":18,"args":[50]},
+        {"type":"implements","target":21},
+        {"type":"use","target":50}
       ]
     },
     {
@@ -592,9 +603,9 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":12},
-        {"type":"implements","target":13},
-        {"type":"attribute","target":10}
+        {"type":"implements","target":14},
+        {"type":"implements","target":15},
+        {"type":"attribute","target":12}
       ]
     },
     {
@@ -640,13 +651,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":53,"args":[1]},
-        {"type":"implements","target":3,"args":[51]},
-        {"type":"implements","target":3,"args":[53,1]},
-        {"type":"implements","target":14,"args":[1]},
-        {"type":"implements","target":28,"args":[1]},
+        {"type":"base","target":55,"args":[1]},
+        {"type":"implements","target":3,"args":[53]},
+        {"type":"implements","target":3,"args":[55,1]},
+        {"type":"implements","target":16,"args":[1]},
+        {"type":"implements","target":30,"args":[1]},
         {"type":"use","target":1},
-        {"type":"use","target":51}
+        {"type":"use","target":53}
       ]
     },
     {
@@ -663,13 +674,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":53,"args":[15]},
-        {"type":"implements","target":3,"args":[52]},
-        {"type":"implements","target":3,"args":[53,15]},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"implements","target":28,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":52}
+        {"type":"base","target":55,"args":[17]},
+        {"type":"implements","target":3,"args":[54]},
+        {"type":"implements","target":3,"args":[55,17]},
+        {"type":"implements","target":16,"args":[17]},
+        {"type":"implements","target":30,"args":[17]},
+        {"type":"use","target":17},
+        {"type":"use","target":54}
       ]
     },
     {
@@ -687,10 +698,10 @@
       ],
       "relations":[
         {"type":"base","target":4},
-        {"type":"implements","target":3,"args":[53]},
-        {"type":"implements","target":14},
-        {"type":"implements","target":28},
-        {"type":"use","target":53}
+        {"type":"implements","target":3,"args":[55]},
+        {"type":"implements","target":16},
+        {"type":"implements","target":30},
+        {"type":"use","target":55}
       ]
     },
     {
@@ -707,13 +718,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":53,"args":[15]},
-        {"type":"implements","target":3,"args":[53,15]},
-        {"type":"implements","target":3,"args":[54]},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"implements","target":28,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":54}
+        {"type":"base","target":55,"args":[17]},
+        {"type":"implements","target":3,"args":[55,17]},
+        {"type":"implements","target":3,"args":[56]},
+        {"type":"implements","target":16,"args":[17]},
+        {"type":"implements","target":30,"args":[17]},
+        {"type":"use","target":17},
+        {"type":"use","target":56}
       ]
     },
     {
@@ -730,13 +741,13 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":53,"args":[6]},
-        {"type":"implements","target":3,"args":[53,6]},
-        {"type":"implements","target":3,"args":[55]},
-        {"type":"implements","target":14,"args":[6]},
-        {"type":"implements","target":28,"args":[6]},
-        {"type":"use","target":6},
-        {"type":"use","target":55}
+        {"type":"base","target":55,"args":[7]},
+        {"type":"implements","target":3,"args":[55,7]},
+        {"type":"implements","target":3,"args":[57]},
+        {"type":"implements","target":16,"args":[7]},
+        {"type":"implements","target":30,"args":[7]},
+        {"type":"use","target":7},
+        {"type":"use","target":57}
       ]
     },
     {
@@ -753,13 +764,97 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":53,"args":[15]},
-        {"type":"implements","target":3,"args":[53,15]},
-        {"type":"implements","target":3,"args":[56]},
-        {"type":"implements","target":14,"args":[15]},
-        {"type":"implements","target":28,"args":[15]},
-        {"type":"use","target":15},
-        {"type":"use","target":56}
+        {"type":"base","target":55,"args":[17]},
+        {"type":"implements","target":3,"args":[55,17]},
+        {"type":"implements","target":3,"args":[58]},
+        {"type":"implements","target":16,"args":[17]},
+        {"type":"implements","target":30,"args":[17]},
+        {"type":"use","target":17},
+        {"type":"use","target":58}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Presenters.Aria",
+      "assembly":"Umpire.Vsa",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Presenters/Aria.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "static"
+      ],
+      "relations":[
+        {"type":"base","target":4}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Presenters.Choice",
+      "assembly":"Umpire.Vsa",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Presenters/Choice.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed",
+        "record"
+      ],
+      "relations":[
+        {"type":"base","target":4},
+        {"type":"implements","target":3,"args":[60]},
+        {"type":"use","target":60}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Presenters.INavigator",
+      "assembly":"Umpire.Vsa",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Presenters/INavigator.cs"
+      ],
+      "tags":[
+        "interface",
+        "public",
+        "abstract"
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Presenters.ItemAction",
+      "assembly":"Umpire.Vsa",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Presenters/ItemAction.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed",
+        "record"
+      ],
+      "relations":[
+        {"type":"base","target":4},
+        {"type":"implements","target":3,"args":[62]},
+        {"type":"use","target":62}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Presenters.Op",
+      "assembly":"Umpire.Vsa",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Presenters/Op.cs"
+      ],
+      "tags":[
+        "struct",
+        "public",
+        "sealed",
+        "readonly"
+      ],
+      "relations":[
+        {"type":"base","target":8}
       ]
     },
     {
@@ -771,7 +866,7 @@
       ],
       "tags":[
         "class",
-        "public",
+        "internal",
         "sealed"
       ],
       "relations":[
@@ -793,7 +888,8 @@
       "relations":[
         {"type":"base","target":4},
         {"type":"implements","target":2},
-        {"type":"attribute","target":10}
+        {"type":"attribute","target":12},
+        {"type":"member-attribute","target":5,"member":"Run"}
       ]
     },
     {

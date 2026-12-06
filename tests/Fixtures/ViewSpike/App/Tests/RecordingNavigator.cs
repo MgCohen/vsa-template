@@ -1,6 +1,6 @@
 namespace ViewSpike.Tests;
 
-using ViewKit.Presenters;
+using Umpire.Vsa.Presenters;
 
 public sealed class RecordingNavigator : INavigator {
     public List<string> Paths { get; } = [];

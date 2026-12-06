@@ -1,6 +1,6 @@
 @page "/sample-module"
 @using SampleApp.Features.SampleModule.Presenters
-@inject SampleModulePresenter Presenter
+@inherits PresenterPage<SampleModulePresenter>
 
 <PageTitle>SampleModule</PageTitle>
 <h1>SampleModule</h1>
@@ -8,7 +8,3 @@
     <p class="error">@error</p>
 }
 <p>Status: @Presenter.Status</p>
-
-@code {
-    protected override Task OnInitializedAsync() => Presenter.LoadAsync();
-}

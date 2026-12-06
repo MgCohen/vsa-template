@@ -1,11 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
   <ItemGroup>
     <PackageReference Include="Umpire.Web" Version="$(UmpireVersion)" />
+    <PackageReference Include="Umpire.Web.Library" Version="$(UmpireVersion)" />
     <PackageReference Include="Umpire.Engine" Version="$(UmpireVersion)" PrivateAssets="all" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="Kit/ViewKit.csproj" />
-    <ProjectReference Include="Library/ViewLibrary.csproj" />
   </ItemGroup>
   <PropertyGroup>
     <RootNamespace>ViewSpike</RootNamespace>

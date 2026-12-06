@@ -9,13 +9,6 @@
       ]
     },
     {
-      "name":"Microsoft.AspNetCore.Components.EditorRequiredAttribute",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":8}
-      ]
-    },
-    {
       "name":"Microsoft.AspNetCore.Components.IComponent",
       "assembly":"Microsoft.AspNetCore.Components"
     },
@@ -26,6 +19,13 @@
     {
       "name":"Microsoft.AspNetCore.Components.IHandleEvent",
       "assembly":"Microsoft.AspNetCore.Components"
+    },
+    {
+      "name":"Microsoft.AspNetCore.Components.InjectAttribute",
+      "assembly":"Microsoft.AspNetCore.Components",
+      "relations":[
+        {"type":"base","target":8}
+      ]
     },
     {
       "name":"Microsoft.AspNetCore.Components.ParameterAttribute",
@@ -124,6 +124,64 @@
     },
     {
       "local":true,
+      "name":"Umpire.Hosts.Web.PageLayout",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/framework/Hosts/Web/PageLayout.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "abstract"
+      ],
+      "relations":[
+        {"type":"base","target":16},
+        {"type":"implements","target":1},
+        {"type":"implements","target":2},
+        {"type":"implements","target":3},
+        {"type":"member-attribute","target":5,"member":"Body"}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Hosts.Web.View",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/framework/Hosts/Web/View.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "abstract"
+      ],
+      "relations":[
+        {"type":"base","target":0},
+        {"type":"implements","target":1},
+        {"type":"implements","target":2},
+        {"type":"implements","target":3}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Hosts.Web.ViewRouter`1",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/framework/Hosts/Web/ViewRouter.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed"
+      ],
+      "relations":[
+        {"type":"base","target":0},
+        {"type":"implements","target":1},
+        {"type":"implements","target":2},
+        {"type":"implements","target":3}
+      ]
+    },
+    {
+      "local":true,
       "name":"Umpire.Hosts.Web.Views",
       "assembly":"Umpire.Web",
       "paths":[
@@ -151,10 +209,10 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":0},
+        {"type":"base","target":16},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
-        {"type":"implements","target":3},
-        {"type":"implements","target":4}
+        {"type":"implements","target":3}
       ]
     },
     {
@@ -169,7 +227,7 @@
         "public"
       ],
       "relations":[
-        {"type":"base","target":18},
+        {"type":"base","target":21},
         {"type":"implements","target":9}
       ]
     },
@@ -199,7 +257,7 @@
       "name":"Umpire.Vsa.Composition.Plugin",
       "assembly":"Umpire.Vsa",
       "relations":[
-        {"type":"base","target":19}
+        {"type":"base","target":22}
       ]
     },
     {
@@ -226,10 +284,10 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":23,"args":[24]},
-        {"type":"implements","target":20},
-        {"type":"implements","target":21,"args":[24]},
-        {"type":"use","target":24}
+        {"type":"base","target":26,"args":[27]},
+        {"type":"implements","target":23},
+        {"type":"implements","target":24,"args":[27]},
+        {"type":"use","target":27}
       ]
     },
     {
@@ -245,8 +303,12 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":22}
+        {"type":"base","target":25}
       ]
+    },
+    {
+      "name":"Umpire.Vsa.Presenters.INavigator",
+      "assembly":"Umpire.Vsa"
     },
     {
       "local":true,
@@ -261,13 +323,33 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":28},
+        {"type":"base","target":33},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
         {"type":"implements","target":9},
-        {"type":"member-attribute","target":1,"member":"Presenter"},
-        {"type":"member-attribute","target":5,"member":"Presenter"}
+        {"type":"member-attribute","target":4,"member":"Presenter"}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Views.PresenterPage`1",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Views/PresenterPage.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "abstract"
+      ],
+      "relations":[
+        {"type":"base","target":33},
+        {"type":"implements","target":1},
+        {"type":"implements","target":2},
+        {"type":"implements","target":3},
+        {"type":"implements","target":9},
+        {"type":"member-attribute","target":4,"member":"Presenter"}
       ]
     },
     {
@@ -283,11 +365,44 @@
         "abstract"
       ],
       "relations":[
-        {"type":"base","target":0},
+        {"type":"base","target":16},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
         {"type":"implements","target":9}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Views.ViewsPlugin",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Views/ViewsPlugin.cs"
+      ],
+      "tags":[
+        "class",
+        "public",
+        "sealed"
+      ],
+      "relations":[
+        {"type":"base","target":25}
+      ]
+    },
+    {
+      "local":true,
+      "name":"Umpire.Vsa.Views.WebNavigator",
+      "assembly":"Umpire.Web",
+      "paths":[
+        "/_/packs/Vsa/Kernel/Views/WebNavigator.cs"
+      ],
+      "tags":[
+        "class",
+        "internal",
+        "sealed"
+      ],
+      "relations":[
+        {"type":"base","target":10},
+        {"type":"implements","target":30}
       ]
     }
   ]

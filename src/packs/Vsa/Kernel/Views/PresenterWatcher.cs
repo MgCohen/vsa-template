@@ -1,11 +1,21 @@
 namespace Umpire.Vsa.Views;
 
-using Microsoft.AspNetCore.Components;
+using Umpire.Hosts.Web;
 using Umpire.Vsa.Presenters;
 
-public abstract class PresenterWatcher : ComponentBase, IDisposable {
+public abstract class PresenterWatcher : View, IDisposable {
     Presenter[] watched = [];
+    bool shown;
     bool disposed;
+
+    public void Dispose() {
+        if (disposed) {
+            return;
+        }
+        disposed = true;
+        Unwatch();
+        GC.SuppressFinalize(this);
+    }
 
     protected void Watch(params Presenter[] presenters) {
         if (Enumerable.SequenceEqual(watched, presenters, ReferenceEqualityComparer.Instance)) {
@@ -15,6 +25,28 @@ public abstract class PresenterWatcher : ComponentBase, IDisposable {
         watched = [.. presenters];
         foreach (var presenter in watched) {
             presenter.Changed += OnChanged;
+        }
+        if (shown) {
+            ShowLater(watched);
+        }
+    }
+
+    private protected override Task FirstRenderedAsync() {
+        shown = true;
+        return ShowAsync(watched);
+    }
+
+    static async Task ShowAsync(Presenter[] presenters) {
+        foreach (var presenter in presenters) {
+            await presenter.ShowAsync();
+        }
+    }
+
+    async void ShowLater(Presenter[] presenters) {
+        try {
+            await ShowAsync(presenters);
+        } catch (Exception e) {
+            await DispatchExceptionAsync(e);
         }
     }
 
@@ -32,19 +64,10 @@ public abstract class PresenterWatcher : ComponentBase, IDisposable {
     void Unwatch() {
         foreach (var presenter in watched) {
             presenter.Changed -= OnChanged;
+            if (shown) {
+                presenter.Hide();
+            }
         }
         watched = [];
-    }
-
-    public void Dispose() {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-    }
-
-    protected virtual void Dispose(bool disposing) {
-        if (disposing) {
-            disposed = true;
-            Unwatch();
-        }
     }
 }

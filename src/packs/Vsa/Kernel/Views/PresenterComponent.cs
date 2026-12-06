@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components;
 using Umpire.Vsa.Presenters;
 
 public abstract class PresenterComponent<T> : PresenterWatcher where T : Presenter {
-    [Parameter, EditorRequired] public T Presenter { get; set; } = default!;
+    [Inject] protected T Presenter { get; set; } = default!;
 
-    protected sealed override void OnParametersSet() => Watch(Presenter);
+    private protected sealed override void Initialized() => Watch(Presenter);
 }

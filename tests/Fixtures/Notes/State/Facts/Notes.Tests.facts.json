@@ -421,7 +421,7 @@
       "assembly":"Umpire.Vsa.Domain"
     },
     {
-      "name":"Umpire.Vsa.Presenters.OpState",
+      "name":"Umpire.Vsa.Presenters.Op",
       "assembly":"Umpire.Vsa.Presenters"
     },
     {

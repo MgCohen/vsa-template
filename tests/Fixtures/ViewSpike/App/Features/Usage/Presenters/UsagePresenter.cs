@@ -2,7 +2,7 @@ namespace ViewSpike.Features.Usage.Presenters;
 
 using System.Globalization;
 using Umpire.Messages.Contracts;
-using ViewKit.Presenters;
+using Umpire.Vsa.Presenters;
 using ViewSpike.Features.Usage.Slices.GetUsage;
 
 public sealed class UsagePresenter(IBus bus) : Presenter(bus) {

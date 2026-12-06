@@ -21,15 +21,18 @@ ViewSpike/
     Layout/MainLayout         PageLayout
     Pages/                    one PresenterPage<T> for each page
     Panels/                   PresenterComponent<T>, or View for a row
-  Kit/                        the future framework types (not in the VSA kernel yet)
-    Presenters/               Presenter, Op, ItemAction, Aria, Choice, INavigator
-    Views/                    View, LibraryView, PresenterWatcher, PresenterComponent<T>,
-                              PresenterPage<T>, PageLayout, ViewRouter<T>, WebNavigator, WithViewKit()
-  Library/                    library components (LibraryView)
-                              Button, OpButton, OpError, IconButton, IconLink, TextField, TextArea,
-                              Checkbox, Select, UsageBar, FocusOn, Tabs, Tab
+    Icons.cs                  the icons of the app
   wwwroot/tokens.css          the design tokens
 ```
+
+The spike uses only framework types:
+
+| Types | Project | Package |
+|---|---|---|
+| `Presenter`, `Op`, `ItemAction`, `Aria`, `Choice`, `INavigator` | `src/packs/Vsa/Kernel/Presenters/` | `Umpire.Vsa` |
+| `View`, `ViewsRoot`, `PageLayout`, `ViewRouter<T>` | `src/framework/Hosts/Web/` | `Umpire.Web` |
+| `PresenterWatcher`, `PresenterPage<T>`, `PresenterComponent<T>`, `ViewsPlugin` | `src/packs/Vsa/Kernel/Views/` | `Umpire.Web` |
+| `LibraryView`, `Icon`, `Button`, `OpButton`, `OpError`, `IconButton`, `IconLink`, `TextField`, `TextArea`, `Checkbox`, `Select`, `UsageBar`, `FocusOn`, `Tabs`, `Tab` | `src/packs/Vsa/Library/` | `Umpire.Web.Library` |
 
 Each view and each component has three files: markup in `.razor`, code in `.razor.cs`, style in `.razor.css`. No file has `@code`.
 
@@ -71,21 +74,24 @@ A page loads its data in `Presenter.OnShownAsync`. `PresenterWatcher` calls it a
 |---|---|
 | Build with the analyzers | No new finding. CA1812 (handlers) and CA2000 (`Program.cs`) also occur in Notes |
 | Presenter tests | 11 of 11 pass |
+| Package `Umpire.Web.Library` | Depends on `Umpire.Web`. Ships `lib/net9.0`, the scoped CSS bundle and `focus.js` |
 | Rule script (text form of the `UMP0103xx` rules) | 0 findings. The same script gives 19 findings on Notes |
-| Engine check (`-p:UmpireCheck=true`) | No finding in `App/` and `Views/`. `UMP020202` for each type in `Kit/` and `Library/` |
+| Engine check (`-p:UmpireCheck=true`) | One finding: `UMP020101` for the use of `CopyText` in `CopyNoteHandler` (gap 10) |
 | Browser | Load on first view, create, field error, delete, copy, pin, tabs, save with navigation, meter |
 
 ## Gaps to close before the analyzers
 
 Framework:
-1. `ViewsRoot` must inherit `View`. `WebHost` finds only the Umpire `ViewsRoot`, so `App.razor` keeps it.
-2. The decision name `LayoutView` is also a Blazor component. The spike uses `PageLayout`.
-3. The Umpire `Presenter` needs `OpOf`, `Run(message, apply)`, the busy guard and `OnShownAsync`. It has no protected `RaiseChanged`.
-4. `Run` must apply the result before the last `Changed`. Else the first load does not render. The old Op spike had this bug.
-5. `Presenter`, `Op`, `Aria`, `Choice` and `INavigator` must go to the portable `Umpire.Vsa.Presenters`. The spike keeps them in one Razor project.
-6. A test needs a public way to show a presenter. The spike uses `InternalsVisibleTo`.
-7. The engine has no kind for a library block, so `Kit/` and `Library/` give `UMP020202`. The engine also sees the Razor type `TypeInference`.
+1. Done: `ViewsRoot` inherits `View`.
+2. The decision name `LayoutView` is also a Blazor component. The framework uses `PageLayout`.
+3. Done: the Umpire `Presenter` has `OpOf`, `Run(message, apply)`, the busy guard and `OnShownAsync`. It has no protected `RaiseChanged`.
+4. Done: `Run` applies the result before the last `Changed`.
+5. Done: the presenter types are in the portable `Umpire.Vsa.Presenters`.
+6. Done: `Presenter.ShowAsync` and `Hide` are public, so a test shows a presenter with no `InternalsVisibleTo`.
+7. The engine has no kind for a library block. The engine also sees the Razor type `TypeInference`.
 8. CA1812 on handlers and CA2000 on `Program.cs` occur in each app.
+9. A view of two presenters has no base. `PresenterWatcher` has no hook that an app view can override.
+10. In source mode, the JS contracts DLL has no facts file, so it binds to `UmpireLibraries`, and no rule lets a handler use it. Examine it with the packages too.
 
 Design questions:
 1. Done: each view injects its presenter, so one action gives one render for each view.

@@ -16,7 +16,7 @@ public sealed class AppTypesTests {
 
         Assert.That(roots.Select(root => root.Name), Is.EqualTo(new[] {
             "Answers", "Bare", "Battle", "Cached", "Cards", "Echo", "Gauges", "JsInterop", "Resources", "Shelf", "Signals",
-            "Toolbox", "Twin",
+            "Toolbox", "Twin", "Views",
         }));
     }
 

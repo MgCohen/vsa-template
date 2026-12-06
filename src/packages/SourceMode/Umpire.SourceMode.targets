@@ -14,6 +14,10 @@
     <_UmpirePackageUnit Include="Umpire.Web" Unit="Core" />
     <_UmpirePackageUnit Include="Umpire.Web" Unit="Vsa" />
     <_UmpirePackageUnit Include="Umpire.Web" Unit="Web" />
+    <_UmpirePackageUnit Include="Umpire.Web.Library" Unit="Core" />
+    <_UmpirePackageUnit Include="Umpire.Web.Library" Unit="Vsa" />
+    <_UmpirePackageUnit Include="Umpire.Web.Library" Unit="Web" />
+    <_UmpirePackageUnit Include="Umpire.Web.Library" Unit="WebLibrary" />
     <_UmpirePackageUnit Include="Umpire.Console" Unit="Core" />
     <_UmpirePackageUnit Include="Umpire.Console" Unit="Console" />
     <_UmpirePackageUnit Include="Umpire.Binding" Unit="Core" />
@@ -44,6 +48,7 @@
     <_UmpireUnitPart Include="Web" Kind="Library" Source="src/framework/Hosts/Web/Umpire.Hosts.Web.csproj" Bundle="src/packages/Web/Umpire.Web.csproj" />
     <_UmpireUnitPart Include="Web" Kind="Library" Source="src/packs/Vsa/Kernel/Views/Umpire.Vsa.Views.csproj" Bundle="src/packages/Web/Umpire.Web.csproj" />
     <_UmpireUnitPart Include="Web" Kind="Library" Source="src/packs/Vsa/Plugins/JsInterop/Umpire.Vsa.Plugins.JsInterop.csproj" Bundle="src/packages/Web/Umpire.Web.csproj" />
+    <_UmpireUnitPart Include="WebLibrary" Kind="Library" Source="src/packs/Vsa/Library/Umpire.Web.Library.csproj" Bundle="src/packs/Vsa/Library/Umpire.Web.Library.csproj" />
     <_UmpireUnitPart Include="Console" Kind="Library" Source="src/framework/Hosts/Console/Umpire.Hosts.Console.csproj" Bundle="src/packages/Console/Umpire.Console.csproj" />
     <_UmpireUnitPart Include="Binding" Kind="Library" Source="src/framework/Components/Binding/Umpire.Components.Binding.csproj" Bundle="src/packages/Binding/Umpire.Binding.csproj" />
     <_UmpireUnitPart Include="Definition" Kind="Library" Source="src/framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" Bundle="src/packages/Definition/Umpire.Definition.csproj" />

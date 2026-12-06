@@ -2,7 +2,7 @@ namespace ViewSpike.Tests;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Vsa.Testing.Unit;
-using ViewKit.Presenters;
+using Umpire.Vsa.Presenters;
 using ViewSpike.Features.Settings.Presenters;
 
 public sealed class SettingsPresenterTests : VsaUnitTest {

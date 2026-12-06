@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The web host: WebHost and ViewsRoot. It needs ASP.NET Core, so it is a block of its own and ships in Umpire.Web.dll. -->
+  <!-- The web host: WebHost, ViewsRoot and the view bases with no pack (View, PageLayout, ViewRouter). It needs ASP.NET Core, so it is a block of its own and ships in Umpire.Web.dll. -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
@@ -8,6 +8,8 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Framework.Tests" />
+    <!-- PresenterWatcher overrides the private protected hooks of View. Both ship in Umpire.Web.dll. -->
+    <InternalsVisibleTo Include="Umpire.Vsa.Views" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

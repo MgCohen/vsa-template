@@ -118,6 +118,22 @@
       "assembly":"System.Runtime"
     },
     {
+      "name":"Umpire.Vsa.Presenters.Choice",
+      "assembly":"Umpire.Vsa.Presenters"
+    },
+    {
+      "name":"Umpire.Vsa.Presenters.INavigator",
+      "assembly":"Umpire.Vsa.Presenters"
+    },
+    {
+      "name":"Umpire.Vsa.Presenters.ItemAction",
+      "assembly":"Umpire.Vsa.Presenters"
+    },
+    {
+      "name":"Umpire.Vsa.Presenters.Op",
+      "assembly":"Umpire.Vsa.Presenters"
+    },
+    {
       "name":"Umpire.Vsa.Presenters.Presenter",
       "assembly":"Umpire.Vsa.Presenters"
     },
@@ -131,26 +147,6 @@
       "relations":[
         {"type":"base","target":20}
       ]
-    },
-    {
-      "name":"ViewKit.Presenters.Choice",
-      "assembly":"ViewKit"
-    },
-    {
-      "name":"ViewKit.Presenters.INavigator",
-      "assembly":"ViewKit"
-    },
-    {
-      "name":"ViewKit.Presenters.ItemAction",
-      "assembly":"ViewKit"
-    },
-    {
-      "name":"ViewKit.Presenters.Op",
-      "assembly":"ViewKit"
-    },
-    {
-      "name":"ViewKit.Presenters.Presenter",
-      "assembly":"ViewKit"
     },
     {
       "name":"ViewSpike.Features.Notebook.Presenters.NoteDraft",
@@ -199,7 +195,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":29},
+        {"type":"base","target":33},
         {"type":"expose","target":1,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"expose","target":21,"access":"internal","member":"clipboardCall"},
         {"type":"expose","target":21,"access":"internal","member":"firstOnly"},
@@ -231,15 +227,14 @@
         {"type":"use","target":17},
         {"type":"use","target":18},
         {"type":"use","target":19},
-        {"type":"use","target":27},
-        {"type":"use","target":28},
+        {"type":"use","target":29},
+        {"type":"use","target":30},
+        {"type":"use","target":31},
         {"type":"use","target":32},
-        {"type":"use","target":33},
         {"type":"use","target":34},
         {"type":"use","target":35},
         {"type":"use","target":36},
-        {"type":"use","target":37},
-        {"type":"use","target":44}
+        {"type":"use","target":43}
       ]
     },
     {
@@ -278,7 +273,7 @@
       ],
       "relations":[
         {"type":"base","target":20},
-        {"type":"implements","target":31},
+        {"type":"implements","target":28},
         {"type":"expose","target":16,"access":"public","member":"Paths"},
         {"type":"expose","target":21,"access":"public","member":"Paths"}
       ]
@@ -301,7 +296,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":29},
+        {"type":"base","target":33},
         {"type":"expose","target":1,"access":"public","member":"Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
         {"type":"expose","target":21,"access":"internal","member":"allThemes"},
         {"type":"expose","target":21,"access":"internal","member":"notesOnly"},
@@ -321,13 +316,13 @@
         {"type":"use","target":14},
         {"type":"use","target":16},
         {"type":"use","target":19},
+        {"type":"use","target":27},
+        {"type":"use","target":28},
         {"type":"use","target":30},
         {"type":"use","target":31},
-        {"type":"use","target":33},
-        {"type":"use","target":34},
+        {"type":"use","target":37},
         {"type":"use","target":38},
-        {"type":"use","target":39},
-        {"type":"use","target":45}
+        {"type":"use","target":44}
       ]
     },
     {
@@ -343,7 +338,7 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":29},
+        {"type":"base","target":33},
         {"type":"expose","target":23,"access":"public","member":"The_first_view_loads_the_usage_text_and_percent()"},
         {"type":"expose","target":23,"access":"public","member":"The_last_change_comes_after_the_loaded_values()"},
         {"type":"member-attribute","target":11,"member":"The_first_view_loads_the_usage_text_and_percent"},
@@ -354,9 +349,8 @@
         {"type":"use","target":8},
         {"type":"use","target":18},
         {"type":"use","target":21},
-        {"type":"use","target":27},
-        {"type":"use","target":34},
-        {"type":"use","target":40}
+        {"type":"use","target":31},
+        {"type":"use","target":39}
       ]
     }
   ]

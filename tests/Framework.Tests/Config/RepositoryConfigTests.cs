@@ -16,6 +16,7 @@ public sealed class RepositoryConfigTests {
         ["tests/Fixtures/Built/OneLine/.umpireconfig"] = new() { ["umpire.UMP010101.max"] = "60" },
         ["tests/Fixtures/Built/Shop/.umpireconfig"] = [],
         ["tests/Fixtures/Notes/.umpireconfig"] = [],
+        ["tests/Fixtures/ViewSpike/.umpireconfig"] = [],
         ["src/tooling/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/tooling/Templates/.umpireconfig"] = [],
     };

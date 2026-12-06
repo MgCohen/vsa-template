@@ -6,7 +6,7 @@ Changes go in two directions:
 
 | Direction | Path |
 |---|---|
-| Top down | A view calls a presenter method. The presenter publishes a request on `IBus` (`Run`), and changes its state from the result. `Run` puts the message of the `Error` of the result on the `OpState` |
+| Top down | A view calls a presenter method. The presenter publishes a request on `IBus` (`Run(request, apply)`), and `apply` changes its state from the response. Each action has an `Op` (`OpOf(action)`): `Busy` while the request runs, and `Error` with the message of the `Error` of the result. A second call of a busy action does nothing |
 | Bottom up | A handler publishes an event. The presenter gets it (`IIntegrationEventHandler<TEvent>`), changes its state, and raises `Changed` |
 
 The bottom-up path works at the presenter level. It does not need a view: a view only listens to `Changed` and renders.
@@ -35,11 +35,15 @@ PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
 | Part | Project | Job |
 |---|---|---|
 | `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa.Handlers.Events` | The one handler shape for an event: `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. The event pipeline takes each class that implements it |
-| `Presenter` | `Umpire.Vsa.Presenters` | The base of each presenter. It has `[AutoRegister]`, so each presenter is scoped. Its constructor takes `IBus` |
+| `Presenter` | `Umpire.Vsa.Presenters` | The base of each presenter. It has `[AutoRegister]`, so each presenter is scoped. Its constructor takes `IBus`. `Run` publishes a request and applies the response before the last `Changed`. `OnShownAsync` runs when the first view shows the presenter (`ShowAsync`), for example to load the data |
+| `Op`, `ItemAction`, `Choice`, `Aria`, `INavigator` | `Umpire.Vsa.Presenters` | The state of one action, the action of one row, one option of a select, the text of an `aria-` value, and the navigation of a presenter |
 | `AddPresenters` | `Umpire.Vsa.Presenters` | Adds the presenter pipeline: `HandlersOf(typeof(Presenter))` with `AcrossScopes()`. Raises `Changed` after each handled event of a presenter in each pipeline (`AddAfterHandled<Presenter>`). A presenter with a lifetime other than `Scoped` stops the start |
 | `AddEventHandlers(typeof(Presenter))` | `Umpire.Vsa.Handlers.Events` | Adds the event pipeline with the event hooks. `VsaKernel` gives `Presenter` as the excluded base (`Except`) |
-| `PresenterWatcher` | `Umpire.Vsa.Views` | The base of a component that shows one or more presenters. `Watch(a, b)` listens to `Changed` of each presenter and renders |
-| `PresenterComponent<T>` | `Umpire.Vsa.Views` | A `PresenterWatcher` for one presenter, given as the `Presenter` parameter |
+| `View` | `Umpire.Hosts.Web` | The base of each view. It seals the lifecycle methods of `ComponentBase`, so a view only renders. `ViewsRoot` and `PageLayout` inherit it |
+| `PresenterWatcher` | `Umpire.Vsa.Views` | The base of the presenter views. It listens to `Changed` of its presenters and renders. After the first render it calls `ShowAsync` of each presenter, and `Hide` when the view goes |
+| `PresenterPage<T>` | `Umpire.Vsa.Views` | A routable page (`@page`) for one presenter. It injects `T` |
+| `PresenterComponent<T>` | `Umpire.Vsa.Views` | A panel in a page for one presenter. It injects `T`, so the page gives it no parameter |
+| `ViewsPlugin` | `Umpire.Vsa.Views` | A plugin module that registers `INavigator` for the web. The module scan finds it |
 
 ## Scopes
 
@@ -101,13 +105,4 @@ A component for one presenter:
 <p>@Presenter.Last</p>
 ```
 
-A component that combines two modules:
-
-```csharp
-public sealed partial class TrayView : PresenterWatcher {
-    [Parameter, EditorRequired] public HandPresenter Hand { get; set; } = default!;
-    [Parameter, EditorRequired] public PoolPresenter Pool { get; set; } = default!;
-
-    protected override void OnParametersSet() => Watch(Hand, Pool);
-}
-```
+A presenter is scoped, so each view of one circuit gets the same instance. A panel has no parameters, so it does not render again when its page renders. A view of two presenters has no base yet (#430).

@@ -491,7 +491,7 @@ The checks read the registered types. They do not find types.
 
 `OperationSends.SendAsync` converts the operation with the registered `IOperationConverter`, then publishes the message on the bus of the request scope. Each hub step runs for each HTTP request.
 
-If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteractiveServerComponents()` and maps `MapRazorComponents<TRoot>()` (#204). `Umpire.Vsa.Views` has only the presenter components (`PresenterWatcher`, `PresenterComponent<T>`).
+If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteractiveServerComponents()` and maps `MapRazorComponents<TRoot>()` (#204). `Umpire.Hosts.Web` has the view bases with no pack (`View`, `PageLayout`, `ViewRouter<TLayout>`), and `ViewsRoot` inherits `View`. `Umpire.Vsa.Views` has the presenter views (`PresenterWatcher`, `PresenterPage<T>`, `PresenterComponent<T>`) and `ViewsPlugin`, which registers `INavigator` for the web. The library components are in the package `Umpire.Web.Library` (`src/packs/Vsa/Library/`).
 
 ## Projects
 
@@ -520,11 +520,12 @@ src/packs/Vsa/
     Handlers/Events/                   AddEventHandlers, InProcessEventPublisher
     Handlers/Commands/                 AddCommandHandlers, InProcessCommandSender
     Handlers/Requests/                 RequestHandler, AddRequestHandlers
-    Presenters/                        AddPresenters
-    Views/                             PresenterWatcher, PresenterComponent<T>
+    Presenters/                        Presenter, Op, ItemAction, Choice, Aria, INavigator, AddPresenters
+    Views/                             PresenterWatcher, PresenterPage<T>, PresenterComponent<T>, WebNavigator, ViewsPlugin
+  Library/                             Umpire.Web.Library: Button, OpButton, OpError, TextField and the other library components
     Composition/                       Umpire.Vsa.Composition: RequestConverter, RequestNames, RequestBinder, Plugin, Plugin<TSettings>
 src/framework/Hosts/
-  Web/                                 Umpire.Hosts.Web: WebHost, ViewsRoot, the HTTP API, the request binder
+  Web/                                 Umpire.Hosts.Web: WebHost, View, ViewsRoot, PageLayout, ViewRouter, the HTTP API, the request binder
   Console/                             Umpire.Hosts.Console: ConsoleHost, the command-line binder
 ```
 

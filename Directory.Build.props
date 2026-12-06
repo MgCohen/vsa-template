@@ -61,7 +61,7 @@
        Umpire.Console is in the engine layer: it needs PosixSignalRegistration for SIGTERM. -->
   <PropertyGroup>
     <UmpireNet8Package Condition="$([System.String]::Copy(';Umpire.Vsa.Testing.Unit;Umpire.Testing;Umpire.Cli;Umpire.Files;').Contains(';$(MSBuildProjectName);'))">true</UmpireNet8Package>
-    <UmpireNet9Package Condition="$([System.String]::Copy(';Umpire.Hosts.Web;Umpire.Vsa.Views;Umpire.Vsa.Plugins.JsInterop;Umpire.Web;').Contains(';$(MSBuildProjectName);'))">true</UmpireNet9Package>
+    <UmpireNet9Package Condition="$([System.String]::Copy(';Umpire.Hosts.Web;Umpire.Vsa.Views;Umpire.Vsa.Plugins.JsInterop;Umpire.Web;Umpire.Web.Library;').Contains(';$(MSBuildProjectName);'))">true</UmpireNet9Package>
   </PropertyGroup>
 
   <PropertyGroup>
