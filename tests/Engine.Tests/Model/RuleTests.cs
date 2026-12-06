@@ -58,6 +58,17 @@ public sealed class RuleTests {
     }
 
     [Test]
+    public void Each_rule_code_has_one_check_and_its_own_title() {
+        var codes = StateHelpers.ModelChecks.All.SelectMany(check => check.Codes).ToList();
+
+        Assert.Multiple(() => {
+            Assert.That(codes.Select(c => c.Id).Except([DataCodes.NoFacts, DataCodes.OldFacts]), Is.EquivalentTo(RuleCodes.All));
+            Assert.That(codes.Select(c => c.Id), Is.Unique);
+            Assert.That(codes.Select(c => c.Title), Is.Unique);
+        });
+    }
+
+    [Test]
     public void A_type_in_a_folder_with_no_part_is_a_finding() {
         using var temp = new TempState();
         var report = new Report();

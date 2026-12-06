@@ -8,15 +8,18 @@ using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
 using ModelFinding = Umpire.CheckModel.Finding;
 
-sealed class CheckTypesHandler(ModelRuns runs) : CommandHandler<CheckTypesCommand, CheckTypesResult> {
-    const string RuleTitle = "An architecture rule of the definition";
+sealed class CheckTypesHandler(ModelRuns runs, IEnumerable<ArchCheck> checks)
+    : CommandHandler<CheckTypesCommand, CheckTypesResult> {
     const string DataTitle = "The data of the check model";
 
-    static readonly IReadOnlyList<FindingCode> Codes = [
-        .. RuleCodes.All.Select(code => new FindingCode(code, RuleTitle, AtEnd: false)),
-        .. new[] { DataCodes.NoModel, DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.NotSaved, DataCodes.SameAssembly,
-            DataCodes.NotInScope }
-            .Select(code => new FindingCode(code, DataTitle, AtEnd: true)),
+    static readonly IReadOnlyList<string> dataIds = [
+        DataCodes.NoModel, DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.NotSaved, DataCodes.SameAssembly, DataCodes.NotInScope,
+    ];
+
+    IReadOnlyList<FindingCode> Codes => [
+        .. checks.SelectMany(check => check.Codes).Where(code => !dataIds.Contains(code.Id))
+            .Select(code => new FindingCode(code.Id, code.Title, AtEnd: false)),
+        .. dataIds.Select(id => new FindingCode(id, DataTitle, AtEnd: true)),
     ];
 
     public override Task<Result<CheckTypesResult>> HandleAsync(IEnvelope<CheckTypesCommand> envelope) {
