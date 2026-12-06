@@ -134,7 +134,7 @@ internal sealed class Compiler {
 
     void AddSameConcept(List<PartRule> all) {
         foreach (var from in Parts) {
-            foreach (var to in Parts.Where(t => t.Concept!.GetType() == from.Concept!.GetType() && OptionsOf(t).UseSameConcept == true)) {
+            foreach (var to in Parts.Where(t => t.Concept!.GetType() == from.Concept!.GetType() && OptionsOf(t).SameConcept == SameConcept.Uses)) {
                 all.Add(new PartRule(from, to, Boundaries(from, to, Condition.Always, null), Permission.Allow, SameConceptText, OptionsOf(to).Access!));
             }
         }
@@ -257,7 +257,7 @@ internal sealed class Compiler {
 
     IEnumerable<CountStatement> Required() {
         foreach (var part in Parts.Where(p => !p.IsExternal)) {
-            foreach (var type in part.Types.Where(t => (part.RequiredOf(t) ?? OptionsOf(part).Required) == true)) {
+            foreach (var type in part.Types.Where(t => (part.RequiredOf(t) ?? OptionsOf(part).Presence == Presence.Required))) {
                 var group = part.Groups.FirstOrDefault();
                 var name = type.Name.Split('`')[0];
                 var counted = $"{part.Name} types with base {name}";

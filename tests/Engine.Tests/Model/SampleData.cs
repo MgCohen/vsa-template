@@ -75,12 +75,12 @@ sealed class SampleData {
         part.TakenBy is { } takenBy ? types[takenBy] : null);
 
     static IEnumerable<Api.Tag> Options(PartOptions options) => [
-        options.DefaultPermission == Permission.Allow ? DataTag.Use.Allow : DataTag.Use.Deny,
+        options.DefaultPermission == Permission.Allow ? Api.Permission.Allow : Api.Permission.Deny,
         options.Boundary == Boundary.Open ? Api.Boundary.Open : Api.Boundary.Closed,
-        options.UseSameConcept ? DataTag.SameConcept.Yes : DataTag.SameConcept.No,
+        options.UseSameConcept ? Api.SameConcept.Uses : Api.SameConcept.Ignores,
         options.Depth == Depth.Self ? Api.Depth.Self : Api.Depth.WithChildren,
         options.Access == Access.Internal ? Api.Access.Internal : Api.Access.Public,
-        options.Required ? DataTag.Required.Yes : DataTag.Required.No,
+        options.Required ? Api.Presence.Required : Api.Presence.Optional,
     ];
 
     static Umpire.Architecture.Tag? DepthOf(Depth? depth) => depth is { } set ? set == Depth.Self ? Api.Depth.Self : Api.Depth.WithChildren : null;
@@ -109,7 +109,7 @@ sealed class SampleData {
     };
 
     DataRule Use(UseRule rule) => new(Select(rule.From), new UseVerb(
-        UseVerb.Use, Select(rule.To), OptionTags.Set([rule.Permission == Permission.Deny ? DataTag.Use.Deny : null])));
+        UseVerb.Use, Select(rule.To), OptionTags.Set([rule.Permission == Permission.Deny ? Api.Permission.Deny : null])));
 
     DataRule Count(CountRule count) {
         IReadOnlyList<ILimit> limits = count.Min is { } min && min == count.Max

@@ -1,11 +1,11 @@
 {
   "data": {
-    "version": 7,
+    "version": 8,
     "name": 63,
     "kernel": 28,
     "tags": [
       "boundary:closed",
-      "same-concept:yes"
+      "same-concept:uses"
     ],
     "types": [
       {
@@ -1896,7 +1896,7 @@
             "filters": []
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -1939,7 +1939,7 @@
             ]
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -2159,7 +2159,7 @@
             "filters": []
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -2324,7 +2324,7 @@
             "filters": []
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -2734,7 +2734,7 @@
             ]
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -3096,7 +3096,7 @@
             "filters": []
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -3146,7 +3146,7 @@
             "filters": []
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -3176,7 +3176,7 @@
             "filters": []
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -3243,7 +3243,7 @@
             ]
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },
@@ -3271,7 +3271,7 @@
             "filters": []
           },
           "tags": [
-            "use:deny"
+            "permission:deny"
           ]
         }
       },

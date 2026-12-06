@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
+using global::Tests.Shared;
 
 public record User : Concept;
 

@@ -144,7 +144,7 @@ public sealed class DefinitionExport {
 
     DataRule Use(Api.Rule rule) => new(
         Selection(rule.From),
-        new UseVerb(UseVerb.Use, Selection(rule.Targets), OptionTags.Set([rule.Permission == Api.Permission.Deny ? DataTag.Use.Deny : null])));
+        new UseVerb(UseVerb.Use, Selection(rule.Targets), OptionTags.Set([rule.Permission == Api.Permission.Deny ? rule.Permission : null])));
 
     DataRule Count(Api.Count count) => new(
         Selection(count.Subjects),

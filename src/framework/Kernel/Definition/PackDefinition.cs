@@ -14,7 +14,7 @@ public sealed class PackDefinition : Definition {
     public PackDefinition(Definition packed) => this.packed = packed;
 
     protected override void Configure(DefinitionConfig config) {
-        config.Defaults.UseSameConcept = true;
+        config.Defaults.SameConcept = SameConcept.Uses;
     }
 
     protected override void Define(Part root, Part kernel) {

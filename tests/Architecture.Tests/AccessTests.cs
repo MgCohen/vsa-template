@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Facts.Infrastructure;
+using global::Tests.Shared;
 using Model.Infrastructure;
 using Umpire.Architecture;
 

@@ -54,7 +54,7 @@ public sealed class ResolvedDefinition {
     public Decision DecisionFor(Binding from, Binding to) => DecisionFor(from.Part, from.Values, to.Part, to.Values);
 
     public Decision DecisionFor(Part from, IReadOnlyDictionary<string, string> fromValues, Part to, IReadOnlyDictionary<string, string> toValues) =>
-        new(ActingRule(from, fromValues, to, toValues), OptionsOf(to).DefaultPermission!.Value);
+        new(ActingRule(from, fromValues, to, toValues), OptionsOf(to).DefaultPermission!);
 
     public PartRule? ActingRule(Part from, IReadOnlyDictionary<string, string> fromValues, Part to, IReadOnlyDictionary<string, string> toValues) =>
         UseRules.LastOrDefault(rule => rule.From == from && rule.To == to && rule.Condition.Holds(fromValues, toValues));

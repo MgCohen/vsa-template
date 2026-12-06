@@ -24,7 +24,7 @@ public sealed class DefinitionTextTests {
         var text = Samples.LayersData.Write();
         var rules = JsonNode.Parse(text)!["data"]!["rules"]!.AsArray();
 
-        Assert.That(text, Does.Contain("\"version\": 7").And.Not.Contain("Ui uses"));
+        Assert.That(text, Does.Contain("\"version\": 8").And.Not.Contain("Ui uses"));
         Assert.That(rules.Select(rule => rule!.AsObject().ContainsKey("id")), Has.None.True);
     }
 
@@ -32,7 +32,7 @@ public sealed class DefinitionTextTests {
     public void The_tags_are_key_value_texts_and_a_verb_with_data_is_an_object() {
         var text = DefinitionFile.Of(new EveryFormDefinition()).Write();
 
-        Assert.That(text, Does.Contain("\"same-concept:yes\"").And.Contain("\"boundary:closed\"")
+        Assert.That(text, Does.Contain("\"same-concept:uses\"").And.Contain("\"boundary:closed\"")
             .And.Contain("\"type\": \"under\"").And.Contain("\"type\": \"atLeast\""));
     }
 
@@ -40,7 +40,7 @@ public sealed class DefinitionTextTests {
     public void A_rule_gives_its_text() =>
         Assert.That(Samples.Layers.Uses[0].ToString(), Is.EqualTo("Ui uses Data"));
 
-    [TestCase("\"version\": 7", "\"version\": 9")]
+    [TestCase("\"version\": 8", "\"version\": 9")]
     [TestCase("\"parts\"", "\"pieces\"")]
     [TestCase("\"use\"", "\"never\"")]
     [TestCase("\"concept\"", "\"piece\"")]
@@ -66,8 +66,8 @@ public sealed class DefinitionTextTests {
     [TestCase("{\"version\":4} x")]
     [TestCase("{\"version\":\"1\"}")]
     [TestCase("{\"version\":{}}")]
-    [TestCase("{\"version\":7,\"name\":{\"a\":1}}")]
-    [TestCase("{\"version\":7,\"name\":\"A\",\"extra\":1}")]
+    [TestCase("{\"version\":8,\"name\":{\"a\":1}}")]
+    [TestCase("{\"version\":8,\"name\":\"A\",\"extra\":1}")]
     public void A_text_that_is_not_the_JSON_of_definition_data_fails(string data) =>
         Assert.That(() => DefinitionJson.Read("{\"id\":\"A\",\"data\":" + data + "}"), Throws.TypeOf<FormatException>());
 
@@ -82,10 +82,10 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void Two_values_of_one_key_are_a_data_error() {
-        var data = Samples.LayersData with { Tags = OptionTags.Set([DataTag.Use.Allow, DataTag.Use.Deny]) };
+        var data = Samples.LayersData with { Tags = OptionTags.Set([Umpire.Architecture.Permission.Allow, Umpire.Architecture.Permission.Deny]) };
 
         Assert.That(() => DefinitionJson.Read(data.Write()),
-            Throws.TypeOf<FormatException>().With.Message.Contains("more than one Use tag"));
+            Throws.TypeOf<FormatException>().With.Message.Contains("more than one Permission tag"));
     }
 
     [Test]

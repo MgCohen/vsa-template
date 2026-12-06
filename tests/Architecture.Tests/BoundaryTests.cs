@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
+using global::Tests.Shared;
 
 public enum CrossRule { Plain, Open, InOther }
 
@@ -40,17 +41,17 @@ public sealed class BoundaryDefinition(Boundary options, Boundary? group, CrossR
 }
 
 public sealed class BoundaryTests {
-    [TestCase("Open", null, CrossRule.Plain, Permission.Allow)]
-    [TestCase("Closed", null, CrossRule.Plain, Permission.Deny)]
-    [TestCase("Closed", "Open", CrossRule.Plain, Permission.Allow)]
-    [TestCase("Open", "Closed", CrossRule.Plain, Permission.Deny)]
-    [TestCase("Closed", null, CrossRule.Open, Permission.Allow)]
-    [TestCase("Closed", null, CrossRule.InOther, Permission.Allow)]
+    [TestCase("Open", null, CrossRule.Plain, "Allow")]
+    [TestCase("Closed", null, CrossRule.Plain, "Deny")]
+    [TestCase("Closed", "Open", CrossRule.Plain, "Allow")]
+    [TestCase("Open", "Closed", CrossRule.Plain, "Deny")]
+    [TestCase("Closed", null, CrossRule.Open, "Allow")]
+    [TestCase("Closed", null, CrossRule.InOther, "Allow")]
     public void A_rule_reaches_another_group_instance_only_when_the_group_is_open_or_the_rule_crosses_it(
-        string options, string? group, CrossRule rule, Permission expected) {
+        string options, string? group, CrossRule rule, string expected) {
         var definition = new BoundaryDefinition(OptionValue.Of<Boundary>(options), OptionValue.OrNull<Boundary>(group), rule);
 
-        Assert.That(definition.MayUse("a", "b"), Is.EqualTo(expected));
+        Assert.That(definition.MayUse("a", "b"), Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
     [Test]

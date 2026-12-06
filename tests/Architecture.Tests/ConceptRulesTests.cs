@@ -39,7 +39,7 @@ public sealed class RoomDefinition(bool denyInRooms) : Definition {
         var resolved = new ResolvedDefinition(this);
         var sameGroups = resolved.Parts.Where(p => p.IsGroup).Select(p => p.Name).Distinct().ToDictionary(name => name, _ => "one");
         return resolved.ActingRule(resolved.Parts.First(p => p.Path == fromPath), sameGroups, resolved.Parts.First(p => p.Path == toPath), sameGroups)
-            ?.Permission ?? resolved.Options.DefaultPermission!.Value;
+            ?.Permission ?? resolved.Options.DefaultPermission!;
     }
 
     protected override void Define(Part block, Part kernel) {

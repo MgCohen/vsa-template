@@ -13,7 +13,7 @@ using VsaKernel = Umpire.Vsa.Composition.VsaKernel;
 
 public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where TKernel : VsaKernel {
     protected override void Configure(DefinitionConfig config) {
-        config.Defaults.UseSameConcept = true;
+        config.Defaults.SameConcept = SameConcept.Uses;
         config.Defaults.Boundary = Boundary.Closed;
         config.Roots.Add<App>("App");
         config.Roots.Add<Views>();

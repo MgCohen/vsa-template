@@ -1,9 +1,9 @@
 {
   "data": {
-    "version": 7,
+    "version": 8,
     "name": 3,
     "tags": [
-      "use:allow"
+      "permission:allow"
     ],
     "types": [
       {

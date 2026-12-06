@@ -3,6 +3,7 @@ extern alias testing;
 using Spike.Alpha.Definition;
 using Spike.Bravo.Definition;
 using Spike.Charlie.Definition;
+using Tests.Shared;
 using Umpire.Architecture;
 
 namespace Engine.Tests;
@@ -31,19 +32,19 @@ public sealed class SpikeDefinitionTests {
         Assert.That(error.Message, Does.Contain("BravoDefinition.B1 belongs to BravoDefinition"));
     }
 
-    [TestCase("A2", "A1", Permission.Allow)]
-    [TestCase("A2", "A2/Store", Permission.Allow)]
-    [TestCase("A1", "Zulu/Z1", Permission.Allow)]
-    [TestCase("A1", "Plugins/Echo/B1", Permission.Allow)]
-    [TestCase("Plugins/Echo/B1", "A1", Permission.Allow)]
-    [TestCase("Plugins/Echo/B1", "Zulu/Z1", Permission.Allow)]
-    [TestCase("Zulu/Z2", "Zulu/Z1", Permission.Allow)]
-    [TestCase("A1", "A2", Permission.Deny)]
-    [TestCase("A2", "Zulu/Z1", Permission.Deny)]
-    [TestCase("Zulu/Z1", "Zulu/Z2", Permission.Deny)]
-    [TestCase("Zulu/Z1", "A1", Permission.Deny)]
-    public void Alpha_gives_the_planned_decision(string from, string to, Permission permission) {
-        Assert.That(alpha.Decide(from, to), Is.EqualTo(permission));
+    [TestCase("A2", "A1", "Allow")]
+    [TestCase("A2", "A2/Store", "Allow")]
+    [TestCase("A1", "Zulu/Z1", "Allow")]
+    [TestCase("A1", "Plugins/Echo/B1", "Allow")]
+    [TestCase("Plugins/Echo/B1", "A1", "Allow")]
+    [TestCase("Plugins/Echo/B1", "Zulu/Z1", "Allow")]
+    [TestCase("Zulu/Z2", "Zulu/Z1", "Allow")]
+    [TestCase("A1", "A2", "Deny")]
+    [TestCase("A2", "Zulu/Z1", "Deny")]
+    [TestCase("Zulu/Z1", "Zulu/Z2", "Deny")]
+    [TestCase("Zulu/Z1", "A1", "Deny")]
+    public void Alpha_gives_the_planned_decision(string from, string to, string permission) {
+        Assert.That(alpha.Decide(from, to), Is.EqualTo(OptionValue.Of<Permission>(permission)));
     }
 
     [Test]
