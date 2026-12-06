@@ -19,20 +19,6 @@ public sealed class PlaceTests {
     }
 
     [Test]
-    public void A_wrong_trait_of_an_in_block_type_of_an_Umpire_assembly_is_a_finding() {
-        using var temp = new TempState();
-        var app = temp.Load(WithUmpireLibraries with { Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))] },
-            Samples.File("Ui/Screen.cs", Type("Screen")),
-            Samples.File("Data/Store.cs", Type("Store")));
-
-        var report = Report.Of(app);
-        new AreCheck().Check(app, report);
-
-        Assert.That(report.Findings.Select(f => f.Code), Is.EqualTo(new[] { RuleCodes.WrongTrait }));
-        Assert.That(report.Findings.Single().Text, Does.StartWith("Screen is in Ui"));
-    }
-
-    [Test]
     public void A_type_of_an_Umpire_package_outside_the_block_binds_to_the_External() {
         using var temp = new TempState();
         var app = temp.Load(WithUmpireLibraries, Samples.File("Ui/Screen.cs", Type("Screen")));

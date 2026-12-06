@@ -10,6 +10,7 @@ public sealed class TrustTests {
         Traits = [new TraitRule([Samples.Entry(Samples.Ui)], [0], new Trait(TraitKind.Static, []))],
     };
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_use_of_an_old_type_is_a_warning_in_the_command() {
         using var build = Wrong();
@@ -21,6 +22,7 @@ public sealed class TrustTests {
         Assert.That(report.Findings.Where(f => f.Code == RuleCodes.WrongTrait).Select(f => f.Severity), Is.EqualTo(new[] { Severity.Warning }));
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_type_with_an_old_base_type_gives_a_warning() {
         using var build = new SampleBuild("Ui", "Data");
@@ -37,6 +39,7 @@ public sealed class TrustTests {
         Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongTrait).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_helper_with_an_old_user_gives_a_warning() {
         using var build = new SampleBuild("First", "Second");
@@ -55,6 +58,7 @@ public sealed class TrustTests {
         Assert.That(diagnostics.Where(d => d.Id == RuleCodes.WrongTrait).Select(d => d.Severity), Is.EqualTo(new[] { DiagnosticSeverity.Warning }));
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void An_old_definition_file_gives_warnings() {
         using var build = Wrong();
@@ -73,6 +77,7 @@ public sealed class TrustTests {
         Assert.That(report.IsComplete, Is.False);
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void A_definition_source_newer_than_the_definition_file_gives_warnings_and_a_rebuild_with_no_change_does_not() {
         using var build = Wrong();
@@ -103,6 +108,7 @@ public sealed class TrustTests {
         Assert.That(build.Check().HasErrors, Is.False);
     }
 
+    [Ignore("No rule check gives UMP020303 until the new AreCheck of D7 lane B. See issue 565.")]
     [Test]
     public void The_mode_Warn_gives_warnings_and_the_mode_of_the_caller_wins() {
         using var build = Wrong();

@@ -8,7 +8,7 @@ using Umpire.Utility;
 
 public sealed class ModelModule : Module {
     static readonly Type[] runOrder = [
-        typeof(DataCheck), typeof(AreCheck),
+        typeof(DataCheck),
     ];
 
     public static IReadOnlyList<Type> Checks { get; } = [
