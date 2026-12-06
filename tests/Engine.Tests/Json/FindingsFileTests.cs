@@ -67,6 +67,13 @@ public sealed class FindingsFileTests {
     }
 
     [Test]
+    public void The_cache_replays_a_block_that_is_the_root_folder() {
+        FindingsFile.Write(File, root, [], new Dictionary<string, string> { [root] = "s1" });
+
+        Assert.That(FindingsCache.Of(new OperationLog(), File, "").Replay(root, "s1"), Is.True);
+    }
+
+    [Test]
     public void Two_writes_of_the_same_findings_give_the_same_bytes() {
         FindingsFile.Write(File, root, Findings);
         var first = System.IO.File.ReadAllBytes(File);

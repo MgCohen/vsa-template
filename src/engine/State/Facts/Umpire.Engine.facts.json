@@ -3750,7 +3750,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String)"
+          "member": ".ctor(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -3758,6 +3758,13 @@
           "args": [],
           "access": "Public",
           "member": "File"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Value"
         },
         {
           "kind": "Use",
@@ -17700,14 +17707,14 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Replay(System.String,System.String)"
+          "member": "CanStamp(System.String,System.Int32)"
         },
         {
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Stamps(System.String,System.String,System.Int32)"
+          "member": "Replay(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -17721,7 +17728,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Stamps(System.String,System.String,System.Int32)"
+          "member": "CanStamp(System.String,System.Int32)"
         },
         {
           "kind": "Expose",
@@ -17750,6 +17757,13 @@
           "args": [],
           "access": "Internal",
           "member": "stamps"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CanStamp(System.String,System.Int32)"
         },
         {
           "kind": "Expose",
@@ -17791,7 +17805,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Stamps(System.String,System.String,System.Int32)"
+          "member": "Stamped(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Stamped(System.String,System.String)"
         },
         {
           "kind": "Use",

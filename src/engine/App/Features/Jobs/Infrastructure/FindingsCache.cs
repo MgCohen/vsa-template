@@ -45,17 +45,17 @@ public sealed class FindingsCache {
     }
 
     // True if the job can write the block stamp after the check of the block. Before: the count of findings before it.
-    public bool Stamps(string block, string stamp, int before) {
+    public bool CanStamp(string block, int before) {
         if (File is null) {
             return log.OnlyInfoSince(before);
         }
         var key = Key(block);
-        if (!log.Findings.Skip(before).All(f => f.Severity == FindingSeverity.Info || f.Kind == FindingKind.Rule && IsOf(f, key))) {
-            return false;
-        }
-        stamps[key] = stamp;
-        return true;
+        return log.Findings.Skip(before).All(f => f.Severity == FindingSeverity.Info || f.Kind == FindingKind.Rule && IsOf(f, key));
     }
+
+    // Keeps the value of the stamp that the job wrote, for the findings file. The write computes the value again, after
+    // the check, so it can differ from the value that the job read before the check.
+    public void Stamped(string block, string stamp) => stamps[Key(block)] = stamp;
 
     public TReport Save<TReport>(TReport report, string folder) where TReport : JobReport {
         if (File is not null) {

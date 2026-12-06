@@ -51,8 +51,11 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         }
         var before = log.Findings.Count;
         await Check(job, find, blocks.Value, ct);
-        if (inputs is not null && cache.Stamps(tree.Current.Folder, inputs.Value(), before)) {
-            await bus.Publish(new WriteBlockStampCommand(tree.Current, inputs), ct);
+        if (inputs is not null && cache.CanStamp(tree.Current.Folder, before)) {
+            var written = await bus.Publish(new WriteBlockStampCommand(tree.Current, inputs), ct);
+            if (written.IsSuccess) {
+                cache.Stamped(tree.Current.Folder, written.Value.Value);
+            }
         }
         return tree.Used;
     }

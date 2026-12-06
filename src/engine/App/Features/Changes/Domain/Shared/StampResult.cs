@@ -1,3 +1,4 @@
 namespace Changes.Domain.Shared;
 
-public sealed record StampResult(string File);
+// File: the stamp file. Value: the stamp value in the file.
+public sealed record StampResult(string File, string Value);
