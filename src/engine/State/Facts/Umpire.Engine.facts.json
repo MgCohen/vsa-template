@@ -13958,6 +13958,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.ArgumentException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Array, netstandard",
           "args": []
         },
@@ -13984,6 +13989,11 @@
         {
           "kind": "Use",
           "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
           "args": []
         },
         {
@@ -34354,6 +34364,16 @@
         },
         {
           "kind": "Use",
+          "target": "System.ArgumentException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.FormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
           "args": []
         },
@@ -35397,7 +35417,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Write(Umpire.Architecture.Definition,System.String)"
+          "member": "Write(Umpire.Architecture.Definition,Umpire.Config.StateLayout)"
         },
         {
           "kind": "Expose",
@@ -35411,7 +35431,7 @@
           "target": "Umpire.Architecture.Definition, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": "Write(Umpire.Architecture.Definition,System.String)"
+          "member": "Write(Umpire.Architecture.Definition,Umpire.Config.StateLayout)"
         },
         {
           "kind": "Expose",
@@ -35419,6 +35439,13 @@
           "args": [],
           "access": "Public",
           "member": "Of(Umpire.Architecture.Definition)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "args": [],
+          "access": "Public",
+          "member": "Write(Umpire.Architecture.Definition,Umpire.Config.StateLayout)"
         },
         {
           "kind": "Use",
@@ -35468,11 +35495,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.Export.DefinitionExport, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
           "args": []
         },
         {
@@ -49409,6 +49431,11 @@
         {
           "kind": "Use",
           "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
           "args": []
         },
         {

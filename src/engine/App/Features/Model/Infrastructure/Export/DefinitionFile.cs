@@ -5,8 +5,9 @@ using Umpire.Config;
 using Api = Umpire.Architecture;
 
 public static class DefinitionFile {
-    public static string Write(Api.Definition definition, string stateFolder) {
-        var definitions = DefinitionFiles.In(JsonFiles.Default, StateLayout.For(stateFolder));
+    public static string Write(Api.Definition definition, StateLayout layout) {
+        var definitions = DefinitionFiles.In(JsonFiles.Default, layout);
+        definitions.Touches = true;
         var entry = new DefinitionEntry(definition.GetType().FullName!, Of(definition));
         definitions.Add(entry);
         definitions.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();

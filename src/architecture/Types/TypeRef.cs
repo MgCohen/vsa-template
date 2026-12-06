@@ -6,9 +6,12 @@ using System.Linq;
 public sealed record TypeRef(string FullName, string Assembly) {
     const string Separator = ", ";
 
-    public string FullName { get; init; } = Checked(FullName, nameof(FullName));
+    readonly string fullName = Checked(FullName, nameof(FullName));
+    readonly string assembly = Checked(Assembly, nameof(Assembly));
 
-    public string Assembly { get; init; } = Checked(Assembly, nameof(Assembly));
+    public string FullName { get => fullName; init => fullName = Checked(value, nameof(FullName)); }
+
+    public string Assembly { get => assembly; init => assembly = Checked(value, nameof(Assembly)); }
 
     public string Name => FullName.Split('.').Last().Split('+').Last();
 

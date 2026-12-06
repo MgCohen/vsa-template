@@ -5,7 +5,6 @@ using Umpire.CheckModel;
 using global::Tests.Shared;
 
 public sealed class StateRoundTripTests {
-    const string IdField = "\"id\"";
     static readonly string[] blocks = ["src/engine", "src/tooling", "tests/Fixtures/Notes"];
 
     public static IEnumerable<string> FactsFiles() => Files("State/Facts", "*.facts.json")
@@ -13,7 +12,7 @@ public sealed class StateRoundTripTests {
 
     public static IEnumerable<string> DefinitionFiles() => Files("State/Definitions", "*.definition.json");
 
-    public static IEnumerable<string> StampFiles() => Files("State/Stamps", "*.stamp").Where(HasId);
+    public static IEnumerable<string> StampFiles() => Files("State/Stamps", "*.stamp");
 
     [TestCaseSource(nameof(FactsFiles))]
     public void A_facts_file_is_the_same_text_after_a_read_and_a_write(string file) {
@@ -32,14 +31,19 @@ public sealed class StateRoundTripTests {
         Assert.That(JsonFiles.Default.Write(entry), Is.EqualTo(text));
     }
 
+    [Test]
+    public void The_repository_has_state_files_of_each_kind() {
+        Assert.That(FactsFiles(), Is.Not.Empty);
+        Assert.That(DefinitionFiles(), Is.Not.Empty);
+        Assert.That(StampFiles(), Is.Not.Empty);
+    }
+
     [TestCaseSource(nameof(StampFiles))]
     public void A_stamp_file_is_the_same_text_after_a_read_and_a_write(string file) {
         var text = File.ReadAllText(file);
 
         Assert.That(JsonFiles.Default.Write(JsonFiles.Default.Read<StampRecord>(text)), Is.EqualTo(text));
     }
-
-    static bool HasId(string file) => File.ReadAllText(file).Contains(IdField);
 
     static IEnumerable<string> Files(string folder, string pattern) => blocks
         .Select(block => Repo.Path([.. block.Split('/'), .. folder.Split('/')]))

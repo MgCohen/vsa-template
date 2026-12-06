@@ -63,6 +63,9 @@ public static class StampFiles {
 
     static bool Deleted(string file) {
         try {
+            if (!File.Exists(file)) {
+                return false;
+            }
             SafeFile.Delete(file);
             return true;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {

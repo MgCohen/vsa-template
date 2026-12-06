@@ -1,6 +1,7 @@
 namespace Engine.Tests;
 
 using Facts.Infrastructure.Json;
+using Microsoft.Extensions.DependencyInjection;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 
@@ -24,6 +25,16 @@ public sealed class StrictJsonTests {
     public void A_facts_file_with_an_unknown_field_fails(string text) =>
         Assert.That(() => FactsText.Document(text), Throws.TypeOf<FormatException>().With.Message.Contains("extra"));
 
+    [TestCase("{\"version\":8,\"version\":8}")]
+    [TestCase("{" + Id + "," + Body + ",\"types\":[]}")]
+    public void A_facts_file_with_a_duplicate_key_fails(string text) =>
+        Assert.That(() => FactsText.Document(text), Throws.TypeOf<FormatException>());
+
+    [Test]
+    public void A_definition_file_with_a_duplicate_key_is_a_format_error() =>
+        Assert.That(() => Umpire.CheckModel.DefinitionFiles.IsCurrent(JsonFiles.Parse("{\"data\":{},\"data\":{}}")),
+            Throws.TypeOf<FormatException>());
+
     [TestCase("{\"version\":7}")]
     [TestCase("[]")]
     [TestCase("{\"version\":\"8\"}")]
@@ -38,4 +49,17 @@ public sealed class StrictJsonTests {
     [TestCase("Ns.Name", "")]
     public void A_type_ref_with_no_name_or_no_assembly_fails(string fullName, string assembly) =>
         Assert.Throws<ArgumentException>(() => _ = new TypeRef(fullName, assembly));
+
+    [Test]
+    public void A_type_ref_copy_with_no_assembly_fails() =>
+        Assert.Throws<ArgumentException>(() => _ = new TypeRef("Ns.Name", "Asm") with { Assembly = "" });
+
+    [Test]
+    public void The_json_files_of_the_engine_services_read_a_tag() {
+        using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
+
+        var files = host.Services.GetRequiredService<JsonFiles>();
+
+        Assert.That(files.Read<Umpire.Architecture.ITag>("\"kind:class\""), Is.EqualTo(TypeTag.Kind.Class));
+    }
 }

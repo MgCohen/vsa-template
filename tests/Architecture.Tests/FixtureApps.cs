@@ -49,7 +49,7 @@ static class FixtureApps {
         }
         var libraries = source.Read(new DllQuery([.. named.Select(d => d.Path)], resolve))
             .Select(dll => LibraryExport.Of(DllProjectFacts.Of([dll], blockFolder)[0], DiskFiles.Mark(blockFolder, dll.Path))).ToList();
-        DefinitionFile.Write(definition, state.Layout.Folder);
+        DefinitionFile.Write(definition, state.Layout);
         var file = UmpireConfig.Find(blockFolder);
         var configured = FolderAliasConfig.Of(file, blockFolder);
         var checkConfig = Model.CheckConfig.Of(Model.CheckMode.Error) with {

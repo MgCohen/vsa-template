@@ -46,13 +46,18 @@ public sealed class JsonFiles {
     public static JsonNode Parse(string text) {
         try {
             return JsonNode.Parse(text) ?? throw new FormatException("The file is empty.");
-        } catch (JsonException e) {
+        } catch (Exception e) when (e is JsonException or ArgumentException) {
             throw new FormatException(e.Message, e);
         }
     }
 
-    public static int VersionOf(JsonNode? node) =>
-        (node as JsonObject)?[VersionKey] is JsonValue value && value.TryGetValue<int>(out var version) ? version : 0;
+    public static int VersionOf(JsonNode? node) {
+        try {
+            return (node as JsonObject)?[VersionKey] is JsonValue value && value.TryGetValue<int>(out var version) ? version : 0;
+        } catch (ArgumentException e) {
+            throw new FormatException(e.Message, e);
+        }
+    }
 
     public JsonFileRepository<T, TId> In<T, TId>(string folder, string extension, Func<TId, string> nameOf)
         where T : Entity<TId>
@@ -66,7 +71,7 @@ public sealed class JsonFiles {
     public T Read<T>(JsonNode node) {
         try {
             return node.Deserialize<T>(options) ?? throw new FormatException($"The file has no {typeof(T).Name}.");
-        } catch (JsonException e) {
+        } catch (Exception e) when (e is JsonException or ArgumentException) {
             throw new FormatException(e.Message, e);
         }
     }

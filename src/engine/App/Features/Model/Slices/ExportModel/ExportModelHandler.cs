@@ -27,7 +27,7 @@ sealed class ExportModelHandler(RunOptions options)
         };
         var state = StateFiles.Of(block, command.State);
         if (state is not null) {
-            DefinitionFile.Write(app.Definition, state.Folder);
+            DefinitionFile.Write(app.Definition, state.Layout);
         }
         var setup = Setup(options.References, checkConfig, aliases.BadKeys).ToList();
         return new ExportModelResult(setup, state?.Folder ?? "", app.Definition.GetType().FullName!);

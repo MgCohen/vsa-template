@@ -3,6 +3,7 @@ namespace CheckModel.Tests;
 using System.Text.RegularExpressions;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
+using Umpire.Config;
 using Umpire.Vsa.Definition;
 
 public sealed class DefinitionFileTests {
@@ -10,7 +11,7 @@ public sealed class DefinitionFileTests {
     public void The_file_has_the_full_type_name_the_parts_and_the_kernel_and_no_sources() {
         using var root = new TempRoot();
 
-        var file = DefinitionFile.Write(new VsaDefinition(), root.State);
+        var file = DefinitionFile.Write(new VsaDefinition(), new StateLayout(root.State));
 
         var text = File.ReadAllText(file);
         var saved = DefinitionJson.Read(text);
@@ -25,13 +26,42 @@ public sealed class DefinitionFileTests {
     }
 
     [Test]
+    public void A_write_of_the_same_text_gives_the_file_a_new_write_time() {
+        using var root = new TempRoot();
+        var file = DefinitionFile.Write(new VsaDefinition(), new StateLayout(root.State));
+        var old = DateTime.UtcNow.AddHours(-1);
+        File.SetLastWriteTimeUtc(file, old);
+
+        DefinitionFile.Write(new VsaDefinition(), new StateLayout(root.State));
+
+        Assert.That(File.GetLastWriteTimeUtc(file), Is.GreaterThan(old.AddMinutes(30)));
+    }
+
+    [Test]
+    public void The_paths_of_a_root_config_with_an_outside_state_folder_give_one_definition_folder() {
+        using var root = new TempRoot();
+        var app = Directory.CreateDirectory(Path.Combine(root.State, "..", "Work", "App")).FullName;
+        File.WriteAllText(Path.Combine(app, UmpireConfig.FileName),
+            "[umpire.paths]\nstate = \"../State\"\ndefinitions = \"Defs\"\nstamps = \"Marks\"\n");
+        var state = StateFiles.Of(app)!;
+
+        var file = DefinitionFile.Write(new VsaDefinition(), state.Layout);
+
+        Assert.Multiple(() => {
+            Assert.That(Path.GetDirectoryName(file), Is.EqualTo(Path.GetFullPath(Path.Combine(app, "..", "State", "Defs"))));
+            Assert.That(StateFiles.Of(app)!.Definitions.Select(d => d.File), Is.EqualTo(new[] { file }));
+            Assert.That(StateLayout.For(state.Folder, app).Stamps, Is.EqualTo(Path.GetFullPath(Path.Combine(app, "..", "State", "Marks"))));
+        });
+    }
+
+    [Test]
     public void Two_writes_give_the_same_bytes_with_LF_and_no_BOM() {
         using var root = new TempRoot();
 
-        var file = DefinitionFile.Write(new VsaDefinition(), root.State);
+        var file = DefinitionFile.Write(new VsaDefinition(), new StateLayout(root.State));
         var first = File.ReadAllBytes(file);
         File.Delete(file);
-        DefinitionFile.Write(new VsaDefinition(), root.State);
+        DefinitionFile.Write(new VsaDefinition(), new StateLayout(root.State));
         var second = File.ReadAllBytes(file);
 
         Assert.Multiple(() => {

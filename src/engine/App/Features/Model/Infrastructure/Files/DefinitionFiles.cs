@@ -17,6 +17,11 @@ public static class DefinitionFiles {
         return new DefinitionEntry(entry.Id, DefinitionData.Checked(entry.Data));
     }
 
-    public static bool IsCurrent(JsonNode node) =>
-        JsonFiles.VersionOf((node as JsonObject)?[DataKey]) == DefinitionData.CurrentVersion;
+    public static bool IsCurrent(JsonNode node) {
+        try {
+            return JsonFiles.VersionOf((node as JsonObject)?[DataKey]) == DefinitionData.CurrentVersion;
+        } catch (ArgumentException e) {
+            throw new FormatException(e.Message, e);
+        }
+    }
 }
