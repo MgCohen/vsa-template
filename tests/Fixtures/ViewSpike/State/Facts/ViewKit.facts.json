@@ -6,14 +6,7 @@
       "name":"Microsoft.AspNetCore.Components.ComponentBase",
       "assembly":"Microsoft.AspNetCore.Components",
       "relations":[
-        {"type":"base","target":33}
-      ]
-    },
-    {
-      "name":"Microsoft.AspNetCore.Components.EditorRequiredAttribute",
-      "assembly":"Microsoft.AspNetCore.Components",
-      "relations":[
-        {"type":"base","target":19}
+        {"type":"base","target":32}
       ]
     },
     {
@@ -32,7 +25,7 @@
       "name":"Microsoft.AspNetCore.Components.InjectAttribute",
       "assembly":"Microsoft.AspNetCore.Components",
       "relations":[
-        {"type":"base","target":19}
+        {"type":"base","target":18}
       ]
     },
     {
@@ -43,7 +36,7 @@
       "name":"Microsoft.AspNetCore.Components.ParameterAttribute",
       "assembly":"Microsoft.AspNetCore.Components",
       "relations":[
-        {"type":"base","target":19}
+        {"type":"base","target":18}
       ]
     },
     {
@@ -154,7 +147,7 @@
       "name":"System.Runtime.CompilerServices.CallerMemberNameAttribute",
       "assembly":"System.Runtime",
       "relations":[
-        {"type":"base","target":19}
+        {"type":"base","target":18}
       ]
     },
     {
@@ -213,7 +206,7 @@
       "name":"Umpire.Vsa.Presenters.Presenter",
       "assembly":"Umpire.Vsa.Presenters",
       "relations":[
-        {"type":"base","target":33}
+        {"type":"base","target":32}
       ]
     },
     {
@@ -229,9 +222,9 @@
         "static"
       ],
       "relations":[
-        {"type":"base","target":33},
-        {"type":"expose","target":20,"access":"public","member":"Of(System.Boolean)"},
-        {"type":"expose","target":35,"access":"public","member":"Of(System.Boolean)"}
+        {"type":"base","target":32},
+        {"type":"expose","target":19,"access":"public","member":"Of(System.Boolean)"},
+        {"type":"expose","target":34,"access":"public","member":"Of(System.Boolean)"}
       ]
     },
     {
@@ -248,12 +241,12 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":33},
-        {"type":"implements","target":29,"args":[50]},
-        {"type":"expose","target":35,"access":"public","member":".ctor(System.String,System.String)"},
-        {"type":"expose","target":35,"access":"public","member":"Text"},
-        {"type":"expose","target":35,"access":"public","member":"Value"},
-        {"type":"use","target":50}
+        {"type":"base","target":32},
+        {"type":"implements","target":28,"args":[49]},
+        {"type":"expose","target":34,"access":"public","member":".ctor(System.String,System.String)"},
+        {"type":"expose","target":34,"access":"public","member":"Text"},
+        {"type":"expose","target":34,"access":"public","member":"Value"},
+        {"type":"use","target":49}
       ]
     },
     {
@@ -269,8 +262,8 @@
         "abstract"
       ],
       "relations":[
-        {"type":"expose","target":35,"access":"public","member":"GoTo(System.String)"},
-        {"type":"expose","target":41,"access":"public","member":"GoTo(System.String)"}
+        {"type":"expose","target":34,"access":"public","member":"GoTo(System.String)"},
+        {"type":"expose","target":40,"access":"public","member":"GoTo(System.String)"}
       ]
     },
     {
@@ -287,15 +280,15 @@
         "record"
       ],
       "relations":[
-        {"type":"base","target":33},
-        {"type":"implements","target":29,"args":[52]},
-        {"type":"expose","target":25,"access":"public","member":".ctor(ViewKit.Presenters.Op,System.Func`1<System.Threading.Tasks.Task>)"},
-        {"type":"expose","target":25,"access":"public","member":"RunAsync"},
-        {"type":"expose","target":37,"access":"public","member":".ctor(ViewKit.Presenters.Op,System.Func`1<System.Threading.Tasks.Task>)"},
-        {"type":"expose","target":37,"access":"public","member":"RunAsync"},
-        {"type":"expose","target":53,"access":"public","member":".ctor(ViewKit.Presenters.Op,System.Func`1<System.Threading.Tasks.Task>)"},
-        {"type":"expose","target":53,"access":"public","member":"Op"},
-        {"type":"use","target":52}
+        {"type":"base","target":32},
+        {"type":"implements","target":28,"args":[51]},
+        {"type":"expose","target":24,"access":"public","member":".ctor(ViewKit.Presenters.Op,System.Func`1<System.Threading.Tasks.Task>)"},
+        {"type":"expose","target":24,"access":"public","member":"RunAsync"},
+        {"type":"expose","target":36,"access":"public","member":".ctor(ViewKit.Presenters.Op,System.Func`1<System.Threading.Tasks.Task>)"},
+        {"type":"expose","target":36,"access":"public","member":"RunAsync"},
+        {"type":"expose","target":52,"access":"public","member":".ctor(ViewKit.Presenters.Op,System.Func`1<System.Threading.Tasks.Task>)"},
+        {"type":"expose","target":52,"access":"public","member":"Op"},
+        {"type":"use","target":51}
       ]
     },
     {
@@ -312,12 +305,12 @@
         "readonly"
       ],
       "relations":[
-        {"type":"base","target":40},
-        {"type":"expose","target":20,"access":"public","member":"Busy"},
-        {"type":"expose","target":20,"access":"public","member":"Failed"},
-        {"type":"expose","target":35,"access":"public","member":"Error"},
-        {"type":"expose","target":47,"access":"internal","member":".ctor(Umpire.Vsa.Presenters.OpState)"},
-        {"type":"expose","target":47,"access":"internal","member":"state"}
+        {"type":"base","target":39},
+        {"type":"expose","target":19,"access":"public","member":"Busy"},
+        {"type":"expose","target":19,"access":"public","member":"Failed"},
+        {"type":"expose","target":34,"access":"public","member":"Error"},
+        {"type":"expose","target":46,"access":"internal","member":".ctor(Umpire.Vsa.Presenters.OpState)"},
+        {"type":"expose","target":46,"access":"internal","member":"state"}
       ]
     },
     {
@@ -334,31 +327,31 @@
         {"type":"mutable","members":["viewers"]}
       ],
       "relations":[
-        {"type":"base","target":48},
-        {"type":"implements","target":28},
-        {"type":"expose","target":18,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
-        {"type":"expose","target":21,"access":"internal","member":"ops"},
-        {"type":"expose","target":30,"access":"internal","member":"viewers"},
-        {"type":"expose","target":35,"access":"internal","member":"StateOf(System.String)"},
-        {"type":"expose","target":35,"access":"internal","member":"ops"},
-        {"type":"expose","target":35,"access":"public","member":"OpOf(System.String)"},
-        {"type":"expose","target":35,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
-        {"type":"expose","target":35,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.String)"},
-        {"type":"expose","target":37,"access":"internal","member":"ShowAsync()"},
-        {"type":"expose","target":37,"access":"public","member":"OnShownAsync()"},
-        {"type":"expose","target":37,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
-        {"type":"expose","target":37,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.String)"},
-        {"type":"expose","target":41,"access":"internal","member":"Hide()"},
-        {"type":"expose","target":44,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus)"},
-        {"type":"expose","target":45,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
-        {"type":"expose","target":45,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.String)"},
-        {"type":"expose","target":47,"access":"internal","member":"StateOf(System.String)"},
-        {"type":"expose","target":47,"access":"internal","member":"ops"},
-        {"type":"expose","target":53,"access":"public","member":"OpOf(System.String)"},
-        {"type":"member-attribute","target":34,"member":"Run"},
-        {"type":"use","target":31},
-        {"type":"use","target":38},
-        {"type":"use","target":46}
+        {"type":"base","target":47},
+        {"type":"implements","target":27},
+        {"type":"expose","target":17,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
+        {"type":"expose","target":20,"access":"internal","member":"ops"},
+        {"type":"expose","target":29,"access":"internal","member":"viewers"},
+        {"type":"expose","target":34,"access":"internal","member":"StateOf(System.String)"},
+        {"type":"expose","target":34,"access":"internal","member":"ops"},
+        {"type":"expose","target":34,"access":"public","member":"OpOf(System.String)"},
+        {"type":"expose","target":34,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
+        {"type":"expose","target":34,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.String)"},
+        {"type":"expose","target":36,"access":"internal","member":"ShowAsync()"},
+        {"type":"expose","target":36,"access":"public","member":"OnShownAsync()"},
+        {"type":"expose","target":36,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
+        {"type":"expose","target":36,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.String)"},
+        {"type":"expose","target":40,"access":"internal","member":"Hide()"},
+        {"type":"expose","target":43,"access":"public","member":".ctor(Umpire.Messages.Contracts.IBus)"},
+        {"type":"expose","target":44,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.Action`1<T>,System.String)"},
+        {"type":"expose","target":44,"access":"public","member":"Run(Umpire.Messages.Contracts.IMessage`1<T>,System.String)"},
+        {"type":"expose","target":46,"access":"internal","member":"StateOf(System.String)"},
+        {"type":"expose","target":46,"access":"internal","member":"ops"},
+        {"type":"expose","target":52,"access":"public","member":"OpOf(System.String)"},
+        {"type":"member-attribute","target":33,"member":"Run"},
+        {"type":"use","target":30},
+        {"type":"use","target":37},
+        {"type":"use","target":45}
       ]
     },
     {
@@ -376,14 +369,14 @@
       ],
       "relations":[
         {"type":"base","target":0},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"expose","target":30,"access":"internal","member":"instances"},
-        {"type":"expose","target":35,"access":"internal","member":"prefix"},
-        {"type":"expose","target":35,"access":"public","member":"Id(System.String)"},
-        {"type":"use","target":27},
-        {"type":"use","target":36}
+        {"type":"expose","target":29,"access":"internal","member":"instances"},
+        {"type":"expose","target":34,"access":"internal","member":"prefix"},
+        {"type":"expose","target":34,"access":"public","member":"Id(System.String)"},
+        {"type":"use","target":26},
+        {"type":"use","target":35}
       ]
     },
     {
@@ -400,12 +393,12 @@
         {"type":"mutable","members":["Body"]}
       ],
       "relations":[
-        {"type":"base","target":60},
+        {"type":"base","target":59},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"expose","target":9,"access":"public","member":"Body"},
-        {"type":"member-attribute","target":7,"member":"Body"}
+        {"type":"expose","target":8,"access":"public","member":"Body"},
+        {"type":"member-attribute","target":6,"member":"Body"}
       ]
     },
     {
@@ -422,15 +415,14 @@
         {"type":"mutable","members":["Presenter"]}
       ],
       "relations":[
-        {"type":"base","target":59},
+        {"type":"base","target":58},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":28},
-        {"type":"expose","target":41,"access":"internal","member":"ParametersSet()"},
-        {"type":"member-attribute","target":1,"member":"Presenter"},
-        {"type":"member-attribute","target":7,"member":"Presenter"},
-        {"type":"use","target":54}
+        {"type":"implements","target":27},
+        {"type":"expose","target":40,"access":"internal","member":"Initialized()"},
+        {"type":"member-attribute","target":4,"member":"Presenter"},
+        {"type":"use","target":53}
       ]
     },
     {
@@ -447,14 +439,14 @@
         {"type":"mutable","members":["Presenter"]}
       ],
       "relations":[
-        {"type":"base","target":59},
+        {"type":"base","target":58},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":28},
-        {"type":"expose","target":41,"access":"internal","member":"Initialized()"},
-        {"type":"member-attribute","target":5,"member":"Presenter"},
-        {"type":"use","target":54}
+        {"type":"implements","target":27},
+        {"type":"expose","target":40,"access":"internal","member":"Initialized()"},
+        {"type":"member-attribute","target":4,"member":"Presenter"},
+        {"type":"use","target":53}
       ]
     },
     {
@@ -471,31 +463,31 @@
         {"type":"mutable","members":["watched","shown","disposed"]}
       ],
       "relations":[
-        {"type":"base","target":60},
+        {"type":"base","target":59},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"implements","target":28},
-        {"type":"expose","target":20,"access":"internal","member":"disposed"},
-        {"type":"expose","target":20,"access":"internal","member":"shown"},
-        {"type":"expose","target":37,"access":"internal","member":"FirstRenderedAsync()"},
-        {"type":"expose","target":37,"access":"internal","member":"ShowAsync(ViewKit.Presenters.Presenter[])"},
-        {"type":"expose","target":41,"access":"internal","member":"OnChanged()"},
-        {"type":"expose","target":41,"access":"internal","member":"ShowLater(ViewKit.Presenters.Presenter[])"},
-        {"type":"expose","target":41,"access":"internal","member":"Unwatch()"},
-        {"type":"expose","target":41,"access":"public","member":"Watch(ViewKit.Presenters.Presenter[])"},
-        {"type":"expose","target":54,"access":"internal","member":"ShowAsync(ViewKit.Presenters.Presenter[])"},
-        {"type":"expose","target":54,"access":"internal","member":"ShowLater(ViewKit.Presenters.Presenter[])"},
-        {"type":"expose","target":54,"access":"internal","member":"watched"},
-        {"type":"expose","target":54,"access":"public","member":"Watch(ViewKit.Presenters.Presenter[])"},
+        {"type":"implements","target":27},
+        {"type":"expose","target":19,"access":"internal","member":"disposed"},
+        {"type":"expose","target":19,"access":"internal","member":"shown"},
+        {"type":"expose","target":36,"access":"internal","member":"FirstRenderedAsync()"},
+        {"type":"expose","target":36,"access":"internal","member":"ShowAsync(ViewKit.Presenters.Presenter[])"},
+        {"type":"expose","target":40,"access":"internal","member":"OnChanged()"},
+        {"type":"expose","target":40,"access":"internal","member":"ShowLater(ViewKit.Presenters.Presenter[])"},
+        {"type":"expose","target":40,"access":"internal","member":"Unwatch()"},
+        {"type":"expose","target":40,"access":"public","member":"Watch(ViewKit.Presenters.Presenter[])"},
+        {"type":"expose","target":53,"access":"internal","member":"ShowAsync(ViewKit.Presenters.Presenter[])"},
+        {"type":"expose","target":53,"access":"internal","member":"ShowLater(ViewKit.Presenters.Presenter[])"},
+        {"type":"expose","target":53,"access":"internal","member":"watched"},
+        {"type":"expose","target":53,"access":"public","member":"Watch(ViewKit.Presenters.Presenter[])"},
         {"type":"use","target":0},
+        {"type":"use","target":21},
         {"type":"use","target":22},
         {"type":"use","target":23},
-        {"type":"use","target":24},
-        {"type":"use","target":26},
+        {"type":"use","target":25},
+        {"type":"use","target":31},
         {"type":"use","target":32},
-        {"type":"use","target":33},
-        {"type":"use","target":48}
+        {"type":"use","target":47}
       ]
     },
     {
@@ -512,23 +504,23 @@
       ],
       "relations":[
         {"type":"base","target":0},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"expose","target":8,"access":"public","member":"SetParametersAsync(Microsoft.AspNetCore.Components.ParameterView)"},
-        {"type":"expose","target":20,"access":"public","member":"OnAfterRender(System.Boolean)"},
-        {"type":"expose","target":20,"access":"public","member":"OnAfterRenderAsync(System.Boolean)"},
-        {"type":"expose","target":20,"access":"public","member":"ShouldRender()"},
-        {"type":"expose","target":37,"access":"internal","member":"FirstRenderedAsync()"},
-        {"type":"expose","target":37,"access":"public","member":"OnAfterRenderAsync(System.Boolean)"},
-        {"type":"expose","target":37,"access":"public","member":"OnInitializedAsync()"},
-        {"type":"expose","target":37,"access":"public","member":"OnParametersSetAsync()"},
-        {"type":"expose","target":37,"access":"public","member":"SetParametersAsync(Microsoft.AspNetCore.Components.ParameterView)"},
-        {"type":"expose","target":41,"access":"internal","member":"Initialized()"},
-        {"type":"expose","target":41,"access":"internal","member":"ParametersSet()"},
-        {"type":"expose","target":41,"access":"public","member":"OnAfterRender(System.Boolean)"},
-        {"type":"expose","target":41,"access":"public","member":"OnInitialized()"},
-        {"type":"expose","target":41,"access":"public","member":"OnParametersSet()"}
+        {"type":"expose","target":7,"access":"public","member":"SetParametersAsync(Microsoft.AspNetCore.Components.ParameterView)"},
+        {"type":"expose","target":19,"access":"public","member":"OnAfterRender(System.Boolean)"},
+        {"type":"expose","target":19,"access":"public","member":"OnAfterRenderAsync(System.Boolean)"},
+        {"type":"expose","target":19,"access":"public","member":"ShouldRender()"},
+        {"type":"expose","target":36,"access":"internal","member":"FirstRenderedAsync()"},
+        {"type":"expose","target":36,"access":"public","member":"OnAfterRenderAsync(System.Boolean)"},
+        {"type":"expose","target":36,"access":"public","member":"OnInitializedAsync()"},
+        {"type":"expose","target":36,"access":"public","member":"OnParametersSetAsync()"},
+        {"type":"expose","target":36,"access":"public","member":"SetParametersAsync(Microsoft.AspNetCore.Components.ParameterView)"},
+        {"type":"expose","target":40,"access":"internal","member":"Initialized()"},
+        {"type":"expose","target":40,"access":"internal","member":"ParametersSet()"},
+        {"type":"expose","target":40,"access":"public","member":"OnAfterRender(System.Boolean)"},
+        {"type":"expose","target":40,"access":"public","member":"OnInitialized()"},
+        {"type":"expose","target":40,"access":"public","member":"OnParametersSet()"}
       ]
     },
     {
@@ -544,13 +536,13 @@
         "static"
       ],
       "relations":[
-        {"type":"base","target":33},
-        {"type":"expose","target":43,"access":"public","member":"WithViewKit(Umpire.Kernels.AppBuilder`1<TApp>)"},
+        {"type":"base","target":32},
+        {"type":"expose","target":42,"access":"public","member":"WithViewKit(Umpire.Kernels.AppBuilder`1<TApp>)"},
+        {"type":"use","target":15},
         {"type":"use","target":16},
-        {"type":"use","target":17},
-        {"type":"use","target":42},
-        {"type":"use","target":51},
-        {"type":"use","target":63}
+        {"type":"use","target":41},
+        {"type":"use","target":50},
+        {"type":"use","target":62}
       ]
     },
     {
@@ -567,20 +559,20 @@
       ],
       "relations":[
         {"type":"base","target":0},
+        {"type":"implements","target":1},
         {"type":"implements","target":2},
         {"type":"implements","target":3},
-        {"type":"implements","target":4},
-        {"type":"expose","target":9,"access":"internal","member":"Found(Microsoft.AspNetCore.Components.RouteData)"},
-        {"type":"expose","target":11,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"expose","target":12,"access":"internal","member":"Found(Microsoft.AspNetCore.Components.RouteData)"},
-        {"type":"expose","target":35,"access":"internal","member":"FirstHeading"},
-        {"type":"expose","target":41,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
-        {"type":"use","target":10},
+        {"type":"expose","target":8,"access":"internal","member":"Found(Microsoft.AspNetCore.Components.RouteData)"},
+        {"type":"expose","target":10,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"type":"expose","target":11,"access":"internal","member":"Found(Microsoft.AspNetCore.Components.RouteData)"},
+        {"type":"expose","target":34,"access":"internal","member":"FirstHeading"},
+        {"type":"expose","target":40,"access":"public","member":"BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"type":"use","target":9},
+        {"type":"use","target":12},
         {"type":"use","target":13},
         {"type":"use","target":14},
-        {"type":"use","target":15},
-        {"type":"use","target":39},
-        {"type":"use","target":56}
+        {"type":"use","target":38},
+        {"type":"use","target":55}
       ]
     },
     {
@@ -596,11 +588,11 @@
         "sealed"
       ],
       "relations":[
-        {"type":"base","target":33},
-        {"type":"implements","target":51},
-        {"type":"expose","target":6,"access":"public","member":".ctor(Microsoft.AspNetCore.Components.NavigationManager)"},
-        {"type":"expose","target":35,"access":"public","member":"GoTo(System.String)"},
-        {"type":"expose","target":41,"access":"public","member":"GoTo(System.String)"}
+        {"type":"base","target":32},
+        {"type":"implements","target":50},
+        {"type":"expose","target":5,"access":"public","member":".ctor(Microsoft.AspNetCore.Components.NavigationManager)"},
+        {"type":"expose","target":34,"access":"public","member":"GoTo(System.String)"},
+        {"type":"expose","target":40,"access":"public","member":"GoTo(System.String)"}
       ]
     }
   ]

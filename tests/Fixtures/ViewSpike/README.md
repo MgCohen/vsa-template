@@ -59,6 +59,10 @@ IconButton (Op = Note.Copy.Op)
 
 A presenter publishes requests only. The slice handler publishes the JS command. See `docs/js-interop.md`.
 
+## How a view gets its presenter
+
+`PresenterPage<T>` (a routable page) and `PresenterComponent<T>` (a panel in a page) both inject `T`. A presenter is scoped, so each view of one circuit gets the same instance. No view passes a presenter to another view. A panel has no parameters, so Blazor does not render it again when its page renders. Each view renders only when its own presenter changes: one create action gives one render of `NotesPage`, `NoteForm`, `NoteList` and the new `NoteRow`.
+
 A page loads its data in `Presenter.OnShownAsync`. `PresenterWatcher` calls it after the first interactive render, when the watcher count goes from 0 to 1.
 
 ## Checks
@@ -84,7 +88,7 @@ Framework:
 8. CA1812 on handlers and CA2000 on `Program.cs` occur in each app.
 
 Design questions:
-1. The page and its panels all watch one presenter, so one action gives about 6 renders. Decide: only the page watches, or a panel skips a presenter that its parent watches.
+1. Done: each view injects its presenter, so one action gives one render for each view.
 2. `FocusOnNavigate("h1")` sets the focus on each page load. `FocusOn` has no correct case in the spike now. A dialog is a candidate.
 3. `NavLink` sets a dynamic class, and that breaks `UMP010329`. A library `NavItem` with `aria-current` is necessary.
 4. `Tabs` has no arrow keys and no roving `tabindex`.
