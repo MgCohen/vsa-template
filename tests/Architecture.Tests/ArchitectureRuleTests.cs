@@ -12,7 +12,7 @@ public sealed class ArchitectureRuleTests {
     public void The_rules_give_the_codes_of_the_architecture_findings() =>
         Assert.That(Codes(), Is.EqualTo(new[] {
             "UMP020205", "UMP020206",
-            "UMP020303", "UMP020401", "UMP020402",
+            "UMP020303",
         }));
 
     [Test]

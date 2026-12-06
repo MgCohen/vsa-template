@@ -7,24 +7,7 @@ public sealed class RuleTests {
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>
         Assert.That(Model.ModelModule.Checks, Is.EqualTo(new[] {
             typeof(DataCheck), typeof(AreCheck),
-            typeof(BlockPlaceCheck),
         }));
-
-    [Test]
-    public void The_block_place_check_takes_its_folders_from_the_given_data_and_reads_no_folder() {
-        using var temp = new TempState();
-        var place = Samples.Part(Samples.Concept("Pack"), "Packs") with { IsGroup = true, IsBlockPlace = true };
-        var app = temp.Load(Samples.Layers with { Parts = [.. Samples.Layers.Parts, place] });
-        var pattern = BlockPlaceCheck.Patterns(app).Single();
-        var folders = new Umpire.Architecture.BlockFolders([new Umpire.Architecture.PlaceFolder(pattern, "Packs/Ghost", true)]);
-
-        var report = Report.Of(app);
-        new BlockPlaceCheck(new GivenFolders(folders)).Check(app, report);
-
-        Assert.That(Directory.Exists(Path.Combine(temp.Block, "Packs")), Is.False);
-        Assert.That(report.Findings.Select(f => (f.Code, f.File)),
-            Is.EqualTo(new[] { (RuleCodes.EmptyBlockPlace, (string?)Path.Combine(temp.Block, "Packs", "Ghost")) }));
-    }
 
     [Test]
     public void A_finding_names_the_type_that_it_is_about() {
@@ -111,9 +94,5 @@ public sealed class RuleTests {
             Assert.That(failed.Succeeded, Is.False);
             Assert.That(failed.Reason, Is.EqualTo("the definition is missing"));
         });
-    }
-
-    sealed class GivenFolders(Umpire.Architecture.BlockFolders folders) : IBlockFolders {
-        public Umpire.Architecture.BlockFolders Read(string block, IReadOnlyList<string> patterns) => folders;
     }
 }

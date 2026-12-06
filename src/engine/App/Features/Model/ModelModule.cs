@@ -9,7 +9,6 @@ using Umpire.Utility;
 public sealed class ModelModule : Module {
     static readonly Type[] runOrder = [
         typeof(DataCheck), typeof(AreCheck),
-        typeof(BlockPlaceCheck),
     ];
 
     public static IReadOnlyList<Type> Checks { get; } = [
@@ -19,7 +18,6 @@ public sealed class ModelModule : Module {
 
     protected override void Configure(IServiceCollection services) {
         services.AddSingleton<CompileChecks>();
-        services.AddSingleton<IBlockFolders, BlockFolderPort>();
         foreach (var check in Checks) {
             services.AddSingleton(typeof(ArchCheck), check);
         }
