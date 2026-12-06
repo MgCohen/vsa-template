@@ -60,7 +60,14 @@ public static class StateModel {
             && !DefinitionFolder.IsSkippedSource(block, folder, ignoredFolders);
     }
 
-    public static Architecture Load(StateFiles state, StateInput input) {
+    public static Architecture Load(StateFiles state, StateInput input) => Prepare(state, input).Old;
+
+    public static Arch.Architecture LoadArch(StateFiles state, StateInput input) {
+        var prepared = Prepare(state, input);
+        return Arch.Architecture.Of(prepared.Old.Inputs, prepared.Old.Block, prepared.Chains);
+    }
+
+    static Prepared Prepare(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
         var config = Config(input, block, state);
         var own = OwnOf(state, block, input.Projects, config.IgnoredFolders);
@@ -104,8 +111,10 @@ public static class StateModel {
                 .Select(l => l.ProjectFacts.Project)],
             IgnoresUnknown = input.IgnoresUnknown,
         };
-        return new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
+        return new Prepared(new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance), chains);
     }
+
+    sealed record Prepared(Architecture Old, IConceptChains Chains);
 
     public static CheckConfig Config(StateInput input, string block, StateFiles state) {
         if (input.Config is { } given) {

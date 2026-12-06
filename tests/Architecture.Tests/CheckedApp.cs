@@ -8,11 +8,13 @@ using Finding = Operations.Domain.Shared.Finding;
 
 sealed class CheckedApp {
     readonly Lazy<IReadOnlyList<Finding>> findings;
+    readonly Lazy<Umpire.CheckModel.Arch.Architecture> arch;
 
     public CheckedApp(StateBlock state, StateInput input, IReadOnlyList<DllFacts> facts, IReadOnlyList<Finding> setup) {
         State = state;
         Facts = facts;
         Architecture = StateModel.Load(state.Files, input);
+        arch = new(() => StateModel.LoadArch(state.Files, input));
         var checks = ModelChecks.All;
         var report = new Lazy<Report>(() => StateCheck.Run(state.Files, input, checks));
         findings = new(() => [.. report.Value.Findings.Select(CheckBlockHandler.Converted), .. setup]);
@@ -23,6 +25,8 @@ sealed class CheckedApp {
     public IReadOnlyList<DllFacts> Facts { get; }
 
     public Architecture Architecture { get; }
+
+    public Umpire.CheckModel.Arch.Architecture Arch => arch.Value;
 
     public IReadOnlyList<AppType> Types => Architecture.Types;
 
