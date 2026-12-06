@@ -2,7 +2,7 @@ namespace Umpire.CheckModel;
 
 using Umpire.Architecture;
 
-public sealed record UseVerb(string Type, Selection Selection, IReadOnlyTagSet<DataTag> Tags) : IVerb {
+public sealed record UseVerb(string Type, Selection Selection, IReadOnlyTagSet<Tag> Tags) : IVerb {
     public const string Use = "use";
 
     public static readonly IReadOnlyList<string> Words = [Use];

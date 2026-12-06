@@ -4,42 +4,42 @@ using Umpire.Architecture;
 using Api = Umpire.Architecture;
 
 public static class OptionTags {
-    public static TagSetOptions<DataTag> Keys { get; } = new TagSetOptions<DataTag>()
-        .One<DataTag.Use>().One<DataTag.Boundary>().One<DataTag.SameConcept>()
-        .One<DataTag.Depth>().One<DataTag.Access>().One<DataTag.Required>();
+    public static TagSetOptions<Tag> Keys { get; } = new TagSetOptions<Tag>()
+        .One<DataTag.Use>().One<Api.Boundary>().One<DataTag.SameConcept>()
+        .One<Api.Depth>().One<Api.Access>().One<DataTag.Required>();
 
-    public static IReadOnlyTagSet<DataTag> Set(params IEnumerable<DataTag?>[] groups) {
-        var tags = new TagSet<DataTag>();
-        foreach (var tag in groups.SelectMany(group => group).OfType<DataTag>()) {
+    public static IReadOnlyTagSet<Tag> Set(params IEnumerable<Tag?>[] groups) {
+        var tags = new TagSet<Tag>();
+        foreach (var tag in groups.SelectMany(group => group).OfType<Tag>()) {
             tags.Add(tag);
         }
         return tags;
     }
 
-    public static IEnumerable<DataTag?> Of(Api.PartOptions options) => [
+    public static IEnumerable<Tag?> Of(Api.PartOptions options) => [
         Pick(options.DefaultPermission, Api.Permission.Allow, DataTag.Use.Allow, DataTag.Use.Deny),
-        Pick(options.Boundary, Api.Boundary.Open, DataTag.Boundary.Open, DataTag.Boundary.Closed),
+        options.Boundary,
         Pick(options.UseSameConcept, true, DataTag.SameConcept.Yes, DataTag.SameConcept.No),
-        Pick(options.Depth, Api.Depth.Self, DataTag.Depth.Self, DataTag.Depth.WithChildren),
-        Pick(options.Access, Api.Access.Internal, DataTag.Access.Internal, DataTag.Access.Public),
+        options.Depth,
+        options.Access,
         Pick(options.Required, true, DataTag.Required.Yes, DataTag.Required.No),
     ];
 
-    public static IEnumerable<DataTag?> Of(Api.Depth? depth, Api.Access? access, Api.Boundary? boundary) =>
+    public static IEnumerable<Tag?> Of(Api.Depth? depth, Api.Access? access, Api.Boundary? boundary) =>
         Of(new Api.PartOptions { Depth = depth, Access = access, Boundary = boundary });
 
-    public static Api.PartOptions Read(IReadOnlyTagSet<DataTag> tags) => new() {
+    public static Api.PartOptions Read(IReadOnlyTagSet<Tag> tags) => new() {
         DefaultPermission = Read(tags, DataTag.Use.Allow, Api.Permission.Allow, DataTag.Use.Deny, Api.Permission.Deny),
-        Boundary = Read(tags, DataTag.Boundary.Open, Api.Boundary.Open, DataTag.Boundary.Closed, Api.Boundary.Closed),
+        Boundary = tags.Find<Api.Boundary>(),
         UseSameConcept = Read(tags, DataTag.SameConcept.Yes, true, DataTag.SameConcept.No, false),
-        Depth = Read(tags, DataTag.Depth.Self, Api.Depth.Self, DataTag.Depth.WithChildren, Api.Depth.WithChildren),
-        Access = Read(tags, DataTag.Access.Internal, Api.Access.Internal, DataTag.Access.Public, Api.Access.Public),
+        Depth = tags.Find<Api.Depth>(),
+        Access = tags.Find<Api.Access>(),
         Required = Read(tags, DataTag.Required.Yes, true, DataTag.Required.No, false),
     };
 
     static DataTag? Pick<T>(T? value, T first, DataTag firstTag, DataTag otherTag) where T : struct =>
         value is { } set ? EqualityComparer<T>.Default.Equals(set, first) ? firstTag : otherTag : null;
 
-    static T? Read<T>(IReadOnlyTagSet<DataTag> tags, DataTag first, T firstValue, DataTag second, T secondValue)
+    static T? Read<T>(IReadOnlyTagSet<Tag> tags, DataTag first, T firstValue, DataTag second, T secondValue)
         where T : struct => tags.Has(first) ? firstValue : tags.Has(second) ? secondValue : null;
 }

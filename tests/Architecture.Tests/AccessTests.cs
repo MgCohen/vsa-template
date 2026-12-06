@@ -51,19 +51,19 @@ public sealed class AccessDefinition<TTarget>(Access options, Access? method) : 
 }
 
 public sealed class AccessTests {
-    [TestCase(Access.Internal, Access.Public, ExpectedResult = true)]
-    [TestCase(Access.Internal, Access.Internal, ExpectedResult = true)]
-    [TestCase(Access.Public, Access.Public, ExpectedResult = true)]
-    [TestCase(Access.Public, Access.Internal, ExpectedResult = false)]
-    public bool An_access_is_within_a_limit_that_is_the_same_or_wider(Access access, Access limit) {
-        return access.IsWithin(limit);
+    [TestCase("Internal", "Public", ExpectedResult = true)]
+    [TestCase("Internal", "Internal", ExpectedResult = true)]
+    [TestCase("Public", "Public", ExpectedResult = true)]
+    [TestCase("Public", "Internal", ExpectedResult = false)]
+    public bool An_access_is_within_a_limit_that_is_the_same_or_wider(string access, string limit) {
+        return OptionValue.Of<Access>(access).IsWithin(OptionValue.Of<Access>(limit));
     }
 
-    [TestCase(Access.Public, Access.Internal, ExpectedResult = Access.Internal)]
-    [TestCase(Access.Internal, Access.Public, ExpectedResult = Access.Internal)]
-    [TestCase(Access.Public, Access.Public, ExpectedResult = Access.Public)]
-    public Access The_narrowest_access_is_the_smaller_value(Access first, Access second) {
-        return first.Narrowest(second);
+    [TestCase("Public", "Internal", ExpectedResult = "Internal")]
+    [TestCase("Internal", "Public", ExpectedResult = "Internal")]
+    [TestCase("Public", "Public", ExpectedResult = "Public")]
+    public string The_narrowest_access_is_the_smaller_value(string first, string second) {
+        return OptionValue.Of<Access>(first).Narrowest(OptionValue.Of<Access>(second)).ToString();
     }
 
     [Test]

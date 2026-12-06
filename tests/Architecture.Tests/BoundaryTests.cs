@@ -40,15 +40,15 @@ public sealed class BoundaryDefinition(Boundary options, Boundary? group, CrossR
 }
 
 public sealed class BoundaryTests {
-    [TestCase(Boundary.Open, null, CrossRule.Plain, Permission.Allow)]
-    [TestCase(Boundary.Closed, null, CrossRule.Plain, Permission.Deny)]
-    [TestCase(Boundary.Closed, Boundary.Open, CrossRule.Plain, Permission.Allow)]
-    [TestCase(Boundary.Open, Boundary.Closed, CrossRule.Plain, Permission.Deny)]
-    [TestCase(Boundary.Closed, null, CrossRule.Open, Permission.Allow)]
-    [TestCase(Boundary.Closed, null, CrossRule.InOther, Permission.Allow)]
+    [TestCase("Open", null, CrossRule.Plain, Permission.Allow)]
+    [TestCase("Closed", null, CrossRule.Plain, Permission.Deny)]
+    [TestCase("Closed", "Open", CrossRule.Plain, Permission.Allow)]
+    [TestCase("Open", "Closed", CrossRule.Plain, Permission.Deny)]
+    [TestCase("Closed", null, CrossRule.Open, Permission.Allow)]
+    [TestCase("Closed", null, CrossRule.InOther, Permission.Allow)]
     public void A_rule_reaches_another_group_instance_only_when_the_group_is_open_or_the_rule_crosses_it(
-        Boundary options, Boundary? group, CrossRule rule, Permission expected) {
-        var definition = new BoundaryDefinition(options, group, rule);
+        string options, string? group, CrossRule rule, Permission expected) {
+        var definition = new BoundaryDefinition(OptionValue.Of<Boundary>(options), OptionValue.OrNull<Boundary>(group), rule);
 
         Assert.That(definition.MayUse("a", "b"), Is.EqualTo(expected));
     }
@@ -60,11 +60,11 @@ public sealed class BoundaryTests {
         Assert.That(definition.MayUse("a", "a"), Is.EqualTo(Permission.Allow));
     }
 
-    [TestCase(Boundary.Open, CrossRule.Plain, "always")]
-    [TestCase(Boundary.Closed, CrossRule.Plain, "same Package")]
-    [TestCase(Boundary.Closed, CrossRule.InOther, "other Package")]
-    public void The_condition_of_a_rule_names_its_groups(Boundary options, CrossRule rule, string expected) {
-        var resolved = new ResolvedDefinition(new BoundaryDefinition(options, null, rule));
+    [TestCase("Open", CrossRule.Plain, "always")]
+    [TestCase("Closed", CrossRule.Plain, "same Package")]
+    [TestCase("Closed", CrossRule.InOther, "other Package")]
+    public void The_condition_of_a_rule_names_its_groups(string options, CrossRule rule, string expected) {
+        var resolved = new ResolvedDefinition(new BoundaryDefinition(OptionValue.Of<Boundary>(options), null, rule));
 
         Assert.That(resolved.UseRules.Single().Condition.ToString(), Is.EqualTo(expected));
     }

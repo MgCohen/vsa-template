@@ -38,20 +38,20 @@ public sealed class DepthDefinition<TTarget>(Depth options, Depth? method) : Def
 }
 
 public sealed class DepthTests {
-    [TestCase(Depth.WithChildren, ExpectedResult = true)]
-    [TestCase(Depth.Self, ExpectedResult = false)]
-    public bool With_no_other_reach_the_options_decide(Depth options) {
-        return new DepthDefinition<Target>(options, null).UserUsesTheChild;
+    [TestCase("WithChildren", ExpectedResult = true)]
+    [TestCase("Self", ExpectedResult = false)]
+    public bool With_no_other_reach_the_options_decide(string options) {
+        return new DepthDefinition<Target>(OptionValue.Of<Depth>(options), null).UserUsesTheChild;
     }
 
-    [TestCase(Depth.WithChildren, ExpectedResult = false)]
-    public bool The_layer_body_wins_over_the_options_Only(Depth options) {
-        return new DepthDefinition<OnlyTarget>(options, null).UserUsesTheChild;
+    [TestCase("WithChildren", ExpectedResult = false)]
+    public bool The_layer_body_wins_over_the_options_Only(string options) {
+        return new DepthDefinition<OnlyTarget>(OptionValue.Of<Depth>(options), null).UserUsesTheChild;
     }
 
-    [TestCase(Depth.Self, ExpectedResult = true)]
-    public bool The_layer_body_wins_over_the_options_WithChildren(Depth options) {
-        return new DepthDefinition<WideTarget>(options, null).UserUsesTheChild;
+    [TestCase("Self", ExpectedResult = true)]
+    public bool The_layer_body_wins_over_the_options_WithChildren(string options) {
+        return new DepthDefinition<WideTarget>(OptionValue.Of<Depth>(options), null).UserUsesTheChild;
     }
 
     [Test]

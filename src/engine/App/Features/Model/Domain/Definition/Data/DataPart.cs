@@ -5,7 +5,7 @@ using Umpire.Architecture;
 public sealed record DataPart(
     int Concept,
     string Id,
-    IReadOnlyTagSet<DataTag> Tags,
+    IReadOnlyTagSet<Tag> Tags,
     IReadOnlyList<int> Types,
     IReadOnlyList<MatchVerb> Matches,
     string? Folder = null,

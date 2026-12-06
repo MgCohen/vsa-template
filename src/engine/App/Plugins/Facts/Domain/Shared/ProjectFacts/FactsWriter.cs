@@ -39,7 +39,8 @@ public sealed class FactsWriter {
 
     public static IReadOnlyList<Relation> Sorted(IEnumerable<Relation> relations) => [.. relations
         .Distinct(new RelationEquality())
-        .OrderBy(r => r.Kind).ThenBy(r => r.Target.ToString(), StringComparer.Ordinal).ThenBy(r => r.Access)
+        .OrderBy(r => r.Kind).ThenBy(r => r.Target.ToString(), StringComparer.Ordinal)
+        .ThenBy(r => r.Access?.ToString(), StringComparer.Ordinal)
         .ThenBy(r => r.Member, StringComparer.Ordinal)
         .ThenBy(r => string.Join(",", r.Args.Select(a => a.ToString())), StringComparer.Ordinal)];
 

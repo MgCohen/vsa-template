@@ -92,10 +92,12 @@ static class DataIndexCheck {
         }
     }
 
-    static void Tags(int count, IReadOnlyTagSet<DataTag> tags, string at) {
-        var keyed = new TagSet<DataTag>(OptionTags.Keys);
+    static void Tags(int count, IReadOnlyTagSet<Tag> tags, string at) {
+        var keyed = new TagSet<Tag>(OptionTags.Keys);
         foreach (var tag in tags) {
-            keyed.Add(tag);
+            keyed.Add(tag is DataTag or PartOption
+                ? tag
+                : throw new FormatException($"{at} has the tag {tag}, but a data tag set takes only data tags and part options."));
         }
         var errors = keyed.Validate();
         if (errors.Count > 0) {

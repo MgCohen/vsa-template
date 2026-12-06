@@ -13261,6 +13261,79 @@
       ]
     },
     {
+      "ref": "Facts.Infrastructure.Json.AccessConverter, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Infrastructure/Json/AccessConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Facts.Infrastructure.Json.TextConverter`1, Umpire.Engine",
+          "args": [
+            "Umpire.Architecture.Access, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "values"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Format(Umpire.Architecture.Access)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Access, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "values"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Access, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Format(Umpire.Architecture.Access)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Access, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonException, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Facts.Infrastructure.Json.DataNodeConverter, Umpire.Engine",
       "local": true,
       "paths": [
@@ -14156,6 +14229,11 @@
           "args": [],
           "access": "Public",
           "member": "ConvertersOf(Umpire.Architecture.TagTypes)"
+        },
+        {
+          "kind": "Use",
+          "target": "Facts.Infrastructure.Json.AccessConverter, Umpire.Engine",
+          "args": []
         },
         {
           "kind": "Use",
@@ -26208,6 +26286,13 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Architecture.PartOption, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Architecture.PartOptions, Umpire.Architecture",
       "local": false,
       "paths": [],
@@ -29535,7 +29620,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29556,7 +29641,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29570,7 +29655,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29598,7 +29683,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29609,14 +29694,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -29626,7 +29711,7 @@
           "target": "Umpire.CheckModel.ILimit, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29682,7 +29767,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29703,7 +29788,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29717,7 +29802,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29745,7 +29830,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -29756,14 +29841,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -29773,7 +29858,7 @@
           "target": "Umpire.CheckModel.ILimit, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.ILimit>)"
         },
         {
           "kind": "Expose",
@@ -30404,7 +30489,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.String)"
+          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.String)"
         },
         {
           "kind": "Expose",
@@ -30453,7 +30538,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.String)"
+          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.String)"
         },
         {
           "kind": "Expose",
@@ -30502,7 +30587,7 @@
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.String)"
+          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.String)"
         },
         {
           "kind": "Expose",
@@ -30516,7 +30601,14 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Internal",
-          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.String)"
+          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.String)"
         },
         {
           "kind": "Expose",
@@ -30531,13 +30623,6 @@
           "args": [],
           "access": "Internal",
           "member": "Rule(System.Int32,Umpire.CheckModel.DataRule,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Tags(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.String)"
         },
         {
           "kind": "Expose",
@@ -30594,6 +30679,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Architecture.PartOption, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Architecture.TagError, Umpire.Architecture",
           "args": []
         },
@@ -30620,6 +30710,11 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.DataTag+RequiredType, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
           "args": []
         },
         {
@@ -30696,7 +30791,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -30717,7 +30812,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -30745,7 +30840,7 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -30759,7 +30854,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -30801,7 +30896,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -30812,14 +30907,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -30829,7 +30924,7 @@
           "target": "Umpire.CheckModel.MatchVerb, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -30843,7 +30938,7 @@
           "target": "Umpire.CheckModel.NamePattern, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
+          "member": ".ctor(System.Int32,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<System.Int32>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.MatchVerb>,System.String,System.String,System.String,Umpire.CheckModel.NamePattern,System.Nullable`1<System.Int32>)"
         },
         {
           "kind": "Expose",
@@ -30964,217 +31059,6 @@
       ]
     },
     {
-      "ref": "Umpire.CheckModel.DataTag+Access, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Access, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag+Access, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Internal"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag+Access, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Public"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Access+InternalValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Access+PublicValue, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Access+InternalValue, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag+Access, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Access+InternalValue, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Access, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Access+InternalValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Access+PublicValue, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag+Access, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Access+PublicValue, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Access, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Access+PublicValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.CheckModel.DataTag+Block, Umpire.Engine",
       "local": true,
       "paths": [
@@ -31282,428 +31166,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.DataTag+BlockPlace, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Closed"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Open"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Boundary+ClosedValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Boundary+OpenValue, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Boundary+ClosedValue, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Boundary+ClosedValue, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Boundary+ClosedValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Boundary+OpenValue, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Boundary+OpenValue, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Boundary+OpenValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Depth, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Depth, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag+Depth, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Self"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag+Depth, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "WithChildren"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Depth+SelfValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Depth+WithChildrenValue, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Depth+SelfValue, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag+Depth, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Depth+SelfValue, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Depth, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Depth+SelfValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.DataTag+Depth+WithChildrenValue, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Definition/Data/DataTag.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.CheckModel.DataTag+Depth, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Tag, Umpire.Architecture"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Depth+WithChildrenValue, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag+Depth, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.CheckModel.DataTag, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Architecture.ITag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Depth+WithChildrenValue, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
           "args": []
         }
       ]
@@ -32791,7 +32253,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
@@ -32812,7 +32274,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
@@ -32823,14 +32285,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,System.String,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -33128,7 +32590,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -33163,7 +32625,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -33205,7 +32667,7 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -33233,7 +32695,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -33244,10 +32706,24 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Tags"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.CheckModel.DataPart, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -33261,7 +32737,7 @@
           "target": "Umpire.CheckModel.DataRule, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -33272,24 +32748,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Tags"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.CheckModel.DataType, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -33310,7 +32772,7 @@
           "target": "Umpire.CheckModel.FolderAlias, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
+          "member": ".ctor(System.Int32,System.Int32,System.Nullable`1<System.Int32>,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataType>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataPart>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.DataRule>)"
         },
         {
           "kind": "Expose",
@@ -34470,6 +33932,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.RuleBook, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": []
         },
         {
@@ -37497,7 +36964,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -37557,17 +37024,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -37588,7 +37048,7 @@
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -37609,7 +37069,7 @@
           "target": "Umpire.Architecture.Access, Umpire.Architecture",
           "args": [],
           "access": "Internal",
-          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -37637,7 +37097,7 @@
           "target": "Umpire.Architecture.RelationKind, Umpire.Architecture",
           "args": [],
           "access": "Internal",
-          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -37756,7 +37216,7 @@
           "target": "Umpire.CheckModel.TypeName, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": "Add(Umpire.CheckModel.TypeName,Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -37977,7 +37437,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -37988,24 +37448,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Access"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -38019,7 +37465,7 @@
           "target": "Umpire.Architecture.Access, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -38033,7 +37479,7 @@
           "target": "Umpire.Architecture.RelationKind, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -38047,7 +37493,7 @@
           "target": "Umpire.CheckModel.TypeName, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,System.Nullable`1<Umpire.Architecture.Access>,System.String)"
+          "member": ".ctor(Umpire.Architecture.RelationKind,Umpire.CheckModel.TypeName,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.TypeName>,Umpire.Architecture.Access,System.String)"
         },
         {
           "kind": "Expose",
@@ -38162,6 +37608,11 @@
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Access, Umpire.Architecture",
           "args": []
         },
         {
@@ -39390,7 +38841,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
@@ -39404,7 +38855,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
@@ -39432,7 +38883,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
@@ -39443,14 +38894,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -40499,7 +39950,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -40520,7 +39971,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -40534,7 +39985,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -40562,7 +40013,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -40573,14 +40024,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -40590,7 +40041,7 @@
           "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.String,System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -41933,7 +41384,7 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(System.Nullable`1<Umpire.Architecture.Depth>,System.Nullable`1<Umpire.Architecture.Access>,System.Nullable`1<Umpire.Architecture.Boundary>)"
+          "member": "Of(Umpire.Architecture.Depth,Umpire.Architecture.Access,Umpire.Architecture.Boundary)"
         },
         {
           "kind": "Expose",
@@ -41947,7 +41398,7 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Set(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.DataTag>[])"
+          "member": "Set(System.Collections.Generic.IEnumerable`1<Umpire.Architecture.Tag>[])"
         },
         {
           "kind": "Expose",
@@ -41961,56 +41412,49 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,Umpire.CheckModel.DataTag,T,Umpire.CheckModel.DataTag,T)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Nullable`1<Umpire.Architecture.Depth>,System.Nullable`1<Umpire.Architecture.Access>,System.Nullable`1<Umpire.Architecture.Boundary>)"
+          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,Umpire.CheckModel.DataTag,T,Umpire.CheckModel.DataTag,T)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Architecture.Access, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": "Of(System.Nullable`1<Umpire.Architecture.Depth>,System.Nullable`1<Umpire.Architecture.Access>,System.Nullable`1<Umpire.Architecture.Boundary>)"
+          "member": "Of(Umpire.Architecture.Depth,Umpire.Architecture.Access,Umpire.Architecture.Boundary)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Architecture.Boundary, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": "Of(System.Nullable`1<Umpire.Architecture.Depth>,System.Nullable`1<Umpire.Architecture.Access>,System.Nullable`1<Umpire.Architecture.Boundary>)"
+          "member": "Of(Umpire.Architecture.Depth,Umpire.Architecture.Access,Umpire.Architecture.Boundary)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Architecture.Depth, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": "Of(System.Nullable`1<Umpire.Architecture.Depth>,System.Nullable`1<Umpire.Architecture.Access>,System.Nullable`1<Umpire.Architecture.Boundary>)"
+          "member": "Of(Umpire.Architecture.Depth,Umpire.Architecture.Access,Umpire.Architecture.Boundary)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Internal",
-          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,Umpire.CheckModel.DataTag,T,Umpire.CheckModel.DataTag,T)"
+          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,Umpire.CheckModel.DataTag,T,Umpire.CheckModel.DataTag,T)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": "Set(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.DataTag>[])"
+          "member": "Set(System.Collections.Generic.IEnumerable`1<Umpire.Architecture.Tag>[])"
         },
         {
           "kind": "Expose",
@@ -42024,7 +41468,49 @@
           "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,Umpire.CheckModel.DataTag,T,Umpire.CheckModel.DataTag,T)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Keys"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Architecture.Depth,Umpire.Architecture.Access,Umpire.Architecture.Boundary)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Architecture.PartOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Set(System.Collections.Generic.IEnumerable`1<Umpire.Architecture.Tag>[])"
         },
         {
           "kind": "Expose",
@@ -42045,42 +41531,7 @@
           "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,Umpire.CheckModel.DataTag,T,Umpire.CheckModel.DataTag,T)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Keys"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Nullable`1<Umpire.Architecture.Depth>,System.Nullable`1<Umpire.Architecture.Access>,System.Nullable`1<Umpire.Architecture.Boundary>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Umpire.Architecture.PartOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Set(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.DataTag>[])"
+          "member": "Read(Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,Umpire.CheckModel.DataTag,T,Umpire.CheckModel.DataTag,T)"
         },
         {
           "kind": "Use",
@@ -42105,21 +41556,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.TagSet`1, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Access, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Boundary, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag+Depth, Umpire.Engine",
           "args": []
         },
         {
@@ -42562,6 +41998,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.CheckModel.DataTag+Block, Umpire.Engine",
           "args": []
         },
@@ -42578,11 +42019,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.DataTag+KernelRoot, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
           "args": []
         },
         {
@@ -45243,7 +44679,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -45257,7 +44693,7 @@
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -45271,7 +44707,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -45282,14 +44718,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -45299,7 +44735,7 @@
           "target": "Umpire.CheckModel.IFilter, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
+          "member": ".ctor(System.Int32,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.IFilter>)"
         },
         {
           "kind": "Expose",
@@ -51672,7 +51108,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
@@ -51700,7 +51136,7 @@
           "target": "Umpire.Architecture.IReadOnlyTagSet`1, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
@@ -51711,14 +51147,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.DataTag, Umpire.Engine",
+          "target": "Umpire.Architecture.Tag, Umpire.Architecture",
           "args": [],
           "access": "Public",
           "member": "Tags"
@@ -51735,7 +51171,7 @@
           "target": "Umpire.CheckModel.Selection, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.CheckModel.DataTag>)"
+          "member": ".ctor(System.String,Umpire.CheckModel.Selection,Umpire.Architecture.IReadOnlyTagSet`1<Umpire.Architecture.Tag>)"
         },
         {
           "kind": "Expose",

@@ -29,16 +29,6 @@ public abstract record DataTag : Umpire.Architecture.Tag {
         sealed record DenyValue : Use;
     }
 
-    public abstract record Boundary : DataTag {
-        public static Boundary Open { get; } = new OpenValue();
-
-        public static Boundary Closed { get; } = new ClosedValue();
-
-        sealed record OpenValue : Boundary;
-
-        sealed record ClosedValue : Boundary;
-    }
-
     public abstract record SameConcept : DataTag {
         public static SameConcept Yes { get; } = new YesValue();
 
@@ -47,26 +37,6 @@ public abstract record DataTag : Umpire.Architecture.Tag {
         sealed record YesValue : SameConcept;
 
         sealed record NoValue : SameConcept;
-    }
-
-    public abstract record Depth : DataTag {
-        public static Depth Self { get; } = new SelfValue();
-
-        public static Depth WithChildren { get; } = new WithChildrenValue();
-
-        sealed record SelfValue : Depth;
-
-        sealed record WithChildrenValue : Depth;
-    }
-
-    public abstract record Access : DataTag {
-        public static Access Internal { get; } = new InternalValue();
-
-        public static Access Public { get; } = new PublicValue();
-
-        sealed record InternalValue : Access;
-
-        sealed record PublicValue : Access;
     }
 
     public abstract record Required : DataTag {

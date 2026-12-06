@@ -6,7 +6,7 @@ public sealed record DefinitionData(
     int Version,
     int Name,
     int? Kernel,
-    IReadOnlyTagSet<DataTag> Tags,
+    IReadOnlyTagSet<Tag> Tags,
     IReadOnlyList<DataType> Types,
     IReadOnlyList<FolderAlias> FolderAliases,
     IReadOnlyList<DataPart> Parts,

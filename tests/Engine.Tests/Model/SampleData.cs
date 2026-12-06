@@ -1,6 +1,7 @@
 namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
+using Api = Umpire.Architecture;
 
 sealed class SampleData {
     readonly Definition definition;
@@ -73,16 +74,16 @@ sealed class SampleData {
         part.Name is { } name ? new NamePattern(name.Start, name.End, name.OfAGroup, name.Group is { } g ? types[g] : null) : null,
         part.TakenBy is { } takenBy ? types[takenBy] : null);
 
-    static IEnumerable<DataTag> Options(PartOptions options) => [
+    static IEnumerable<Api.Tag> Options(PartOptions options) => [
         options.DefaultPermission == Permission.Allow ? DataTag.Use.Allow : DataTag.Use.Deny,
-        options.Boundary == Boundary.Open ? DataTag.Boundary.Open : DataTag.Boundary.Closed,
+        options.Boundary == Boundary.Open ? Api.Boundary.Open : Api.Boundary.Closed,
         options.UseSameConcept ? DataTag.SameConcept.Yes : DataTag.SameConcept.No,
-        options.Depth == Depth.Self ? DataTag.Depth.Self : DataTag.Depth.WithChildren,
-        options.Access == Access.Internal ? DataTag.Access.Internal : DataTag.Access.Public,
+        options.Depth == Depth.Self ? Api.Depth.Self : Api.Depth.WithChildren,
+        options.Access == Access.Internal ? Api.Access.Internal : Api.Access.Public,
         options.Required ? DataTag.Required.Yes : DataTag.Required.No,
     ];
 
-    static DataTag? DepthOf(Depth? depth) => depth is { } set ? set == Depth.Self ? DataTag.Depth.Self : DataTag.Depth.WithChildren : null;
+    static Umpire.Architecture.Tag? DepthOf(Depth? depth) => depth is { } set ? set == Depth.Self ? Api.Depth.Self : Api.Depth.WithChildren : null;
 
     IEnumerable<DataTag> Required(int position) => definition.Counts
         .Where(c => c.IsRequired && c.Counted.Parts.Contains(position) && c.Counted.Type is not null)
@@ -96,8 +97,8 @@ sealed class SampleData {
         types[e.Concept],
         OptionTags.Set([
             DepthOf(e.Depth),
-            e.Access is { } access ? access == Access.Internal ? DataTag.Access.Internal : DataTag.Access.Public : null,
-            e.Boundary is { } boundary ? boundary == Boundary.Open ? DataTag.Boundary.Open : DataTag.Boundary.Closed : null,
+            e.Access is { } access ? access == Access.Internal ? Api.Access.Internal : Api.Access.Public : null,
+            e.Boundary is { } boundary ? boundary == Boundary.Open ? Api.Boundary.Open : Api.Boundary.Closed : null,
         ]),
         [.. e.Filters.Select(Filter)]))], []);
 
