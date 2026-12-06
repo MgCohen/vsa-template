@@ -2,9 +2,10 @@ namespace Umpire.CheckModel;
 
 public static class ModelCheck {
     public static void Run(IEnumerable<ArchCheck> checks, Architecture app, Report report) {
-        report.Describe("definition", app.Definition.Name);
-        report.Describe("projects", string.Join(", ", app.Facts.Select(s => s.ProjectFacts.Project)));
-        report.Describe("types", app.Types.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        var input = app.Slim;
+        report.Describe("definition", input.Model.Inputs.Definition.NameType.FullName);
+        report.Describe("projects", string.Join(", ", input.Trust.Own.Select(s => s.ProjectFacts.Project)));
+        report.Describe("types", input.Model.Types.Count.ToString(System.Globalization.CultureInfo.InvariantCulture));
         ArchCheck.Run(checks, app, report, compile: false);
         if (!report.IsComplete) {
             report.Add(new Finding(DataCodes.NotComplete, Severity.Warning,

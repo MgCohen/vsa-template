@@ -1,5 +1,6 @@
 namespace Model.Slices.CheckBlock;
 
+using Model.Infrastructure;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.CheckModel;
@@ -7,7 +8,6 @@ using Umpire.Config;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
 using CheckMode = Umpire.CheckModel.CheckMode;
-using ModelFinding = Umpire.CheckModel.Finding;
 
 // The check reads only State/: the definition files and the facts. It makes the block settings from .umpireconfig at
 // each run. First it deletes each facts file whose project file does not exist (the clean step).
@@ -43,7 +43,7 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
             report.Fail($"{e.GetType().Name}: {e.Message}");
         }
         var effective = given ?? ConfiguredMode(block);
-        var findings = report.Findings.Select(Converted).ToList();
+        var findings = report.Findings.Select(ModelFindings.Converted).ToList();
         if (report.Reason is { } reason) {
             findings.Add(new Operations.Domain.Shared.Finding(DataCodes.NoModel,
                 effective == CheckMode.Warn ? FindingSeverity.Warning : FindingSeverity.Error,
@@ -59,14 +59,4 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
             return CheckModes.Default;
         }
     }
-
-    internal static Operations.Domain.Shared.Finding Converted(ModelFinding finding) => new(
-        finding.Code, SeverityOf(finding.Severity), finding.Text, finding.File, finding.File is null ? null : finding.Line,
-        finding.File is null ? null : finding.Column);
-
-    static FindingSeverity SeverityOf(Severity severity) => severity switch {
-        Severity.Error => FindingSeverity.Error,
-        Severity.Warning => FindingSeverity.Warning,
-        _ => FindingSeverity.Info,
-    };
 }

@@ -110,7 +110,7 @@ public static class StateModel {
         };
         var old = new Architecture(inputs, merged, resolution, block, set, input.Current, DiskState.Instance);
         var slim = Arch.Architecture.Of(inputs, block, chains);
-        old.Slim = new Arch.CheckInput(slim, new Arch.Trust(slim, old.Trust.Projects), DiskState.Instance);
+        old.Slim = new Arch.CheckInput(slim, new Arch.Trust(slim, set, merged.Conflicts, DiskState.Instance), DiskState.Instance);
         return new Prepared(old);
     }
 

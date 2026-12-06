@@ -37,9 +37,9 @@ public sealed class FixtureFindingsTests {
     [TestCaseSource(nameof(Names))]
     public void The_compile_path_gives_the_findings_of_one_full_run(string name) {
         var app = Fixtures[name]().Architecture;
-        var full = Model.Report.Of(app);
+        var full = Model.Report.Of(app.Slim);
         Model.ArchCheck.Run(ModelChecks.All, app, full, compile: true);
-        var each = Model.Report.Of(app);
+        var each = Model.Report.Of(app.Slim);
         foreach (var type in app.Types) {
             Model.ArchCheck.Run(ModelChecks.All, app, type.Name, each);
         }

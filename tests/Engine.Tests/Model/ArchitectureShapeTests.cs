@@ -82,7 +82,7 @@ public sealed class ArchitectureShapeTests {
         var other = ProjectFacts.Of("Other", []) with { Externals = [WithBase("OldBase")] };
 
         var app = temp.Load(new StateInput(temp.Block) { Libraries = [other] });
-        var report = Report.Of(app);
+        var report = Report.Of(app.Slim);
         new DataCheck().Check(app, report);
 
         Assert.Multiple(() => {

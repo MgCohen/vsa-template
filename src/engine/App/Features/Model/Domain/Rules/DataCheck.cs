@@ -15,7 +15,7 @@ public sealed class DataCheck : ArchCheck {
         + $"{conflict.KeptSource} and {conflict.Other.FullName} in {conflict.OtherSource}. The check uses {conflict.Kept.FullName}. "
         + $"One facts file is old. {Fix}";
 
-    public static string? BlockText(Architecture app) => app.Trust.BlockProblem is { } problem
+    public static string? BlockText(Arch.Trust trust) => trust.BlockProblem is { } problem
         ? $"The definition or the block file is old: {problem}. Each finding is a warning. Write the files again."
         : null;
 
@@ -28,25 +28,27 @@ public sealed class DataCheck : ArchCheck {
         $"The facts of {problem.Project} ({problem.File}) cannot be read: {problem.Reason} "
         + $"The check has no types of {problem.Project}. {Fix}";
 
-    public override void Check(Architecture app, Report report) {
-        foreach (var problem in app.Problems) {
+    public override void Check(Architecture app, Report report) => Check(app.Slim.Trust, report);
+
+    static void Check(Arch.Trust trust, Report report) {
+        foreach (var problem in trust.Problems) {
             Add(report, DataCodes.NoFacts, Text(problem), null);
         }
-        foreach (var facts in app.Saved) {
-            foreach (var file in Freshness.OldFiles(facts, app.Files)) {
+        foreach (var facts in trust.Saved) {
+            foreach (var file in trust.OldFiles(facts)) {
                 Add(report, DataCodes.OldFacts,
                     $"The facts of {facts.ProjectFacts.Project} are old: the file changed after the last build of the project. {Fix}",
                     file);
             }
         }
-        foreach (var library in app.Trust.OldLibraries) {
+        foreach (var library in trust.OldLibraries) {
             Add(report, DataCodes.OldFacts,
                 Text(library), null);
         }
-        foreach (var conflict in app.BaseConflicts) {
+        foreach (var conflict in trust.Conflicts) {
             Add(report, DataCodes.OldFacts, Text(conflict), null);
         }
-        if (BlockText(app) is { } text) {
+        if (BlockText(trust) is { } text) {
             Add(report, DataCodes.OldFacts, text, null);
         }
     }

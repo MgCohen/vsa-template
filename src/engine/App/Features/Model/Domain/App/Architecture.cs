@@ -48,7 +48,7 @@ public sealed class Architecture {
         Loaded = facts.All;
         Types = [.. Known.Where(t => t.IsUnmapped || t.Placement is { IsExternal: false })];
         Map = new Map(Bindings(), name => byType.TryGetValue(name, out var type) ? helpers.Of(type) : null);
-        Trust = new Trust(this, facts, helpers);
+        Trust = new Trust(this, helpers);
     }
 
     public Inputs Inputs { get; }
@@ -86,7 +86,6 @@ public sealed class Architecture {
     }
 
 
-    internal bool IsIgnored(string file) => paths.IsIgnored(file);
 
     internal T Once<T>(object key, Func<T> make) where T : class =>
         (T)once.GetOrAdd(key, _ => new Lazy<object>(make)).Value;

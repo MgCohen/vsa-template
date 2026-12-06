@@ -16,7 +16,7 @@ public sealed class RuleTests {
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")),
             Samples.File("Data/Store.cs", Samples.Type("Store")));
 
-        var report = Report.Of(app);
+        var report = Report.Of(app.Slim);
         new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Select(f => f.Type), Is.EqualTo(new[] { app.Find(Samples.Name("Screen"))!.Name }));
@@ -42,7 +42,7 @@ public sealed class RuleTests {
             Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
         });
 
-        var report = Report.Of(app);
+        var report = Report.Of(app.Slim);
         new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Severity, Is.EqualTo(Severity.Warning));
@@ -57,7 +57,7 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
-        var report = Report.Of(app);
+        var report = Report.Of(app.Slim);
         new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("it is not static, so it breaks the rule \"Ui types are static\""));
@@ -76,7 +76,7 @@ public sealed class RuleTests {
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
 
-        var report = Report.Of(app);
+        var report = Report.Of(app.Slim);
         new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Single().Text, Does.Contain("Part is in Ui (Ui), but it is not immutable (first, Second can change)"));

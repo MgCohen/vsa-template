@@ -17,7 +17,7 @@ sealed class CheckedApp {
         arch = new(() => StateModel.LoadArch(state.Files, input));
         var checks = ModelChecks.All;
         var report = new Lazy<Report>(() => StateCheck.Run(state.Files, input, checks));
-        findings = new(() => [.. report.Value.Findings.Select(CheckBlockHandler.Converted), .. setup]);
+        findings = new(() => [.. report.Value.Findings.Select(Model.Infrastructure.ModelFindings.Converted), .. setup]);
     }
 
     public StateBlock State { get; }

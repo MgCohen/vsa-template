@@ -16,7 +16,7 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
             || type.Project != project.Name) {
             return [];
         }
-        var report = Report.Of(loaded.App);
+        var report = Report.Of(loaded.App.Slim);
         ArchCheck.Run(checks, loaded.App, type.Name, report);
         return report.Findings;
     }
@@ -26,19 +26,19 @@ public sealed class CompileChecks(IFactSource<ModelQuery, IModelFacts> source, I
         if (load.Loaded is not { } loaded) {
             return load.Notices;
         }
-        var app = loaded.App;
+        var trust = loaded.App.Slim.Trust;
         var referenced = project.References;
         var findings = new List<Finding>();
-        findings.AddRange(app.Problems.Where(p => p.IsLibrary || referenced.Contains(p.Project))
+        findings.AddRange(trust.Problems.Where(p => p.IsLibrary || referenced.Contains(p.Project))
             .Select(p => Data(DataCodes.NoFacts, DataCheck.Text(p))));
-        findings.AddRange(app.Trust.OldLibraries.Select(library => Data(DataCodes.OldFacts, DataCheck.Text(library))));
-        findings.AddRange(app.Saved.Select(s => s.ProjectFacts.Project)
-            .Where(p => referenced.Contains(p) && !app.Trust.IsSure(p))
+        findings.AddRange(trust.OldLibraries.Select(library => Data(DataCodes.OldFacts, DataCheck.Text(library))));
+        findings.AddRange(trust.Saved.Select(s => s.ProjectFacts.Project)
+            .Where(p => referenced.Contains(p) && !trust.IsSure(p))
             .Select(p => Data(DataCodes.OldFacts, DataCheck.OldText(p))));
-        findings.AddRange(app.BaseConflicts
+        findings.AddRange(trust.Conflicts
             .Where(c => c.Type.Assembly == project.Name || referenced.Contains(c.Type.Assembly))
             .Select(c => Data(DataCodes.OldFacts, DataCheck.Text(c))));
-        if (DataCheck.BlockText(app) is { } text) {
+        if (DataCheck.BlockText(trust) is { } text) {
             findings.Add(Data(DataCodes.OldFacts, text));
         }
         return findings;

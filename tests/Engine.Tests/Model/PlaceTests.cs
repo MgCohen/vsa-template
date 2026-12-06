@@ -25,7 +25,7 @@ public sealed class PlaceTests {
             Samples.File("Ui/Screen.cs", Type("Screen")),
             Samples.File("Data/Store.cs", Type("Store")));
 
-        var report = Report.Of(app);
+        var report = Report.Of(app.Slim);
         new Umpire.CheckModel.Arch.AreCheck().Check(app, report);
 
         Assert.That(report.Findings.Select(f => f.Code), Is.EqualTo(new[] { RuleCodes.WrongTrait }));

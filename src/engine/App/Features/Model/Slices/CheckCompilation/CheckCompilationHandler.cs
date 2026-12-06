@@ -6,7 +6,6 @@ using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
-using ModelFinding = Umpire.CheckModel.Finding;
 
 sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchCheck> checks)
     : CommandHandler<CheckCompilationCommand, CheckCompilationResult> {
@@ -37,16 +36,6 @@ sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchChec
         };
         var inModel = compile.Load(project).Loaded is not null;
         return Task.FromResult<Result<CheckCompilationResult>>(
-            new CheckCompilationResult([.. findings.Select(Converted)], inModel));
+            new CheckCompilationResult([.. findings.Select(ModelFindings.Converted)], inModel));
     }
-
-    static Operations.Domain.Shared.Finding Converted(ModelFinding finding) => new(
-        finding.Code, SeverityOf(finding.Severity), finding.Text, finding.File, finding.File is null ? null : finding.Line,
-        finding.File is null ? null : finding.Column);
-
-    static FindingSeverity SeverityOf(Severity severity) => severity switch {
-        Severity.Error => FindingSeverity.Error,
-        Severity.Warning => FindingSeverity.Warning,
-        _ => FindingSeverity.Info,
-    };
 }

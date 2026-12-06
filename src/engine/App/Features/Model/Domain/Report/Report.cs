@@ -26,9 +26,9 @@ public sealed class Report {
         .ThenBy(f => f.Text, StringComparer.Ordinal)
         .Select(f => f.ToString())];
 
-    public static Report Of(Architecture app) {
+    public static Report Of(Arch.CheckInput input) {
         var report = new Report();
-        report.Use(app);
+        report.Use(input);
         return report;
     }
 
@@ -48,9 +48,9 @@ public sealed class Report {
 
     public void Doubt() => IsComplete = false;
 
-    public void Use(Architecture app) {
-        config = app.Inputs.Config;
-        isBlockCurrent = app.Trust.IsBlockCurrent;
+    public void Use(Arch.CheckInput input) {
+        config = input.Model.Inputs.Config;
+        isBlockCurrent = input.Trust.IsBlockCurrent;
     }
 
     public void Describe(string name, string value) => metadata[name] = value;
