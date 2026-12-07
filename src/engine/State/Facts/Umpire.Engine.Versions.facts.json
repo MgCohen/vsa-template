@@ -138,6 +138,13 @@
       "relations": []
     },
     {
+      "ref": "System.IO.MemoryStream, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.IO.Path, netstandard",
       "local": false,
       "paths": [],
@@ -237,6 +244,13 @@
     },
     {
       "ref": "System.StringComparison, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Encoding, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1464,6 +1478,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.IO.MemoryStream, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.IO.Path, netstandard",
           "args": []
         },
@@ -1490,6 +1509,11 @@
         {
           "kind": "Use",
           "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Encoding, netstandard",
           "args": []
         },
         {
@@ -1549,7 +1573,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
+          "target": "Umpire.Files.TextFile, Umpire.Files",
           "args": []
         },
         {
@@ -1630,88 +1654,11 @@
       ]
     },
     {
-      "ref": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
-      "local": true,
-      "paths": [
-        "Versions/VersionSlots.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bom"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Text"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Byte, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, netstandard",
-          "args": []
-        }
-      ]
+      "ref": "Umpire.Files.TextFile, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
       "ref": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",

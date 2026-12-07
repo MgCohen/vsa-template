@@ -2,6 +2,7 @@ namespace Umpire.Cli.Features.Scaffold.Domain;
 
 using System.Xml.Linq;
 using Umpire.Cli.Features.Scaffold.Domain.Setup;
+using Umpire.Files;
 
 static class NugetConfig {
     public const string FileName = "nuget.config";
@@ -17,7 +18,7 @@ static class NugetConfig {
         var document = XDocument.Parse(template);
         UmpireFeed(document).ReplaceWith(SourceFeeds(sources, []));
         document.Descendants(Credentials).Remove();
-        return $"{document.Declaration}\n{document}\n".Replace("\r\n", "\n");
+        return TextFile.ToLf($"{document.Declaration}\n{document}\n");
     }
 
     public static bool HasFeeds(XDocument config, IReadOnlyList<string> sources) {

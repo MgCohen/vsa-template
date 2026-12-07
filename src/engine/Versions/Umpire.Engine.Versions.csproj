@@ -1,13 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The Umpire version check (UMP030401): each place of an app that gives an Umpire version, and the compare.
        The engine step CheckVersions and the umpire tool (doctor, update) use it. The tool and the engine bundle the DLL.
-       It is a library with no pack, so it references only the package Umpire. -->
+       It is a library with no pack, so it references only the package Umpire and the file library
+       (Umpire.Files), which writes a changed project file. -->
   <PropertyGroup>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Umpire" Version="$(UmpireVersion)" />
     <PackageReference Include="Umpire.Definition" Version="$(UmpireVersion)" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/tooling/Files/Umpire.Files.csproj" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/framework/Components/Config/Umpire.Config.csproj" Condition="'$(_UmpireUseBundle)' != 'true'" />
   </ItemGroup>
   <!-- The engine core targets netstandard2.0, so the JSON reader comes from its package. -->

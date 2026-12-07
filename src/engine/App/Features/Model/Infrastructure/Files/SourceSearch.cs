@@ -2,6 +2,7 @@ namespace Umpire.CheckModel;
 
 using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
+using Umpire.Files;
 
 static class SourceSearch {
     const string Kind = @"\b(?:class|struct|interface|enum|record(?:\s+(?:class|struct))?)\s+";
@@ -36,7 +37,7 @@ static class SourceSearch {
             if (Texts.TryGetValue(file, out var known) && known.Modified == modified) {
                 return known.Lines;
             }
-            var lines = File.ReadAllText(file).Replace("\r\n", "\n").Split('\n');
+            var lines = TextFile.ToLf(File.ReadAllText(file)).Split('\n');
             Texts[file] = new Text(modified, lines);
             return lines;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) {

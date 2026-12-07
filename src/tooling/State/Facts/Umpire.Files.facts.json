@@ -570,7 +570,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "static"
       ],
       "relations": [
@@ -625,7 +625,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "static"
       ],
       "relations": [

@@ -7,10 +7,10 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Umpire.Architecture;
+using Umpire.Files;
 using Umpire.Vsa.Domain;
 
 public sealed class JsonFiles {
-    const string CarriageReturn = "\r\n";
     const string LineFeed = "\n";
     const string VersionKey = "version";
     const string NullableName = "System.Runtime.CompilerServices.NullableAttribute";
@@ -67,7 +67,7 @@ public sealed class JsonFiles {
         where TId : notnull => new(folder, extension, nameOf, this);
 
     public string Write<T>(T value) =>
-        JsonSerializer.Serialize(value, options).Replace(CarriageReturn, LineFeed) + LineFeed;
+        TextFile.ToLf(JsonSerializer.Serialize(value, options)) + LineFeed;
 
     public T? Read<T>(string text) => JsonSerializer.Deserialize<T>(text, options);
 

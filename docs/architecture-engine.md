@@ -874,7 +874,7 @@ A file that does not exist gives no slot. `global.json` and a tool manifest give
 | A `PackageReference` with no version | Uses its `PackageVersion` in the block folder, else in the nearest `Directory.Packages.props` above it. With none, the check fails: the package has no version |
 | A value with an MSBuild property, for example `$(UmpireVersion)` | Not checked, not written. `umpire doctor` shows it as "not checked" |
 
-`umpire update` changes only the version text. A project file keeps its BOM and its line endings.
+`umpire update` changes only the version text. It writes a project file with `TextFile` (`src/tooling/Files/`): the file keeps its BOM and gets its dominant line ending, and the write goes to a temporary file first.
 
 To change the VSA rules, add the project `Definition/<Name>.Definition.csproj` (a `Microsoft.NET.Sdk` project with `<PackageReference Include="Umpire.Vsa.Definition" Version="<version>" PrivateAssets="all" />`), derive a definition from `VsaDefinition` there and override `Rules`. The app class does not name it. Do not call `base.Rules`: the engine calls the `Rules` of each class in the chain, from the base down, so a later rule wins (`UMP010107`).
 

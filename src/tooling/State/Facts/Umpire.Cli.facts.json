@@ -2754,6 +2754,11 @@
           "kind": "Use",
           "target": "Umpire.Cli.Features.Scaffold.Domain.Setup.XmlText, Umpire.Cli",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Files.TextFile, Umpire.Files",
+          "args": []
         }
       ]
     },

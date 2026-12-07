@@ -6,6 +6,7 @@ using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Linq;
 using Umpire.Config;
+using Umpire.Files;
 using Umpire.IO;
 
 public static class VersionSlots {
@@ -134,15 +135,18 @@ public static class VersionSlots {
                 group => group.Key, group => VersionAttribute(group.First())!.Value, StringComparer.OrdinalIgnoreCase);
 
     static void Save(XDocument document, string path) {
-        var content = TextContent.Read(path);
         var settings = new XmlWriterSettings {
             OmitXmlDeclaration = document.Declaration is null,
-            Encoding = new UTF8Encoding(content.Bom),
-            NewLineChars = content.Text.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n",
+            Encoding = new UTF8Encoding(false),
+            NewLineChars = "\n",
             NewLineHandling = NewLineHandling.Replace,
         };
-        using var writer = XmlWriter.Create(path, settings);
-        document.Save(writer);
+        using var stream = new MemoryStream();
+        using (var writer = XmlWriter.Create(stream, settings)) {
+            document.Save(writer);
+        }
+        var text = Encoding.UTF8.GetString(stream.ToArray());
+        new TextFile(Path.GetFileName(path), text).Write(Path.GetDirectoryName(path)!);
     }
 
     static bool IsUmpire(string id) =>
@@ -160,9 +164,4 @@ public static class VersionSlots {
     static int? Line(XElement element) => element is IXmlLineInfo info && info.HasLineInfo() ? info.LineNumber : null;
 
     sealed record ProjectDocument(string File, XDocument Document);
-
-    sealed record TextContent(string Text, bool Bom) {
-        public static TextContent Read(string path) =>
-            new(File.ReadAllText(path), File.ReadAllBytes(path) is { Length: >= 3 } bytes && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF);
-    }
 }

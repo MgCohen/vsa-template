@@ -33,8 +33,7 @@ static partial class Templates {
         foreach (var resource in Resources().Where(resource => GroupOf(PathOf(resource)) == group)) {
             var path = PathOf(resource);
             using var reader = new StreamReader(assembly.GetManifestResourceStream(resource)!);
-            var content = reader.ReadToEnd()
-                .Replace("\r\n", "\n")
+            var content = TextFile.ToLf(reader.ReadToEnd())
                 .Replace(VersionToken, version, StringComparison.Ordinal);
             var target = path.EndsWith(InactiveSuffix, StringComparison.Ordinal)
                 ? path[..^InactiveSuffix.Length]
