@@ -9,6 +9,4 @@ sealed record AddPackRequest(string Name)
         ["add", "pack"],
         "Adds a pack variant: a kernel that inherits VsaKernel, and a definition for that kernel.",
         5) { TakesName = true };
-
-    public static AddPackRequest From(ToolCall call) => new(call.Input(Form).Name);
 }

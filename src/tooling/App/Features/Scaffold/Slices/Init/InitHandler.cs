@@ -18,7 +18,7 @@ sealed class InitHandler : ToolHandler<InitRequest, InitResponse> {
         var project = RootProject.Name(block);
         var version = ToolVersion.Current;
         var plan = SetupTasks.Plan(
-            new SetupContext(block, $"{project}.csproj", version, request.Sources, existingApp: true));
+            new SetupContext(block, $"{project}.csproj", version, request.Source, existingApp: true));
         Console.WriteLine($"Setup of {project} (Umpire {version}):");
         plan.Show();
         if (checkOnly) {
