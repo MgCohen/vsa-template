@@ -10,6 +10,12 @@ static class MessageScan {
             .Where(MessageTypes.IsHandler)
             .Distinct();
 
+    internal static bool IsHandled(AppTypes types, Type message) =>
+        Handlers(types)
+            .SelectMany(MessageTypes.OfHandler)
+            .Any(handled => MessageTypes.Reaches(
+                message, handled.ContainsGenericParameters ? handled.GetGenericTypeDefinition() : handled));
+
     internal static IEnumerable<Type> Messages(AppTypes types) =>
         types.Declared().Where(t => t.IsClass && MessageTypes.IsMessage(t) && InModule(types, t));
 

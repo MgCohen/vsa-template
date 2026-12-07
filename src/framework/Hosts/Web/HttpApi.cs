@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Builder;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Serialization;
@@ -26,6 +27,10 @@ static class HttpApi {
         }
         var serializer = http.RequestServices.GetRequiredService<ISerializer>();
         var type = serializer.Find<IRequest>(name);
+        var types = http.RequestServices.GetRequiredService<AppTypes>();
+        if (type.Error is null && !MessageScan.IsHandled(types, type.Value)) {
+            return Problem(new Error("request.not_found", $"The app has no handler for the request '{name}'."));
+        }
         if ((type.Error ?? Admit(http, type.Value)) is { } refused) {
             return Problem(refused);
         }
