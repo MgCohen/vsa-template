@@ -1,6 +1,5 @@
 namespace Umpire.Cli.Features.Scaffold.Domain;
 
-using System.Text;
 using System.Text.RegularExpressions;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
@@ -35,19 +34,6 @@ static partial class Names {
             }
         }
         return name;
-    }
-
-    public static string Kebab(string name) {
-        var text = new StringBuilder();
-        for (var i = 0; i < name.Length; i++) {
-            var c = name[i];
-            var nextIsLower = i + 1 < name.Length && char.IsLower(name[i + 1]);
-            if (i > 0 && char.IsUpper(c) && (!char.IsUpper(name[i - 1]) || nextIsLower)) {
-                text.Append('-');
-            }
-            text.Append(char.ToLowerInvariant(c));
-        }
-        return text.ToString();
     }
 
     [GeneratedRegex("^[A-Z][A-Za-z0-9]*$")]

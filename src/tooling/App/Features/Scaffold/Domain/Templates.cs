@@ -4,6 +4,7 @@ using System.Xml.Linq;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Files;
 using Umpire.IO;
+using Umpire.Utility;
 
 static class Templates {
     public const string App = "SampleApp";
@@ -95,7 +96,7 @@ static class Templates {
     static string Replace(string text, IReadOnlyDictionary<string, string> sampleToNewName) {
         foreach (var (sample, name) in sampleToNewName) {
             text = text.Replace(sample, name, StringComparison.Ordinal)
-                .Replace(Names.Kebab(sample), Names.Kebab(name), StringComparison.Ordinal);
+                .Replace(KebabCase.Of(sample), KebabCase.Of(name), StringComparison.Ordinal);
         }
         return text;
     }

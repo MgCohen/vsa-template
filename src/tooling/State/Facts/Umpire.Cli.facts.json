@@ -102,13 +102,6 @@
       "relations": []
     },
     {
-      "ref": "System.Char, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Collections.Generic.Dictionary`2, System.Collections",
       "local": false,
       "paths": [],
@@ -555,13 +548,6 @@
     },
     {
       "ref": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.StringBuilder, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -2027,11 +2013,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.Names, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Cli.Features.Scaffold.Domain.Templates, Umpire.Cli",
           "args": []
         },
@@ -2043,6 +2024,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.KebabCase, Umpire.Kernels",
           "args": []
         }
       ]
@@ -2158,13 +2144,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Kebab(System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
           "args": [],
           "access": "Internal",
@@ -2175,16 +2154,6 @@
           "target": "System.Text.RegularExpressions.GeneratedRegexAttribute, System.Text.RegularExpressions",
           "args": [],
           "member": "PascalCase"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Boolean, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Char, System.Runtime",
-          "args": []
         },
         {
           "kind": "Use",
@@ -2203,22 +2172,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.MemoryExtensions, System.Memory",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.StringComparison, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, System.Runtime",
           "args": []
         },
         {
@@ -4896,11 +4855,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.Names, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolVersion, Umpire.Cli",
           "args": []
         },
@@ -4912,6 +4866,11 @@
         {
           "kind": "Use",
           "target": "Umpire.IO.XmlFile, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.KebabCase, Umpire.Kernels",
           "args": []
         }
       ]
@@ -10424,6 +10383,13 @@
     },
     {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Utility.KebabCase, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],

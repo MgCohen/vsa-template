@@ -3093,6 +3093,25 @@
       ]
     },
     {
+      "ref": "Umpire.Utility.KebabCase, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Utility/KebabCase.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Utility.LoadedTypes, Umpire",
       "local": true,
       "paths": [
