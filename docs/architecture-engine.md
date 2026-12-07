@@ -724,7 +724,7 @@ LoadApp uses the order of this table. The analyzer uses another order (see "Arch
 
 ### Engine codes
 
-Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation command gives its group with `IOperationGroup` (`public static int Group => 2;`), and `OperationCode.Of<TOperation>(n)` makes its codes. Each operation module holds its codes in one class, for example `LoadAppCodes`.
+Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation command gives its group with a constant (`public const int Group = 2;`), and `OperationCode.Of(Command.Group, n)` makes its codes. Each operation module holds its codes in one class, for example `LoadAppCodes`.
 
 The table gives the severity in the mode `Error`.
 
