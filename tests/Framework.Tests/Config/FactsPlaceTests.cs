@@ -17,7 +17,7 @@ public sealed class FactsPlaceTests {
     [TestCase(new[] { "App/Ui/Screen.cs" }, "App/Ui")]
     [TestCase(new[] { "App/Screen.cs", "src/packages/Umpire/build/Polyfills~/IsExternalInit.cs" }, "App")]
     [TestCase(new[] { "Screen.cs", "App/Store.cs" }, "")]
-    [TestCase(new[] { "C:/Other/Screen.cs" }, "")]
+    [TestCase(new[] { "/Other/Screen.cs" }, "")]
     public void The_project_folder_is_the_common_folder_of_the_own_paths(string[] paths, string folder) =>
         Assert.That(FactsPaths.FolderOf(paths), Is.EqualTo(folder));
 

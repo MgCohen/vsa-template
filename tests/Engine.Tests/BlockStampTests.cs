@@ -104,8 +104,10 @@ public sealed class BlockStampTests {
 
             var removed = StampFiles.Clean(In(scope), root);
 
-            Assert.That(removed.Select(Path.GetFileName).Order(), Is.EqualTo(new[] { "bad.stamp", "old.stamp" }));
-            Assert.That(File.Exists(scope.File) && File.Exists(file), Is.True);
+            // Only Windows stops the delete of an open file. On Linux and macOS the clean step also deletes the locked stamp.
+            string[] expected = OperatingSystem.IsWindows() ? ["bad.stamp", "old.stamp"] : ["bad.stamp", "Locked.stamp", "old.stamp"];
+            Assert.That(removed.Select(Path.GetFileName).Order(StringComparer.Ordinal), Is.EqualTo(expected.Order(StringComparer.Ordinal)));
+            Assert.That(File.Exists(scope.File) && File.Exists(file) == OperatingSystem.IsWindows(), Is.True);
         } finally {
             TempFolder.Delete(root);
         }
