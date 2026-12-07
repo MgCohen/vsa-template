@@ -15,7 +15,7 @@ public sealed class SerializerTests {
 
     [Test]
     public void A_concrete_type_binds_text_values() {
-        var order = Serializer().From<Order>("""{"count": "2", "loud": "true", "size": "large"}""", JsonFormat.Instance);
+        var order = Serializer().FromJson<Order>("""{"count": "2", "loud": "true", "size": "large"}""");
 
         Assert.That(order.Value, Is.EqualTo(new Order(2, true, Size.Large)));
     }
@@ -23,21 +23,21 @@ public sealed class SerializerTests {
     [TestCase("shop/buy")]
     [TestCase("buy")]
     public void A_key_finds_the_type_of_a_base(string key) {
-        var message = Serializer().From<IMessage>(new Serialized(key, """{"count": 3}"""), JsonFormat.Instance);
+        var message = Serializer().FromJson<IMessage>(new Serialized(key, """{"count": 3}"""));
 
         Assert.That(message.Value, Is.EqualTo(new BuyMessage(3)));
     }
 
     [Test]
     public void An_unknown_key_is_not_found() {
-        var message = Serializer().From<IMessage>(new Serialized("shop/sell", null), JsonFormat.Instance);
+        var message = Serializer().FromJson<IMessage>(new Serialized("shop/sell", null));
 
         Assert.That(message.Error?.Code, Is.EqualTo("message.not_found"));
     }
 
     [Test]
     public void Two_types_with_one_key_are_ambiguous() {
-        var message = Serializer().From<IMessage>(new Serialized("pay", null), JsonFormat.Instance);
+        var message = Serializer().FromJson<IMessage>(new Serialized("pay", null));
 
         Assert.That(message.Error?.Code, Is.EqualTo("message.ambiguous"));
     }
@@ -45,14 +45,14 @@ public sealed class SerializerTests {
     [TestCase("""{"loud": true}""")]
     [TestCase("""{"count": "many"}""")]
     public void A_missing_or_bad_value_is_not_valid(string json) {
-        var order = Serializer().From<Order>(json, JsonFormat.Instance);
+        var order = Serializer().FromJson<Order>(json);
 
         Assert.That(order.Error?.Code, Is.EqualTo("value.not_valid"));
     }
 
     [Test]
     public void A_scanned_converter_changes_a_step() {
-        var money = Serializer().From<Money>("12.50 EUR", JsonFormat.Instance);
+        var money = Serializer().FromJson<Money>("12.50 EUR");
 
         Assert.That(money.Value, Is.EqualTo(new Money(12.50m, "EUR")));
     }
