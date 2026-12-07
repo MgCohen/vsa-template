@@ -1,5 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- An app in the VSA layout, with one case for each check of VsaDefinition. VsaAppTests lists the findings that it expects. -->
+  <!-- SellRequest and SellResponse are classes on purpose: the engine check gives UMP020303 for them. The code rule
+       UMP010201 gives the same fault at compile time, so this fixture turns it off. -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);UMP010201</NoWarn>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../src/framework/Kernel/Umpire.Kernels.csproj" />
     <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />

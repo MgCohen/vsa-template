@@ -86,7 +86,8 @@ public static class PackSelection {
         name == packNamespace || name.StartsWith(packNamespace + ".", System.StringComparison.Ordinal);
 
     static bool References(Compilation compilation, string packNamespace) =>
-        compilation.ReferencedAssemblyNames.Any(reference => reference.Name == packNamespace)
+        IsIn(compilation.AssemblyName ?? "", packNamespace)
+        || compilation.ReferencedAssemblyNames.Any(reference => reference.Name == packNamespace)
         || HasReferencedType(compilation, compilation.GlobalNamespace, packNamespace.Split('.'), 0);
 
     static bool HasReferencedType(Compilation compilation, INamespaceSymbol space, string[] parts, int index) =>

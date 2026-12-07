@@ -5854,13 +5854,6 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IsModuleRule"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "IsOnByDefault"
         },
         {
@@ -6738,13 +6731,6 @@
           "kind": "Base",
           "target": "CodeCheck.Slices.CheckCode.CodeRule, Umpire.Engine",
           "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsModuleRule"
         },
         {
           "kind": "Expose",
@@ -9826,7 +9812,7 @@
           "target": "Facts.Domain.Shared.Compile.ModelSettings, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,Facts.Domain.Shared.Compile.ModelSettings)"
+          "member": ".ctor(System.String,System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,Facts.Domain.Shared.Compile.ModelSettings)"
         },
         {
           "kind": "Expose",
@@ -9837,24 +9823,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,Facts.Domain.Shared.Compile.ModelSettings)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsFrameworkCode"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,Facts.Domain.Shared.Compile.ModelSettings)"
+          "member": ".ctor(System.String,System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,Facts.Domain.Shared.Compile.ModelSettings)"
         },
         {
           "kind": "Expose",
@@ -9875,7 +9847,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,Facts.Domain.Shared.Compile.ModelSettings)"
+          "member": ".ctor(System.String,System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,Facts.Domain.Shared.Compile.ModelSettings)"
         },
         {
           "kind": "Expose",

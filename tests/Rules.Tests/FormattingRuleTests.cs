@@ -334,7 +334,7 @@ sealed class NoDefaultRule : KernelRule {
     public override string Message => "The size is {0}.";
 
     public static CodeRun Run(string config) => CodeRun.Start(
-        new CompileProject("Abc", "", config, false, [], [], new ModelSettings(null, null, [], false)),
+        new CompileProject("Abc", "", config, [], [], new ModelSettings(null, null, [], false)),
         (_, _) => true, [new NoDefaultRule()]);
 
     public override IEnumerable<CodeFinding> Check(CodeFile file, RuleOptions options) =>

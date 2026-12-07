@@ -14,7 +14,6 @@ using Umpire.Config;
 sealed class CompileRun {
     const string FolderProperty = "build_property.ProjectDir";
     const string ModeProperty = "build_property.UmpireCheckMode";
-    const string FrameworkProperty = "build_property.UmpireFrameworkCode";
     const string TargetProperty = "build_property.TargetFramework";
     const string TargetsProperty = "build_property.TargetFrameworks";
     const string ProjectFileProperty = "build_property.MSBuildProjectFullPath";
@@ -53,7 +52,6 @@ sealed class CompileRun {
             compilation.AssemblyName ?? "",
             config?.Path ?? found ?? "",
             config?.GetText(cancellation)?.ToString() ?? (found is null ? "" : TextOf(found)),
-            string.Equals(Value(global, FrameworkProperty), "true", StringComparison.OrdinalIgnoreCase),
             [.. Descriptors.CodeRules.Where(id => RuleSuppression.IsOff(id, compilation, cancellation))],
             [.. compilation.ReferencedAssemblyNames.Select(assembly => assembly.Name)],
             new ModelSettings(
