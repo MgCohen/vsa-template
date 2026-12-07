@@ -5,6 +5,13 @@
   "filesWithNoType": [],
   "types": [
     {
+      "ref": "System.AggregateException, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Array, System.Runtime",
       "local": false,
       "paths": [],
@@ -61,6 +68,13 @@
       "relations": []
     },
     {
+      "ref": "System.ComponentModel.Win32Exception, Microsoft.Win32.Primitives",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Convert, System.Runtime",
       "local": false,
       "paths": [],
@@ -83,6 +97,13 @@
     },
     {
       "ref": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Enum, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -159,6 +180,13 @@
     },
     {
       "ref": "System.IO.FileAccess, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IO.FileAttributes, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1175,6 +1203,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "UserDotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Diagnostics.Process, System.Diagnostics.Process",
           "args": [],
           "access": "Public",
@@ -1224,6 +1259,20 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "UserDotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "WithoutNodeReuse(System.Diagnostics.ProcessStartInfo)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Nullable`1, System.Runtime",
           "args": [],
           "access": "Public",
@@ -1235,13 +1284,6 @@
           "args": [],
           "access": "Public",
           "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "DotnetRoot"
         },
         {
           "kind": "Expose",
@@ -1291,6 +1333,13 @@
           "args": [],
           "access": "Public",
           "member": "DotnetHost()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "UserDotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
         },
         {
           "kind": "Expose",
@@ -1350,6 +1399,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.AggregateException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Char, System.Runtime",
           "args": []
         },
@@ -1365,7 +1419,17 @@
         },
         {
           "kind": "Use",
+          "target": "System.ComponentModel.Win32Exception, Microsoft.Win32.Primitives",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Environment, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, System.Runtime",
           "args": []
         },
         {
@@ -1479,6 +1543,13 @@
           "target": "System.Boolean, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "IsLink(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "Move(System.String,System.String)"
         },
         {
@@ -1494,6 +1565,13 @@
           "args": [],
           "access": "Internal",
           "member": "Touch(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "WriteInPlace(System.String,System.String,System.Text.Encoding)"
         },
         {
           "kind": "Expose",
@@ -1549,6 +1627,13 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "IsLink(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "Lock(System.String)"
         },
         {
@@ -1590,6 +1675,13 @@
           "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
+          "access": "Internal",
+          "member": "WriteInPlace(System.String,System.String,System.Text.Encoding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
           "access": "Public",
           "member": "Delete(System.String)"
         },
@@ -1619,6 +1711,13 @@
           "target": "System.Text.Encoding, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "WriteInPlace(System.String,System.String,System.Text.Encoding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Encoding, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "noBom"
         },
         {
@@ -1638,6 +1737,11 @@
         {
           "kind": "Use",
           "target": "System.DateTime, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Enum, System.Runtime",
           "args": []
         },
         {
@@ -1663,6 +1767,11 @@
         {
           "kind": "Use",
           "target": "System.IO.FileAccess, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileAttributes, System.Runtime",
           "args": []
         },
         {

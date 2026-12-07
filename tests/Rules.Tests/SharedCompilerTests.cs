@@ -18,7 +18,7 @@ public sealed class SharedCompilerTests {
         try {
             WriteProbe(probe);
 
-            var result = Dotnet.Run(probe, null, "msbuild", "Probe.csproj", "-restore", "-nodeReuse:false",
+            var result = Dotnet.Run(probe, null, "msbuild", "Probe.csproj", "-restore",
                 "-t:ResolveProjectReferences", "-p:BuildProjectReferences=false", $"-p:Configuration={Configuration}",
                 "-getItem:Analyzer").EnsureSuccess();
             var analyzers = result.Output.Split('\n')
@@ -45,11 +45,11 @@ public sealed class SharedCompilerTests {
             var decoyAnalyzer = Path.Combine(decoy, "Umpire.Engine.dll");
             File.Copy(typeof(UmpireEngine.EngineApp).Assembly.Location, decoyAnalyzer);
             WriteDecoyProject(decoyProject, decoyAnalyzer);
-            Dotnet.Run(decoyProject, server, "build", "Decoy.csproj", "-nodeReuse:false").EnsureSuccess();
+            Dotnet.Run(decoyProject, server, "build", "Decoy.csproj").EnsureSuccess();
             TempFolder.Delete(decoy);
             WriteProbe(probe);
 
-            var result = Dotnet.Run(probe, server, "msbuild", "Probe.csproj", "-restore", "-nodeReuse:false",
+            var result = Dotnet.Run(probe, server, "msbuild", "Probe.csproj", "-restore",
                 "-t:Compile", "-p:BuildProjectReferences=false", $"-p:Configuration={Configuration}", "-p:ReportAnalyzer=true", "-v:d");
 
             Assert.That(new[] { "error CS8032", "warning CS8032", "error AD0001", "warning AD0001" }.Where(result.Output.Contains), Is.Empty, result.Output);

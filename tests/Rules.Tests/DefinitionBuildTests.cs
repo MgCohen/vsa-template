@@ -104,7 +104,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     public void A_publish_copies_no_definition() {
         var folder = Path.Combine(Workspace.Root, "published");
 
-        Workspace.Dotnet("publish", "Shop.csproj", "-o", folder, "-nodeReuse:false").EnsureSuccess();
+        Workspace.Dotnet("publish", "Shop.csproj", "-o", folder).EnsureSuccess();
 
         Assert.That(Directory.GetFiles(folder, "*Definition*", SearchOption.AllDirectories), Is.Empty);
         Assert.That(Directory.GetFiles(folder, "Shop.dll"), Is.Not.Empty);
@@ -114,7 +114,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     public void A_build_with_an_output_folder_keeps_the_definition_out_of_the_app() {
         var folder = Path.Combine(Workspace.Root, "out");
 
-        Workspace.Dotnet("build", "Shop.csproj", "-o", folder, "-nodeReuse:false").EnsureSuccess();
+        Workspace.Dotnet("build", "Shop.csproj", "-o", folder).EnsureSuccess();
 
         Assert.That(File.Exists(Path.Combine(folder, "Shop.Definition.dll")), Is.False);
         Assert.That(File.Exists(Path.Combine(folder, "umpire-definitions", "Shop.Definition.dll")), Is.True);
@@ -139,19 +139,19 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
             </Project>
             """);
 
-        var build = Workspace.Dotnet("build", "Shop.csproj", "-o", folder, "-nodeReuse:false", "-p:UmpireCheck=false", "-m:1");
+        var build = Workspace.Dotnet("build", "Shop.csproj", "-o", folder, "-p:UmpireCheck=false", "-m:1");
 
         Assert.That(build.Succeeded, Is.True, build.Output);
         Assert.That(File.Exists(Path.Combine(folder, "umpire-definitions", "Tools.Definition.dll")), Is.True);
         Assert.That(File.Exists(Path.Combine(folder, "umpire-definitions", "Shop.Definition.dll")), Is.True);
 
         File.Move(Path.Combine(Workspace.Src, "Definition", "Shop.Definition.csproj"), Path.Combine(Workspace.Src, "Definition", "Shop.Rules.csproj"));
-        Workspace.Dotnet("build", "Shop.csproj", "-o", folder, "-nodeReuse:false", "-p:UmpireCheck=false", "-m:1").EnsureSuccess();
+        Workspace.Dotnet("build", "Shop.csproj", "-o", folder, "-p:UmpireCheck=false", "-m:1").EnsureSuccess();
 
         Assert.That(File.Exists(Path.Combine(folder, "umpire-definitions", "Shop.Definition.dll")), Is.False);
         Assert.That(File.Exists(Path.Combine(folder, "umpire-definitions", "Tools.Definition.dll")), Is.True);
 
-        Workspace.Dotnet("build", "Shop.csproj", "-nodeReuse:false", "-p:UmpireCheck=false").EnsureSuccess();
+        Workspace.Dotnet("build", "Shop.csproj", "-p:UmpireCheck=false").EnsureSuccess();
 
         Assert.That(File.Exists(Path.Combine(folder, "umpire-definitions", "Shop.Rules.dll")), Is.True);
     }
@@ -162,7 +162,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Write("App/Packs/X/Definition/X.Definition.csproj", WithDefinitionPackage);
         Write("App/Packs/X/Definition/XDefinition.cs", Passing.Replace("Shop", "X"));
 
-        Workspace.Dotnet("build", "Shop.csproj", "-nodeReuse:false", "-p:UmpireCheck=false").EnsureSuccess();
+        Workspace.Dotnet("build", "Shop.csproj", "-p:UmpireCheck=false").EnsureSuccess();
 
         Assert.That(Definitions("X.Definition.dll"), Is.Not.Empty);
     }
@@ -221,7 +221,7 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
             </Project>
             """);
 
-        var build = Workspace.Dotnet("build", "Shop.csproj", "-nodeReuse:false");
+        var build = Workspace.Dotnet("build", "Shop.csproj");
 
         Assert.That(build.Output, Does.Not.Contain("UMP030511").And.Not.Contain("UMP030512"));
         Assert.That(Definitions("Tools.Definition.dll").Where(file => file.Contains("Shop")), Is.Not.Empty);

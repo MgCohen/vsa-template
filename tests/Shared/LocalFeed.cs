@@ -22,7 +22,7 @@ public static class LocalFeed {
     static string[] PackArguments(string root) =>
         ["pack", System.IO.Path.Combine(root, "pack.slnx"), "-c", "Release", "-o", System.IO.Path.Combine(root, "feed"),
             $"-p:Version={Version}", "-p:UseArtifactsOutput=true",
-            $"-p:ArtifactsPath={System.IO.Path.Combine(root, "a")}", "-nodeReuse:false"];
+            $"-p:ArtifactsPath={System.IO.Path.Combine(root, "a")}"];
 
     static string Prepare() {
         var hash = Hash();

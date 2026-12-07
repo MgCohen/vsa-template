@@ -62,7 +62,7 @@ public sealed class UmpireToolTests {
         Assert.That(pluginOfModule.Succeeded, Is.False);
         Assert.That(pluginOfModule.Output, Does.Contain("The module Billing exists"));
 
-        var build = Dotnet.Run(app, env, "build", "Hello.slnx", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
+        var build = Dotnet.Run(app, env, "build", "Hello.slnx", "-c", "Release").EnsureSuccess();
         Assert.That(build.Output, Does.Contain("umpire-engine: ").And.Contain("0 errors").And.Not.Contain("error UMP"));
         var stamps = Path.Combine(app, "State", "Stamps");
         Assert.That(Directory.Exists(stamps) ? Directory.GetFiles(stamps, "*.stamp") : [], Is.Not.Empty, build.Output);
@@ -93,7 +93,7 @@ public sealed class UmpireToolTests {
     public async Task NewAppWithNoModuleBuildsOnlyToArtifactsAndRuns(CancellationToken ct) {
         var app = NewApp();
 
-        Dotnet.Run(app, env, "build", "Hello.slnx", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
+        Dotnet.Run(app, env, "build", "Hello.slnx", "-c", "Release").EnsureSuccess();
 
         var artifacts = Path.Combine(app, "artifacts");
         Assert.That(File.Exists(Path.Combine(artifacts, "bin", "Hello", "release", "Hello.dll")), Is.True);
@@ -151,7 +151,7 @@ public sealed class UmpireToolTests {
             }
             """);
 
-        Dotnet.Run(app, env, "build", "Shop.slnx", "-nodeReuse:false").EnsureSuccess();
+        Dotnet.Run(app, env, "build", "Shop.slnx").EnsureSuccess();
         var bin = Path.Combine(app, "artifacts", "bin", "Shop", "debug");
         Assert.That(File.Exists(Path.Combine(bin, "umpire-definitions", "Shop.Definition.dll")), Is.True);
         Assert.That(File.Exists(Path.Combine(bin, "Shop.Definition.dll")), Is.False);
@@ -199,7 +199,7 @@ public sealed class UmpireToolTests {
             return await Umpire.Kernels.AppBuilder<Shop.Host.ShopApp>.WithHost(new {hostNamespace}.{host}(args)).Run();
             """);
 
-        Dotnet.Run(app, env, "build", "Shop.csproj", "-nodeReuse:false").EnsureSuccess();
+        Dotnet.Run(app, env, "build", "Shop.csproj").EnsureSuccess();
     }
 
     string NewApp(string name = "Hello") {

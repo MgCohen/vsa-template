@@ -4411,6 +4411,13 @@
           "target": "System.Boolean, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "IsPackageMetadata(System.Xml.Linq.XName)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "IsPinnedReference(System.Xml.Linq.XElement)"
         },
         {
@@ -4600,6 +4607,13 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "projectOnlyMetadata"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "setupTemplates"
         },
         {
@@ -4730,6 +4744,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Xml.Linq.XName, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPackageMetadata(System.Xml.Linq.XName)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.Cli.Features.Scaffold.Domain.TemplateGroup, Umpire.Cli",
           "args": [],
           "access": "Public",
@@ -4824,11 +4845,6 @@
         {
           "kind": "Use",
           "target": "System.Xml.Linq.XContainer, System.Xml.XDocument",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.Linq.XName, System.Xml.XDocument",
           "args": []
         },
         {
@@ -9938,6 +9954,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(System.Diagnostics.ProcessStartInfo)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Int32, System.Runtime",
           "args": [],
           "access": "Public",
@@ -9949,6 +9972,13 @@
           "args": [],
           "access": "Public",
           "member": "Run(System.String,System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RunWithoutNodeReuse(System.String,System.String[])"
         },
         {
           "kind": "Expose",
@@ -9982,8 +10012,22 @@
           "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
           "args": [],
+          "access": "Internal",
+          "member": "Run(System.Diagnostics.ProcessStartInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
+          "args": [],
           "access": "Public",
           "member": "Run(System.String,System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
+          "args": [],
+          "access": "Public",
+          "member": "RunWithoutNodeReuse(System.String,System.String[])"
         },
         {
           "kind": "Use",

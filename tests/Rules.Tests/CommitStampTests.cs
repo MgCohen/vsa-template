@@ -74,12 +74,12 @@ public sealed class CommitStampTests {
 
     string FullBuildHash() {
         TempFolder.Delete(Path.Combine(App, "artifacts"));
-        Dotnet.Run(App, null, "build", "App.csproj", "-nodeReuse:false").EnsureSuccess();
+        Dotnet.Run(App, null, "build", "App.csproj").EnsureSuccess();
         return Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(App, "artifacts", "bin", "App", "debug", "App.dll"))));
     }
 
     static string Property(string folder, string name, string argument) =>
-        Dotnet.Run(folder, null, "msbuild", "App.csproj", "-nodeReuse:false", argument, $"-getProperty:{name}").EnsureSuccess().Output.Trim();
+        Dotnet.Run(folder, null, "msbuild", "App.csproj", argument, $"-getProperty:{name}").EnsureSuccess().Output.Trim();
 
     void RunGit(params string[] args) {
         string[] settings = ["-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "-c", "core.hooksPath="];

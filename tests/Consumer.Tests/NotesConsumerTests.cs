@@ -17,7 +17,7 @@ public sealed partial class NotesConsumerTests {
         using var workspace = CopyOfNotes();
         UsePackages(workspace.Src);
 
-        var clean = workspace.Dotnet("build", "Notes.csproj", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
+        var clean = workspace.Dotnet("build", "Notes.csproj", "-c", "Release").EnsureSuccess();
         Assert.That(clean.Output, Does.Contain(Summary).And.Contain("0 errors"));
         var runtimeDependencies = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "bin", "Notes", "release", "Notes.deps.json"));
         Assert.That(runtimeDependencies, Does.Contain("\"Umpire/").And.Contain("\"Umpire.Vsa/").And.Contain("\"Umpire.Web/").And.Not.Contain("Umpire.Vsa.Definition").And.Not.Contain("ArchUnitNET").And.Not.Contain("Mono.Cecil"));
@@ -54,7 +54,7 @@ public sealed partial class NotesConsumerTests {
     public void ATypeThatBreaksARuleFailsTheBuildInErrorModeOnly() {
         using var workspace = CopyOfNotes();
         UsePackages(workspace.Src);
-        workspace.Dotnet("build", "Notes.csproj", "-c", "Release", "-nodeReuse:false").EnsureSuccess();
+        workspace.Dotnet("build", "Notes.csproj", "-c", "Release").EnsureSuccess();
 
         var shared = Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Features", "Notebook", "Domain", "Shared")).FullName;
         var probe = Path.Combine(shared, "Probe.cs");
@@ -84,7 +84,7 @@ public sealed partial class NotesConsumerTests {
     }
 
     static DotnetResult Build(Workspace workspace, params string[] args) =>
-        workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", "-nodeReuse:false", .. args]);
+        workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", .. args]);
 
     internal static void UsePackages(string root) {
         foreach (var file in Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)) {
