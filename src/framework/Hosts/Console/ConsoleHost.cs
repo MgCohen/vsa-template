@@ -44,7 +44,7 @@ public class ConsoleHost : AppHost {
 
     protected override void Start(IServiceProvider services, AppStop stop) {
         var selected = request;
-        Action onSignal = CancelsOnSignal(selected) ? CancelOperation : () => stop.Request();
+        Action onSignal = CancelsOnSignal(selected.Value) ? CancelOperation : () => stop.Request();
         signals = AppSignals.Listen(onSignal);
         terminate = PosixSignalRegistration.Create(PosixSignal.SIGTERM, context => {
             context.Cancel = true;
@@ -57,13 +57,18 @@ public class ConsoleHost : AppHost {
         var key = CommandLine.KeyOf(Args);
         var serializer = provider.GetRequiredService<ISerializer>();
         var type = serializer.Find<IRequest>(key);
-        if (type.Error is { } notFound || !Exposes(type.Value)) {
-            throw new InvalidOperationException(
-                $"Name one request on the command line: {type.Error?.Message ?? $"the host does not run {key}."}");
+        if (type.Error is { } error) {
+            throw new InvalidOperationException($"Name one request on the command line: {error.Message}");
+        }
+        if (!Exposes(type.Value) || !MessageScan.IsHandled(provider.GetRequiredService<AppTypes>(), type.Value)) {
+            throw new InvalidOperationException($"Name one request on the command line: the host does not run {key}.");
         }
         var values = CommandLine.ValuesOf(provider.GetRequiredService<HostArguments>());
         var read = serializer.FromJson<IRequest>(new Serialized(key, values));
-        return read.Error is { } error ? error : (object)read.Value;
+        if (read.Error is { } notValid) {
+            return notValid;
+        }
+        return (object)read.Value;
     }
 
     protected virtual bool Exposes(Type request) => true;
@@ -89,7 +94,9 @@ public class ConsoleHost : AppHost {
             using var scope = services.CreateScope();
             var result = selected.Error is { } notValid
                 ? (Result<Unit>)notValid
-                : await scope.ServiceProvider.GetRequiredService<Bus>().PublishObject(selected.Value, cancel.Token).ConfigureAwait(false);
+                : await scope.ServiceProvider.GetRequiredService<Bus>()
+                    .PublishObject(selected.Value, cancel.Token)
+                    .ConfigureAwait(false);
             if (result.Error is { } error) {
                 await System.Console.Error.WriteLineAsync($"{error.Code}: {error.Message}").ConfigureAwait(false);
             }
@@ -97,7 +104,8 @@ public class ConsoleHost : AppHost {
         } catch (OperationCanceledException) when (signalled.IsCancellationRequested && !stopping.IsCancellationRequested) {
             stop.Request();
         } catch (Exception e) when (e is not OperationCanceledException || !cancel.IsCancellationRequested) {
-            await System.Console.Error.WriteLineAsync($"{selected.Value?.GetType().Name} failed: {e.Message}").ConfigureAwait(false);
+            var name = selected.Value?.GetType().Name;
+            await System.Console.Error.WriteLineAsync($"{name} failed: {e.Message}").ConfigureAwait(false);
             stop.Request(1);
         }
     }

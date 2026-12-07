@@ -7,7 +7,7 @@ static class CommandLine {
     internal static string[] Options(string[] args) => [.. args.SkipWhile(IsWord)];
 
     internal static string? KeyOf(string[] args) {
-        var words = args.TakeWhile(IsWord).ToList();
+        var words = args.TakeWhile(IsWord).Take(2).ToList();
         return words.Count == 0 ? null : string.Join("/", words);
     }
 
