@@ -18,12 +18,14 @@
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Modules/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Operations/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Scan/**/*.cs" Exclude="$(_UmpireNotBundled)" />
+    <Compile Include="$(UmpireRoot)src/framework/Kernel/Serialization/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Services/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Utility/**/*.cs" Exclude="$(_UmpireNotBundled)" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="System.Text.Json" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="System.Reflection.Metadata" />
