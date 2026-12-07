@@ -1682,7 +1682,7 @@
         },
         {
           "kind": "Use",
-          "target": "Blocks.Slices.FindBlocks.BlocksCodes, Umpire.Engine",
+          "target": "Blocks.Slices.FindBlocks.FindBlocksCommand, Umpire.Engine",
           "args": []
         },
         {
@@ -1763,91 +1763,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Blocks.Slices.FindBlocks.BlocksCodes, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Blocks/Slices/FindBlocks/BlocksCodes.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "BadDefinition"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CodeWins"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NewerRuntime"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoBlock"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoConfigFile"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoDefinitionProject"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoUmpirePackage"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "TwoEntries"
-        },
-        {
-          "kind": "Use",
-          "target": "Blocks.Slices.FindBlocks.FindBlocksCommand, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
           "args": []
         }
       ]
@@ -1939,7 +1854,21 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "BadDefinition"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Bin"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CodeWins"
         },
         {
           "kind": "Expose",
@@ -1953,7 +1882,49 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "NewerRuntime"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoBlock"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoConfigFile"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoDefinitionProject"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoUmpirePackage"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Project"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "TwoEntries"
         },
         {
           "kind": "Use",
@@ -1963,6 +1934,11 @@
         {
           "kind": "Use",
           "target": "Blocks.Slices.FindBlocks.FindBlocksCommand, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
           "args": []
         }
       ]
@@ -2174,11 +2150,6 @@
         {
           "kind": "Use",
           "target": "Blocks.Slices.FindBlocks.BlockSearch, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Blocks.Slices.FindBlocks.BlocksCodes, Umpire.Engine",
           "args": []
         },
         {
@@ -2395,7 +2366,7 @@
         },
         {
           "kind": "Use",
-          "target": "Blocks.Slices.FindBlocks.BlocksCodes, Umpire.Engine",
+          "target": "Blocks.Slices.FindBlocks.FindBlocksCommand, Umpire.Engine",
           "args": []
         },
         {
@@ -3192,6 +3163,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Failed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Project"
         },
         {
@@ -3202,6 +3180,11 @@
         {
           "kind": "Use",
           "target": "Build.Slices.BuildApp.BuildAppCommand, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
           "args": []
         }
       ]
@@ -3302,11 +3285,6 @@
         },
         {
           "kind": "Use",
-          "target": "Build.Slices.BuildApp.BuildCodes, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": []
         },
@@ -3338,42 +3316,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Build.Slices.BuildApp.BuildCodes, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Build/Slices/BuildApp/BuildCodes.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Failed"
-        },
-        {
-          "kind": "Use",
-          "target": "Build.Slices.BuildApp.BuildAppCommand, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
           "args": []
         }
       ]
@@ -4160,61 +4102,6 @@
       ]
     },
     {
-      "ref": "Changes.Slices.FindBlockStamp.ChangesCodes, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Changes/Slices/FindBlockStamp/ChangesCodes.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Skipped(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "BlockSame"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Skipped(System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine",
       "local": true,
       "paths": [
@@ -4298,6 +4185,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Skipped(System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Public",
@@ -4315,7 +4209,21 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "BlockSame"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Run"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Skipped(System.String)"
         },
         {
           "kind": "Use",
@@ -4325,6 +4233,16 @@
         {
           "kind": "Use",
           "target": "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
           "args": []
         }
       ]
@@ -17796,7 +17714,7 @@
         },
         {
           "kind": "Use",
-          "target": "Changes.Slices.FindBlockStamp.ChangesCodes, Umpire.Engine",
+          "target": "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine",
           "args": []
         },
         {
@@ -20769,7 +20687,7 @@
         },
         {
           "kind": "Use",
-          "target": "LoadApp.Slices.LoadApp.LoadAppCodes, Umpire.Engine",
+          "target": "LoadApp.Slices.LoadApp.LoadAppCommand, Umpire.Engine",
           "args": []
         },
         {
@@ -20800,119 +20718,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Engine.Polyfills.CollectionPolyfills, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "LoadApp.Slices.LoadApp.LoadAppCodes, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/LoadApp/Slices/LoadApp/LoadAppCodes.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "EmptyDefinitionFolder"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IgnoredDefinition"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ManyAppClasses"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ManyDefinitions"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ManyKernels"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "MissingAssembly"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoAppAssembly"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoAppClass"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoDefinition"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoPackedConstructor"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "OtherKernel"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "UnloadedDefinition"
-        },
-        {
-          "kind": "Use",
-          "target": "LoadApp.Slices.LoadApp.LoadAppCommand, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
           "args": []
         }
       ]
@@ -21032,7 +20837,91 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "EmptyDefinitionFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IgnoredDefinition"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ManyAppClasses"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ManyDefinitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ManyKernels"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "MissingAssembly"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoAppAssembly"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoAppClass"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoDefinition"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NoPackedConstructor"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "OtherKernel"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Skip"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UnloadedDefinition"
         },
         {
           "kind": "Use",
@@ -21042,6 +20931,11 @@
         {
           "kind": "Use",
           "target": "LoadApp.Slices.LoadApp.LoadAppCommand, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
           "args": []
         }
       ]
@@ -21290,11 +21184,6 @@
         {
           "kind": "Use",
           "target": "LoadApp.Slices.LoadApp.DefinitionSearch, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "LoadApp.Slices.LoadApp.LoadAppCodes, Umpire.Engine",
           "args": []
         },
         {
@@ -27005,13 +26894,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CouldNotRun"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Threading.Tasks.Task, netstandard",
           "args": [],
           "access": "Public",
@@ -27073,6 +26955,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.String, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
           "args": []
         },
@@ -27116,20 +27003,6 @@
           "args": [],
           "access": "Public",
           "member": "CouldNotRun"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "EngineCrash"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoEngine"
         },
         {
           "kind": "Expose",
