@@ -2,7 +2,9 @@ namespace CheckModel.Tests;
 
 using Engine.Tests;
 using Jobs.Infrastructure;
+using Jobs.Slices.CheckJob;
 using Microsoft.Extensions.DependencyInjection;
+using Umpire.Messages.Contracts;
 using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
 using Umpire.Kernels;
@@ -49,12 +51,9 @@ public sealed class NewCheckTests {
     static async Task<JobReport> Run(string block, string? findings) {
         using var host = new EngineTestApp([.. RunEngineTests.EngineModules(), new ProbeModule()]).Build();
         await using var scope = host.Services.CreateAsyncScope();
-        var values = new Dictionary<string, string?> { ["project"] = block, ["bin"] = block, ["block"] = block, ["model"] = "true" };
-        if (findings is not null) {
-            values["findings"] = findings;
-        }
-        var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/check", values));
+        var request = new CheckJobRequest(Project: block, Bin: block, Block: block, Model: true, Findings: findings ?? "");
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(request);
         Assert.That(result.Error, Is.Null, result.Error?.Message);
-        return (JobReport)result.Value!;
+        return result.Value;
     }
 }

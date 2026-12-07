@@ -54,13 +54,6 @@
       "relations": []
     },
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
       "local": false,
       "paths": [],
@@ -69,13 +62,6 @@
     },
     {
       "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
       "local": false,
       "paths": [],
       "tags": [],
@@ -467,21 +453,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa.Composition",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1009,8 +981,8 @@
           "kind": "Expose",
           "target": "System.Boolean, System.Runtime",
           "args": [],
-          "access": "Internal",
-          "member": "IsJobRequest(System.Type)"
+          "access": "Public",
+          "member": "Exposes(System.Type)"
         },
         {
           "kind": "Expose",
@@ -1051,8 +1023,8 @@
           "kind": "Expose",
           "target": "System.Type, System.Runtime",
           "args": [],
-          "access": "Internal",
-          "member": "IsJobRequest(System.Type)"
+          "access": "Public",
+          "member": "Exposes(System.Type)"
         },
         {
           "kind": "Expose",
@@ -1106,17 +1078,7 @@
         },
         {
           "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
           "args": []
         },
         {
@@ -1147,16 +1109,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa.Composition",
           "args": []
         },
         {

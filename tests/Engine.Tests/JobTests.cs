@@ -1,5 +1,6 @@
 using Jobs.Slices.BuildJob;
 using Microsoft.Extensions.DependencyInjection;
+using Umpire.Messages.Contracts;
 using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
 using Tests.Shared;
@@ -75,12 +76,11 @@ public sealed class JobTests {
             var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
             using var scope = services.CreateScope();
 
-            var result = await scope.ServiceProvider.SendAsync(
-                new Operation("jobs/build", new Dictionary<string, string?> { ["project"] = root, ["bin"] = root, ["mode"] = mode.ToString() }));
+            var result = await scope.ServiceProvider.GetRequiredService<IBus>()
+                .Publish(new BuildJobRequest(Project: root, Bin: root, Mode: mode));
 
-            Assert.That(result.Value, Is.InstanceOf<BuildJobReport>());
-            Assert.That(ConsoleReport.Of((JobReport)result.Value!).ExitCode, Is.EqualTo(exitCode));
-            Assert.That(ConsoleReport.Of((JobReport)result.Value!).Lines, Has.One.Contains("UMP030303"));
+            Assert.That(ConsoleReport.Of(result.Value).ExitCode, Is.EqualTo(exitCode));
+            Assert.That(ConsoleReport.Of(result.Value).Lines, Has.One.Contains("UMP030303"));
         } finally {
             host.Dispose();
         }
@@ -123,14 +123,12 @@ public sealed class JobTests {
     }
 
     [Test]
-    public void The_console_entry_names_its_jobs() {
-        var host = new EngineConsoleHost(["jobs", "check"]);
+    public void The_console_entry_runs_only_its_jobs() {
+        var host = new EngineConsoleHost(["jobs", "compile"]);
         try {
-            var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
+            var build = () => HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
-            var names = services.GetRequiredService<IOperationConverter>().Names;
-
-            Assert.That(names, Is.EquivalentTo(new[] { "jobs/build", "jobs/bundle", "jobs/check" }));
+            Assert.That(build, Throws.InvalidOperationException.With.Message.Contains("does not run jobs/compile"));
         } finally {
             host.Dispose();
         }
