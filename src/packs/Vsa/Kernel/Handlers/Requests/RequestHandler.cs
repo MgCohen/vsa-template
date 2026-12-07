@@ -2,7 +2,6 @@ namespace Umpire.Vsa.Handlers.Requests;
 
 using Umpire.Markers;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 
 [AutoRegister]
 public abstract class RequestHandler<TRequest, TResponse> : IHandler<TRequest>

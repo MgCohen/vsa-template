@@ -404,38 +404,6 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa",
-      "local": true,
-      "paths": [
-        "/_/packs/Vsa/Kernel/Contracts/Requests/IRequest.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": [
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa",
-      "local": true,
-      "paths": [
-        "/_/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa",
       "local": true,
       "paths": [

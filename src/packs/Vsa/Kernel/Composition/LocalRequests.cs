@@ -2,7 +2,6 @@ namespace Umpire.Vsa.Composition;
 
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 
 public static class LocalRequests {
     public static async Task<Result<TResponse>> SendAsync<TResponse>(

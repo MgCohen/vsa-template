@@ -1,7 +1,7 @@
 namespace Umpire.Vsa.Handlers.Requests;
 
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 
 public static class RequestHandlerServiceCollectionExtensions {

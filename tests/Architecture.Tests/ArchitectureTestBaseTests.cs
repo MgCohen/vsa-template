@@ -4,7 +4,6 @@ extern alias testing;
 
 using Umpire.Architecture;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Definition;
 using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Handlers.Requests;

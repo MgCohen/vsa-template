@@ -3,7 +3,6 @@ namespace Composition.Tests;
 using Greet;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Handlers.Requests;
 
 [NonParallelizable]

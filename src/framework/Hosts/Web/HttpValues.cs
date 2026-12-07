@@ -21,7 +21,7 @@ static class HttpValues {
     internal static bool IsReadError(Exception e) => e is JsonException;
 
     static async Task<JsonObject?> Body(HttpRequest request, CancellationToken ct) {
-        if (!HttpMethods.IsPost(request.Method) && !HttpMethods.IsPut(request.Method) && !HttpMethods.IsPatch(request.Method)) {
+        if (!HttpMethods.IsPost(request.Method)) {
             return null;
         }
         using var reader = new StreamReader(request.Body);

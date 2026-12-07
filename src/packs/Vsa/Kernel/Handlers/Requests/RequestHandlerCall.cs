@@ -2,7 +2,6 @@ namespace Umpire.Vsa.Handlers.Requests;
 
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Requests;
 
 public sealed class RequestHandlerCall<TRequest, TResponse>
     : HandlerCall<RequestHandler<TRequest, TResponse>, TRequest>

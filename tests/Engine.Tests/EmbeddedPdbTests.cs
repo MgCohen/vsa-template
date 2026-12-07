@@ -14,8 +14,8 @@ public sealed class EmbeddedPdbTests {
     public void The_shipped_assembly_gives_the_source_path_of_each_type_under_the_mapped_root() {
         var sources = Engine.Tests.PdbSources.Sources([VsaBundle]);
 
-        Assert.That(sources["Umpire.Vsa.Contracts.Requests.IResponse"].File,
-            Does.StartWith("/_/packs/Vsa/Kernel/Contracts/Requests/"));
+        Assert.That(sources["Umpire.Vsa.Contracts.Commands.ICommand`1"].File,
+            Does.StartWith("/_/packs/Vsa/Kernel/Contracts/Commands/"));
     }
 
     [Test]
@@ -52,12 +52,12 @@ public sealed class EmbeddedPdbTests {
 
     [Test]
     public void A_type_of_the_shipped_assembly_binds_to_the_body_of_its_kernel_block() {
-        var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Contracts.Requests.IResponse"];
-        var type = new TypeFacts("Umpire.Vsa.Contracts.Requests.IResponse", "IResponse", "Umpire.Vsa", source, [], [], [], []);
+        var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Contracts.Commands.ICommand`1"];
+        var type = new TypeFacts("Umpire.Vsa.Contracts.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa", source, [], [], [], []);
 
         var bound = new ResolvedDefinition(new VsaDefinition()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
 
-        Assert.That(bound?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Contracts.Requests", "Contracts", "Kernel", "(root)" }));
+        Assert.That(bound?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Contracts.Commands", "Contracts", "Kernel", "(root)" }));
     }
 
     static bool IsDefinitionSource(string file) =>

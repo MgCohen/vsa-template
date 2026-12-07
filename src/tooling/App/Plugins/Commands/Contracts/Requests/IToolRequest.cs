@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Plugins.Commands.Contracts.Requests;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public interface IToolRequest<TSelf, TResponse> : IRequest<TResponse>
     where TSelf : IToolRequest<TSelf, TResponse>

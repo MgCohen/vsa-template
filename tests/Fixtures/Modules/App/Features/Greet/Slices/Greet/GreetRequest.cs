@@ -1,6 +1,6 @@
 namespace Greet.Slices.Greet;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record GreetRequest(
     string Name,

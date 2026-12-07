@@ -8,15 +8,16 @@ using Umpire.Messages.Contracts;
 sealed class RequestBinder {
     public const string NotValidCode = "request.not_valid";
 
-    readonly Type request;
     readonly ConstructorInfo constructor;
     readonly ParameterInfo[] parameters;
 
     public RequestBinder(Type request) {
-        this.request = request;
+        Request = request;
         constructor = request.GetConstructors().OrderByDescending(c => c.GetParameters().Length).First();
         parameters = constructor.GetParameters();
     }
+
+    public Type Request { get; }
 
     public Result<object> Bind(IReadOnlyDictionary<string, string?> values) {
         var arguments = new object?[parameters.Length];
@@ -25,7 +26,7 @@ sealed class RequestBinder {
             var found = values.Where(v => string.Equals(v.Key, parameter.Name, StringComparison.OrdinalIgnoreCase)).ToList();
             if (found.Count > 0 && found[0].Value is null) {
                 if (parameter.ParameterType.IsValueType && Nullable.GetUnderlyingType(parameter.ParameterType) is null) {
-                    return Invalid($"The value '{parameter.Name}' of {request.Name} must not be null.");
+                    return Invalid($"The value '{parameter.Name}' of {Request.Name} must not be null.");
                 }
                 arguments[i] = null;
                 continue;
@@ -33,7 +34,7 @@ sealed class RequestBinder {
             var text = found.Count > 0 ? found[0].Value : null;
             if (text is null) {
                 if (!parameter.HasDefaultValue) {
-                    return Invalid($"{request.Name} needs the value '{parameter.Name}'.");
+                    return Invalid($"{Request.Name} needs the value '{parameter.Name}'.");
                 }
                 arguments[i] = parameter.DefaultValue;
                 continue;
@@ -42,13 +43,13 @@ sealed class RequestBinder {
                 arguments[i] = Value(parameter, text);
             } catch (Exception e) when (e is FormatException or ArgumentException or NotSupportedException or OverflowException
                 || e.InnerException is FormatException or OverflowException) {
-                return Invalid($"The value '{parameter.Name}' of {request.Name} is not valid: {e.Message}");
+                return Invalid($"The value '{parameter.Name}' of {Request.Name} is not valid: {e.Message}");
             }
         }
         try {
             return constructor.Invoke(arguments);
         } catch (TargetInvocationException e) when (e.InnerException is ArgumentException or FormatException) {
-            return Invalid($"{request.Name}: {e.InnerException.Message}");
+            return Invalid($"{Request.Name}: {e.InnerException.Message}");
         }
     }
 

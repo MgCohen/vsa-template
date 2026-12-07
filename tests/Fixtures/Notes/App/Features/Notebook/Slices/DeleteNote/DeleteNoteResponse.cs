@@ -1,5 +1,5 @@
 namespace Notes.Features.Notebook.Slices.DeleteNote;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record DeleteNoteResponse(Guid Id) : IResponse;

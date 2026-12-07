@@ -1,5 +1,5 @@
 namespace VsaApp.Features.Notebook.Slices.Ping;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record PingResponse : IResponse;

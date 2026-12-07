@@ -2,7 +2,7 @@
   "data": {
     "version": 9,
     "name": 55,
-    "kernel": 28,
+    "kernel": 30,
     "tags": [
       "boundary:closed",
       "same-concept:uses"
@@ -134,6 +134,16 @@
         "tags": []
       },
       {
+        "name": "Umpire.Messages.Contracts.IRequest`1",
+        "assembly": "Umpire.Messages.Contracts",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Messages.Contracts.IResponse",
+        "assembly": "Umpire.Messages.Contracts",
+        "tags": []
+      },
+      {
         "name": "Umpire.Messages.Handlers.HubStep",
         "assembly": "Umpire.Kernels",
         "tags": []
@@ -161,16 +171,6 @@
       {
         "name": "Umpire.Vsa.Contracts.Events.IntegrationEvent",
         "assembly": "Umpire.Vsa.Contracts.Events",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Contracts.Requests.IRequest`1",
-        "assembly": "Umpire.Vsa.Contracts.Requests",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Vsa.Contracts.Requests.IResponse",
-        "assembly": "Umpire.Vsa.Contracts.Requests",
         "tags": []
       },
       {
@@ -444,8 +444,8 @@
         "id": "App:{Plugin}:Contracts:Contracts.Requests",
         "tags": [],
         "types": [
-          31,
-          32
+          25,
+          26
         ],
         "matches": [],
         "folder": "Requests"
@@ -455,7 +455,7 @@
         "id": "App:{Plugin}:Contracts:Contracts.Events",
         "tags": [],
         "types": [
-          30
+          32
         ],
         "matches": [],
         "folder": "Events"
@@ -465,7 +465,7 @@
         "id": "App:{Plugin}:Contracts:Contracts.Commands",
         "tags": [],
         "types": [
-          29
+          31
         ],
         "matches": [],
         "folder": "Commands"
@@ -613,8 +613,8 @@
         "id": "App:{Feature}:{Slice}:Contracts.Requests",
         "tags": [],
         "types": [
-          31,
-          32
+          25,
+          26
         ],
         "matches": []
       },
@@ -623,7 +623,7 @@
         "id": "App:{Feature}:{Slice}:Contracts.Events",
         "tags": [],
         "types": [
-          30
+          32
         ],
         "matches": []
       },
@@ -632,7 +632,7 @@
         "id": "App:{Feature}:{Slice}:Contracts.Commands",
         "tags": [],
         "types": [
-          29
+          31
         ],
         "matches": []
       },
@@ -720,7 +720,7 @@
         "id": "App:{Feature}:{Slice}:Slice.Validators",
         "tags": [],
         "types": [
-          26
+          28
         ],
         "matches": []
       },
@@ -897,8 +897,8 @@
         "id": "Kernel:Contracts:Contracts.Requests",
         "tags": [],
         "types": [
-          31,
-          32
+          25,
+          26
         ],
         "matches": [],
         "folder": "Requests"
@@ -908,7 +908,7 @@
         "id": "Kernel:Contracts:Contracts.Events",
         "tags": [],
         "types": [
-          30
+          32
         ],
         "matches": [],
         "folder": "Events"
@@ -918,7 +918,7 @@
         "id": "Kernel:Contracts:Contracts.Commands",
         "tags": [],
         "types": [
-          29
+          31
         ],
         "matches": [],
         "folder": "Commands"
@@ -3302,7 +3302,7 @@
         },
         "verb": {
           "type": "countTypes",
-          "of": 27,
+          "of": 29,
           "limits": [
             {
               "type": "atLeast",
@@ -3324,7 +3324,7 @@
         },
         "verb": {
           "type": "countTypes",
-          "of": 25,
+          "of": 27,
           "limits": [
             {
               "type": "atMost",

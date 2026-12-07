@@ -1868,6 +1868,38 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Messages/Contracts/IRequest.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IResponse, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Messages/Contracts/IResponse.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire",
       "local": true,
       "paths": [

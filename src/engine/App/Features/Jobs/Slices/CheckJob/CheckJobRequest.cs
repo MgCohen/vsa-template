@@ -2,7 +2,7 @@ namespace Jobs.Slices.CheckJob;
 
 using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record CheckJobRequest(
     string Project,

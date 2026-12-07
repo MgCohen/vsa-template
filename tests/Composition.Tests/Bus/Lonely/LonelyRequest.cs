@@ -1,6 +1,6 @@
 namespace Composition.Tests.Bus.Lonely;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record LonelyRequest : IRequest<LonelyResponse>;
 

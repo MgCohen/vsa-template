@@ -30,9 +30,9 @@ public sealed class VsaRulesTests {
         Assert.That(owners, Is.EqualTo(new[] { part }));
     }
 
-    [TestCase(typeof(Umpire.Vsa.Contracts.Requests.IRequest<>))]
-    [TestCase(typeof(Umpire.Vsa.Contracts.Requests.IResponse))]
-    public void The_request_bases_bind_to_the_request_contracts(Type requestBase) {
+    [TestCase(typeof(Umpire.Messages.Contracts.IRequest<>))]
+    [TestCase(typeof(Umpire.Messages.Contracts.IResponse))]
+    public void The_request_bases_bind_to_the_message_contracts_of_the_core(Type requestBase) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(requestBase)).Select(p => p.Name).Distinct();
 
         Assert.That(owners, Is.EqualTo(new[] { "Contracts.Requests" }));
@@ -135,7 +135,7 @@ public sealed class VsaRulesTests {
         Assert.That(kind.IsAssignableTo(typeof(Layer)), Is.False);
     }
 
-    [TestCase("/_/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs", "Contracts.Requests", "Kernel")]
+    [TestCase("/_/packs/Vsa/Kernel/Contracts/Commands/ICommand.cs", "Contracts.Commands", "Kernel")]
     [TestCase("/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandler.cs", "Handlers.Commands", "Kernel")]
     [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
@@ -164,13 +164,13 @@ public sealed class VsaRulesTests {
     [Test]
     public void A_domain_use_of_a_request_sender_in_the_VSA_runtime_DLL_is_denied() {
         var block = Path.GetFullPath("Demo");
-        var sender = new TypeFacts("Umpire.Vsa.Contracts.Requests.IResponse", "IResponse", "Umpire.Vsa",
-            new Source("/_/packs/Vsa/Kernel/Contracts/Requests/IResponse.cs", 1), [], [], [], []);
+        var sender = new TypeFacts("Umpire.Vsa.Contracts.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa",
+            new Source("/_/packs/Vsa/Kernel/Contracts/Commands/ICommand.cs", 1), [], [], [], []);
         var order = AppType(block, "Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs") with { Mentions = [sender.FullName] };
 
         var bindings = Resolved.Place([order, sender], block);
 
-        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Contracts.Requests"));
+        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Contracts.Commands"));
         Assert.That(Resolved.DecisionFor(bindings.Of(order.FullName)!, bindings.Of(sender.FullName)!).Permission, Is.EqualTo(Permission.Deny));
     }
 

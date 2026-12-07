@@ -1,7 +1,7 @@
 namespace Operations.Contracts.Requests;
 
 using Operations.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public abstract record JobReport(ReportMode Mode, IReadOnlyList<Finding> Findings) : IResponse {
     const string Umpire = "UMP";

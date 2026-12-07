@@ -1183,7 +1183,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"
           ]
@@ -1255,7 +1255,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -1528,7 +1528,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"
           ]
@@ -1593,7 +1593,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -1846,7 +1846,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"
           ]
@@ -1897,7 +1897,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -2244,7 +2244,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"
           ]
@@ -2295,7 +2295,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -3230,6 +3230,20 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
       "local": false,
       "paths": [],
@@ -3262,20 +3276,6 @@
           "args": []
         }
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
     },
     {
       "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",

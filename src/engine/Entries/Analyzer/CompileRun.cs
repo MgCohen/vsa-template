@@ -20,7 +20,7 @@ sealed class CompileRun {
     const string ProjectFileProperty = "build_property.MSBuildProjectFullPath";
     const string LibraryProperty = "build_property.UmpireLibrary";
     const string LibraryRootProperty = "build_property.UmpireLibraryRoot";
-    const string RequestType = "Umpire.Vsa.Contracts.Requests.IRequest`1";
+    const string RequestType = "Umpire.Messages.Contracts.IRequest`1";
     const string LibrariesFolder = "libraries";
     const string CheckProperty = "build_property.UmpireCheck";
 
