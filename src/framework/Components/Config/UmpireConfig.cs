@@ -62,6 +62,8 @@ public sealed class UmpireConfig {
                 pair.Key, pair.Value is List<object> items ? items.Select(Text).OfType<string>().ToList() : null))
             : [];
 
+    internal ConfigTable? Table(string name) => Node(name) as ConfigTable;
+
     static UmpireConfig Parse(string toml, string? file) => new(TomlReader.Read(toml, file ?? ""), file);
 
     static IEnumerable<KeyValuePair<string, string>> Leaves(ConfigTable table, string prefix) {
