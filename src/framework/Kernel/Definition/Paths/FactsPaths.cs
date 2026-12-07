@@ -1,6 +1,6 @@
 namespace Umpire.Config;
 
-public static class FactsPaths {
+internal static class FactsPaths {
     public static string FolderOf(IEnumerable<string> paths) {
         var folders = paths.Where(IsOwn).Select(FolderPartsOf).ToList();
         if (folders.Count == 0) {

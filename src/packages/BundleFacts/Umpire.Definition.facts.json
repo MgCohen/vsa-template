@@ -5672,6 +5672,82 @@
       ]
     },
     {
+      "ref": "Umpire.Config.FactsPaths, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/FactsPaths.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Config.RootConfig, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/RootConfig.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Config.StateLayout, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/StateLayout.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Config.StatePaths, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/StatePaths.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Kernels.ApiDefinition, Umpire.Definition",
       "local": true,
       "paths": [
@@ -6428,45 +6504,6 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.KernelParts+Paths, Umpire.Definition",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Definition/KernelParts.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Architecture.Concept, Umpire.Definition",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Architecture.Concept, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Kernels.KernelParts+Paths, Umpire.Definition"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.KernelParts+Paths, Umpire.Definition",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Kernels.KernelParts+Scan, Umpire.Definition",
       "local": true,
       "paths": [
@@ -6859,6 +6896,63 @@
         {
           "kind": "Use",
           "target": "Umpire.Kernels.PackParts+Tests, Umpire.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.BuildOutput, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/BuildOutput.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.CompilerNames, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/CompilerNames.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.RelativePath, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/RelativePath.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
           "args": []
         }
       ]

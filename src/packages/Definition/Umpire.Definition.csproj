@@ -16,6 +16,8 @@
        Umpire.Testing.dll (the definition test base). -->
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Engine" />
+    <InternalsVisibleTo Include="Umpire.Engine.Analyzer" />
+    <InternalsVisibleTo Include="Umpire.Engine.Versions" />
     <InternalsVisibleTo Include="Umpire.Testing" />
   </ItemGroup>
 </Project>

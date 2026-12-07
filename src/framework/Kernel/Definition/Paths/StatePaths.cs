@@ -1,6 +1,6 @@
 namespace Umpire.Config;
 
-public sealed class StatePaths {
+internal sealed class StatePaths {
     public const string Table = "umpire.paths";
 
     public string State { get; set; } = RootConfig.DefaultStatePath;

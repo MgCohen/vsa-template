@@ -1,6 +1,6 @@
 namespace Umpire.Config;
 
-public sealed class RootConfig {
+internal sealed class RootConfig {
     public const string StatePathKey = "umpire.paths.state";
     public const string ArchitectureKey = "umpire.architecture";
     public const string DefaultStatePath = "State";

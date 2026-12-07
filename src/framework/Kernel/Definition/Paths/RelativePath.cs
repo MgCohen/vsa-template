@@ -2,7 +2,7 @@ namespace Umpire.Utility;
 
 using System.Runtime.InteropServices;
 
-public static class RelativePath {
+internal static class RelativePath {
     static readonly char[] Separators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
 
     static readonly OSPlatform[] CaseInsensitivePlatforms = [

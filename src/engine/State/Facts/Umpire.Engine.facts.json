@@ -651,7 +651,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -661,7 +661,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -925,7 +925,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -1200,17 +1200,17 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.FactsPaths, Umpire.Config",
+          "target": "Umpire.Config.FactsPaths, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -4082,7 +4082,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -4102,7 +4102,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -4164,7 +4164,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -6100,7 +6100,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -11847,12 +11847,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -12365,12 +12365,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -13158,7 +13158,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -21779,7 +21779,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -26759,7 +26759,7 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": [],
           "access": "Internal",
           "member": "RootOf(System.String)"
@@ -27414,12 +27414,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -31623,7 +31623,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -34576,7 +34576,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "static"
       ],
       "relations": [
@@ -34692,7 +34692,7 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": [],
           "access": "Public",
           "member": "In(Facts.Infrastructure.Json.JsonFiles,Umpire.Config.StateLayout)"
@@ -35713,7 +35713,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "static"
       ],
       "relations": [
@@ -35752,7 +35752,7 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": [],
           "access": "Public",
           "member": "Write(Umpire.Architecture.Definition,Umpire.Config.StateLayout)"
@@ -37004,12 +37004,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -37861,7 +37861,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -38453,17 +38453,17 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.FactsPaths, Umpire.Config",
+          "target": "Umpire.Config.FactsPaths, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -38473,7 +38473,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -46849,7 +46849,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -46859,7 +46859,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -47309,12 +47309,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -47329,7 +47329,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -47631,7 +47631,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -48096,16 +48096,16 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": [],
           "access": "Internal",
           "member": "RootOf(Umpire.Config.RootConfig,System.String)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": [],
-          "access": "Public",
+          "access": "Internal",
           "member": "Layout"
         },
         {
@@ -48240,12 +48240,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.FactsPaths, Umpire.Config",
+          "target": "Umpire.Config.FactsPaths, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -49176,17 +49176,17 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -51142,21 +51142,21 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Config.FactsPaths, Umpire.Config",
+      "ref": "Umpire.Config.FactsPaths, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Config.RootConfig, Umpire.Config",
+      "ref": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Config.StateLayout, Umpire.Config",
+      "ref": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
@@ -52271,7 +52271,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
@@ -52285,7 +52285,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Utility.RelativePath, Umpire.Kernels",
+      "ref": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],

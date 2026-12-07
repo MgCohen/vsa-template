@@ -39,9 +39,9 @@ The projects of the groups are for development: their references enforce the lay
 
 | Package | DLL | Source projects | Depends on |
 |---|---|---|---|
-| `Umpire` | `Umpire.dll` (`netstandard2.0`) | Kernels (with `Markers/`, `Utility/`, `Paths/` and the bus in `Messages/`), Config, the message contracts: the core | `Umpire.Engine` (for its analyzer) |
+| `Umpire` | `Umpire.dll` (`netstandard2.0`) | Kernels (with `Markers/`, `Utility/` and the bus in `Messages/`), Config, the message contracts: the core | `Umpire.Engine` (for its analyzer) |
 | `Umpire.Vsa` | `Umpire.Vsa.dll` (`netstandard2.0`) | Each VSA layer base, `VsaKernel`, `Plugin` and the composition (`src/packs/Vsa/Kernel/`, with no views): the VSA kernel. The JS commands of the JsInterop plugin (`src/packs/Vsa/Plugins/JsInterop/Contracts/`) | `Umpire` |
-| `Umpire.Definition` | `Umpire.Definition.dll` (`netstandard2.0`) | Architecture, Kernels.Definition (with the queries in `Queries/`) | `Umpire` |
+| `Umpire.Definition` | `Umpire.Definition.dll` (`netstandard2.0`) | Architecture, Kernels.Definition (with the queries in `Queries/` and the internal path helpers in `Paths/`) | `Umpire` |
 | `Umpire.Vsa.Definition` | `Umpire.Vsa.Definition.dll` (`netstandard2.0`) | Umpire.Vsa (`src/packs/Vsa/Definition/`) | `Umpire.Definition`, `Umpire.Vsa` |
 | `Umpire.Web` | `Umpire.Web.dll` | Umpire.Hosts.Web, Umpire.Vsa.Views, Umpire.Vsa.Plugins.JsInterop | `Umpire.Vsa` |
 | `Umpire.Console` | `Umpire.Console.dll` | Umpire.Hosts.Console | `Umpire` |
@@ -118,7 +118,7 @@ ArchitectureTest<T> (a test of a definition, src/packs/Vsa/Tests/Unit)
 
 The queries (`src/framework/Kernel/Definition/Queries/`) take plain facts (`TypeFacts` of the definition API: file, assembly, base types, the type arguments of the base types, uses), so a tool with no DLL reader can ask the same questions. They use only the definition API and `Umpire.Utility`, so they ship in `Umpire.Definition.dll`. The engine and the definition test base (`src/packs/Vsa/Tests/Unit/` and the package `Umpire.Testing`) ask the same code, and a test project gets no engine module. `src/engine/Versions` (`Umpire.Engine.Versions`) has no pack reference. The engine app and the `umpire` tool bundle it for the version check.
 
-The runtime references no definition code. The type helpers `LoadedTypes` and `ClosedBase` are in `src/framework/Kernel/Utility/` (the part `KernelParts.Utility`). The pure path and name helpers `RelativePath`, `BuildOutput` and `CompilerNames` are in `src/framework/Kernel/Paths/` (the part `KernelParts.Paths`). Both folders use the namespace `Umpire.Utility`. The runtime, the engine and the version check use them from there. In the engine definition, `Domain` (and so `Domain.Shared`) can use `KernelParts.Paths` and the definition code (`EngineLibraries`, for the queries), and `Infrastructure` can use both kernel parts. The definition API is portable and reads no DLL.
+The runtime references no definition code. The type helpers `LoadedTypes` and `ClosedBase` are in `src/framework/Kernel/Utility/` (the part `KernelParts.Utility`). The check-time path helpers are internal types in `src/framework/Kernel/Definition/Paths/`, so they ship in `Umpire.Definition.dll`: `RelativePath`, `BuildOutput` and `CompilerNames` (namespace `Umpire.Utility`), and the State folder types `RootConfig`, `StateLayout`, `StatePaths` and `FactsPaths` (namespace `Umpire.Config`). The engine, the analyzer entry, the version check and the definition test base use them through `InternalsVisibleTo`. The runtime keeps only the `.umpireconfig` reader (`UmpireConfig`). In the engine definition, `Domain` (and so `Domain.Shared`) can use the definition code (`EngineLibraries`), and `Infrastructure` can use `KernelParts.Utility`. The definition API is portable and reads no DLL.
 
 ## Two kinds of type
 

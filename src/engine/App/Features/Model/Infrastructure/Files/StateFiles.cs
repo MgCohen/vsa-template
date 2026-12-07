@@ -21,8 +21,6 @@ public sealed class StateFiles {
         definitions = new(() => ReadDefinitions());
     }
 
-    public StateLayout Layout { get; }
-
     public string Folder => Layout.Folder;
 
     public string Root { get; }
@@ -40,6 +38,8 @@ public sealed class StateFiles {
             return problems;
         }
     }
+
+    internal StateLayout Layout { get; }
 
     // The State/ folder of a block: given (--state) wins, else umpire.paths.state of the root config. Null with neither.
     public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
