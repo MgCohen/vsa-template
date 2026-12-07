@@ -3,7 +3,6 @@ namespace Blocks.Infrastructure;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Umpire.IO;
-using Umpire.Utility;
 using Umpire.Config;
 
 public static class EntryFiles {
@@ -15,7 +14,7 @@ public static class EntryFiles {
 
     public static IReadOnlyList<BlockEntry> Below(string folder) =>
         Directory.Exists(folder)
-            ? [.. Directory.GetDirectories(folder).Where(IsSource).SelectMany(Tree)
+            ? [.. Tree(folder, RootConfig.IgnoredIn(folder)).Skip(1)
                 .Select(sub => Read(Path.Combine(sub, Name))).OfType<BlockEntry>()]
             : [];
 
@@ -35,10 +34,9 @@ public static class EntryFiles {
         UmpireConfig.Find(Path.GetDirectoryName(Path.GetFullPath(file))!).Value(Key);
 
     public static IEnumerable<string> SourceFolders(string folder) =>
-        Directory.Exists(folder) ? Tree(folder) : [];
+        Directory.Exists(folder) ? Tree(folder, RootConfig.IgnoredIn(folder)) : [];
 
-    static IEnumerable<string> Tree(string folder) =>
-        new[] { folder }.Concat(Directory.GetDirectories(folder).Where(IsSource).SelectMany(Tree));
-
-    static bool IsSource(string folder) => !BuildOutput.IsIgnored(Path.GetFileName(folder));
+    static IEnumerable<string> Tree(string folder, IgnoredFolders ignored) =>
+        new[] { folder }.Concat(Directory.GetDirectories(folder)
+            .Where(sub => !ignored.IsName(Path.GetFileName(sub))).SelectMany(sub => Tree(sub, ignored)));
 }

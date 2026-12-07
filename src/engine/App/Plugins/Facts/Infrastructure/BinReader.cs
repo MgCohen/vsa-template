@@ -5,8 +5,8 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
+using Umpire.Config;
 using Umpire.IO;
-using Umpire.Utility;
 
 public sealed class BinReader : IDisposable {
     public const string ArchitectureKey = "Umpire.Architecture";
@@ -52,7 +52,8 @@ public sealed class BinReader : IDisposable {
         if (CommonFolder(files) is not { } all) {
             return null;
         }
-        return CommonFolder([.. files.Where(file => !IsGenerated(PathText.Of(all, file)))]) ?? all;
+        var ignored = RootConfig.IgnoredIn(all);
+        return CommonFolder([.. files.Where(file => !ignored.Contains(PathText.Of(all, file)))]) ?? all;
     }
 
     public BinIndex Index() {
@@ -254,9 +255,6 @@ public sealed class BinReader : IDisposable {
             .Count();
         return common == 0 ? null : string.Join(Path.DirectorySeparatorChar.ToString(), folders[0].Take(common));
     }
-
-    static bool IsGenerated(string relative) =>
-        PathText.FoldersOf(relative.Replace('\\', '/')).Any(BuildOutput.IsIgnored);
 
     static string ProjectFolder(string start) =>
         FolderWalk.FindFolder(start, HasProject) ?? start;

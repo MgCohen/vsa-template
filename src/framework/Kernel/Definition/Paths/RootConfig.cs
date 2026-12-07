@@ -20,6 +20,10 @@ internal sealed class RootConfig {
 
     public StatePaths Paths => StatePaths.Of(Config);
 
+    public string Artifacts => Config.Value(IgnoredFolders.ArtifactsKey) is { Length: > 0 } path
+        ? Path.GetFileName(PathText.Normal(path))
+        : IgnoredFolders.DefaultArtifacts;
+
     public string StateFolder => Path.GetFullPath(Path.Combine(Folder, StatePath));
 
     string StatePath => Config.Value(StatePathKey) is { Length: > 0 } path ? path : Paths.State;
@@ -38,6 +42,9 @@ internal sealed class RootConfig {
         }
         return topmost is null ? null : new RootConfig(topmost);
     }
+
+    public static IgnoredFolders IgnoredIn(string folder) =>
+        Find(folder) is { } root ? new IgnoredFolders(root.Artifacts) : IgnoredFolders.Default;
 
     public static RootConfig? OwnerOf(string stateFolder) {
         var full = PathText.Full(stateFolder);

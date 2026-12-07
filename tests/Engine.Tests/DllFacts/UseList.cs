@@ -3,7 +3,7 @@ namespace Facts.Infrastructure;
 using Facts.Domain.Shared;
 using Facts.Domain.Shared.Dll;
 using Umpire.Architecture;
-using Umpire.Utility;
+using Umpire.IO;
 
 sealed class UseList(TypeName owner, Source primary) {
     const string CompilerName = "<";
@@ -24,7 +24,7 @@ sealed class UseList(TypeName owner, Source primary) {
     public void Add(IEnumerable<BodyUse> uses, IReadOnlyList<SourcePoint> points, string? member) {
         foreach (var use in uses) {
             var point = PointOf(points, use.Offset);
-            var isOwn = point is not null && !BuildOutput.Contains(point.File);
+            var isOwn = point is not null && !IgnoredFolders.IsInBuildOutput(point.File);
             Add(new DllUse(
                 use.Target, use.Kind, isOwn ? point!.File : primary.File, isOwn ? point!.Line : primary.Line,
                 isOwn ? point!.Column : primary.Column) {

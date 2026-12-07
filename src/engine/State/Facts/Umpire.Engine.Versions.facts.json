@@ -376,6 +376,13 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Config.UmpireConfig, Umpire.Config",
       "local": false,
       "paths": [],
@@ -1568,6 +1575,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
           "args": []
         },
@@ -1578,12 +1590,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -1740,14 +1752,14 @@
       "relations": []
     },
     {
-      "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+      "ref": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
+      "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],

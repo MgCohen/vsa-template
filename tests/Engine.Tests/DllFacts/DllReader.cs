@@ -2,7 +2,7 @@ namespace Facts.Infrastructure;
 
 using System.Reflection;
 using Facts.Domain.Shared.Dll;
-using Umpire.Utility;
+using Umpire.IO;
 
 sealed class DllReader : IDisposable {
     const string EmbeddedAttribute = "Microsoft.CodeAnalysis.EmbeddedAttribute";
@@ -53,7 +53,8 @@ sealed class DllReader : IDisposable {
                 types.Add(read);
             }
         }
-        var files = symbols.SourceDocuments().Where(d => !BuildOutput.Contains(d.File)).Select(d => new DllSourceFile(d.File, d.Hash));
+        var files = symbols.SourceDocuments().Where(d => !IgnoredFolders.IsInBuildOutput(d.File))
+            .Select(d => new DllSourceFile(d.File, d.Hash));
         return new DllFacts(name, dll, [.. files], types);
     }
 

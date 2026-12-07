@@ -5,8 +5,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Linq;
+using Umpire.Config;
 using Umpire.IO;
-using Umpire.Utility;
 
 public static class VersionSlots {
     public const string CorePackage = "Umpire";
@@ -64,12 +64,14 @@ public static class VersionSlots {
         string.Equals(name, RemovedSdk, StringComparison.OrdinalIgnoreCase)
         || string.Equals(name, RemovedWebSdk, StringComparison.OrdinalIgnoreCase);
 
-    public static IReadOnlyList<string> ProjectFiles(string root) =>
-        [.. Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)
+    public static IReadOnlyList<string> ProjectFiles(string root) {
+        var ignored = RootConfig.IgnoredIn(root);
+        return [.. Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)
             .Concat(Directory.EnumerateFiles(root, "Directory.*.props", SearchOption.AllDirectories))
             .Select(file => PathText.SlashOf(root, file))
-            .Where(file => !PathText.FoldersOf(file).Any(BuildOutput.IsIgnored))
+            .Where(file => !ignored.Contains(file))
             .Order(StringComparer.Ordinal)];
+    }
 
     static bool NamesRemovedSdk(XElement element) =>
         element.Name.LocalName == "Sdk"

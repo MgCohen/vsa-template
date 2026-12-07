@@ -5767,6 +5767,25 @@
       ]
     },
     {
+      "ref": "Umpire.IO.IgnoredFolders, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/IgnoredFolders.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.IO.PathText, Umpire.Definition",
       "local": true,
       "paths": [
@@ -6934,25 +6953,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Kernels.PackParts+Tests, Umpire.Definition",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Utility.BuildOutput, Umpire.Definition",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Definition/Paths/BuildOutput.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
           "args": []
         }
       ]

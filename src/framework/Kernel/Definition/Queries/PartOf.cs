@@ -1,5 +1,6 @@
 namespace Umpire.Architecture;
 
+using Umpire.Config;
 using Umpire.IO;
 using Umpire.Utility;
 
@@ -11,6 +12,7 @@ sealed class PartOf {
     readonly IReadOnlyList<FolderAlias> aliases;
     readonly string blockFolder;
     readonly IReadOnlyList<string> innerBlocks;
+    readonly IgnoredFolders ignored;
     readonly Dictionary<Type, HashSet<string>> takenBy = [];
 
     PartOf(
@@ -26,6 +28,7 @@ sealed class PartOf {
         aliases = [.. resolved.Config.FolderAliases, .. folderAliases];
         this.blockFolder = blockFolder;
         this.innerBlocks = [.. innerBlocks.Select(Path.GetFullPath)];
+        ignored = RootConfig.IgnoredIn(blockFolder);
     }
 
     public static Bindings Bind(
@@ -60,7 +63,7 @@ sealed class PartOf {
             }
             return;
         }
-        if (PathText.FoldersOf(relative).Any(BuildOutput.IsIgnored)) {
+        if (ignored.Contains(relative)) {
             return;
         }
         var located = source with { File = file };

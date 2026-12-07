@@ -205,14 +205,14 @@ sealed class SymbolReader : IDisposable {
         return name;
     }
 
-    static bool IsGenerated(string file) => BuildOutput.Contains(file);
+    static bool IsGenerated(string file) => IgnoredFolders.IsInBuildOutput(file);
 
     Source? InProjectFolder(Source? source) {
         if (source is null || !IsGenerated(source.File)) {
             return source;
         }
         var segments = source.File.Split(Separators);
-        var output = Array.FindIndex(segments, BuildOutput.IsFolder);
+        var output = Array.FindIndex(segments, IgnoredFolders.IsBuildOutput);
         var project = ArtifactsProjectFolder(segments[output + 1]) ?? string.Join("/", Until(segments, output));
         var hint = HintPath(From(segments, output + 1));
         var path = hint.Length == 1 ? WithSourceFolders(project, hint[0]) : hint;

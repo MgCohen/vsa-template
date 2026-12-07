@@ -5,7 +5,6 @@ using Umpire.IO;
 public static class BlockPath {
     static readonly char[] Separators = ['/', '\\'];
     static readonly string[] OutputFolders = ["bin", "obj"];
-    const string ArtifactsFolder = "artifacts";
 
     public static string Full(string path) => PathText.Full(path);
 
@@ -22,15 +21,6 @@ public static class BlockPath {
         var segments = path.Split(Separators);
         return segments.Take(segments.Length - 1).Any(IsOutput);
     }
-
-    public static bool IsInIgnoredFolder(string path) {
-        var segments = path.Split(Separators);
-        return segments.Take(segments.Length - 1).Any(IsIgnored);
-    }
-
-    public static bool IsIgnored(string folderName) => IsOutput(folderName)
-        || folderName.StartsWith(".", StringComparison.Ordinal) || folderName.EndsWith("~", StringComparison.Ordinal)
-        || folderName.Equals(ArtifactsFolder, StringComparison.OrdinalIgnoreCase);
 
     static string Prefix(string folder) =>
         Full(folder).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
