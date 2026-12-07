@@ -21,10 +21,17 @@ static class HttpApi {
         } catch (Exception e) when (HttpValues.IsReadError(e)) {
             return Results.Problem(title: "request.not_valid", detail: e.Message, statusCode: StatusCodes.Status400BadRequest);
         }
-        var method = http.Request.Method;
         var result = await http.RequestServices.SendAsync(
-            new Operation(name, values), request => HttpEffect.Admit(method, request), http.RequestAborted);
+            new Operation(name, values), request => Admit(http, request), http.RequestAborted);
         return result.Error is { } error ? Problem(error) : Results.Ok(result.Value);
+    }
+
+    static Error? Admit(HttpContext http, Type request) {
+        var refused = HttpEffect.Admit(http.Request.Method, request);
+        if (refused is not null) {
+            http.Response.Headers.Allow = HttpEffect.MethodOf(request);
+        }
+        return refused;
     }
 
     static IResult Problem(Error error) {
