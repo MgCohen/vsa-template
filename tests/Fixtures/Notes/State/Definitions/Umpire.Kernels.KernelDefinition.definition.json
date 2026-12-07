@@ -67,11 +67,6 @@
         "tags": []
       },
       {
-        "name": "Umpire.Kernels.KernelParts+Paths",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
         "name": "Umpire.Kernels.KernelParts+Scan",
         "assembly": "Umpire.Kernels.Definition",
         "tags": []
@@ -156,7 +151,7 @@
         "folder": "Modules"
       },
       {
-        "concept": 13,
+        "concept": 12,
         "id": "App:Core:KernelParts.Scan",
         "tags": [],
         "types": [],
@@ -164,7 +159,7 @@
         "folder": "Scan"
       },
       {
-        "concept": 14,
+        "concept": 13,
         "id": "App:Core:KernelParts.Services",
         "tags": [],
         "types": [],
@@ -172,20 +167,12 @@
         "folder": "Services"
       },
       {
-        "concept": 15,
+        "concept": 14,
         "id": "App:Core:KernelParts.Utility",
         "tags": [],
         "types": [],
         "matches": [],
         "folder": "Utility"
-      },
-      {
-        "concept": 12,
-        "id": "App:Core:KernelParts.Paths",
-        "tags": [],
-        "types": [],
-        "matches": [],
-        "folder": "Paths"
       },
       {
         "concept": 5,
