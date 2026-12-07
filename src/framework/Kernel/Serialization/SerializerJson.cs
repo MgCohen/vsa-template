@@ -11,7 +11,7 @@ static class SerializerJson {
         PropertyNameCaseInsensitive = true,
         NumberHandling = JsonNumberHandling.AllowReadingFromString,
         Converters = {
-            new JsonStringEnumConverter(namingPolicy: null, allowIntegerValues: false),
+            new NameEnumConverter(),
             new TextBoolConverter(),
         },
     };
@@ -62,5 +62,28 @@ static class SerializerJson {
 
         public override void Write(Utf8JsonWriter writer, bool value, JsonSerializerOptions options) =>
             writer.WriteBooleanValue(value);
+    }
+
+    sealed class NameEnumConverter : JsonConverterFactory {
+        static readonly JsonStringEnumConverter Names = new(namingPolicy: null, allowIntegerValues: false);
+
+        public override bool CanConvert(Type typeToConvert) => typeToConvert.IsEnum;
+
+        public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options) =>
+            (JsonConverter)Activator.CreateInstance(
+                typeof(OneName<>).MakeGenericType(typeToConvert), Names.CreateConverter(typeToConvert, options))!;
+    }
+
+    sealed class OneName<T>(JsonConverter inner) : JsonConverter<T> where T : struct, Enum {
+        readonly JsonConverter<T> names = (JsonConverter<T>)inner;
+        readonly bool flags = typeof(T).IsDefined(typeof(FlagsAttribute), false);
+
+        public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            !flags && reader.TokenType == JsonTokenType.String && reader.GetString()!.Contains(',')
+                ? throw new JsonException($"{typeof(T).Name} takes one name.")
+                : names.Read(ref reader, typeToConvert, options);
+
+        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options) =>
+            names.Write(writer, value, options);
     }
 }

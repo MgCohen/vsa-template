@@ -18747,6 +18747,11 @@
         },
         {
           "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
           "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Jobs.Slices.BuildJob.BuildJobReport, Umpire.Engine"
@@ -19035,6 +19040,11 @@
           "args": [
             "Jobs.Slices.BundleJob.BundleJobReport, Umpire.Engine"
           ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
         },
         {
           "kind": "Implements",
@@ -19521,6 +19531,11 @@
         },
         {
           "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
           "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Jobs.Slices.CheckJob.CheckJobReport, Umpire.Engine"
@@ -19901,6 +19916,11 @@
           "args": [
             "Jobs.Slices.CompileJob.CompileJobReport, Umpire.Engine"
           ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
         },
         {
           "kind": "Implements",
@@ -25262,6 +25282,11 @@
         {
           "kind": "Implements",
           "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -51959,6 +51984,13 @@
     },
     {
       "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
       "local": false,
       "paths": [],
       "tags": [],

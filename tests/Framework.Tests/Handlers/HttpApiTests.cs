@@ -68,7 +68,7 @@ public sealed class HttpApiTests {
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.BadRequest));
         var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
-        Assert.That(problem?.Title, Is.EqualTo("request.not_valid"));
+        Assert.That(problem?.Title, Is.EqualTo("value.not_valid"));
     }
 
     [Test]

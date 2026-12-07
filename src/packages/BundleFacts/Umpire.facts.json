@@ -184,6 +184,19 @@
       ]
     },
     {
+      "ref": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
       "local": false,
       "paths": [],
@@ -944,19 +957,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Operations/IOperationConverter.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Kernels.ISettingsProvider, Umpire",
       "local": true,
       "paths": [
@@ -1301,57 +1301,6 @@
       "local": true,
       "paths": [
         "/_/framework/Kernel/Scan/OpenGenerics.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.Operation, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Operations/Operation.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Kernels.Operation, Umpire"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.Operation, Umpire",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.OperationSends, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Operations/OperationSends.cs"
       ],
       "tags": [
         "kind:class",
@@ -1901,6 +1850,19 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Messages/Contracts/IRequest.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire",
       "local": true,
       "paths": [
@@ -1915,6 +1877,11 @@
         {
           "kind": "Implements",
           "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire",
           "args": []
         }
       ]
@@ -3461,6 +3428,44 @@
         {
           "kind": "Base",
           "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+NameEnumConverter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+OneName`1, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
           "args": []
         }
       ]

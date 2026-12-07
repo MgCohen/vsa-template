@@ -1,3 +1,5 @@
 namespace Umpire.Messages.Contracts;
 
-public interface IRequest<TResponse> : IMessage<TResponse> where TResponse : IResponse;
+public interface IRequest;
+
+public interface IRequest<TResponse> : IRequest, IMessage<TResponse> where TResponse : IResponse;

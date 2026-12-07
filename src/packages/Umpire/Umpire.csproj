@@ -16,7 +16,6 @@
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Kernels/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Messages/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Modules/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Operations/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Paths/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Scan/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Serialization/**/*.cs" Exclude="$(_UmpireNotBundled)" />
