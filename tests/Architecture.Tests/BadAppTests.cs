@@ -23,19 +23,6 @@ public sealed class BadAppTests {
         Assert.That((finding.Severity, finding.Line), Is.EqualTo((FindingSeverity.Error, (int?)3)));
     }
 
-    [TestCase("InAsyncMethod")]
-    [TestCase("InLambda")]
-    [TestCase("InClosure")]
-    [TestCase("InLocalFunction")]
-    [TestCase("InIterator")]
-    [Ignore("A use relation has no member: no rule reads the member of a use (F5). See docs/t3-findings.md.")]
-    public void The_loader_gives_a_use_inside_compiler_generated_code_to_the_declaring_method(string method) {
-        var handler = FixtureApps.Bad.FactsOf(FixtureApps.Bad.Named("ArchiveInvoiceHandler").Name.FullName);
-        var uses = handler.References.Where(r => r.Member == method).Select(r => r.Target.Name);
-
-        Assert.That(uses, Does.Contain("Invoice"));
-    }
-
     [Test]
     public void The_loader_gives_no_compiler_generated_type() {
         Assert.That(FixtureApps.Bad.Types.Select(t => t.Name.FullName), Has.None.Contains("<"));

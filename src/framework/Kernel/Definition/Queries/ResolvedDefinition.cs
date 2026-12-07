@@ -17,7 +17,7 @@ public sealed class ResolvedDefinition {
         UseRules = compiled.UseRules;
         partOptions = compiled.OptionsByPart;
         traits = compiled.Traits;
-        places = [];
+        places = compiled.Places;
         externalParts = [.. Parts.Where(p => p.IsExternal)];
     }
 

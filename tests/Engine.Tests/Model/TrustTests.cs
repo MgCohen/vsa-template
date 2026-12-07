@@ -126,15 +126,6 @@ public sealed class TrustTests {
     }
 
     [Test]
-    [Ignore("T3 PR 3: the definition sources come from the facts of the definition project, else the definition file, so the marks are never empty (F25). See docs/t3-findings.md.")]
-    public void A_block_file_with_no_mark_of_the_definition_gives_warnings() {
-        using var build = Wrong();
-        build.Save(Traited, sources: []);
-
-        Assert.That(build.Check().HasErrors, Is.False);
-    }
-
-    [Test]
     public void The_mode_Warn_gives_warnings_and_the_mode_of_the_caller_wins() {
         using var build = Wrong();
         build.Save(Traited, CheckMode.Warn);
