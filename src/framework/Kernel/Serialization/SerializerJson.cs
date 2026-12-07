@@ -1,0 +1,51 @@
+namespace Umpire.Serialization;
+
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Serialization;
+using Umpire.Messages.Contracts;
+
+static class SerializerJson {
+    public static JsonSerializerOptions Options { get; } = new() {
+        PropertyNameCaseInsensitive = true,
+        NumberHandling = JsonNumberHandling.AllowReadingFromString,
+        Converters = { new JsonStringEnumConverter(namingPolicy: null, allowIntegerValues: false), new TextBoolConverter() },
+    };
+
+    public static Result<object> Bind(Type type, JsonNode values) {
+        if (values is JsonObject fields && MissingValue(type, fields) is { } missing) {
+            return SerializerErrors.NotValid($"{type.Name} needs the value '{missing}'.");
+        }
+        try {
+            return values.Deserialize(type, Options) is { } bound
+                ? bound
+                : SerializerErrors.NotValid($"{type.Name} has no value.");
+        } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException) {
+            return SerializerErrors.NotValid(e is JsonException { Path: { } path } ? $"{path}: {e.Message}" : e.Message);
+        }
+    }
+
+    static string? MissingValue(Type type, JsonObject values) {
+        var constructors = type.GetConstructors();
+        if (constructors.Length != 1) {
+            return null;
+        }
+        return constructors[0].GetParameters()
+            .Where(p => !p.HasDefaultValue)
+            .Select(p => p.Name!)
+            .FirstOrDefault(name => !values.Any(pair => string.Equals(pair.Key, name, StringComparison.OrdinalIgnoreCase)));
+    }
+
+    sealed class TextBoolConverter : JsonConverter<bool> {
+        public override bool Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) =>
+            reader.TokenType switch {
+                JsonTokenType.True => true,
+                JsonTokenType.False => false,
+                JsonTokenType.String when bool.TryParse(reader.GetString(), out var value) => value,
+                _ => throw new JsonException("The value must be true or false."),
+            };
+
+        public override void Write(Utf8JsonWriter writer, bool value, JsonSerializerOptions options) =>
+            writer.WriteBooleanValue(value);
+    }
+}
