@@ -1,10 +1,8 @@
 namespace Umpire.Cli.Host;
 
-using System.Globalization;
 using System.Reflection;
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Kernels;
 
 public sealed class ToolCommands {
     public const string Help = "help";
@@ -27,24 +25,6 @@ public sealed class ToolCommands {
     public bool CancelsOnSignal(IReadOnlyList<string> line) =>
         all.Count > 0 && Find(line).Request.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IChildProcessRequest<>));
 
-    public IReadOnlyCollection<string> Names => [.. all.Select(command => KeyOf(command.Form))];
-
-    public bool Accepts(Type message) => all.Any(command => command.Request == message);
-
-    public Operation OperationOf(IReadOnlyList<string> line) {
-        var values = new Dictionary<string, string?>();
-        for (var i = 0; i < line.Count; i++) {
-            values[i.ToString(CultureInfo.InvariantCulture)] = line[i];
-        }
-        return new Operation(KeyOf(Select(line)), values);
-    }
-
-    public static IReadOnlyList<string> LineOf(Operation operation) =>
-        [.. operation.Values
-            .Select(pair => new { Index = int.Parse(pair.Key, CultureInfo.InvariantCulture), pair.Value })
-            .OrderBy(pair => pair.Index)
-            .Select(pair => pair.Value ?? "")];
-
     static bool IsToolRequest(Type type) =>
         !type.IsAbstract && !type.ContainsGenericParameters && type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<,>));
 
@@ -52,8 +32,6 @@ public sealed class ToolCommands {
         all.FirstOrDefault(command => command.Form.Selects(line))
         ?? all.FirstOrDefault(command => command.Form.Words is [Help])
         ?? throw new InvalidOperationException("The tool has no help request.");
-
-    static string KeyOf(CommandForm form) => $"{form.Group}/{form.Name}";
 
     sealed record ToolCommand(Type Request, CommandForm Form, Func<ToolCall, object> Create) {
         public static ToolCommand Of(Type request) {

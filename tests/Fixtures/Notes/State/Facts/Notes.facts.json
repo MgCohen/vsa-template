@@ -1183,6 +1183,11 @@
         },
         {
           "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
           "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"
@@ -1528,6 +1533,11 @@
         },
         {
           "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
           "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"
@@ -1843,6 +1853,11 @@
           "args": [
             "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"
           ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
         },
         {
           "kind": "Implements",
@@ -2241,6 +2256,11 @@
           "args": [
             "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"
           ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
         },
         {
           "kind": "Implements",
@@ -3224,6 +3244,13 @@
     },
     {
       "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
       "local": false,
       "paths": [],
       "tags": [],

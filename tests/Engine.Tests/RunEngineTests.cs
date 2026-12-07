@@ -299,10 +299,11 @@ public sealed class RunEngineTests {
             var services = HostBuilds.Build(host, new EngineApp(), EngineModules());
             using var scope = services.CreateScope();
 
-            var result = await scope.ServiceProvider.SendAsync(new Operation("jobs/build", Values(HostArguments.Read(args))));
+            var result = await scope.ServiceProvider.GetRequiredService<IBus>()
+                .Publish(new BuildJobRequest(Project: "", Bin: bin, Block: Notes, Mode: ReportMode.Error));
 
             Assert.That(result.Error, Is.Null, result.Error?.Message);
-            var report = (JobReport)result.Value!;
+            var report = result.Value;
             Assert.That(ConsoleReport.Of(report).ExitCode, Is.Zero, string.Join("\n", ConsoleReport.Of(report).Lines));
             Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
         } finally {
@@ -310,8 +311,6 @@ public sealed class RunEngineTests {
         }
     }
 
-    static Dictionary<string, string?> Values(HostArguments arguments) =>
-        arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
         new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new ChangesModule(), new BlocksModule(),
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(), new PdbSourcesModule(),
