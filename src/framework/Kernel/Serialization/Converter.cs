@@ -27,7 +27,7 @@ class Converter<TBase> : Converter {
     }
 
     protected virtual Result<Type> GetType(SerializerContext context) =>
-        typeof(TBase) is { IsAbstract: false, IsInterface: false } ? typeof(TBase) : Find(context);
+        context.Base is { IsAbstract: false, IsInterface: false } ? context.Base : Find(context);
 
     protected virtual Result<JsonNode> GetValues(Type type, SerializerContext context) {
         try {
@@ -43,12 +43,12 @@ class Converter<TBase> : Converter {
     }
 
     static Result<Type> Find(SerializerContext context) {
-        var types = context.Types.Declared().Where(typeof(TBase).IsAssignableFrom).ToList();
+        var types = context.Types.Declared().Where(context.Base.IsAssignableFrom).ToList();
         if (context.Key is null && types.Count == 1) {
             return types[0];
         }
         var keyed = types
-            .SelectMany(type => TypeKeys.Of(type, typeof(TBase), context.Types).Distinct().Select(key => new KeyedType(key, type)))
+            .SelectMany(type => TypeKeys.Of(type, context.Base, context.Types).Distinct().Select(key => new KeyedType(key, type)))
             .ToList();
         var found = keyed.Where(k => string.Equals(k.Key, context.Key, StringComparison.OrdinalIgnoreCase))
             .Select(k => k.Type)
@@ -56,8 +56,8 @@ class Converter<TBase> : Converter {
             .ToList();
         return found.Count switch {
             1 => found[0],
-            0 => SerializerErrors.NotFound(typeof(TBase), context.Key, keyed.Select(k => k.Key).Distinct()),
-            _ => SerializerErrors.Ambiguous(typeof(TBase), context.Key!, found),
+            0 => SerializerErrors.NotFound(context.Base, context.Key, keyed.Select(k => k.Key).Distinct()),
+            _ => SerializerErrors.Ambiguous(context.Base, context.Key!, found),
         };
     }
 

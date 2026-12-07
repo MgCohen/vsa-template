@@ -23,24 +23,17 @@ sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnum
     }
 
     public object To<T, TFormat>(T value) where TFormat : IFormat =>
-        Format<TFormat>().Write(JsonSerializer.SerializeToNode(value, SerializerJson.Options)!);
+        Format<TFormat>().Write(JsonSerializer.SerializeToNode(value, value?.GetType() ?? typeof(T), SerializerJson.Options));
 
     public Result<Type> Find<T>(string? key) =>
         ConverterOf(typeof(T)).TypeOf(new SerializerContext(typeof(T), types, Format<JsonFormat>()) { Key = key });
 
-    Converter ConverterOf(Type type) =>
-        converters.Where(converter => converter.Base.IsAssignableFrom(type))
-            .OrderBy(converter => Distance(type, converter.Base))
+    Converter ConverterOf(Type type) {
+        var matches = converters.Where(converter => converter.Base.IsAssignableFrom(type)).ToList();
+        return matches.OrderByDescending(converter => matches.Count(other => other.Base.IsAssignableFrom(converter.Base)))
             .FirstOrDefault()
-        ?? (Converter)Activator.CreateInstance(typeof(Converter<>).MakeGenericType(type))!;
+            ?? (Converter)Activator.CreateInstance(typeof(Converter<>).MakeGenericType(type))!;
+    }
 
     IFormat Format<TFormat>() where TFormat : IFormat => formats.OfType<TFormat>().First();
-
-    static int Distance(Type type, Type baseType) {
-        var distance = 0;
-        for (var current = type; current is not null && current != baseType; current = current.BaseType) {
-            distance++;
-        }
-        return distance;
-    }
 }
