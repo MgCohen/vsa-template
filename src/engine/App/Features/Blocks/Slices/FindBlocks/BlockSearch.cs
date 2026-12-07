@@ -19,7 +19,8 @@ static class BlockSearch {
 
     public static Result<FindBlocksResult> Find(string project, string? folder, IReadOnlyList<BlockEntry> entries, BinIndex bin) {
         if (folder is null) {
-            return new Error(FindBlocksCommand.NoBlock, string.Join(" ", Unloaded(project, bin).Prepend(NoBlock(project))));
+            return new Error(
+                FindBlocksCommand.NoBlock, string.Join(" ", Unloaded(project, bin).Prepend(NoBlock(project))));
         }
         var all = entries.Where(e => IsAtOrUnder(e.Folder, folder)).Distinct().ToList();
         var found = all.GroupBy(e => e.Folder, StringComparer.OrdinalIgnoreCase)

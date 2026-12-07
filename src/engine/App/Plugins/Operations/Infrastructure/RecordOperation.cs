@@ -14,7 +14,9 @@ public sealed class RecordOperation : AfterStep<IJobOperation> {
     static IEnumerable<Finding> Findings(IEnvelope<IJobOperation> envelope) {
         var step = OperationNames.Of(envelope.Message);
         if (envelope is Envelope { Exception: { } exception }) {
-            return [new Finding(RunCodes.CouldNotRun, FindingSeverity.Error, $"{step} could not run: {exception.Message}")];
+            return [
+                new Finding(RunCodes.CouldNotRun, FindingSeverity.Error, $"{step} could not run: {exception.Message}"),
+            ];
         }
         if (envelope.Error is { } error) {
             return [new Finding(error.Code, FindingSeverity.Error, error.Message)];
