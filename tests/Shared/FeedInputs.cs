@@ -29,8 +29,8 @@ static class FeedInputs {
         DotnetResult listed;
         DotnetResult ignored;
         try {
-            listed = Git("ls-files", "-z", "--cached", "--others", "--exclude-standard");
-            ignored = Git("ls-files", "-z", "--others", "--ignored", "--exclude-standard");
+            listed = Git.Run(Repo.Root, "ls-files", "-z", "--cached", "--others", "--exclude-standard");
+            ignored = Git.Run(Repo.Root, "ls-files", "-z", "--others", "--ignored", "--exclude-standard");
         } catch (System.ComponentModel.Win32Exception) {
             return null;
         }
@@ -51,25 +51,6 @@ static class FeedInputs {
 
     static bool IsInput(string file, IReadOnlyList<string> packRoots) =>
         !file.Contains('/') || packRoots.Any(root => file.StartsWith($"{root}/", StringComparison.Ordinal));
-
-    static DotnetResult Git(params string[] args) {
-        var info = new System.Diagnostics.ProcessStartInfo("git") {
-            WorkingDirectory = Repo.Root,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-        };
-        foreach (var arg in args) {
-            info.ArgumentList.Add(arg);
-        }
-        using var process = System.Diagnostics.Process.Start(info)
-            ?? throw new InvalidOperationException("git did not start.");
-        var error = process.StandardError.ReadToEndAsync();
-        var output = process.StandardOutput.ReadToEnd();
-        process.WaitForExit();
-        var text = process.ExitCode == 0 ? output : error.Result;
-        return new DotnetResult($"git {string.Join(' ', args)}", process.ExitCode, text);
-    }
 
     static void Add(IncrementalHash hash, string text) {
         hash.AppendData(Encoding.UTF8.GetBytes(text));

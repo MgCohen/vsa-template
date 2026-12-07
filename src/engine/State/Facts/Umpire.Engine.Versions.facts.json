@@ -54,13 +54,6 @@
       "relations": []
     },
     {
-      "ref": "System.Char, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Collections.Generic.Dictionary`2, netstandard",
       "local": false,
       "paths": [],
@@ -285,13 +278,6 @@
       "relations": []
     },
     {
-      "ref": "System.Text.StringBuilder, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Void, netstandard",
       "local": false,
       "paths": [],
@@ -394,31 +380,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.IO.Stream, netstandard",
           "args": [],
           "access": "Public",
           "member": "Sha256Hex(System.IO.Stream)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Quoted(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -446,32 +411,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Char, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Convert, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Int32, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Security.Cryptography.SHA256, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, netstandard",
           "args": []
         }
       ]

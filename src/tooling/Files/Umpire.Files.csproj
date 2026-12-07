@@ -21,12 +21,13 @@
     <PackageReference Include="Umpire" Version="$(UmpireVersion)" />
   </ItemGroup>
   <!-- SafeFile, FileHash, XmlFile, CentralVersions and the process runner are internal: each assembly that uses them
-       has a row. Engine.Tests has the tests of the quoting rules. -->
+       has a row. Engine.Tests has the tests of the quoting rules. Tests.Shared runs dotnet and git with the runner. -->
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Engine" />
     <InternalsVisibleTo Include="Umpire.Engine.Versions" />
     <InternalsVisibleTo Include="Umpire.Cli" />
     <InternalsVisibleTo Include="Engine.Tests" />
+    <InternalsVisibleTo Include="Tests.Shared" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

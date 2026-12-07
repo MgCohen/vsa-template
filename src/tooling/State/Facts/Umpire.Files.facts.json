@@ -33,6 +33,13 @@
       "relations": []
     },
     {
+      "ref": "System.Collections.Generic.IDictionary`2, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Collections.Generic.IEnumerable`1, System.Runtime",
       "local": false,
       "paths": [],
@@ -62,6 +69,20 @@
     },
     {
       "ref": "System.DateTime, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Diagnostics.Process, System.Diagnostics.Process",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
       "local": false,
       "paths": [],
       "tags": [],
@@ -213,7 +234,21 @@
       "relations": []
     },
     {
+      "ref": "System.IO.StreamReader, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Int32, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.InvalidOperationException, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -227,7 +262,49 @@
       "relations": []
     },
     {
+      "ref": "System.Nullable`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Object, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.OperatingSystem, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.OperationCanceledException, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.TaskAwaiter`1, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -262,6 +339,13 @@
       "relations": []
     },
     {
+      "ref": "System.StringSplitOptions, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.SystemException, System.Runtime",
       "local": false,
       "paths": [],
@@ -282,6 +366,13 @@
       "relations": []
     },
     {
+      "ref": "System.Text.StringBuilder, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
       "local": false,
       "paths": [],
@@ -289,7 +380,49 @@
       "relations": []
     },
     {
+      "ref": "System.Threading.CancellationToken, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.CancellationTokenSource, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Threading.Thread, System.Threading.Thread",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.TimeSpan, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.TimeoutException, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -857,6 +990,462 @@
         {
           "kind": "Use",
           "target": "System.Text.Encoding, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.ProcessArguments, Umpire.Files",
+      "local": true,
+      "paths": [
+        "Files/ProcessArguments.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Quoted(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Char, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, System.Linq",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.StringBuilder, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.ProcessResult, Umpire.Files",
+      "local": true,
+      "paths": [
+        "Files/ProcessResult.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, System.Runtime",
+          "args": [
+            "Umpire.IO.ProcessResult, Umpire.Files"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Succeeded"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Int32,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "ExitCode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Int32,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Errors"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Output"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Text"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.ProcessResult, Umpire.Files",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.ProcessRunner, Umpire.Files",
+      "local": true,
+      "paths": [
+        "Files/ProcessRunner.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "IsMSBuildValue(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Command(System.String,System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Dotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.Process, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "Start(System.Diagnostics.ProcessStartInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.Process, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "Stop(System.Diagnostics.Process)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "Command(System.String,System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "Dotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
+          "args": [],
+          "access": "Public",
+          "member": "Start(System.Diagnostics.ProcessStartInfo)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "DotnetRoot"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "HostPath"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "IsMSBuildValue(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "MSBuildPrefix"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "NoNodeReuse"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Command(System.String,System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Dotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "DotnetHost()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.TimeSpan, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "DefaultTimeLimit"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.TimeSpan, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.TimeSpan, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Stop(System.Diagnostics.Process)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.ProcessResult, Umpire.Files",
+          "args": [],
+          "access": "Public",
+          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.ProcessResult, Umpire.Files",
+          "args": [],
+          "access": "Public",
+          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Char, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IDictionary`2, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, System.Collections",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Environment, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.StreamReader, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, System.Linq",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.OperatingSystem, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.OperationCanceledException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.CompilerServices.TaskAwaiter`1, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringSplitOptions, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.CancellationTokenSource, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.TimeoutException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.ProcessArguments, Umpire.Files",
           "args": []
         }
       ]

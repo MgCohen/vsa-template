@@ -172,13 +172,6 @@
       "relations": []
     },
     {
-      "ref": "System.Collections.ObjectModel.Collection`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.ComponentModel.Win32Exception, Microsoft.Win32.Primitives",
       "local": false,
       "paths": [],
@@ -9811,21 +9804,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.ObjectModel.Collection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.OperationCanceledException, System.Runtime",
           "args": []
         },
@@ -9842,6 +9820,16 @@
         {
           "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Infrastructure.ChildSignal, Umpire.Cli",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.ProcessArguments, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.ProcessRunner, Umpire.Files",
           "args": []
         }
       ]
@@ -9879,17 +9867,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.ObjectModel.Collection`1, System.Runtime",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.ComponentModel.Win32Exception, Microsoft.Win32.Primitives",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
           "args": []
         },
         {
@@ -9920,6 +9903,11 @@
         {
           "kind": "Use",
           "target": "System.String, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.ProcessRunner, Umpire.Files",
           "args": []
         }
       ]
@@ -9999,32 +9987,22 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.IEnumerable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.ObjectModel.Collection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Diagnostics.Process, System.Diagnostics.Process",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.StreamReader, System.Runtime",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Infrastructure.ChildProcess, Umpire.Cli",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.ProcessResult, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.ProcessRunner, Umpire.Files",
           "args": []
         }
       ]
@@ -10205,6 +10183,27 @@
     },
     {
       "ref": "Umpire.IO.CentralVersions, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.ProcessArguments, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.ProcessResult, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.ProcessRunner, Umpire.Files",
       "local": false,
       "paths": [],
       "tags": [],
