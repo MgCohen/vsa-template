@@ -16,8 +16,8 @@ sealed record AppEngine(string File, string RollForward, string Bin, string Bloc
     public static AppEngine Of(string block, string? configuration) {
         var project = Path.Combine(block, RootProject.Name(block) + ".csproj");
         string[] build = configuration is null ? [] : [$"-p:Configuration={configuration}"];
-        var read = Dotnet.Run(block, [
-            "msbuild", project, "-restore", "-nologo", "-nodeReuse:false",
+        var read = Dotnet.RunWithoutNodeReuse(block, [
+            "msbuild", project, "-restore", "-nologo",
             .. properties.Select(name => $"-getProperty:{name}"), .. build]);
         if (read.ExitCode != 0) {
             throw new UmpireException($"The restore of {project} failed with exit code {read.ExitCode}. "
