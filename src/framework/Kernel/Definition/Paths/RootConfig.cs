@@ -43,8 +43,8 @@ internal sealed class RootConfig {
         return topmost is null ? null : new RootConfig(topmost);
     }
 
-    public static IgnoredFolders IgnoredIn(string folder) =>
-        Find(folder) is { } root ? new IgnoredFolders(root.Artifacts) : IgnoredFolders.Default;
+    public static IgnoredFolders IgnoredIn(string folder, IReadOnlyList<string>? list = null) =>
+        new(folder, list ?? [], Find(folder)?.Artifacts ?? IgnoredFolders.DefaultArtifacts);
 
     public static RootConfig? OwnerOf(string stateFolder) {
         var full = PathText.Full(stateFolder);

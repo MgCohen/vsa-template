@@ -39,13 +39,6 @@ public sealed class IgnoredFoldersTests {
     }
 
     [Test]
-    public void A_configured_artifacts_folder_replaces_the_default_name() {
-        var ignored = new IgnoredFolders("out");
-        Assert.That(ignored.Contains("out/Shop/X.cs"), Is.True);
-        Assert.That(ignored.Contains("artifacts/Shop/X.cs"), Is.False);
-    }
-
-    [Test]
     public void The_root_config_sets_the_artifacts_folder() {
         var root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName())).FullName;
         try {
@@ -58,10 +51,20 @@ public sealed class IgnoredFoldersTests {
         }
     }
 
-    [TestCase("Src/.hidden/X.cs")]
-    [TestCase(@"Src\Samples~\X.cs")]
-    [TestCase("Src/obj/X.cs")]
-    public void A_file_in_an_ignored_folder_is_ignored(string path) {
-        Assert.That(IgnoredFolders.Default.Contains(path), Is.True);
+    [TestCase("Draft/X.cs")]
+    [TestCase("Draft")]
+    [TestCase("Packs/Draft/Y.cs")]
+    public void A_path_at_or_under_a_listed_folder_is_ignored(string path) {
+        var ignored = IgnoredFolders.Of(".", ["Draft", "./Packs/Draft/"]);
+        Assert.That(ignored.Contains(path) || ignored.ContainsFolder(path), Is.True);
+    }
+
+    [Test]
+    public void An_absolute_listed_folder_outside_the_root_matches_no_path() {
+        var root = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        var outside = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName(), "Lib");
+        var ignored = IgnoredFolders.Of(root, [outside]);
+        Assert.That(ignored.Contains(outside.TrimStart('/').Replace('\\', '/') + "/X.cs"), Is.False);
+        Assert.That(ignored.Contains(Path.Combine(root, "Lib", "X.cs")), Is.False);
     }
 }

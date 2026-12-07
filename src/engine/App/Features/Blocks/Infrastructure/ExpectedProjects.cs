@@ -10,18 +10,17 @@ public static class ExpectedProjects {
     const string ProjectPattern = "*.csproj";
     const string AssemblyPattern = "*.asmdef";
     const string NameField = "name";
-    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     static readonly string[] Defaults = ["Library", "Packages"];
     static readonly char[] Separators = [',', ';'];
 
     public static IReadOnlyList<string> Of(
         string block, IReadOnlyList<string> innerFolders, IReadOnlyList<string> ignoredFolders,
         IReadOnlyDictionary<string, ProjectSources> facts) {
-        IReadOnlyList<string> ignored = [.. ignoredFolders, .. Configured(block), .. Defaults];
+        var ignored = RootConfig.IgnoredIn(block, [.. ignoredFolders, .. Configured(block), .. Defaults]);
         var folders = EntryFiles.SourceFolders(block)
             .Where(folder => !innerFolders.Any(inner => PathText.IsAtOrUnder(folder, inner)))
             .Where(folder => !PathText.IsAtOrUnder(folder, Path.Combine(block, DefinitionType.FolderName)))
-            .Where(folder => !ReadOptions.IsIgnored(PathText.Of(block, folder) + "/", ignored))
+            .Where(folder => !ignored.ContainsFolder(folder))
             .ToList();
         var assemblies = folders.SelectMany(folder => Directory.GetFiles(folder, AssemblyPattern)).ToList();
         var names = assemblies.Count > 0
@@ -32,7 +31,7 @@ public static class ExpectedProjects {
     }
 
     static IEnumerable<string> Configured(string block) =>
-        (UmpireConfig.In(block).Value(IgnoredFoldersKey) ?? "").Split(Separators)
+        (UmpireConfig.In(block).Value(IgnoredFolders.ListKey) ?? "").Split(Separators)
             .Select(item => PathText.Normal(item.Trim())).Where(item => item.Length > 0);
 
     static string ProjectName(string file, IReadOnlyDictionary<string, ProjectSources> facts) =>

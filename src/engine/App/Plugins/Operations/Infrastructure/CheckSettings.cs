@@ -5,7 +5,6 @@ using Umpire.Config;
 public sealed record CheckSettings(
     IReadOnlyList<string> References, IReadOnlyList<string> IgnoredFolders, bool ProjectChecks, string? State = null) {
     public const string ReferencesKey = "umpire.check.references";
-    public const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     public const string ProjectChecksKey = "umpire.check.project_checks";
     static readonly char[] ListSeparators = [',', ';'];
     static readonly string[] Off = ["false", "0", "no", "off"];
@@ -22,7 +21,7 @@ public sealed record CheckSettings(
         var ignored = List(ignoredFolders);
         return new CheckSettings(
             given.Count > 0 ? given : Folders(config.Value(ReferencesKey), root),
-            ignored.Length > 0 ? ignored : List(config.Value(IgnoredFoldersKey)),
+            ignored.Length > 0 ? ignored : List(config.Value(Umpire.IO.IgnoredFolders.ListKey)),
             projectChecks ?? IsOn(config.Value(ProjectChecksKey)),
             ConfiguredState(folder)) {
             Root = RootOf(folder)?.Folder,

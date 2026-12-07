@@ -14,10 +14,11 @@ public sealed record BinDll(
 
     public bool HasSourceUnder(string blockFolder, IReadOnlyList<string>? ignoredFolders = null) {
         var prefix = blockFolder + System.IO.Path.DirectorySeparatorChar;
+        var ignored = Umpire.Config.RootConfig.IgnoredIn(blockFolder, ignoredFolders);
         return Documents
             .Where(System.IO.Path.IsPathRooted)
             .Select(System.IO.Path.GetFullPath)
             .Any(file => file.StartsWith(prefix, Umpire.IO.PathText.Comparison)
-                && !ReadOptions.IsIgnored(file.Substring(prefix.Length), ignoredFolders ?? []));
+                && !ignored.Contains(file));
     }
 }

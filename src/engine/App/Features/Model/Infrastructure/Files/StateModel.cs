@@ -26,7 +26,6 @@ public sealed record StateInput(string Block) {
 
 // The check model of one block, made at each run from State/ and .umpireconfig. No block file and no definition file.
 public static class StateModel {
-    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     const string ExternalRoot = "/_/externals/";
     static readonly char[] ListSeparators = [',', ';'];
     static readonly Regex SeverityKey =
@@ -117,7 +116,7 @@ public static class StateModel {
             input.Mode ?? CheckModes.Of(config.Value(CheckModes.Key)),
             Severities(config.Values()),
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
-            input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
+            input.IgnoredFolders ?? List(config.Value(IgnoredFolders.ListKey)),
             [.. inner.Select(folder => PathText.SlashOf(block, folder))],
             [.. Inputs(config, block)]) {
             Artifacts = RootConfig.Find(block)?.Artifacts ?? IgnoredFolders.DefaultArtifacts,

@@ -19,8 +19,8 @@ public sealed record Architecture(Inputs Inputs, IReadOnlyList<ArchType> Types, 
         var lineage = new Lineage(source.All);
         var parts = Parts.Of(inputs.Definition, chains);
         var paths = new FolderPaths(
-            block, [.. inputs.Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders,
-            new IgnoredFolders(config.Artifacts));
+            block, [.. inputs.Definition.FolderAliases, .. config.FolderAliases],
+            new IgnoredFolders(block, config.IgnoredFolders, config.Artifacts));
         var inner = config.InnerBlocks.Select(folder => BlockPath.In(block, folder)).ToList();
         var binder = new Binder(parts, paths, inner, lineage, source.Local);
         var types = source.Local.Where(binder.IsBound).ToList();

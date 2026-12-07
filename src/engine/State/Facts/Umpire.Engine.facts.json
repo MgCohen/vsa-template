@@ -729,13 +729,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IgnoredFoldersKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "NameField"
         },
         {
@@ -767,11 +760,6 @@
         {
           "kind": "Use",
           "target": "Facts.Domain.Shared.DefinitionType, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Domain.Shared.ReadOptions, Umpire.Engine",
           "args": []
         },
         {
@@ -851,7 +839,17 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Config.UmpireConfig, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -8011,11 +8009,6 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Domain.Shared.ReadOptions, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.Path, netstandard",
           "args": []
         },
@@ -8027,6 +8020,11 @@
         {
           "kind": "Use",
           "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -10085,13 +10083,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsIgnored(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
           "args": [],
           "access": "Public",
@@ -10116,13 +10107,6 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IsIgnored(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "References"
         },
         {
@@ -10138,13 +10122,6 @@
           "args": [],
           "access": "Public",
           "member": "IgnoredFolders"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsIgnored(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -10167,22 +10144,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -11862,20 +11824,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Facts.Infrastructure.DefinitionFolder+Skip, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "IsSkipped(Facts.Infrastructure.DefinitionFolder+Skip,System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Facts.Infrastructure.DefinitionFolder+Skip, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Nested(System.String,Facts.Infrastructure.DefinitionFolder+Skip)"
-        },
-        {
-          "kind": "Expose",
           "target": "Facts.Infrastructure.DefinitionFolder, Umpire.Engine",
           "args": [],
           "access": "Public",
@@ -11900,7 +11848,7 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsSkipped(Facts.Infrastructure.DefinitionFolder+Skip,System.String,System.String)"
+          "member": "IsSkipped(Umpire.IO.IgnoredFolders,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -11942,7 +11890,7 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Nested(System.String,Facts.Infrastructure.DefinitionFolder+Skip)"
+          "member": "Nested(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
@@ -11998,13 +11946,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "CurrentFolder"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "Files(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
@@ -12026,7 +11967,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsSkipped(Facts.Infrastructure.DefinitionFolder+Skip,System.String,System.String)"
+          "member": "IsSkipped(Umpire.IO.IgnoredFolders,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -12040,7 +11981,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Nested(System.String,Facts.Infrastructure.DefinitionFolder+Skip)"
+          "member": "Nested(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
@@ -12099,13 +12040,22 @@
           "member": "Files(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
-          "kind": "Use",
-          "target": "Facts.Domain.Shared.DefinitionType, Umpire.Engine",
-          "args": []
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "IsSkipped(Umpire.IO.IgnoredFolders,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "Nested(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Use",
-          "target": "Facts.Domain.Shared.ReadOptions, Umpire.Engine",
+          "target": "Facts.Domain.Shared.DefinitionType, Umpire.Engine",
           "args": []
         },
         {
@@ -12176,87 +12126,6 @@
         {
           "kind": "Use",
           "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Facts.Infrastructure.DefinitionFolder+Skip, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Facts/Infrastructure/DefinitionFolder.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Facts.Infrastructure.DefinitionFolder+Skip, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.IO.IgnoredFolders)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Folders"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.IO.IgnoredFolders)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Block"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Folders"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.IO.IgnoredFolders)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
-          "args": [],
-          "access": "Public",
-          "member": "Names"
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.DefinitionFolder+Skip, Umpire.Engine",
           "args": []
         }
       ]
@@ -21319,15 +21188,15 @@
           "kind": "Expose",
           "target": "Facts.Infrastructure.IModelFacts, Umpire.Engine",
           "args": [],
-          "access": "Public",
-          "member": "Load(Facts.Domain.Shared.Compile.CompileProject,Facts.Infrastructure.IFactSource`2<Facts.Infrastructure.ModelQuery,Facts.Infrastructure.IModelFacts>)"
+          "access": "Internal",
+          "member": "NotCompiled(Facts.Infrastructure.IModelFacts,System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
           "target": "Facts.Infrastructure.IModelFacts, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "NotCompiled(Facts.Infrastructure.IModelFacts,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Load(Facts.Domain.Shared.Compile.CompileProject,Facts.Infrastructure.IFactSource`2<Facts.Infrastructure.ModelQuery,Facts.Infrastructure.IModelFacts>)"
         },
         {
           "kind": "Expose",
@@ -21397,14 +21266,14 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "ReferenceFacts(Facts.Domain.Shared.Compile.CompileProject,System.String)"
+          "member": "NotCompiled(Facts.Infrastructure.IModelFacts,System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
-          "access": "Public",
-          "member": "NotCompiled(Facts.Infrastructure.IModelFacts,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "access": "Internal",
+          "member": "ReferenceFacts(Facts.Domain.Shared.Compile.CompileProject,System.String)"
         },
         {
           "kind": "Expose",
@@ -21439,6 +21308,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "NotCompiled(Facts.Infrastructure.IModelFacts,System.String,Umpire.IO.IgnoredFolders)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "ReferenceFacts(Facts.Domain.Shared.Compile.CompileProject,System.String)"
         },
         {
@@ -21447,13 +21323,6 @@
           "args": [],
           "access": "Internal",
           "member": "RootOf(Umpire.CheckModel.FactsTarget)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NotCompiled(Facts.Infrastructure.IModelFacts,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -21496,6 +21365,13 @@
           "args": [],
           "access": "Internal",
           "member": "ReferenceFacts(Facts.Domain.Shared.Compile.CompileProject,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "NotCompiled(Facts.Infrastructure.IModelFacts,System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Use",
@@ -24788,6 +24664,11 @@
           "kind": "Use",
           "target": "Umpire.CheckModel.FactsScope, Umpire.Engine",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": []
         }
       ]
     },
@@ -26578,13 +26459,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IgnoredFoldersKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>)"
         },
         {
@@ -26674,6 +26548,11 @@
         {
           "kind": "Use",
           "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -37459,20 +37338,6 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Any(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsIgnored(System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "UsesUmpire(Facts.Domain.Shared.Compile.CompileProject)"
         },
         {
@@ -37481,34 +37346,6 @@
           "args": [],
           "access": "Internal",
           "member": "Separators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Any(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Any(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IgnoredFolders(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsIgnored(System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"
         },
         {
           "kind": "Expose",
@@ -37522,7 +37359,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IgnoredFoldersKey"
+          "member": "IgnoredFolders(System.String)"
         },
         {
           "kind": "Expose",
@@ -37543,28 +37380,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Any(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IgnoredFolders(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsIgnored(System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "SkipReason(Facts.Domain.Shared.Compile.CompileProject,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "IgnoredFolders(System.String)"
         },
         {
           "kind": "Use",
@@ -37578,7 +37401,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.IO.Path, netstandard",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": []
         },
         {
@@ -37588,17 +37411,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -39562,13 +39380,6 @@
           "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "ignored"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
           "access": "Public",
           "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
@@ -39585,13 +39396,6 @@
           "args": [],
           "access": "Internal",
           "member": "Aliased(Umpire.CheckModel.FolderAlias,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "ignored"
         },
         {
           "kind": "Expose",
@@ -39647,7 +39451,7 @@
           "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": [],
           "access": "Internal",
-          "member": "names"
+          "member": "ignored"
         },
         {
           "kind": "Use",
@@ -39657,11 +39461,6 @@
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
@@ -48377,13 +48176,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IgnoredFoldersKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "InnerOf(Umpire.CheckModel.StateFiles,System.String)"
         },
         {
@@ -48956,6 +48748,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         },
         {

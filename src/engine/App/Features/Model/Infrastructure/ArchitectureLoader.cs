@@ -32,14 +32,14 @@ public static class ArchitectureLoader {
     public static bool SavesOnly(ModelSettings model, FactsTarget? target) =>
         model.Saves && (target is not null || model.Library is { Length: > 0 });
 
-    public static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IReadOnlyList<string> ignored) {
+    internal static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IgnoredFolders ignored) {
         try {
             var compiled = new HashSet<string>(
                 facts.Current.ProjectFacts.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
             if (facts.Folder is not { } folder) {
                 return [];
             }
-            return [.. SourceFiles.In(folder).Where(f => !FactsScope.IsIgnored(ignored, f))
+            return [.. SourceFiles.In(folder).Where(f => !ignored.Contains(f))
                 .Select(f => BlockPath.Of(block, f)).Where(f => !compiled.Contains(f))
                 .OrderBy(f => f, StringComparer.Ordinal)];
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {

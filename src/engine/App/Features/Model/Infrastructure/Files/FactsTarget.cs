@@ -65,7 +65,6 @@ public sealed record FactsTarget(
 // ignored folder does not skip it. The notCompiled list of a facts file also leaves out the files in the ignored folders.
 public static class FactsScope {
     const string UmpireAssembly = "Umpire";
-    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     static readonly string[] Defaults = ["Library", "Packages"];
     static readonly char[] Separators = [',', ';'];
 
@@ -78,23 +77,16 @@ public static class FactsScope {
         }
         var ignored = IgnoredFolders(block);
         var folders = project.Model.SourceFolders;
-        return folders.Count > 0 && folders.All(folder => IsIgnored(ignored, folder))
-            ? $"all source folders of {project.Name} are in the ignored folders ({string.Join(", ", ignored.Where(i => Any([i], folders)))})"
+        return folders.Count > 0 && folders.All(ignored.ContainsFolder)
+            ? $"all source folders of {project.Name} are in the ignored folders "
+                + $"({string.Join(", ", folders.Select(folder => PathText.SlashOf(block, folder)))})"
             : null;
     }
 
-    // The full paths of the ignored folders of a block, relative to the block folder.
-    public static IReadOnlyList<string> IgnoredFolders(string block) {
-        var configured = UmpireConfig.In(block).Value(IgnoredFoldersKey) ?? "";
-        return [.. configured.Split(Separators).Select(item => item.Trim().Trim('/', '\\')).Where(item => item.Length > 0)
-            .Concat(Defaults).Select(item => BlockPath.Full(Path.Combine(block, item))).Distinct(StringComparer.OrdinalIgnoreCase)];
-    }
-
-    public static bool Any(IReadOnlyList<string> ignored, IEnumerable<string> paths) => paths.Any(path => IsIgnored(ignored, path));
-
-    public static bool IsIgnored(IReadOnlyList<string> ignored, string path) {
-        var full = BlockPath.Full(path);
-        return ignored.Any(folder => PathText.Equal(full, folder) || BlockPath.IsUnder(folder, full));
+    internal static Umpire.IO.IgnoredFolders IgnoredFolders(string block) {
+        var configured = UmpireConfig.In(block).Value(Umpire.IO.IgnoredFolders.ListKey) ?? "";
+        return RootConfig.IgnoredIn(
+            block, [.. configured.Split(Separators).Select(item => item.Trim()).Where(item => item.Length > 0).Concat(Defaults)]);
     }
 
     static bool IsUmpire(string name) =>
