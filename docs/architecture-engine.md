@@ -633,6 +633,18 @@ The root config is the first `.umpireconfig` upward that sets `umpire.paths.stat
 
 `umpire.paths.facts`, `umpire.paths.definitions` and `umpire.paths.stamps` give the folder of each file kind, relative to the State folder. The defaults are `Facts`, `Definitions` and `Stamps`. The file names do not change. `StateLayout.For` takes these keys from the root config that owns the State folder.
 
+**Ignored folders.** One policy, `IgnoredFolders` (namespace `Umpire.IO`), decides which folders the engine and the analyzer do not read. `RootConfig.IgnoredIn(folder, list)` makes it for a block. A folder is ignored if one of these rules applies:
+
+| Rule | Example |
+|---|---|
+| The name is `bin` or `obj`, in any case | `Shop/obj/` |
+| The name starts with `.` (not the path steps `.` and `..`) | `.git/`, `.vs/` |
+| The name ends with `~` | `artifacts~/`, `Samples~/` |
+| The name is the artifacts folder: the last name of `umpire.paths.artifacts` in the root config (default `artifacts`) | `artifacts/` |
+| The path is at or under a folder of the list (`umpire.check.ignored_folders`, relative to the block) | `Tools/` |
+
+A path outside the block is never ignored. The analyzer finds the generated files of a compile with `IgnoredFolders.IsInBuildOutput` (a `bin` or `obj` folder).
+
 ```toml
 umpire.paths.state = "State"                                  # the default
 umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the architecture of the block
