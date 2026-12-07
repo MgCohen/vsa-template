@@ -10,5 +10,5 @@ sealed class JsonFormat : IFormat {
         _ => throw new ArgumentException($"JSON content is text or a JsonNode, not {content.GetType().Name}."),
     };
 
-    public object Write(JsonNode node) => node.ToJsonString(SerializerJson.Options);
+    public object Write(JsonNode? node) => node?.ToJsonString(SerializerJson.Options) ?? "null";
 }
