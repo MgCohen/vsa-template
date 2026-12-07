@@ -1,5 +1,6 @@
 namespace Umpire.Serialization;
 
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -13,6 +14,14 @@ static class SerializerJson {
             new JsonStringEnumConverter(namingPolicy: null, allowIntegerValues: false),
             new TextBoolConverter(),
         },
+    };
+
+    public static JsonSerializerOptions WriteOptions { get; } = new() {
+        WriteIndented = true,
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        Converters = { new JsonStringEnumConverter() },
     };
 
     public static Result<object> Bind(Type type, JsonNode values) {
