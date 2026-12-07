@@ -2,7 +2,6 @@ using Blocks.Domain.Shared;
 using Facts.Domain.Shared;
 using LoadApp.Domain.Shared;
 using Operations.Contracts.Commands;
-using Operations.Domain.Shared;
 
 namespace LoadApp.Slices.LoadApp;
 
