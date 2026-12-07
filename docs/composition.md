@@ -272,7 +272,7 @@ public sealed record ListNotesRequest : IRequest<ListNotesResponse> {
 |---|---|---|---|
 | `Group` | The module name, kebab case | Route segment | First word, optional |
 | `Name` | The type name with no `Request` suffix, kebab case | Route segment | Second word, optional |
-| `Effect` | `Write` | Not read now: the web host maps one catch-all route for all methods. Kept for later route filters | Not used |
+| `Effect` | `Write` | The HTTP method: `Read` is GET, `Write` or no `Effect` is POST, `Delete` is DELETE. A wrong method gives 405 with the `Allow` header | Not used |
 
 A request declares `Group`, `Name` and `Effect` as public static properties, by convention. `RequestNames` reads `Group` and `Name` by reflection, so the same request works on each target. `Umpire.Vsa.dll` has one build, `netstandard2.0`, so `IRequest<TResponse>` has no `static virtual` members.
 
@@ -479,11 +479,11 @@ The checks read the registered types. They do not find types.
 
 ## The HTTP API
 
-`WebHost` maps one catch-all route with ASP.NET Core minimal APIs (`MapMethods`), for GET, POST, PUT, PATCH and DELETE. The pattern is `RoutePattern`, by default `/api/{**name}`, and a web host can override it. The rest of the path is the name of the operation, and the values come from the query and the JSON body. An operation has text values, so a request binds only values with a text form (numbers, text, `Guid`, enums, dates): a list or a record in the body gives `request.not_valid`. A JSON `null` gives `null` to a reference or `Nullable<T>` value and `request.not_valid` to another value type. Route filters by method and nested values can come later. With no converter, the web host gives HTTP 500.
+`WebHost` maps one catch-all route with ASP.NET Core minimal APIs (`MapMethods`), for GET, POST and DELETE. The `Effect` of the request selects its method, and a wrong method gives 405 with the `Allow` header, before the bind. The pattern is `RoutePattern`, by default `/api/{**name}`, and a web host can override it. The rest of the path is the name of the operation, and the values come from the query and the JSON body. An operation has text values, so a request binds only values with a text form (numbers, text, `Guid`, enums, dates): a list or a record in the body gives `request.not_valid`. A JSON `null` gives `null` to a reference or `Nullable<T>` value and `request.not_valid` to another value type. Route filters by method and nested values can come later. With no converter, the web host gives HTTP 500.
 
 | Step | Source |
 |---|---|
-| Read the values | The JSON body (`POST`, `PUT`, `PATCH`), then the query. A body value wins over a query value with the same key |
+| Read the values | The JSON body (`POST`), then the query. A body value wins over a query value with the same key |
 | Run the handler | `OperationSends.SendAsync`, with the services of the scope of the HTTP request |
 | Success | 200 with the response as JSON |
 | Error of the handler | A problem response: 404 if the code ends with `.not_found`, else 400 |
