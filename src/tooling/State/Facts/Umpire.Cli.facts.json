@@ -8179,17 +8179,17 @@
         },
         {
           "kind": "Use",
-          "target": "System.Index, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.InvalidOperationException, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, System.Linq",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, System.Runtime",
           "args": []
         },
         {
