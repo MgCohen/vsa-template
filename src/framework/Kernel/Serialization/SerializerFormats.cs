@@ -9,4 +9,7 @@ static class SerializerFormats {
 
     public static string ToJson<T>(this ISerializer serializer, T value) =>
         (string)serializer.To<T, JsonFormat>(value);
+
+    public static Result<T> FromToml<T>(this ISerializer serializer, object? content) =>
+        serializer.From<T, TomlFormat>(content);
 }
