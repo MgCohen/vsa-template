@@ -25,6 +25,8 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
                 report = new Report();
                 if (command.Projects is null) {
                     report.Fail($"the block {block} has no State/ folder: add a .umpireconfig file, or give --state");
+                } else {
+                    report.Add(StateCheck.NotChecked(block, "it has no State/ folder. Add a .umpireconfig file"));
                 }
             } else {
                 state.Clean();

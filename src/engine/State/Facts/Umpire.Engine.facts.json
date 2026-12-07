@@ -21391,10 +21391,24 @@
         },
         {
           "kind": "Expose",
+          "target": "Blocks.Domain.Shared.BlockTree, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(Facts.Domain.Shared.BinDll,Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
           "target": "Facts.Domain.Shared.BinDll, Umpire.Engine",
           "args": [],
           "access": "Internal",
           "member": "Definition(Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,Facts.Infrastructure.IDefinitionLoader,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Domain.Shared.BinDll, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(Facts.Domain.Shared.BinDll,Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -21492,6 +21506,13 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "IsInInnerBlock(Facts.Domain.Shared.BinDll,Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "IsSkipped(System.String,System.String)"
         },
         {
@@ -21503,10 +21524,24 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(Facts.Domain.Shared.BinDll,Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.List`1, netstandard",
           "args": [],
           "access": "Internal",
           "member": "Unloaded(System.String,Facts.Domain.Shared.BinIndex)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInInnerBlock(Facts.Domain.Shared.BinDll,Blocks.Domain.Shared.BlockTree,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -33260,6 +33295,13 @@
           "args": [],
           "access": "Public",
           "member": "NoModel"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NotChecked"
         },
         {
           "kind": "Expose",
@@ -47788,6 +47830,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "NotChecked(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
@@ -47799,6 +47848,13 @@
           "args": [],
           "access": "Public",
           "member": "Run(Umpire.CheckModel.StateFiles,Umpire.CheckModel.StateInput,System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ArchCheck>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NotChecked(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -47851,6 +47907,16 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingKind, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
           "args": []
         },
@@ -47891,11 +47957,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.String, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.StringComparer, netstandard",
           "args": []
         },
@@ -47912,6 +47973,11 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.CheckConfig, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.DataCodes, Umpire.Engine",
           "args": []
         },
         {

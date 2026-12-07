@@ -9,6 +9,13 @@ public sealed class RepositoryConfigTests {
 
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
         ["src/architecture/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/engine/Versions/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Components/Config/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Components/Messages/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Hosts/Console/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Hosts/Web/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/Kernel/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/tooling/Files/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/framework/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/packs/Vsa/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },

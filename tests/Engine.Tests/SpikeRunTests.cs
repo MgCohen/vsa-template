@@ -14,13 +14,14 @@ public sealed class SpikeRunTests {
     static readonly string[] blocks = [alpha, bravo, charlie];
 
     [Test]
-    public async Task One_run_at_Charlie_checks_each_spike_block_and_with_no_state_folder_writes_no_stamp() {
+    public async Task One_run_at_Charlie_with_no_state_folder_reports_each_block_as_not_checked_and_writes_no_stamp() {
         DeleteStamps();
 
         var result = await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
 
-        Assert.That(result.Lines, Has.None.Contains(": error ").And.None.Contains(": warning "),
-            string.Join(Environment.NewLine, result.Lines));
+        var warnings = result.Lines.Where(line => line.Contains(": warning ", StringComparison.Ordinal)).ToList();
+        Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
+        Assert.That(warnings, Has.Count.EqualTo(3).And.All.Contains(Umpire.CheckModel.DataCodes.NotChecked));
         Assert.That(blocks.Select(b => Stamps(b).Length), Is.EqualTo(new[] { 0, 0, 0 }));
     }
 
