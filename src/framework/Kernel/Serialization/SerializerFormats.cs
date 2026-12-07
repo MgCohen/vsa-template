@@ -5,7 +5,4 @@ using Umpire.Messages.Contracts;
 static class SerializerFormats {
     public static Result<T> FromJson<T>(this ISerializer serializer, object? content) =>
         serializer.From<T, JsonFormat>(content);
-
-    public static string ToJson<T>(this ISerializer serializer, T value) =>
-        (string)serializer.To<T, JsonFormat>(value);
 }
