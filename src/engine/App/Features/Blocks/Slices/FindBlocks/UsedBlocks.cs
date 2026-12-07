@@ -11,13 +11,11 @@ static class UsedBlocks {
         var blocks = entries.Select(e => e.Folder).Where(f => !PathText.IsAtOrUnder(folder, f)).ToList();
         var used = referenced.Select(dll => Deepest(dll, blocks, bin.IgnoredFolders)).OfType<string>();
         return [.. inner.Select(e => e.Folder).Concat(used)
-            .Where(f => !Same(f, folder) && Directory.Exists(f))
-            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Where(f => !PathText.Equal(f, folder) && Directory.Exists(f))
+            .Distinct(PathText.Comparer)
             .Order(StringComparer.OrdinalIgnoreCase)];
     }
 
     static string? Deepest(BinDll dll, IReadOnlyList<string> blocks, IReadOnlyList<string> ignored) =>
         blocks.Where(block => dll.HasSourceUnder(block, ignored)).OrderByDescending(f => f.Length).FirstOrDefault();
-
-    static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 }

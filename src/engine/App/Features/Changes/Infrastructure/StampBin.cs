@@ -5,7 +5,7 @@ using Facts.Infrastructure;
 using Umpire.CheckModel;
 using Umpire.Config;
 using Umpire.Engine.Versions;
-using Umpire.Utility;
+using Umpire.IO;
 
 public static class StampBin {
     public static IReadOnlyList<StampInput> Of(BlockEntry block, BinIndex bin, string root, IReadOnlyList<string> ignoredFolders) {
@@ -28,7 +28,7 @@ public static class StampBin {
 
     static string[] Files(string folder) => Directory.Exists(folder) ? Directory.GetFiles(folder, "*.dll") : [];
 
-    static string Relative(string root, string path) => RelativePath.Of(root, path).Replace('\\', '/');
+    static string Relative(string root, string path) => PathText.Of(root, path).Replace('\\', '/');
 
     static bool IsAssemblyOf(BinDll dll, string? assembly) =>
         assembly is not null && string.Equals(dll.Name, assembly, StringComparison.OrdinalIgnoreCase);

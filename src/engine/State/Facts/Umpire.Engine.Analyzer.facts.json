@@ -1883,6 +1883,13 @@
       "relations": []
     },
     {
+      "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
       "local": false,
       "paths": [],
@@ -3751,11 +3758,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
           "args": []
         },
@@ -3777,6 +3779,11 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.TypeLocation, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -8654,6 +8661,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {

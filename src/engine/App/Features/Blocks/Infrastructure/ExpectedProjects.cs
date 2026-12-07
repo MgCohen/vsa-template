@@ -36,7 +36,8 @@ public static class ExpectedProjects {
             .Select(item => item.Trim().Trim('/', '\\')).Where(item => item.Length > 0);
 
     static string ProjectName(string file, IReadOnlyDictionary<string, ProjectSources> facts) =>
-        facts.FirstOrDefault(project => project.Value.ProjectFile is { } given && IsSame(given, file)).Key
+        facts.FirstOrDefault(project => project.Value.ProjectFile is { } given
+            && PathText.Equal(PathText.Full(given), PathText.Full(file))).Key
         ?? Path.GetFileNameWithoutExtension(file);
 
     static string? AssemblyName(string file) {
@@ -49,7 +50,4 @@ public static class ExpectedProjects {
             return Path.GetFileNameWithoutExtension(file);
         }
     }
-
-    static bool IsSame(string one, string other) =>
-        string.Equals(Path.GetFullPath(one), Path.GetFullPath(other), StringComparison.OrdinalIgnoreCase);
 }

@@ -6,6 +6,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Umpire.CheckModel;
 using Umpire.Config;
+using Umpire.IO;
 
 sealed class SourcePlaces {
     const string GeneratedFolder = "/generated/";
@@ -61,7 +62,7 @@ sealed class SourcePlaces {
     }
 
     bool SameFile(string path, SyntaxTree? tree) =>
-        tree is not null && path.Length > 0 && string.Equals(Full(path, tree), FileOf(tree), StringComparison.OrdinalIgnoreCase);
+        tree is not null && path.Length > 0 && PathText.Equal(Full(path, tree), FileOf(tree));
 
     string Full(string path, SyntaxTree tree) => Path.IsPathRooted(path)
         ? Path.GetFullPath(path)

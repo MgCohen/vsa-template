@@ -685,13 +685,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsSame(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Char, netstandard",
           "args": [],
           "access": "Internal",
@@ -759,13 +752,6 @@
           "args": [],
           "access": "Internal",
           "member": "IgnoredFoldersKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsSame(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -858,11 +844,6 @@
         {
           "kind": "Use",
           "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
@@ -1008,13 +989,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Full(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "LastSourceChange(System.String)"
         },
         {
@@ -1119,11 +1093,6 @@
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
@@ -1427,13 +1396,6 @@
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "Same(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
           "access": "Public",
           "member": "IsDeclared(System.String)"
         },
@@ -1555,13 +1517,6 @@
           "args": [],
           "access": "Internal",
           "member": "Nearest(System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Same(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -1692,16 +1647,6 @@
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
@@ -2419,13 +2364,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Same(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
@@ -2444,13 +2382,6 @@
           "args": [],
           "access": "Internal",
           "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Same(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -2492,11 +2423,6 @@
         {
           "kind": "Use",
           "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
@@ -4042,7 +3968,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -4104,7 +4030,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -17821,12 +17747,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -18098,13 +18019,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Trimmed(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "TypeKind"
         },
         {
@@ -18336,6 +18250,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Architecture.TypeRef, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -20458,13 +20377,6 @@
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "Same(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
           "access": "Public",
           "member": "Find(Facts.Domain.Shared.BlockEntry,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.DefinitionType>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>,System.Boolean)"
         },
@@ -20652,13 +20564,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Same(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
           "args": [],
           "access": "Internal",
@@ -20760,11 +20665,6 @@
         {
           "kind": "Use",
           "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
@@ -46743,7 +46643,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -47213,7 +47113,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]

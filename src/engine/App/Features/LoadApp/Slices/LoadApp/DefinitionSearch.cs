@@ -24,8 +24,8 @@ static class DefinitionSearch {
         if (AppClassError(classes) is { } error) {
             return error;
         }
-        if (unloaded.Any(u => Same(u.Folder, entry.Folder))) {
-            return Missing("The app has no definition that loads", [.. unloaded.Where(u => Same(u.Folder, entry.Folder))]);
+        if (unloaded.Any(u => PathText.Equal(u.Folder, entry.Folder))) {
+            return Missing("The app has no definition that loads", [.. unloaded.Where(u => PathText.Equal(u.Folder, entry.Folder))]);
         }
         if (hasDefinitionSource && !definitions.Any(d => IsIn(d, entry.Folder))) {
             return NoDefinitionLoaded(entry.Folder);
@@ -150,12 +150,10 @@ static class DefinitionSearch {
         };
 
     static bool IsIn(DefinitionType definition, string folder) =>
-        Same(definition.Folder, folder);
+        PathText.Equal(definition.Folder, folder);
 
     static bool IsUnder(string? path, string folder) =>
         path is not null && path.StartsWith(folder + Path.DirectorySeparatorChar, PathText.Comparison);
-
-    static bool Same(string? a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 
     static string Names(IEnumerable<AppClass> classes) =>
         string.Join(", ", classes.Select(c => c.Type.FullName).Order(StringComparer.Ordinal));

@@ -40,9 +40,9 @@ internal sealed class RootConfig {
     }
 
     public static RootConfig? OwnerOf(string stateFolder) {
-        var full = Trimmed(Path.GetFullPath(stateFolder));
+        var full = PathText.Full(stateFolder);
         return Path.GetDirectoryName(full) is { } parent && Find(parent) is { } owner
-            && string.Equals(Trimmed(owner.StateFolder), full, StringComparison.OrdinalIgnoreCase)
+            && PathText.Equal(PathText.Full(owner.StateFolder), full)
             ? owner
             : null;
     }
@@ -51,7 +51,7 @@ internal sealed class RootConfig {
         given is { Length: > 0 } ? Path.GetFullPath(given) : Find(folder)?.StateFolder;
 
     public static string? NearestFile(IEnumerable<string> sourceFolders) {
-        var folders = sourceFolders.Select(Path.GetFullPath).Select(f => f.TrimEnd('/', '\\')).ToList();
+        var folders = sourceFolders.Select(PathText.Full).ToList();
         if (folders.Count == 0) {
             return null;
         }
@@ -81,6 +81,4 @@ internal sealed class RootConfig {
     public static string ReadText(string file) => File.ReadAllText(file);
     public static string? DefinitionNameOf(UmpireConfig config) =>
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;
-
-    static string Trimmed(string folder) => folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 }

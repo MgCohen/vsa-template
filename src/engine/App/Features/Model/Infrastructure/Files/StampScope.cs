@@ -3,7 +3,7 @@ namespace Umpire.CheckModel;
 using System.Text;
 using Facts.Infrastructure.Json;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 public sealed record StampScope(string Block, string Root, string Folder, StateFiles State, IReadOnlyList<string> JobConfigs) {
     const string CarriageReturn = "\r\n";
@@ -58,7 +58,7 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
             .OfType<string>()
             .Select(System.IO.Path.GetFullPath)
             .Distinct(StringComparer.OrdinalIgnoreCase);
-        return [.. files.Select(file => new StampInput(RelativePath.Of(Root, file).Replace('\\', '/'), HashOf(Text(file))))];
+        return [.. files.Select(file => new StampInput(PathText.Of(Root, file).Replace('\\', '/'), HashOf(Text(file))))];
     }
 
     IReadOnlyList<string> InnerConfigs() {

@@ -27,9 +27,9 @@ public sealed class StateFacts {
     // the analyzer wrote it after the last change of a source file there. An older facts file is left from a project that is
     // gone or did not compile again, so it does not cover the folder.
     public bool CoversDefinition(string block) {
-        var folder = Full(Path.Combine(block, DefinitionFolder));
+        var folder = PathText.Full(Path.Combine(block, DefinitionFolder));
         var changed = LastSourceChange(folder);
-        return saved.Any(s => PathText.IsAtOrUnder(Full(s.Root), folder) && s.Written >= changed);
+        return saved.Any(s => PathText.IsAtOrUnder(PathText.Full(s.Root), folder) && s.Written >= changed);
     }
 
     public static StateFacts Of(string block) {
@@ -39,13 +39,13 @@ public sealed class StateFacts {
             if (config is null || layout is null || !Directory.Exists(layout.Facts)) {
                 return new StateFacts([]);
             }
-            var full = Full(block);
+            var full = PathText.Full(block);
             var roots = new List<SavedRoot>();
             foreach (var file in Directory.GetFiles(layout.Facts, "*" + StateLayout.FactsExtension)) {
                 var text = File.ReadAllText(file);
                 var folder = FolderOf(config.Folder, text);
-                var owner = Full(Path.Combine(config.Folder, RootConfig.BlockOf(config.Folder, folder)));
-                if (string.Equals(owner, full, StringComparison.OrdinalIgnoreCase)) {
+                var owner = PathText.Full(Path.Combine(config.Folder, RootConfig.BlockOf(config.Folder, folder)));
+                if (PathText.Equal(owner, full)) {
                     roots.Add(new SavedRoot(folder, File.GetLastWriteTimeUtc(file)));
                 }
             }
@@ -56,8 +56,9 @@ public sealed class StateFacts {
     }
 
     static string FolderOf(string root, string text) => ProjectFileField.Match(text) is { Success: true } project
-        ? Full(Path.GetDirectoryName(Path.Combine(root, Regex.Unescape(project.Groups["value"].Value))) ?? root)
-        : Full(Path.Combine(root, FactsPaths.FolderOf(PathsIn(text))));
+        ? PathText.Full(
+            Path.GetDirectoryName(Path.Combine(root, Regex.Unescape(project.Groups["value"].Value))) ?? root)
+        : PathText.Full(Path.Combine(root, FactsPaths.FolderOf(PathsIn(text))));
 
     static IEnumerable<string> PathsIn(string text) => PathsField.Matches(text).Cast<Match>()
         .SelectMany(list => Text.Matches(list.Groups["list"].Value).Cast<Match>())
@@ -66,9 +67,6 @@ public sealed class StateFacts {
     static DateTime LastSourceChange(string folder) => !Directory.Exists(folder) ? DateTime.MinValue
         : Directory.EnumerateFiles(folder, "*.cs", SearchOption.AllDirectories).Select(File.GetLastWriteTimeUtc)
             .DefaultIfEmpty(DateTime.MinValue).Max();
-
-    static string Full(string path) =>
-        Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
 
     sealed record SavedRoot(string Root, DateTime Written);
 }

@@ -5,6 +5,7 @@ using Jobs.Domain;
 using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
+using Umpire.IO;
 
 // The findings file as the cache of the block checks. The file keeps the stamp of each checked block. A block with the
 // same stamp as in the last file gives its findings from the file again, so a block with a rule warning also skips its
@@ -12,7 +13,7 @@ using Operations.Infrastructure;
 public sealed class FindingsCache {
     readonly OperationLog log;
     readonly SavedFindings? last;
-    readonly Dictionary<string, string> stamps = new(StringComparer.OrdinalIgnoreCase);
+    readonly Dictionary<string, string> stamps = new(PathText.Comparer);
 
     FindingsCache(OperationLog log, string? path) {
         this.log = log;
@@ -72,7 +73,7 @@ public sealed class FindingsCache {
         : finding;
 
     static bool IsOf(Finding finding, string key) =>
-        finding.Block is { } folder && string.Equals(Key(folder), key, StringComparison.OrdinalIgnoreCase);
+        finding.Block is { } folder && PathText.Equal(Key(folder), key);
 
-    static string Key(string folder) => Path.GetFullPath(folder).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+    static string Key(string folder) => PathText.Full(folder);
 }

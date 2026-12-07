@@ -1,7 +1,7 @@
 namespace Changes.Infrastructure;
 
 using Operations.Infrastructure;
-using Umpire.Utility;
+using Umpire.IO;
 
 public static class StampRun {
     const string ListSeparator = ";";
@@ -13,5 +13,5 @@ public static class StampRun {
         options.ProjectChecks.ToString(),
     ]);
 
-    static string Relative(string root, string path) => RelativePath.Of(root, path).Replace('\\', '/');
+    static string Relative(string root, string path) => PathText.Of(root, path).Replace('\\', '/');
 }

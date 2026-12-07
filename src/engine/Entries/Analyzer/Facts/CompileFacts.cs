@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using Facts.Infrastructure;
 using Umpire.CheckModel;
+using Umpire.IO;
 
 public sealed class CompileFacts : IModelFacts {
     readonly Compilation compilation;
@@ -74,7 +75,7 @@ public sealed class CompileFacts : IModelFacts {
     }
 
     static bool IsOwnFile(Compilation compilation, SyntaxTree tree, string? file) =>
-        TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation)) is { } full && string.Equals(full, file, StringComparison.OrdinalIgnoreCase);
+        TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation)) is { } full && PathText.Equal(full, file);
 
     bool IsPackageType(INamedTypeSymbol type) =>
         type.Locations.All(l => l.SourceTree is { } tree && places.IsPackageSource(tree));

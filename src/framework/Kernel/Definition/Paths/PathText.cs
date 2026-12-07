@@ -14,17 +14,21 @@ internal static class PathText {
         ? StringComparison.OrdinalIgnoreCase
         : StringComparison.Ordinal;
 
+    public static StringComparer Comparer { get; } = Comparison == StringComparison.OrdinalIgnoreCase
+        ? StringComparer.OrdinalIgnoreCase
+        : StringComparer.Ordinal;
+
     public static string Of(string relativeTo, string path) {
         var from = Path.GetFullPath(relativeTo);
         var to = Path.GetFullPath(path);
-        if (!string.Equals(Path.GetPathRoot(from), Path.GetPathRoot(to), Comparison)) {
+        if (!Equal(Path.GetPathRoot(from), Path.GetPathRoot(to))) {
             return to;
         }
         var fromSegments = from.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
         var toSegments = to.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
         var common = 0;
         while (common < fromSegments.Length && common < toSegments.Length
-            && string.Equals(fromSegments[common], toSegments[common], Comparison)) {
+            && Equal(fromSegments[common], toSegments[common])) {
             common++;
         }
         var relative = string.Join(
@@ -43,9 +47,16 @@ internal static class PathText {
 
     public static bool IsUnder(string folder, string path) => !IsOutside(Of(folder, path));
 
+    public static bool Equal(string? one, string? other) => string.Equals(one, other, Comparison);
+
+    public static string Full(string path) {
+        var full = Path.GetFullPath(path);
+        return full == Path.GetPathRoot(full) ? full : full.TrimEnd(Separators);
+    }
+
     public static bool IsAtOrUnder(string path, string folder) =>
-        string.Equals(path, folder, Comparison)
-        || Separators.Any(separator => path.StartsWith(folder + separator, Comparison));
+        Equal(path, folder)
+        || Separators.Any(separator => path.StartsWith(folder.TrimEnd(Separators) + separator, Comparison));
 
     static bool EndsInSeparator(string path) => path.Length > 0 && Separators.Contains(path[path.Length - 1]);
 }
