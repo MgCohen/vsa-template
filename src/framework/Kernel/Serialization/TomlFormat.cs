@@ -1,5 +1,6 @@
 namespace Umpire.Serialization;
 
+using System.Globalization;
 using System.Text.Json.Nodes;
 using Umpire.Config;
 
@@ -21,7 +22,7 @@ sealed class TomlFormat : IFormat {
         string text => text,
         bool flag => flag,
         long number => number,
-        ConfigFloat number => number.Value,
+        ConfigFloat number => number.IsFinite ? number.Value : number.Value.ToString(CultureInfo.InvariantCulture),
         _ => throw new ArgumentException($"TOML content is text or a table, not {value.GetType().Name}."),
     };
 }
