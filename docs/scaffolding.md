@@ -45,20 +45,19 @@ The tool is a VSA app with a console host, in `src/tooling/`. `App/Program.cs` i
 |---|---|---|
 | App class | `UmpireTool : App<VsaKernel>` | The lifecycle. The tests run it on a `LocalHost` |
 | Host | `ToolHost : ConsoleHost` | Converts the command line into the request of one command |
-| Commands | `ToolCommands`, `ToolConverter` (`App/Host/`) | The forms of the requests, the selection, and the operation converter of the tool |
+| Commands | `ToolCommands` (`App/Host/`) | The forms of the requests, the selection, and the values of the command line |
 | Plugin | `App/Plugins/Commands/` | `IToolRequest<TSelf>`, `IChildProcessRequest`, `ToolResponse`, `ToolHandler<,>`, `CommandForm`, `CommandOption`, `CommandInput`, `UmpireException`, `Dotnet`, `ChildProcess` |
 | Modules | `App/Features/` | `Tool` (help, version), `Scaffold` (new app, init, add), `Checks` (test, check), `Versions` (doctor, update) |
 
 ```mermaid
 flowchart LR
     A[Command line] --> H[ToolHost]
-    H -->|form| O[Operation: the name of the form, the command line as values]
-    O --> T[ToolConverter]
-    T -->|IToolRequest.From| R[Request]
+    H -->|form| V[Values: the name and the options of the form]
+    V -->|serializer| R[Request]
     R --> X[Hub and handler]
 ```
 
-Each request declares its `CommandForm` (the words, the summary, the place in the usage, the name and the options) and a static `From(ToolCall)`. The host replaces the VSA operation converter with `ToolConverter`. The host makes the operation from the command line: its name is the group and the name of the selected form, and its values are the words of the line in order. The converter makes the request from those words with the form of the request, and an `UmpireException` there gives an error result. A form selects the command line that starts with its words. The form of `version` selects only `--version`. A command line that no form selects goes to `help`, and `help` gives the error with the usage. The base handler `ToolHandler<,>` changes an `UmpireException` into the error `umpire: <message>` with exit code 1. Another exception gives `umpire: ` and the full exception text, with exit code 1. An error of the command line (for example no name) gives the same form. The tool uses no module settings (no settings provider).
+Each request declares its `CommandForm` (the words, the summary, the place in the usage, the name and the options). `ToolCommands` selects the form and parses the line with `CommandInput`: the name goes in the value `name`, and each option goes in a value with its long name (`--configuration` gives `configuration`; an option with `Many` gives a list). The serializer binds the values to the parameters of the request, so a parameter has the long name of its option. An error of the line gives an error result. A form selects the command line that starts with its words. The form of `version` selects only `--version`. A command line that no form selects goes to `help`, and `help` gives the error with the usage. The base handler `ToolHandler<,>` changes an `UmpireException` into the error `umpire: <message>` with exit code 1. Another exception gives `umpire: ` and the full exception text, with exit code 1. An error of the command line (for example no name) gives the same form. The tool uses no module settings (no settings provider).
 
 After Ctrl+C or SIGTERM, `umpire test` and `umpire check` give the exit code of their child process (`IChildProcessRequest`, `ConsoleHost.CancelsOnSignal`). The signal cancels the operation. The tool sends SIGTERM to the child (not on Windows, where Ctrl+C reaches the child directly), waits for it up to 10 seconds (`Dotnet.StopTime`), then kills the child and its process tree. After a signal, the tool starts no new child. If `umpire test` stops before its last test project, it gives the exit code of the last child, or 130 if that code is 0. Each other console app keeps exit code 0 after a signal.
 
@@ -79,7 +78,7 @@ Each command of the tool is one slice in a feature module of `src/tooling/App/Fe
 
 | File | Content |
 |---|---|
-| `<Name>Request.cs` | `sealed record <Name>Request(...) : IRequest<<Name>Response>, IToolRequest<<Name>Request>`, with `static CommandForm Form` and `static <Name>Request From(ToolCall call)`. Add `IChildProcessRequest` if the command runs a child process |
+| `<Name>Request.cs` | `sealed record <Name>Request(...) : IRequest<<Name>Response>, IToolRequest<<Name>Request>`, with `static CommandForm Form`. Each parameter has the long name of its option (`Name` for the name). Add `IChildProcessRequest` if the command runs a child process |
 | `<Name>Response.cs` | `sealed record <Name>Response(int ExitCode) : ToolResponse(ExitCode)` |
 | `<Name>Handler.cs` | `sealed class <Name>Handler : ToolHandler<<Name>Request, <Name>Response>`, with `Run(request, ct)` |
 

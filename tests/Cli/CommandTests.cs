@@ -74,7 +74,7 @@ public sealed class CommandTests {
         var input = CommandInput.Parse(NewAppRequest.Form, ["Hello", "--source", "a", "--source", "b"]);
 
         Assert.That(input.Name, Is.EqualTo("Hello"));
-        Assert.That(input.All(NewAppRequest.Source), Is.EqualTo(new[] { "a", "b" }));
+        Assert.That(input.All(NewAppRequest.SourceOption), Is.EqualTo(new[] { "a", "b" }));
     }
 
     [TestCase("add", "module", "bad")]
