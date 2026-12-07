@@ -203,8 +203,8 @@ public sealed class RunEngineTests {
         var result = await Run(block: Repo.Path("tests", "Fixtures", "ShellApp"));
 
         string[] loadAppCodes = [
-            LoadApp.Slices.LoadApp.LoadAppCodes.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCodes.NoAppClass,
-            LoadApp.Slices.LoadApp.LoadAppCodes.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCodes.ManyKernels,
+            LoadApp.Slices.LoadApp.LoadAppCommand.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCommand.NoAppClass,
+            LoadApp.Slices.LoadApp.LoadAppCommand.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCommand.ManyKernels,
         ];
         Assert.That(result.Lines.Where(line => loadAppCodes.Any(line.Contains)), Is.Empty, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.EqualTo(RulesSkipped), string.Join(Environment.NewLine, result.Lines));
@@ -216,8 +216,8 @@ public sealed class RunEngineTests {
         var result = await Run(block: Repo.Path("tests", "Fixtures", "OpenHost"));
 
         string[] loadAppCodes = [
-            LoadApp.Slices.LoadApp.LoadAppCodes.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCodes.NoAppClass,
-            LoadApp.Slices.LoadApp.LoadAppCodes.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCodes.ManyKernels,
+            LoadApp.Slices.LoadApp.LoadAppCommand.NoAppAssembly, LoadApp.Slices.LoadApp.LoadAppCommand.NoAppClass,
+            LoadApp.Slices.LoadApp.LoadAppCommand.ManyAppClasses, LoadApp.Slices.LoadApp.LoadAppCommand.ManyKernels,
         ];
         Assert.That(result.Lines.Where(line => loadAppCodes.Any(line.Contains)), Is.Empty, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.EqualTo(RulesSkipped), string.Join(Environment.NewLine, result.Lines));

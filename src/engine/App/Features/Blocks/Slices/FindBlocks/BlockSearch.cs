@@ -20,7 +20,7 @@ static class BlockSearch {
 
     public static Result<FindBlocksResult> Find(string project, string? folder, IReadOnlyList<BlockEntry> entries, BinIndex bin) {
         if (folder is null) {
-            return new Error(BlocksCodes.NoBlock, string.Join(" ", Unloaded(project, bin).Prepend(NoBlock(project))));
+            return new Error(FindBlocksCommand.NoBlock, string.Join(" ", Unloaded(project, bin).Prepend(NoBlock(project))));
         }
         var all = entries.Where(e => PathText.IsAtOrUnder(e.Folder, folder)).Distinct().ToList();
         var found = all.GroupBy(e => e.Folder, PathText.Comparer)
@@ -87,14 +87,14 @@ static class BlockSearch {
     static Finding? TwoEntries(IGrouping<string, BlockEntry> block) {
         var entries = block.GroupBy(e => e.Key).Select(g => g.First()).ToList();
         return entries.Count > 1
-            ? Error(BlocksCodes.TwoEntries, entries[0].Source,
+            ? Error(FindBlocksCommand.TwoEntries, entries[0].Source,
                 $"The block {block.Key} has more than one check entry: {string.Join(", ", entries)}. "
                 + "A block has exactly one check entry. Keep one, or move one to its own folder.")
             : null;
     }
 
     static Finding CodeWins(BlockEntry file) =>
-        new(BlocksCodes.CodeWins, FindingSeverity.Warning,
+        new(FindBlocksCommand.CodeWins, FindingSeverity.Warning,
             $"The block {file.Folder} has a check entry in code and the key {EntryFiles.Key} in {file.Source}. "
             + $"The entry in code wins. Remove the key {EntryFiles.Key}.", file.Source);
 
@@ -102,7 +102,7 @@ static class BlockSearch {
         entry.Form != EntryForm.File && PathText.Equal(entry.Folder, folder);
 
     static Finding BadDefinition(BlockEntry entry) =>
-        Error(BlocksCodes.BadDefinition, entry.Source,
+        Error(FindBlocksCommand.BadDefinition, entry.Source,
             $"{Capital(entry.ToString())} {entry.Problem}. "
             + $"Name the definition with its full type name and its assembly, for example \"{Example}\".");
 

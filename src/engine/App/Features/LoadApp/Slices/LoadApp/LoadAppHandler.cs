@@ -23,7 +23,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         var skip = Names(command.Skip);
         var app = bin.AppDlls(root, skip);
         if (app.Count == 0) {
-            return new Error(LoadAppCodes.NoAppAssembly, $"No assembly in {bin.Bin} has source files under the block folder {root} in its facts file in State/Facts/. "
+            return new Error(LoadAppCommand.NoAppAssembly, $"No assembly in {bin.Bin} has source files under the block folder {root} in its facts file in State/Facts/. "
                 + "Build the projects of the block with the Umpire analyzer, so that each compile writes its facts file, "
                 + "and give the output folder of the host project to --bin.");
         }
@@ -48,7 +48,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
 
     List<Finding> Unloaded(string root, BinIndex bin) => [.. DefinitionFolder.Below(root, options.IgnoredFolders)
         .Where(folder => !bin.Dlls.Any(dll => dll.HasSourceUnder(folder, Umpire.IO.IgnoredFolders.Default)))
-        .Select(folder => new Finding(LoadAppCodes.UnloadedDefinition, FindingSeverity.Warning,
+        .Select(folder => new Finding(LoadAppCommand.UnloadedDefinition, FindingSeverity.Warning,
             $"The folder {folder} has definition source files, and no DLL of the bin has them, so no check uses them. "
             + $"If the folder has no project, add one, for example <Name>.{DefinitionType.FolderName}.csproj. If the folder is below "
             + "a nested project, reference the nested project from the root project. If the files are not a definition of this app, add the folder to "
@@ -64,7 +64,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         }
         var packed = found.Value == entry.Type ? entry.Packed : null;
         return packed is not null && !loader.TakesPacked(found.Value)
-            ? new Error(LoadAppCodes.NoPackedConstructor,
+            ? new Error(LoadAppCommand.NoPackedConstructor,
                 $"The block definition {found.Value.FullName} has no public constructor with one Definition parameter, "
                 + $"so the engine cannot check the kernel of the pack with {packed.FullName}. "
                 + "Use the same Umpire version for the pack and the engine (see UMP030401).")
