@@ -1,6 +1,7 @@
 namespace Facts.Infrastructure;
 
 using Facts.Domain.Shared;
+using Umpire.IO;
 using Umpire.Utility;
 using Umpire.Config;
 
@@ -17,7 +18,7 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
     public static DefinitionFolder Of(string block, IReadOnlyList<string>? ignoredFolders = null) {
         var files = FolderAliasConfig.Of(UmpireConfig.Find(block), block).DefinitionFolders(block)
             .SelectMany(OnDisk).SelectMany(Files)
-            .Where(file => !ReadOptions.IsIgnored(RelativePath.Of(block, file), ignoredFolders ?? [])).Select(Path.GetExtension).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            .Where(file => !ReadOptions.IsIgnored(PathText.Of(block, file), ignoredFolders ?? [])).Select(Path.GetExtension).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return new DefinitionFolder(files.Contains(".cs"), files.Contains(".csproj"));
     }
 
@@ -33,9 +34,9 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
             .Order(StringComparer.OrdinalIgnoreCase)];
 
     public static bool IsSkippedSource(string block, string source, IReadOnlyList<string> ignoredFolders) {
-        var relative = RelativePath.Of(block, source);
+        var relative = PathText.Of(block, source);
         return ReadOptions.IsIgnored(relative, ignoredFolders)
-            || (!RelativePath.IsOutside(relative)
+            || (!PathText.IsOutside(relative)
                 && relative.Split(Path.DirectorySeparatorChar).Contains(Tests, StringComparer.OrdinalIgnoreCase));
     }
 
@@ -45,8 +46,8 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
             .SelectMany(sub => DefinitionType.IsFolderName(Path.GetFileName(sub)) ? [sub] : Nested(block, sub, ignoredFolders));
 
     static bool IsSkipped(string block, string folder, string top, IReadOnlyList<string> ignoredFolders) =>
-        ReadOptions.IsIgnored(RelativePath.Of(block, folder) + "/", ignoredFolders)
-        || RelativePath.Of(top, folder).Split(Path.DirectorySeparatorChar).Any(name =>
+        ReadOptions.IsIgnored(PathText.Of(block, folder) + "/", ignoredFolders)
+        || PathText.Of(top, folder).Split(Path.DirectorySeparatorChar).Any(name =>
             name != CurrentFolder && (BuildOutput.IsIgnored(name) || string.Equals(name, Tests, StringComparison.OrdinalIgnoreCase)
                 || LargeFolders.Contains(name, StringComparer.OrdinalIgnoreCase)));
 

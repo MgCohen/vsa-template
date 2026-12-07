@@ -1,23 +1,20 @@
 namespace Umpire.CheckModel;
 
-using Umpire.Utility;
+using Umpire.IO;
 
 public static class BlockPath {
     static readonly char[] Separators = ['/', '\\'];
     static readonly string[] OutputFolders = ["bin", "obj"];
     const string ArtifactsFolder = "artifacts";
 
-    public static string Full(string path) {
-        var full = Path.GetFullPath(path);
-        return full == Path.GetPathRoot(full) ? full : full.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-    }
+    public static string Full(string path) => PathText.Full(path);
 
     public static string Of(string folder, string file) => IsUnder(folder, file)
         ? Full(file).Substring(Prefix(folder).Length).Replace('\\', '/')
         : Full(file).Replace('\\', '/');
 
     public static bool IsUnder(string folder, string file) =>
-        Full(file).StartsWith(Prefix(folder), RelativePath.Comparison);
+        Full(file).StartsWith(Prefix(folder), PathText.Comparison);
 
     public static string In(string folder, string path) => Path.IsPathRooted(path) ? Full(path) : Full(Path.Combine(folder, path));
 

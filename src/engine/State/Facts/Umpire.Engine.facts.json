@@ -12236,12 +12236,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -12994,11 +12994,6 @@
         },
         {
           "kind": "Use",
-          "target": "Polyfills.Polyfill, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": []
         },
@@ -13029,7 +13024,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -31407,7 +31402,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -36763,11 +36758,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
           "args": []
         },
@@ -36793,7 +36783,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -37645,7 +37635,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -38257,7 +38247,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -48029,7 +48019,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -48970,7 +48960,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -51313,13 +51303,6 @@
     },
     {
       "ref": "Umpire.Utility.LoadedTypes, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],

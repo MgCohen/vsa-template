@@ -2,7 +2,7 @@ namespace Umpire.CheckModel;
 
 using Facts.Domain.Shared.Compile;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 // The block root is the folder of the nearest .umpireconfig (P-5).
 public sealed record FactsTarget(
@@ -42,7 +42,7 @@ public sealed record FactsTarget(
         try {
             var read = FactsFile.Read(File);
             if (read.ProjectFile is { } project && ProjectFile is not null) {
-                return !string.Equals(project, ProjectFile, RelativePath.Comparison) && System.IO.File.Exists(Path.Combine(RootFolder, project))
+                return !PathText.Equal(project, ProjectFile) && System.IO.File.Exists(Path.Combine(RootFolder, project))
                     ? project
                     : null;
             }
@@ -58,7 +58,7 @@ public sealed record FactsTarget(
 
     static List<string> Written(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
 
-    static string Relative(string root, string path) => RelativePath.Of(root, path).Replace('\\', '/');
+    static string Relative(string root, string path) => PathText.Of(root, path).Replace('\\', '/');
 }
 
 // P-6: the analyzer writes a facts file only for a compilation that is or references an Umpire assembly, and only if a source
@@ -96,7 +96,7 @@ public static class FactsScope {
 
     public static bool IsIgnored(IReadOnlyList<string> ignored, string path) {
         var full = BlockPath.Full(path);
-        return ignored.Any(folder => string.Equals(full, folder, RelativePath.Comparison) || BlockPath.IsUnder(folder, full));
+        return ignored.Any(folder => PathText.Equal(full, folder) || BlockPath.IsUnder(folder, full));
     }
 
     static bool IsUmpire(string name) =>

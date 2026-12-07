@@ -6956,25 +6956,6 @@
           "args": []
         }
       ]
-    },
-    {
-      "ref": "Umpire.Utility.RelativePath, Umpire.Definition",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Definition/Paths/RelativePath.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
     }
   ],
   "id": {

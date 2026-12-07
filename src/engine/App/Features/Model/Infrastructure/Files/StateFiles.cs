@@ -2,7 +2,7 @@ namespace Umpire.CheckModel;
 
 using Facts.Infrastructure.Json;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 // The State/ folder of one root config. The check reads only these files: State/Definitions/ and State/Facts/.
 // The paths in the facts files and in the definition files (sources) are relative to Root.
@@ -116,7 +116,7 @@ public sealed class StateFiles {
     static string? Only(List<SavedDefinition> found) => found.Count == 1 ? found[0].Name : null;
 
     static bool IsSame(string one, string other) =>
-        string.Equals(BlockPath.Full(one), BlockPath.Full(other), RelativePath.Comparison);
+        PathText.Equal(BlockPath.Full(one), BlockPath.Full(other));
 
     // The paths are relative to the folder of the root config (decision 11), also with --state. With no config, the folder
     // above State/.
@@ -148,7 +148,7 @@ public sealed class StateFiles {
     static bool IsCovered(CleanEntry entry, IReadOnlyList<CleanEntry> all) => all.Any(other =>
         other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)
         && (other.ProjectFile is { Length: > 0 } project && entry.ProjectFile is { Length: > 0 } old
-            ? string.Equals(project, old, RelativePath.Comparison)
+            ? PathText.Equal(project, old)
             : other.ProjectFile is null && entry.ProjectFile is null && other.Paths.Intersect(entry.Paths, StringComparer.OrdinalIgnoreCase).Any()));
 
     static List<string> WrittenPaths(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
@@ -166,7 +166,7 @@ public sealed class StateFiles {
                     continue;
                 }
                 var entry = DefinitionFiles.Read(JsonFiles.Default, node);
-                if (!string.Equals(definitions.FileOf(entry.Id), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase)) {
+                if (!PathText.Equal(definitions.FileOf(entry.Id), PathText.Full(file))) {
                     throw new FormatException(
                         $"The id {entry.Id} needs the file name {Path.GetFileName(definitions.FileOf(entry.Id))}.");
                 }
