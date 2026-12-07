@@ -49,7 +49,7 @@ public sealed record FactsTarget(
             var saved = Written(read);
             var own = new HashSet<string>(Written(current), StringComparer.OrdinalIgnoreCase);
             return saved.Count > 0 && !saved.Any(own.Contains) && saved.Any(path => System.IO.File.Exists(Path.Combine(RootFolder, path)))
-                ? FactsPaths.FolderOf(saved)
+                ? FactsPaths.FolderOf(RootFolder, saved)
                 : null;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return null;

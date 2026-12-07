@@ -139,11 +139,11 @@ public sealed class StateFiles {
 
     string FolderOf(ProjectFacts facts) => facts.ProjectFile is { Length: > 0 } project
         ? Path.GetDirectoryName(FullPath(project))!
-        : FullPath(FactsPaths.FolderOf(WrittenPaths(facts)));
+        : FullPath(FactsPaths.FolderOf(Root, WrittenPaths(facts)));
 
     bool IsGone(CleanEntry entry) => entry.ProjectFile is { Length: > 0 } project
         ? !File.Exists(FullPath(project))
-        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(entry.Paths)));
+        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(Root, entry.Paths)));
 
     static bool IsCovered(CleanEntry entry, IReadOnlyList<CleanEntry> all) => all.Any(other =>
         other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)

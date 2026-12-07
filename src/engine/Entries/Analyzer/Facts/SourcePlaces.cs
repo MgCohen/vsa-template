@@ -82,7 +82,7 @@ sealed class SourcePlaces {
     }
 
     bool IsGeneratorOutput(string path) =>
-        TreePaths.OnDisk(path, baseFolder) is not { } full || BlockPath.IsInOutput(BlockPath.Of(block, full));
+        TreePaths.OnDisk(path, baseFolder) is not { } full || IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, full));
 
     string HintOf(string path) {
         var normal = "/" + (Path.IsPathRooted(path) ? BlockPath.Of(block, path) : path.Replace('\\', '/'));

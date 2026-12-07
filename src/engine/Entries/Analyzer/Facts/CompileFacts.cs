@@ -65,7 +65,7 @@ public sealed class CompileFacts : IModelFacts {
     static string? FolderOf(Compilation compilation, string block) {
         var folders = compilation.SyntaxTrees.Select(t => TreePaths.OnDisk(t.FilePath, TreePaths.BaseOf(compilation)))
             .OfType<string>()
-            .Where(f => !BlockPath.IsInOutput(BlockPath.Of(block, f)))
+            .Where(f => !IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, f)))
             .Select(f => Path.GetDirectoryName(f)!).ToList();
         var shortest = folders.OrderBy(f => f.Length).FirstOrDefault();
         return shortest is null
@@ -89,7 +89,8 @@ public sealed class CompileFacts : IModelFacts {
     }
 
     IEnumerable<SyntaxTree> Trees() => compilation.SyntaxTrees
-        .Where(tree => places.FileOf(tree) is { Length: > 0 } file && !BlockPath.IsInOutput(BlockPath.Of(block, file)))
+        .Where(tree => places.FileOf(tree) is { Length: > 0 } file
+            && !IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, file)))
         .GroupBy(places.FileOf, StringComparer.OrdinalIgnoreCase).Select(group => group.OrderByDescending(t => IsOwnFile(compilation, t, group.Key)).First());
 
     FileFacts FactsOf(SyntaxTree tree, ILookup<string, TypeFacts> byFile) {

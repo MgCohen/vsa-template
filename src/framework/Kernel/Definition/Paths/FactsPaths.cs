@@ -3,8 +3,9 @@ namespace Umpire.Config;
 using Umpire.IO;
 
 internal static class FactsPaths {
-    public static string FolderOf(IEnumerable<string> paths) {
-        var folders = paths.Where(IsOwn).Select(PathText.FoldersOf).ToList();
+    public static string FolderOf(string root, IEnumerable<string> paths) {
+        var ignored = RootConfig.IgnoredIn(root);
+        var folders = paths.Where(path => IsOwn(path, ignored)).Select(PathText.FoldersOf).ToList();
         if (folders.Count == 0) {
             return "";
         }
@@ -20,6 +21,6 @@ internal static class FactsPaths {
         return string.Join("/", common);
     }
 
-    static bool IsOwn(string path) => !Path.IsPathRooted(path) && !path.StartsWith("../", StringComparison.Ordinal)
-        && !path.Split('/').Any(part => part.EndsWith("~", StringComparison.Ordinal));
+    static bool IsOwn(string path, IgnoredFolders ignored) =>
+        !Path.IsPathRooted(path) && !path.StartsWith("../", StringComparison.Ordinal) && !ignored.Contains(path);
 }

@@ -3,9 +3,6 @@ namespace Umpire.CheckModel;
 using Umpire.IO;
 
 public static class BlockPath {
-    static readonly char[] Separators = ['/', '\\'];
-    static readonly string[] OutputFolders = ["bin", "obj"];
-
     public static string Full(string path) => PathText.Full(path);
 
     public static string Of(string folder, string file) => IsUnder(folder, file)
@@ -17,13 +14,6 @@ public static class BlockPath {
 
     public static string In(string folder, string path) => Path.IsPathRooted(path) ? Full(path) : Full(Path.Combine(folder, path));
 
-    public static bool IsInOutput(string path) {
-        var segments = path.Split(Separators);
-        return segments.Take(segments.Length - 1).Any(IsOutput);
-    }
-
     static string Prefix(string folder) =>
         Full(folder).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-
-    static bool IsOutput(string folderName) => OutputFolders.Contains(folderName, StringComparer.OrdinalIgnoreCase);
 }
