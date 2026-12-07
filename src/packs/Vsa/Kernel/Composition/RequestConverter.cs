@@ -46,7 +46,9 @@ public sealed class RequestConverter : IOperationConverter {
     }
 
     public Type? MessageOf(string name) =>
-        (byName.TryGetValue(name, out var binder) || byShortName.TryGetValue(name, out binder)) ? binder?.Request : null;
+        byName.TryGetValue(name, out var binder) || byShortName.TryGetValue(name, out binder)
+            ? binder?.Request
+            : null;
 
     public Result<object> Convert(Operation operation) {
         if (byName.TryGetValue(operation.Name, out var binder) || byShortName.TryGetValue(operation.Name, out binder)) {

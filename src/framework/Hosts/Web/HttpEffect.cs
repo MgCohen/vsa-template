@@ -10,7 +10,7 @@ static class HttpEffect {
     const BindingFlags Statics = BindingFlags.Public | BindingFlags.Static | BindingFlags.FlattenHierarchy;
 
     internal static string MethodOf(Type request) =>
-        request.GetProperty(EffectMember, Statics)?.GetValue(null) is Effect effect
+        EffectOf(request) is Effect effect
             ? effect switch {
                 Effect.Read => HttpMethods.Get,
                 Effect.Delete => HttpMethods.Delete,
@@ -24,4 +24,8 @@ static class HttpEffect {
             ? null
             : new Error(WrongMethodCode, $"Send {request.Name} with {expected}, not {method}.");
     }
+
+    static object? EffectOf(Type request) =>
+        request.GetProperty(EffectMember, Statics)?.GetValue(null)
+        ?? request.GetField(EffectMember, Statics)?.GetValue(null);
 }

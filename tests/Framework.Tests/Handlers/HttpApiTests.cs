@@ -76,6 +76,7 @@ public sealed class HttpApiTests {
         var response = await client.PostAsJsonAsync("/api/answers/list-all", new { });
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.MethodNotAllowed));
+        Assert.That(response.Content.Headers.Allow, Is.EqualTo(new[] { "GET" }));
         var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
         Assert.That(problem?.Title, Is.EqualTo("request.wrong_method"));
     }
@@ -88,9 +89,10 @@ public sealed class HttpApiTests {
     }
 
     [Test]
-    public async Task A_PUT_request_is_405() {
-        var response = await client.PutAsJsonAsync("/api/answers/answer", new AnswerRequest(null));
+    public async Task A_request_with_no_Effect_sent_with_DELETE_is_405() {
+        var response = await client.DeleteAsync("/api/answers/answer");
 
         Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.MethodNotAllowed));
+        Assert.That(response.Content.Headers.Allow, Is.EqualTo(new[] { "POST" }));
     }
 }
