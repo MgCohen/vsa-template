@@ -24,7 +24,7 @@ sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnum
 
     public object To<T, TFormat>(T value) where TFormat : IFormat =>
         Format<TFormat>().Write(
-            JsonSerializer.SerializeToNode(value, value?.GetType() ?? typeof(T), SerializerJson.Options));
+            JsonSerializer.SerializeToNode(value, value?.GetType() ?? typeof(T), SerializerJson.WriteOptions));
 
     public Result<Type> Find<T>(string? key) =>
         ConverterOf(typeof(T)).TypeOf(new SerializerContext(typeof(T), types, Format<JsonFormat>()) { Key = key });

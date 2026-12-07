@@ -35,6 +35,8 @@
     <InternalsVisibleTo Include="Umpire.Vsa" />
     <InternalsVisibleTo Include="Umpire.Web" />
     <InternalsVisibleTo Include="Umpire.Console" />
+    <InternalsVisibleTo Include="Umpire.Engine" />
+    <InternalsVisibleTo Include="Umpire.Cli" />
   </ItemGroup>
   <!-- The build files of each project that gets the package: Umpire.props, Umpire.After.targets (the source folders, the
        definitions, the rule values, the polyfills and the architecture check) and Umpire.targets (empty: NuGet needs a targets
