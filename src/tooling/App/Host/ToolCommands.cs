@@ -48,7 +48,8 @@ public sealed class ToolCommands {
             values["name"] = input.Name;
         }
         foreach (var option in form.Options) {
-            values[option.Names[^1].TrimStart('-')] = option.Many ? Array(input.All(option)) : input.Value(option);
+            var name = option.Names.Last(n => n.StartsWith("--", StringComparison.Ordinal)).Substring(2);
+            values[name] = option.Many ? Array(input.All(option)) : input.Value(option);
         }
         return values;
     }
