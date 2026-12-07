@@ -4,11 +4,9 @@ using Facts.Infrastructure;
 using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Umpire.Hosts.Console;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Composition;
 
 public sealed class EngineConsoleHost : ConsoleHost {
     static readonly string[] JobWords = ["jobs", "build"];
