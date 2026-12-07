@@ -16,9 +16,4 @@ sealed record AddCommandRequest(string Name, string? Module)
     };
 
     public static string MissingModule => Form.Missing(ModuleOption);
-
-    public static AddCommandRequest From(ToolCall call) {
-        var input = call.Input(Form);
-        return new(input.Name, input.Value(ModuleOption));
-    }
 }

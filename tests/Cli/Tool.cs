@@ -17,12 +17,15 @@ static class Tool {
             .WithSettings(new NoSettings())
             .Run();
         try {
-            var result = host.Send(Commands.Request(args));
+            var request = Commands.Request(args, host.Services);
+            var result = request.Error is { } notValid ? throw new UmpireException(notValid.Message) : host.Send(request.Value);
             return result.Error is { } error ? throw new UmpireException(error.Message) : result.Value is IExitCode code ? code.ExitCode : 0;
         } finally {
             running.Stop();
         }
     }
 
-    public sealed class TestToolHost : LocalHost;
+    public sealed class TestToolHost : LocalHost {
+        public IServiceProvider Services => AppScope!;
+    }
 }
