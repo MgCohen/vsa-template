@@ -3,7 +3,7 @@ namespace Changes.Slices.FindBlockStamp;
 using Operations.Domain.Shared;
 
 public static class ChangesCodes {
-    public static readonly string BlockSame = OperationCode.Of<FindBlockStampCommand>(2);
+    public static readonly string BlockSame = OperationCode.Of(FindBlockStampCommand.Group, 2);
 
     // The notice of a block that skips its check. The job gives it, because only the job knows if the block skips.
     public static Finding Skipped(string folder) => new(

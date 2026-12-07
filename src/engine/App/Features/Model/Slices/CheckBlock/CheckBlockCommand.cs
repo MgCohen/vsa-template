@@ -8,6 +8,6 @@ using Operations.Domain.Shared;
 public sealed record CheckBlockCommand(
     string Block, string State, ReportMode? Mode, IReadOnlyList<string>? Projects = null, IReadOnlyList<string>? InnerBlocks = null,
     string? Definition = null, string? Bin = null)
-    : JobOperation<CheckBlockResult>, IOperationGroup {
-    public static int Group => 8;
+    : JobOperation<CheckBlockResult> {
+    public const int Group = 8;
 }
