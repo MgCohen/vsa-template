@@ -7,7 +7,6 @@ using Umpire.Config;
 
 public sealed record FolderAliasConfig(IReadOnlyList<FolderAlias> Aliases, IReadOnlyList<string> BadKeys) {
     public const string Key = "umpire.check.folder_aliases";
-    const string CurrentFolder = "./";
     const string BlockRoot = ".";
 
     public static FolderAliasConfig None { get; } = new([], []);
@@ -28,27 +27,20 @@ public sealed record FolderAliasConfig(IReadOnlyList<FolderAlias> Aliases, IRead
         return new FolderAliasConfig(aliases, bad);
     }
 
-    public static string Normal(string folder) {
-        var path = folder.Replace('\\', '/');
-        while (path.StartsWith(CurrentFolder, StringComparison.Ordinal)) {
-            path = path.Substring(CurrentFolder.Length);
-        }
-        path = path.Trim('/');
-        return path == BlockRoot ? "" : path;
-    }
+    public static string Normal(string folder) => PathText.Normal(folder) is var path && path == BlockRoot ? "" : path;
 
     public string DefinitionBlock(string blockFolder, string folder) {
         var relative = Normal(PathText.Of(blockFolder, folder));
         var definition = relative.Length == 0 ? DefinitionType.FolderName : $"{relative}/{DefinitionType.FolderName}";
         return Aliases.Any(a => IsAlias(a, relative, "") || IsAlias(a, definition, DefinitionType.FolderName)
-            || (DefinitionType.IsFolderName(a.As) && (relative + "/").StartsWith(a.Folder + "/", StringComparison.OrdinalIgnoreCase)))
+            || (DefinitionType.IsFolderName(a.As) && PathText.IsInSlashFolder(relative + "/", a.Folder)))
             ? blockFolder
             : folder;
     }
 
     public string? BlockOfAliasedSource(string blockFolder, string source) {
         var relative = Normal(PathText.Of(blockFolder, source));
-        return Aliases.Any(a => DefinitionType.IsFolderName(a.As) && relative.StartsWith(a.Folder + "/", StringComparison.OrdinalIgnoreCase))
+        return Aliases.Any(a => DefinitionType.IsFolderName(a.As) && PathText.IsInSlashFolder(relative, a.Folder))
             ? blockFolder
             : null;
     }

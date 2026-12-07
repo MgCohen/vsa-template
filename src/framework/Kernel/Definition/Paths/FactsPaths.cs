@@ -4,7 +4,7 @@ using Umpire.IO;
 
 internal static class FactsPaths {
     public static string FolderOf(IEnumerable<string> paths) {
-        var folders = paths.Where(IsOwn).Select(FolderPartsOf).ToList();
+        var folders = paths.Where(IsOwn).Select(PathText.FoldersOf).ToList();
         if (folders.Count == 0) {
             return "";
         }
@@ -22,9 +22,4 @@ internal static class FactsPaths {
 
     static bool IsOwn(string path) => !Path.IsPathRooted(path) && !path.StartsWith("../", StringComparison.Ordinal)
         && !path.Split('/').Any(part => part.EndsWith("~", StringComparison.Ordinal));
-
-    static string[] FolderPartsOf(string path) {
-        var parts = path.Split('/');
-        return [.. parts.Take(parts.Length - 1)];
-    }
 }

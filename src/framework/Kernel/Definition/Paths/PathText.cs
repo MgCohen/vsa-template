@@ -3,14 +3,15 @@ namespace Umpire.IO;
 using System.Runtime.InteropServices;
 
 internal static class PathText {
-    static readonly char[] Separators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
+    const string CurrentFolder = "./";
+    static readonly char[] separators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
 
-    static readonly OSPlatform[] CaseInsensitivePlatforms = [
+    static readonly OSPlatform[] caseInsensitivePlatforms = [
         OSPlatform.Windows, OSPlatform.OSX, OSPlatform.Create("IOS"), OSPlatform.Create("TVOS"),
         OSPlatform.Create("WATCHOS"), OSPlatform.Create("MACCATALYST"),
     ];
 
-    public static StringComparison Comparison { get; } = CaseInsensitivePlatforms.Any(RuntimeInformation.IsOSPlatform)
+    public static StringComparison Comparison { get; } = caseInsensitivePlatforms.Any(RuntimeInformation.IsOSPlatform)
         ? StringComparison.OrdinalIgnoreCase
         : StringComparison.Ordinal;
 
@@ -24,8 +25,8 @@ internal static class PathText {
         if (!Equal(Path.GetPathRoot(from), Path.GetPathRoot(to))) {
             return to;
         }
-        var fromSegments = from.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
-        var toSegments = to.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
+        var fromSegments = from.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+        var toSegments = to.Split(separators, StringSplitOptions.RemoveEmptyEntries);
         var common = 0;
         while (common < fromSegments.Length && common < toSegments.Length
             && Equal(fromSegments[common], toSegments[common])) {
@@ -40,10 +41,29 @@ internal static class PathText {
         return common < toSegments.Length && EndsInSeparator(to) ? relative + Path.DirectorySeparatorChar : relative;
     }
 
+    public static string SlashOf(string relativeTo, string path) =>
+        Of(relativeTo, path).Replace(Path.DirectorySeparatorChar, '/');
+
+    public static string Normal(string folder) {
+        var path = folder.Replace('\\', '/');
+        while (path.StartsWith(CurrentFolder, StringComparison.Ordinal)) {
+            path = path.Substring(CurrentFolder.Length);
+        }
+        return path.Trim('/');
+    }
+
+    public static string[] FoldersOf(string path) {
+        var segments = path.Split(separators);
+        return [.. segments.Take(segments.Length - 1)];
+    }
+
+    public static bool IsInSlashFolder(string path, string folder) =>
+        path.StartsWith(folder.TrimEnd('/') + "/", StringComparison.OrdinalIgnoreCase);
+
     public static bool IsOutside(string relative) =>
         Path.IsPathRooted(relative)
         || relative == ".."
-        || Separators.Any(separator => relative.StartsWith(".." + separator, StringComparison.Ordinal));
+        || separators.Any(separator => relative.StartsWith(".." + separator, StringComparison.Ordinal));
 
     public static bool IsUnder(string folder, string path) => !IsOutside(Of(folder, path));
 
@@ -51,12 +71,12 @@ internal static class PathText {
 
     public static string Full(string path) {
         var full = Path.GetFullPath(path);
-        return full == Path.GetPathRoot(full) ? full : full.TrimEnd(Separators);
+        return full == Path.GetPathRoot(full) ? full : full.TrimEnd(separators);
     }
 
     public static bool IsAtOrUnder(string path, string folder) =>
         Equal(path, folder)
-        || Separators.Any(separator => path.StartsWith(folder.TrimEnd(Separators) + separator, Comparison));
+        || separators.Any(separator => path.StartsWith(folder.TrimEnd(separators) + separator, Comparison));
 
-    static bool EndsInSeparator(string path) => path.Length > 0 && Separators.Contains(path[path.Length - 1]);
+    static bool EndsInSeparator(string path) => path.Length > 0 && separators.Contains(path[path.Length - 1]);
 }

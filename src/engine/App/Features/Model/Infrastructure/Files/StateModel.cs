@@ -107,7 +107,7 @@ public static class StateModel {
         if (input.Config is { } given) {
             return given with {
                 Mode = input.Mode ?? given.Mode,
-                InnerBlocks = input.InnerBlocks is { } blocks ? [.. blocks.Select(folder => Relative(block, folder))] : given.InnerBlocks,
+                InnerBlocks = input.InnerBlocks is { } blocks ? [.. blocks.Select(folder => PathText.SlashOf(block, folder))] : given.InnerBlocks,
                 IgnoredFolders = input.IgnoredFolders ?? given.IgnoredFolders,
             };
         }
@@ -118,7 +118,7 @@ public static class StateModel {
             Severities(config.Values()),
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
             input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
-            [.. inner.Select(folder => Relative(block, folder))],
+            [.. inner.Select(folder => PathText.SlashOf(block, folder))],
             [.. Inputs(config, block)]);
     }
 
@@ -250,6 +250,4 @@ public static class StateModel {
 
     static string[] List(string? list) =>
         list is null ? [] : [.. list.Split(ListSeparators).Select(item => item.Trim()).Where(item => item.Length > 0)];
-
-    static string Relative(string folder, string path) => PathText.Of(folder, path).Replace('\\', '/');
 }

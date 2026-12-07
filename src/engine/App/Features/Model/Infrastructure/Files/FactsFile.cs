@@ -39,5 +39,5 @@ public static class FactsFile {
     static string FolderOf(string file) => Path.GetDirectoryName(Path.GetFullPath(file))!;
 
     static string PathOf(string from, string root, string path) =>
-        PathText.Of(root, BlockPath.In(from, path)).Replace(Path.DirectorySeparatorChar, '/');
+        PathText.SlashOf(root, BlockPath.In(from, path));
 }

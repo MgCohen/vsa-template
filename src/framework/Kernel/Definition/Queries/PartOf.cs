@@ -52,7 +52,7 @@ sealed class PartOf {
             return;
         }
         var file = Path.GetFullPath(source.File);
-        var relative = PathText.Of(blockFolder, file).Replace('\\', '/');
+        var relative = PathText.SlashOf(blockFolder, file);
         var paths = PathsInBlock(relative);
         if (paths.Count == 0) {
             if (external is not null) {
@@ -60,7 +60,7 @@ sealed class PartOf {
             }
             return;
         }
-        if (FoldersOf(relative).Any(BuildOutput.IsIgnored)) {
+        if (PathText.FoldersOf(relative).Any(BuildOutput.IsIgnored)) {
             return;
         }
         var located = source with { File = file };
@@ -120,11 +120,6 @@ sealed class PartOf {
         }
     }
 
-    static string[] FoldersOf(string path) {
-        var segments = path.Split('/');
-        return segments.Take(segments.Length - 1).ToArray();
-    }
-
     sealed record PlacedRoot(Part Place, string Rest);
 
     Part? TopFile(IReadOnlyList<string> paths, TypeFacts type) {
@@ -139,7 +134,7 @@ sealed class PartOf {
     bool InInnerBlock(string file) => innerBlocks.Any(folder => PathText.IsUnder(folder, file));
 
     FolderMatch? BlockPlace(IReadOnlyList<string> paths) => paths
-        .Select(FoldersOf)
+        .Select(PathText.FoldersOf)
         .SelectMany(folders => blockPlaces
             .Select(p => new FolderMatch(p, p.Path.Split('/'), folders))
             .Where(m => m.Matches))
@@ -154,8 +149,7 @@ sealed class PartOf {
     }
 
     List<string> AliasedPaths(string relative) => [.. aliases
-        .Where(alias => IsRoot(alias)
-            || relative.StartsWith(alias.Folder.TrimEnd('/') + "/", StringComparison.OrdinalIgnoreCase))
+        .Where(alias => IsRoot(alias) || PathText.IsInSlashFolder(relative, alias.Folder))
         .Select(alias => alias.As.Length == 0 ? Rest(alias, relative) : $"{alias.As.TrimEnd('/')}/{Rest(alias, relative)}")];
 
     static bool IsRoot(FolderAlias alias) => alias.Folder.TrimEnd('/').Length == 0;
@@ -164,7 +158,7 @@ sealed class PartOf {
         IsRoot(alias) ? relative : relative.Substring(alias.Folder.TrimEnd('/').Length + 1);
 
     FolderMatch? Folder(IReadOnlyList<string> paths, Part? within = null) => paths
-        .Select(FoldersOf)
+        .Select(PathText.FoldersOf)
         .SelectMany(folders => folderParts
             .Where(p => within is null || p.SelfAndAncestors().Contains(within))
             .Select(p => new FolderMatch(p, p.Path.Split('/'), folders))

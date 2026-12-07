@@ -67,14 +67,9 @@ public static class VersionSlots {
     public static IReadOnlyList<string> ProjectFiles(string root) =>
         [.. Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)
             .Concat(Directory.EnumerateFiles(root, "Directory.*.props", SearchOption.AllDirectories))
-            .Select(file => PathText.Of(root, file).Replace('\\', '/'))
-            .Where(file => !Folders(file).Any(BuildOutput.IsIgnored))
+            .Select(file => PathText.SlashOf(root, file))
+            .Where(file => !PathText.FoldersOf(file).Any(BuildOutput.IsIgnored))
             .Order(StringComparer.Ordinal)];
-
-    static IEnumerable<string> Folders(string file) {
-        var segments = file.Split('/');
-        return segments.Take(segments.Length - 1);
-    }
 
     static bool NamesRemovedSdk(XElement element) =>
         element.Name.LocalName == "Sdk"

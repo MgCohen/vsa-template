@@ -1,9 +1,9 @@
 namespace Umpire.CheckModel;
 
-sealed class FolderPaths(string block, IReadOnlyList<FolderAlias> aliases, IReadOnlyList<string> ignored) {
-    const string CurrentFolder = "./";
+using Umpire.IO;
 
-    readonly IReadOnlyList<string> ignored = [.. ignored.Select(Normal)];
+sealed class FolderPaths(string block, IReadOnlyList<FolderAlias> aliases, IReadOnlyList<string> ignored) {
+    readonly IReadOnlyList<string> ignored = [.. ignored.Select(PathText.Normal)];
 
     public bool IsInBlock(string file) => BlockPath.IsUnder(block, file);
 
@@ -23,18 +23,10 @@ sealed class FolderPaths(string block, IReadOnlyList<FolderAlias> aliases, IRead
 
     static string? Aliased(FolderAlias alias, string relative) {
         var folder = alias.Folder.TrimEnd('/');
-        if (folder.Length > 0 && !relative.StartsWith(folder + "/", StringComparison.OrdinalIgnoreCase)) {
+        if (folder.Length > 0 && !PathText.IsInSlashFolder(relative, folder)) {
             return null;
         }
         var rest = folder.Length == 0 ? relative : relative.Substring(folder.Length + 1);
         return alias.As.Length == 0 ? rest : $"{alias.As.TrimEnd('/')}/{rest}";
-    }
-
-    static string Normal(string folder) {
-        var path = folder.Replace('\\', '/');
-        while (path.StartsWith(CurrentFolder, StringComparison.Ordinal)) {
-            path = path.Substring(CurrentFolder.Length);
-        }
-        return path.Trim('/');
     }
 }

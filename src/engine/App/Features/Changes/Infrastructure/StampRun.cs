@@ -8,10 +8,8 @@ public static class StampRun {
 
     public static string Of(string run, string root, RunOptions options) => string.Join("|", [
         run,
-        string.Join(ListSeparator, options.References.Select(folder => Relative(root, folder))),
+        string.Join(ListSeparator, options.References.Select(folder => PathText.SlashOf(root, folder))),
         string.Join(ListSeparator, options.IgnoredFolders),
         options.ProjectChecks.ToString(),
     ]);
-
-    static string Relative(string root, string path) => PathText.Of(root, path).Replace('\\', '/');
 }

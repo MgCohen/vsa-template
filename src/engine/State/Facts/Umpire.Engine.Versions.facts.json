@@ -1116,13 +1116,6 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Folders(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "Packages(System.String,System.Xml.Linq.XElement,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
         },
         {
@@ -1208,13 +1201,6 @@
           "args": [],
           "access": "Internal",
           "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Folders(System.String)"
         },
         {
           "kind": "Expose",

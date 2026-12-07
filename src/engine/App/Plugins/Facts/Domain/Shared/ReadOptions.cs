@@ -1,9 +1,9 @@
 namespace Facts.Domain.Shared;
 
+using Umpire.IO;
+
 public sealed record ReadOptions(
     IReadOnlyList<string> References, IReadOnlyList<string> IgnoredFolders) {
-    const string CurrentFolder = "./";
-
     public static ReadOptions None { get; } = new([], []);
 
     public IReadOnlyDictionary<string, ProjectSources> Projects { get; init; } =
@@ -11,14 +11,7 @@ public sealed record ReadOptions(
 
     public static bool IsIgnored(string relative, IReadOnlyList<string> ignoredFolders) {
         var path = relative.Replace('\\', '/');
-        return ignoredFolders.Any(folder => path.StartsWith(Normal(folder) + "/", StringComparison.OrdinalIgnoreCase));
-    }
-
-    static string Normal(string folder) {
-        var path = folder.Replace('\\', '/');
-        while (path.StartsWith(CurrentFolder, StringComparison.Ordinal)) {
-            path = path.Substring(CurrentFolder.Length);
-        }
-        return path.Trim('/');
+        return ignoredFolders.Any(folder =>
+            path.StartsWith(PathText.Normal(folder) + "/", StringComparison.OrdinalIgnoreCase));
     }
 }

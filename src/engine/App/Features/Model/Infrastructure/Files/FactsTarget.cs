@@ -22,7 +22,7 @@ public sealed record FactsTarget(
         return new FactsTarget(
             new StateLayout(root.StateFolder, root.Paths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
             new FactsId(project.Name, StateLayout.FactsTargetOf(model.TargetFrameworks, model.Target)),
-            model.ProjectFile is { Length: > 0 } file ? Relative(root.Folder, file) : null,
+            model.ProjectFile is { Length: > 0 } file ? PathText.SlashOf(root.Folder, file) : null,
             RootConfig.DefinitionNameOf(nearest),
             folder,
             root.StateFolder,
@@ -57,8 +57,6 @@ public sealed record FactsTarget(
     }
 
     static List<string> Written(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
-
-    static string Relative(string root, string path) => PathText.Of(root, path).Replace('\\', '/');
 }
 
 // P-6: the analyzer writes a facts file only for a compilation that is or references an Umpire assembly, and only if a source
