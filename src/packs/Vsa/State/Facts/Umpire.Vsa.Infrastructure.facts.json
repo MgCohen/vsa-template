@@ -1,0 +1,189 @@
+{
+  "version": 8,
+  "projectFile": "Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
+    {
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.List`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Func`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Infrastructure",
+      "local": true,
+      "paths": [
+        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Threading.CancellationToken, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Void, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
+      "local": true,
+      "paths": [
+        "Kernel/Infrastructure/IRepository.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ListAsync(System.Func`2<T,System.Boolean>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ListAsync(System.Func`2<T,System.Boolean>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Func`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ListAsync(System.Func`2<T,System.Boolean>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "GetAsync(TId,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ListAsync(System.Func`2<T,System.Boolean>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SaveChangesAsync(System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SaveChangesAsync(System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "GetAsync(TId,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ListAsync(System.Func`2<T,System.Boolean>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Add(T)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Remove(T)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
+          "args": []
+        }
+      ]
+    }
+  ],
+  "id": {
+    "project": "Umpire.Vsa.Infrastructure"
+  }
+}

@@ -1,0 +1,1453 @@
+{
+  "version": 8,
+  "projectFile": "Hosts/Web/Umpire.Hosts.Web.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
+    {
+      "ref": "Microsoft.AspNetCore.Builder.AntiforgeryApplicationBuilderExtensions, Microsoft.AspNetCore.Antiforgery",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions, Microsoft.AspNetCore.Routing",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions, Microsoft.AspNetCore.Components.Endpoints",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Builder.ServerRazorComponentsEndpointConventionBuilderExtensions, Microsoft.AspNetCore.Components.Server",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions, Microsoft.AspNetCore.StaticAssets",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Builder.UseExtensions, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Builder.WebApplication, Microsoft.AspNetCore",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Builder.WebApplicationBuilder, Microsoft.AspNetCore",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.Server.Circuits.Circuit, Microsoft.AspNetCore.Components.Server",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, Microsoft.AspNetCore.Components.Server",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.HttpContext, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.HttpMethods, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.HttpRequest, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.IResult, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.RequestDelegate, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.Results, Microsoft.AspNetCore.Http.Results",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.StatusCodes, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Routing.RouteValueDictionary, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions, Microsoft.AspNetCore.Components.Endpoints",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.ServerRazorComponentsBuilderExtensions, Microsoft.AspNetCore.Components.Server",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.Hosting.IHostApplicationLifetime, Microsoft.Extensions.Hosting.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.Hosting.IHostLifetime, Microsoft.Extensions.Hosting.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.Logging.LoggerExtensions, Microsoft.Extensions.Logging.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.Primitives.StringValues, Microsoft.Extensions.Primitives",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Boolean, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.Dictionary`2, System.Collections",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Exception, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Func`2, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IDisposable, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IO.StreamReader, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IServiceProvider, System.ComponentModel",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Int32, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.InvalidOperationException, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Linq.Enumerable, System.Linq",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Object, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.BindingFlags, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.MemberInfo, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.MethodBase, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.MethodInfo, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.TaskAwaiter, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.InteropServices.PosixSignal, System.Runtime.InteropServices",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.InteropServices.PosixSignalContext, System.Runtime.InteropServices",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.InteropServices.PosixSignalRegistration, System.Runtime.InteropServices",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.String, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.StringComparer, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.StringComparison, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Json.JsonException, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.CancellationToken, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.CancellationTokenRegistration, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.SynchronizationContext, System.Threading",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.ValueTask, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Type, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Void, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Hosts.Web.AppLifetime, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/AppLifetime.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.Extensions.Hosting.IHostLifetime, Microsoft.Extensions.Hosting.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.CircuitContext, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/CircuitContext.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, Microsoft.AspNetCore.Components.Server",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Components.Server.Circuits.Circuit, Microsoft.AspNetCore.Components.Server",
+          "args": [],
+          "access": "Public",
+          "member": "OnCircuitOpenedAsync(Microsoft.AspNetCore.Components.Server.Circuits.Circuit,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, System.ComponentModel",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Messages.Handlers.ScopeContext,System.IServiceProvider)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "OnCircuitOpenedAsync(Microsoft.AspNetCore.Components.Server.Circuits.Circuit,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "OnCircuitOpenedAsync(Microsoft.AspNetCore.Components.Server.Circuits.Circuit,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.ScopeContext, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Messages.Handlers.ScopeContext,System.IServiceProvider)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.SynchronizationContext, System.Threading",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.ScopeRouting, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.HttpApi, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/HttpApi.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Builder.WebApplication, Microsoft.AspNetCore",
+          "args": [],
+          "access": "Internal",
+          "member": "Map(Microsoft.AspNetCore.Builder.WebApplication,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Http.HttpContext, Microsoft.AspNetCore.Http.Abstractions",
+          "args": [],
+          "access": "Internal",
+          "member": "Handle(Microsoft.AspNetCore.Http.HttpContext)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Http.IResult, Microsoft.AspNetCore.Http.Abstractions",
+          "args": [],
+          "access": "Internal",
+          "member": "Handle(Microsoft.AspNetCore.Http.HttpContext)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Http.IResult, Microsoft.AspNetCore.Http.Abstractions",
+          "args": [],
+          "access": "Internal",
+          "member": "Problem(Umpire.Messages.Contracts.Error)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Map(Microsoft.AspNetCore.Builder.WebApplication,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Methods"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "NameKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Handle(Microsoft.AspNetCore.Http.HttpContext)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Map(Microsoft.AspNetCore.Builder.WebApplication,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "Problem(Umpire.Messages.Contracts.Error)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions, Microsoft.AspNetCore.Routing",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.HttpMethods, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.HttpRequest, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.Results, Microsoft.AspNetCore.Http.Results",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.StatusCodes, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Routing.RouteValueDictionary, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Func`2, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.HttpValues, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.OperationSends, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.HttpValues, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/HttpValues.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Http.HttpRequest, Microsoft.AspNetCore.Http.Abstractions",
+          "args": [],
+          "access": "Internal",
+          "member": "Body(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Http.HttpRequest, Microsoft.AspNetCore.Http.Abstractions",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "IsReadError(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "IsReadError(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Body(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Body(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Body(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.HttpMethods, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.Primitives.StringValues, Microsoft.Extensions.Primitives",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.Dictionary`2, System.Collections",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.StreamReader, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonException, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.Views, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/Views.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Builder.WebApplication, Microsoft.AspNetCore",
+          "args": [],
+          "access": "Internal",
+          "member": "Map(Microsoft.AspNetCore.Builder.WebApplication,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Builder.WebApplication, Microsoft.AspNetCore",
+          "args": [],
+          "access": "Internal",
+          "member": "MapRoot(Microsoft.AspNetCore.Builder.WebApplication)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "FindRoot(System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "FindRoot(System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Map(Microsoft.AspNetCore.Builder.WebApplication,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "RootOf(Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Map(Microsoft.AspNetCore.Builder.WebApplication,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "MapRoot(Microsoft.AspNetCore.Builder.WebApplication)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "RootOf(Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Builder.AntiforgeryApplicationBuilderExtensions, Microsoft.AspNetCore.Antiforgery",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions, Microsoft.AspNetCore.Components.Endpoints",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Builder.ServerRazorComponentsEndpointConventionBuilderExtensions, Microsoft.AspNetCore.Components.Server",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions, Microsoft.AspNetCore.StaticAssets",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, System.Linq",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.BindingFlags, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MethodBase, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MethodInfo, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.String, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.ViewsRoot, Umpire.Hosts.Web",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.ViewsRoot, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/ViewsRoot.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.WebHost, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/WebHost.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "mutable:members:'builder':'web':'signals':'terminate':'stopping':'root'"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.AppHost, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IDisposable, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Builder.WebApplication, Microsoft.AspNetCore",
+          "args": [],
+          "access": "Internal",
+          "member": "web"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Builder.WebApplicationBuilder, Microsoft.AspNetCore",
+          "args": [],
+          "access": "Internal",
+          "member": "builder"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "BuildProvider(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "CreateServices()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, System.ComponentModel",
+          "args": [],
+          "access": "Public",
+          "member": "BuildProvider(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, System.ComponentModel",
+          "args": [],
+          "access": "Public",
+          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Runtime.InteropServices.PosixSignalRegistration, System.Runtime.InteropServices",
+          "args": [],
+          "access": "Internal",
+          "member": "terminate"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RoutePattern"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationTokenRegistration, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "stopping"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "root"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Dispose()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppSignals, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "signals"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppStop, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Builder.UseExtensions, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler, Microsoft.AspNetCore.Components.Server",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.HttpContext, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.RequestDelegate, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions, Microsoft.AspNetCore.Components.Endpoints",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.DependencyInjection.ServerRazorComponentsBuilderExtensions, Microsoft.AspNetCore.Components.Server",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.Hosting.IHostApplicationLifetime, Microsoft.Extensions.Hosting.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.Hosting.IHostLifetime, Microsoft.Extensions.Hosting.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.Logging.LoggerExtensions, Microsoft.Extensions.Logging.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.CompilerServices.TaskAwaiter, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.InteropServices.PosixSignal, System.Runtime.InteropServices",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.InteropServices.PosixSignalContext, System.Runtime.InteropServices",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Tasks.ValueTask, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.AppLifetime, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.CircuitContext, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.HttpApi, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.Views, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.HostWork, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.OperationSends, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppHost, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.AppSignals, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.AppStop, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.HostWork, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.Operation, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.OperationSends, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopeContext, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.ScopeRouting, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    }
+  ],
+  "id": {
+    "project": "Umpire.Hosts.Web"
+  }
+}

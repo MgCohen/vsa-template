@@ -12,8 +12,6 @@ using Finding = Operations.Domain.Shared.Finding;
 
 sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IModelFacts> source)
     : CommandHandler<SaveFactsCommand, SaveFactsResult> {
-    const string MappedRoot = "/_/";
-
     public override Task<Result<SaveFactsResult>> HandleAsync(IEnvelope<SaveFactsCommand> envelope) =>
         Task.FromResult<Result<SaveFactsResult>>(
             new SaveFactsResult(Save(envelope.Message.Project, envelope.Message.HasErrors)));
@@ -45,7 +43,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
     }
 
     static string LibraryPath(string path, string? root) => root is { Length: > 0 } && BlockPath.IsUnder(root, path)
-        ? MappedRoot + BlockPath.Of(root, path)
+        ? LibraryExport.MappedRoot + BlockPath.Of(root, path)
         : path.Replace('\\', '/');
 
     static string? FolderOf(CompileProject project) =>

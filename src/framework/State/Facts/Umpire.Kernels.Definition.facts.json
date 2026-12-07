@@ -1,0 +1,4156 @@
+{
+  "version": 8,
+  "projectFile": "Kernel/Definition/Umpire.Kernels.Definition.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
+    {
+      "ref": "System.Array, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Attribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Char, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.Dictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.HashSet`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IEnumerable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.List`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.IEquatable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IO.Path, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Int32, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.InvalidOperationException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Linq.Enumerable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Linq.IGrouping`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.String, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.StringComparer, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.StringComparison, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Type, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Void, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Binding, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/Bindings.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "byName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "All"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "AppTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "BoundTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Unmapped"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "byName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "byName"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "All"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "AppTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "BoundTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.UnmappedType, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.UnmappedType, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Unmapped"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.App, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Component, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Definition, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Blocks.Kernel, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Chain`1, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Compiler, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Concept, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Condition, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.ContentCheck, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/ContentCheck.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Uses(Umpire.Architecture.TypeFacts,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Checked(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Outside(System.Type,System.Collections.Generic.List`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Names(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Places(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Traits(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TraitStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Outside(System.Type,System.Collections.Generic.List`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Uses(Umpire.Architecture.TypeFacts,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Outside(System.Type,System.Collections.Generic.List`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Checked(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "Checked(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "Outside(System.Type,System.Collections.Generic.List`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Names(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Places(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Traits(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TraitStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "Outside(System.Type,System.Collections.Generic.List`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Names(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Places(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Traits(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TraitStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PlaceStatement, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Outside(System.Type,System.Collections.Generic.List`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PlaceStatement, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Places(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.PlaceStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TraitStatement, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Traits(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TraitStatement>,Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Uses(Umpire.Architecture.TypeFacts,System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.IGrouping`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.NamePattern, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Trait, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.TypeText, Umpire.Architecture",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/ContentResult.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,Umpire.Architecture.Binding,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Message"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Rule"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,Umpire.Architecture.Binding,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "At"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Count, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/Decision.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Decision, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartRule, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.PartRule,Umpire.Architecture.Permission)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartRule, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Rule"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.PartRule,Umpire.Architecture.Permission)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Default"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Permission"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Definition, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Depth, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.From, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Hosts, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.NamePattern, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Part, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.PartGroup, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.PartOf, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/PartOf.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FollowOnce(System.Collections.Generic.List`1<Umpire.Architecture.Binding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "InInnerBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsRoot(Umpire.Architecture.FolderAlias)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsTaken(Umpire.Architecture.Part,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "takenBy"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.HashSet`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "takenBy"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ParentFolderChildren(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "RootsOf(Umpire.Architecture.Part,System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "BasePart(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "BlockPlace(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Folder(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "TopFile(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "UserPart(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "aliases"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "blockPlaces"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "dllPlaces"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "folderParts"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "innerBlocks"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "AliasedPaths(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FollowOnce(System.Collections.Generic.List`1<Umpire.Architecture.Binding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FollowUsers(System.Collections.Generic.List`1<Umpire.Architecture.Binding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PathsInBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Place(Umpire.Architecture.TypeFacts,System.Collections.Generic.List`1<Umpire.Architecture.Binding>,System.Collections.Generic.List`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "AliasedPaths(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "BlockPlace(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Folder(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FoldersOf(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "InInnerBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "InPlacedBlock(System.String,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PathsInBlock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Rest(Umpire.Architecture.FolderAlias,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "RootsOf(Umpire.Architecture.Part,System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "TopFile(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "blockFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "innerBlocks"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "takenBy"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "takenBy"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Place(Umpire.Architecture.TypeFacts,System.Collections.Generic.List`1<Umpire.Architecture.Binding>,System.Collections.Generic.List`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "BasePart(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "BindTo(Umpire.Architecture.PartOf+FolderMatch,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "ExternalBinding(Umpire.Architecture.TypeFacts,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "FollowOnce(System.Collections.Generic.List`1<Umpire.Architecture.Binding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "FollowUsers(System.Collections.Generic.List`1<Umpire.Architecture.Binding>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "InPlacedBlock(System.String,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Place(Umpire.Architecture.TypeFacts,System.Collections.Generic.List`1<Umpire.Architecture.Binding>,System.Collections.Generic.List`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "UserPart(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "IsRoot(Umpire.Architecture.FolderAlias)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Rest(Umpire.Architecture.FolderAlias,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "aliases"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "BasePart(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "ExternalBinding(Umpire.Architecture.TypeFacts,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Folder(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "IsTaken(Umpire.Architecture.Part,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "ParentFolderChildren(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "RootsOf(Umpire.Architecture.Part,System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Select(Umpire.Architecture.Part,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "TopFile(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "UserPart(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.Binding>,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "blockPlaces"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "dllPlaces"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "folderParts"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartOf+FolderMatch, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "BindTo(Umpire.Architecture.PartOf+FolderMatch,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartOf+FolderMatch, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "BlockPlace(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartOf+FolderMatch, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "Folder(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ResolvedDefinition, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ResolvedDefinition, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "resolved"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ResolvedDefinition, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Source, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "BindTo(Umpire.Architecture.PartOf+FolderMatch,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Source, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "InPlacedBlock(System.String,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "BindTo(Umpire.Architecture.PartOf+FolderMatch,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "ExternalBinding(Umpire.Architecture.TypeFacts,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "InPlacedBlock(System.String,Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "IsTaken(Umpire.Architecture.Part,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Place(Umpire.Architecture.TypeFacts,System.Collections.Generic.List`1<Umpire.Architecture.Binding>,System.Collections.Generic.List`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Select(Umpire.Architecture.Part,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "TopFile(System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.Architecture.TypeFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.UnmappedType, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "Place(Umpire.Architecture.TypeFacts,System.Collections.Generic.List`1<Umpire.Architecture.Binding>,System.Collections.Generic.List`1<Umpire.Architecture.UnmappedType>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Char, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.App, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOf+PlacedRoot, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.CompilerNames, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.RelativePath, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PartOf+FolderMatch, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/PartOf.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.PartOf+FolderMatch, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Fits(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsUndeclaredGroupFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Matches"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Fits(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.Part,System.String[],System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Folders"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Pattern"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.Part,System.String[],System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Part"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOf+FolderMatch, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PartOf+PlacedRoot, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/PartOf.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.PartOf+PlacedRoot, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.Part,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Rest"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.Part,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Place"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOf+PlacedRoot, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.PartRule, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Permission, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.PlaceStatement, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.ResolvedDefinition, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/ResolvedDefinition.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsUnder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "partOptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ActingRule(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DecisionFor(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "externalParts"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "places"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "traits"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Names(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parts"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Places(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Traits(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UseRules"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsUnder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NamespaceOf(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ActingRule(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DecisionFor(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ExternalPart(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ExternalPart(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "DecisionFor(Umpire.Architecture.Binding,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Names(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Places(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Traits(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Compiler, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Compiled"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Names(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Places(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Traits(Umpire.Architecture.Bindings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "DecisionFor(Umpire.Architecture.Binding,Umpire.Architecture.Binding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "DecisionFor(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.Definition)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Definition"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Config"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "externalParts"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "partOptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "ActingRule(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "DecisionFor(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "ExternalPart(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "ExternalPart(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "OptionsOf(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Parts"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Root"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "partOptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Options"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "OptionsOf(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartRule, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "ActingRule(Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,Umpire.Architecture.Part,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PartRule, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "UseRules"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.PlaceStatement, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "places"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TraitStatement, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "traits"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Place(System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
+        },
+        {
+          "kind": "MemberAttribute",
+          "target": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute, netstandard",
+          "args": [],
+          "member": "Names"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Condition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.ContentCheck, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOf, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.Roots, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Rule, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.RuleBook, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.SameConcept, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Source, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.Trait, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.TraitStatement, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.TypeText, Umpire.Architecture",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Architecture.UnmappedType, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Queries/UnmappedType.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.UnmappedType, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Source, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Source, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Source"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.TypeFacts,Umpire.Architecture.Source)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Type"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.UnmappedType, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiDefinition, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/ApiDefinition.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Component, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartGroup, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Concepts, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Options, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Parts, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Rules, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/ApiParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Concepts, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/ApiParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.ApiParts+Concepts, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Concepts, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Options, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/ApiParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.ApiParts+Options, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Options, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Parts, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/ApiParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.ApiParts+Parts, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Parts, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Rules, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/ApiParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.ApiParts+Rules, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ApiParts+Rules, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Core, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Core.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Blocks.Kernel, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Block, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Kernel, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.Blocks.Core, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Folder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Hosts, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartGroup, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Blocks.Core, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Analyzers, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+App, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Kernels, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Markers, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Messages, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Modules, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Operations, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Paths, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Scan, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Services, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Utility, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Module, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Module.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Blocks.Component, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Block, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Component, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.Blocks.Module, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.RuleBook, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Count, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Depth, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.From, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Blocks.Module+Settings, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Blocks.Module, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Module, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Module+Settings, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Module.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.Blocks.Module+Settings, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Blocks.Module+Settings, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Blocks.Pack, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Pack.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Block, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.Blocks.Pack, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.RuleBook, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Count, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.From, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Blocks.Pack, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ComponentDefinition, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/ComponentDefinition.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Component, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Definition`1, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/DefinitionOfTKernel.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Roots, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Blocks.Core, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Kernel, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Kernel, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.KernelDefinition, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelDefinition.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Blocks.Core, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Analyzers, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Analyzers, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Analyzers, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+App, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+App, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+App, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Kernels, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Kernels, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Kernels, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Markers, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Markers, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Markers, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Messages, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Messages, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Messages, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Modules, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Modules, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Modules, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Operations, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Operations, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Operations, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Paths, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Paths, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Paths, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Scan, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Scan, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Scan, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Services, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Services, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Services, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.KernelParts+Utility, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/KernelParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.KernelParts+Utility, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.KernelParts+Utility, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesComponent, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/MessagesComponent.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Blocks.Component, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Block, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Component, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.MessagesComponent, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Folder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.MessagesComponent, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.MessagesParts+Contracts, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesDefinition, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/MessagesDefinition.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.MessagesComponent, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesParts, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/MessagesParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.MessagesParts+Contracts, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/MessagesParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.MessagesParts+Contracts, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.MessagesParts+Contracts, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.Module, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.PackDefinition, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/PackDefinition.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "Packed"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": [],
+          "access": "Internal",
+          "member": "packed"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Architecture.Definition)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.DefinitionConfig, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Umpire.Architecture.DefinitionConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.Part, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Define(Umpire.Architecture.Part,Umpire.Architecture.Part)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Architecture.RuleBook, Umpire.Architecture",
+          "args": [],
+          "access": "Public",
+          "member": "Rules(Umpire.Architecture.RuleBook)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Definition, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Kernel, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Chain`1, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Count, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Depth, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.From, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.PartOptions, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Rule, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.SameConcept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Kernel, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.PackParts+Kernel, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.PackParts+Tests, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.PackParts, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/PackParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.PackParts+Kernel, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/PackParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Blocks.Kernel, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Block, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Blocks.Kernel, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.PackParts+Kernel, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Blocks.Block, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.PackParts+Kernel, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.PackParts+Tests, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/PackParts.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Architecture.Concept, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Architecture.Concept, Umpire.Architecture"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Kernels.PackParts+Tests, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.PackParts+Tests, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Utility.CompilerNames, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Utility.RelativePath, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    }
+  ],
+  "id": {
+    "project": "Umpire.Kernels.Definition"
+  }
+}

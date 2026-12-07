@@ -9,7 +9,8 @@ using Umpire.Vsa.Handlers.Commands;
 sealed class ReadStampHandler(RunOptions options, JsonFiles files) : CommandHandler<ReadStampCommand, StampState> {
     public override Task<Result<StampState>> HandleAsync(IEnvelope<ReadStampCommand> envelope) {
         var command = envelope.Message;
-        if (options.State is not { } state || options.Stamps is not { } stamps || options.Root is not { } root) {
+        if (options.State is not { } state || options.StateOf(command.Block) != state
+            || options.Stamps is not { } stamps || options.Root is not { } root) {
             return Task.FromResult<Result<StampState>>(StampScope.NoState(command.Block));
         }
         var scope = StampScope.Of(command.Block, state, stamps, root, options.Configs);

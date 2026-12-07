@@ -1,0 +1,77 @@
+{
+  "data": {
+    "version": 9,
+    "name": 3,
+    "tags": [
+      "permission:allow"
+    ],
+    "types": [
+      {
+        "name": "Umpire.Architecture.Blocks.App",
+        "assembly": "Umpire.Architecture",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Definition",
+        "assembly": "Umpire.Architecture",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.MessagesComponent",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.MessagesDefinition",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.MessagesParts+Contracts",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      }
+    ],
+    "folderAliases": [],
+    "parts": [
+      {
+        "concept": 0,
+        "id": "App",
+        "tags": [
+          "block"
+        ],
+        "types": [],
+        "matches": []
+      },
+      {
+        "concept": 2,
+        "id": "App:MessagesComponent",
+        "tags": [
+          "block"
+        ],
+        "types": [],
+        "matches": []
+      },
+      {
+        "concept": 4,
+        "id": "App:MessagesComponent:MessagesParts.Contracts",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Contracts"
+      },
+      {
+        "concept": 1,
+        "id": "Definition",
+        "tags": [
+          "block"
+        ],
+        "types": [],
+        "matches": [],
+        "folder": "Definition"
+      }
+    ],
+    "rules": []
+  },
+  "id": "Umpire.Kernels.MessagesDefinition"
+}
