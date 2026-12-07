@@ -201,7 +201,7 @@ public sealed class ArchiveTests {
     public void The_engine_of_the_archive_starts_on_a_dotnet_with_only_the_net8_runtime() {
         var output = Engine(Net8DotnetRoot());
 
-        Assert.That(output, Does.Contain("UMP030401"), output);
+        Assert.That(output, Does.Contain("UMP030401").And.Contain("no job word"), output);
     }
 
     [Test]

@@ -88,7 +88,7 @@ public sealed class BlockStampTests {
     }
 
     [Test]
-    public void The_clean_step_deletes_an_old_stamp_and_a_bad_stamp_and_keeps_a_locked_stamp() {
+    public void The_clean_step_deletes_an_old_stamp_and_a_bad_stamp_and_keeps_a_locked_stamp_only_on_windows() {
         var root = TempFolder.Create();
         try {
             var scope = Scope(root, root);
