@@ -18,7 +18,7 @@ public sealed class CompileFacts : IModelFacts {
         folder = projectFolder ?? FolderOf(compilation, block);
         places = new SourcePlaces(block, folder, TreePaths.BaseOf(compilation));
         var types = new List<TypeFile>();
-        foreach (var type in Symbols.TypesOf(compilation.Assembly.GlobalNamespace)) {
+        foreach (var type in Symbols.TypesOf(compilation.Assembly.GlobalNamespace).Where(t => !IsPackageType(t))) {
             types.AddRange(Declarations(type));
             references[Symbols.NameOf(type)] = new(() => ReferenceReader.Read(type, places, tree => compilation.GetSemanticModel(tree)));
         }
@@ -75,6 +75,9 @@ public sealed class CompileFacts : IModelFacts {
 
     static bool IsOwnFile(Compilation compilation, SyntaxTree tree, string? file) =>
         TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation)) is { } full && string.Equals(full, file, StringComparison.OrdinalIgnoreCase);
+
+    bool IsPackageType(INamedTypeSymbol type) =>
+        type.Locations.All(l => l.SourceTree is { } tree && places.IsPackageSource(tree));
 
     bool HasNoFilePart(INamedTypeSymbol type) =>
         type.Locations.Any(l => l.SourceTree is null || places.FileOf(l.SourceTree).Length == 0);

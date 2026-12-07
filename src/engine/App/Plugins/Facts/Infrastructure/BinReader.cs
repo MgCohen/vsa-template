@@ -186,7 +186,7 @@ public sealed class BinReader : IDisposable {
         var folder = values.TryGetValue(RootKey, out var root) ? Path.GetFullPath(Path.Combine(project, root)) : project;
         var file = Directory.EnumerateFiles(project, "*.csproj").FirstOrDefault() ?? project;
         var type = TypeName.Parse(architecture);
-        var entry = new BlockEntry(PlatformPolyfills.TrimEndingDirectorySeparator(folder), EntryForm.Metadata, type, file);
+        var entry = new BlockEntry(Path.TrimEndingDirectorySeparator(folder), EntryForm.Metadata, type, file);
         yield return type is null ? entry.Names(architecture, TypeName.NoAssembly) : entry;
     }
 

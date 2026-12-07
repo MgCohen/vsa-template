@@ -63,7 +63,7 @@ public sealed record FolderAliasConfig(IReadOnlyList<FolderAlias> Aliases, IRead
 
     static bool IsBlockFolder(string configFolder, string blockFolder) =>
         string.Equals(
-            PlatformPolyfills.TrimEndingDirectorySeparator(Path.GetFullPath(configFolder)),
-            PlatformPolyfills.TrimEndingDirectorySeparator(Path.GetFullPath(blockFolder)),
+            Path.TrimEndingDirectorySeparator(Path.GetFullPath(configFolder)),
+            Path.TrimEndingDirectorySeparator(Path.GetFullPath(blockFolder)),
             StringComparison.OrdinalIgnoreCase);
 }

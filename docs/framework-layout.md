@@ -48,6 +48,31 @@ The projects of the groups are for development: their references enforce the lay
 | `Umpire.Binding` | `Umpire.Binding.dll` (`netstandard2.0`) | Umpire.Components.Binding (`src/framework/Components/Binding/`) | `Umpire` |
 | `Umpire.Testing` | `Umpire.Testing.dll` | Umpire.Vsa.Testing.Unit | `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` |
 
+### Packages of each DLL
+
+Each shipped DLL may reference only the packages in its row. A source-only package compiles into the DLL and ships no DLL.
+
+| DLL | Packages it may reference | Source-only packages |
+|---|---|---|
+| `Umpire.dll` | `Microsoft.Extensions.DependencyInjection`, `Microsoft.Extensions.Logging.Abstractions`, `System.Reflection.Metadata` | None |
+| `Umpire.Vsa.dll` | None (it gets the packages of `Umpire.dll`) | None |
+| `Umpire.Definition.dll` | None (it gets the packages of `Umpire.dll`) | None |
+| `Umpire.Vsa.Definition.dll` | None | None |
+| `Umpire.Web.dll` | The framework `Microsoft.AspNetCore.App` | None |
+| `Umpire.Console.dll` | None | None |
+| `Umpire.Binding.dll` | `Microsoft.Extensions.DependencyInjection.Abstractions` | None |
+| `Umpire.Testing.dll` | `NUnit`, `NSubstitute` | None |
+| `Umpire.Engine.dll` (engine core) | `System.Reflection.MetadataLoadContext`, `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
+| `Umpire.Engine.Versions.dll` | `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
+| `Umpire.Engine.Analyzer.dll` | `Microsoft.CodeAnalysis.CSharp` (the compiler gives it) | None |
+| `umpire-engine.dll` | None (`net8.0` has `System.Text.Json` in the box) | None |
+| `Umpire.Files.dll` | None (`net8.0` has `System.Text.Json` in the box) | None |
+
+Rules of the table:
+
+- The analyzer folder of the package `Umpire.Engine` holds no `System.*.dll` except `System.Reflection.MetadataLoadContext.dll`, because the compiler gives them. Thus `System.Text.Json` and `System.Text.Encodings.Web` come from the compiler in the analyzer, and from the runtime in `umpire-engine`.
+- `Umpire.Engine.dll` and `Umpire.Engine.Versions.dll` take the newer .NET APIs from the source-only package `Polyfill` (`Directory.Build.props`). The facts leave out the types of the package, as they leave out the types of a referenced DLL. The folder walk of the engine uses `Directory.EnumerateFiles` with `EnumerationOptions` from that package, so the engine has no `Microsoft.Extensions.FileSystemGlobbing.dll`. The helpers that the package does not give are in `src/engine/Polyfills~/`.
+
 The core `Umpire` holds no pack and no definition code. The VSA kernel is in `Umpire.Vsa`, so an app with another pack and no web host gets no VSA code and no VSA rule. The definition code is check-time code, so it is in the two definition packages. The views and the VSA test bases stay in `Umpire.Web` and `Umpire.Testing`, so these two packages depend on `Umpire.Vsa`.
 
 The VSA kernel uses internal members of the kernel and of the messages, as the runtime projects do (`InternalsVisibleTo` of `Umpire.Kernels` to `Umpire.Vsa.Composition`, and to the VSA handler projects, for the bus in `src/framework/Kernel/Messages/`). Thus `Umpire.dll` gives its internals to `Umpire.Vsa`. The source project of the VSA definition has the name `Umpire.Vsa`, and a solution cannot hold two projects with one name. Thus the bundle project of `Umpire.Vsa` is `src/packages/Vsa/Umpire.Vsa.Kernel.csproj`, and it sets `AssemblyName` and `PackageId` to `Umpire.Vsa`. The `Bundle` metadata of an item in `src/packages/SourceMode/Umpire.SourceMode.targets` is the path of its bundle project.

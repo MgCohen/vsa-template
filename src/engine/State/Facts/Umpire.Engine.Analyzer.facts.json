@@ -3402,6 +3402,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.INamedTypeSymbol, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPackageType(Microsoft.CodeAnalysis.INamedTypeSymbol)"
+        },
+        {
+          "kind": "Expose",
           "target": "Microsoft.CodeAnalysis.Location, Microsoft.CodeAnalysis",
           "args": [],
           "access": "Public",
@@ -3441,6 +3448,13 @@
           "args": [],
           "access": "Internal",
           "member": "IsOwnFile(Microsoft.CodeAnalysis.Compilation,Microsoft.CodeAnalysis.SyntaxTree,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPackageType(Microsoft.CodeAnalysis.INamedTypeSymbol)"
         },
         {
           "kind": "Expose",
@@ -5843,7 +5857,21 @@
           "target": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
           "args": [],
           "access": "Public",
+          "member": "HasHeader(Microsoft.CodeAnalysis.SyntaxTree,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Public",
           "member": "Is(Microsoft.CodeAnalysis.SyntaxTree,Microsoft.CodeAnalysis.Diagnostics.AnalyzerOptions,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "HasHeader(Microsoft.CodeAnalysis.SyntaxTree,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -5872,6 +5900,13 @@
           "args": [],
           "access": "Internal",
           "member": "Marker"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "HasHeader(Microsoft.CodeAnalysis.SyntaxTree,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -8392,6 +8427,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Public",
+          "member": "IsPackageSource(Microsoft.CodeAnalysis.SyntaxTree)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
@@ -8410,6 +8452,13 @@
           "args": [],
           "access": "Public",
           "member": "IsGenerated(Microsoft.CodeAnalysis.SyntaxTree)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsPackageSource(Microsoft.CodeAnalysis.SyntaxTree)"
         },
         {
           "kind": "Expose",
@@ -8513,6 +8562,13 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
+          "access": "Internal",
+          "member": "root"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
           "access": "Public",
           "member": ".ctor(System.String,System.String,System.String)"
         },
@@ -8593,6 +8649,16 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "UmpireEngine.GeneratedFiles, Umpire.Engine.Analyzer",
           "args": []
         },
         {

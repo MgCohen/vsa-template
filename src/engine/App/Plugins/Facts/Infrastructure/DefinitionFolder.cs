@@ -9,10 +9,10 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
     const string TestProject = ".Tests.csproj";
     const string CurrentFolder = ".";
     static readonly string[] LargeFolders = ["node_modules"];
-    static readonly FolderSearch OneLevel = new() {
+    static readonly EnumerationOptions OneLevel = new() {
         AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.Hidden | FileAttributes.System,
     };
-    static readonly FolderSearch AllLevels = new() { AttributesToSkip = OneLevel.AttributesToSkip, RecurseSubdirectories = true };
+    static readonly EnumerationOptions AllLevels = new() { AttributesToSkip = OneLevel.AttributesToSkip, RecurseSubdirectories = true };
 
     public static DefinitionFolder Of(string block, IReadOnlyList<string>? ignoredFolders = null) {
         var files = FolderAliasConfig.Of(UmpireConfig.Find(block), block).DefinitionFolders(block)
@@ -28,7 +28,7 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
 
     public static IReadOnlyList<string> WithSource(string block, IReadOnlyList<string> ignoredFolders) =>
         [.. Nested(Path.GetFullPath(block), Path.GetFullPath(block), ignoredFolders)
-            .Where(folder => AllLevels.Files(folder, "*.cs")
+            .Where(folder => Directory.EnumerateFiles(folder, "*.cs", AllLevels)
                 .Any(file => !IsSkipped(block, Path.GetDirectoryName(file)!, folder, ignoredFolders)))
             .Order(StringComparer.OrdinalIgnoreCase)];
 
@@ -40,7 +40,7 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
     }
 
     static IEnumerable<string> Nested(string block, string folder, IReadOnlyList<string> ignoredFolders) =>
-        !Directory.Exists(folder) ? [] : OneLevel.Folders(folder, "*")
+        !Directory.Exists(folder) ? [] : Directory.EnumerateDirectories(folder, "*", OneLevel)
             .Where(sub => !IsSkipped(block, sub, folder, ignoredFolders) && !IsOtherRoot(sub))
             .SelectMany(sub => DefinitionType.IsFolderName(Path.GetFileName(sub)) ? [sub] : Nested(block, sub, ignoredFolders));
 
@@ -51,7 +51,7 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
                 || LargeFolders.Contains(name, StringComparer.OrdinalIgnoreCase)));
 
     static bool IsOtherRoot(string folder) {
-        var projects = OneLevel.Files(folder, "*.csproj").ToList();
+        var projects = Directory.EnumerateFiles(folder, "*.csproj", OneLevel).ToList();
         return projects.Any(project => project.EndsWith(TestProject, StringComparison.OrdinalIgnoreCase))
             || (projects.Count > 0 && File.Exists(Path.Combine(folder, UmpireConfig.FileName)));
     }
