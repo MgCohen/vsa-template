@@ -56,13 +56,13 @@ static class SerializerJson {
     }
 
     sealed class NameEnumConverter : JsonConverterFactory {
-        static readonly JsonStringEnumConverter Names = new(namingPolicy: null, allowIntegerValues: false);
+        static readonly JsonStringEnumConverter names = new(namingPolicy: null, allowIntegerValues: false);
 
         public override bool CanConvert(Type typeToConvert) => typeToConvert.IsEnum;
 
         public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options) =>
             (JsonConverter)Activator.CreateInstance(
-                typeof(OneName<>).MakeGenericType(typeToConvert), Names.CreateConverter(typeToConvert, options))!;
+                typeof(OneName<>).MakeGenericType(typeToConvert), names.CreateConverter(typeToConvert, options))!;
     }
 
     sealed class OneName<T>(JsonConverter inner) : JsonConverter<T> where T : struct, Enum {
