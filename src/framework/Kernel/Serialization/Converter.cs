@@ -32,7 +32,7 @@ class Converter<TBase> : Converter {
     protected virtual Result<JsonNode> GetValues(Type type, SerializerContext context) {
         try {
             return context.Format.Read(context.Content);
-        } catch (Exception e) when (e is JsonException or ArgumentException) {
+        } catch (Exception e) when (e is JsonException or ArgumentException or FormatException) {
             return SerializerErrors.NotValid(e.Message);
         }
     }
