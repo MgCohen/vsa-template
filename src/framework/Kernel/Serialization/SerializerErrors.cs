@@ -5,7 +5,8 @@ using Umpire.Messages.Contracts;
 static class SerializerErrors {
     public static Error NotFound(Type baseType, string? key, IEnumerable<string> keys) => new(
         CodeOf(baseType, "not_found"),
-        $"No {baseType.Name} has the key '{key}'. The keys are: {string.Join(", ", keys.OrderBy(k => k, StringComparer.Ordinal))}.");
+        $"No {baseType.Name} has the key '{key}'. "
+        + $"The keys are: {string.Join(", ", keys.OrderBy(k => k, StringComparer.Ordinal))}.");
 
     public static Error Ambiguous(Type baseType, string key, IEnumerable<Type> types) => new(
         CodeOf(baseType, "ambiguous"),

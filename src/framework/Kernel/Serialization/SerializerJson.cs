@@ -9,7 +9,10 @@ static class SerializerJson {
     public static JsonSerializerOptions Options { get; } = new() {
         PropertyNameCaseInsensitive = true,
         NumberHandling = JsonNumberHandling.AllowReadingFromString,
-        Converters = { new JsonStringEnumConverter(namingPolicy: null, allowIntegerValues: false), new TextBoolConverter() },
+        Converters = {
+            new JsonStringEnumConverter(namingPolicy: null, allowIntegerValues: false),
+            new TextBoolConverter(),
+        },
     };
 
     public static Result<object> Bind(Type type, JsonNode values) {
@@ -20,9 +23,10 @@ static class SerializerJson {
             return values.Deserialize(type, Options) is { } bound
                 ? bound
                 : SerializerErrors.NotValid($"{type.Name} has no value.");
-        } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException or InvalidOperationException or ArgumentException
-            or System.Reflection.TargetInvocationException) {
-            return SerializerErrors.NotValid(e is JsonException { Path: { } path } ? $"{path}: {e.Message}" : e.Message);
+        } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException
+            or InvalidOperationException or ArgumentException or System.Reflection.TargetInvocationException) {
+            return SerializerErrors.NotValid(
+                e is JsonException { Path: { } path } ? $"{path}: {e.Message}" : e.Message);
         }
     }
 
@@ -34,7 +38,8 @@ static class SerializerJson {
         return constructors[0].GetParameters()
             .Where(p => !p.HasDefaultValue)
             .Select(p => p.Name!)
-            .FirstOrDefault(name => !values.Any(pair => string.Equals(pair.Key, name, StringComparison.OrdinalIgnoreCase)));
+            .FirstOrDefault(name =>
+                !values.Any(pair => string.Equals(pair.Key, name, StringComparison.OrdinalIgnoreCase)));
     }
 
     sealed class TextBoolConverter : JsonConverter<bool> {

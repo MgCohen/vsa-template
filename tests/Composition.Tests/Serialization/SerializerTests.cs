@@ -8,10 +8,7 @@ using Umpire.Messages.Contracts;
 using Umpire.Serialization;
 
 public sealed class SerializerTests {
-    static readonly AppTypes Types = new(appAssembly: typeof(SerializerTests).Assembly);
-
-    static ISerializer Serializer() =>
-        new ServiceCollection().AddSingleton(Types).AddSerializer(Types).BuildServiceProvider().GetRequiredService<ISerializer>();
+    static readonly AppTypes appTypes = new(appAssembly: typeof(SerializerTests).Assembly);
 
     [Test]
     public void A_concrete_type_binds_text_values() {
@@ -51,11 +48,17 @@ public sealed class SerializerTests {
     }
 
     [Test]
-    public void A_scanned_converter_changes_a_step() {
-        var money = Serializer().FromJson<Money>("12.50 EUR");
+    public void A_converter_changes_a_step() {
+        var serializer = new Serializer(appTypes, [new MoneyConverter()], [new JsonFormat()]);
+
+        var money = serializer.FromJson<Money>("12.50 EUR");
 
         Assert.That(money.Value, Is.EqualTo(new Money(12.50m, "EUR")));
     }
+
+    static ISerializer Serializer() =>
+        new ServiceCollection().AddSingleton(appTypes).AddSerializer(appTypes).BuildServiceProvider()
+            .GetRequiredService<ISerializer>();
 
     public enum Size {
         Small,
@@ -83,7 +86,10 @@ public sealed class SerializerTests {
     sealed class MoneyConverter : Converter<Money> {
         protected override Result<JsonNode> GetValues(Type type, SerializerContext context) {
             var parts = ((string)context.Content!).Split(' ');
-            return new JsonObject { ["amount"] = decimal.Parse(parts[0], CultureInfo.InvariantCulture), ["currency"] = parts[1] };
+            return new JsonObject {
+                ["amount"] = decimal.Parse(parts[0], CultureInfo.InvariantCulture),
+                ["currency"] = parts[1],
+            };
         }
     }
 }
