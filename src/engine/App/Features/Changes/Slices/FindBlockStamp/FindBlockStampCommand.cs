@@ -5,6 +5,6 @@ using Facts.Domain.Shared;
 using Operations.Contracts.Commands;
 using Operations.Domain.Shared;
 
-public sealed record FindBlockStampCommand(BlockEntry Block, BinIndex Bin, string Run) : JobOperation<BlockStampResult>, IOperationGroup {
-    public static int Group => 2;
+public sealed record FindBlockStampCommand(BlockEntry Block, BinIndex Bin, string Run) : JobOperation<BlockStampResult> {
+    public const int Group = 2;
 }

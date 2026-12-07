@@ -22,7 +22,7 @@ public sealed class CodeTests {
     public void Each_operation_gives_its_code_group() {
         var operations = EngineTypes.Where(t => typeof(IJobOperation).IsAssignableFrom(t));
 
-        Assert.That(operations, Has.All.Matches<Type>(t => typeof(IOperationGroup).IsAssignableFrom(t)));
+        Assert.That(operations, Has.All.Matches<Type>(t => GroupOf(t) is not null));
     }
 
     [Test]
@@ -35,14 +35,14 @@ public sealed class CodeTests {
             Assert.That(LoadAppCommand.Group, Is.EqualTo(5));
             Assert.That(ExportModelCommand.Group, Is.EqualTo(7));
             Assert.That(CheckBlockCommand.Group, Is.EqualTo(8));
-            Assert.That(OperationCode.Of<CheckBlockCommand>(1), Is.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
+            Assert.That(OperationCode.Of(CheckBlockCommand.Group, 1), Is.EqualTo(Umpire.CheckModel.DataCodes.NoModel));
         });
     }
 
     [Test]
     public void Each_operation_has_a_different_group() {
-        var groups = EngineTypes.Where(t => typeof(IOperationGroup).IsAssignableFrom(t))
-            .Select(OperationCode.GroupOf)
+        var groups = EngineTypes.Where(t => typeof(IJobOperation).IsAssignableFrom(t))
+            .Select(GroupOf)
             .ToList();
 
         Assert.That(groups, Is.Unique.And.None.EqualTo(OperationCode.RunGroup));
@@ -69,7 +69,7 @@ public sealed class CodeTests {
     [Test]
     public void The_codes_of_each_operation_start_with_the_block_and_the_group_of_the_operation() {
         Assert.Multiple(() => {
-            Assert.That(OperationCode.Of<CheckVersionsCommand>(1), Is.EqualTo(VersionCheck.Code));
+            Assert.That(OperationCode.Of(CheckVersionsCommand.Group, 1), Is.EqualTo(VersionCheck.Code));
             Assert.That(BlocksCodes.TwoEntries, Is.EqualTo("UMP030301"));
             Assert.That(BlocksCodes.BadDefinition, Is.EqualTo("UMP030302"));
             Assert.That(BlocksCodes.NoBlock, Is.EqualTo("UMP030303"));
@@ -115,4 +115,7 @@ public sealed class CodeTests {
 
         Assert.That(codes, Is.Unique.And.All.StartsWith(OperationCode.Prefix));
     }
+
+    static int? GroupOf(Type operation) =>
+        operation.GetField("Group", BindingFlags.Public | BindingFlags.Static)?.GetRawConstantValue() as int?;
 }

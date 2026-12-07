@@ -5,6 +5,6 @@ using Operations.Contracts.Commands;
 using Operations.Domain.Shared;
 
 public sealed record BuildAppCommand(string Project, string Bin)
-    : JobOperation<BuildAppResult>, IOperationGroup {
-    public static int Group => 1;
+    : JobOperation<BuildAppResult> {
+    public const int Group = 1;
 }

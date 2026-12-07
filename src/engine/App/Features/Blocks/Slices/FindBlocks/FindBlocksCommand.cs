@@ -5,6 +5,6 @@ using Operations.Contracts.Commands;
 using Operations.Domain.Shared;
 
 public sealed record FindBlocksCommand(string Project, string Bin, string Declared, bool IsUsed = false)
-    : JobOperation<FindBlocksResult>, IOperationGroup {
-    public static int Group => 3;
+    : JobOperation<FindBlocksResult> {
+    public const int Group = 3;
 }

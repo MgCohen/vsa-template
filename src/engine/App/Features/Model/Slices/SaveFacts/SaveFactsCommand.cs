@@ -5,6 +5,6 @@ using Operations.Contracts.Commands;
 using Operations.Domain.Shared;
 
 public sealed record SaveFactsCommand(CompileProject Project, bool HasErrors)
-    : JobOperation<SaveFactsResult>, IOperationGroup {
-    public static int Group => 11;
+    : JobOperation<SaveFactsResult> {
+    public const int Group = 11;
 }
