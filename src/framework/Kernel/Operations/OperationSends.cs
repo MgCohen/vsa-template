@@ -17,16 +17,12 @@ public static class OperationSends {
             return (Result<Unit>)new Error(NoConverterCode,
                 $"The app has no operation converter, so '{operation.Name}' has no message. Its kernel registers one.");
         }
-        var known = converter.MessageOf(operation.Name);
-        if (known is not null && admit?.Invoke(known) is { } refused) {
+        if (converter.MessageOf(operation.Name) is { } message && admit?.Invoke(message) is { } refused) {
             return (Result<Unit>)refused;
         }
         var converted = converter.Convert(operation);
         if (converted.Error is { } error) {
             return (Result<Unit>)error;
-        }
-        if (known is null && admit?.Invoke(converted.Value.GetType()) is { } late) {
-            return (Result<Unit>)late;
         }
         return await scope.GetRequiredService<Bus>().PublishObject(converted.Value, ct).ConfigureAwait(false);
     }
