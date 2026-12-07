@@ -20,7 +20,7 @@ static class SerializerJson {
             return values.Deserialize(type, Options) is { } bound
                 ? bound
                 : SerializerErrors.NotValid($"{type.Name} has no value.");
-        } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException) {
+        } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException or InvalidOperationException) {
             return SerializerErrors.NotValid(e is JsonException { Path: { } path } ? $"{path}: {e.Message}" : e.Message);
         }
     }

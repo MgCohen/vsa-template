@@ -7,35 +7,32 @@ using Umpire.Messages.Contracts;
 abstract class Converter {
     internal abstract Type Base { get; }
 
-    internal abstract Result<object> Run(SerializerContext context);
+    internal abstract Result<Type> TypeOf(SerializerContext context);
+
+    internal abstract Result<object> Make(Type type, SerializerContext context);
 }
 
 class Converter<TBase> : Converter {
     internal override Type Base => typeof(TBase);
 
-    internal override Result<object> Run(SerializerContext context) {
-        var type = GetType(context);
-        if (type.Error is { } notFound) {
-            return notFound;
-        }
-        var values = GetValues(type.Value, context);
+    internal override Result<Type> TypeOf(SerializerContext context) => GetType(context);
+
+    internal override Result<object> Make(Type type, SerializerContext context) {
+        var values = GetValues(type, context);
         if (values.Error is { } notRead) {
             return notRead;
         }
-        var bound = Bind(type.Value, values.Value);
+        var bound = Bind(type, values.Value);
         return bound.Error is { } notBound ? notBound : bound.Value!;
     }
 
     protected virtual Result<Type> GetType(SerializerContext context) =>
         typeof(TBase) is { IsAbstract: false, IsInterface: false } ? typeof(TBase) : Find(context);
 
-    protected virtual IEnumerable<string> KeysOf(Type type, SerializerContext context) =>
-        TypeKeys.Of(type, typeof(TBase), context.Types);
-
     protected virtual Result<JsonNode> GetValues(Type type, SerializerContext context) {
         try {
             return context.Format.Read(context.Content);
-        } catch (JsonException e) {
+        } catch (Exception e) when (e is JsonException or ArgumentException) {
             return SerializerErrors.NotValid(e.Message);
         }
     }
@@ -45,10 +42,13 @@ class Converter<TBase> : Converter {
         return bound.Error is { } error ? error : (TBase)bound.Value;
     }
 
-    Result<Type> Find(SerializerContext context) {
-        var keyed = context.Types.Declared()
-            .Where(typeof(TBase).IsAssignableFrom)
-            .SelectMany(type => KeysOf(type, context).Distinct().Select(key => new KeyedType(key, type)))
+    static Result<Type> Find(SerializerContext context) {
+        var types = context.Types.Declared().Where(typeof(TBase).IsAssignableFrom).ToList();
+        if (context.Key is null && types.Count == 1) {
+            return types[0];
+        }
+        var keyed = types
+            .SelectMany(type => TypeKeys.Of(type, typeof(TBase), context.Types).Distinct().Select(key => new KeyedType(key, type)))
             .ToList();
         var found = keyed.Where(k => string.Equals(k.Key, context.Key, StringComparison.OrdinalIgnoreCase))
             .Select(k => k.Type)

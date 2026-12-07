@@ -3428,6 +3428,25 @@
       ]
     },
     {
+      "ref": "Umpire.Serialization.SerializerFormats, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerFormats.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Serialization.SerializerJson, Umpire",
       "local": true,
       "paths": [
