@@ -17,7 +17,7 @@ public static class OperationSends {
             return (Result<Unit>)new Error(NoConverterCode,
                 $"The app has no operation converter, so '{operation.Name}' has no message. Its kernel registers one.");
         }
-        if (converter.MessageOf(operation.Name) is { } message && admit?.Invoke(message) is { } refused) {
+        if (admit is not null && converter.MessageOf(operation.Name) is { } message && admit(message) is { } refused) {
             return (Result<Unit>)refused;
         }
         var converted = converter.Convert(operation);
