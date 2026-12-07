@@ -1630,12 +1630,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -1785,14 +1785,14 @@
       ]
     },
     {
-      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
+      "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
+      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],

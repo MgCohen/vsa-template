@@ -5,6 +5,7 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
+using Umpire.IO;
 using Umpire.Utility;
 
 public sealed class BinReader : IDisposable {
@@ -51,7 +52,7 @@ public sealed class BinReader : IDisposable {
         if (CommonFolder(files) is not { } all) {
             return null;
         }
-        return CommonFolder([.. files.Where(file => !IsGenerated(RelativePath.Of(all, file)))]) ?? all;
+        return CommonFolder([.. files.Where(file => !IsGenerated(PathText.Of(all, file)))]) ?? all;
     }
 
     public BinIndex Index() {

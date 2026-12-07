@@ -1,6 +1,7 @@
 namespace LoadApp.Slices.LoadApp;
 
 using Facts.Domain.Shared;
+using Umpire.IO;
 using Umpire.Messages.Contracts;
 
 static class DefinitionSearch {
@@ -152,7 +153,7 @@ static class DefinitionSearch {
         Same(definition.Folder, folder);
 
     static bool IsUnder(string? path, string folder) =>
-        path is not null && path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
+        path is not null && path.StartsWith(folder + Path.DirectorySeparatorChar, PathText.Comparison);
 
     static bool Same(string? a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 

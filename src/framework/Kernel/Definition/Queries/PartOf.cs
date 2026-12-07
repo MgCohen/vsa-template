@@ -1,5 +1,6 @@
 namespace Umpire.Architecture;
 
+using Umpire.IO;
 using Umpire.Utility;
 
 sealed class PartOf {
@@ -51,7 +52,7 @@ sealed class PartOf {
             return;
         }
         var file = Path.GetFullPath(source.File);
-        var relative = RelativePath.Of(blockFolder, file).Replace('\\', '/');
+        var relative = PathText.Of(blockFolder, file).Replace('\\', '/');
         var paths = PathsInBlock(relative);
         if (paths.Count == 0) {
             if (external is not null) {
@@ -135,7 +136,7 @@ sealed class PartOf {
         return part == resolved.Root ? null : part;
     }
 
-    bool InInnerBlock(string file) => innerBlocks.Any(folder => RelativePath.IsUnder(folder, file));
+    bool InInnerBlock(string file) => innerBlocks.Any(folder => PathText.IsUnder(folder, file));
 
     FolderMatch? BlockPlace(IReadOnlyList<string> paths) => paths
         .Select(FoldersOf)
@@ -146,7 +147,7 @@ sealed class PartOf {
         .FirstOrDefault();
 
     List<string> PathsInBlock(string relative) {
-        if (RelativePath.IsOutside(relative)) {
+        if (PathText.IsOutside(relative)) {
             return [];
         }
         return aliases.Count == 0 ? [relative] : AliasedPaths(relative);

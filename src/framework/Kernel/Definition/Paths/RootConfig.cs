@@ -1,5 +1,7 @@
 namespace Umpire.Config;
 
+using Umpire.IO;
+
 internal sealed class RootConfig {
     public const string StatePathKey = "umpire.paths.state";
     public const string ArchitectureKey = "umpire.architecture";
@@ -54,7 +56,7 @@ internal sealed class RootConfig {
             return null;
         }
         var common = folders[0];
-        while (common.Length > 0 && !folders.All(f => IsSameOrUnder(common, f))) {
+        while (common.Length > 0 && !folders.All(f => PathText.IsAtOrUnder(f, common))) {
             common = Path.GetDirectoryName(common) ?? "";
         }
         return UmpireConfig.Find(common.Length > 0 ? common : folders[0]).FilePath;
@@ -64,7 +66,7 @@ internal sealed class RootConfig {
         var top = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
         for (var current = new DirectoryInfo(Path.GetFullPath(folder)); current is not null; current = current.Parent) {
             var path = current.FullName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            if (!IsSameOrUnder(top, path)) {
+            if (!PathText.IsAtOrUnder(path, top)) {
                 break;
             }
             if (File.Exists(Path.Combine(path, UmpireConfig.FileName))) {
@@ -81,9 +83,4 @@ internal sealed class RootConfig {
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;
 
     static string Trimmed(string folder) => folder.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-
-    static bool IsSameOrUnder(string folder, string path) =>
-        string.Equals(folder, path, StringComparison.OrdinalIgnoreCase)
-        || path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
-        || path.StartsWith(folder + Path.AltDirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 }

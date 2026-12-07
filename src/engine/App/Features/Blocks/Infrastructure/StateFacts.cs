@@ -2,6 +2,7 @@ namespace Blocks.Infrastructure;
 
 using System.Text.RegularExpressions;
 using Umpire.Config;
+using Umpire.IO;
 
 // The facts files of one block in State/Facts/: the analyzer wrote them, so they name the projects of the block. A block
 // with facts files needs no .csproj (Unity writes only IDE project files). This reads only the project file and the paths, not the whole
@@ -28,7 +29,7 @@ public sealed class StateFacts {
     public bool CoversDefinition(string block) {
         var folder = Full(Path.Combine(block, DefinitionFolder));
         var changed = LastSourceChange(folder);
-        return saved.Any(s => IsAtOrUnder(Full(s.Root), folder) && s.Written >= changed);
+        return saved.Any(s => PathText.IsAtOrUnder(Full(s.Root), folder) && s.Written >= changed);
     }
 
     public static StateFacts Of(string block) {
@@ -68,10 +69,6 @@ public sealed class StateFacts {
 
     static string Full(string path) =>
         Path.GetFullPath(path).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-
-    static bool IsAtOrUnder(string path, string folder) =>
-        string.Equals(path, folder, StringComparison.OrdinalIgnoreCase)
-        || path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
     sealed record SavedRoot(string Root, DateTime Written);
 }

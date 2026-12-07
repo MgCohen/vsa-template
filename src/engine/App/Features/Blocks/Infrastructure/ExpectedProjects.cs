@@ -4,7 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Facts.Domain.Shared;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 public static class ExpectedProjects {
     const string ProjectPattern = "*.csproj";
@@ -19,9 +19,9 @@ public static class ExpectedProjects {
         IReadOnlyDictionary<string, ProjectSources> facts) {
         IReadOnlyList<string> ignored = [.. ignoredFolders, .. Configured(block), .. Defaults];
         var folders = EntryFiles.SourceFolders(block)
-            .Where(folder => !innerFolders.Any(inner => IsAtOrUnder(folder, inner)))
-            .Where(folder => !IsAtOrUnder(folder, Path.Combine(block, DefinitionType.FolderName)))
-            .Where(folder => !ReadOptions.IsIgnored(RelativePath.Of(block, folder) + "/", ignored))
+            .Where(folder => !innerFolders.Any(inner => PathText.IsAtOrUnder(folder, inner)))
+            .Where(folder => !PathText.IsAtOrUnder(folder, Path.Combine(block, DefinitionType.FolderName)))
+            .Where(folder => !ReadOptions.IsIgnored(PathText.Of(block, folder) + "/", ignored))
             .ToList();
         var assemblies = folders.SelectMany(folder => Directory.GetFiles(folder, AssemblyPattern)).ToList();
         var names = assemblies.Count > 0
@@ -52,8 +52,4 @@ public static class ExpectedProjects {
 
     static bool IsSame(string one, string other) =>
         string.Equals(Path.GetFullPath(one), Path.GetFullPath(other), StringComparison.OrdinalIgnoreCase);
-
-    static bool IsAtOrUnder(string path, string folder) =>
-        string.Equals(path, folder, StringComparison.OrdinalIgnoreCase)
-        || path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 }

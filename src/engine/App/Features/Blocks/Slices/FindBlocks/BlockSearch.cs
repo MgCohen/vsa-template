@@ -5,6 +5,7 @@ using Blocks.Infrastructure;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Operations.Domain.Shared;
+using Umpire.IO;
 using Umpire.Messages.Contracts;
 
 static class BlockSearch {
@@ -21,7 +22,7 @@ static class BlockSearch {
         if (folder is null) {
             return new Error(BlocksCodes.NoBlock, string.Join(" ", Unloaded(project, bin).Prepend(NoBlock(project))));
         }
-        var all = entries.Where(e => IsAtOrUnder(e.Folder, folder)).Distinct().ToList();
+        var all = entries.Where(e => PathText.IsAtOrUnder(e.Folder, folder)).Distinct().ToList();
         var found = all.GroupBy(e => e.Folder, StringComparer.OrdinalIgnoreCase)
             .SelectMany(block => CheckEntries([.. block], bin)).ToList();
         var shadowed = found.Where(e => e.Form == EntryForm.File && found.Any(code => IsCodeIn(code, e.Folder)))
@@ -48,7 +49,7 @@ static class BlockSearch {
         + "or give the block folder with --block (MSBuild property UmpireBlock).";
 
     static IEnumerable<string> Unloaded(string project, BinIndex bin) => bin.Dlls.SelectMany(dll => dll.Unloaded)
-        .Where(type => IsAtOrUnder(type.Source, Full(project)))
+        .Where(type => PathText.IsAtOrUnder(type.Source, Full(project)))
         .OrderBy(type => type.Source.Length)
         .Take(ShownTypes)
         .Select(type => type.ToString());
@@ -68,8 +69,8 @@ static class BlockSearch {
 
     static bool HasAppClass(string folder, IReadOnlyList<BlockEntry> inner, BinIndex bin) {
         var projects = inner.Where(e => e.Form != EntryForm.App || e.HasProject).ToList();
-        return bin.Dlls.SelectMany(dll => dll.AppClasses).Any(app => IsAtOrUnder(app.Source, folder)
-            && !projects.Any(e => IsAtOrUnder(app.Source, e.Folder)));
+        return bin.Dlls.SelectMany(dll => dll.AppClasses).Any(app => PathText.IsAtOrUnder(app.Source, folder)
+            && !projects.Any(e => PathText.IsAtOrUnder(app.Source, e.Folder)));
     }
 
     static IReadOnlyList<BlockEntry> Leaves(IReadOnlyList<BlockEntry> entries, BinIndex bin) {
@@ -107,12 +108,9 @@ static class BlockSearch {
 
     static string? Nearest(string project, IReadOnlyList<BlockEntry> entries) => entries
         .Select(e => e.Folder)
-        .Where(folder => IsAtOrUnder(project, folder))
+        .Where(folder => PathText.IsAtOrUnder(project, folder))
         .OrderByDescending(folder => folder.Length)
         .FirstOrDefault();
-
-    static bool IsAtOrUnder(string path, string folder) =>
-        Same(path, folder) || path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
 
     static bool Same(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
 

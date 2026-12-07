@@ -6,6 +6,7 @@ using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
+using Umpire.IO;
 using Umpire.Utility;
 
 sealed class SymbolReader : IDisposable {
@@ -224,7 +225,7 @@ sealed class SymbolReader : IDisposable {
         }
         if (!flatHints.TryGetValue(project, out var hints)) {
             hints = sourceFiles.Value
-                .Select(file => RelativePath.Of(project, file).Replace('\\', '/'))
+                .Select(file => PathText.Of(project, file).Replace('\\', '/'))
                 .ToLookup(FlatHint, StringComparer.Ordinal);
             flatHints[project] = hints;
         }

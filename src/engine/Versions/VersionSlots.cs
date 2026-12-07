@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml;
 using System.Xml.Linq;
+using Umpire.IO;
 using Umpire.Utility;
 
 public static class VersionSlots {
@@ -66,7 +67,7 @@ public static class VersionSlots {
     public static IReadOnlyList<string> ProjectFiles(string root) =>
         [.. Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)
             .Concat(Directory.EnumerateFiles(root, "Directory.*.props", SearchOption.AllDirectories))
-            .Select(file => RelativePath.Of(root, file).Replace('\\', '/'))
+            .Select(file => PathText.Of(root, file).Replace('\\', '/'))
             .Where(file => !Folders(file).Any(BuildOutput.IsIgnored))
             .Order(StringComparer.Ordinal)];
 
