@@ -3,7 +3,6 @@ namespace Umpire.Cli.Plugins.Commands.Handlers.Requests;
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Handlers.Requests;
 
 public abstract class ToolHandler<TRequest, TResponse> : RequestHandler<TRequest, TResponse>

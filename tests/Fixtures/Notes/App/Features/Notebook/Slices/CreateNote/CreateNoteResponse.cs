@@ -1,5 +1,5 @@
 namespace Notes.Features.Notebook.Slices.CreateNote;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record CreateNoteResponse(Guid Id) : IResponse;

@@ -3,7 +3,7 @@ namespace Umpire.Vsa.Definition;
 using Umpire.Architecture;
 using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public record Contracts : Layer {
     protected override void Configure(PartOptions defaults) {

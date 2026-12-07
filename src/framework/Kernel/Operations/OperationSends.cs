@@ -7,10 +7,18 @@ using Umpire.Messages.Handlers;
 public static class OperationSends {
     public const string NoConverterCode = "operation.no_converter";
 
-    public static async Task<IMessageResult> SendAsync(this IServiceProvider scope, Operation operation, CancellationToken ct = default) {
+    public static Task<IMessageResult> SendAsync(
+        this IServiceProvider scope, Operation operation, CancellationToken ct = default) =>
+        scope.SendAsync(operation, admit: null, ct);
+
+    public static async Task<IMessageResult> SendAsync(
+        this IServiceProvider scope, Operation operation, Func<Type, Error?>? admit, CancellationToken ct = default) {
         if (scope.GetService<IOperationConverter>() is not { } converter) {
             return (Result<Unit>)new Error(NoConverterCode,
                 $"The app has no operation converter, so '{operation.Name}' has no message. Its kernel registers one.");
+        }
+        if (converter.MessageOf(operation.Name) is { } message && admit?.Invoke(message) is { } refused) {
+            return (Result<Unit>)refused;
         }
         var converted = converter.Convert(operation);
         if (converted.Error is { } error) {

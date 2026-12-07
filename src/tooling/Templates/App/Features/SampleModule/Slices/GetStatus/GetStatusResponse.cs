@@ -1,5 +1,5 @@
 namespace SampleApp.Features.SampleModule.Slices.GetStatus;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record GetStatusResponse(string Module, string Status) : IResponse;

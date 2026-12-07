@@ -1,7 +1,7 @@
 namespace Operations.Contracts.Requests;
 
 using Operations.Domain.Shared;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public abstract record JobRequest<TReport>(
     string Project,

@@ -9,6 +9,8 @@ public sealed class ToolConverter(ToolCommands commands) : IOperationConverter {
 
     public bool Accepts(Type message) => commands.Accepts(message);
 
+    public Type? MessageOf(string name) => null;
+
     public Result<object> Convert(Operation operation) {
         try {
             return commands.Request(ToolCommands.LineOf(operation));

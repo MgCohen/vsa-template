@@ -1,5 +1,5 @@
 namespace Battle.Slices.PlayCard;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record PlayCardRequest(int Mana) : IRequest<PlayCardResponse>;

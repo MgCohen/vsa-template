@@ -8,7 +8,7 @@ using Umpire.Messages.Contracts;
 static class HttpApi {
     internal const string NameKey = "name";
 
-    static readonly string[] Methods = [HttpMethods.Get, HttpMethods.Post, HttpMethods.Put, HttpMethods.Patch, HttpMethods.Delete];
+    static readonly string[] Methods = [HttpMethods.Get, HttpMethods.Post, HttpMethods.Delete];
 
     internal static void Map(WebApplication app, string pattern) =>
         app.MapMethods(pattern, Methods, (Func<HttpContext, Task<IResult>>)Handle);
@@ -21,12 +21,15 @@ static class HttpApi {
         } catch (Exception e) when (HttpValues.IsReadError(e)) {
             return Results.Problem(title: "request.not_valid", detail: e.Message, statusCode: StatusCodes.Status400BadRequest);
         }
-        var result = await http.RequestServices.SendAsync(new Operation(name, values), http.RequestAborted);
+        var method = http.Request.Method;
+        var result = await http.RequestServices.SendAsync(
+            new Operation(name, values), request => HttpEffect.Admit(method, request), http.RequestAborted);
         return result.Error is { } error ? Problem(error) : Results.Ok(result.Value);
     }
 
     static IResult Problem(Error error) {
         var status = error.Code == OperationSends.NoConverterCode ? StatusCodes.Status500InternalServerError
+            : error.Code == HttpEffect.WrongMethodCode ? StatusCodes.Status405MethodNotAllowed
             : error.Code.EndsWith(".not_found", StringComparison.Ordinal) ? StatusCodes.Status404NotFound
             : StatusCodes.Status400BadRequest;
         return Results.Problem(title: error.Code, detail: error.Message, statusCode: status);

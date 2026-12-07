@@ -5,7 +5,6 @@ using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Composition;
 using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Handlers.Requests;
 
 public sealed class RequestConverterTests {

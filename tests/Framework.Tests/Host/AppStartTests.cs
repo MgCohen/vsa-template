@@ -34,7 +34,7 @@ public sealed class AppStartTests {
 
         Assert.That(route.RoutePattern.RawText, Is.EqualTo("/api/{**name}"));
         Assert.That(route.Metadata.GetMetadata<HttpMethodMetadata>()!.HttpMethods,
-            Is.EquivalentTo(new[] { "GET", "POST", "PUT", "PATCH", "DELETE" }));
+            Is.EquivalentTo(new[] { "GET", "POST", "DELETE" }));
     }
 
     static IEnumerable<Endpoint> Endpoints(WebRun app) => app.Endpoints();

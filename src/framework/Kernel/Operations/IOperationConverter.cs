@@ -7,5 +7,7 @@ public interface IOperationConverter {
 
     bool Accepts(Type message);
 
+    Type? MessageOf(string name);
+
     Result<object> Convert(Operation operation);
 }

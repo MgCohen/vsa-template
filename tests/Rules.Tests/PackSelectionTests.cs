@@ -4,12 +4,12 @@ using CodeCheck.Slices.CheckCode;
 
 public sealed class PackSelectionTests {
     const string Request = """
-        public sealed class {|#0:GetItems|} : Umpire.Vsa.Contracts.Requests.IRequest<Items>;
-        public sealed record Items(int Count) : Umpire.Vsa.Contracts.Requests.IResponse;
+        public sealed class {|#0:GetItems|} : Umpire.Messages.Contracts.IRequest<Items>;
+        public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """;
     const string QuietRequest = """
-        public sealed class GetItems : Umpire.Vsa.Contracts.Requests.IRequest<Items>;
-        public sealed record Items(int Count) : Umpire.Vsa.Contracts.Requests.IResponse;
+        public sealed class GetItems : Umpire.Messages.Contracts.IRequest<Items>;
+        public sealed record Items(int Count) : Umpire.Messages.Contracts.IResponse;
         """;
     const string OtherKernel = """
         public sealed class OtherKernel : Umpire.Kernels.Kernel {

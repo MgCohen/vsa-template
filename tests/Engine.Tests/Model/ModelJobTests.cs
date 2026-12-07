@@ -7,7 +7,7 @@ using Operations.Domain.Shared;
 using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 using UmpireEngine;
 
 public sealed class ModelJobTests {

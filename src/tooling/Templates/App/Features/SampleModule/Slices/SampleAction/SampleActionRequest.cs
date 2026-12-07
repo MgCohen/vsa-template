@@ -1,5 +1,5 @@
 namespace SampleApp.Features.SampleModule.Slices.SampleAction;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record SampleActionRequest : IRequest<SampleActionResponse>;

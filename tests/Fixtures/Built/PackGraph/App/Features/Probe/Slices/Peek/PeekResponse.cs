@@ -1,4 +1,4 @@
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 namespace PackGraph.Features.Probe.Slices.Peek;
 

@@ -1,5 +1,5 @@
 namespace VsaApp.Features.Notebook.Slices.Peek;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record PeekResponse : IResponse;

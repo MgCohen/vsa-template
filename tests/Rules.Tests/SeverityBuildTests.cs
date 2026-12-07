@@ -35,7 +35,7 @@ public sealed class SeverityBuildTests : ShopBuildTests {
         const string request = """
             namespace Shop.Features.Orders.Slices.Peek;
 
-            using Umpire.Vsa.Contracts.Requests;
+            using Umpire.Messages.Contracts;
 
             public sealed class PeekRequest : IRequest<PeekResponse> {
                 public static string Route => "x";

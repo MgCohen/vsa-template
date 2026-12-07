@@ -167,6 +167,25 @@
       ]
     },
     {
+      "ref": "Umpire.Hosts.Web.HttpEffect, Umpire.Web",
+      "local": true,
+      "paths": [
+        "/_/framework/Hosts/Web/HttpEffect.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Hosts.Web.HttpValues, Umpire.Web",
       "local": true,
       "paths": [

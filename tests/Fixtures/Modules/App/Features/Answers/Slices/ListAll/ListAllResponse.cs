@@ -1,5 +1,5 @@
 namespace Answers.Slices.ListAll;
 
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 
 public sealed record ListAllResponse(int Count) : IResponse;

@@ -13,7 +13,7 @@ public sealed class VsaAppTests {
         Shop + "Domain/Shared/Price.cs(3): error UMP020303",
         Shop + "Domain/Shared/Price.cs(15): error UMP020303",
         Shop + "Domain/Shared/Slot.cs(3): error UMP020303",
-        Shop + "Slices/Sell/SellRequest.cs(6): error UMP020303",
+        Shop + "Slices/Sell/SellRequest.cs(5): error UMP020303",
         Shop + "Slices/Sell/SellResponse.cs(5): error UMP020303",
     ];
 

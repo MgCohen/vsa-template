@@ -7,7 +7,6 @@ using Answers.Slices.ListAll;
 using Echo;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Kernels;
 
 public sealed class HeadlessCompositionTests {

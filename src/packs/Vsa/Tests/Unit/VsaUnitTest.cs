@@ -10,7 +10,6 @@ using Umpire.Utility;
 using Umpire.Vsa.Composition;
 using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Domain;
 using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Infrastructure;

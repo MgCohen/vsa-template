@@ -13,7 +13,6 @@ using Cards.Slices.PayCost;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Messages.Handlers;
 using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Handlers.Events;

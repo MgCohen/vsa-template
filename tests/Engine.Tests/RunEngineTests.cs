@@ -18,7 +18,7 @@ using Operations.Infrastructure;
 using Versions;
 using Tests.Shared;
 using Umpire.Engine.Versions;
-using Umpire.Vsa.Contracts.Requests;
+using Umpire.Messages.Contracts;
 using Umpire.Kernels;
 using UmpireEngine;
 

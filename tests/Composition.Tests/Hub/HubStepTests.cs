@@ -7,7 +7,6 @@ using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Vsa.Contracts.Commands;
 using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Contracts.Requests;
 using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Handlers.Events;
 using Umpire.Vsa.Handlers.Requests;

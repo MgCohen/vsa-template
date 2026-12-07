@@ -16,7 +16,8 @@ public interface IBus {
 |---|---|---|
 | `IMessage<TResponse>` | Umpire.Messages.Contracts | Each message. `TResponse` is the value of `Publish` |
 | `IEvent` | Umpire.Messages.Contracts | `IMessage<Unit>`: a message with no value |
-| `IRequest<TResponse>`, `ICommand<TResult>` | Umpire.Vsa.Contracts.Requests, .Commands | The VSA kinds. Both derive from `IMessage<T>` |
+| `IRequest<TResponse>`, `IResponse` | Umpire.Messages.Contracts | The core request: one handler, one response. `TResponse` is an `IResponse` |
+| `ICommand<TResult>` | Umpire.Vsa.Contracts.Commands | The VSA command. It derives from `IMessage<T>` |
 | `IntegrationEvent` | Umpire.Vsa.Contracts.Events | The VSA event: an abstract record that is an `IEvent` |
 
 There is no message type without a response type: a message with nothing to give returns `Unit`. A base of messages is generic too, for example `JobRequest<TReport> : IRequest<TReport>`.

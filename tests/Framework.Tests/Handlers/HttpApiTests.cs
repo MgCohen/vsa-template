@@ -70,4 +70,27 @@ public sealed class HttpApiTests {
         var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
         Assert.That(problem?.Title, Is.EqualTo("request.not_valid"));
     }
+
+    [Test]
+    public async Task A_read_request_sent_with_POST_is_405() {
+        var response = await client.PostAsJsonAsync("/api/answers/list-all", new { });
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.MethodNotAllowed));
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
+        Assert.That(problem?.Title, Is.EqualTo("request.wrong_method"));
+    }
+
+    [Test]
+    public async Task A_request_with_no_Effect_sent_with_GET_is_405() {
+        var response = await client.GetAsync("/api/answers/answer");
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.MethodNotAllowed));
+    }
+
+    [Test]
+    public async Task A_PUT_request_is_405() {
+        var response = await client.PutAsJsonAsync("/api/answers/answer", new AnswerRequest(null));
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.MethodNotAllowed));
+    }
 }
