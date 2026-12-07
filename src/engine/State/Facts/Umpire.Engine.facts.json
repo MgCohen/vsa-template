@@ -1879,11 +1879,6 @@
         },
         {
           "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
             "Blocks.Slices.FindBlocks.FindBlocksCommand, Umpire.Engine"
@@ -3144,11 +3139,6 @@
         },
         {
           "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
             "Build.Slices.BuildApp.BuildAppCommand, Umpire.Engine"
@@ -4251,11 +4241,6 @@
         },
         {
           "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
             "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine"
@@ -4870,11 +4855,6 @@
         {
           "kind": "Implements",
           "target": "Operations.Domain.Shared.IJobOperation, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
           "args": []
         },
         {
@@ -20964,11 +20944,6 @@
         },
         {
           "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
             "LoadApp.Slices.LoadApp.LoadAppCommand, Umpire.Engine"
@@ -22622,11 +22597,6 @@
         },
         {
           "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
             "Model.Slices.CheckBlock.CheckBlockCommand, Umpire.Engine"
@@ -23090,11 +23060,6 @@
         },
         {
           "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
             "Model.Slices.CheckCompilation.CheckCompilationCommand, Umpire.Engine"
@@ -23479,11 +23444,6 @@
         {
           "kind": "Implements",
           "target": "Operations.Domain.Shared.IJobOperation, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
           "args": []
         },
         {
@@ -24463,11 +24423,6 @@
         {
           "kind": "Implements",
           "target": "Operations.Domain.Shared.IJobOperation, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
           "args": []
         },
         {
@@ -26153,19 +26108,6 @@
       "relations": []
     },
     {
-      "ref": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Operations/Domain/Shared/IOperationGroup.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": []
-    },
-    {
       "ref": "Operations.Domain.Shared.IOperationResult, Umpire.Engine",
       "local": true,
       "paths": [
@@ -26307,22 +26249,8 @@
           "kind": "Expose",
           "target": "System.Int32, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "Format(System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
           "access": "Public",
-          "member": "GroupOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Int32)"
+          "member": "Of(System.Int32,System.Int32)"
         },
         {
           "kind": "Expose",
@@ -26342,22 +26270,8 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "Format(System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
           "access": "Public",
-          "member": "GroupProperty"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Int32)"
+          "member": "Of(System.Int32,System.Int32)"
         },
         {
           "kind": "Expose",
@@ -26372,38 +26286,6 @@
           "args": [],
           "access": "Public",
           "member": "Run(System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "GroupOf(System.Type)"
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.BindingFlags, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.PropertyInfo, netstandard",
-          "args": []
         }
       ]
     },
@@ -52510,11 +52392,6 @@
         {
           "kind": "Implements",
           "target": "Operations.Domain.Shared.IJobOperation, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Operations.Domain.Shared.IOperationGroup, Umpire.Engine",
           "args": []
         },
         {
