@@ -7,6 +7,7 @@ using Umpire.Kernels;
 static class SerializerServiceCollectionExtensions {
     public static IServiceCollection AddSerializer(this IServiceCollection services, AppTypes types) {
         services.TryAddEnumerable(ServiceDescriptor.Singleton<IFormat, JsonFormat>());
+        services.TryAddEnumerable(ServiceDescriptor.Singleton<IFormat, TomlFormat>());
         foreach (var type in types.Declared()) {
             if (type.IsSubclassOf(typeof(Converter))) {
                 services.AddSingleton(typeof(Converter), type);

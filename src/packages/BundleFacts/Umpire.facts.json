@@ -3516,6 +3516,30 @@
       ]
     },
     {
+      "ref": "Umpire.Serialization.TomlFormat, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/TomlFormat.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Serialization.IFormat, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Serialization.TypeKeys, Umpire",
       "local": true,
       "paths": [
