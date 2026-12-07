@@ -131,6 +131,13 @@
       "relations": []
     },
     {
+      "ref": "System.IO.DirectoryInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.IO.File, netstandard",
       "local": false,
       "paths": [],
@@ -138,7 +145,7 @@
       "relations": []
     },
     {
-      "ref": "System.IO.MemoryStream, netstandard",
+      "ref": "System.IO.FileSystemInfo, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -250,13 +257,6 @@
       "relations": []
     },
     {
-      "ref": "System.Text.Encoding, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Text.Json.JsonCommentHandling, System.Text.Json",
       "local": false,
       "paths": [],
@@ -286,13 +286,6 @@
     },
     {
       "ref": "System.Text.StringBuilder, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.UTF8Encoding, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -355,28 +348,7 @@
       "relations": []
     },
     {
-      "ref": "System.Xml.NewLineHandling, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Xml.XmlException, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.XmlWriter, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.XmlWriterSettings, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1052,7 +1024,7 @@
           "target": "System.Collections.Generic.Dictionary`2, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
+          "member": "PinnedVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
         },
         {
           "kind": "Expose",
@@ -1060,13 +1032,6 @@
           "args": [],
           "access": "Internal",
           "member": "CentralAbove(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
         },
         {
           "kind": "Expose",
@@ -1081,6 +1046,13 @@
           "args": [],
           "access": "Internal",
           "member": "PackagesOfDeps(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PinnedVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
         },
         {
           "kind": "Expose",
@@ -1150,20 +1122,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "CentralFile"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "GlobalJsonAbove(System.String)"
         },
         {
@@ -1207,6 +1165,13 @@
           "args": [],
           "access": "Internal",
           "member": "ParsedOrNull(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PinnedVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
         },
         {
           "kind": "Expose",
@@ -1346,14 +1311,14 @@
           "target": "System.Xml.Linq.XDocument, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "CentralVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
+          "member": "ParsedOrNull(System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Xml.Linq.XDocument, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "ParsedOrNull(System.String)"
+          "member": "PinnedVersions(System.Collections.Generic.IEnumerable`1<System.Xml.Linq.XDocument>)"
         },
         {
           "kind": "Expose",
@@ -1473,12 +1438,17 @@
         },
         {
           "kind": "Use",
+          "target": "System.IO.DirectoryInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.IO.File, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.IO.MemoryStream, netstandard",
+          "target": "System.IO.FileSystemInfo, netstandard",
           "args": []
         },
         {
@@ -1513,22 +1483,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.Encoding, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Text.Json.JsonCommentHandling, System.Text.Json",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.UTF8Encoding, netstandard",
           "args": []
         },
         {
@@ -1548,22 +1508,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Xml.NewLineHandling, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Xml.XmlException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlWriter, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlWriterSettings, netstandard",
           "args": []
         },
         {
@@ -1574,6 +1519,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Files.TextFile, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.CentralVersions, Umpire.Files",
           "args": []
         },
         {
@@ -1589,6 +1539,11 @@
         {
           "kind": "Use",
           "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.XmlFile, Umpire.Files",
           "args": []
         }
       ]
@@ -1661,6 +1616,13 @@
       "relations": []
     },
     {
+      "ref": "Umpire.IO.CentralVersions, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
@@ -1676,6 +1638,13 @@
     },
     {
       "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.XmlFile, Umpire.Files",
       "local": false,
       "paths": [],
       "tags": [],

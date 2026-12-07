@@ -1,10 +1,11 @@
 namespace Umpire.Cli.Features.Scaffold.Domain;
 
-using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Files;
+using Umpire.IO;
 
-static partial class Templates {
+static class Templates {
     public const string App = "SampleApp";
     public const string Module = "SampleModule";
     public const string Request = "SampleAction";
@@ -17,6 +18,25 @@ static partial class Templates {
     const string SourceVersion = "$(UmpireVersion)";
     const string SourceNUnitVersion = "$(UmpireNUnitVersion)";
     const string SourceNUnitAdapterVersion = "$(UmpireNUnitAdapterVersion)";
+    const string SourceFolder = "$(UmpireFrameworkSourceDir)";
+    const string PackagePrefix = "Umpire.";
+    const string PackageReference = "PackageReference";
+    const string Include = "Include";
+    const string VersionName = "Version";
+    const string VersionOverride = "VersionOverride";
+    static readonly string[] projectOnlyMetadata = [
+        Include,
+        VersionName,
+        "ReferenceOutputAssembly",
+        "OutputItemType",
+        "SetTargetFramework",
+        "SkipGetTargetFrameworkProperties",
+        "GlobalPropertiesToRemove",
+        "AdditionalProperties",
+        "Properties",
+        "UndefineProperties",
+        "Targets",
+    ];
     static readonly string[] setupTemplates = [
         ".gitignore.template",
         ".umpireconfig",
@@ -49,7 +69,7 @@ static partial class Templates {
     public static IReadOnlyList<TextFile> WithCentralVersions(IReadOnlyList<TextFile> files, bool central) =>
         central
             ? [.. files.Select(file => file.Path.EndsWith(".csproj", StringComparison.Ordinal)
-                ? new TextFile(file.Path, CentralVersions.Overrides(file.Content))
+                ? new TextFile(file.Path, Edited(file.Content, file.Path, WithOverrides))
                 : file)]
             : files;
 
@@ -71,13 +91,7 @@ static partial class Templates {
     public static IEnumerable<string> All() => Resources().Select(PathOf);
 
     internal static string ToPackageMode(string content, string version, string path) {
-        content = content
-            .Replace(SourceVersion, version, StringComparison.Ordinal)
-            .Replace(SourceNUnitVersion, ToolVersion.NUnit, StringComparison.Ordinal)
-            .Replace(SourceNUnitAdapterVersion, ToolVersion.NUnitAdapter, StringComparison.Ordinal);
-        content = SourceReference().Replace(
-            content,
-            m => $"<PackageReference Include=\"{m.Groups[1].Value}\" Version=\"{version}\" />");
+        content = Edited(content, path, document => WithPackages(document, version));
         if (content.Contains("$(Umpire", StringComparison.Ordinal)) {
             throw new UmpireException(
                 $"The template {path} has a source-mode property that the tool cannot change. "
@@ -101,7 +115,55 @@ static partial class Templates {
         return text;
     }
 
-    [GeneratedRegex(@"<ProjectReference Include=""\$\(UmpireFrameworkSourceDir\)[^""]*/(Umpire\.[\w.]+)\.csproj"" />")]
-    private static partial Regex SourceReference();
+    static string Edited(string project, string path, Action<XDocument> edit) {
+        var document = XmlFile.Parse(project) ?? throw new UmpireException(
+            $"The template {path} is not valid XML. Report this error to the Umpire maintainers.");
+        edit(document);
+        return XmlFile.Text(document);
+    }
 
+    static void WithPackages(XDocument document, string version) {
+        foreach (var attribute in document.Descendants().Attributes()) {
+            attribute.Value = Packaged(attribute.Value, version);
+        }
+        foreach (var text in document.DescendantNodes().OfType<XText>()) {
+            text.Value = Packaged(text.Value, version);
+        }
+        foreach (var reference in document.Descendants().Where(IsSourceReference).ToList()) {
+            var file = Path.GetFileNameWithoutExtension(reference.Attribute(Include)!.Value.Replace('\\', '/'));
+            reference.ReplaceWith(new XElement(
+                reference.Name.Namespace + PackageReference,
+                new XAttribute(Include, file),
+                new XAttribute(VersionName, version),
+                reference.Attributes().Where(attribute => IsPackageMetadata(attribute.Name)),
+                reference.Nodes().Where(node => node is not XElement element || IsPackageMetadata(element.Name))));
+        }
+    }
+
+    static bool IsPackageMetadata(XName name) => !projectOnlyMetadata.Contains(name.LocalName);
+
+    static string Packaged(string value, string version) =>
+        value.Replace(SourceVersion, version, StringComparison.Ordinal)
+            .Replace(SourceNUnitVersion, ToolVersion.NUnit, StringComparison.Ordinal)
+            .Replace(SourceNUnitAdapterVersion, ToolVersion.NUnitAdapter, StringComparison.Ordinal);
+
+    static bool IsSourceReference(XElement element) =>
+        element.Name.LocalName == "ProjectReference"
+        && (string?)element.Attribute(Include) is { } include
+        && include.StartsWith(SourceFolder, StringComparison.Ordinal)
+        && include.EndsWith(".csproj", StringComparison.Ordinal)
+        && Path.GetFileName(include.Replace('\\', '/')).StartsWith(PackagePrefix, StringComparison.Ordinal);
+
+    static void WithOverrides(XDocument document) {
+        foreach (var reference in document.Descendants().Where(IsPinnedReference)) {
+            reference.ReplaceAttributes([.. reference.Attributes().Select(attribute => attribute.Name == VersionName
+                ? new XAttribute(VersionOverride, attribute.Value)
+                : attribute)]);
+        }
+    }
+
+    static bool IsPinnedReference(XElement element) =>
+        element.Name.LocalName == PackageReference
+        && element.Attribute(Include) is not null
+        && element.Attribute(VersionName) is not null;
 }

@@ -116,6 +116,13 @@
       "relations": []
     },
     {
+      "ref": "System.IO.DirectoryInfo, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.IO.DirectoryNotFoundException, System.Runtime",
       "local": false,
       "paths": [],
@@ -172,6 +179,13 @@
       "relations": []
     },
     {
+      "ref": "System.IO.FileSystemInfo, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.IO.IOException, System.Runtime",
       "local": false,
       "paths": [],
@@ -183,6 +197,13 @@
           "args": []
         }
       ]
+    },
+    {
+      "ref": "System.IO.MemoryStream, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
       "ref": "System.IO.Path, System.Runtime",
@@ -234,6 +255,13 @@
       "relations": []
     },
     {
+      "ref": "System.StringComparison, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.SystemException, System.Runtime",
       "local": false,
       "paths": [],
@@ -276,6 +304,69 @@
     },
     {
       "ref": "System.Void, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.Linq.LoadOptions, System.Xml.XDocument",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.Linq.XContainer, System.Xml.XDocument",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.Linq.XElement, System.Xml.XDocument",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.Linq.XName, System.Xml.XDocument",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.NewLineHandling, System.Xml.ReaderWriter",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.XmlException, System.Xml.ReaderWriter",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.XmlWriter, System.Xml.ReaderWriter",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Xml.XmlWriterSettings, System.Xml.ReaderWriter",
       "local": false,
       "paths": [],
       "tags": [],
@@ -558,6 +649,159 @@
         {
           "kind": "Use",
           "target": "Umpire.IO.SafeFile, Umpire.Files",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.CentralVersions, Umpire.Files",
+      "local": true,
+      "paths": [
+        "Files/CentralVersions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Above(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "IsOn(System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "FilesAbove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "FileNames"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "BuildFile"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Switch"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Above(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "FileNames"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "FilesAbove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "PackagesFile"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "PackagesFileAbove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "args": [],
+          "access": "Public",
+          "member": "IsOn(System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.DirectoryInfo, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileSystemInfo, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, System.Linq",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XContainer, System.Xml.XDocument",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XName, System.Xml.XDocument",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.XmlFile, Umpire.Files",
           "args": []
         }
       ]
@@ -875,6 +1119,114 @@
         {
           "kind": "Use",
           "target": "System.UnauthorizedAccessException, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.XmlFile, Umpire.Files",
+      "local": true,
+      "paths": [
+        "Files/XmlFile.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Load(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Text(System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.LoadOptions, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "KeepLayout"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "args": [],
+          "access": "Public",
+          "member": "Load(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "args": [],
+          "access": "Public",
+          "member": "Text(System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.MemoryStream, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Encoding, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.NewLineHandling, System.Xml.ReaderWriter",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.XmlException, System.Xml.ReaderWriter",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.XmlWriter, System.Xml.ReaderWriter",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.XmlWriterSettings, System.Xml.ReaderWriter",
           "args": []
         }
       ]

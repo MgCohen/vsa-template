@@ -1,6 +1,5 @@
 namespace Umpire.Engine.Versions;
 
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Xml;
@@ -14,7 +13,6 @@ public static class VersionSlots {
     public const string PackagePrefix = "Umpire.";
     public const string RemovedSdk = "Umpire.Sdk";
     public const string RemovedWebSdk = "Umpire.Sdk.Web";
-    const string CentralFile = "Directory.Packages.props";
     const LoadOptions KeepLayout = LoadOptions.PreserveWhitespace | LoadOptions.SetLineInfo;
     static readonly JsonDocumentOptions JsonAsDotnetReadsIt = new() {
         CommentHandling = JsonCommentHandling.Skip,
@@ -28,7 +26,7 @@ public static class VersionSlots {
         var projects = ProjectFiles(root)
             .Select(file => new ProjectDocument(file, XDocument.Load(Path.Combine(root, file), KeepLayout)))
             .ToList();
-        var central = CentralVersions(projects.Select(project => project.Document).Concat(CentralAbove(root)));
+        var central = PinnedVersions(projects.Select(project => project.Document).Concat(CentralAbove(root)));
         return [.. projects.Select(project => ProjectFile(root, project, central))];
     }
 
@@ -123,10 +121,10 @@ public static class VersionSlots {
     }
 
     static IEnumerable<XDocument> CentralAbove(string root) =>
-        FolderWalk.Up(root).Skip(1).Select(folder => Path.Combine(folder, CentralFile)).FirstOrDefault(File.Exists)
-            is { } file ? [XDocument.Load(file)] : [];
+        Directory.GetParent(Path.GetFullPath(root)) is { } parent
+            && CentralVersions.PackagesFileAbove(parent.FullName) is { } file ? [XDocument.Load(file)] : [];
 
-    static Dictionary<string, string> CentralVersions(IEnumerable<XDocument> documents) =>
+    static Dictionary<string, string> PinnedVersions(IEnumerable<XDocument> documents) =>
         documents.SelectMany(document => document.Descendants())
             .Where(element => element.Name.LocalName == "PackageVersion" && Id(element) is not null)
             .Where(element => VersionAttribute(element) is not null)
@@ -134,20 +132,8 @@ public static class VersionSlots {
             .ToDictionary(
                 group => group.Key, group => VersionAttribute(group.First())!.Value, StringComparer.OrdinalIgnoreCase);
 
-    static void Save(XDocument document, string path) {
-        var settings = new XmlWriterSettings {
-            OmitXmlDeclaration = document.Declaration is null,
-            Encoding = new UTF8Encoding(false),
-            NewLineChars = "\n",
-            NewLineHandling = NewLineHandling.Replace,
-        };
-        using var stream = new MemoryStream();
-        using (var writer = XmlWriter.Create(stream, settings)) {
-            document.Save(writer);
-        }
-        var text = Encoding.UTF8.GetString(stream.ToArray());
-        new TextFile(Path.GetFileName(path), text).Write(Path.GetDirectoryName(path)!);
-    }
+    static void Save(XDocument document, string path) =>
+        new TextFile(Path.GetFileName(path), XmlFile.Text(document)).Write(Path.GetDirectoryName(path)!);
 
     static bool IsUmpire(string id) =>
         string.Equals(id, CorePackage, StringComparison.OrdinalIgnoreCase)

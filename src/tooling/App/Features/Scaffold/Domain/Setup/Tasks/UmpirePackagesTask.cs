@@ -1,66 +1,61 @@
 namespace Umpire.Cli.Features.Scaffold.Domain.Setup.Tasks;
 
-using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Umpire.Engine.Versions;
 using Umpire.Files;
+using Umpire.IO;
 
-sealed partial class UmpirePackagesTask : SetupTask {
+sealed class UmpirePackagesTask : SetupTask {
     const string NetSdk = "Microsoft.NET.Sdk";
     const string NetWebSdk = "Microsoft.NET.Sdk.Web";
     const string WebPackage = "Umpire.Web";
     const string VsaPackage = "Umpire.Vsa";
     const string EnginePackage = "Umpire.Engine";
     const string DefaultTarget = "net10.0";
-    static readonly string[] centralFiles = ["Directory.Packages.props", "Directory.Build.props"];
 
     public override string Id => "umpire-packages";
 
     public override SetupResult Plan(SetupContext context) {
         var project = context.RootProject;
         var first = $"<Project Sdk=\"{NetSdk}\">, or <Project Sdk=\"{NetWebSdk}\"> for a web app";
-        if (context.Read(project) is not string text || XmlText.Parse(text)?.Root is not { } root) {
+        if (XmlFile.Parse(context.Read(project)) is not { Root: { } root } document) {
             return new SetupResult.ByHand($"{project} is not valid XML. Make its first line {first}.");
         }
         if (root.Elements().Any(IsRemovedSdkElement)) {
             return new SetupResult.ByHand($"{project} adds the Umpire SDK with an <Sdk> element. "
                 + "The Umpire SDK does not exist any more. Remove the <Sdk> element.");
         }
-        if ((string?)root.Attribute("Sdk") is not string sdk) {
+        if (root.Attribute("Sdk") is not { } sdk) {
             return new SetupResult.ByHand($"{project} has no Sdk attribute. Make its first line {first}.");
         }
-        var given = sdk.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        var given = sdk.Value.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
         var parts = given.Select(NetSdkOf).ToList();
-        var changed = text;
         if (parts.Any(part => part is null)) {
             return new SetupResult.ByHand($"The Sdk of {project} is not valid. Make its first line {first}.");
         }
-        if (!parts.SequenceEqual(given)) {
-            var main = string.Join(';', parts);
-            if (RootSdk().Match(text).Groups["value"] is not { Success: true } value) {
-                return new SetupResult.ByHand($"The tool cannot change the Sdk attribute of {project}. "
-                    + $"Make its first line {first}.");
-            }
-            changed = text[..value.Index] + main + text[(value.Index + value.Length)..];
+        var unit = XmlText.Unit(root);
+        var changed = !parts.SequenceEqual(given);
+        if (changed) {
+            sdk.Value = string.Join(';', parts);
             if (!root.Descendants().Any(IsTarget)) {
-                var indent = XmlText.Indent(changed, "Project");
-                var settings = XmlText.Lines(GeneralSettings(), indent, indent);
-                changed = XmlText.AddAtStart(changed, "Project", settings) ?? changed;
+                XmlText.AddAtStart(root, GeneralSettings(), unit);
             }
         }
-        changed = WithPackages(context, root, changed, parts.Contains(NetWebSdk));
-        return changed == text ? new SetupResult.Done() : new SetupResult.Change(new TextFile(project, changed));
+        changed |= WithPackages(context, root, unit, parts.Contains(NetWebSdk));
+        return changed
+            ? new SetupResult.Change(new TextFile(project, XmlFile.Text(document)))
+            : new SetupResult.Done();
     }
 
-    static string WithPackages(SetupContext context, XElement root, string text, bool web) {
+    static bool WithPackages(SetupContext context, XElement root, string unit, bool web) {
         var missing = MissingPackages(root, web);
         if (missing is []) {
-            return text;
+            return false;
         }
         var central = UsesCentralVersions(context);
         var group = new XElement("ItemGroup", missing.Select(id => Reference(id, context.Version, central)));
-        var indent = XmlText.Indent(text, "Project");
-        return XmlText.AddAtEnd(text, "Project", XmlText.Lines(group, indent, indent)) ?? text;
+        XmlText.AddAtEnd(root, group, unit);
+        return true;
     }
 
     static string? NetSdkOf(string part) {
@@ -101,12 +96,9 @@ sealed partial class UmpirePackagesTask : SetupTask {
     }
 
     static bool UsesCentralVersions(SetupContext context) =>
-        centralFiles.Any(file => context.Read(file) is string text && CentralVersions.On(text))
+        CentralVersions.FileNames.Any(file => CentralVersions.IsOn(XmlFile.Parse(context.Read(file))))
         || CentralVersions.Above(Path.GetDirectoryName(Path.GetFullPath(context.Block))!);
 
     static bool IsRemovedSdkElement(XElement element) =>
         element.Name.LocalName == "Sdk" && VersionSlots.IsRemovedSdk((string?)element.Attribute("Name"));
-
-    [GeneratedRegex("""<Project\b[^>]*?\sSdk\s*=\s*(?<quote>["'])(?<value>[^"']*)\k<quote>""")]
-    private static partial Regex RootSdk();
 }

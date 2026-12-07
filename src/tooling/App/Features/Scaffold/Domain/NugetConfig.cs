@@ -28,8 +28,11 @@ static class NugetConfig {
             : sources.All(source => Values(feeds).Contains(Path.GetFullPath(source)));
     }
 
-    public static string? AddFeeds(string config, XDocument document, string template, IReadOnlyList<string> sources) {
-        var unit = XmlText.Indent(config, Root);
+    public static bool AddFeeds(XDocument document, string template, IReadOnlyList<string> sources) {
+        if (document.Root is not { Name.LocalName: Root } root) {
+            return false;
+        }
+        var unit = XmlText.Unit(root);
         var templateDocument = XDocument.Parse(template);
         var existing = Feeds(document);
         List<XElement> feeds = sources.Count == 0
@@ -37,19 +40,22 @@ static class NugetConfig {
             : SourceFeeds(
                 [.. sources.Where(source => !Values(existing).Contains(Path.GetFullPath(source)))],
                 existing.Select(feed => (string?)feed.Attribute("key")).OfType<string>().ToHashSet());
-        var feedLines = string.Concat(feeds.Select(feed => XmlText.Lines(feed, unit + unit, unit)));
-        var withFeeds = document.Descendants(Sources).Any()
-            ? XmlText.AddAtEnd(config, Sources, feedLines)
-            : XmlText.AddAtEnd(config, Root, $"{unit}<{Sources}>\n{feedLines}{unit}</{Sources}>\n");
-        if (withFeeds is null || sources.Count > 0
-            || document.Descendants(Credentials).Elements(UmpireFeedKey).Any()) {
-            return withFeeds;
+        var feedGroup = Group(root, Sources, unit);
+        feeds.ForEach(feed => XmlText.AddAtEnd(feedGroup, feed, unit));
+        if (sources.Count == 0 && !document.Descendants(Credentials).Elements(UmpireFeedKey).Any()) {
+            var umpireCredential = templateDocument.Descendants(Credentials).Elements().Single();
+            XmlText.AddAtEnd(Group(root, Credentials, unit), umpireCredential, unit);
         }
-        var umpireCredential = templateDocument.Descendants(Credentials).Elements().Single();
-        var credential = XmlText.Lines(umpireCredential, unit + unit, unit);
-        return document.Descendants(Credentials).Any()
-            ? XmlText.AddAtEnd(withFeeds, Credentials, credential)
-            : XmlText.AddAtEnd(withFeeds, Root, $"{unit}<{Credentials}>\n{credential}{unit}</{Credentials}>\n");
+        return true;
+    }
+
+    static XElement Group(XElement root, string name, string unit) {
+        if (root.Descendants(name).LastOrDefault() is { } group) {
+            return group;
+        }
+        var added = new XElement(name);
+        XmlText.AddAtEnd(root, added, unit);
+        return added;
     }
 
     static List<XElement> Feeds(XDocument config) => [.. config.Descendants(Sources).Elements("add")];

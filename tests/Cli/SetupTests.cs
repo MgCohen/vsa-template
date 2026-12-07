@@ -184,17 +184,17 @@ public sealed class SetupTests {
     }
 
     [Test]
-    public void AProjectWithSingleQuotesKeepsItsSdk() {
+    public void AProjectWithSingleQuotesGetsTheNetSdk() {
         Write(Project, "<Project Sdk='Umpire.Sdk'>\n</Project>\n");
 
-        Assert.That(Written(Project), Does.StartWith("<Project Sdk='Microsoft.NET.Sdk'>\n"));
+        Assert.That(Written(Project), Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk\">\n"));
     }
 
     [Test]
     public void AProjectWithSpacesAroundTheSdkAttributeGetsTheNetSdk() {
         Write(Project, "<Project Sdk = \"Umpire.Sdk.Web\" />\n");
 
-        Assert.That(Written(Project), Does.StartWith("<Project Sdk = \"Microsoft.NET.Sdk.Web\">\n"));
+        Assert.That(Written(Project), Does.StartWith("<Project Sdk=\"Microsoft.NET.Sdk.Web\">\n"));
     }
 
     [Test]
@@ -298,9 +298,10 @@ public sealed class SetupTests {
     }
 
     [Test]
-    public void AnEditOfAMissingElementGivesNoText() {
-        Assert.That(XmlText.AddAtEnd("<Other />\n", "Project", "  <A />\n"), Is.Null);
-        Assert.That(XmlText.AddAtStart("<Other />\n", "Project", "  <A />\n"), Is.Null);
+    public void ANugetConfigWithAnotherRootIsByHand() {
+        Write("nuget.config", "<other />\n");
+
+        Assert.That(Result("nuget-config"), Is.TypeOf<SetupResult.ByHand>());
     }
 
     [Test]
