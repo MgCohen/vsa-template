@@ -1,6 +1,5 @@
 namespace Umpire.Serialization;
 
-using System.Text.Json;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 
@@ -21,10 +20,6 @@ sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnum
         var made = ConverterOf(type.Value).Make(type.Value, context);
         return made.Error is { } error ? error : (T)made.Value;
     }
-
-    public object To<T, TFormat>(T value) where TFormat : IFormat =>
-        Format<TFormat>().Write(
-            JsonSerializer.SerializeToNode(value, value?.GetType() ?? typeof(T), SerializerJson.WriteOptions));
 
     public Result<Type> Find<T>(string? key) =>
         ConverterOf(typeof(T)).TypeOf(new SerializerContext(typeof(T), types, Format<JsonFormat>()) { Key = key });
