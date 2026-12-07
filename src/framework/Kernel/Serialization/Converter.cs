@@ -48,7 +48,9 @@ class Converter<TBase> : Converter {
             return types[0];
         }
         var keyed = types
-            .SelectMany(type => TypeKeys.Of(type, context.Base, context.Types).Distinct().Select(key => new KeyedType(key, type)))
+            .SelectMany(type => TypeKeys.Of(type, context.Base, context.Types)
+                .Distinct()
+                .Select(key => new KeyedType(key, type)))
             .ToList();
         var found = keyed.Where(k => string.Equals(k.Key, context.Key, StringComparison.OrdinalIgnoreCase))
             .Select(k => k.Type)
