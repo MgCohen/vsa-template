@@ -56,11 +56,12 @@
   </PropertyGroup>
 
   <!-- Each package targets the lowest framework that its code needs (decision P7). Umpire.Testing needs NUnit 4, which has no
-       netstandard2.0 build, and the umpire tool (with Umpire.Files) is a .NET tool, so they and their source projects target net8.0. Umpire.Web maps the
+       netstandard2.0 build, and the umpire tool is a .NET tool, so they and their source projects target net8.0. Umpire.Files
+       sets its own two targets (netstandard2.0 for the engine, net8.0 for the tool). Umpire.Web maps the
        static assets of an app with MapStaticAssets, an API of ASP.NET Core 9, so it and its source projects target net9.0.
        Umpire.Console is in the engine layer: it needs PosixSignalRegistration for SIGTERM. -->
   <PropertyGroup>
-    <UmpireNet8Package Condition="$([System.String]::Copy(';Umpire.Vsa.Testing.Unit;Umpire.Testing;Umpire.Cli;Umpire.Files;').Contains(';$(MSBuildProjectName);'))">true</UmpireNet8Package>
+    <UmpireNet8Package Condition="$([System.String]::Copy(';Umpire.Vsa.Testing.Unit;Umpire.Testing;Umpire.Cli;').Contains(';$(MSBuildProjectName);'))">true</UmpireNet8Package>
     <UmpireNet9Package Condition="$([System.String]::Copy(';Umpire.Hosts.Web;Umpire.Vsa.Views;Umpire.Vsa.Plugins.JsInterop;Umpire.Web;').Contains(';$(MSBuildProjectName);'))">true</UmpireNet9Package>
   </PropertyGroup>
 
@@ -116,6 +117,8 @@
        types from the source-only package Polyfill, so no DLL goes to the engine package. The analyzer entry uses none of them. -->
   <PropertyGroup>
     <UmpireEnginePolyfill Condition="'$(UmpireEngineCore)' == 'true' and '$(MSBuildProjectName)' != 'Engine.Analyzer'">true</UmpireEnginePolyfill>
+    <!-- The netstandard2.0 build of the file library goes into the engine core, so it takes the same package. -->
+    <UmpireEnginePolyfill Condition="'$(MSBuildProjectName)' == 'Umpire.Files' and '$(TargetFramework)' == 'netstandard2.0'">true</UmpireEnginePolyfill>
   </PropertyGroup>
   <!-- netstandard2.0 does not have some types that the compiler needs. The portable layers and the analyzer entry add the
        polyfill that the package Umpire gives to the consumers. -->

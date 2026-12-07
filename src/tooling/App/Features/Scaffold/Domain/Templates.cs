@@ -50,7 +50,7 @@ static partial class Templates {
     public static IReadOnlyList<TextFile> WithCentralVersions(IReadOnlyList<TextFile> files, bool central) =>
         central
             ? [.. files.Select(file => file.Path.EndsWith(".csproj", StringComparison.Ordinal)
-                ? file with { Content = CentralVersions.Overrides(file.Content) }
+                ? new TextFile(file.Path, CentralVersions.Overrides(file.Content))
                 : file)]
             : files;
 

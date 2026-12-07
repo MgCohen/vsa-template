@@ -1,11 +1,27 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The one text file writer of the umpire tool: a new file is LF with no BOM, a changed file keeps its BOM and
-       its dominant line ending. The tool bundles the DLL. It is a library with no pack, so it references only the package Umpire. -->
+  <!-- The file library of the umpire tool and the rule engine (Umpire.IO): the safe write (a temporary file, then a
+       replace), the text file writer and the file hash. A new file is LF with no BOM, a changed file keeps its BOM and
+       its dominant line ending. It targets netstandard2.0 for the engine core and the analyzer, and net8.0 for the tool.
+       The two targets have the same API, because umpire-engine (net8.0) loads the net8.0 DLL under an engine that
+       compiles against the netstandard2.0 DLL. The netstandard2.0 build takes the newer .NET APIs from the package
+       Polyfill (Directory.Build.props). The tool and the package Umpire.Engine bundle the DLL. It is a library with no
+       pack, so it references only the package Umpire. -->
   <PropertyGroup>
+    <TargetFramework />
+    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
     <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <!-- One target saves the facts. The analyzer reads TargetFrameworks from the generated .editorconfig, where ; starts a
+       comment, so it sees one target and gives no suffix: the two targets would write one facts file. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <UmpireSaveFacts>false</UmpireSaveFacts>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Umpire" Version="$(UmpireVersion)" />
+  </ItemGroup>
+  <!-- SafeFile and FileHash are internal: each assembly that uses them has a row. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Umpire.Engine" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

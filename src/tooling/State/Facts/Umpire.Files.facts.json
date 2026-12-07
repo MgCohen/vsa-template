@@ -19,6 +19,13 @@
       "relations": []
     },
     {
+      "ref": "System.Byte, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Char, System.Runtime",
       "local": false,
       "paths": [],
@@ -47,6 +54,20 @@
       "relations": []
     },
     {
+      "ref": "System.Convert, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.DateTime, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Environment, System.Runtime",
       "local": false,
       "paths": [],
@@ -67,6 +88,20 @@
       ]
     },
     {
+      "ref": "System.Func`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Guid, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.IEquatable`1, System.Runtime",
       "local": false,
       "paths": [],
@@ -75,6 +110,13 @@
     },
     {
       "ref": "System.IO.Directory, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IO.DirectoryNotFoundException, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -96,6 +138,27 @@
     },
     {
       "ref": "System.IO.FileMode, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IO.FileNotFoundException, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IO.FileOptions, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IO.FileShare, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -157,6 +220,13 @@
       "relations": []
     },
     {
+      "ref": "System.Security.Cryptography.SHA256, System.Security.Cryptography",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.String, System.Runtime",
       "local": false,
       "paths": [],
@@ -185,6 +255,20 @@
     },
     {
       "ref": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Thread, System.Threading.Thread",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.UnauthorizedAccessException, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -326,13 +410,6 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "WithLf(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
           "member": "WriteNew(System.String)"
         },
         {
@@ -355,6 +432,13 @@
           "args": [],
           "access": "Public",
           "member": "Path"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "ToLf(System.String)"
         },
         {
           "kind": "Expose",
@@ -394,6 +478,11 @@
         {
           "kind": "Use",
           "target": "System.Array, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Byte, System.Runtime",
           "args": []
         },
         {
@@ -464,6 +553,328 @@
         {
           "kind": "Use",
           "target": "Umpire.Files.FilesExistException, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.SafeFile, Umpire.Files",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.FileHash, Umpire.Files",
+      "local": true,
+      "paths": [
+        "Files/FileHash.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "OfText(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Convert, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Security.Cryptography.SHA256, System.Security.Cryptography",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Encoding, System.Runtime",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.SafeFile, Umpire.Files",
+      "local": true,
+      "paths": [
+        "Files/SafeFile.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "CanPass(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Move(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Remove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Touch(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Boolean,System.Text.Encoding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "CanPass(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Func`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Retry(System.Func`1<TResult>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IO.FileStream, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Lock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Tries"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "WaitMilliseconds"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Lock(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "LockExtension"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Move(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Remove(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "TemporaryExtension"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Touch(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Delete(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Boolean)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Boolean,System.Text.Encoding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Encoding, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "noBom"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Encoding, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.String,System.String,System.Boolean,System.Text.Encoding)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Delete(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.DateTime, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Guid, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Directory, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.DirectoryNotFoundException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileAccess, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileMode, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileNotFoundException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileOptions, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileShare, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.IOException, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Thread, System.Threading.Thread",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.UnauthorizedAccessException, System.Runtime",
           "args": []
         }
       ]

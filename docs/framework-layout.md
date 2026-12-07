@@ -12,7 +12,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Framework | `src/framework/` | The kernel and the components | Kernel: always; components: the pack |
 | Packs | `src/packs/<Name>/` | One full architecture: definition, bases, rules | The app: one for each app |
 | Engine | `src/engine/` | The rule engine: the core library and the console entry (`Entries/Console/`) | `tools/net8.0/` of the package `Umpire.Engine` |
-| Tooling | `src/tooling/` | The `umpire` tool (a VSA app and a checked block), its file writer (`src/tooling/Files/`) and its templates (`src/tooling/Templates/`) | The developer |
+| Tooling | `src/tooling/` | The `umpire` tool (a VSA app and a checked block), its file library (`src/tooling/Files/`, which the engine also uses) and its templates (`src/tooling/Templates/`) | The developer |
 | Tools | `tools/` | The bundle packages (`src/packages/`), with the build files of the packages, `Umpire.Engine` and the source mode, and the release archive (`scripts/archive/`) | The developer |
 
 ```mermaid
@@ -31,6 +31,7 @@ flowchart BT
     Cli["tooling"] --> Versions["src/engine/Versions"]
     Cli --> Vsa
     Cli --> Files["src/tooling/Files"]
+    Engine --> Files
 ```
 
 ## Shipped files
@@ -66,11 +67,12 @@ Each shipped DLL may reference only the packages in its row. A source-only packa
 | `Umpire.Engine.Versions.dll` | `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
 | `Umpire.Engine.Analyzer.dll` | `Microsoft.CodeAnalysis.CSharp` (the compiler gives it) | None |
 | `umpire-engine.dll` | None (`net8.0` has `System.Text.Json` in the box) | None |
-| `Umpire.Files.dll` | None (`net8.0` has `System.Text.Json` in the box) | None |
+| `Umpire.Files.dll` (`netstandard2.0` and `net8.0`) | None | `Polyfill` (the `netstandard2.0` build) |
 
 Rules of the table:
 
 - The analyzer folder of the package `Umpire.Engine` holds no `System.*.dll` except `System.Reflection.MetadataLoadContext.dll`, because the compiler gives them. Thus `System.Text.Json` and `System.Text.Encodings.Web` come from the compiler in the analyzer, and from the runtime in `umpire-engine`.
+- `Umpire.Files.dll` (namespace `Umpire.IO`: `SafeFile`, `TextFile`, `FileHash`) has two targets with one API. `SafeFile` and `FileHash` are internal, with an `InternalsVisibleTo` row for each user (`Umpire.Engine`). The `netstandard2.0` build goes with the engine core into `analyzers/dotnet/cs/` of `Umpire.Engine`. The `net8.0` build goes into `tools/net8.0/` of `Umpire.Engine` and into the tool. The pack of `Umpire.Engine` takes each DLL of the entry output folders, so the DLL needs no own row in the pack. Only the `net8.0` build saves the facts (`UmpireSaveFacts`).
 - `Umpire.Engine.dll` and `Umpire.Engine.Versions.dll` take the newer .NET APIs from the source-only package `Polyfill` (`Directory.Build.props`). The facts leave out the types of the package, as they leave out the types of a referenced DLL. The folder walk of the engine uses `Directory.EnumerateFiles` with `EnumerationOptions` from that package, so the engine has no `Microsoft.Extensions.FileSystemGlobbing.dll`. The helpers that the package does not give are in `src/engine/Polyfills~/`.
 
 The core `Umpire` holds no pack and no definition code. The VSA kernel is in `Umpire.Vsa`, so an app with another pack and no web host gets no VSA code and no VSA rule. The definition code is check-time code, so it is in the two definition packages. The views and the VSA test bases stay in `Umpire.Web` and `Umpire.Testing`, so these two packages depend on `Umpire.Vsa`.

@@ -9,14 +9,6 @@ static class PlatformPolyfills {
 
     public static string Sha256Hex(Stream stream) => Convert.ToHexString(SHA256.HashData(stream));
 
-    public static void MoveOver(string source, string destination) {
-        try {
-            File.Move(source, destination);
-        } catch (IOException) when (File.Exists(destination)) {
-            File.Replace(source, destination, null);
-        }
-    }
-
     public static string CommandLine(IEnumerable<string> arguments) => string.Join(" ", arguments.Select(Quoted));
 
     static string Quoted(string argument) {

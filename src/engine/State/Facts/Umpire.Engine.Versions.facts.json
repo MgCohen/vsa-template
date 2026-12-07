@@ -138,13 +138,6 @@
       "relations": []
     },
     {
-      "ref": "System.IO.IOException, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.IO.Path, netstandard",
       "local": false,
       "paths": [],
@@ -446,13 +439,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "MoveOver(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "Sha256Hex(System.Byte[])"
         },
         {
@@ -461,13 +447,6 @@
           "args": [],
           "access": "Public",
           "member": "Sha256Hex(System.IO.Stream)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "MoveOver(System.String,System.String)"
         },
         {
           "kind": "Use",
@@ -487,16 +466,6 @@
         {
           "kind": "Use",
           "target": "System.Convert, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.IOException, netstandard",
           "args": []
         },
         {
