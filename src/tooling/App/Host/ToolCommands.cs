@@ -1,48 +1,62 @@
 namespace Umpire.Cli.Host;
 
-using System.Reflection;
+using System.Text.Json.Nodes;
+using Microsoft.Extensions.DependencyInjection;
 using Umpire.Cli.Plugins.Commands.Contracts.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
+using Umpire.Kernels;
+using Umpire.Messages.Contracts;
+using Umpire.Serialization;
 
 public sealed class ToolCommands {
     public const string Help = "help";
 
-    readonly IReadOnlyList<ToolCommand> all;
+    readonly IReadOnlyList<ToolForm> all;
 
-    ToolCommands(IReadOnlyList<ToolCommand> all) {
+    ToolCommands(IReadOnlyList<ToolForm> all) {
         this.all = all;
     }
 
     public IReadOnlyList<CommandForm> Forms => [.. all.Select(command => command.Form)];
 
-    public static ToolCommands Of(IReadOnlyList<Type> requests) =>
-        new([.. requests.Where(IsToolRequest).Select(ToolCommand.Of).OrderBy(command => command.Form.Order)]);
+    public static ToolCommands Of(IReadOnlyList<Type> types) => new(CommandForms.Of(types));
 
     public CommandForm Select(IReadOnlyList<string> line) => Find(line).Form;
 
-    public object Request(IReadOnlyList<string> line) => Find(line).Create(new ToolCall(line, Forms));
+    public Result<object> Request(IReadOnlyList<string> line, IServiceProvider services) {
+        var found = Find(line);
+        var key = TypeKeys.Of(found.Request, typeof(IRequest), services.GetRequiredService<AppTypes>())[0];
+        var serializer = services.GetRequiredService<ISerializer>();
+        var read = serializer.FromJson<IRequest>(new Serialized(key, ValuesOf(found.Form, line)));
+        if (read.Error is { } error) {
+            return error;
+        }
+        return (object)read.Value;
+    }
 
     public bool CancelsOnSignal(IReadOnlyList<string> line) =>
-        all.Count > 0 && Find(line).Request.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IChildProcessRequest<>));
+        all.Count > 0 && Find(line).Request.GetInterfaces()
+            .Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IChildProcessRequest<>));
 
-    static bool IsToolRequest(Type type) =>
-        !type.IsAbstract && !type.ContainsGenericParameters && type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<,>));
+    static JsonObject ValuesOf(CommandForm form, IReadOnlyList<string> line) {
+        if (form.Words is [Help]) {
+            return new JsonObject { ["args"] = Array(line) };
+        }
+        var input = CommandInput.Parse(form, [.. line.Skip(form.Words.Count)]);
+        var values = new JsonObject();
+        if (form.TakesName) {
+            values["name"] = input.Name;
+        }
+        foreach (var option in form.Options) {
+            values[option.Names[^1].TrimStart('-')] = option.Many ? Array(input.All(option)) : input.Value(option);
+        }
+        return values;
+    }
 
-    ToolCommand Find(IReadOnlyList<string> line) =>
+    static JsonArray Array(IEnumerable<string> values) => [.. values.Select(value => (JsonNode)value)];
+
+    ToolForm Find(IReadOnlyList<string> line) =>
         all.FirstOrDefault(command => command.Form.Selects(line))
         ?? all.FirstOrDefault(command => command.Form.Words is [Help])
         ?? throw new InvalidOperationException("The tool has no help request.");
-
-    sealed record ToolCommand(Type Request, CommandForm Form, Func<ToolCall, object> Create) {
-        public static ToolCommand Of(Type request) {
-            var map = request.GetInterfaceMap(request.GetInterfaces()
-                .First(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IToolRequest<,>)));
-            var form = Target(map, "get_Form").CreateDelegate<Func<CommandForm>>();
-            var from = Target(map, "From").CreateDelegate<Func<ToolCall, object>>();
-            return new(request, form(), from);
-        }
-
-        static MethodInfo Target(InterfaceMapping map, string name) =>
-            map.TargetMethods[Array.FindIndex(map.InterfaceMethods, m => m.Name == name)];
-    }
 }

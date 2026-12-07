@@ -11,6 +11,4 @@ sealed record TestRequest(string? Configuration)
         ["test"],
         "Runs the tests of each project in the app whose name ends with .Tests. It needs no global.json.",
         8) { Options = [ConfigurationOption] };
-
-    public static TestRequest From(ToolCall call) => new(call.Input(Form).Value(ConfigurationOption));
 }

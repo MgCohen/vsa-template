@@ -19,7 +19,7 @@ sealed class NewAppHandler : ToolHandler<NewAppRequest, NewAppResponse> {
         var block = Path.GetFullPath(name);
         var version = ToolVersion.Current;
         var central = CentralVersions.Above(Path.GetDirectoryName(block)!);
-        var plan = SetupTasks.Plan(Context(name, block, request.Sources, version, central));
+        var plan = SetupTasks.Plan(Context(name, block, request.Source, version, central));
         Console.WriteLine($"Making the app {name} (Umpire {version}):");
         NewFiles.Write(
             block,
