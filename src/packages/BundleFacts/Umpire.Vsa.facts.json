@@ -65,13 +65,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Kernels.Kernel, Umpire",
       "local": false,
       "paths": [],
@@ -232,87 +225,6 @@
         {
           "kind": "Base",
           "target": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.RequestBinder, Umpire.Vsa",
-      "local": true,
-      "paths": [
-        "/_/packs/Vsa/Kernel/Composition/RequestBinder.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa",
-      "local": true,
-      "paths": [
-        "/_/packs/Vsa/Kernel/Composition/RequestConverter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Kernels.IOperationConverter, Umpire",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.RequestConverterServiceCollectionExtensions, Umpire.Vsa",
-      "local": true,
-      "paths": [
-        "/_/packs/Vsa/Kernel/Composition/RequestConverterServiceCollectionExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.RequestNames, Umpire.Vsa",
-      "local": true,
-      "paths": [
-        "/_/packs/Vsa/Kernel/Composition/RequestNames.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
           "args": []
         }
       ]

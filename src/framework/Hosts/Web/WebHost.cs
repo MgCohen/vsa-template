@@ -59,9 +59,6 @@ public class WebHost : AppHost {
             ?? throw new InvalidOperationException($"{GetType().Name} has no services. Run it with an AppBuilder.");
         web = built.Build();
         builder = null;
-        if (OperationSends.NoConverterWarning(web.Services) is { } warning) {
-            web.Logger.LogWarning("{Warning}", warning);
-        }
         web.Use(async (http, next) => {
             HostWork.MarkCurrentFlow();
             await next(http);

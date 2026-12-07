@@ -151,7 +151,7 @@ public sealed class LocalHostTests {
             .Select(method => method.GetParameters()[0].ParameterType)
             .ToList();
 
-        Assert.That(hosts, Has.Count.EqualTo(5).And.All.EqualTo(typeof(LocalHost)));
+        Assert.That(hosts, Has.Count.EqualTo(4).And.All.EqualTo(typeof(LocalHost)));
     }
 
     public sealed class PingModule : Module;

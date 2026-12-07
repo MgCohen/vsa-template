@@ -461,6 +461,11 @@
         },
         {
           "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
           "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp"
@@ -648,6 +653,11 @@
           "args": [
             "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp"
           ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
         },
         {
           "kind": "Implements",
@@ -1506,6 +1516,13 @@
     },
     {
       "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
       "local": false,
       "paths": [],
       "tags": [],
