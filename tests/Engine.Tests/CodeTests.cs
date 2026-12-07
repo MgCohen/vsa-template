@@ -88,7 +88,7 @@ public sealed class CodeTests {
     [Test]
     public void The_code_list_of_the_SDK_has_each_engine_code_and_no_other() {
         var steps = Engine.GetTypes()
-            .Where(t => t.Name.EndsWith("Codes", StringComparison.Ordinal) && t != typeof(Umpire.CheckModel.RuleCodes)
+            .Where(t => (t.Name.EndsWith("Codes", StringComparison.Ordinal) && t != typeof(Umpire.CheckModel.RuleCodes))
                 || typeof(IJobOperation).IsAssignableFrom(t))
             .SelectMany(t => t.GetFields(BindingFlags.Public | BindingFlags.Static))
             .Where(f => f.FieldType == typeof(string))
@@ -110,7 +110,7 @@ public sealed class CodeTests {
             LoadAppCommand.NoAppAssembly, LoadAppCommand.NoAppClass, LoadAppCommand.ManyAppClasses,
             LoadAppCommand.NoPackedConstructor, LoadAppCommand.ManyKernels,
             LoadAppCommand.OtherKernel, LoadAppCommand.ManyDefinitions, LoadAppCommand.NoDefinition, LoadAppCommand.MissingAssembly, LoadAppCommand.IgnoredDefinition, LoadAppCommand.EmptyDefinitionFolder, LoadAppCommand.UnloadedDefinition,
-            FindBlocksCommand.NoDefinitionProject,
+            FindBlocksCommand.NewerRuntime, FindBlocksCommand.NoDefinitionProject,
         ];
 
         Assert.That(codes, Is.Unique.And.All.StartsWith(OperationCode.Prefix));
