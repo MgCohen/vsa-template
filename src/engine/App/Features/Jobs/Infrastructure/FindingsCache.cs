@@ -32,14 +32,14 @@ public sealed class FindingsCache {
     public bool Replay(string block, string stamp) {
         var key = Key(block);
         if (File is null) {
-            log.Add([ChangesCodes.Skipped(block)]);
+            log.Add([FindBlockStampCommand.Skipped(block)]);
             return true;
         }
         if (last is null || !last.Blocks.TryGetValue(key, out var saved) || saved != stamp) {
             return false;
         }
         log.Add(last.Findings.Where(f => IsOf(f, key)).Select(Restored));
-        log.Add([ChangesCodes.Skipped(block)]);
+        log.Add([FindBlockStampCommand.Skipped(block)]);
         stamps[key] = stamp;
         return true;
     }

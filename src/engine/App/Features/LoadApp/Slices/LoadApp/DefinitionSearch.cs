@@ -56,7 +56,7 @@ static class DefinitionSearch {
             .Select(d => d.Type.FullName).Order(StringComparer.Ordinal).ToList();
         return ignored.Count == 0
             ? null
-            : new Error(LoadAppCodes.IgnoredDefinition,
+            : new Error(LoadAppCommand.IgnoredDefinition,
                 $"The check of the app uses the definition {selected.FullName}, and it ignores {string.Join(", ", ignored)}. "
                 + $"Put the definition of the app in {DefinitionType.FolderName}/, or make it a base of the used definition. "
                 + "The definition of a pack must name a kernel of the pack, and the app class names that kernel.");
@@ -82,7 +82,7 @@ static class DefinitionSearch {
             return Missing($"No definition of the kernel {app.Kernels[0].FullName} loads", unloaded);
         }
         return found.Count switch {
-            0 => new Error(LoadAppCodes.NoDefinition,
+            0 => new Error(LoadAppCommand.NoDefinition,
                 $"No definition names the kernel {app.Kernels[0].FullName} of the app class {app.Type.FullName}. "
                 + "Add a class that inherits Definition<TKernel> for this kernel, for example in the pack of the kernel."),
             1 => found[0].Type,
@@ -95,14 +95,14 @@ static class DefinitionSearch {
             return null;
         }
         if (definition.Kernel is not { } kernel) {
-            return new Error(LoadAppCodes.OtherKernel,
+            return new Error(LoadAppCommand.OtherKernel,
                 $"The definition {named.FullName} names no kernel, and the app class {app.Type.FullName} names "
                 + $"{app.Kernels[0].FullName}. Inherit Definition<TKernel> or the definition of the pack.");
         }
         var expected = OfKernels(app, definitions) is { Count: > 0 } matches ? matches[0].Kernel : null;
         return kernel == expected || kernel == app.Kernels[0]
             ? null
-            : new Error(LoadAppCodes.OtherKernel,
+            : new Error(LoadAppCommand.OtherKernel,
                 $"The app class {app.Type.FullName} names the kernel {app.Kernels[0].FullName}, and the definition "
                 + $"{named.FullName} names the kernel {kernel.FullName}. Name one kernel in both.");
     }
@@ -116,34 +116,34 @@ static class DefinitionSearch {
         && app.Any(dll => dll.Name == kernel.Assembly);
 
     static Error Missing(string problem, List<UnloadedType> unloaded) =>
-        new(LoadAppCodes.MissingAssembly,
+        new(LoadAppCommand.MissingAssembly,
             $"{problem}. {string.Join(" ", unloaded.OrderBy(u => u.Source.Length).Take(ShownTypes))} "
             + "Give the folder of the assembly with --references. If the class is a definition, the definition project must "
             + "reference the assembly and copy it to its output.");
 
     static Error NoDefinitionLoaded(string folder) =>
-        new(LoadAppCodes.EmptyDefinitionFolder,
+        new(LoadAppCommand.EmptyDefinitionFolder,
             $"The folder {DefinitionType.FolderName} of the block {folder} has source files, and no definition with a facts file "
             + "loads from it. Build the definition project, and give its DLL in the bin or in the folder umpire-definitions of the bin.");
 
     static Error Many(string problem, IReadOnlyList<DefinitionType> found) =>
-        new(LoadAppCodes.ManyDefinitions,
+        new(LoadAppCommand.ManyDefinitions,
             $"{problem}: {string.Join(", ", found.Select(d => d.Type.FullName).Order(StringComparer.Ordinal))}. "
             + "Keep one, or make one inherit the other.");
 
     static Error? AppClassError(IReadOnlyList<AppClass> classes) =>
         classes.Where(c => c.HasManyKernels).ToList() is { Count: > 0 } many
-            ? new Error(LoadAppCodes.ManyKernels,
+            ? new Error(LoadAppCommand.ManyKernels,
                 $"The app class {Names(many)} implements IAppEntry<TKernel> for more than one kernel: "
                 + $"{string.Join(", ", many.SelectMany(c => c.Kernels).Select(k => k.FullName))}. Implement it for one kernel only.")
             : CountError(classes);
 
     static Error? CountError(IReadOnlyList<AppClass> classes) =>
         classes.Count switch {
-            0 => new Error(LoadAppCodes.NoAppClass, "The app has no app class. "
+            0 => new Error(LoadAppCommand.NoAppClass, "The app has no app class. "
                 + "Add one class that inherits App<TKernel>, for example App<VsaKernel>, "
                 + "or a class that implements IAppEntry<TKernel>."),
-            > 1 => new Error(LoadAppCodes.ManyAppClasses,
+            > 1 => new Error(LoadAppCommand.ManyAppClasses,
                 $"The app has more than one app class: {Names(classes)}. Keep one, or make one inherit the other."),
             _ => null,
         };
