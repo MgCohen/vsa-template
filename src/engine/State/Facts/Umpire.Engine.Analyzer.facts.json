@@ -1883,6 +1883,13 @@
       "relations": []
     },
     {
+      "ref": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
@@ -3779,6 +3786,11 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.TypeLocation, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -8444,7 +8456,14 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsOutput(System.String)"
+          "member": "IsGeneratorOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInPackageContent(System.String)"
         },
         {
           "kind": "Expose",
@@ -8521,7 +8540,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsOutput(System.String)"
+          "member": "IsGeneratorOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInPackageContent(System.String)"
         },
         {
           "kind": "Expose",
@@ -8529,6 +8555,13 @@
           "args": [],
           "access": "Internal",
           "member": "ObjectFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PackageContentFolder"
         },
         {
           "kind": "Expose",
@@ -8635,17 +8668,17 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.Path, netstandard",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
           "args": []
         },
         {

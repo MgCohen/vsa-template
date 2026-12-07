@@ -26,8 +26,8 @@ internal sealed class RootConfig {
 
     public static RootConfig? Find(string folder) {
         UmpireConfig? topmost = null;
-        for (var current = new DirectoryInfo(Path.GetFullPath(folder)); current is not null; current = current.Parent) {
-            var config = UmpireConfig.In(current.FullName);
+        foreach (var current in FolderWalk.Up(folder)) {
+            var config = UmpireConfig.In(current);
             if (config.FilePath is null) {
                 continue;
             }
@@ -55,30 +55,24 @@ internal sealed class RootConfig {
         if (folders.Count == 0) {
             return null;
         }
-        var common = folders[0];
-        while (common.Length > 0 && !folders.All(f => PathText.IsAtOrUnder(f, common))) {
-            common = Path.GetDirectoryName(common) ?? "";
-        }
-        return UmpireConfig.Find(common.Length > 0 ? common : folders[0]).FilePath;
+        return UmpireConfig.Find(CommonFolderBelowRoot(folders) ?? folders[0]).FilePath;
     }
 
     public static string BlockOf(string root, string folder) {
         var top = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        for (var current = new DirectoryInfo(Path.GetFullPath(folder)); current is not null; current = current.Parent) {
-            var path = current.FullName.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-            if (!PathText.IsAtOrUnder(path, top)) {
-                break;
-            }
-            if (File.Exists(Path.Combine(path, UmpireConfig.FileName))) {
-                return path.Length == top.Length
-                    ? "."
-                    : path.Substring(top.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
-            }
-        }
-        return ".";
+        var block = FolderWalk.Up(folder)
+            .Select(path => path.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar))
+            .TakeWhile(path => PathText.IsAtOrUnder(path, top))
+            .FirstOrDefault(path => File.Exists(Path.Combine(path, UmpireConfig.FileName)));
+        return block is null ? "." : PathText.SlashOf(root, block);
     }
 
     public static string ReadText(string file) => File.ReadAllText(file);
     public static string? DefinitionNameOf(UmpireConfig config) =>
         config.Value(ArchitectureKey) is { Length: > 0 } name ? name : null;
+
+    static string? CommonFolderBelowRoot(List<string> folders) {
+        var common = FolderWalk.FindFolder(folders[0], folder => folders.All(f => PathText.IsAtOrUnder(f, folder)));
+        return common is null || PathText.Equal(Path.GetPathRoot(common) ?? "", common) ? null : common;
+    }
 }

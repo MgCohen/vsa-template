@@ -84,15 +84,7 @@ public static class VersionSlots {
         }
     }
 
-    static string? GlobalJsonAbove(string root) {
-        for (var folder = new DirectoryInfo(Path.GetFullPath(root)); folder is not null; folder = folder.Parent) {
-            var file = Path.Combine(folder.FullName, "global.json");
-            if (File.Exists(file)) {
-                return file;
-            }
-        }
-        return null;
-    }
+    static string? GlobalJsonAbove(string root) => FolderWalk.FindFile(root, "global.json");
 
     static JsonNode? Json(string file) => JsonNode.Parse(File.ReadAllText(file), documentOptions: JsonAsDotnetReadsIt);
 
@@ -127,15 +119,9 @@ public static class VersionSlots {
         }
     }
 
-    static IEnumerable<XDocument> CentralAbove(string root) {
-        for (var folder = Directory.GetParent(Path.GetFullPath(root)); folder is not null; folder = folder.Parent) {
-            var file = Path.Combine(folder.FullName, CentralFile);
-            if (File.Exists(file)) {
-                return [XDocument.Load(file)];
-            }
-        }
-        return [];
-    }
+    static IEnumerable<XDocument> CentralAbove(string root) =>
+        FolderWalk.Up(root).Skip(1).Select(folder => Path.Combine(folder, CentralFile)).FirstOrDefault(File.Exists)
+            is { } file ? [XDocument.Load(file)] : [];
 
     static Dictionary<string, string> CentralVersions(IEnumerable<XDocument> documents) =>
         documents.SelectMany(document => document.Descendants())

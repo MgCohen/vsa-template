@@ -131,21 +131,7 @@
       "relations": []
     },
     {
-      "ref": "System.IO.DirectoryInfo, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.IO.File, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileSystemInfo, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -554,20 +540,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Above(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Above(System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
@@ -592,17 +564,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.IO.DirectoryInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, netstandard",
           "args": []
         },
         {
@@ -623,6 +585,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Engine.Versions.VersionSlots, Umpire.Engine.Versions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -1516,17 +1483,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.IO.DirectoryInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, netstandard",
           "args": []
         },
         {
@@ -1612,6 +1569,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Engine.Versions.VersionSlots+TextContent, Umpire.Engine.Versions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -1769,6 +1731,13 @@
           "args": []
         }
       ]
+    },
+    {
+      "ref": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
       "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",

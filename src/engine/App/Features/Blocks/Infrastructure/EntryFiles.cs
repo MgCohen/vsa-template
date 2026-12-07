@@ -2,6 +2,7 @@ namespace Blocks.Infrastructure;
 
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
+using Umpire.IO;
 using Umpire.Utility;
 using Umpire.Config;
 
@@ -9,15 +10,8 @@ public static class EntryFiles {
     public const string Name = UmpireConfig.FileName;
     public const string Key = RootConfig.ArchitectureKey;
 
-    public static IReadOnlyList<BlockEntry> Above(string folder) {
-        var found = new List<BlockEntry>();
-        for (var current = new DirectoryInfo(folder); current is not null; current = current.Parent) {
-            if (Read(Path.Combine(current.FullName, Name)) is { } entry) {
-                found.Add(entry);
-            }
-        }
-        return found;
-    }
+    public static IReadOnlyList<BlockEntry> Above(string folder) =>
+        [.. FolderWalk.Up(folder).Select(current => Read(Path.Combine(current, Name))).OfType<BlockEntry>()];
 
     public static IReadOnlyList<BlockEntry> Below(string folder) =>
         Directory.Exists(folder)

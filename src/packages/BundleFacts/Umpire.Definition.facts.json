@@ -5748,6 +5748,25 @@
       ]
     },
     {
+      "ref": "Umpire.IO.FolderWalk, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/FolderWalk.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.IO.PathText, Umpire.Definition",
       "local": true,
       "paths": [

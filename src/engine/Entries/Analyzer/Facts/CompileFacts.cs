@@ -67,11 +67,10 @@ public sealed class CompileFacts : IModelFacts {
             .OfType<string>()
             .Where(f => !BlockPath.IsInOutput(BlockPath.Of(block, f)))
             .Select(f => Path.GetDirectoryName(f)!).ToList();
-        var common = folders.OrderBy(f => f.Length).FirstOrDefault();
-        while (common is not null && !folders.All(f => f == common || BlockPath.IsUnder(common, f))) {
-            common = Path.GetDirectoryName(common);
-        }
-        return common;
+        var shortest = folders.OrderBy(f => f.Length).FirstOrDefault();
+        return shortest is null
+            ? null
+            : FolderWalk.FindFolder(shortest, common => folders.All(f => f == common || BlockPath.IsUnder(common, f)));
     }
 
     static bool IsOwnFile(Compilation compilation, SyntaxTree tree, string? file) =>

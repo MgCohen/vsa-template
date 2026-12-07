@@ -602,27 +602,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.Directory, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.IO.DirectoryInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, netstandard",
           "args": []
         },
         {
@@ -643,6 +628,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Config.UmpireConfig, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -9901,6 +9891,11 @@
           "kind": "Use",
           "target": "System.StringComparison, netstandard",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
+          "args": []
         }
       ]
     },
@@ -10988,13 +10983,6 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Folders(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "MetadataEntries(System.Reflection.Assembly,System.Collections.Generic.Dictionary`2<System.String,Umpire.Architecture.Source>)"
         },
         {
@@ -11192,13 +11180,6 @@
           "args": [],
           "access": "Internal",
           "member": "Dlls(System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Folders(System.String[])"
         },
         {
           "kind": "Expose",
@@ -11575,17 +11556,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.IO.DirectoryInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileInfo, netstandard",
           "args": []
         },
         {
@@ -11596,11 +11567,6 @@
         {
           "kind": "Use",
           "target": "System.IO.FileNotFoundException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, netstandard",
           "args": []
         },
         {
@@ -11691,6 +11657,11 @@
         {
           "kind": "Use",
           "target": "System.TypeLoadException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -27659,13 +27630,6 @@
     },
     {
       "ref": "System.IO.Directory, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.DirectoryInfo, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -51050,6 +51014,13 @@
     },
     {
       "ref": "Umpire.Engine.Versions.VersionSlots, Umpire.Engine.Versions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],

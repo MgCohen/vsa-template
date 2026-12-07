@@ -256,18 +256,10 @@ public sealed class BinReader : IDisposable {
     }
 
     static bool IsGenerated(string relative) =>
-        Folders(relative.Split('/', '\\')).Any(BuildOutput.IsIgnored);
+        PathText.FoldersOf(relative.Replace('\\', '/')).Any(BuildOutput.IsIgnored);
 
-    static IEnumerable<string> Folders(string[] segments) => segments.Take(segments.Length - 1);
-
-    static string ProjectFolder(string start) {
-        for (var folder = new DirectoryInfo(start); folder is not null; folder = folder.Parent) {
-            if (folder.Exists && folder.EnumerateFiles("*.csproj").Any()) {
-                return folder.FullName;
-            }
-        }
-        return start;
-    }
+    static string ProjectFolder(string start) =>
+        FolderWalk.FindFolder(start, HasProject) ?? start;
 
     DllRead? Read(string dll) {
         IReadOnlyList<string> references;
