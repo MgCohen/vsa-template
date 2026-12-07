@@ -10,6 +10,7 @@ using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
 using Model.Slices.CheckBlock;
 using Model.Slices.ExportModel;
+using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Requests;
@@ -41,8 +42,14 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         } else {
             log.Skip<FindBlocksCommand, FindBlocksResult>();
         }
+        log.Add(WarnModeNote(job.Mode!.Value));
         return cache.Save(new CheckJobReport(job.Mode!.Value, [.. log.Findings]), job.Folder);
     }
+
+    static IReadOnlyList<Finding> WarnModeNote(ReportMode mode) => mode == ReportMode.Warn
+        ? [new Finding(RunCodes.WarnMode, FindingSeverity.Info,
+            "The mode is Warn, so each finding of this run is a warning. Set umpire.check.mode = \"Error\".")]
+        : [];
 
     async Task Check(CheckJobRequest job, CancellationToken ct) {
         var project = job.Project.Length > 0 ? job.Project : job.Folder;

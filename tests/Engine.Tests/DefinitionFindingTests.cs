@@ -34,6 +34,7 @@ public sealed class DefinitionFindingTests {
 
         Assert.That(result.Lines, Has.None.Contains("UMP030512").And.None.Contains("UMP030308"),
             string.Join(Environment.NewLine, result.Lines));
+        Assert.That(result.Lines, Has.One.Contains("UMP030514: ").And.Contains("Definition"));
     }
 
     [Test]

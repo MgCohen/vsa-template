@@ -34,6 +34,7 @@ static class Analyzer {
                 : "using System;\nusing System.Net.Http;\nusing System.Threading;\nusing System.Threading.Tasks;\n" + source,
             ReferenceAssemblies = Net10,
         };
+        test.DisabledDiagnostics.Add(CodeRule.OffNotice.Id);
         if (generated is not null) {
             test.TestState.Sources.Add(("Items.g.cs", generated));
         }

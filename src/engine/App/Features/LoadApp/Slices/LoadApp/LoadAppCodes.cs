@@ -15,4 +15,5 @@ public static class LoadAppCodes {
     public static readonly string IgnoredDefinition = OperationCode.Of<LoadAppCommand>(11);
     public static readonly string EmptyDefinitionFolder = OperationCode.Of<LoadAppCommand>(12);
     public static readonly string UnloadedDefinition = OperationCode.Of<LoadAppCommand>(13);
+    public static readonly string LeftOut = OperationCode.Of<LoadAppCommand>(14);
 }

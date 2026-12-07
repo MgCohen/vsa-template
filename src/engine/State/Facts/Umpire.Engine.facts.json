@@ -5456,6 +5456,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String,System.String,Operations.Domain.Shared.FindingSeverity)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Object, netstandard",
           "args": [],
           "access": "Public",
@@ -5473,7 +5480,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,Operations.Domain.Shared.FindingSeverity)"
         },
         {
           "kind": "Expose",
@@ -5502,11 +5509,6 @@
           "args": [],
           "access": "Public",
           "member": "Title"
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
-          "args": []
         },
         {
           "kind": "Use",
@@ -5566,6 +5568,13 @@
           "args": [],
           "access": "Public",
           "member": "Notices"
+        },
+        {
+          "kind": "Expose",
+          "target": "CodeCheck.Slices.CheckCode.CodeNotice, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "OffNotice"
         },
         {
           "kind": "Expose",
@@ -5856,6 +5865,13 @@
         },
         {
           "kind": "Expose",
+          "target": "CodeCheck.Slices.CheckCode.CodeConfig, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "IsSwitchedOff(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
           "target": "CodeCheck.Slices.CheckCode.CodeRule, Umpire.Engine",
           "args": [],
           "access": "Internal",
@@ -5867,6 +5883,13 @@
           "args": [],
           "access": "Internal",
           "member": "IsOn(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "CodeCheck.Slices.CheckCode.CodeRule, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "IsSwitchedOff(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -5985,6 +6008,13 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "IsSwitchedOff(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "Selected(System.Collections.Generic.Dictionary`2<System.String,System.Boolean>,System.String,System.Func`1<System.Boolean>)"
         },
         {
@@ -6035,6 +6065,13 @@
           "args": [],
           "access": "Internal",
           "member": "IsOn(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsSwitchedOff(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -6105,6 +6142,13 @@
           "args": [],
           "access": "Internal",
           "member": "IsOn(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsSwitchedOff(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.CodeConfig,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -18240,6 +18284,20 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "WarnModeNote(Operations.Domain.Shared.ReportMode)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "WarnModeNote(Operations.Domain.Shared.ReportMode)"
+        },
+        {
+          "kind": "Expose",
           "target": "Operations.Infrastructure.OperationLog, Umpire.Engine",
           "args": [],
           "access": "Public",
@@ -18258,6 +18316,13 @@
           "args": [],
           "access": "Internal",
           "member": "Block(Jobs.Slices.BuildJob.BuildJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WarnModeNote(Operations.Domain.Shared.ReportMode)"
         },
         {
           "kind": "Expose",
@@ -18408,12 +18473,7 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": []
         },
         {
@@ -18424,6 +18484,11 @@
         {
           "kind": "Use",
           "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Infrastructure.RunCodes, Umpire.Engine",
           "args": []
         },
         {
@@ -19004,6 +19069,20 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "WarnModeNote(Operations.Domain.Shared.ReportMode)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "WarnModeNote(Operations.Domain.Shared.ReportMode)"
+        },
+        {
+          "kind": "Expose",
           "target": "Operations.Infrastructure.OperationLog, Umpire.Engine",
           "args": [],
           "access": "Public",
@@ -19022,6 +19101,13 @@
           "args": [],
           "access": "Internal",
           "member": "Block(Jobs.Slices.CheckJob.CheckJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "WarnModeNote(Operations.Domain.Shared.ReportMode)"
         },
         {
           "kind": "Expose",
@@ -19182,12 +19268,7 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
           "args": []
         },
         {
@@ -19198,6 +19279,11 @@
         {
           "kind": "Use",
           "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Infrastructure.RunCodes, Umpire.Engine",
           "args": []
         },
         {
@@ -20574,6 +20660,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "LeftOut"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "ManyAppClasses"
         },
         {
@@ -20920,6 +21013,13 @@
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
           "access": "Internal",
+          "member": "LeftOut(System.String,System.String[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
           "member": "Unloaded(System.String,Facts.Domain.Shared.BinIndex)"
         },
         {
@@ -20945,6 +21045,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "LeftOut(System.String,System.String[])"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
@@ -20956,6 +21063,13 @@
           "args": [],
           "access": "Internal",
           "member": "Unloaded(System.String,Facts.Domain.Shared.BinIndex)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "LeftOut(System.String,System.String[])"
         },
         {
           "kind": "Expose",
@@ -21053,6 +21167,11 @@
         {
           "kind": "Use",
           "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
           "args": []
         },
         {
@@ -26978,6 +27097,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "CheckOff"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "CouldNotRun"
         },
         {
@@ -27000,6 +27126,13 @@
           "args": [],
           "access": "Public",
           "member": "Skipped"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "WarnMode"
         },
         {
           "kind": "Use",

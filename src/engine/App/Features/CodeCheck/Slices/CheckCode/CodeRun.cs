@@ -29,11 +29,16 @@ sealed class CodeRun {
         }
         var architecture = config.Value(ArchitectureKey);
         var packs = new Dictionary<string, bool>(StringComparer.Ordinal);
-        var running = all
+        var selected = all
             .Where(rule => rule.PackNamespace is not { } pack || Selected(packs, pack, () => selects(architecture, pack)))
-            .Where(rule => IsOn(rule, config, project.SuppressedRules))
             .ToList();
+        var running = selected.Where(rule => IsOn(rule, config, project.SuppressedRules)).ToList();
         var notices = new List<Finding>();
+        var off = selected.Where(rule => IsSwitchedOff(rule, config, project.SuppressedRules))
+            .Select(rule => rule.Id).ToList();
+        if (off.Count > 0) {
+            notices.Add(CodeRule.OffNotice.Finding(string.Join(", ", off)));
+        }
         var valid = new List<RunningRule>();
         foreach (var rule in running) {
             var options = new RuleOptions(rule.Id, config, rule.Options);
@@ -67,6 +72,9 @@ sealed class CodeRun {
         }
         return !suppressed.Contains(rule.Id, StringComparer.Ordinal);
     }
+
+    static bool IsSwitchedOff(CodeRule rule, CodeConfig config, IReadOnlyList<string> suppressed) =>
+        RuleSeverity.IsOff(RuleSeverity.Text(config, rule.Id)) || suppressed.Contains(rule.Id, StringComparer.Ordinal);
 
     static IEnumerable<Finding> Invalid(CodeRule rule, RuleOptions options) {
         foreach (var option in rule.Options) {

@@ -42,13 +42,26 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         }
         var definition = found.Value;
         return new AppInput(definition, blocks) {
-            Findings = command.IsUsed || !options.ProjectChecks ? [] : Unloaded(root, bin),
+            Findings = command.IsUsed
+                ? []
+                : [.. options.ProjectChecks ? Unloaded(root, bin) : [], .. LeftOut(root, skip)],
             // A definition assembly is not a required project: the check reads the definition facts file of the block apart
             // (StateModel.DefinitionOf), and StateModel.OwnOf adds a definition project below the block if it wrote facts.
             Projects = [.. app
                 .Where(dll => dll.Definitions.Count == 0 && !IsInInnerBlock(dll, blocks, bin.IgnoredFolders))
                 .Select(dll => dll.Name)],
         };
+    }
+
+    IEnumerable<Finding> LeftOut(string root, string[] skip) {
+        var parts = new[] {
+            options.IgnoredFolders.Count > 0
+                ? $"the ignored folders {string.Join(", ", options.IgnoredFolders)}"
+                : null,
+            skip.Length > 0 ? $"the skipped DLLs {string.Join(", ", skip)}" : null,
+        }.OfType<string>().ToList();
+        return parts.Count == 0 ? [] : [new Finding(LoadAppCodes.LeftOut, FindingSeverity.Info,
+            $"The check of the block {root} leaves out {string.Join(" and ", parts)}.")];
     }
 
     List<Finding> Unloaded(string root, BinIndex bin) => [.. DefinitionFolder.Below(root, options.IgnoredFolders)
