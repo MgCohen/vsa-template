@@ -33,7 +33,7 @@ public sealed class PortableTargetTests {
             .Except(PortableProjects.OtherNetstandard20Projects);
 
         Assert.That(netstandardProjects, Is.SubsetOf(PortableProjects.Names),
-            "Add the project to PortableProjects and to docs/unity.md, or change the TargetFramework of its project file. "
+            "Add the project to PortableProjects and to docs/unity.md, or change the TargetFramework of the project. "
             + "If the project is not a portable layer, add it to PortableProjects.OtherNetstandard20Projects.");
     }
 
