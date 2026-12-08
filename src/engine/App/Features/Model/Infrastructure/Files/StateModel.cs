@@ -3,6 +3,8 @@ namespace Umpire.CheckModel;
 using System.Text.RegularExpressions;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
+using Operations.Domain.Shared;
+using Operations.Infrastructure;
 using Umpire.Config;
 using Umpire.IO;
 

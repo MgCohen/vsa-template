@@ -103,7 +103,7 @@
       "relations": []
     },
     {
-      "ref": "Operations.Infrastructure.CheckMode, Umpire.Engine",
+      "ref": "Operations.Infrastructure.ReportModes, Umpire.Engine",
       "local": false,
       "paths": [],
       "tags": [],
@@ -198,13 +198,6 @@
     },
     {
       "ref": "System.Diagnostics.Process, System.Diagnostics.Process",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Enum, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1194,17 +1187,12 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Infrastructure.CheckMode, Umpire.Engine",
+          "target": "Operations.Infrastructure.ReportModes, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.Array, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Enum, System.Runtime",
           "args": []
         },
         {

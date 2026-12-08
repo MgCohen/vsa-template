@@ -3,6 +3,7 @@ namespace Model.Infrastructure;
 using Facts.Domain.Shared.Compile;
 using Facts.Infrastructure;
 using Operations.Domain.Shared;
+using Operations.Infrastructure;
 using Umpire.CheckModel;
 using Umpire.Config;
 using Umpire.IO;
