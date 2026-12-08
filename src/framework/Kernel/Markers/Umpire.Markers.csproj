@@ -2,7 +2,5 @@
   <!-- The attributes that the Umpire analyzers read. Each layer references this package. The package Umpire holds it. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <!-- The attributes need no polyfill (Directory.Build.targets). -->
-    <UmpirePolyfills>false</UmpirePolyfills>
   </PropertyGroup>
 </Project>

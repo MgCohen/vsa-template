@@ -24,23 +24,15 @@
              Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid());MSBuildIsRestoring=true"
              RemoveProperties="$(_UmpireOwnBuildRemovedProperties);UmpireAnalyzerBuild" />
   </Target>
-  <!-- The DLLs of the analyzer folder that the compiler gives, so they are not analyzer items: Microsoft.CodeAnalysis and the
-       System libraries, except System.Reflection.MetadataLoadContext. The package Umpire.Engine uses the same rule
-       (Umpire.Engine.csproj). -->
-  <PropertyGroup>
-    <_UmpireCompilerFiles>Microsoft.CodeAnalysis*.dll;System.*.dll</_UmpireCompilerFiles>
-    <_UmpireCompilerFileKept>System.Reflection.MetadataLoadContext.dll</_UmpireCompilerFileKept>
-  </PropertyGroup>
   <Target Name="_UmpireEngineAnalyzerFiles" AfterTargets="ResolveProjectReferences" Condition="'@(_UmpireEngineAnalyzer)' != ''">
     <PropertyGroup>
       <_UmpireEngineAnalyzerDir>@(_UmpireEngineAnalyzer->'%(RootDir)%(Directory)'->Distinct())</_UmpireEngineAnalyzerDir>
-      <_UmpireEngineCompilerFiles>$([MSBuild]::Unescape($(_UmpireEngineAnalyzerDir)$(_UmpireCompilerFiles.Replace(';', ';$(_UmpireEngineAnalyzerDir)'))))</_UmpireEngineCompilerFiles>
     </PropertyGroup>
     <ItemGroup>
       <_UmpireEngineAnalyzerFile Include="$(_UmpireEngineAnalyzerDir)*.dll"
-                                 Exclude="$(_UmpireEngineCompilerFiles);@(_UmpireEngineAnalyzer->'%(FullPath)')" />
-      <_UmpireEngineAnalyzerFile Include="$(_UmpireEngineAnalyzerDir)$(_UmpireCompilerFileKept)"
-                                 Condition="Exists('$(_UmpireEngineAnalyzerDir)$(_UmpireCompilerFileKept)')" />
+                                 Exclude="$(_UmpireEngineAnalyzerDir)Microsoft.CodeAnalysis*.dll;$(_UmpireEngineAnalyzerDir)System.*.dll;@(_UmpireEngineAnalyzer->'%(FullPath)')" />
+      <_UmpireEngineAnalyzerFile Include="$(_UmpireEngineAnalyzerDir)System.Reflection.MetadataLoadContext.dll"
+                                 Condition="Exists('$(_UmpireEngineAnalyzerDir)System.Reflection.MetadataLoadContext.dll')" />
       <Analyzer Include="@(_UmpireEngineAnalyzer->'%(FullPath)')" />
       <Analyzer Include="@(_UmpireEngineAnalyzerFile)" />
     </ItemGroup>
