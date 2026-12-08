@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
 using Facts.Infrastructure;
 using Umpire.CheckModel;
+using Umpire.IO;
 
 public sealed class CompileFacts : IModelFacts {
     readonly Compilation compilation;
@@ -18,7 +19,7 @@ public sealed class CompileFacts : IModelFacts {
         folder = projectFolder ?? FolderOf(compilation, block);
         places = new SourcePlaces(block, folder, TreePaths.BaseOf(compilation));
         var types = new List<TypeFile>();
-        foreach (var type in Symbols.TypesOf(compilation.Assembly.GlobalNamespace)) {
+        foreach (var type in Symbols.TypesOf(compilation.Assembly.GlobalNamespace).Where(t => !IsPackageType(t))) {
             types.AddRange(Declarations(type));
             references[Symbols.NameOf(type)] = new(() => ReferenceReader.Read(type, places, tree => compilation.GetSemanticModel(tree)));
         }
@@ -64,17 +65,19 @@ public sealed class CompileFacts : IModelFacts {
     static string? FolderOf(Compilation compilation, string block) {
         var folders = compilation.SyntaxTrees.Select(t => TreePaths.OnDisk(t.FilePath, TreePaths.BaseOf(compilation)))
             .OfType<string>()
-            .Where(f => !BlockPath.IsInOutput(BlockPath.Of(block, f)))
+            .Where(f => !IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, f)))
             .Select(f => Path.GetDirectoryName(f)!).ToList();
-        var common = folders.OrderBy(f => f.Length).FirstOrDefault();
-        while (common is not null && !folders.All(f => f == common || BlockPath.IsUnder(common, f))) {
-            common = Path.GetDirectoryName(common);
-        }
-        return common;
+        var shortest = folders.OrderBy(f => f.Length).FirstOrDefault();
+        return shortest is null
+            ? null
+            : FolderWalk.FindFolder(shortest, common => folders.All(f => f == common || BlockPath.IsUnder(common, f)));
     }
 
     static bool IsOwnFile(Compilation compilation, SyntaxTree tree, string? file) =>
-        TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation)) is { } full && string.Equals(full, file, StringComparison.OrdinalIgnoreCase);
+        TreePaths.Source(tree.FilePath, TreePaths.BaseOf(compilation)) is { } full && PathText.Equal(full, file);
+
+    bool IsPackageType(INamedTypeSymbol type) =>
+        type.Locations.All(l => l.SourceTree is { } tree && places.IsPackageSource(tree));
 
     bool HasNoFilePart(INamedTypeSymbol type) =>
         type.Locations.Any(l => l.SourceTree is null || places.FileOf(l.SourceTree).Length == 0);
@@ -86,7 +89,8 @@ public sealed class CompileFacts : IModelFacts {
     }
 
     IEnumerable<SyntaxTree> Trees() => compilation.SyntaxTrees
-        .Where(tree => places.FileOf(tree) is { Length: > 0 } file && !BlockPath.IsInOutput(BlockPath.Of(block, file)))
+        .Where(tree => places.FileOf(tree) is { Length: > 0 } file
+            && !IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, file)))
         .GroupBy(places.FileOf, StringComparer.OrdinalIgnoreCase).Select(group => group.OrderByDescending(t => IsOwnFile(compilation, t, group.Key)).First());
 
     FileFacts FactsOf(SyntaxTree tree, ILookup<string, TypeFacts> byFile) {

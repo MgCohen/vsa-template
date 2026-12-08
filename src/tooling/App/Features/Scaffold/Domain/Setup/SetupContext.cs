@@ -27,7 +27,7 @@ sealed class SetupContext(
             return file.Content;
         }
         var full = FullPath(path);
-        return existingApp && File.Exists(full) ? File.ReadAllText(full).Replace("\r\n", "\n") : null;
+        return existingApp && File.Exists(full) ? TextFile.ToLf(File.ReadAllText(full)) : null;
     }
 
     public bool OnDisk(string path) => File.Exists(FullPath(path));

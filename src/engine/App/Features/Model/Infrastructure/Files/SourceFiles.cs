@@ -1,5 +1,8 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Config;
+using Umpire.IO;
+
 public static class SourceFiles {
     const string ProjectFile = "*.csproj";
     const string ConfigFile = ".umpireconfig";
@@ -38,8 +41,13 @@ public static class SourceFiles {
         }
     }
 
-    static IEnumerable<string> Folders(string folder, Func<string, bool> isIn) => new[] { folder }.Concat(Directory.GetDirectories(folder)
-        .Where(sub => !BlockPath.IsIgnored(Path.GetFileName(sub)) && isIn(sub)).SelectMany(sub => Folders(sub, isIn)));
+    static IEnumerable<string> Folders(string folder, Func<string, bool> isIn) =>
+        Folders(folder, isIn, RootConfig.IgnoredIn(folder));
+
+    static IEnumerable<string> Folders(string folder, Func<string, bool> isIn, IgnoredFolders ignored) =>
+        new[] { folder }.Concat(Directory.GetDirectories(folder)
+            .Where(sub => !ignored.IsName(Path.GetFileName(sub)) && isIn(sub))
+            .SelectMany(sub => Folders(sub, isIn, ignored)));
 
     static bool IsOfOtherProject(string folder, IReadOnlyList<LoadedFacts> loaded) =>
         Directory.GetFiles(folder, ProjectFile) is { Length: > 0 } files

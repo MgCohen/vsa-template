@@ -12,7 +12,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | Framework | `src/framework/` | The kernel and the components | Kernel: always; components: the pack |
 | Packs | `src/packs/<Name>/` | One full architecture: definition, bases, rules | The app: one for each app |
 | Engine | `src/engine/` | The rule engine: the core library and the console entry (`Entries/Console/`) | `tools/net8.0/` of the package `Umpire.Engine` |
-| Tooling | `src/tooling/` | The `umpire` tool (a VSA app and a checked block), its file writer (`src/tooling/Files/`) and its templates (`src/tooling/Templates/`) | The developer |
+| Tooling | `src/tooling/` | The `umpire` tool (a VSA app and a checked block), its file library (`src/tooling/Files/`, which the engine also uses) and its templates (`src/tooling/Templates/`) | The developer |
 | Tools | `tools/` | The bundle packages (`src/packages/`), with the build files of the packages, `Umpire.Engine` and the source mode, and the release archive (`scripts/archive/`) | The developer |
 
 ```mermaid
@@ -31,6 +31,7 @@ flowchart BT
     Cli["tooling"] --> Versions["src/engine/Versions"]
     Cli --> Vsa
     Cli --> Files["src/tooling/Files"]
+    Engine --> Files
 ```
 
 ## Shipped files
@@ -39,14 +40,40 @@ The projects of the groups are for development: their references enforce the lay
 
 | Package | DLL | Source projects | Depends on |
 |---|---|---|---|
-| `Umpire` | `Umpire.dll` (`netstandard2.0`) | Kernels (with `Markers/`, `Utility/`, `Paths/` and the bus in `Messages/`), Config, the message contracts: the core | `Umpire.Engine` (for its analyzer) |
+| `Umpire` | `Umpire.dll` (`netstandard2.0`) | Kernels (with `Markers/`, `Utility/` and the bus in `Messages/`), Config, the message contracts: the core | `Umpire.Engine` (for its analyzer) |
 | `Umpire.Vsa` | `Umpire.Vsa.dll` (`netstandard2.0`) | Each VSA layer base, `VsaKernel`, `Plugin` and the composition (`src/packs/Vsa/Kernel/`, with no views): the VSA kernel. The JS commands of the JsInterop plugin (`src/packs/Vsa/Plugins/JsInterop/Contracts/`) | `Umpire` |
-| `Umpire.Definition` | `Umpire.Definition.dll` (`netstandard2.0`) | Architecture, Kernels.Definition (with the queries in `Queries/`) | `Umpire` |
+| `Umpire.Definition` | `Umpire.Definition.dll` (`netstandard2.0`) | Architecture, Kernels.Definition (with the queries in `Queries/` and the internal path helpers in `Paths/`) | `Umpire` |
 | `Umpire.Vsa.Definition` | `Umpire.Vsa.Definition.dll` (`netstandard2.0`) | Umpire.Vsa (`src/packs/Vsa/Definition/`) | `Umpire.Definition`, `Umpire.Vsa` |
 | `Umpire.Web` | `Umpire.Web.dll` | Umpire.Hosts.Web, Umpire.Vsa.Views, Umpire.Vsa.Plugins.JsInterop | `Umpire.Vsa` |
 | `Umpire.Console` | `Umpire.Console.dll` | Umpire.Hosts.Console | `Umpire` |
 | `Umpire.Binding` | `Umpire.Binding.dll` (`netstandard2.0`) | Umpire.Components.Binding (`src/framework/Components/Binding/`) | `Umpire` |
 | `Umpire.Testing` | `Umpire.Testing.dll` | Umpire.Vsa.Testing.Unit | `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` |
+
+### Packages of each DLL
+
+Each shipped DLL may reference only the packages in its row. A source-only package compiles into the DLL and ships no DLL.
+
+| DLL | Packages it may reference | Source-only packages |
+|---|---|---|
+| `Umpire.dll` | `Microsoft.Extensions.DependencyInjection`, `Microsoft.Extensions.Logging.Abstractions`, `System.Reflection.Metadata` | None |
+| `Umpire.Vsa.dll` | None (it gets the packages of `Umpire.dll`) | None |
+| `Umpire.Definition.dll` | None (it gets the packages of `Umpire.dll`) | None |
+| `Umpire.Vsa.Definition.dll` | None | None |
+| `Umpire.Web.dll` | The framework `Microsoft.AspNetCore.App` | None |
+| `Umpire.Console.dll` | None | None |
+| `Umpire.Binding.dll` | `Microsoft.Extensions.DependencyInjection.Abstractions` | None |
+| `Umpire.Testing.dll` | `NUnit`, `NSubstitute`, the framework `Microsoft.AspNetCore.App` | None |
+| `Umpire.Engine.dll` (engine core) | `System.Reflection.MetadataLoadContext`, `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
+| `Umpire.Engine.Versions.dll` | `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
+| `Umpire.Engine.Analyzer.dll` | `Microsoft.CodeAnalysis.CSharp` (the compiler gives it) | None |
+| `umpire-engine.dll` | None (`net8.0` has `System.Text.Json` in the box) | None |
+| `Umpire.Files.dll` (`netstandard2.0` and `net8.0`) | None | `Polyfill` (the `netstandard2.0` build) |
+
+Rules of the table:
+
+- The analyzer folder of the package `Umpire.Engine` holds no `System.*.dll` except `System.Reflection.MetadataLoadContext.dll`, because the compiler gives them. Thus `System.Text.Json` and `System.Text.Encodings.Web` come from the compiler in the analyzer, and from the runtime in `umpire-engine`.
+- `Umpire.Files.dll` (namespace `Umpire.IO`: `SafeFile`, `FileHash`; namespace `Umpire.Files`: `TextFile`) has two targets with one API. `SafeFile` and `FileHash` are internal, with an `InternalsVisibleTo` row for each user (`Umpire.Engine`). The `netstandard2.0` build goes with the engine core into `analyzers/dotnet/cs/` of `Umpire.Engine`. The `net8.0` build goes into `tools/net8.0/` of `Umpire.Engine` and into the tool. The pack of `Umpire.Engine` takes each DLL of the entry output folders, so the DLL needs no own row in the pack. Only the `net8.0` build saves the facts (`UmpireSaveFacts`).
+- `Umpire.Engine.dll` and `Umpire.Engine.Versions.dll` take the newer .NET APIs from the source-only package `Polyfill` (`Directory.Build.props`). The facts leave out the types of the package, as they leave out the types of a referenced DLL. The folder walk of the engine uses `Directory.EnumerateFiles` with `EnumerationOptions` from that package, so the engine has no `Microsoft.Extensions.FileSystemGlobbing.dll`. The helpers that the package does not give are in `src/engine/Polyfills~/`.
 
 The core `Umpire` holds no pack and no definition code. The VSA kernel is in `Umpire.Vsa`, so an app with another pack and no web host gets no VSA code and no VSA rule. The definition code is check-time code, so it is in the two definition packages. The views and the VSA test bases stay in `Umpire.Web` and `Umpire.Testing`, so these two packages depend on `Umpire.Vsa`.
 
@@ -118,7 +145,7 @@ ArchitectureTest<T> (a test of a definition, src/packs/Vsa/Tests/Unit)
 
 The queries (`src/framework/Kernel/Definition/Queries/`) take plain facts (`TypeFacts` of the definition API: file, assembly, base types, the type arguments of the base types, uses), so a tool with no DLL reader can ask the same questions. They use only the definition API and `Umpire.Utility`, so they ship in `Umpire.Definition.dll`. The engine and the definition test base (`src/packs/Vsa/Tests/Unit/` and the package `Umpire.Testing`) ask the same code, and a test project gets no engine module. `src/engine/Versions` (`Umpire.Engine.Versions`) has no pack reference. The engine app and the `umpire` tool bundle it for the version check.
 
-The runtime references no definition code. The type helpers `LoadedTypes` and `ClosedBase` are in `src/framework/Kernel/Utility/` (the part `KernelParts.Utility`). The pure path and name helpers `RelativePath`, `BuildOutput` and `CompilerNames` are in `src/framework/Kernel/Paths/` (the part `KernelParts.Paths`). Both folders use the namespace `Umpire.Utility`. The runtime, the engine and the version check use them from there. In the engine definition, `Domain` (and so `Domain.Shared`) can use `KernelParts.Paths` and the definition code (`EngineLibraries`, for the queries), and `Infrastructure` can use both kernel parts. The definition API is portable and reads no DLL.
+The runtime references no definition code. The type helpers `LoadedTypes` and `ClosedBase` are in `src/framework/Kernel/Utility/` (the part `KernelParts.Utility`). The check-time path helpers are internal types in `src/framework/Kernel/Definition/Paths/`, so they ship in `Umpire.Definition.dll`: `PathText`, `FolderWalk` and `IgnoredFolders` (namespace `Umpire.IO`: the one case rule and compare of the file system paths, the walk up, and the one folder policy), `CompilerNames` (namespace `Umpire.Utility`), and the State folder types `RootConfig`, `StateLayout`, `StatePaths` and `FactsPaths` (namespace `Umpire.Config`). The engine, the analyzer entry, the version check and the definition test base use them through `InternalsVisibleTo`. The runtime keeps only the `.umpireconfig` reader (`UmpireConfig`). In the engine definition, `Domain` (and so `Domain.Shared`) can use the definition code (`EngineLibraries`), and `Infrastructure` can use `KernelParts.Utility`. The definition API is portable and reads no DLL.
 
 ## Two kinds of type
 

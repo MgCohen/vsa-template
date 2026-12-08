@@ -5,6 +5,7 @@ using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Operations.Domain.Shared;
 using Tests.Shared;
+using Umpire.IO;
 using UmpireEngine;
 
 namespace Engine.Tests;
@@ -597,5 +598,5 @@ public sealed class BlocksTests {
     static IReadOnlyList<EntryForm> EntriesIn(string folder) => [.. Entries.Where(e => Same(e.Folder, folder)).Select(e => e.Form).Distinct()];
 
     static bool Same(string a, string b) =>
-        string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)), Path.TrimEndingDirectorySeparator(Path.GetFullPath(b)), StringComparison.OrdinalIgnoreCase);
+        PathText.Equal(PathText.Full(a), PathText.Full(b));
 }

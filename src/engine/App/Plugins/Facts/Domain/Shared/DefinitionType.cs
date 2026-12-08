@@ -1,5 +1,7 @@
 namespace Facts.Domain.Shared;
 
+using Umpire.IO;
+
 public sealed record DefinitionType(TypeName Type, string? Folder, TypeName? Kernel, IReadOnlyList<string> Bases) {
     public const string FolderName = "Definition";
 
@@ -12,14 +14,11 @@ public sealed record DefinitionType(TypeName Type, string? Folder, TypeName? Ker
 
     public static bool IsFolderName(string name) => string.Equals(name, FolderName, StringComparison.OrdinalIgnoreCase);
 
-    public static string? BlockFolder(string source) {
-        for (var folder = Path.GetDirectoryName(source); folder is not null; folder = Path.GetDirectoryName(folder)) {
-            if (IsFolderName(Path.GetFileName(folder))) {
-                return Path.GetDirectoryName(folder);
-            }
-        }
-        return null;
-    }
+    public static string? BlockFolder(string source) =>
+        Path.GetDirectoryName(source) is { Length: > 0 } start
+        && FolderWalk.FindFolder(start, folder => IsFolderName(Path.GetFileName(folder))) is { } definition
+            ? Path.GetDirectoryName(definition)
+            : null;
 
     public static IReadOnlyList<DefinitionType> Leaves(IReadOnlyList<DefinitionType> definitions) =>
         [.. definitions.Where(d => !definitions.Any(other => other.Bases.Contains(d.Type.FullName)))];

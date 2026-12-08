@@ -88,7 +88,7 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - Solved (#413): the tool is a VSA app and a checked block. Its tests run `UmpireTool` in the test process on a `LocalHost`.
 - `CommandOption.Required` only changes the usage text. Each handler checks its required options.
 - The handlers still throw `UmpireException`. `ToolHandler<,>` and `ToolConverter` change it into an `Error`.
-- Test cleanup: `PartOf.InInnerBlock` and `BlockPath.IsUnder` now compare paths with the case rule of the platform (`RelativePath.Comparison`), as `RelativePath.Of` does. On Linux, a folder with another case is not in the inner block. The folder names of the parts still match with no case.
+- Test cleanup: `PartOf.InInnerBlock` and `BlockPath.IsUnder` now compare paths with the case rule of the platform (`PathText.Comparison`), as `PathText.Of` does. On Linux, a folder with another case is not in the inner block. The folder names of the parts still match with no case.
 - Test cleanup: the Parity cases and the slow classes of Rules.Tests run at the same time. A failed Parity case shows the build output of all projects of one pass.
 - `VsaUnitTest` composes the full app with `ScannedModules` for each test. A request runs in the scope of `LocalHost`, so a test reads only singletons after `Handle`. `UnitTestApp<TKernel>` has an open kernel, so the engine does not count it as a check entry.
 

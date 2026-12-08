@@ -15,8 +15,8 @@ public sealed class EngineDefinition : VsaDefinition {
     protected override void Rules(RuleBook rules) {
         rules.For<Contracts.Commands>().And<Handlers.Commands>().And<Infrastructure>().And<Domain.Shared>()
             .Uses<EngineLibraries>().And<VersionLibraries>().And<ConfigLibraries>();
-        rules.For<Infrastructure>().Uses<KernelParts.Utility>().And<KernelParts.Paths>();
-        rules.For<Domain>().Uses<KernelParts.Paths>().And<EngineLibraries>();
+        rules.For<Infrastructure>().Uses<KernelParts.Utility>();
+        rules.For<Domain>().Uses<EngineLibraries>();
         rules.For<Domain>().And<Domain.Shared>().Uses<Domain>().Under<Kernel>();
         rules.For<Plugin>(Depth.Self).Uses<EngineLibraries>();
         rules.For<Host>().And<App>(Depth.Self).Uses<EngineLibraries>().And<VersionLibraries>();

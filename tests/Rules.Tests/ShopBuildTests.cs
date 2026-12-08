@@ -42,7 +42,7 @@ public abstract class ShopBuildTests {
         Assert.That(build.Output, Does.Contain(finding));
     }
 
-    protected DotnetResult Build(params string[] args) => Workspace.Dotnet(["build", "Shop.csproj", "-nodeReuse:false", .. args]);
+    protected DotnetResult Build(params string[] args) => Workspace.Dotnet(["build", "Shop.csproj", .. args]);
 
     protected DotnetResult BuildWithNoRestore(params string[] args) => Build(["--no-restore", .. args]);
 

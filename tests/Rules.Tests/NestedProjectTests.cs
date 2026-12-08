@@ -10,7 +10,7 @@ public sealed class NestedProjectTests {
         try {
             WriteApp(root, files);
 
-            var result = Dotnet.Run(root, null, "msbuild", "Root.csproj", "-getItem:Compile", "-nodeReuse:false").EnsureSuccess();
+            var result = Dotnet.Run(root, null, "msbuild", "Root.csproj", "-getItem:Compile").EnsureSuccess();
 
             Assert.That(result.Output, Does.Contain($"Part{files}.cs").And.Not.Contain("AppTests.cs"), result.Output);
         } finally {

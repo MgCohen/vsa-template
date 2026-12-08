@@ -12,12 +12,13 @@ public sealed record BinDll(
         || name.StartsWith("System", StringComparison.Ordinal)
         || name.StartsWith("Microsoft.", StringComparison.Ordinal);
 
-    public bool HasSourceUnder(string blockFolder, IReadOnlyList<string>? ignoredFolders = null) {
+    internal bool HasSourceUnder(string blockFolder, Umpire.IO.IgnoredFolders ignoredFolders) {
         var prefix = blockFolder + System.IO.Path.DirectorySeparatorChar;
+        var ignored = ignoredFolders.At(blockFolder);
         return Documents
             .Where(System.IO.Path.IsPathRooted)
             .Select(System.IO.Path.GetFullPath)
-            .Any(file => file.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
-                && !ReadOptions.IsIgnored(file.Substring(prefix.Length), ignoredFolders ?? []));
+            .Any(file => file.StartsWith(prefix, Umpire.IO.PathText.Comparison)
+                && !ignored.Contains(file));
     }
 }

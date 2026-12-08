@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 using Facts.Infrastructure.Json;
 using Umpire.Config;
 
-public static class DefinitionFiles {
+internal static class DefinitionFiles {
     const string DataKey = "data";
 
     public static JsonFileRepository<DefinitionEntry, string> In(JsonFiles files, StateLayout layout) =>

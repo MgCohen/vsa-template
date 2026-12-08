@@ -5,27 +5,34 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Umpire.CheckModel;
+using Umpire.Config;
+using Umpire.IO;
 
 sealed class SourcePlaces {
     const string GeneratedFolder = "/generated/";
     const string ObjectFolder = "/obj/";
     const int GeneratorFolders = 2;
+    const string PackageContentFolder = "contentFiles";
 
     readonly string block;
     readonly string? projectFolder;
     readonly string baseFolder;
+    readonly string root;
     readonly ConcurrentDictionary<SyntaxTree, string> files = new();
 
     public SourcePlaces(string block, string? projectFolder, string baseFolder) {
         this.block = block;
         this.projectFolder = projectFolder;
         this.baseFolder = baseFolder;
+        root = RootConfig.Find(block)?.Folder ?? block;
     }
 
     public string FileOf(SyntaxTree tree) => files.GetOrAdd(tree, Find);
 
     public bool IsGenerated(SyntaxTree tree) =>
-        FileOf(tree).Length == 0 || IsOutput(tree.FilePath) && Checksum(tree) is null;
+        FileOf(tree).Length == 0
+        || IsGeneratorOutput(tree.FilePath) && Checksum(tree) is null
+        || IsPackageSource(tree);
 
     public Position PositionOf(Location location) {
         var span = location.GetMappedLineSpan();
@@ -38,8 +45,24 @@ sealed class SourcePlaces {
         return new Position(start.Line + 1, start.Character + 1);
     }
 
+    public bool IsPackageSource(SyntaxTree tree) =>
+        FileOf(tree) is { Length: > 0 } file
+        && !BlockPath.IsUnder(root, file)
+        && IsInPackageContent(file)
+        && GeneratedFiles.HasHeader(tree);
+
+    static bool IsInPackageContent(string file) =>
+        file.Split('/', '\\').Contains(PackageContentFolder, StringComparer.OrdinalIgnoreCase);
+
+    static string? Checksum(SyntaxTree tree) {
+        var first = tree.GetRoot().GetFirstDirective(d => d.IsKind(SyntaxKind.PragmaChecksumDirectiveTrivia));
+        return first is PragmaChecksumDirectiveTriviaSyntax { File.ValueText: { } file } && Path.IsPathRooted(file)
+            ? Path.GetFullPath(file)
+            : null;
+    }
+
     bool SameFile(string path, SyntaxTree? tree) =>
-        tree is not null && path.Length > 0 && string.Equals(Full(path, tree), FileOf(tree), StringComparison.OrdinalIgnoreCase);
+        tree is not null && path.Length > 0 && PathText.Equal(Full(path, tree), FileOf(tree));
 
     string Full(string path, SyntaxTree tree) => Path.IsPathRooted(path)
         ? Path.GetFullPath(path)
@@ -50,7 +73,7 @@ sealed class SourcePlaces {
         if (path.Length == 0) {
             return "";
         }
-        if (!IsOutput(path)) {
+        if (!IsGeneratorOutput(path)) {
             return TreePaths.Source(path, baseFolder)!;
         }
         return Checksum(tree) ?? (projectFolder is not null && HintOf(path) is { Length: > 0 } hint
@@ -58,8 +81,8 @@ sealed class SourcePlaces {
             : "");
     }
 
-    // A tree with no file on disk is generator output: Unity gives it a rooted path in Library/Bee/artifacts/.
-    bool IsOutput(string path) => TreePaths.OnDisk(path, baseFolder) is not { } full || BlockPath.IsInOutput(BlockPath.Of(block, full));
+    bool IsGeneratorOutput(string path) =>
+        TreePaths.OnDisk(path, baseFolder) is not { } full || IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, full));
 
     string HintOf(string path) {
         var normal = "/" + (Path.IsPathRooted(path) ? BlockPath.Of(block, path) : path.Replace('\\', '/'));
@@ -68,14 +91,7 @@ sealed class SourcePlaces {
         if (generated < 0 && (output >= 0 || Path.IsPathRooted(path))) {
             return "";
         }
-        var hint = normal.Substring(generated < 0 ? 1 : generated + GeneratedFolder.Length).Split('/').Skip(GeneratorFolders);
-        return string.Join("/", hint);
-    }
-
-    static string? Checksum(SyntaxTree tree) {
-        var first = tree.GetRoot().GetFirstDirective(d => d.IsKind(SyntaxKind.PragmaChecksumDirectiveTrivia));
-        return first is PragmaChecksumDirectiveTriviaSyntax { File.ValueText: { } file } && Path.IsPathRooted(file)
-            ? Path.GetFullPath(file)
-            : null;
+        var start = generated < 0 ? 1 : generated + GeneratedFolder.Length;
+        return string.Join("/", normal.Substring(start).Split('/').Skip(GeneratorFolders));
     }
 }

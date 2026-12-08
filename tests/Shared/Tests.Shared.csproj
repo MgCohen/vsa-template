@@ -1,3 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Helpers for the test projects: run dotnet, pack the framework to a local feed, build a copy as a consumer. -->
+  <!-- Helpers for the test projects: run dotnet, pack the framework to a local feed, build a copy as a consumer.
+       They start each process with the process runner of the file library (Umpire.IO.ProcessRunner). -->
+  <ItemGroup>
+    <ProjectReference Include="$(RepoRoot)src/tooling/Files/Umpire.Files.csproj" />
+  </ItemGroup>
 </Project>

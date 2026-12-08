@@ -2,6 +2,7 @@ namespace Umpire.Vsa.Composition;
 
 using System.Reflection;
 using Umpire.Kernels;
+using Umpire.Utility;
 
 public static class RequestNames {
     const string GroupMember = "Group";
@@ -10,16 +11,7 @@ public static class RequestNames {
 
     public static string Of(Type request, AppTypes types) => $"{GroupOf(request, types)}/{NameOf(request)}";
 
-    public static string Kebab(string name) {
-        var text = new System.Text.StringBuilder();
-        for (var i = 0; i < name.Length; i++) {
-            if (char.IsUpper(name[i]) && i > 0) {
-                text.Append('-');
-            }
-            text.Append(char.ToLowerInvariant(name[i]));
-        }
-        return text.ToString();
-    }
+    public static string Kebab(string name) => KebabCase.Of(name);
 
     public static string NameOf(Type request) =>
         StaticText(request, NameMember) ?? Kebab(request.Name.EndsWith("Request", StringComparison.Ordinal)

@@ -1,9 +1,9 @@
-using System.Diagnostics;
 using Tests.Shared;
 using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Files;
+using Umpire.Utility;
 
 namespace Cli.Tests;
 
@@ -89,8 +89,9 @@ public sealed class ScaffoldingTests {
     [TestCase("Billing", "billing")]
     [TestCase("CreateInvoice", "create-invoice")]
     [TestCase("HTTPServer", "http-server")]
+    [TestCase("Get2Items", "get2-items")]
     [TestCase("SampleModule", "sample-module")]
-    public void KebabFormIsForRoutes(string name, string kebab) => Assert.That(Names.Kebab(name), Is.EqualTo(kebab));
+    public void KebabFormIsForRoutes(string name, string kebab) => Assert.That(KebabCase.Of(name), Is.EqualTo(kebab));
 
     [Test]
     public void EachTemplateFileHasOneCommand() {
@@ -143,12 +144,8 @@ public sealed class ScaffoldingTests {
 
     [Test]
     public void EachTrackedTemplateFileIsInTheTool() {
-        var git = Process.Start(new ProcessStartInfo("git", "ls-files") {
-            WorkingDirectory = Repo.Path("src", "tooling", "Templates"),
-            RedirectStandardOutput = true,
-        })!;
-        var tracked = git.StandardOutput.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-        git.WaitForExit();
+        var git = Git.Run(Repo.Path("src", "tooling", "Templates"), "ls-files").EnsureSuccess();
+        var tracked = git.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
         Assert.That(Templates.All(), Is.EqualTo(tracked.Where(f => f is not "Directory.Build.props").Order(StringComparer.Ordinal)));
     }

@@ -5,6 +5,7 @@ using Facts.Infrastructure.Json;
 using Jobs.Domain;
 using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
+using Umpire.IO;
 using static Jobs.Domain.SarifLog;
 
 // Writes and reads the findings file (findings.sarif). Root: the folder of the run. A path under the root is relative
@@ -47,7 +48,7 @@ public static class FindingsFile {
         var blocks = run.Properties?.Umpire.Blocks ?? new Dictionary<string, string>();
         return new SavedFindings(
             [.. run.Results.Select(r => FindingOf(root, r))],
-            blocks.ToDictionary(pair => FolderOf(root, pair.Key), pair => pair.Value, StringComparer.OrdinalIgnoreCase));
+            blocks.ToDictionary(pair => FolderOf(root, pair.Key), pair => pair.Value, PathText.Comparer));
     }
 
     public static SarifLog Of(string root, IReadOnlyList<Finding> findings, IReadOnlyDictionary<string, string> blocks) {
@@ -103,10 +104,10 @@ public static class FindingsFile {
     static ArtifactLocation LocationOf(string root, string path) {
         var folder = Folder(root);
         var full = Path.GetFullPath(path);
-        if ((full + Path.DirectorySeparatorChar).Equals(folder, StringComparison.OrdinalIgnoreCase)) {
+        if (PathText.Equal(full + Path.DirectorySeparatorChar, folder)) {
             return new ArtifactLocation(Here, RootId);
         }
-        if (!full.StartsWith(folder, StringComparison.OrdinalIgnoreCase)) {
+        if (!full.StartsWith(folder, PathText.Comparison)) {
             return new ArtifactLocation(new Uri(full).AbsoluteUri);
         }
         var parts = full.Substring(folder.Length).Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -114,17 +115,12 @@ public static class FindingsFile {
     }
 
     static string PathOf(string root, ArtifactLocation location) => location.UriBaseId == RootId
-        ? Trimmed(Path.GetFullPath(Path.Combine(root, Uri.UnescapeDataString(location.Uri).Replace('/', Path.DirectorySeparatorChar))))
+        ? PathText.Full(Path.Combine(root, Uri.UnescapeDataString(location.Uri).Replace('/', Path.DirectorySeparatorChar)))
         : new Uri(location.Uri).LocalPath;
 
     // The text of a block folder: a relative URI under the root, or an absolute file URI.
     static string FolderOf(string root, string text) =>
         PathOf(root, text.StartsWith(FileScheme, StringComparison.Ordinal) ? new ArtifactLocation(text) : new ArtifactLocation(text, RootId));
-
-    static string Trimmed(string path) {
-        var trimmed = path.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        return trimmed.EndsWith(":", StringComparison.Ordinal) || trimmed.Length == 0 ? path : trimmed;
-    }
 
     static string Folder(string root) => Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
         + Path.DirectorySeparatorChar;

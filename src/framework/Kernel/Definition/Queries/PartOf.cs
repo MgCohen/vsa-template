@@ -1,5 +1,6 @@
 namespace Umpire.Architecture;
 
+using Umpire.IO;
 using Umpire.Utility;
 
 sealed class PartOf {
@@ -10,6 +11,7 @@ sealed class PartOf {
     readonly IReadOnlyList<FolderAlias> aliases;
     readonly string blockFolder;
     readonly IReadOnlyList<string> innerBlocks;
+    readonly IgnoredFolders ignored;
     readonly Dictionary<Type, HashSet<string>> takenBy = [];
 
     PartOf(
@@ -25,6 +27,7 @@ sealed class PartOf {
         aliases = [.. resolved.Config.FolderAliases, .. folderAliases];
         this.blockFolder = blockFolder;
         this.innerBlocks = [.. innerBlocks.Select(Path.GetFullPath)];
+        ignored = IgnoredFolders.Default;
     }
 
     public static Bindings Bind(
@@ -51,7 +54,7 @@ sealed class PartOf {
             return;
         }
         var file = Path.GetFullPath(source.File);
-        var relative = RelativePath.Of(blockFolder, file).Replace('\\', '/');
+        var relative = PathText.SlashOf(blockFolder, file);
         var paths = PathsInBlock(relative);
         if (paths.Count == 0) {
             if (external is not null) {
@@ -59,7 +62,7 @@ sealed class PartOf {
             }
             return;
         }
-        if (FoldersOf(relative).Any(BuildOutput.IsIgnored)) {
+        if (ignored.Contains(relative)) {
             return;
         }
         var located = source with { File = file };
@@ -119,11 +122,6 @@ sealed class PartOf {
         }
     }
 
-    static string[] FoldersOf(string path) {
-        var segments = path.Split('/');
-        return segments.Take(segments.Length - 1).ToArray();
-    }
-
     sealed record PlacedRoot(Part Place, string Rest);
 
     Part? TopFile(IReadOnlyList<string> paths, TypeFacts type) {
@@ -135,10 +133,10 @@ sealed class PartOf {
         return part == resolved.Root ? null : part;
     }
 
-    bool InInnerBlock(string file) => innerBlocks.Any(folder => RelativePath.IsUnder(folder, file));
+    bool InInnerBlock(string file) => innerBlocks.Any(folder => PathText.IsUnder(folder, file));
 
     FolderMatch? BlockPlace(IReadOnlyList<string> paths) => paths
-        .Select(FoldersOf)
+        .Select(PathText.FoldersOf)
         .SelectMany(folders => blockPlaces
             .Select(p => new FolderMatch(p, p.Path.Split('/'), folders))
             .Where(m => m.Matches))
@@ -146,24 +144,17 @@ sealed class PartOf {
         .FirstOrDefault();
 
     List<string> PathsInBlock(string relative) {
-        if (RelativePath.IsOutside(relative)) {
+        if (PathText.IsOutside(relative)) {
             return [];
         }
         return aliases.Count == 0 ? [relative] : AliasedPaths(relative);
     }
 
-    List<string> AliasedPaths(string relative) => [.. aliases
-        .Where(alias => IsRoot(alias)
-            || relative.StartsWith(alias.Folder.TrimEnd('/') + "/", StringComparison.OrdinalIgnoreCase))
-        .Select(alias => alias.As.Length == 0 ? Rest(alias, relative) : $"{alias.As.TrimEnd('/')}/{Rest(alias, relative)}")];
-
-    static bool IsRoot(FolderAlias alias) => alias.Folder.TrimEnd('/').Length == 0;
-
-    static string Rest(FolderAlias alias, string relative) =>
-        IsRoot(alias) ? relative : relative.Substring(alias.Folder.TrimEnd('/').Length + 1);
+    List<string> AliasedPaths(string relative) =>
+        [.. aliases.Select(alias => PathText.Aliased(relative, alias.Folder, alias.As)).OfType<string>()];
 
     FolderMatch? Folder(IReadOnlyList<string> paths, Part? within = null) => paths
-        .Select(FoldersOf)
+        .Select(PathText.FoldersOf)
         .SelectMany(folders => folderParts
             .Where(p => within is null || p.SelfAndAncestors().Contains(within))
             .Select(p => new FolderMatch(p, p.Path.Split('/'), folders))

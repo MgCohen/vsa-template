@@ -17,9 +17,9 @@ public sealed class OneLineBuildTests {
     public void Build() {
         workspace = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "OneLine"));
         File.Delete(Path.Combine(workspace.Root, "Directory.Build.props"));
-        first = workspace.Dotnet("build", "App/Tests/OneLine.Tests.csproj", "-nodeReuse:false");
+        first = workspace.Dotnet("build", "App/Tests/OneLine.Tests.csproj");
         engine = RunEngine();
-        build = workspace.Dotnet("build", "App/Tests/OneLine.Tests.csproj", "--no-incremental", "-nodeReuse:false");
+        build = workspace.Dotnet("build", "App/Tests/OneLine.Tests.csproj", "--no-incremental");
     }
 
     [OneTimeTearDown]
@@ -71,7 +71,7 @@ public sealed class OneLineBuildTests {
         }
         try {
             var files = Evaluate("OneLine.csproj", "-getItem:Compile");
-            var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-nodeReuse:false", "-p:UmpireCheck=false");
+            var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-p:UmpireCheck=false");
 
             Assert.That(files.Output, Does.Contain("Part110.cs").And.Not.Contain("AppTests.cs"), files.Output);
             Assert.That(run.Succeeded, Is.True, run.Output);
@@ -100,7 +100,7 @@ public sealed class OneLineBuildTests {
 
     [Test]
     public void The_package_path_gives_the_runtime_flag_before_the_engine_file() {
-        var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-nodeReuse:false", "-v:n");
+        var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-v:n");
         var command = Lines(run, "umpire-engine.dll\" jobs build").FirstOrDefault() ?? "";
 
         Assert.That(command, Does.Contain("exec --roll-forward LatestMajor \""), run.Output);
@@ -122,7 +122,7 @@ public sealed class OneLineBuildTests {
             File.SetUnixFileMode(host, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
         }
 
-        var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-nodeReuse:false", $"-p:_UmpireDotnet={host}");
+        var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", $"-p:_UmpireDotnet={host}");
 
         Assert.That(run.Succeeded, Is.True, run.Output);
         Assert.That(run.Output, Does.Contain("warning UMP030401"));
@@ -140,7 +140,7 @@ public sealed class OneLineBuildTests {
             File.SetUnixFileMode(host, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
         }
 
-        var crashed = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-nodeReuse:false",
+        var crashed = workspace.Dotnet("build", "OneLine.csproj", "--no-restore",
             $"-p:_UmpireDotnet={host}", "-p:UmpireCheckMode=Error");
 
         Assert.That(crashed.Succeeded, Is.False, crashed.Output);
@@ -149,7 +149,7 @@ public sealed class OneLineBuildTests {
 
     [Test]
     public void A_build_with_UmpireCheck_false_does_not_run_the_check() {
-        var quiet = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-nodeReuse:false", "-p:UmpireCheck=false");
+        var quiet = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-p:UmpireCheck=false");
         Assert.That(Lines(quiet, "umpire-engine: "), Is.Empty, quiet.Output);
     }
 
@@ -170,7 +170,7 @@ public sealed class OneLineBuildTests {
         var text = File.ReadAllText(file);
         File.WriteAllText(file, text + "\n[*.cs]\numpire.UMP010102.max = 1\n");
         try {
-            var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-nodeReuse:false");
+            var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore");
 
             Assert.That(run.Output, Does.Contain("warning UMP010002"), run.Output);
         } finally {
@@ -251,7 +251,7 @@ public sealed class OneLineBuildTests {
             </Project>
             """);
         try {
-            workspace.Dotnet("restore", "App/Core/Core.csproj", "-nodeReuse:false").EnsureSuccess();
+            workspace.Dotnet("restore", "App/Core/Core.csproj").EnsureSuccess();
             var definitions = Evaluate("App/Core/Core.csproj", "-getItem:_UmpirePackDefinition");
             var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "obj", "Core", "project.assets.json"));
 
@@ -298,7 +298,7 @@ public sealed class OneLineBuildTests {
         "--bin", Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug"));
 
     DotnetResult Evaluate(params string[] args) =>
-        workspace.Dotnet(["msbuild", .. args, "-nodeReuse:false"]).EnsureSuccess();
+        workspace.Dotnet(["msbuild", .. args]).EnsureSuccess();
 
     static IEnumerable<string> Lines(DotnetResult result, string text) =>
         result.Output.Split('\n').Where(line => line.Contains(text, StringComparison.Ordinal));

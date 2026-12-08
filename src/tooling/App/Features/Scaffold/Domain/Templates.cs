@@ -1,10 +1,12 @@
 namespace Umpire.Cli.Features.Scaffold.Domain;
 
-using System.Text.RegularExpressions;
+using System.Xml.Linq;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Files;
+using Umpire.IO;
+using Umpire.Utility;
 
-static partial class Templates {
+static class Templates {
     public const string App = "SampleApp";
     public const string Module = "SampleModule";
     public const string Request = "SampleAction";
@@ -17,6 +19,10 @@ static partial class Templates {
     const string SourceVersion = "$(UmpireVersion)";
     const string SourceNUnitVersion = "$(UmpireNUnitVersion)";
     const string SourceNUnitAdapterVersion = "$(UmpireNUnitAdapterVersion)";
+    const string PackageReference = "PackageReference";
+    const string Include = "Include";
+    const string VersionName = "Version";
+    const string VersionOverride = "VersionOverride";
     static readonly string[] setupTemplates = [
         ".gitignore.template",
         ".umpireconfig",
@@ -33,8 +39,7 @@ static partial class Templates {
         foreach (var resource in Resources().Where(resource => GroupOf(PathOf(resource)) == group)) {
             var path = PathOf(resource);
             using var reader = new StreamReader(assembly.GetManifestResourceStream(resource)!);
-            var content = reader.ReadToEnd()
-                .Replace("\r\n", "\n")
+            var content = TextFile.ToLf(reader.ReadToEnd())
                 .Replace(VersionToken, version, StringComparison.Ordinal);
             var target = path.EndsWith(InactiveSuffix, StringComparison.Ordinal)
                 ? path[..^InactiveSuffix.Length]
@@ -50,7 +55,7 @@ static partial class Templates {
     public static IReadOnlyList<TextFile> WithCentralVersions(IReadOnlyList<TextFile> files, bool central) =>
         central
             ? [.. files.Select(file => file.Path.EndsWith(".csproj", StringComparison.Ordinal)
-                ? file with { Content = CentralVersions.Overrides(file.Content) }
+                ? new TextFile(file.Path, Edited(file.Content, file.Path, WithOverrides))
                 : file)]
             : files;
 
@@ -72,13 +77,7 @@ static partial class Templates {
     public static IEnumerable<string> All() => Resources().Select(PathOf);
 
     internal static string ToPackageMode(string content, string version, string path) {
-        content = content
-            .Replace(SourceVersion, version, StringComparison.Ordinal)
-            .Replace(SourceNUnitVersion, ToolVersion.NUnit, StringComparison.Ordinal)
-            .Replace(SourceNUnitAdapterVersion, ToolVersion.NUnitAdapter, StringComparison.Ordinal);
-        content = SourceReference().Replace(
-            content,
-            m => $"<PackageReference Include=\"{m.Groups[1].Value}\" Version=\"{version}\" />");
+        content = Edited(content, path, document => WithPackages(document, version));
         if (content.Contains("$(Umpire", StringComparison.Ordinal)) {
             throw new UmpireException(
                 $"The template {path} has a source-mode property that the tool cannot change. "
@@ -97,12 +96,42 @@ static partial class Templates {
     static string Replace(string text, IReadOnlyDictionary<string, string> sampleToNewName) {
         foreach (var (sample, name) in sampleToNewName) {
             text = text.Replace(sample, name, StringComparison.Ordinal)
-                .Replace(Names.Kebab(sample), Names.Kebab(name), StringComparison.Ordinal);
+                .Replace(KebabCase.Of(sample), KebabCase.Of(name), StringComparison.Ordinal);
         }
         return text;
     }
 
-    [GeneratedRegex(@"<ProjectReference Include=""\$\(UmpireFrameworkSourceDir\)[^""]*/(Umpire\.[\w.]+)\.csproj"" />")]
-    private static partial Regex SourceReference();
+    static string Edited(string project, string path, Action<XDocument> edit) {
+        var document = XmlFile.Parse(project) ?? throw new UmpireException(
+            $"The template {path} is not valid XML. Report this error to the Umpire maintainers.");
+        edit(document);
+        return XmlFile.Text(document);
+    }
 
+    static void WithPackages(XDocument document, string version) {
+        foreach (var attribute in document.Descendants().Attributes()) {
+            attribute.Value = Packaged(attribute.Value, version);
+        }
+        foreach (var text in document.DescendantNodes().OfType<XText>()) {
+            text.Value = Packaged(text.Value, version);
+        }
+    }
+
+    static string Packaged(string value, string version) =>
+        value.Replace(SourceVersion, version, StringComparison.Ordinal)
+            .Replace(SourceNUnitVersion, ToolVersion.NUnit, StringComparison.Ordinal)
+            .Replace(SourceNUnitAdapterVersion, ToolVersion.NUnitAdapter, StringComparison.Ordinal);
+
+    static void WithOverrides(XDocument document) {
+        foreach (var reference in document.Descendants().Where(IsPinnedReference)) {
+            reference.ReplaceAttributes([.. reference.Attributes().Select(attribute => attribute.Name == VersionName
+                ? new XAttribute(VersionOverride, attribute.Value)
+                : attribute)]);
+        }
+    }
+
+    static bool IsPinnedReference(XElement element) =>
+        element.Name.LocalName == PackageReference
+        && element.Attribute(Include) is not null
+        && element.Attribute(VersionName) is not null;
 }

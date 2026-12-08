@@ -17,12 +17,12 @@ public sealed class PackageGraphTests {
     [OneTimeSetUp]
     public void Build() {
         using var workspace = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "PackGraph"));
-        build = workspace.Dotnet("build", "PackGraph.csproj", "-nodeReuse:false");
+        build = workspace.Dotnet("build", "PackGraph.csproj");
         analyzers = Analyzers(workspace, "PackGraph.csproj");
         var assetsFile = Path.Combine(workspace.Src, "artifacts", "obj", "PackGraph", "project.assets.json");
         assets = File.ReadAllText(assetsFile);
         using var noPack = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "NoPack"));
-        noPackBuild = noPack.Dotnet("build", "NoPack.csproj", "-nodeReuse:false");
+        noPackBuild = noPack.Dotnet("build", "NoPack.csproj");
         noPackAnalyzers = Analyzers(noPack, "NoPack.csproj");
         noPackAssets = File.ReadAllText(Path.Combine(noPack.Src, "artifacts", "obj", "NoPack", "project.assets.json"));
     }
@@ -45,7 +45,7 @@ public sealed class PackageGraphTests {
     }
 
     static IReadOnlyList<string> Analyzers(Workspace workspace, string project) {
-        var result = workspace.Dotnet("msbuild", project, "-t:ResolveReferences", "-getItem:Analyzer", "-nodeReuse:false")
+        var result = workspace.Dotnet("msbuild", project, "-t:ResolveReferences", "-getItem:Analyzer")
             .EnsureSuccess();
         using var json = JsonDocument.Parse(result.Output[result.Output.IndexOf('{')..]);
         return [.. json.RootElement.GetProperty("Items").GetProperty("Analyzer").EnumerateArray()

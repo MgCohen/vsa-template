@@ -88,8 +88,8 @@ public sealed class BundleSourceTests {
 
     [Test]
     public void The_bundle_facts_project_lists_the_runtime_projects_of_each_bundle() {
-        var result = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path(BundleFactsProject), "-getItem:_UmpireBundleProject",
-            "-nodeReuse:false").EnsureSuccess();
+        var result = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path(BundleFactsProject), "-getItem:_UmpireBundleProject")
+            .EnsureSuccess();
         var json = JsonDocument.Parse(result.Output[result.Output.IndexOf('{')..]);
         var listed = json.RootElement.GetProperty("Items").GetProperty("_UmpireBundleProject").EnumerateArray()
             .Select(item => $"{item.GetProperty("Bundle").GetString()}|{Relative(item.GetProperty("FullPath").GetString()!)}");
@@ -120,8 +120,8 @@ public sealed class BundleSourceTests {
     static string Relative(string path) => Path.GetRelativePath(Repo.Root, path).Replace('\\', '/');
 
     static IEnumerable<string> SourceFiles(string project) {
-        var result = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path(project), "-getItem:Compile", "-p:TargetFramework=net10.0",
-            "-nodeReuse:false").EnsureSuccess();
+        var result = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path(project), "-getItem:Compile", "-p:TargetFramework=net10.0")
+            .EnsureSuccess();
         var json = JsonDocument.Parse(result.Output[result.Output.IndexOf('{')..]);
         return json.RootElement.GetProperty("Items").GetProperty("Compile").EnumerateArray()
             .Select(item => Path.GetFullPath(item.GetProperty("FullPath").GetString()!))

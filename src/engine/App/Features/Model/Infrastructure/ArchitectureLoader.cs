@@ -5,6 +5,7 @@ using Facts.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
+using Umpire.IO;
 
 public static class ArchitectureLoader {
     public static CompileLoad Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
@@ -31,14 +32,14 @@ public static class ArchitectureLoader {
     public static bool SavesOnly(ModelSettings model, FactsTarget? target) =>
         model.Saves && (target is not null || model.Library is { Length: > 0 });
 
-    public static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IReadOnlyList<string> ignored) {
+    internal static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IgnoredFolders ignored) {
         try {
             var compiled = new HashSet<string>(
                 facts.Current.ProjectFacts.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
             if (facts.Folder is not { } folder) {
                 return [];
             }
-            return [.. SourceFiles.In(folder).Where(f => !FactsScope.IsIgnored(ignored, f))
+            return [.. SourceFiles.In(folder).Where(f => !ignored.Contains(f))
                 .Select(f => BlockPath.Of(block, f)).Where(f => !compiled.Contains(f))
                 .OrderBy(f => f, StringComparer.Ordinal)];
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
@@ -105,10 +106,8 @@ public static class ArchitectureLoader {
         return new CompileLoad.LoadedApp(block, facts, app, notCompiled);
     }
 
-    static bool IsInBlock(FactsTarget target, string file, string block) => string.Equals(
-        Path.GetDirectoryName(BlockPath.In(RootOf(target), file)),
-        BlockPath.Full(block),
-        StringComparison.OrdinalIgnoreCase);
+    static bool IsInBlock(FactsTarget target, string file, string block) =>
+        PathText.Equal(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), PathText.Full(block));
 
     static IReadOnlyList<ProjectFacts> ReferenceFacts(CompileProject project, string block) =>
         [.. project.Model.ReferenceFacts.Select(file => StateModel.ReadLibrary(block, file)).OfType<ProjectFacts>()];

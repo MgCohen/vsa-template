@@ -3,6 +3,7 @@ using Jobs.Infrastructure;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Architecture;
+using Umpire.IO;
 
 namespace Engine.Tests.Json;
 
@@ -56,10 +57,11 @@ public sealed class FindingsFileTests {
         FindingsFile.Write(File, root, [lowered], new Dictionary<string, string> { [block] = "s1" });
         var log = new OperationLog();
         var cache = FindingsCache.Of(log, File, "");
+        var sameBlock = PathText.Comparison == StringComparison.Ordinal ? block : block.ToUpperInvariant();
 
         Assert.Multiple(() => {
-            Assert.That(cache.Replay(block.ToUpperInvariant(), "s2"), Is.False);
-            Assert.That(cache.Replay(block.ToUpperInvariant(), "s1"), Is.True);
+            Assert.That(cache.Replay(sameBlock, "s2"), Is.False);
+            Assert.That(cache.Replay(sameBlock, "s1"), Is.True);
             Assert.That(log.Findings.Where(f => f.Code == "UMP020303"), Is.EqualTo(new[] {
                 lowered with { Severity = FindingSeverity.Error, Lowered = null },
             }));

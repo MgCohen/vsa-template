@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Security.Cryptography;
 using Tests.Shared;
 
@@ -25,12 +24,12 @@ public sealed class CommitStampTests {
               <EnableSourceControlManagerQueries>true</EnableSourceControlManagerQueries>
             </PropertyGroup>
             """);
-        Git("init", "-q");
-        Git("remote", "add", "origin", "https://github.com/example/app.git");
-        Git("add", "-A");
-        Git("commit", "-q", "-m", "one");
+        RunGit("init", "-q");
+        RunGit("remote", "add", "origin", "https://github.com/example/app.git");
+        RunGit("add", "-A");
+        RunGit("commit", "-q", "-m", "one");
         before = FullBuildHash();
-        Git("commit", "-q", "--allow-empty", "-m", "two");
+        RunGit("commit", "-q", "--allow-empty", "-m", "two");
         after = FullBuildHash();
     }
 
@@ -75,23 +74,16 @@ public sealed class CommitStampTests {
 
     string FullBuildHash() {
         TempFolder.Delete(Path.Combine(App, "artifacts"));
-        Dotnet.Run(App, null, "build", "App.csproj", "-nodeReuse:false").EnsureSuccess();
+        Dotnet.Run(App, null, "build", "App.csproj").EnsureSuccess();
         return Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(App, "artifacts", "bin", "App", "debug", "App.dll"))));
     }
 
     static string Property(string folder, string name, string argument) =>
-        Dotnet.Run(folder, null, "msbuild", "App.csproj", "-nodeReuse:false", argument, $"-getProperty:{name}").EnsureSuccess().Output.Trim();
+        Dotnet.Run(folder, null, "msbuild", "App.csproj", argument, $"-getProperty:{name}").EnsureSuccess().Output.Trim();
 
-    void Git(params string[] args) {
-        var info = new ProcessStartInfo("git") { WorkingDirectory = root, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true };
+    void RunGit(params string[] args) {
         string[] settings = ["-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "-c", "core.hooksPath="];
-        foreach (var arg in settings.Concat(args)) {
-            info.ArgumentList.Add(arg);
-        }
-        using var process = Process.Start(info) ?? throw new InvalidOperationException("git did not start.");
-        var error = process.StandardError.ReadToEndAsync();
-        var output = process.StandardOutput.ReadToEnd();
-        process.WaitForExit();
-        Assert.That(process.ExitCode, Is.Zero, output + error.Result);
+        var result = Git.Run(root, [.. settings, .. args]);
+        Assert.That(result.ExitCode, Is.Zero, result.Output);
     }
 }
