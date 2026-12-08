@@ -2236,6 +2236,25 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Handlers.HandledMessages, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Messages/Pipeline/HandledMessages.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Handlers.HandlerCall`2, Umpire",
       "local": true,
       "paths": [
@@ -3296,6 +3315,32 @@
         {
           "kind": "Implements",
           "target": "Umpire.Serialization.IFormat, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.RequestConverter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/RequestConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Serialization.Converter`1, Umpire",
+          "args": [
+            "Umpire.Messages.Contracts.IRequest, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire",
           "args": []
         }
       ]

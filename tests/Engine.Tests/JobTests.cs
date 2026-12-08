@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using Jobs.Slices.BuildJob;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
@@ -5,6 +6,7 @@ using Operations.Contracts.Requests;
 using Operations.Domain.Shared;
 using Tests.Shared;
 using Umpire.Kernels;
+using Umpire.Serialization;
 using UmpireEngine;
 
 namespace Engine.Tests;
@@ -123,12 +125,29 @@ public sealed class JobTests {
     }
 
     [Test]
+    public void The_console_binds_a_build_job_from_its_options() {
+        var host = new EngineConsoleHost(["jobs", "build", "--bin", root, "--block", root]);
+        try {
+            var services = HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
+            var values = new JsonObject { ["Bin"] = root, ["Block"] = root };
+
+            var serializer = services.GetRequiredService<ISerializer>();
+
+            var request = serializer.FromJson<IRequest>(new Serialized("jobs/build", values));
+
+            Assert.That(request.Value, Is.EqualTo(new BuildJobRequest(Bin: root, Block: root)));
+        } finally {
+            host.Dispose();
+        }
+    }
+
+    [Test]
     public void The_console_entry_runs_only_its_jobs() {
         var host = new EngineConsoleHost(["jobs", "compile"]);
         try {
             var build = () => HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
-            Assert.That(build, Throws.InvalidOperationException.With.Message.Contains("does not run jobs/compile"));
+            Assert.That(build, Throws.InvalidOperationException.With.Message.Contains("No Request has the key 'jobs/compile'"));
         } finally {
             host.Dispose();
         }

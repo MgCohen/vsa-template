@@ -8,7 +8,7 @@ public class LocalHost : AppHost {
     readonly object gate = new();
     readonly ManualResetEventSlim noSends = new(initialState: true);
     IServiceScope? scope;
-    AppTypes? types;
+    HandledMessages? handled;
     int sends;
 
     // The provider of the one app scope: the scope that SendAsync and the events use. Null before Start and after
@@ -56,14 +56,14 @@ public class LocalHost : AppHost {
         started.ServiceProvider.JoinRouter();
         lock (gate) {
             scope = started;
-            types = services.GetRequiredService<AppTypes>();
+            handled = services.GetRequiredService<HandledMessages>();
         }
     }
 
     IServiceProvider Begin(Type message) {
         lock (gate) {
             var provider = scope?.ServiceProvider ?? throw LocalHostApps.NotRunning(GetType().Name);
-            if (!typeof(IRequest).IsAssignableFrom(message) || !MessageScan.IsHandled(types!, message)) {
+            if (!typeof(IRequest).IsAssignableFrom(message) || !handled!.Contains(message)) {
                 throw new InvalidOperationException(
                     $"{GetType().Name} does not expose {message.FullName}. A host exposes only requests: "
                     + "send a request that has a request handler in a module of the app.");

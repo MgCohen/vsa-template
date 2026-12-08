@@ -25,8 +25,9 @@ static class SerializerJson {
                 : SerializerErrors.NotValid($"{type.Name} has no value.");
         } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException
             or InvalidOperationException or ArgumentException or System.Reflection.TargetInvocationException) {
-            return SerializerErrors.NotValid(
-                e is JsonException { Path: { } path } ? $"{path}: {e.Message}" : e.Message);
+            return SerializerErrors.NotValid(e is JsonException { Path: { Length: > 2 } path }
+                ? $"The value '{path.Substring(2)}' of {type.Name} is not valid."
+                : $"The values of {type.Name} are not valid.");
         }
     }
 
