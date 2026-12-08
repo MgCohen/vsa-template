@@ -17,8 +17,11 @@ public sealed class Net8EngineTests {
             using var engineStamps = FixtureLock.Take("engine");
             RunEngineTests.DeleteBlockStamps(Repo.Path("src", "engine"));
 
+            var entries = Dotnet.Run(Repo.Path("src", "engine"), null, DefinitionEntries.Arguments(EngineProject())).EnsureSuccess();
+
             var run = dotnet.Run(null, "exec", Path.Combine(bin, "umpire-engine.dll"), "jobs", "build",
-                "--project", Repo.Path("src", "engine"), "--block", Repo.Path("src", "engine"), "--bin", bin);
+                "--project", Repo.Path("src", "engine"), "--block", Repo.Path("src", "engine"), "--bin", bin,
+                "--definitions", DefinitionEntries.Joined(entries));
 
             Assert.That(run.ExitCode, Is.EqualTo(0), run.Output);
             Assert.That(run.Output, Does.Contain("umpire-engine: 0 errors")
@@ -34,6 +37,8 @@ public sealed class Net8EngineTests {
 
         Assert.That(config, Does.Contain("\"Microsoft.NETCore.App\"").And.Not.Contain("Microsoft.AspNetCore.App"), config);
     }
+
+    static string EngineProject() => Repo.Path("src", "engine", "Entries", "Console", "Engine.Console.csproj");
 
     static string EngineBin() =>
         EngineConsole.Built(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration));
