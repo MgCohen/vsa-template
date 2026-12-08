@@ -1,7 +1,8 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "SamplePack.Definition"},
   "projectFile": "Templates/App/Packs/SamplePack/Definition/SamplePack.Definition.csproj",
+  "references": ["SamplePack.Kernel", "netstandard"],
   "types": [
     {
       "ref": "SampleApp.Packs.SamplePack.Definition.SamplePackDefinition",
@@ -11,12 +12,6 @@
         "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa<SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel>",
         "use SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel"
       ]
-    },
-    {
-      "ref": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel"
-    },
-    {
-      "ref": "System.Object@netstandard"
     },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",

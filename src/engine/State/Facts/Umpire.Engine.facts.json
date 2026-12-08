@@ -1,7 +1,23 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Engine"},
   "projectFile": "Engine.csproj",
+  "references": [
+    "Microsoft.CodeAnalysis",
+    "Microsoft.CodeAnalysis.CSharp",
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Reflection.Metadata",
+    "System.Reflection.MetadataLoadContext",
+    "System.Text.Encodings.Web",
+    "Umpire.Config",
+    "Umpire.Engine",
+    "Umpire.Engine.Versions",
+    "Umpire.Files",
+    "Umpire.Kernels.Definition",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa.Contracts.Commands",
+    "Umpire.Vsa.Infrastructure"
+  ],
   "types": [
     {
       "ref": "Blocks.BlocksModule",
@@ -3309,42 +3325,6 @@
       ]
     },
     {
-      "ref": "Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree@Microsoft.CodeAnalysis.CSharp"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.CSharp.Syntax.BaseTypeDeclarationSyntax@Microsoft.CodeAnalysis.CSharp"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.CSharp.Syntax.DelegateDeclarationSyntax@Microsoft.CodeAnalysis.CSharp"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.FileLinePositionSpan@Microsoft.CodeAnalysis"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.Location@Microsoft.CodeAnalysis"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.SyntaxNode@Microsoft.CodeAnalysis"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.SyntaxToken@Microsoft.CodeAnalysis"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.SyntaxTree@Microsoft.CodeAnalysis"
-    },
-    {
-      "ref": "Microsoft.CodeAnalysis.Text.LinePosition@Microsoft.CodeAnalysis"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
       "ref": "Model.Infrastructure.ArchitectureLoader",
       "paths": ["App/Features/Model/Infrastructure/ArchitectureLoader.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
@@ -4328,402 +4308,10 @@
       ]
     },
     {
-      "ref": "Polyfills.Polyfill",
-      "local": false
-    },
-    {
-      "ref": "System.Action`1@netstandard"
-    },
-    {
-      "ref": "System.Activator@netstandard"
-    },
-    {
-      "ref": "System.ArgumentException@netstandard"
-    },
-    {
-      "ref": "System.Array@netstandard"
-    },
-    {
-      "ref": "System.BadImageFormatException@netstandard"
-    },
-    {
-      "ref": "System.Boolean@netstandard"
-    },
-    {
-      "ref": "System.Byte@netstandard"
-    },
-    {
-      "ref": "System.Char@netstandard"
-    },
-    {
-      "ref": "System.Collections.Concurrent.ConcurrentDictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.Dictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.HashSet`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.ICollection`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IEqualityComparer`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IList`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.ISet`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.KeyValuePair`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.Queue`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.SortedDictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.IEnumerable@netstandard"
-    },
-    {
-      "ref": "System.Collections.IEnumerator@netstandard"
-    },
-    {
-      "ref": "System.DateTime@netstandard"
-    },
-    {
-      "ref": "System.Diagnostics.ProcessStartInfo@netstandard"
-    },
-    {
       "ref": "System.Enum@netstandard",
       "relations": [
         "base System.ValueType@netstandard"
       ]
-    },
-    {
-      "ref": "System.Environment@netstandard"
-    },
-    {
-      "ref": "System.Exception@netstandard"
-    },
-    {
-      "ref": "System.FormatException@netstandard"
-    },
-    {
-      "ref": "System.Func`1@netstandard"
-    },
-    {
-      "ref": "System.Func`2@netstandard"
-    },
-    {
-      "ref": "System.Func`3@netstandard"
-    },
-    {
-      "ref": "System.Globalization.CultureInfo@netstandard"
-    },
-    {
-      "ref": "System.Guid@netstandard"
-    },
-    {
-      "ref": "System.IComparable@netstandard"
-    },
-    {
-      "ref": "System.IConvertible@netstandard"
-    },
-    {
-      "ref": "System.IDisposable@netstandard"
-    },
-    {
-      "ref": "System.IEquatable`1@netstandard"
-    },
-    {
-      "ref": "System.IFormattable@netstandard"
-    },
-    {
-      "ref": "System.IO.Directory@netstandard"
-    },
-    {
-      "ref": "System.IO.EnumerationOptions",
-      "local": false
-    },
-    {
-      "ref": "System.IO.File@netstandard"
-    },
-    {
-      "ref": "System.IO.FileAttributes@netstandard"
-    },
-    {
-      "ref": "System.IO.FileInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.FileLoadException@netstandard"
-    },
-    {
-      "ref": "System.IO.FileNotFoundException@netstandard"
-    },
-    {
-      "ref": "System.IO.FileStream@netstandard"
-    },
-    {
-      "ref": "System.IO.FileSystemInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.IOException@netstandard"
-    },
-    {
-      "ref": "System.IO.Path@netstandard"
-    },
-    {
-      "ref": "System.IO.SearchOption@netstandard"
-    },
-    {
-      "ref": "System.IServiceProvider@netstandard"
-    },
-    {
-      "ref": "System.Int32@netstandard"
-    },
-    {
-      "ref": "System.Int64@netstandard"
-    },
-    {
-      "ref": "System.InvalidOperationException@netstandard"
-    },
-    {
-      "ref": "System.Lazy`1@netstandard"
-    },
-    {
-      "ref": "System.Linq.Enumerable@netstandard"
-    },
-    {
-      "ref": "System.Linq.IGrouping`2@netstandard"
-    },
-    {
-      "ref": "System.Linq.ILookup`2@netstandard"
-    },
-    {
-      "ref": "System.Linq.IOrderedEnumerable`1@netstandard"
-    },
-    {
-      "ref": "System.Math@netstandard"
-    },
-    {
-      "ref": "System.NotSupportedException@netstandard"
-    },
-    {
-      "ref": "System.Nullable@netstandard"
-    },
-    {
-      "ref": "System.Nullable`1@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
-    },
-    {
-      "ref": "System.OperatingSystem@netstandard"
-    },
-    {
-      "ref": "System.OperationCanceledException@netstandard"
-    },
-    {
-      "ref": "System.Reflection.Assembly@netstandard"
-    },
-    {
-      "ref": "System.Reflection.AssemblyInformationalVersionAttribute@netstandard"
-    },
-    {
-      "ref": "System.Reflection.AssemblyName@netstandard"
-    },
-    {
-      "ref": "System.Reflection.BindingFlags@netstandard"
-    },
-    {
-      "ref": "System.Reflection.ConstructorInfo@netstandard"
-    },
-    {
-      "ref": "System.Reflection.CustomAttributeData@netstandard"
-    },
-    {
-      "ref": "System.Reflection.CustomAttributeExtensions@netstandard"
-    },
-    {
-      "ref": "System.Reflection.CustomAttributeTypedArgument@netstandard"
-    },
-    {
-      "ref": "System.Reflection.FieldInfo@netstandard"
-    },
-    {
-      "ref": "System.Reflection.MemberInfo@netstandard"
-    },
-    {
-      "ref": "System.Reflection.Metadata.AssemblyDefinition@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.AssemblyReference@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.AssemblyReferenceHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.BlobReader@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.CustomAttribute@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.CustomAttributeHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.CustomAttributeHandleCollection@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.Ecma335.MetadataTokens@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.EntityHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.HandleKind@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.InterfaceImplementation@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.InterfaceImplementationHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.MemberReference@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.MemberReferenceHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.MetadataReader@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.PEReaderExtensions@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.SignatureTypeCode@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.TypeDefinition@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.TypeDefinitionHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.TypeReference@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.TypeReferenceHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.TypeSpecification@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.Metadata.TypeSpecificationHandle@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.MetadataLoadContext@System.Reflection.MetadataLoadContext"
-    },
-    {
-      "ref": "System.Reflection.MethodBase@netstandard"
-    },
-    {
-      "ref": "System.Reflection.Module@netstandard"
-    },
-    {
-      "ref": "System.Reflection.ParameterInfo@netstandard"
-    },
-    {
-      "ref": "System.Reflection.PathAssemblyResolver@System.Reflection.MetadataLoadContext"
-    },
-    {
-      "ref": "System.Reflection.PortableExecutable.PEReader@System.Reflection.Metadata"
-    },
-    {
-      "ref": "System.Reflection.PropertyInfo@netstandard"
-    },
-    {
-      "ref": "System.Reflection.ReflectionTypeLoadException@netstandard"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConditionalWeakTable`2@netstandard"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.TaskAwaiter@netstandard"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.TaskAwaiter`1@netstandard"
-    },
-    {
-      "ref": "System.Runtime.InteropServices.RuntimeEnvironment@netstandard"
-    },
-    {
-      "ref": "System.String@netstandard"
-    },
-    {
-      "ref": "System.StringComparer@netstandard"
-    },
-    {
-      "ref": "System.StringComparison@netstandard"
-    },
-    {
-      "ref": "System.StringSplitOptions@netstandard"
-    },
-    {
-      "ref": "System.Text.Encodings.Web.JavaScriptEncoder@System.Text.Encodings.Web"
-    },
-    {
-      "ref": "System.Text.Json.JsonCommentHandling@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.JsonDocumentOptions@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.JsonException@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.JsonNamingPolicy@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.JsonSerializer@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.JsonSerializerOptions@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.JsonTokenType@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonArray@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonNode@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonObject@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonValue@System.Text.Json"
     },
     {
       "ref": "System.Text.Json.Serialization.JsonConverter@System.Text.Json",
@@ -4744,271 +4332,10 @@
       ]
     },
     {
-      "ref": "System.Text.Json.Serialization.JsonUnmappedMemberHandling@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Serialization.Metadata.JsonPropertyInfo@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Serialization.Metadata.JsonTypeInfo@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Serialization.Metadata.JsonTypeInfoKind@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Utf8JsonReader@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Utf8JsonWriter@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.RegularExpressions.Capture@netstandard"
-    },
-    {
-      "ref": "System.Text.RegularExpressions.Group@netstandard"
-    },
-    {
-      "ref": "System.Text.RegularExpressions.GroupCollection@netstandard"
-    },
-    {
-      "ref": "System.Text.RegularExpressions.Match@netstandard"
-    },
-    {
-      "ref": "System.Text.RegularExpressions.Regex@netstandard"
-    },
-    {
-      "ref": "System.Text.RegularExpressions.RegexOptions@netstandard"
-    },
-    {
-      "ref": "System.Text.StringBuilder@netstandard"
-    },
-    {
-      "ref": "System.Threading.CancellationToken@netstandard"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@netstandard"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@netstandard"
-    },
-    {
-      "ref": "System.Type@netstandard"
-    },
-    {
-      "ref": "System.TypeLoadException@netstandard"
-    },
-    {
-      "ref": "System.UnauthorizedAccessException@netstandard"
-    },
-    {
-      "ref": "System.Uri@netstandard"
-    },
-    {
-      "ref": "System.ValueType@netstandard"
-    },
-    {
-      "ref": "System.Version@netstandard"
-    },
-    {
-      "ref": "System.Void@netstandard"
-    },
-    {
-      "ref": "Umpire.Architecture.Access@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.AllOf@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.AnyOf@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.ArchType@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Blocks.Block@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Boundary@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Compiler@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Count@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Definition@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.DefinitionConfig@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Depth@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Entry@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Filter@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.FilterKind@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.FolderAlias@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.ITag@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Match@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.NamePattern@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Not@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Part@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.PartOption@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.PartOptions@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Permission@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Presence@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Relation@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.RelationKind@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.ResolvedDefinition@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Architecture.Rule@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.RuleBook@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.SameConcept@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Source@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.Tag@Umpire.Architecture",
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.TagError@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TagReadError@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TagRead`1@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TagSetOptions`1@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TagSet`1@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TagText@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TagText+Token@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TagTypes@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Trait@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TraitRule@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Abstract@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Delegate@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Enum@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Immutable@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Interface@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Record@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Sealed@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Static@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Struct@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeRef@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Abstract@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Kind@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Partial@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+ReadOnly@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Record@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+RefLike@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Sealed@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Static@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeTag+Visibility@Umpire.Architecture"
     },
     {
       "ref": "Umpire.CheckModel.AllOfTrait",
@@ -5953,14 +5280,17 @@
         "expose:internal:'Merge(Umpire.CheckModel.Export.BundleSources,System.Collections.Generic.Dictionary`2<Umpire.Architecture.TypeRef,System.String>)' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.CheckModel.Export.BundleSources Umpire.CheckModel.FactsDocument",
         "expose:internal:'Owners(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Export.BundleSources>)' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.CheckModel.Export.BundleSources",
         "expose:internal:'Reached(System.Collections.Generic.Dictionary`2<Umpire.Architecture.TypeRef,Umpire.CheckModel.FactsEntry>,System.Collections.Generic.Dictionary`2<Umpire.Architecture.TypeRef,Umpire.CheckModel.FactsEntry>,System.Collections.Generic.Dictionary`2<Umpire.Architecture.TypeRef,System.String>)' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.CheckModel.FactsEntry",
+        "expose:internal:'References(Umpire.CheckModel.Export.BundleSources,System.Collections.Generic.Dictionary`2<Umpire.Architecture.TypeRef,System.String>)' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.CheckModel.Export.BundleSources",
         "expose:internal:'Relations(Umpire.CheckModel.FactsEntry,System.Collections.Generic.Dictionary`2<Umpire.Architecture.TypeRef,System.String>)' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Relation@Umpire.Architecture Umpire.Architecture.TypeRef@Umpire.Architecture Umpire.CheckModel.FactsEntry",
         "expose:internal:'Renamed(Umpire.Architecture.TypeRef,System.Collections.Generic.Dictionary`2<Umpire.Architecture.TypeRef,System.String>)' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture",
         "expose:public:'Of(System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.Export.BundleSources>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.Export.BundleFacts Umpire.CheckModel.Export.BundleSources",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Collections.Generic.KeyValuePair`2@netstandard",
         "use System.Collections.Generic.List`1@netstandard",
         "use System.Collections.Generic.Queue`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
+        "use System.Linq.IGrouping`2@netstandard",
         "use System.StringComparer@netstandard",
         "use Umpire.CheckModel.FactsId",
         "use Umpire.CheckModel.FactsWriter",
@@ -6058,9 +5388,10 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain<Umpire.CheckModel.FactsId>",
-        "expose:public:'.ctor(Umpire.CheckModel.FactsId,System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard System.String@netstandard Umpire.CheckModel.FactsEntry Umpire.CheckModel.FactsId",
+        "expose:public:'.ctor(Umpire.CheckModel.FactsId,System.Int32,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FactsEntry>,System.Collections.Generic.IReadOnlyList`1<System.String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard System.String@netstandard Umpire.CheckModel.FactsEntry Umpire.CheckModel.FactsId",
         "expose:public:'FilesWithNoType' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'NotCompiled' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'References' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Types' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.FactsEntry",
         "expose:public:'Version' System.Int32@netstandard",
         "expose:public:'ProjectFile' System.String@netstandard"
@@ -6122,13 +5453,17 @@
       "relations": [
         "base System.Object@netstandard",
         "expose:internal:'IsOwn(Umpire.Architecture.TypeRef,System.String)' System.Boolean@netstandard System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'IsReferenceOnly(Umpire.CheckModel.FactsEntry)' System.Boolean@netstandard Umpire.CheckModel.FactsEntry",
         "expose:internal:'Listed(System.Collections.Generic.IReadOnlyList`1<System.String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:internal:'Entry(Umpire.CheckModel.StoredType,System.String)' System.String@netstandard Umpire.CheckModel.FactsEntry Umpire.CheckModel.StoredType",
         "expose:internal:'Stored(Umpire.CheckModel.FactsEntry,System.String)' System.String@netstandard Umpire.CheckModel.FactsEntry Umpire.CheckModel.StoredType",
         "expose:public:'Document(Umpire.CheckModel.StoredFacts)' Umpire.CheckModel.FactsDocument Umpire.CheckModel.StoredFacts",
         "expose:public:'Stored(Umpire.CheckModel.FactsDocument)' Umpire.CheckModel.FactsDocument Umpire.CheckModel.StoredFacts",
+        "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
+        "use System.StringComparer@netstandard",
         "use Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture",
         "use Umpire.Architecture.Relation@Umpire.Architecture",
         "use Umpire.Architecture.TypeTag@Umpire.Architecture",
@@ -7867,9 +7202,10 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.CheckModel.StoredFacts>",
-        "expose:public:'.ctor(System.Int32,Umpire.CheckModel.FactsId,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.StoredType>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard System.String@netstandard Umpire.CheckModel.FactsId Umpire.CheckModel.StoredType",
+        "expose:public:'.ctor(System.Int32,Umpire.CheckModel.FactsId,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.StoredType>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard System.String@netstandard Umpire.CheckModel.FactsId Umpire.CheckModel.StoredType",
         "expose:public:'FilesWithNoType' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'NotCompiled' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'References' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Types' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StoredType",
         "expose:public:'Version' System.Int32@netstandard",
         "expose:public:'ProjectFile' System.String@netstandard",
@@ -8181,79 +7517,10 @@
       ]
     },
     {
-      "ref": "Umpire.Config.CheckOptions@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Config.ConfigFormatException@Umpire.Config"
-    },
-    {
-      "ref": "Umpire.Config.ConfigKey@Umpire.Config"
-    },
-    {
-      "ref": "Umpire.Config.FactsPaths@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Config.IUmpireOptions@Umpire.Config"
-    },
-    {
-      "ref": "Umpire.Config.RootConfig@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Config.StateLayout@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Config.StatePaths@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Config.UmpireConfig@Umpire.Config"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.PackageVersion@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionCheck@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionFile@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionSlot@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionSlots@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Files.TextFile@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.FileHash@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.FolderWalk@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.IO.PathText@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.IO.ProcessResult@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.ProcessRunner@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.SafeFile@Umpire.Files"
-    },
-    {
       "ref": "Umpire.Kernels.App@Umpire.Kernels",
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.AppTypes@Umpire.Kernels"
     },
     {
       "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
@@ -8262,55 +7529,10 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.IApp@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.IAppEntry`1@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Kernels.Module@Umpire.Kernels",
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
     },
     {
       "ref": "Umpire.Messages.Handlers.AfterStep@Umpire.Kernels",
@@ -8325,28 +7547,10 @@
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.IRunner@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.MessageChecks@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Serialization.Converter@Umpire.Kernels",
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Serialization.ConverterBridge@Umpire.Kernels"
     },
     {
       "ref": "Umpire.Serialization.Converter`1@Umpire.Kernels",
@@ -8355,37 +7559,10 @@
       ]
     },
     {
-      "ref": "Umpire.Serialization.IFormat@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.JsonFormat@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.Serializer@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.SerializerContext@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.SerializerFormats@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.SerializerJson@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Utility.LoadedTypes@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
       "relations": [
         "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands"
     },
     {
       "ref": "Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain",
@@ -8400,16 +7577,10 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa.Handlers"
-    },
-    {
       "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers",
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure"
     },
     {
       "ref": "UmpireEngine.EngineApp",

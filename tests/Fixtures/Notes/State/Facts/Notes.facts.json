@@ -1,46 +1,25 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Notes"},
   "projectFile": "Notes.csproj",
+  "references": [
+    "Microsoft.AspNetCore.Components.Endpoints",
+    "Microsoft.AspNetCore.Components.Web",
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Collections",
+    "System.Collections.Concurrent",
+    "System.Linq",
+    "System.Runtime",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa.Composition",
+    "Umpire.Vsa.Infrastructure"
+  ],
   "types": [
-    {
-      "ref": "Microsoft.AspNetCore.Components.BindConverter@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.ChangeEventArgs@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers@Microsoft.AspNetCore.Components"
-    },
     {
       "ref": "Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.EventCallback@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.EventCallbackFactory@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.EventCallbackFactoryBinderExtensions@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IComponentRenderMode@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.ImportMap@Microsoft.AspNetCore.Components.Endpoints"
     },
     {
       "ref": "Microsoft.AspNetCore.Components.InjectAttribute@Microsoft.AspNetCore.Components",
@@ -49,61 +28,13 @@
       ]
     },
     {
-      "ref": "Microsoft.AspNetCore.Components.RenderFragment@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.RenderFragment`1@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.ResourceAssetCollection@Microsoft.AspNetCore.Components"
-    },
-    {
       "ref": "Microsoft.AspNetCore.Components.RouteAttribute@Microsoft.AspNetCore.Components",
       "relations": [
         "base System.Attribute@System.Runtime"
       ]
     },
     {
-      "ref": "Microsoft.AspNetCore.Components.RouteData@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.RouteView@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate@Microsoft.AspNetCore.Components.Web"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Routing.Router@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Web.HeadOutlet@Microsoft.AspNetCore.Components.Web"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Web.MouseEventArgs@Microsoft.AspNetCore.Components.Web"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Web.PageTitle@Microsoft.AspNetCore.Components.Web"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Web.RenderMode@Microsoft.AspNetCore.Components.Web"
-    },
-    {
       "ref": "Microsoft.CodeAnalysis.EmbeddedAttribute"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.Logging.ILogger`1@Microsoft.Extensions.Logging.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.Logging.LogLevel@Microsoft.Extensions.Logging.Abstractions"
     },
     {
       "ref": "Microsoft.Extensions.Logging.LoggerMessageAttribute@Microsoft.Extensions.Logging.Abstractions",
@@ -659,88 +590,10 @@
       ]
     },
     {
-      "ref": "System.ArgumentException@System.Runtime"
-    },
-    {
-      "ref": "System.Attribute@System.Runtime"
-    },
-    {
-      "ref": "System.Boolean@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Concurrent.ConcurrentDictionary`2@System.Collections.Concurrent"
-    },
-    {
-      "ref": "System.Collections.Generic.CollectionExtensions@System.Collections"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@System.Collections"
-    },
-    {
-      "ref": "System.EventArgs@System.Runtime"
-    },
-    {
-      "ref": "System.Func`2@System.Runtime"
-    },
-    {
-      "ref": "System.Guid@System.Runtime"
-    },
-    {
-      "ref": "System.IDisposable@System.Runtime"
-    },
-    {
-      "ref": "System.IEquatable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Int32@System.Runtime"
-    },
-    {
-      "ref": "System.Linq.Enumerable@System.Linq"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.Assembly@System.Runtime"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.CancellationToken@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@System.Runtime"
-    },
-    {
-      "ref": "System.Type@System.Runtime"
-    },
-    {
-      "ref": "System.ValueType@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
-    },
-    {
       "ref": "Umpire.Hosts.Web.ViewsRoot@Umpire.Hosts.Web",
       "relations": [
         "base Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components"
       ]
-    },
-    {
-      "ref": "Umpire.Hosts.Web.WebHost@Umpire.Hosts.Web"
     },
     {
       "ref": "Umpire.Kernels.App@Umpire.Kernels",
@@ -749,70 +602,16 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppBuilder`1@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
       "relations": [
         "base Umpire.Kernels.App@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Kernels.IApp@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.IAppEntry`1@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Kernels.Module@Umpire.Kernels",
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
     },
     {
       "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events",
@@ -827,9 +626,6 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1@Umpire.Vsa.Handlers.Events"
-    },
-    {
       "ref": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1@Umpire.Vsa.Handlers.Events",
       "relations": [
         "base System.Object@System.Runtime"
@@ -840,12 +636,6 @@
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure"
-    },
-    {
-      "ref": "Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters"
     },
     {
       "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters",

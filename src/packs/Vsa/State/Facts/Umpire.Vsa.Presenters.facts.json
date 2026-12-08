@@ -1,44 +1,15 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa.Presenters"},
   "projectFile": "Kernel/Presenters/Umpire.Vsa.Presenters.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa.Contracts.Events",
+    "Umpire.Vsa.Handlers.Events",
+    "netstandard"
+  ],
   "types": [
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "System.Action@netstandard"
-    },
-    {
-      "ref": "System.Attribute@netstandard"
-    },
-    {
-      "ref": "System.Boolean@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@netstandard"
-    },
-    {
-      "ref": "System.Func`1@netstandard"
-    },
-    {
-      "ref": "System.GC@netstandard"
-    },
-    {
-      "ref": "System.IDisposable@netstandard"
-    },
-    {
-      "ref": "System.InvalidOperationException@netstandard"
-    },
-    {
-      "ref": "System.Linq.Enumerable@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
-    },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
@@ -48,55 +19,10 @@
       ]
     },
     {
-      "ref": "System.String@netstandard"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@netstandard"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@netstandard"
-    },
-    {
-      "ref": "System.Type@netstandard"
-    },
-    {
-      "ref": "System.Void@netstandard"
-    },
-    {
-      "ref": "Umpire.Kernels.AppTypes@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.MarkedTypes@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.ServiceImplementation@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
       "relations": [
         "base System.Attribute@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineBuilder`1@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions@Umpire.Vsa.Handlers.Events"
     },
     {
       "ref": "Umpire.Vsa.Presenters.OpState",

@@ -1,20 +1,9 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa.Infrastructure"},
   "projectFile": "Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj",
+  "references": ["Umpire.Vsa.Domain", "netstandard"],
   "types": [
-    {
-      "ref": "System.Boolean@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@netstandard"
-    },
-    {
-      "ref": "System.Func`2@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
-    },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
@@ -22,21 +11,6 @@
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "System.Threading.CancellationToken@netstandard"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@netstandard"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@netstandard"
-    },
-    {
-      "ref": "System.Void@netstandard"
-    },
-    {
-      "ref": "Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
     },
     {
       "ref": "Umpire.Vsa.Infrastructure.IRepository`2",

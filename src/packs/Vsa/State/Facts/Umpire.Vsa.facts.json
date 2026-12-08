@@ -1,17 +1,18 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa"},
   "projectFile": "Definition/Umpire.Vsa.csproj",
+  "references": [
+    "Umpire.Kernels",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa.Composition",
+    "Umpire.Vsa.Contracts.Commands",
+    "Umpire.Vsa.Contracts.Events",
+    "Umpire.Vsa.Handlers",
+    "Umpire.Vsa.Handlers.Events",
+    "netstandard"
+  ],
   "types": [
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@netstandard"
-    },
-    {
-      "ref": "System.IEquatable`1@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
-    },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
@@ -19,21 +20,6 @@
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "System.String@netstandard"
-    },
-    {
-      "ref": "System.Type@netstandard"
-    },
-    {
-      "ref": "System.Void@netstandard"
-    },
-    {
-      "ref": "Umpire.Architecture.Access@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Blocks.App@Umpire.Architecture"
     },
     {
       "ref": "Umpire.Architecture.Blocks.Block@Umpire.Architecture",
@@ -48,25 +34,10 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Blocks.Definition@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Blocks.Kernel@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Boundary@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Chain`1@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.Count@Umpire.Architecture"
     },
     {
       "ref": "Umpire.Architecture.Definition@Umpire.Architecture",
@@ -75,55 +46,10 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.DefinitionConfig@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Depth@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.External@Umpire.Architecture",
       "relations": [
         "base Umpire.Architecture.Concept@Umpire.Architecture"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.From@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Host@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Hosts@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.IPartChain@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Part@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.PartOptions@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Roots@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Rule@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.RuleBook@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.SameConcept@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Trait@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Traits.Immutable@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Kernels.Blocks.Core@Umpire.Kernels.Definition"
     },
     {
       "ref": "Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
@@ -132,49 +58,10 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.Blocks.Module+Settings@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Kernels.Blocks.Pack@Umpire.Kernels.Definition"
-    },
-    {
       "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
       "relations": [
         "base Umpire.Architecture.Definition@Umpire.Architecture"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.HubStep@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition"
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands"
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
     },
     {
       "ref": "Umpire.Vsa.Definition.Composition",
@@ -638,27 +525,6 @@
         "use Umpire.Vsa.Definition.UmpireLibraries",
         "use Umpire.Vsa.Definition.Views"
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2@Umpire.Vsa.Handlers"
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1@Umpire.Vsa.Handlers"
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers"
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Events.AfterEventHook`1@Umpire.Vsa.Handlers.Events"
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Events.BeforeEventHook`1@Umpire.Vsa.Handlers.Events"
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1@Umpire.Vsa.Handlers.Events"
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers"
     }
   ]
 }

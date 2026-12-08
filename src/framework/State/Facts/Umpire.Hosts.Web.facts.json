@@ -1,32 +1,28 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Hosts.Web"},
   "projectFile": "Hosts/Web/Umpire.Hosts.Web.csproj",
+  "references": [
+    "Microsoft.AspNetCore",
+    "Microsoft.AspNetCore.Antiforgery",
+    "Microsoft.AspNetCore.Components.Endpoints",
+    "Microsoft.AspNetCore.Http.Abstractions",
+    "Microsoft.AspNetCore.Http.Features",
+    "Microsoft.AspNetCore.Http.Results",
+    "Microsoft.AspNetCore.Routing",
+    "Microsoft.AspNetCore.StaticAssets",
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.Extensions.Hosting.Abstractions",
+    "Microsoft.Extensions.Primitives",
+    "System.ComponentModel",
+    "System.Linq",
+    "System.Runtime",
+    "System.Runtime.InteropServices",
+    "System.Text.Json",
+    "System.Threading",
+    "Umpire.Messages.Contracts"
+  ],
   "types": [
-    {
-      "ref": "Microsoft.AspNetCore.Builder.AntiforgeryApplicationBuilderExtensions@Microsoft.AspNetCore.Antiforgery"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Builder.EndpointRouteBuilderExtensions@Microsoft.AspNetCore.Routing"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Builder.RazorComponentsEndpointRouteBuilderExtensions@Microsoft.AspNetCore.Components.Endpoints"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Builder.ServerRazorComponentsEndpointConventionBuilderExtensions@Microsoft.AspNetCore.Components.Server"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Builder.StaticAssetsEndpointRouteBuilderExtensions@Microsoft.AspNetCore.StaticAssets"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Builder.UseExtensions@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Builder.WebApplication@Microsoft.AspNetCore"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Builder.WebApplicationBuilder@Microsoft.AspNetCore"
-    },
     {
       "ref": "Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
       "relations": [
@@ -34,187 +30,10 @@
       ]
     },
     {
-      "ref": "Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.Server.Circuits.Circuit@Microsoft.AspNetCore.Components.Server"
-    },
-    {
       "ref": "Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler@Microsoft.AspNetCore.Components.Server",
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.HttpContext@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.HttpMethods@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.HttpRequest@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.HttpResponse@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.IHeaderDictionary@Microsoft.AspNetCore.Http.Features"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.IResult@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.RequestDelegate@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.Results@Microsoft.AspNetCore.Http.Results"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Http.StatusCodes@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Routing.RouteValueDictionary@Microsoft.AspNetCore.Http.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.RazorComponentsServiceCollectionExtensions@Microsoft.AspNetCore.Components.Endpoints"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServerRazorComponentsBuilderExtensions@Microsoft.AspNetCore.Components.Server"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.Hosting.IHostApplicationLifetime@Microsoft.Extensions.Hosting.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.Hosting.IHostLifetime@Microsoft.Extensions.Hosting.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.Primitives.StringValues@Microsoft.Extensions.Primitives"
-    },
-    {
-      "ref": "System.Boolean@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.KeyValuePair`2@System.Runtime"
-    },
-    {
-      "ref": "System.Exception@System.Runtime"
-    },
-    {
-      "ref": "System.Func`2@System.Runtime"
-    },
-    {
-      "ref": "System.IDisposable@System.Runtime"
-    },
-    {
-      "ref": "System.IO.StreamReader@System.Runtime"
-    },
-    {
-      "ref": "System.IServiceProvider@System.ComponentModel"
-    },
-    {
-      "ref": "System.Int32@System.Runtime"
-    },
-    {
-      "ref": "System.InvalidOperationException@System.Runtime"
-    },
-    {
-      "ref": "System.Linq.Enumerable@System.Linq"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.BindingFlags@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.MemberInfo@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.MethodBase@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.MethodInfo@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.PropertyInfo@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.TaskAwaiter@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.InteropServices.PosixSignal@System.Runtime.InteropServices"
-    },
-    {
-      "ref": "System.Runtime.InteropServices.PosixSignalContext@System.Runtime.InteropServices"
-    },
-    {
-      "ref": "System.Runtime.InteropServices.PosixSignalRegistration@System.Runtime.InteropServices"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.StringComparison@System.Runtime"
-    },
-    {
-      "ref": "System.Text.Json.JsonException@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonNode@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonObject@System.Text.Json"
-    },
-    {
-      "ref": "System.Threading.CancellationToken@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.CancellationTokenRegistration@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.SynchronizationContext@System.Threading"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.ValueTask@System.Runtime"
-    },
-    {
-      "ref": "System.Type@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
     },
     {
       "ref": "Umpire.Hosts.Web.AppLifetime",
@@ -406,51 +225,6 @@
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.AppSignals@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.AppStop@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.AppTypes@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.HostWork@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.Bus@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.ScopeContext@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.ScopeRouting@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.ISerializer@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.Serialized@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.SerializerFormats@Umpire.Kernels"
     }
   ]
 }

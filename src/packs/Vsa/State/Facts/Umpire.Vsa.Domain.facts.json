@@ -1,11 +1,9 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa.Domain"},
   "projectFile": "Kernel/Domain/Umpire.Vsa.Domain.csproj",
+  "references": ["netstandard"],
   "types": [
-    {
-      "ref": "System.Object@netstandard"
-    },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],

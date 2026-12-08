@@ -1,7 +1,8 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "SamplePack.Kernel"},
   "projectFile": "Templates/App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj",
+  "references": ["netstandard"],
   "types": [
     {
       "ref": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel",
@@ -10,9 +11,6 @@
       "relations": [
         "base Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
       ]
-    },
-    {
-      "ref": "System.Object@netstandard"
     },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
