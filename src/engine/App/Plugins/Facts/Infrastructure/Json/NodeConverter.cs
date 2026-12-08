@@ -53,6 +53,9 @@ sealed class NodeConverter : Converter<IDataNode> {
         return node.Count == 1 && node.ContainsKey(TypeKey) ? JsonValue.Create(value.Type) : node;
     }
 
+    internal static string KeyOf(string name, JsonSerializerOptions options) =>
+        options.PropertyNamingPolicy?.ConvertName(name) ?? name;
+
     static string? WordOf(object? content) => content switch {
         JsonValue value when value.TryGetValue<string>(out var word) => word,
         JsonObject node when node[TypeKey] is JsonValue type && type.TryGetValue<string>(out var word) => word,
@@ -63,9 +66,6 @@ sealed class NodeConverter : Converter<IDataNode> {
         [.. ParametersOf(t).Select(parameter => t.GetProperty(parameter.Name!)!)]);
 
     static ParameterInfo[] ParametersOf(Type type) => JsonFiles.WidestConstructorOf(type)?.GetParameters() ?? [];
-
-    static string KeyOf(string name, JsonSerializerOptions options) =>
-        options.PropertyNamingPolicy?.ConvertName(name) ?? name;
 
     static IEnumerable<Type> TypesOf(Assembly assembly) {
         try {
