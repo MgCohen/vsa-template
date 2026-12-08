@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <Compile Remove="Analyzers/**;Definition/**;Markers/**" />
-    <None Remove="Analyzers/**;Definition/**;Markers/**" />
+    <Compile Remove="Definition/**" />
+    <None Remove="Definition/**" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
@@ -12,7 +12,6 @@
     <PackageReference Include="System.Reflection.Metadata" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="Markers/Umpire.Markers.csproj" />
     <ProjectReference Include="../Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
     <ProjectReference Include="../Components/Config/Umpire.Config.csproj" />
   </ItemGroup>

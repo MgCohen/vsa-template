@@ -6,9 +6,6 @@
     <None Remove="Events/**" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../../../framework/Kernel/Markers/Umpire.Markers.csproj" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="../Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
     <ProjectReference Include="../Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
   </ItemGroup>
