@@ -1,9 +1,9 @@
 namespace StateHelpers;
 
+using Facts.Infrastructure.Json;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
-using Umpire.IO;
 
 sealed class StateBlock : IDisposable {
     readonly string root;
@@ -22,9 +22,11 @@ sealed class StateBlock : IDisposable {
     public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
     public string Save(string definition, DefinitionData data) {
-        var file = Layout.DefinitionFile(definition);
-        SafeFile.Write(file, StateText.Definition(definition, data), touches: true);
-        return file;
+        var definitions = DefinitionFiles.In(JsonFiles.Default, Layout);
+        definitions.Touches = true;
+        definitions.Add(new DefinitionEntry(definition, data));
+        definitions.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();
+        return definitions.FileOf(definition);
     }
 
     public bool Save(ProjectFacts facts) => StateText.Save(FactsFileOf(facts.Project), facts, Block);
