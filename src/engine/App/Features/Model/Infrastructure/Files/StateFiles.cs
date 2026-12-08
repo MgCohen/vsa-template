@@ -12,6 +12,7 @@ public sealed class StateFiles {
     readonly Lazy<IReadOnlyList<SavedFacts>> facts;
     readonly Lazy<IReadOnlyList<SavedDefinition>> definitions;
     readonly List<FactsProblem> problems = [];
+    IgnoredFolders? ignored;
 
     StateFiles(string folder, string root, IConceptChains? bridge) {
         Layout = StateLayout.For(folder, root);
@@ -40,6 +41,8 @@ public sealed class StateFiles {
     }
 
     internal StateLayout Layout { get; }
+
+    IgnoredFolders Ignored => ignored ??= RootConfig.IgnoredIn(Root);
 
     // The State/ folder of a block: given (--state) wins, else umpire.paths.state of the root config. Null with neither.
     public static StateFiles? Of(string block, string? given = null, IConceptChains? chains = null) {
@@ -139,11 +142,11 @@ public sealed class StateFiles {
 
     string FolderOf(ProjectFacts facts) => facts.ProjectFile is { Length: > 0 } project
         ? Path.GetDirectoryName(FullPath(project))!
-        : FullPath(FactsPaths.FolderOf(Root, WrittenPaths(facts)));
+        : FullPath(FactsPaths.FolderOf(Ignored, WrittenPaths(facts)));
 
     bool IsGone(CleanEntry entry) => entry.ProjectFile is { Length: > 0 } project
         ? !File.Exists(FullPath(project))
-        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(Root, entry.Paths)));
+        : entry.Paths.Count > 0 && !Directory.Exists(FullPath(FactsPaths.FolderOf(Ignored, entry.Paths)));
 
     static bool IsCovered(CleanEntry entry, IReadOnlyList<CleanEntry> all) => all.Any(other =>
         other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)

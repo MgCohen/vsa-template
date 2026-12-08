@@ -41,9 +41,10 @@ public sealed class StateFacts {
             }
             var full = PathText.Full(block);
             var roots = new List<SavedRoot>();
+            var ignored = RootConfig.IgnoredIn(config.Folder);
             foreach (var file in Directory.GetFiles(layout.Facts, "*" + StateLayout.FactsExtension)) {
                 var text = File.ReadAllText(file);
-                var folder = FolderOf(config.Folder, text);
+                var folder = FolderOf(config.Folder, ignored, text);
                 var owner = PathText.Full(Path.Combine(config.Folder, RootConfig.BlockOf(config.Folder, folder)));
                 if (PathText.Equal(owner, full)) {
                     roots.Add(new SavedRoot(folder, File.GetLastWriteTimeUtc(file)));
@@ -55,10 +56,11 @@ public sealed class StateFacts {
         }
     }
 
-    static string FolderOf(string root, string text) => ProjectFileField.Match(text) is { Success: true } project
+    static string FolderOf(string root, IgnoredFolders ignored, string text) =>
+        ProjectFileField.Match(text) is { Success: true } project
         ? PathText.Full(
             Path.GetDirectoryName(Path.Combine(root, Regex.Unescape(project.Groups["value"].Value))) ?? root)
-        : PathText.Full(Path.Combine(root, FactsPaths.FolderOf(root, PathsIn(text))));
+        : PathText.Full(Path.Combine(root, FactsPaths.FolderOf(ignored, PathsIn(text))));
 
     static IEnumerable<string> PathsIn(string text) => PathsField.Matches(text).Cast<Match>()
         .SelectMany(list => Text.Matches(list.Groups["list"].Value).Cast<Match>())

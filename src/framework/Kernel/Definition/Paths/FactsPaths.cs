@@ -3,8 +3,7 @@ namespace Umpire.Config;
 using Umpire.IO;
 
 internal static class FactsPaths {
-    public static string FolderOf(string root, IEnumerable<string> paths) {
-        var ignored = RootConfig.IgnoredIn(root);
+    public static string FolderOf(IgnoredFolders ignored, IEnumerable<string> paths) {
         var folders = paths.Where(path => IsOwn(path, ignored)).Select(PathText.FoldersOf).ToList();
         if (folders.Count == 0) {
             return "";
