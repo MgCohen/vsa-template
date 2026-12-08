@@ -26,7 +26,13 @@ abstract class CodeRule {
         "The .umpireconfig file is not valid TOML",
         "The .umpireconfig file is not valid TOML: {0} Correct the file. The Umpire rules do not run until the file is valid.");
 
-    public static IReadOnlyList<CodeNotice> Notices { get; } = [OptionNotice, ConfigNotice];
+    public static CodeNotice OffNotice { get; } = new(
+        "UMP010004",
+        "Umpire rules are off in this project",
+        "The Umpire rules {0} are off in this project: NoWarn, .editorconfig or the .umpireconfig file turn them off.",
+        FindingSeverity.Info);
+
+    public static IReadOnlyList<CodeNotice> Notices { get; } = [OptionNotice, ConfigNotice, OffNotice];
 
     public static IReadOnlyList<FindingCode> Codes => [
         .. All.Select(rule => new FindingCode(rule.Id, rule.Title, AtEnd: false, IsCodeRule: true)),

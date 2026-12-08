@@ -120,6 +120,8 @@ public sealed class RunEngineTests {
 
         Assert.That(result.ExitCode, Is.EqualTo(severity == "error" ? 1 : 0));
         Assert.That(result.Lines, Has.One.Contains($"{severity} UMP030401"));
+        var notes = result.Lines.Count(line => line.Contains("UMP030006: "));
+        Assert.That(notes, Is.EqualTo(severity == "warning" ? 1 : 0));
     }
 
     [Test]

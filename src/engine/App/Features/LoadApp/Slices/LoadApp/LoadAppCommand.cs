@@ -22,4 +22,5 @@ public sealed record LoadAppCommand(BlockTree Blocks, BinIndex Bin, string Skip,
     public static readonly string IgnoredDefinition = OperationCode.Of(Group, 11);
     public static readonly string EmptyDefinitionFolder = OperationCode.Of(Group, 12);
     public static readonly string UnloadedDefinition = OperationCode.Of(Group, 13);
+    public static readonly string LeftOut = OperationCode.Of(Group, 14);
 }

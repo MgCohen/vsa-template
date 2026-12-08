@@ -131,9 +131,10 @@
   <!-- The root project of the app runs the rule engine: the executable in the block root that is not a test project. A
        nested console project of the same block does not check the block again. UmpireEngine=false turns it off. The engine
        is in the package Umpire.Engine, in tools/net8.0/: its props set UmpireEngineFile and UmpireEngineDir. -->
-  <PropertyGroup Condition="'$(UmpireEngine)' == ''">
-    <UmpireEngine>false</UmpireEngine>
-    <UmpireEngine Condition="'$(OutputType)' == 'Exe' and '$(UmpireTestProject)' != 'true' and !$(MSBuildProjectName.EndsWith('.Tests')) and '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory)))' == '$([MSBuild]::NormalizeDirectory($(_UmpireBlockRoot)))'">true</UmpireEngine>
+  <PropertyGroup>
+    <_UmpireIsRootProject>false</_UmpireIsRootProject>
+    <_UmpireIsRootProject Condition="'$(OutputType)' == 'Exe' and '$(UmpireTestProject)' != 'true' and !$(MSBuildProjectName.EndsWith('.Tests')) and '$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory)))' == '$([MSBuild]::NormalizeDirectory($(_UmpireBlockRoot)))'">true</_UmpireIsRootProject>
+    <UmpireEngine Condition="'$(UmpireEngine)' == ''">$(_UmpireIsRootProject)</UmpireEngine>
   </PropertyGroup>
 
   <!-- Source mode (this repository): the engine is the output of its console entry, src/engine/Entries/Console/Engine.Console.csproj. The engine checks itself with its own
@@ -161,6 +162,16 @@
     <_UmpireDotnet Condition="'$(DOTNET_HOST_PATH)' != ''">$(DOTNET_HOST_PATH)</_UmpireDotnet>
     <_UmpireDotnet Condition="'$(_UmpireDotnet)' == ''">dotnet</_UmpireDotnet>
   </PropertyGroup>
+  <!-- A switch that turns off the check of a root project gives one info line (UMP030005), so the build output shows it. -->
+  <Target Name="_UmpireCheckOff" AfterTargets="Build"
+          Condition="'$(_UmpireIsRootProject)' == 'true' and ('$(UmpireEngine)' != 'true' or '$(UmpireCheck)' == 'false') and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <PropertyGroup>
+      <_UmpireOffSwitch Condition="'$(UmpireEngine)' != 'true'">UmpireEngine=false</_UmpireOffSwitch>
+      <_UmpireOffSwitch Condition="'$(UmpireEngine)' == 'true'">UmpireCheck=false</_UmpireOffSwitch>
+    </PropertyGroup>
+    <Message Importance="high" Text="umpire: UMP030005: The architecture check of $(MSBuildProjectName) did not run: $(_UmpireOffSwitch) turns it off." />
+  </Target>
+
   <!-- The check state is in State/ (umpire.paths.state of the root .umpireconfig, default State). The analyzer writes the
        facts file of each project in State/Facts/. The build job writes State/Definitions/ and State/Stamps/. The optional
        property UmpireStateFolder gives another State/ folder (the engine option state). -->
