@@ -11,10 +11,10 @@ public static class RelationText {
     const char ArgsSeparator = ',';
     const char At = '@';
 
-    static readonly Dictionary<string, Access> Accesses =
+    static readonly Dictionary<string, Access> accesses =
         new[] { Access.Internal, Access.Public }.ToDictionary(AccessText, access => access, StringComparer.Ordinal);
 
-    static readonly Dictionary<string, RelationKind> Kinds =
+    static readonly Dictionary<string, RelationKind> kinds =
         Enum.GetValues(typeof(RelationKind)).Cast<RelationKind>()
             .ToDictionary(KindText, kind => kind, StringComparer.Ordinal);
 
@@ -43,7 +43,7 @@ public static class RelationText {
             throw new FormatException($"The relation \"{line}\" is not a head and a target.");
         }
         var tokens = TagText.Split(line.Substring(0, end));
-        if (tokens[0].IsQuoted || !Kinds.TryGetValue(tokens[0].Text, out var kind)) {
+        if (tokens[0].IsQuoted || !kinds.TryGetValue(tokens[0].Text, out var kind)) {
             throw new FormatException($"The relation \"{line}\" has no known kind.");
         }
         Access? access = null;
@@ -51,7 +51,7 @@ public static class RelationText {
         foreach (var token in tokens.Skip(1)) {
             if (token.IsQuoted && member is null) {
                 member = token.Text;
-            } else if (!token.IsQuoted && access is null && Accesses.TryGetValue(token.Text, out var found)) {
+            } else if (!token.IsQuoted && access is null && accesses.TryGetValue(token.Text, out var found)) {
                 access = found;
             } else {
                 throw new FormatException($"The relation \"{line}\" has the unknown part \"{token.Text}\".");

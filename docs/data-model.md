@@ -126,7 +126,7 @@ The examples are copies of the files.
 |---|---|
 | `id` | The full type name of the definition. The file name is `<id>.definition.json` |
 | `data` | The definition data: the fields below |
-| `version` | 10 |
+| `version` | 9 |
 | `name` | Index of the definition type |
 | `kernel` | Index of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
 | `tags` | The option tags of the definition, for example `permission:allow` |
