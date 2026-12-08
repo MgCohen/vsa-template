@@ -6,11 +6,17 @@
        come from source by path, so a project gets the same build as a consumer. Only a project file with a PackageReference
        to an Umpire package uses source mode (UmpireSourceMode). Another project of the folder, for example a fixture of the
        engine core, stays a plain .NET project. -->
+  <!-- Each app of this repository is a block: its Directory.Build.props sets UmpireBlock to its folder and then imports this
+       file. A block has its own artifacts folder, and its projects are not packages, except the tool (Umpire.Cli). -->
+  <PropertyGroup>
+    <UmpireFrameworkSourceDir Condition="'$(UmpireFrameworkSourceDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..'))</UmpireFrameworkSourceDir>
+    <ArtifactsPath Condition="'$(UmpireBlock)' != ''">$(UmpireBlock)artifacts</ArtifactsPath>
+    <IsPackable Condition="'$(IsPackable)' == ''">false</IsPackable>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(UmpireSourceMode)' == '' and Exists('$(MSBuildProjectFullPath)')">
     <UmpireSourceMode>$([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('$(MSBuildProjectFullPath)')), '&lt;PackageReference\s+Include\s*=\s*[\x22\x27]Umpire([.][^\x22\x27]*)?[\x22\x27]'))</UmpireSourceMode>
   </PropertyGroup>
   <PropertyGroup Condition="'$(UmpireSourceMode)' == 'True'">
-    <UmpireFrameworkSourceDir Condition="'$(UmpireFrameworkSourceDir)' == ''">$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..'))</UmpireFrameworkSourceDir>
     <UmpireVersion Condition="'$(UmpireVersion)' == ''">$(Version)</UmpireVersion>
     <!-- The apps of this repository also check the recommended .NET rules. The framework projects use the default analysis level. -->
     <AnalysisLevel Condition="'$(AnalysisLevel)' == ''">latest-recommended</AnalysisLevel>

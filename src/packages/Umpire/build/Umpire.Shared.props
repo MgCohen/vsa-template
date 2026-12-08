@@ -1,0 +1,24 @@
+<Project>
+  <!-- The settings that the projects of an app share with the framework projects of this repository. Umpire.props imports
+       this file, and the root Directory.Build.props of this repository imports it too. -->
+  <PropertyGroup>
+    <_UmpireSharedProps>true</_UmpireSharedProps>
+  </PropertyGroup>
+
+  <!-- The global properties that a project does not give to a project that it builds for its own use (a definition, the
+       analyzer entry): that project builds with its own target framework and in its own output folder. -->
+  <PropertyGroup>
+    <_UmpireOwnBuildRemovedProperties>TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath</_UmpireOwnBuildRemovedProperties>
+  </PropertyGroup>
+
+  <!-- No commit SHA in a DLL of a Debug build. A State/ stamp hashes the app DLLs. With the SHA, each commit changes
+       each DLL and each stamp, so the State/ files committed from a build are stale after their own commit (#508, #530). The
+       SHA comes from two places: the informational version (in each configuration), and the SourceLink data of the PDB, whose
+       ID is in the DLL. A Release build keeps SourceLink. The SDK sets the default Debug only after this file, so the
+       condition is != Release. A value that the app sets in its Directory.Build.props wins. An explicit reference to a
+       SourceLink package can set EnableSourceControlManagerQueries before this file, and then its value wins. -->
+  <PropertyGroup>
+    <IncludeSourceRevisionInInformationalVersion Condition="'$(IncludeSourceRevisionInInformationalVersion)' == ''">false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceControlManagerQueries Condition="'$(EnableSourceControlManagerQueries)' == '' and '$(Configuration)' != 'Release'">false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>

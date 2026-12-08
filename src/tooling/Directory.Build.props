@@ -4,9 +4,7 @@
        Templates/ is its own block: its Directory.Build.props imports the root file and not this file. -->
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
   <PropertyGroup>
-    <UmpireFrameworkSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireFrameworkSourceDir>
     <UmpireBlock>$(MSBuildThisFileDirectory)</UmpireBlock>
-    <ArtifactsPath>$(UmpireBlock)artifacts</ArtifactsPath>
   </PropertyGroup>
-  <Import Project="$(UmpireFrameworkSourceDir)src/packages/SourceMode/Umpire.SourceMode.props" />
+  <Import Project="$(MSBuildThisFileDirectory)../packages/SourceMode/Umpire.SourceMode.props" />
 </Project>

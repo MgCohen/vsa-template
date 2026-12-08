@@ -75,7 +75,7 @@
     <_UmpirePackDefinitionProject Remove="@(ProjectReference)" />
     <ProjectReference Include="@(_UmpirePackDefinitionProject->Distinct())" ReferenceOutputAssembly="false" Private="false"
                       OutputItemType="_UmpirePackDefinitionOutput" SkipGetTargetFrameworkProperties="true"
-                      GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath;UmpireAnalyzerBuild" />
+                      GlobalPropertiesToRemove="$(_UmpireOwnBuildRemovedProperties);UmpireAnalyzerBuild" />
   </ItemGroup>
 
 </Project>

@@ -45,7 +45,7 @@
     <_UmpireDefinitionProject Include="**/Definition/*.csproj" Exclude="$(MSBuildProjectFile);$(_UmpireNotSource);@(_UmpireNestedOwner->'%(RelativeDir)**/Definition/*.csproj')" />
     <ProjectReference Include="@(_UmpireDefinitionProject)" ReferenceOutputAssembly="false" Private="false"
                       OutputItemType="_UmpireDefinition" SkipGetTargetFrameworkProperties="true" UmpireAdded="true"
-                      GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />
+                      GlobalPropertiesToRemove="$(_UmpireOwnBuildRemovedProperties)" />
     <_UmpirePackKernel Include="App/Packs/*/Kernel/*.csproj" Exclude="@(ProjectReference)" />
     <ProjectReference Include="@(_UmpirePackKernel)" UmpireAdded="true" GlobalPropertiesToRemove="OutputPath;OutDir;_CommandLineDefinedOutputPath" />
   </ItemGroup>
@@ -61,7 +61,7 @@
     </ItemGroup>
     <MSBuild Projects="@(_UmpireAddedReference)" Targets="Restore" Condition="'@(_UmpireAddedReference)' != ''"
              Properties="MSBuildRestoreSessionId=$([System.Guid]::NewGuid());_UmpireAddedReferencesRestored=true"
-             RemoveProperties="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath" />
+             RemoveProperties="$(_UmpireOwnBuildRemovedProperties)" />
     <PropertyGroup>
       <_UmpireAddedReferencesRestored>true</_UmpireAddedReferencesRestored>
     </PropertyGroup>

@@ -37,12 +37,16 @@
   </PropertyGroup>
 
   <!-- Each NUnit test project of this repository can write a TRX file with the time of each test (the option report-trx, see docs/testing.md).
-       The templates have no central package versions, so they give the version. A consumer test project does not get this package. -->
-  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' == 'true'">
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' != 'true'">
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.4.1" />
+       The templates have no central package versions, so the version is here and not in Directory.Packages.props. With central
+       versions, it is a VersionOverride. A consumer test project does not get this package. -->
+  <PropertyGroup>
+    <_UmpireTrxReportVersion>2.4.1</_UmpireTrxReportVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true'">
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport">
+      <Version Condition="'$(ManagePackageVersionsCentrally)' != 'true'">$(_UmpireTrxReportVersion)</Version>
+      <VersionOverride Condition="'$(ManagePackageVersionsCentrally)' == 'true'">$(_UmpireTrxReportVersion)</VersionOverride>
+    </PackageReference>
   </ItemGroup>
 
   <!-- A bundle compiles the source files of its parts (src/packages/Directory.Build.targets). This target gives them. -->

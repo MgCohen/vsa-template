@@ -41,13 +41,15 @@
     <PropertyGroup>
       <_UmpireEngineDir>@(_UmpireEngineTarget->'%(RootDir)%(Directory)'->Distinct())</_UmpireEngineDir>
       <_UmpireAnalyzerDir>@(_UmpireAnalyzerTarget->'%(RootDir)%(Directory)'->Distinct())</_UmpireAnalyzerDir>
+      <_UmpireAnalyzerCompilerFiles>$([MSBuild]::Unescape($(_UmpireAnalyzerDir)$(_UmpireCompilerFiles.Replace(';', ';$(_UmpireAnalyzerDir)'))))</_UmpireAnalyzerCompilerFiles>
     </PropertyGroup>
     <ItemGroup>
       <_UmpireEngineFile Include="$(_UmpireEngineDir)**" Exclude="$(_UmpireEngineDir)**/*.pdb;$(_UmpireEngineDir).umpireconfig;$(_UmpireEngineDir)umpire-definitions/**" />
       <None Include="@(_UmpireEngineFile)" Pack="true" PackagePath="tools/net8.0/%(RecursiveDir)" Visible="false" />
+      <!-- The compiler gives some DLLs, so the package does not hold them (Umpire.EngineAnalyzer.targets). -->
       <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)*.dll;$(_UmpireAnalyzerDir)Umpire.Engine.Analyzer.deps.json"
-                           Exclude="$(_UmpireAnalyzerDir)Microsoft.CodeAnalysis*.dll;$(_UmpireAnalyzerDir)System.*.dll" />
-      <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)System.Reflection.MetadataLoadContext.dll" />
+                           Exclude="$(_UmpireAnalyzerCompilerFiles)" />
+      <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)$(_UmpireCompilerFileKept)" />
       <None Include="@(_UmpireAnalyzerFile)" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false" />
     </ItemGroup>
   </Target>
