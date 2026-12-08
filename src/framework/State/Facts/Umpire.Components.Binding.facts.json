@@ -161,20 +161,10 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -208,903 +198,201 @@
     {
       "ref": "Umpire.Binding.BindPlan, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/BindPlan.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["Components/Binding/BindPlan.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.Dictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "plans"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Invoke(System.Object,System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.MethodInfo, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": ".ctor(System.Type,System.Reflection.MethodInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.MethodInfo, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "bind"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": ".ctor(System.Type,System.Reflection.MethodInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Find(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "plans"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Target"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Invoke(System.Object,System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding",
-          "args": [],
-          "access": "Internal",
-          "member": "Find(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding",
-          "args": [],
-          "access": "Internal",
-          "member": "plans"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Type)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.IEnumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MethodBase, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.TargetInvocationException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.ExceptionServices.ExceptionDispatchInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.IBindable`1, Umpire.Components.Binding",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Collections.Generic.Dictionary`2, netstandard", "args": [], "access": "Internal", "member": "plans"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Invoke(System.Object,System.Object)"},
+        {"kind": "Expose", "target": "System.Reflection.MethodInfo, netstandard", "args": [], "access": "Internal", "member": ".ctor(System.Type,System.Reflection.MethodInfo)"},
+        {"kind": "Expose", "target": "System.Reflection.MethodInfo, netstandard", "args": [], "access": "Internal", "member": "bind"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Internal", "member": ".ctor(System.Type,System.Reflection.MethodInfo)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Internal", "member": "Find(System.Type)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Internal", "member": "plans"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Public", "member": "Of(System.Type)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Public", "member": "Target"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Invoke(System.Object,System.Object)"},
+        {"kind": "Expose", "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding", "args": [], "access": "Internal", "member": "Find(System.Type)"},
+        {"kind": "Expose", "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding", "args": [], "access": "Internal", "member": "plans"},
+        {"kind": "Expose", "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding", "args": [], "access": "Public", "member": "Of(System.Type)"},
+        {"kind": "Use", "target": "System.Collections.IEnumerable, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Exception, netstandard", "args": []},
+        {"kind": "Use", "target": "System.InvalidOperationException, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Reflection.MethodBase, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Reflection.TargetInvocationException, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Runtime.ExceptionServices.ExceptionDispatchInfo, netstandard", "args": []},
+        {"kind": "Use", "target": "System.String, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.IBindable`1, Umpire.Components.Binding", "args": []}
       ]
     },
     {
       "ref": "Umpire.Binding.Binder, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/Binder.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["Components/Binding/Binder.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Binding.IBinder, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,Umpire.Binding.FactoryRegistry)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object,System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object,System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.FactoryRegistry, Umpire.Components.Binding",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,Umpire.Binding.FactoryRegistry)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Func`2, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Func`3, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Type, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "Umpire.Binding.IBinder, Umpire.Components.Binding", "args": []},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,Umpire.Binding.FactoryRegistry)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object,System.Object)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object,System.Object)"},
+        {"kind": "Expose", "target": "Umpire.Binding.FactoryRegistry, Umpire.Components.Binding", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,Umpire.Binding.FactoryRegistry)"},
+        {"kind": "Use", "target": "System.Func`2, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Func`3, netstandard", "args": []},
+        {"kind": "Use", "target": "System.InvalidOperationException, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Reflection.MemberInfo, netstandard", "args": []},
+        {"kind": "Use", "target": "System.String, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Type, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.BindPlan, Umpire.Components.Binding", "args": []}
       ]
     },
     {
       "ref": "Umpire.Binding.BindingServiceCollectionExtensions, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/BindingServiceCollectionExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
+      "paths": ["Components/Binding/BindingServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Internal",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Internal",
-          "member": "AddProduct(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Internal",
-          "member": "Registry(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "AddBinding(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<TService,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`3<System.IServiceProvider,TArg,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Internal",
-          "member": "EnsureNoDisposableTransient(Microsoft.Extensions.DependencyInjection.ServiceDescriptor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<TService,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`3, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`3<System.IServiceProvider,TArg,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`3<System.IServiceProvider,TArg,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "AddProduct(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "AddProduct(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "EnsureNoDisposableTransient(Microsoft.Extensions.DependencyInjection.ServiceDescriptor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.FactoryRegistry, Umpire.Components.Binding",
-          "args": [],
-          "access": "Internal",
-          "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.FactoryRegistry, Umpire.Components.Binding",
-          "args": [],
-          "access": "Internal",
-          "member": "Registry(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceLifetime, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.ArgumentNullException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IDisposable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.Binder, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.IBinder, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.IFactory`1, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Binding.IFactory`2, Umpire.Components.Binding",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Internal", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Internal", "member": "AddProduct(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Internal", "member": "Registry(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "AddBinding(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<TService,T>)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`3<System.IServiceProvider,TArg,T>)"},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Internal", "member": "EnsureNoDisposableTransient(Microsoft.Extensions.DependencyInjection.ServiceDescriptor)"},
+        {"kind": "Expose", "target": "System.Func`2, netstandard", "args": [], "access": "Internal", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "System.Func`2, netstandard", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "System.Func`2, netstandard", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<TService,T>)"},
+        {"kind": "Expose", "target": "System.Func`3, netstandard", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`3<System.IServiceProvider,TArg,T>)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Internal", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Func`3<System.IServiceProvider,TArg,T>)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Internal", "member": "AddProduct(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "AddProduct(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "EnsureNoDisposableTransient(Microsoft.Extensions.DependencyInjection.ServiceDescriptor)"},
+        {"kind": "Expose", "target": "Umpire.Binding.FactoryRegistry, Umpire.Components.Binding", "args": [], "access": "Internal", "member": "AddFactory(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Binding.FactoryRegistry,System.Func`2<System.IServiceProvider,T>)"},
+        {"kind": "Expose", "target": "Umpire.Binding.FactoryRegistry, Umpire.Components.Binding", "args": [], "access": "Internal", "member": "Registry(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
+        {"kind": "Use", "target": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions", "args": []},
+        {"kind": "Use", "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions", "args": []},
+        {"kind": "Use", "target": "Microsoft.Extensions.DependencyInjection.ServiceLifetime, Microsoft.Extensions.DependencyInjection.Abstractions", "args": []},
+        {"kind": "Use", "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions", "args": []},
+        {"kind": "Use", "target": "System.ArgumentNullException, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Collections.Generic.IEnumerable`1, netstandard", "args": []},
+        {"kind": "Use", "target": "System.IDisposable, netstandard", "args": []},
+        {"kind": "Use", "target": "System.InvalidOperationException, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Linq.Enumerable, netstandard", "args": []},
+        {"kind": "Use", "target": "System.String, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.Binder, Umpire.Components.Binding", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1, Umpire.Components.Binding", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2, Umpire.Components.Binding", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.IBinder, Umpire.Components.Binding", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.IFactory`1, Umpire.Components.Binding", "args": []},
+        {"kind": "Use", "target": "Umpire.Binding.IFactory`2, Umpire.Components.Binding", "args": []}
       ]
     },
     {
       "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/BindingServiceCollectionExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed"
-      ],
+      "paths": ["Components/Binding/BindingServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Binding.IFactory`1, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,System.Func`2<System.IServiceProvider,T>,Umpire.Binding.IBinder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,System.Func`2<System.IServiceProvider,T>,Umpire.Binding.IBinder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.IBinder, Umpire.Components.Binding",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,System.Func`2<System.IServiceProvider,T>,Umpire.Binding.IBinder)"
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "Umpire.Binding.IFactory`1, Umpire.Components.Binding", "args": []},
+        {"kind": "Expose", "target": "System.Func`2, netstandard", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,System.Func`2<System.IServiceProvider,T>,Umpire.Binding.IBinder)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,System.Func`2<System.IServiceProvider,T>,Umpire.Binding.IBinder)"},
+        {"kind": "Expose", "target": "Umpire.Binding.IBinder, Umpire.Components.Binding", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,System.Func`2<System.IServiceProvider,T>,Umpire.Binding.IBinder)"}
       ]
     },
     {
       "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/BindingServiceCollectionExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed"
-      ],
+      "paths": ["Components/Binding/BindingServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Binding.IFactory`2, Umpire.Components.Binding",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`3, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,System.Func`3<System.IServiceProvider,TArg,T>,Umpire.Binding.IBinder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,System.Func`3<System.IServiceProvider,TArg,T>,Umpire.Binding.IBinder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Binding.IBinder, Umpire.Components.Binding",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider,System.Func`3<System.IServiceProvider,TArg,T>,Umpire.Binding.IBinder)"
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "Umpire.Binding.IFactory`2, Umpire.Components.Binding", "args": []},
+        {"kind": "Expose", "target": "System.Func`3, netstandard", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,System.Func`3<System.IServiceProvider,TArg,T>,Umpire.Binding.IBinder)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,System.Func`3<System.IServiceProvider,TArg,T>,Umpire.Binding.IBinder)"},
+        {"kind": "Expose", "target": "Umpire.Binding.IBinder, Umpire.Components.Binding", "args": [], "access": "Public", "member": ".ctor(System.IServiceProvider,System.Func`3<System.IServiceProvider,TArg,T>,Umpire.Binding.IBinder)"}
       ]
     },
     {
       "ref": "Umpire.Binding.FactoryRegistry, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/FactoryRegistry.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["Components/Binding/FactoryRegistry.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.Dictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "argumentCreators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.Dictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "creators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "creators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Creator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`3, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "argumentCreators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`3, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`3, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ArgumentCreator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "argumentCreators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "creators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ArgumentCreator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Creator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "argumentCreators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "creators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ArgumentCreator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Creator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "argumentCreators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "creators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ArgumentCreator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Creator(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Collections.Generic.Dictionary`2, netstandard", "args": [], "access": "Internal", "member": "argumentCreators"},
+        {"kind": "Expose", "target": "System.Collections.Generic.Dictionary`2, netstandard", "args": [], "access": "Internal", "member": "creators"},
+        {"kind": "Expose", "target": "System.Func`2, netstandard", "args": [], "access": "Internal", "member": "creators"},
+        {"kind": "Expose", "target": "System.Func`2, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"},
+        {"kind": "Expose", "target": "System.Func`2, netstandard", "args": [], "access": "Public", "member": "Creator(System.Type)"},
+        {"kind": "Expose", "target": "System.Func`3, netstandard", "args": [], "access": "Internal", "member": "argumentCreators"},
+        {"kind": "Expose", "target": "System.Func`3, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"},
+        {"kind": "Expose", "target": "System.Func`3, netstandard", "args": [], "access": "Public", "member": "ArgumentCreator(System.Type)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Internal", "member": "argumentCreators"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Internal", "member": "creators"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": "ArgumentCreator(System.Type)"},
+        {"kind": "Expose", "target": "System.IServiceProvider, netstandard", "args": [], "access": "Public", "member": "Creator(System.Type)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "argumentCreators"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "creators"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "ArgumentCreator(System.Type)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Creator(System.Type)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Internal", "member": "argumentCreators"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Internal", "member": "creators"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Public", "member": "ArgumentCreator(System.Type)"},
+        {"kind": "Expose", "target": "System.Type, netstandard", "args": [], "access": "Public", "member": "Creator(System.Type)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`2<System.IServiceProvider,System.Object>)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Add(System.Type,System.Func`3<System.IServiceProvider,System.Object,System.Object>)"}
       ]
     },
     {
       "ref": "Umpire.Binding.IBindable`1, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/IBindable.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
+      "paths": ["Components/Binding/IBindable.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(T)"
-        }
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Bind(T)"}
       ]
     },
     {
       "ref": "Umpire.Binding.IBinder, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/IBinder.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
+      "paths": ["Components/Binding/IBinder.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object,System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Bind(System.Object,System.Object)"
-        }
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object,System.Object)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Bind(System.Object,System.Object)"}
       ]
     },
     {
       "ref": "Umpire.Binding.IFactory`1, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/IFactory.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
+      "paths": ["Components/Binding/IFactory.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": []
     },
     {
       "ref": "Umpire.Binding.IFactory`2, Umpire.Components.Binding",
       "local": true,
-      "paths": [
-        "Components/Binding/IFactory.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
+      "paths": ["Components/Binding/IFactory.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": []
     }
   ],
-  "id": {
-    "project": "Umpire.Components.Binding"
-  }
+  "id": {"project": "Umpire.Components.Binding"}
 }

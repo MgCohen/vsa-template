@@ -87,11 +87,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -100,11 +96,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.SystemException, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.SystemException, netstandard", "args": []}
       ]
     },
     {
@@ -187,20 +179,10 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Config",
       "local": true,
-      "paths": [
-        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -237,11 +219,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Exception, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Exception, netstandard", "args": []}
       ]
     },
     {
@@ -268,220 +246,63 @@
     {
       "ref": "Umpire.Config.ConfigFloat, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/ConfigFloat.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["Components/Config/ConfigFloat.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsFinite"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Double, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Double,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Double, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Format(System.Double)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Double, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Value"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Double,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Format(System.Double)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Text"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Globalization.CultureInfo, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "IsFinite"},
+        {"kind": "Expose", "target": "System.Double, netstandard", "args": [], "access": "Public", "member": ".ctor(System.Double,System.String)"},
+        {"kind": "Expose", "target": "System.Double, netstandard", "args": [], "access": "Public", "member": "Format(System.Double)"},
+        {"kind": "Expose", "target": "System.Double, netstandard", "args": [], "access": "Public", "member": "Value"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.Double,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Format(System.Double)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Text"},
+        {"kind": "Use", "target": "System.Globalization.CultureInfo, netstandard", "args": []}
       ]
     },
     {
       "ref": "Umpire.Config.ConfigFormatException, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/ConfigFormatException.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["Components/Config/ConfigFormatException.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.FormatException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.Runtime.Serialization.ISerializable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Column"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Line"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Reason"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "SourceName"
-        }
+        {"kind": "Base", "target": "System.FormatException, netstandard", "args": []},
+        {"kind": "Implements", "target": "System.Runtime.Serialization.ISerializable, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Public", "member": "Column"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Public", "member": "Line"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Reason"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "SourceName"}
       ]
     },
     {
       "ref": "Umpire.Config.ConfigKey, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/ConfigKey.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["Components/Config/ConfigKey.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Config.ConfigKey, Umpire.Config"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Table"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.ConfigKey, Umpire.Config",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Config.ConfigKey, Umpire.Config"]},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Table"},
+        {"kind": "Use", "target": "Umpire.Config.ConfigKey, Umpire.Config", "args": []}
       ]
     },
     {
       "ref": "Umpire.Config.ConfigKeys, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/ConfigKeys.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
+      "paths": ["Components/Config/ConfigKeys.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigKey, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Messages"
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigKey, Umpire.Config", "args": [], "access": "Public", "member": "Messages"}
       ]
     },
     {
       "ref": "Umpire.Config.ConfigTable, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/ConfigTable.cs"
-      ],
+      "paths": ["Components/Config/ConfigTable.cs"],
       "tags": [
         "kind:class",
         "visibility:internal",
@@ -489,192 +310,44 @@
         "mutable:members:'FromHeader':'FromDottedKey':'IsInline'"
       ],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "FromDottedKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "FromHeader"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsInline"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.Dictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "index"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "index"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "index"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.String,System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Find(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "index"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.String,System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Entries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Find(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Spelling(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Add(System.String,System.Object)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "FromDottedKey"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "FromHeader"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "IsInline"},
+        {"kind": "Expose", "target": "System.Collections.Generic.Dictionary`2, netstandard", "args": [], "access": "Internal", "member": "index"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IReadOnlyList`1, netstandard", "args": [], "access": "Public", "member": "Entries"},
+        {"kind": "Expose", "target": "System.Collections.Generic.KeyValuePair`2, netstandard", "args": [], "access": "Internal", "member": "entries"},
+        {"kind": "Expose", "target": "System.Collections.Generic.KeyValuePair`2, netstandard", "args": [], "access": "Internal", "member": "index"},
+        {"kind": "Expose", "target": "System.Collections.Generic.KeyValuePair`2, netstandard", "args": [], "access": "Public", "member": "Entries"},
+        {"kind": "Expose", "target": "System.Collections.Generic.List`1, netstandard", "args": [], "access": "Internal", "member": "entries"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "entries"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "index"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Add(System.String,System.Object)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Entries"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Find(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "entries"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "index"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Add(System.String,System.Object)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Entries"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Find(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Spelling(System.String)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Add(System.String,System.Object)"},
+        {"kind": "Use", "target": "System.StringComparer, netstandard", "args": []}
       ]
     },
     {
       "ref": "Umpire.Config.IUmpireOptions, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/IUmpireOptions.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
+      "paths": ["Components/Config/IUmpireOptions.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigKey, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Key"
-        }
+        {"kind": "Expose", "target": "Umpire.Config.ConfigKey, Umpire.Config", "args": [], "access": "Public", "member": "Key"}
       ]
     },
     {
       "ref": "Umpire.Config.TomlCursor, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/TomlCursor.cs"
-      ],
+      "paths": ["Components/Config/TomlCursor.cs"],
       "tags": [
         "kind:class",
         "visibility:internal",
@@ -682,1323 +355,228 @@
         "mutable:members:'position':'Line':'Column'"
       ],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AtEnd"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AtLineEnd"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsControl(System.Char)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Starts(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "End"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Following"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Current"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Expect(System.Char,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsControl(System.Char)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "position"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Column"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Error(System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Line"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "source"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "text"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Describe()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Error(System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Error(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Expect(System.Char,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Starts(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "NewLine()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "SkipComment()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "EndLine()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Expect(System.Char,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Move()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "SkipBlank()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "SkipSpaces()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigFormatException, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Error(System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigFormatException, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Error(System.String)"
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "AtEnd"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "AtLineEnd"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "IsControl(System.Char)"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "Starts(System.String)"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "End"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "Following"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Public", "member": "Current"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Public", "member": "Expect(System.Char,System.String)"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Public", "member": "IsControl(System.Char)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "position"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Public", "member": "Column"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Public", "member": "Error(System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Public", "member": "Line"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "source"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "text"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Describe()"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Error(System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Error(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Expect(System.Char,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Starts(System.String)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "NewLine()"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "SkipComment()"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "EndLine()"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Expect(System.Char,System.String)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Move()"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "SkipBlank()"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "SkipSpaces()"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigFormatException, Umpire.Config", "args": [], "access": "Public", "member": "Error(System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigFormatException, Umpire.Config", "args": [], "access": "Public", "member": "Error(System.String)"}
       ]
     },
     {
       "ref": "Umpire.Config.TomlReader, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/TomlReader.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["Components/Config/TomlReader.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsBareKeyCharacter(System.Char)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "ByteOrderMark"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Dot"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsBareKeyCharacter(System.Char)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Keys(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Key(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Keys(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "KeyValue(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Header(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "KeyValue(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Header(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Key(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Keys(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "KeyValue(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.TomlValues, Umpire.Config",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "IsBareKeyCharacter(System.Char)"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "ByteOrderMark"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "Dot"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Public", "member": "IsBareKeyCharacter(System.Char)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.List`1, netstandard", "args": [], "access": "Internal", "member": "Keys(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Key(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Keys(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Read(System.String,System.String)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "KeyValue(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "Header(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Public", "member": "KeyValue(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Public", "member": "Read(System.String,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Dotted(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Existing(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Header(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Inner(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable,System.String,System.Int32,System.Int32,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Key(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Keys(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Public", "member": "KeyValue(Umpire.Config.TomlCursor,Umpire.Config.ConfigTable)"},
+        {"kind": "Use", "target": "System.StringComparison, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Text.StringBuilder, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Config.TomlValues, Umpire.Config", "args": []}
       ]
     },
     {
       "ref": "Umpire.Config.TomlValues, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/TomlValues.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["Components/Config/TomlValues.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsDigits(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsExponent(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsFloat(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsInteger(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Character(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "DigitSeparator"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "exponentMarks"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Array(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "CodePoint(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "FirstSurrogate"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "LastSurrogate"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "MaxCodePoint"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Unicode(Umpire.Config.TomlCursor,System.Int32,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int64, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Array(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Word(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Read(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "CodePoint(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Escape(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "False"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsDigits(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsExponent(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsFloat(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsInteger(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "NotMultiLine(Umpire.Config.TomlCursor,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "True"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Unicode(Umpire.Config.TomlCursor,System.Int32,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Unsupported(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "WithoutSeparators(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "BasicString(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "LiteralString(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "NotMultiLine(Umpire.Config.TomlCursor,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigFloat, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "InlineTable(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Array(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Character(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Escape(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "InlineTable(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "NotMultiLine(Umpire.Config.TomlCursor,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Unicode(Umpire.Config.TomlCursor,System.Int32,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Word(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "BasicString(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "LiteralString(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.TomlCursor, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Read(Umpire.Config.TomlCursor)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Double, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Globalization.CultureInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Globalization.NumberStyles, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Uri, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.TomlReader, Umpire.Config",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Internal", "member": "IsDigits(System.String)"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Internal", "member": "IsExponent(System.String)"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Internal", "member": "IsFloat(System.String)"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Internal", "member": "IsInteger(System.String)"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "Character(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "DigitSeparator"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "exponentMarks"},
+        {"kind": "Expose", "target": "System.Collections.Generic.List`1, netstandard", "args": [], "access": "Internal", "member": "Array(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "CodePoint(System.String)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "FirstSurrogate"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "LastSurrogate"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "MaxCodePoint"},
+        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Internal", "member": "Unicode(Umpire.Config.TomlCursor,System.Int32,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.Int64, netstandard", "args": [], "access": "Internal", "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "Array(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "Word(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Read(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "CodePoint(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Escape(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "False"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "IsDigits(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "IsExponent(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "IsFloat(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "IsInteger(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "NotMultiLine(Umpire.Config.TomlCursor,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "True"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Unicode(Umpire.Config.TomlCursor,System.Int32,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Unsupported(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "WithoutSeparators(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "BasicString(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "LiteralString(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "NotMultiLine(Umpire.Config.TomlCursor,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigFloat, Umpire.Config", "args": [], "access": "Internal", "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "InlineTable(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Array(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Character(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Escape(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Float(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "InlineTable(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Integer(Umpire.Config.TomlCursor,System.String,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "NotMultiLine(Umpire.Config.TomlCursor,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Unicode(Umpire.Config.TomlCursor,System.Int32,System.Int32,System.Int32)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Internal", "member": "Word(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Public", "member": "BasicString(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Public", "member": "LiteralString(Umpire.Config.TomlCursor)"},
+        {"kind": "Expose", "target": "Umpire.Config.TomlCursor, Umpire.Config", "args": [], "access": "Public", "member": "Read(Umpire.Config.TomlCursor)"},
+        {"kind": "Use", "target": "System.Double, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Globalization.CultureInfo, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Globalization.NumberStyles, netstandard", "args": []},
+        {"kind": "Use", "target": "System.StringComparison, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Text.StringBuilder, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Uri, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Config.TomlReader, Umpire.Config", "args": []}
       ]
     },
     {
       "ref": "Umpire.Config.UmpireConfig, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/UmpireConfig.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["Components/Config/UmpireConfig.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Separator"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "listSeparators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "reads"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Leaves(Umpire.Config.ConfigTable,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Lists(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Values()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Values(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "List(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Lists(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Leaves(Umpire.Config.ConfigTable,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Lists(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Values()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Values(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Node(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Text(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": ".ctor(Umpire.Config.ConfigTable,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Leaves(Umpire.Config.ConfigTable,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Load(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Node(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Parse(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Table(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Text(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "reads"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "FileName"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "FilePath"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Find(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "In(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "List(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Lists(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Value(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Values()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Values(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": ".ctor(Umpire.Config.ConfigTable,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Leaves(Umpire.Config.ConfigTable,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Table(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.ConfigTable, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "root"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig+Read, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "reads"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Load(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Parse(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Empty"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Find(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "In(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Boolean, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.IEnumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.DateTime, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Globalization.CultureInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.DirectoryInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int64, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.ConfigFloat, Umpire.Config",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.TomlReader, Umpire.Config",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "Separator"},
+        {"kind": "Expose", "target": "System.Char, netstandard", "args": [], "access": "Internal", "member": "listSeparators"},
+        {"kind": "Expose", "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard", "args": [], "access": "Internal", "member": "reads"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IEnumerable`1, netstandard", "args": [], "access": "Internal", "member": "Leaves(Umpire.Config.ConfigTable,System.String)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IEnumerable`1, netstandard", "args": [], "access": "Public", "member": "Lists(System.String)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IEnumerable`1, netstandard", "args": [], "access": "Public", "member": "Values()"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IEnumerable`1, netstandard", "args": [], "access": "Public", "member": "Values(System.String)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IReadOnlyList`1, netstandard", "args": [], "access": "Public", "member": "List(System.String)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IReadOnlyList`1, netstandard", "args": [], "access": "Public", "member": "Lists(System.String)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.KeyValuePair`2, netstandard", "args": [], "access": "Internal", "member": "Leaves(Umpire.Config.ConfigTable,System.String)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.KeyValuePair`2, netstandard", "args": [], "access": "Public", "member": "Lists(System.String)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.KeyValuePair`2, netstandard", "args": [], "access": "Public", "member": "Values()"},
+        {"kind": "Expose", "target": "System.Collections.Generic.KeyValuePair`2, netstandard", "args": [], "access": "Public", "member": "Values(System.String)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "Node(System.String)"},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Internal", "member": "Text(System.Object)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": ".ctor(Umpire.Config.ConfigTable,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Leaves(Umpire.Config.ConfigTable,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Load(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Node(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Parse(System.String,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Table(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "Text(System.Object)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Internal", "member": "reads"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "FileName"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "FilePath"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Find(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "In(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "List(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Lists(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Parse(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Value(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Values()"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Values(System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": ".ctor(Umpire.Config.ConfigTable,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "Leaves(Umpire.Config.ConfigTable,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "Table(System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.ConfigTable, Umpire.Config", "args": [], "access": "Internal", "member": "root"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig+Read, Umpire.Config", "args": [], "access": "Internal", "member": "reads"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Internal", "member": "Load(System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Internal", "member": "Parse(System.String,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Public", "member": "Empty"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Public", "member": "Find(System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Public", "member": "In(System.String)"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Public", "member": "Parse(System.String)"},
+        {"kind": "Use", "target": "System.Boolean, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Collections.Generic.List`1, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Collections.IEnumerable, netstandard", "args": []},
+        {"kind": "Use", "target": "System.DateTime, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Globalization.CultureInfo, netstandard", "args": []},
+        {"kind": "Use", "target": "System.IO.DirectoryInfo, netstandard", "args": []},
+        {"kind": "Use", "target": "System.IO.File, netstandard", "args": []},
+        {"kind": "Use", "target": "System.IO.FileSystemInfo, netstandard", "args": []},
+        {"kind": "Use", "target": "System.IO.Path, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Int64, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Linq.Enumerable, netstandard", "args": []},
+        {"kind": "Use", "target": "System.StringComparer, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Config.ConfigFloat, Umpire.Config", "args": []},
+        {"kind": "Use", "target": "Umpire.Config.TomlReader, Umpire.Config", "args": []}
       ]
     },
     {
       "ref": "Umpire.Config.UmpireConfig+Read, Umpire.Config",
       "local": true,
-      "paths": [
-        "Components/Config/UmpireConfig.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
+      "paths": ["Components/Config/UmpireConfig.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Config.UmpireConfig+Read, Umpire.Config"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int64, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int64,Umpire.Config.UmpireConfig)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int64, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Written"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int64,Umpire.Config.UmpireConfig)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Public",
-          "member": "Config"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.UmpireConfig+Read, Umpire.Config",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Config.UmpireConfig+Read, Umpire.Config"]},
+        {"kind": "Expose", "target": "System.Int64, netstandard", "args": [], "access": "Public", "member": ".ctor(System.Int64,Umpire.Config.UmpireConfig)"},
+        {"kind": "Expose", "target": "System.Int64, netstandard", "args": [], "access": "Public", "member": "Written"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Public", "member": ".ctor(System.Int64,Umpire.Config.UmpireConfig)"},
+        {"kind": "Expose", "target": "Umpire.Config.UmpireConfig, Umpire.Config", "args": [], "access": "Public", "member": "Config"},
+        {"kind": "Use", "target": "Umpire.Config.UmpireConfig+Read, Umpire.Config", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Umpire.Config"
-  }
+  "id": {"project": "Umpire.Config"}
 }

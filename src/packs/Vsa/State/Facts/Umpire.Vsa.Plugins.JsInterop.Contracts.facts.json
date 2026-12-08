@@ -28,20 +28,10 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Plugins.JsInterop.Contracts",
       "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -75,522 +65,115 @@
     {
       "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa.Plugins.JsInterop.Contracts",
       "local": true,
-      "paths": [
-        "Plugins/JsInterop/Contracts/Commands/AskConfirm.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["Plugins/JsInterop/Contracts/Commands/AskConfirm.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": [
-            "System.Boolean, netstandard"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-            "System.Boolean, netstandard"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "System.Boolean, netstandard"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-          "args": [
-            "System.Boolean, netstandard"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Function"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Text"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Boolean, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": ["System.Boolean, netstandard"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa.Plugins.JsInterop.Contracts"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "System.Boolean, netstandard"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["System.Boolean, netstandard"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands", "args": ["System.Boolean, netstandard"]},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Arguments"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Function"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Text"},
+        {"kind": "Use", "target": "System.Boolean, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.AskConfirm, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa.Plugins.JsInterop.Contracts",
       "local": true,
-      "paths": [
-        "Plugins/JsInterop/Contracts/Commands/CopyText.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["Plugins/JsInterop/Contracts/Commands/CopyText.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Function"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Text"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa.Plugins.JsInterop.Contracts"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Arguments"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Function"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Text"},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.CopyText, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
       "local": true,
-      "paths": [
-        "Plugins/JsInterop/Contracts/Commands/JsCommand.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "record"
-      ],
+      "paths": ["Plugins/JsInterop/Contracts/Commands/JsCommand.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Function"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands", "args": []},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Arguments"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Function"},
+        {"kind": "Use", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa.Plugins.JsInterop.Contracts",
       "local": true,
-      "paths": [
-        "Plugins/JsInterop/Contracts/Commands/OpenTab.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["Plugins/JsInterop/Contracts/Commands/OpenTab.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Function"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NewTab"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoOpener"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Url"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa.Plugins.JsInterop.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Arguments"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Function"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "NewTab"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "NoOpener"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Url"},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.OpenTab, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa.Plugins.JsInterop.Contracts",
       "local": true,
-      "paths": [
-        "Plugins/JsInterop/Contracts/Commands/ReadLocal.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["Plugins/JsInterop/Contracts/Commands/ReadLocal.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": [
-            "System.String, netstandard"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-            "System.String, netstandard"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "System.String, netstandard"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-          "args": [
-            "System.String, netstandard"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Function"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Key"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": ["System.String, netstandard"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "System.String, netstandard"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa.Plugins.JsInterop.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["System.String, netstandard"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands", "args": ["System.String, netstandard"]},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Arguments"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Function"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Key"},
+        {"kind": "Use", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.ReadLocal, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa.Plugins.JsInterop.Contracts",
       "local": true,
-      "paths": [
-        "Plugins/JsInterop/Contracts/Commands/WriteLocal.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["Plugins/JsInterop/Contracts/Commands/WriteLocal.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Function"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Key"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Value"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts", "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa.Plugins.JsInterop.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Expose", "target": "System.Object, netstandard", "args": [], "access": "Public", "member": "Arguments"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": ".ctor(System.String,System.String)"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Function"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Key"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Value"},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.WriteLocal, Umpire.Vsa.Plugins.JsInterop.Contracts", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Umpire.Vsa.Plugins.JsInterop.Contracts"
-  }
+  "id": {"project": "Umpire.Vsa.Plugins.JsInterop.Contracts"}
 }

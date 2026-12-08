@@ -7,19 +7,10 @@
     {
       "ref": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel, SamplePack.Kernel",
       "local": true,
-      "paths": [
-        "Templates/App/Packs/SamplePack/Kernel/SamplePackKernel.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public"
-      ],
+      "paths": ["Templates/App/Packs/SamplePack/Kernel/SamplePackKernel.cs"],
+      "tags": ["kind:class", "visibility:public"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition", "args": []}
       ]
     },
     {
@@ -32,20 +23,10 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, SamplePack.Kernel",
       "local": true,
-      "paths": [
-        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -54,11 +35,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -67,15 +44,9 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.Kernel, Umpire.Kernels",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Kernels.Kernel, Umpire.Kernels", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "SamplePack.Kernel"
-  }
+  "id": {"project": "SamplePack.Kernel"}
 }

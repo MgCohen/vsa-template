@@ -14,43 +14,21 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Domain",
       "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
       "local": true,
-      "paths": [
-        "Kernel/Domain/Entity.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract"
-      ],
+      "paths": ["Kernel/Domain/Entity.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Umpire.Vsa.Domain"
-  }
+  "id": {"project": "Umpire.Vsa.Domain"}
 }
