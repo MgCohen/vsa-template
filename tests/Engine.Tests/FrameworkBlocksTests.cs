@@ -27,7 +27,8 @@ public sealed class FrameworkBlocksTests {
             await File.WriteAllTextAsync(Path.Combine(job, ".umpireconfig"), "");
             await File.WriteAllTextAsync(Path.Combine(other, ".umpireconfig"), "");
             var state = Path.Combine(job, "State");
-            var options = new RunOptions { State = state, ConfiguredState = state, ConfiguredRoot = job };
+            var options = new RunOptions();
+            options.Use(new CheckSettings([], [], ProjectChecks: true, state) { Root = job }, state);
 
             var own = options.StateOf(other);
 

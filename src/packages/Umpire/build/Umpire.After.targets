@@ -134,7 +134,8 @@
        (jobs build): the engine reads .umpireconfig (for example umpire.check.mode) and decides what to check. Its Changes
        operation skips the check when no input changed. -p:UmpireCheck=false stops the call for one build. A finding is a warning (mode Warn). The key
        umpire.check.mode = "Error" makes it an error. -p:UmpireCheckMode gives the mode for one build, and it wins over the key.
-       The hook reads the key itself only for its own codes, UMP030003 and UMP030004. UmpireBlock gives the block folder (this repository has one global.json for
+       The hook does not read .umpireconfig: its own codes, UMP030003 and UMP030004, are errors, and -p:UmpireCheckMode=Warn makes
+       them warnings, because a check that cannot run reads no key. UmpireBlock gives the block folder (this repository has one global.json for
        many apps). -->
   <PropertyGroup>
     <UmpireEngineRollForward Condition="'$(UmpireEngineRollForward)' == ''">LatestMajor</UmpireEngineRollForward>
@@ -166,13 +167,8 @@
       <_UmpireDefinitionEntries>@(UmpireDefinitionEntry->Distinct())</_UmpireDefinitionEntries>
       <_UmpireDefinitionsArgument Condition="'$(_UmpireDefinitionEntries)' != ''"> --definitions &quot;$(_UmpireDefinitionEntries.Replace('\;', ';').TrimEnd('\'))&quot;</_UmpireDefinitionsArgument>
     </PropertyGroup>
-    <PropertyGroup Condition="'$(UmpireCheckMode)' != ''">
-      <_UmpireHookMode>$(UmpireCheckMode)</_UmpireHookMode>
-    </PropertyGroup>
-    <PropertyGroup Condition="'$(UmpireCheckMode)' == '' and '$(UmpireConfigFile)' != '' and Exists('$(UmpireConfigFile)')">
-      <_UmpireConfigText>$([System.IO.File]::ReadAllText('$(UmpireConfigFile)'))</_UmpireConfigText>
-      <_UmpireErrorMode>$([System.Text.RegularExpressions.Regex]::IsMatch('$(_UmpireConfigText)', '(?im)^[ \t]*(umpire[.]check[.]mode|[[][ \t]*umpire[.]check[ \t]*[]](?:(?!^[ \t]*[[])[^$])*?^[ \t]*mode|[[][ \t]*umpire[ \t]*[]](?:(?!^[ \t]*[[])[^$])*?^[ \t]*check[.]mode)[ \t]*=[ \t]*.error.'))</_UmpireErrorMode>
-      <_UmpireHookMode Condition="'$(_UmpireErrorMode)' == 'True'">Error</_UmpireHookMode>
+    <PropertyGroup>
+      <_UmpireHookWarns Condition="'$(UmpireCheckMode)' == 'Warn'">true</_UmpireHookWarns>
     </PropertyGroup>
     <PropertyGroup>
       <_UmpireEngineFound Condition="Exists('$(UmpireEngineFile)')">true</_UmpireEngineFound>
@@ -181,12 +177,12 @@
       <_UmpireNoEngine Condition="'$(UmpireFrameworkSourceDir)' == '' and '$(UmpireEngineFile)' != ''">$(_UmpireNoEngine) Restore the project again, so the package Umpire.Engine is complete.</_UmpireNoEngine>
       <_UmpireNoEngine Condition="'$(UmpireFrameworkSourceDir)' != ''">$(_UmpireNoEngine) Build src/engine/Entries/Console/Engine.Console.csproj with the same configuration, or give UmpireEngineFile.</_UmpireNoEngine>
     </PropertyGroup>
-    <Error Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookMode)' == 'Error'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
-    <Warning Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookMode)' != 'Error'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
+    <Error Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookWarns)' != 'true'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
+    <Warning Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookWarns)' == 'true'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
     <!-- Exec reads each canonical error line and warning line, so an error line fails the build and a warning line does not.
          The exit code 1 with a finding line (": error <CODE>: " or ": warning <CODE>: ") is a run with findings. Each other
-         exit code that is not 0 is an engine crash, for example an exception or a missing runtime: UMP030004, an error in
-         the mode Error, else a warning. The engine targets net8.0 and loads the definition of the
+         exit code that is not 0 is an engine crash, for example an exception or a missing runtime: UMP030004, an error, and a
+         warning with -p:UmpireCheckMode=Warn. The engine targets net8.0 and loads the definition of the
          app, so it runs on the newest installed runtime (LatestMajor): RollForward Major alone selects .NET 8 when it is
          installed, and a net10.0 app does not load there. -->
     <Exec Condition="'$(_UmpireEngineFound)' == 'true'" IgnoreExitCode="true" StandardOutputImportance="high" StandardErrorImportance="high" ConsoleToMSBuild="true"
@@ -201,8 +197,8 @@
     <PropertyGroup Condition="'$(_UmpireEngineFound)' == 'true' and '$(_UmpireCheckExit)' != '0' and ('$(_UmpireCheckExit)' != '1' or '$(_UmpireCheckFound)' != 'True')">
       <_UmpireCrash>The rule engine stopped with exit code $(_UmpireCheckExit), so the architecture check did not run to its end. Read the engine output above.</_UmpireCrash>
     </PropertyGroup>
-    <Error Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookMode)' == 'Error'" Code="UMP030004" Text="$(_UmpireCrash)" />
-    <Warning Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookMode)' != 'Error'" Code="UMP030004" Text="$(_UmpireCrash)" />
+    <Error Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookWarns)' != 'true'" Code="UMP030004" Text="$(_UmpireCrash)" />
+    <Warning Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookWarns)' == 'true'" Code="UMP030004" Text="$(_UmpireCrash)" />
   </Target>
 
   <!-- umpire check gives its project in UmpireCheckProject. If that project does not run UmpireCheck, the build fails, so

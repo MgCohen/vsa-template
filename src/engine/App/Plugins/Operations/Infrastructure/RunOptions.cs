@@ -6,37 +6,26 @@ using Umpire.Config;
 public sealed class RunOptions {
     public bool FailFast { get; set; }
 
-    public IReadOnlyList<string> References { get; set; } = [];
+    public CheckSettings Settings { get; private set; } = new([], [], ProjectChecks: true);
 
-    public IReadOnlyList<string> IgnoredFolders { get; set; } = [];
+    public IReadOnlyList<string> References => Settings.References;
 
-    public bool ProjectChecks { get; set; } = true;
+    public IReadOnlyList<string> IgnoredFolders => Settings.IgnoredFolders;
+
+    public bool ProjectChecks => Settings.ProjectChecks;
+
+    public IReadOnlyList<string> Configs => Settings.Configs;
+
+    public IReadOnlyList<string> Definitions => Settings.Definitions;
 
     public string? State { get; set; }
 
-    public string? ConfiguredState { get; set; }
-
-    public string? ConfiguredRoot { get; set; }
-
-    public IReadOnlyList<string> Configs { get; set; } = [];
-
-    public IReadOnlyList<string> Definitions { get; set; } = [];
-
-    public string? Root => ConfiguredRoot ?? (State is null ? null : Path.GetDirectoryName(State));
-
-    public void Apply(CheckSettings settings) {
-        References = settings.References;
-        IgnoredFolders = settings.IgnoredFolders;
-        ProjectChecks = settings.ProjectChecks;
-        ConfiguredState = settings.State;
-        ConfiguredRoot = settings.Root;
-        Configs = settings.Configs;
-        Definitions = settings.Definitions;
-    }
+    public string? Root => Settings.Root ?? (State is null ? null : Path.GetDirectoryName(State));
 
     // --state names the State/ folder. Else umpire.paths.state of the root config (default State). Null with neither.
-    public void Use(string state, string bin) {
-        State = state.Length > 0 ? Path.GetFullPath(state) : ConfiguredState;
+    public void Use(CheckSettings settings, string state) {
+        Settings = settings;
+        State = state.Length > 0 ? Path.GetFullPath(state) : settings.State;
     }
 
     // A used block shares the State/ folder of the job, unless it has its own root config outside the job root.
@@ -46,7 +35,7 @@ public sealed class RunOptions {
     public string? Stamps => State is null ? null : StateLayout.For(State, Root).Stamps;
 
     RootConfig? OwnRootOutsideTheJob(string block) =>
-        State == ConfiguredState && Root is { } root && RootConfig.Find(block) is { } own
+        State == Settings.State && Root is { } root && RootConfig.Find(block) is { } own
         && !string.Equals(BlockPath.Full(root), BlockPath.Full(own.Folder), StringComparison.OrdinalIgnoreCase)
         && !BlockPath.IsUnder(root, own.Folder)
             ? own

@@ -54,7 +54,6 @@ All rounds R1 to R14 have an answer. Each pick and build item is on the page "Pe
 
 - The engine gives exit code 1 for findings and for bad arguments. A step that throws is a warning with exit code 0 in the mode `Warn`. The check command has the four codes.
 - A mode value that is not valid gives `Warn` with no finding. Is a finding necessary?
-- The build targets read `umpire.check.mode` with a regular expression, only for `UMP030003` and `UMP030004`. Remove it with the switch to the new check.
 - `UMP030513` does not run if the definition of the block does not load.
 - Engine setup warnings (for example `UMP030304`) stay warnings in this repository.
 - The reviewer did not read the corrections of its findings.

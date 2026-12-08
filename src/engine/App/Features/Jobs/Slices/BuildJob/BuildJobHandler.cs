@@ -22,15 +22,16 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
     public override async Task<Result<BuildJobReport>> HandleAsync(IEnvelope<BuildJobRequest> envelope) {
         var given = envelope.Message;
         BuildJobRequest job;
+        CheckSettings settings;
         try {
             job = given with { Mode = ReportModes.Of(given.Mode, given.Folder) };
-            options.Apply(
-                CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks, job.Definitions));
+            settings = CheckSettings.Of(
+                job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks, job.Definitions);
         } catch (Exception e) when (RunCodes.IsConfigError(e) && !given.FailFast) {
             return new BuildJobReport(ReportMode.Error, [RunCodes.ConfigError(e)]);
         }
         options.FailFast = job.FailFast;
-        options.Use(job.State, job.Bin);
+        options.Use(settings, job.State);
         cache = FindingsCache.Of(log, job.Findings, job.Bin, job.Folder);
         await Check(job, envelope.Cancellation);
         log.Add(WarnModeNote(job.Mode!.Value));

@@ -61,21 +61,17 @@ public sealed class SeverityBuildTests : ShopBuildTests {
     }
 
     [Test]
-    public void A_missing_or_broken_engine_is_a_warning_and_an_error_in_Error_mode() {
+    public void A_missing_or_broken_engine_is_an_error_and_a_warning_only_with_the_Warn_property() {
         var missing = $"-p:UmpireEngineFile={Path.Combine(Workspace.Root, "none.dll")}";
         var broken = $"-p:UmpireEngineFile={Path.Combine(Workspace.Src, "Shop.csproj")}";
 
-        Passes(BuildWithNoRestore(missing, "-p:TreatWarningsAsErrors=true"), "warning UMP030003");
-        Passes(BuildWithNoRestore(broken, "-p:TreatWarningsAsErrors=true"), "warning UMP030004");
-        Passes(BuildWithNoRestore("-p:UmpireCheckMode=Loud"), "warning UMP030004");
-        Fails(BuildWithNoRestore(missing, "-p:UmpireCheckMode=Error"), "error UMP030003");
+        Fails(BuildWithNoRestore(missing), "error UMP030003");
+        Fails(BuildWithNoRestore(broken), "error UMP030004");
+        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Loud"), "error UMP030004");
+        Passes(BuildWithNoRestore(missing, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"), "warning UMP030003");
+        Passes(BuildWithNoRestore(broken, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"), "warning UMP030004");
 
-        foreach (var config in new[] { "umpire.check.mode = \"Error\"", "[umpire.check]\nmode = 'error'", "[umpire]\ncheck.mode = \"Error\"",
-            "[ umpire.check ]\nignored_folders = [\"Draft\"]\n\tmode = \"Error\"" }) {
-            Write(".umpireconfig", config + "\n");
-            Fails(BuildWithNoRestore(broken), "error UMP030004");
-        }
-        Write(".umpireconfig", "# umpire.check.mode = \"Error\"\numpire.check.mode = \"Warn\"\n");
-        Passes(BuildWithNoRestore(broken), "warning UMP030004");
+        Write(".umpireconfig", "umpire.check.mode = \"Warn\"\n");
+        Fails(BuildWithNoRestore(broken), "error UMP030004");
     }
 }

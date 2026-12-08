@@ -58,13 +58,13 @@ public sealed class CheckSettingsTests {
     public void The_state_path_key_gives_the_state_folder_and_the_flag_overrides_it() {
         File.AppendAllText(Path.Combine(block, ".umpireconfig"), "\n[umpire.paths]\nstate = \"../State\"\n");
         var options = new RunOptions();
-        options.Apply(CheckSettings.Of(block, "", "", null));
+        var settings = CheckSettings.Of(block, "", "", null);
         var state = Path.GetFullPath(Path.Combine(block, "..", "State"));
 
-        options.Use("", "");
+        options.Use(settings, "");
         Assert.That(options.State, Is.EqualTo(state));
 
-        options.Use(Path.Combine(block, "Given"), "");
+        options.Use(settings, Path.Combine(block, "Given"));
         Assert.That(options.State, Is.EqualTo(Path.Combine(block, "Given")));
     }
 }
