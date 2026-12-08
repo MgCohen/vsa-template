@@ -20809,6 +20809,69 @@
       ]
     },
     {
+      "ref": "Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree, Microsoft.CodeAnalysis.CSharp",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.CSharp.Syntax.BaseTypeDeclarationSyntax, Microsoft.CodeAnalysis.CSharp",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.CSharp.Syntax.DelegateDeclarationSyntax, Microsoft.CodeAnalysis.CSharp",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.FileLinePositionSpan, Microsoft.CodeAnalysis",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.Location, Microsoft.CodeAnalysis",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.SyntaxNode, Microsoft.CodeAnalysis",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.SyntaxToken, Microsoft.CodeAnalysis",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.CodeAnalysis.Text.LinePosition, Microsoft.CodeAnalysis",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
       "local": false,
       "paths": [],
@@ -33957,13 +34020,6 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "HasNewSources(Umpire.CheckModel.SourceScope)"
         },
         {
@@ -33982,13 +34038,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Int64, netstandard",
           "args": [],
           "access": "Public",
@@ -33999,7 +34048,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "member": "Find(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -34034,7 +34083,7 @@
           "target": "Umpire.CheckModel.SourcePosition, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "member": "Find(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -39153,13 +39202,6 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "HasNewSources(Umpire.CheckModel.SourceScope)"
         },
         {
@@ -39178,13 +39220,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Int64, netstandard",
           "args": [],
           "access": "Public",
@@ -39195,7 +39230,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "member": "Find(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -39223,7 +39258,7 @@
           "target": "Umpire.CheckModel.SourcePosition, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "member": "Find(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -44973,101 +45008,101 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Boolean, netstandard",
+          "target": "Microsoft.CodeAnalysis.SyntaxNode, Microsoft.CodeAnalysis",
           "args": [],
-          "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "access": "Internal",
+          "member": "Identifier(Microsoft.CodeAnalysis.SyntaxNode)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.SyntaxToken, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Internal",
+          "member": "Identifier(Microsoft.CodeAnalysis.SyntaxNode)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Texts"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Lines(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "member": "Files"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Comment"
+          "member": "DeclarationsOf(System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Delegate"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Kind"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Lines(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Name"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Texts"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Using"
+          "member": "Files"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "member": "Find(System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.SourcePosition, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Find(System.String,System.String,System.Int32,System.Boolean)"
+          "member": "Find(System.String,System.String)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.CheckModel.SourceSearch+Text, Umpire.Engine",
+          "target": "Umpire.CheckModel.SourceSearch+Declarations, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Texts"
+          "member": "DeclarationsOf(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.SourceSearch+Declarations, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Files"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.CodeAnalysis.CSharp.CSharpSyntaxTree, Microsoft.CodeAnalysis.CSharp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.CodeAnalysis.CSharp.Syntax.BaseTypeDeclarationSyntax, Microsoft.CodeAnalysis.CSharp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.CodeAnalysis.CSharp.Syntax.DelegateDeclarationSyntax, Microsoft.CodeAnalysis.CSharp",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.CodeAnalysis.FileLinePositionSpan, Microsoft.CodeAnalysis",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.CodeAnalysis.Location, Microsoft.CodeAnalysis",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.CodeAnalysis.Text.LinePosition, Microsoft.CodeAnalysis",
+          "args": []
         },
         {
           "kind": "Use",
@@ -45076,7 +45111,17 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
           "args": []
         },
         {
@@ -45106,7 +45151,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Math, netstandard",
+          "target": "System.Linq.Enumerable, netstandard",
           "args": []
         },
         {
@@ -45121,48 +45166,13 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Capture, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Group, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.GroupCollection, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Match, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Regex, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.UnauthorizedAccessException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Files.TextFile, Umpire.Files",
           "args": []
         }
       ]
     },
     {
-      "ref": "Umpire.CheckModel.SourceSearch+Text, Umpire.Engine",
+      "ref": "Umpire.CheckModel.SourceSearch+Declarations, Umpire.Engine",
       "local": true,
       "paths": [
         "App/Features/Model/Infrastructure/Files/SourceSearch.cs"
@@ -45183,29 +45193,29 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, netstandard",
           "args": [
-            "Umpire.CheckModel.SourceSearch+Text, Umpire.Engine"
+            "Umpire.CheckModel.SourceSearch+Declarations, Umpire.Engine"
           ]
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int64,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.Int64,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Umpire.CheckModel.SourcePosition>)"
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Lines"
+          "member": "Positions"
         },
         {
           "kind": "Expose",
           "target": "System.Int64, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int64,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.Int64,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Umpire.CheckModel.SourcePosition>)"
         },
         {
           "kind": "Expose",
@@ -45219,18 +45229,32 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Int64,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.Int64,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Umpire.CheckModel.SourcePosition>)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Lines"
+          "member": "Positions"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.SourcePosition, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Int64,System.Collections.Generic.IReadOnlyDictionary`2<System.String,Umpire.CheckModel.SourcePosition>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.SourcePosition, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Positions"
         },
         {
           "kind": "Use",
-          "target": "Umpire.CheckModel.SourceSearch+Text, Umpire.Engine",
+          "target": "Umpire.CheckModel.SourceSearch+Declarations, Umpire.Engine",
           "args": []
         }
       ]
