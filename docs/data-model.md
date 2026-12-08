@@ -240,38 +240,35 @@ An `are` verb gives its trait as type tag names:
 
 `FactsDocument` holds the types of one compile. Example: `State/Facts/Engine.Definition.facts.json`. The example shows one local entry, and its relations are shortened.
 
-The writer (`FactsText.Lines`) puts each key on its own line. A list of values that fits in 100 characters stays on one line. Each relation is one line.
+The writer (`FactsText.Lines`) puts each key on its own line. A list of values that fits in 100 characters stays on one line. Each relation is one text on its own line. The writer leaves out an empty list and a `local` value that it can compute (`FactsForm`).
 
 ```json
 {
-  "version": 8,
+  "version": 9,
+  "id": {"project": "Engine.Definition"},
   "projectFile": "Definition/Engine.Definition.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
   "types": [
     {
-      "ref": "UmpireEngine.ConfigLibraries, Engine.Definition",
-      "local": true,
+      "ref": "UmpireEngine.ConfigLibraries",
       "paths": ["Definition/ConfigLibraries.cs"],
       "tags": ["kind:class", "visibility:public", "record"],
       "relations": [
-        {"kind": "Base", "target": "Umpire.Architecture.External, Umpire.Architecture", "args": []},
-        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Assembly"}
+        "base Umpire.Architecture.External@Umpire.Architecture",
+        "expose:public:'Assembly' System.String@System.Runtime"
       ]
     }
-  ],
-  "id": {"project": "Engine.Definition"}
+  ]
 }
 ```
 
 | Field | Contains |
 |---|---|
-| `version` | 8 |
-| `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
-| `notCompiled` | Source files of the project folder that the compile does not read |
-| `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs` |
-| `types` | `FactsEntry` rows, sorted by name, then by assembly |
+| `version` | 9 |
 | `id` | `FactsId`: `project` (the assembly name) and `target` (only for a project with two or more target frameworks). The file name is `<project>.facts.json` or `<project>.<target>.facts.json` |
+| `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
+| `notCompiled` | Source files of the project folder that the compile does not read. Absent if empty |
+| `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs`. Absent if empty |
+| `types` | `FactsEntry` rows, sorted by name, then by assembly |
 
 Each path in a facts file is relative to the job root: the folder of the root `.umpireconfig`. A file outside the job root gets a path with `../`, for example a shared build file; only a file on another drive keeps its full path. So a facts file has no path of the clone. The reader computes the other values of a compile:
 
@@ -291,18 +288,22 @@ The clean step of the check deletes a facts file whose project file does not exi
 
 | Entry field | Contains |
 |---|---|
-| `ref` | The type name text `<full metadata name>, <assembly>` (`TypeRef`) |
-| `local` | `true` for a type of this compile |
-| `paths` | The written source files, relative to the job root |
-| `tags` | The names of the `TypeTag` records (Umpire.Architecture): `kind:<kind>`, `visibility:<visibility>`, then `abstract`, `static`, `sealed`, `record`, `partial`, `read-only`, `ref-like`, then `mutable:members:'<name>'` with the fields and setters that can change |
-| `relations` | `Relation` rows (Umpire.Architecture) |
+| `ref` | The type name text `<full metadata name>@<assembly>`. A type of the own assembly (`id.project`) has no `@<assembly>` |
+| `local` | `true` for a type of this compile. Absent if it is the default: `true` for a type of the own assembly, else `false` |
+| `paths` | The written source files, relative to the job root. Absent if empty |
+| `tags` | The names of the `TypeTag` records (Umpire.Architecture): `kind:<kind>`, `visibility:<visibility>`, then `abstract`, `static`, `sealed`, `record`, `partial`, `read-only`, `ref-like`, then `mutable:members:'<name>'` with the fields and setters that can change. Absent if empty |
+| `relations` | The relation texts (`RelationText`), one on each line. Absent if empty |
 
-| Relation field | Contains |
+A relation text is `<head> <target>`. The head has the grammar of a tag (`TagText`): parts with `:`, and a member in quotes with the escapes `\'` and `\\`.
+
+| Part | Contains |
 |---|---|
-| `kind` | `Base`, `Implements`, `Expose`, `Attribute`, `MemberAttribute`, `Use` (`RelationKind`, in this order) |
-| `target`, `args` | Type name texts, as `ref` |
-| `access` | `Public` or `Internal`, only on `Expose` |
-| `member` | The member name, only on `Expose` and `MemberAttribute`. A method has its parameter types, for example `Replay(App.Created)` |
+| Kind | `base`, `implements`, `expose`, `attribute`, `memberAttribute`, `use` (`RelationKind`, in this order) |
+| Access | `public` or `internal`, only on `expose` |
+| Member | The member name in quotes, only on `expose` and `memberAttribute`. A method has its parameter types, for example `'Replay(App.Created)'` |
+| Target | A type name text, as `ref`. Type arguments follow in `<...>`, separated by `,`, for example ``implements Kit.IHandler`1@Kit<Notes.Note>`` |
+
+An `expose` relation with no type arguments puts all targets of one member on one line, separated by a space, for example `expose:public:'Of(System.String)' System.Boolean@netstandard System.String@netstandard`. The reader gives one `Relation` for each target, sorted as the writer sorts them.
 
 ### Stamp
 
@@ -386,8 +387,8 @@ public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyLis
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
 | Definition data | `data.version` | 9 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
-| Facts file | `version` | 8 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
-| Library facts | `version` | 8 | Refuses the file |
+| Facts file | `version` | 9 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
+| Library facts | `version` | 9 | Refuses the file |
 | Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.

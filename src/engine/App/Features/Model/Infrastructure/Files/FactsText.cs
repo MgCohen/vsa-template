@@ -16,8 +16,8 @@ public static class FactsText {
             throw new FormatException(
                 $"The facts file has the version {version}. This tool reads {ProjectFacts.CurrentFormat}.");
         }
-        return JsonFiles.Default.Read<FactsDocument>(node);
+        return FactsForm.Document(JsonFiles.Default.Read<StoredFacts>(node));
     }
 
-    public static string Write(FactsDocument document) => JsonFiles.Default.Write(document, Lines);
+    public static string Write(FactsDocument document) => JsonFiles.Default.Write(FactsForm.Stored(document), Lines);
 }

@@ -113,6 +113,24 @@ public sealed class FactsSaveTests {
     }
 
     [Test]
+    public void A_facts_file_of_another_version_is_written_over() {
+        using var build = Wrong();
+        build.Config("");
+        var file = FactsFileOf(build, "Data.facts.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        File.WriteAllText(file, "{\"version\": 8, \"types\": [], \"id\": {\"project\": \"Data\"}}\n");
+        build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
+
+        var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));
+
+        Assert.Multiple(() => {
+            Assert.That(diagnostics.Select(d => d.Id), Has.None.EqualTo(DataCodes.NotSaved));
+            var saved = Saved(build, "Data.facts.json");
+            Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs" }));
+        });
+    }
+
+    [Test]
     public void A_finding_that_two_targets_give_is_in_the_report_one_time() {
         using var build = Wrong();
         var data = build.Saved("Data");

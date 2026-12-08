@@ -9,7 +9,8 @@ public sealed class JsonLines(int width, IReadOnlyCollection<string> rowLists) {
     const int Step = 2;
     const char LineFeed = '\n';
 
-    static readonly JsonSerializerOptions ScalarOptions = new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+    static readonly JsonSerializerOptions ScalarOptions =
+        new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public int Width { get; } = width;
 
@@ -28,10 +29,10 @@ public sealed class JsonLines(int width, IReadOnlyCollection<string> rowLists) {
     void Value(StringBuilder text, JsonNode? node, int indent, bool rows, string? key) {
         var start = indent + (key is null ? 0 : Scalar(key).Length + 2);
         switch (node) {
-            case JsonObject value when !rows && !(IsFlat(value) && Fits(start, value)):
+            case JsonObject value when !rows && !(key is not null && IsFlat(value) && Fits(start, value)):
                 Block(text, '{', '}', [.. value.Select(p => new Item(p.Key, p.Value))], indent, rows: false);
                 break;
-            case JsonArray list when !rows && list.Count > 0 && (IsRowList(key) || !(IsFlat(list) && Fits(start, list))):
+            case JsonArray list when !rows && list.Count > 0 && (IsRowList(key) || !IsShort(start, list)):
                 Block(text, '[', ']', [.. list.Select(item => new Item(null, item))], indent, IsRowList(key));
                 break;
             default:
@@ -63,6 +64,8 @@ public sealed class JsonLines(int width, IReadOnlyCollection<string> rowLists) {
     bool IsRowList(string? key) => key is not null && rowLists.Contains(key);
 
     bool Fits(int start, JsonNode node) => start + Compact(node).Length <= Width;
+
+    bool IsShort(int start, JsonArray list) => IsFlat(list) && Fits(start, list);
 
     static bool IsFlat(JsonObject value) => value.All(p => p.Value is not JsonObject and not JsonArray);
 
