@@ -591,6 +591,13 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "InBin(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "bin"
         },
         {
