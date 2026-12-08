@@ -6,7 +6,8 @@ using Umpire.Vsa.Domain;
 using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFileRepository<T, TId>(
-    string folder, string extension, Func<TId, string> nameOf, JsonFiles files) : IRepository<T, TId>
+    string folder, string extension, Func<TId, string> nameOf, JsonFiles files, JsonLines? lines = null)
+    : IRepository<T, TId>
     where T : Entity<TId>
     where TId : notnull {
     const string Any = "*";
@@ -31,7 +32,7 @@ public sealed class JsonFileRepository<T, TId>(
     public Task SaveChangesAsync(CancellationToken ct) {
         foreach (var pair in changes) {
             if (pair.Value is { } entity) {
-                SafeFile.Write(FileOf(pair.Key), files.Write(entity), Touches);
+                SafeFile.Write(FileOf(pair.Key), files.Write(entity, lines), Touches);
             } else {
                 SafeFile.Delete(FileOf(pair.Key));
             }

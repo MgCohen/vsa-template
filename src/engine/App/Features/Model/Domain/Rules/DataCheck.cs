@@ -8,11 +8,12 @@ public sealed class DataCheck : ArchCheck {
     static readonly Code noFacts = new(DataCodes.NoFacts, "The facts of a project cannot be read");
     static readonly Code oldFacts = new(DataCodes.OldFacts, "The facts of a project are old");
     static readonly Code sharedFolder = new(DataCodes.SharedFolder, "A type fits two parts that share one folder");
+    static readonly Code otherVersion = new(DataCodes.OtherVersion, "A definition file has another version");
 
     // The key of the fix data of UMP030808: the ids of the parts that share the folder, with commas.
     public const string PartsKey = "parts";
 
-    public override IReadOnlyList<Code> Codes => [noFacts, oldFacts, sharedFolder];
+    public override IReadOnlyList<Code> Codes => [noFacts, oldFacts, sharedFolder, otherVersion];
 
     public override bool OnCompile => false;
 
@@ -34,8 +35,17 @@ public sealed class DataCheck : ArchCheck {
         $"The facts of {problem.Project} ({problem.File}) cannot be read: {problem.Reason} "
         + $"The check has no types of {problem.Project}. {Fix}";
 
+    public static string Text(SkippedDefinition skipped) =>
+        $"The definition file {skipped.File} has version {skipped.Version}, and the check reads only version "
+        + $"{DefinitionData.CurrentVersion}. The check does not use it. Build its block again, or delete the file.";
+
     public override void Check(CheckInput input, Report report) {
         Check(input.Trust, report);
+        foreach (var skipped in input.Trust.SkippedDefinitions) {
+            report.Add(new Finding(DataCodes.OtherVersion, FindingSeverity.Warning, Text(skipped), skipped.File) {
+                Kind = FindingKind.Data,
+            });
+        }
         foreach (var conflict in input.Model.Map.Conflicts) {
             report.Add(new Finding(DataCodes.SharedFolder, FindingSeverity.Warning, conflict.Text, conflict.File, Subject: conflict.Type) {
                 Kind = FindingKind.Data,

@@ -151,6 +151,7 @@ In source mode, the compile of each `Umpire.*` project saves its facts next to i
 | `UMP030807` | The compile saves no facts file by design: the compilation does not use Umpire, or all its source folders are in ignored folders (an info) |
 | `UMP030808` | A type fits two parts that share one folder. Give each part a different type (a warning) |
 | `UMP030809` | The job did not check a block: the block has no `State/` folder, or `State/` has no facts of its projects (a warning in each mode) |
+| `UMP030810` | A definition file in `State/Definitions/` has another version, so the check does not use it. Build its block again, or delete the file (a warning) |
 
 The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors` (`src/packages/Umpire/build/Umpire.Codes.props`), so `TreatWarningsAsErrors` makes no error of a warning.
 
