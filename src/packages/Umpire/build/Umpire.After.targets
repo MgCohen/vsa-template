@@ -169,7 +169,7 @@
       <_UmpireNoEngine Condition="'$(UmpireFrameworkSourceDir)' != ''">$(_UmpireNoEngine) Build src/engine/Entries/Console/Engine.Console.csproj with the same configuration, or give UmpireEngineFile.</_UmpireNoEngine>
     </PropertyGroup>
     <Error Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookMode)' == 'Error'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
-    <Warning Condition="'$(_UmpireEngineFound)' != 'true'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
+    <Warning Condition="'$(_UmpireEngineFound)' != 'true' and '$(_UmpireHookMode)' != 'Error'" Code="UMP030003" Text="$(_UmpireNoEngine)" />
     <!-- Exec reads each canonical error line and warning line, so an error line fails the build and a warning line does not.
          The exit code 1 with a finding line (": error <CODE>: " or ": warning <CODE>: ") is a run with findings. Each other
          exit code that is not 0 is an engine crash, for example an exception or a missing runtime: UMP030004, an error in
@@ -216,20 +216,17 @@
 
   <!-- EF Core writes the files in Infrastructure/Migrations/, so they are generated code: the style rules do not check them.
        EF does not mark each file as generated, so a global config in obj/ marks each one (generated_code = true). -->
-  <Target Name="_UmpireGeneratedMigrations" BeforeTargets="CoreCompile" DependsOnTargets="_UmpireMigrationConfig">
-    <ItemGroup>
-      <EditorConfigFiles Include="$(_UmpireMigrationConfig)" />
-    </ItemGroup>
-  </Target>
-  <Target Name="_UmpireMigrationConfig">
+  <Target Name="_UmpireGeneratedMigrations" BeforeTargets="CoreCompile">
     <PropertyGroup>
       <_UmpireMigrationConfig>$(IntermediateOutputPath)Umpire.Migrations.globalconfig</_UmpireMigrationConfig>
     </PropertyGroup>
     <ItemGroup>
       <_UmpireMigration Include="@(Compile->'%(FullPath)')" Condition="$([System.String]::Copy('%(Compile.FullPath)').Replace('\', '/').Contains('/Infrastructure/Migrations/'))" />
-      <_UmpireMigrationLine Include="is_global = true" />
+      <_UmpireMigrationLine Include="is_global = true" Condition="'@(_UmpireMigration)' != ''" />
       <_UmpireMigrationLine Include="@(_UmpireMigration->'[%(FullPath)]%0Agenerated_code = true'->Replace('\', '/'))" />
+      <EditorConfigFiles Include="$(_UmpireMigrationConfig)" Condition="'@(_UmpireMigration)' != ''" />
     </ItemGroup>
-    <WriteLinesToFile File="$(_UmpireMigrationConfig)" Lines="@(_UmpireMigrationLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <WriteLinesToFile File="$(_UmpireMigrationConfig)" Lines="@(_UmpireMigrationLine)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Condition="'@(_UmpireMigration)' != ''" />
   </Target>
 </Project>
