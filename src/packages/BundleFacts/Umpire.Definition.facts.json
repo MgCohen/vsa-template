@@ -5672,6 +5672,43 @@
       ]
     },
     {
+      "ref": "Umpire.Config.CheckOptions, Umpire.Definition",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Definition/Paths/CheckOptions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Config.CheckOptions, Umpire.Definition"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Config.IUmpireOptions, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.CheckOptions, Umpire.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Config.FactsPaths, Umpire.Definition",
       "local": true,
       "paths": [
@@ -5689,6 +5726,13 @@
           "args": []
         }
       ]
+    },
+    {
+      "ref": "Umpire.Config.IUmpireOptions, Umpire",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
       "ref": "Umpire.Config.RootConfig, Umpire.Definition",
@@ -5743,6 +5787,11 @@
         {
           "kind": "Base",
           "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Config.IUmpireOptions, Umpire",
           "args": []
         }
       ]

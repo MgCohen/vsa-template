@@ -4914,6 +4914,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UmpireTables()"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
           "args": [],
           "access": "Internal",
@@ -4952,11 +4959,33 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "UmpireTables()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Value(System.String)"
         },
         {
           "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
@@ -5169,6 +5198,13 @@
           "args": [],
           "access": "Public",
           "member": "OptionNotice"
+        },
+        {
+          "kind": "Expose",
+          "target": "CodeCheck.Slices.CheckCode.CodeNotice, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "TableNotice"
         },
         {
           "kind": "Expose",
@@ -5459,6 +5495,13 @@
         },
         {
           "kind": "Expose",
+          "target": "CodeCheck.Slices.CheckCode.CodeConfig, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "UnknownTables(CodeCheck.Slices.CheckCode.CodeConfig)"
+        },
+        {
+          "kind": "Expose",
           "target": "CodeCheck.Slices.CheckCode.CodeRule, Umpire.Engine",
           "args": [],
           "access": "Internal",
@@ -5559,6 +5602,13 @@
           "kind": "Expose",
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": [],
+          "access": "Internal",
+          "member": "UnknownTables(CodeCheck.Slices.CheckCode.CodeConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
           "access": "Public",
           "member": "Check(Facts.Domain.Shared.Compile.CodeFile)"
         },
@@ -5575,6 +5625,13 @@
           "args": [],
           "access": "Public",
           "member": "Notices"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsCode(System.String)"
         },
         {
           "kind": "Expose",
@@ -5624,6 +5681,13 @@
           "args": [],
           "access": "Internal",
           "member": "Invalid(CodeCheck.Slices.CheckCode.CodeRule,CodeCheck.Slices.CheckCode.RuleOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "UnknownTables(CodeCheck.Slices.CheckCode.CodeConfig)"
         },
         {
           "kind": "Expose",
@@ -5697,10 +5761,31 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CodeDigits"
+        },
+        {
+          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
           "member": "ArchitectureKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CodePrefix"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsCode(System.String)"
         },
         {
           "kind": "Expose",
@@ -5720,6 +5805,13 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
+          "access": "Internal",
+          "member": "sections"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
           "access": "Public",
           "member": "Start(Facts.Domain.Shared.Compile.CompileProject,System.Func`3<System.String,System.String,System.Boolean>)"
         },
@@ -5729,6 +5821,13 @@
           "args": [],
           "access": "Public",
           "member": "Start(Facts.Domain.Shared.Compile.CompileProject,System.Func`3<System.String,System.String,System.Boolean>,System.Collections.Generic.IReadOnlyList`1<CodeCheck.Slices.CheckCode.CodeRule>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.IUmpireOptions, Umpire.Config",
+          "args": [],
+          "access": "Internal",
+          "member": "options"
         },
         {
           "kind": "Use",
@@ -5748,6 +5847,11 @@
         {
           "kind": "Use",
           "target": "CodeCheck.Slices.CheckCode.RuleSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Char, netstandard",
           "args": []
         },
         {
@@ -5772,12 +5876,37 @@
         },
         {
           "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Config.ConfigFormatException, Umpire.Config",
           "args": []
         },
         {
           "kind": "Use",
+          "target": "Umpire.Config.ConfigKey, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.StatePaths, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.MessageChecks, Umpire.Kernels",
           "args": []
         }
       ]
@@ -18049,6 +18178,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Infrastructure.RunCodes, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Boolean, netstandard",
           "args": []
         },
@@ -18060,6 +18194,11 @@
         {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
           "args": []
         },
         {
@@ -18833,6 +18972,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Infrastructure.RunCodes, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Boolean, netstandard",
           "args": []
         },
@@ -18844,6 +18988,11 @@
         {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
           "args": []
         },
         {
@@ -25753,16 +25902,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Exception, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.OperationCanceledException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
           "args": []
         },
@@ -25873,13 +26012,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Config(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "ConfiguredState(System.String)"
         },
         {
@@ -25953,20 +26085,8 @@
           "member": "RootOf(System.String)"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "Config(System.String)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, netstandard",
           "args": []
         },
         {
@@ -25986,12 +26106,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.OperationCanceledException, netstandard",
+          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
+          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
           "args": []
         },
         {
@@ -26416,6 +26536,34 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "ConfigError(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsConfigError(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ConfigError(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsConfigError(System.Exception)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
@@ -26430,7 +26578,22 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Domain.Shared.OperationCode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.FormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
           "args": []
         }
       ]
@@ -37163,11 +37326,6 @@
         {
           "kind": "Use",
           "target": "System.Exception, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.FormatException, netstandard",
           "args": []
         },
         {
@@ -49535,7 +49693,21 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Config.ConfigKey, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Config.FactsPaths, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.IUmpireOptions, Umpire.Config",
       "local": false,
       "paths": [],
       "tags": [],
@@ -49550,6 +49722,13 @@
     },
     {
       "ref": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.StatePaths, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
@@ -49839,6 +50018,13 @@
     },
     {
       "ref": "Umpire.Messages.Handlers.IRunner, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.MessageChecks, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],

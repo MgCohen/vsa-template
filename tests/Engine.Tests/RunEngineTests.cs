@@ -281,7 +281,7 @@ public sealed class RunEngineTests {
             var result = await Run(block: root);
 
             Assert.That(result.ExitCode, Is.EqualTo(1));
-            Assert.That(result.Lines, Has.One.StartsWith("umpire-engine: error UMP030001: FindBlocks could not run: ")
+            Assert.That(result.Lines, Has.One.StartsWith("umpire-engine: error UMP030001: The check could not read its .umpireconfig file: ")
                 .And.Contains($"{Path.GetFullPath(file)}(2,"));
             Assert.That(result.Lines, Has.None.Contains("UMP030002"));
         } finally {
