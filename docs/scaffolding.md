@@ -16,7 +16,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | `add plugin <Name>` | Plugin root (inherits `Plugin`), `Contracts/Commands/` with the base command `<Name>Step<TResult>` | None |
 | `add pack <Name>` | In `App/Packs/<Name>/`: the kernel project `Kernel/` (`<Name>Kernel`) and the definition project `Definition/` (`<Name>Definition`). See `pack-variants.md` | None |
 | `test [-c <configuration>]` | None | None. It runs `dotnet run --project` for each project of the app whose name ends with `.Tests`, so it needs no `test` entry in `global.json` |
-| `check [-c <Debug\|Release>] [--mode <Warn\|Error>]` | None | None. It builds the app and runs the check job with the rule engine of the app. See "The check of an app" |
+| `check [-c <Debug\|Release>] [--mode <Warn\|Error>]` | None | None. It builds the app, and the check of the build runs the rule engine of the app. See "The check of an app" |
 | `doctor` | None | None |
 | `update [--version <version>]` | None | The Umpire versions in the project files and `Directory.*.props` |
 
@@ -66,11 +66,11 @@ After Ctrl+C or SIGTERM, `umpire test` and `umpire check` give the exit code of 
 `umpire check` runs the rule engine version of the app, not an engine of the tool.
 
 1. The tool finds the root project of the app in the current folder.
-2. It runs `dotnet msbuild <root project> -restore -getProperty:...`. The property `UmpireEngineFile` comes from the package `Umpire.Engine` that the app restored. In source mode, it is the engine of the source build.
-3. It runs `dotnet exec --roll-forward <UmpireEngineRollForward> <UmpireEngineFile> jobs check --project <app> --bin <TargetDir> --block <UmpireBlock>`, with `--mode` if you give it.
-4. The engine builds the app, checks it and writes the report. The exit code of the tool is the exit code of the engine.
+2. It runs `dotnet build <root project> -tl:off -p:UmpireCheck=true -p:UmpireCheckProject=<root project> -warnAsError:UMP030003;UMP030004`, with `-c` and `-p:UmpireCheckMode=<mode>` if you give them. The tool shows the build output.
+3. After the build, the target `UmpireCheck` of `Umpire.After.targets` runs the engine (`jobs build`). The engine file `UmpireEngineFile` comes from the package `Umpire.Engine` that the app restored. In source mode, it is the engine of the source build. The build files also give the roll-forward value.
+4. A finding is a warning in the mode `Warn` and an error in the mode `Error`. The exit code of the tool is the exit code of the build.
 
-If the app has no `Umpire.Engine`, the engine file does not exist, or the root project has more than one target framework, the tool stops with the fix. `-c` takes only `Debug` and `Release`, because the engine finds the configuration in the output folder.
+If the app has no `Umpire.Engine`, or the engine stops, the build gives the error UMP030003 or UMP030004 with the fix. If the root project does not run the hook (it is not `OutputType` `Exe`, it is not in the folder of `.umpireconfig`, or it sets `UmpireEngine` to `false`), the build gives the error UMP030003, so `umpire check` does not pass with no check. `-c` takes only `Debug` and `Release`, because the engine finds the configuration in the output folder.
 
 ## Add a command
 

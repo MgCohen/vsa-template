@@ -212,6 +212,13 @@
     <Warning Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookMode)' != 'Error'" Code="UMP030004" Text="$(_UmpireCrash)" />
   </Target>
 
+  <!-- umpire check gives its project in UmpireCheckProject. If that project does not run UmpireCheck, the build fails, so
+       umpire check does not pass with no check. -->
+  <Target Name="_UmpireCheckProjectRuns" AfterTargets="Build"
+          Condition="'$(UmpireCheckProject)' != '' and '$([MSBuild]::NormalizePath($(UmpireCheckProject)).ToUpperInvariant())' == '$(MSBuildProjectFullPath.ToUpperInvariant())' and '$(UmpireEngine)' != 'true' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <Error Code="UMP030003" Text="The project $(MSBuildProjectFullPath) does not run the architecture check, so umpire check did not check the app. Only the executable project in the folder of .umpireconfig runs it: OutputType Exe, not a test project, and UmpireEngine not false." />
+  </Target>
+
   <!-- The rule values of the block are in the .umpireconfig file in the block root (UmpireConfigFile, Umpire.props).
        The Umpire analyzers read that file with Umpire.Config, so the compiler gets it as an additional file. The defaults
        of each rule are on its class. -->

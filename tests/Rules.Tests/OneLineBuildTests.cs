@@ -154,6 +154,16 @@ public sealed class OneLineBuildTests {
     }
 
     [Test]
+    public void The_project_of_umpire_check_fails_when_it_does_not_run_the_check() {
+        var project = Path.Combine(workspace.Src, "OneLine.csproj");
+        var off = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-p:UmpireEngine=false",
+            $"-p:UmpireCheckProject={project}");
+
+        Assert.That(off.Succeeded, Is.False, off.Output);
+        Assert.That(off.Output, Does.Contain("error UMP030003"), off.Output);
+    }
+
+    [Test]
     public void The_umpireconfig_file_is_in_the_output_folder() =>
         Assert.That(File.Exists(Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug", ".umpireconfig")),
             Is.True, first.Output);
