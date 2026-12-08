@@ -13805,17 +13805,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.Encodings.Web.JavaScriptEncoder, System.Text.Encodings.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Text.Json.JsonException, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonNamingPolicy, System.Text.Json",
           "args": []
         },
         {
@@ -13826,16 +13816,6 @@
         {
           "kind": "Use",
           "target": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Serialization.JsonIgnoreCondition, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
           "args": []
         },
         {
@@ -13905,6 +13885,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Serialization.SerializerJson, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
           "args": []
         }
@@ -13955,14 +13940,14 @@
           "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "parameters"
+          "member": "properties"
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "properties"
+          "member": "TypesOf(System.Reflection.Assembly)"
         },
         {
           "kind": "Expose",
@@ -13987,17 +13972,17 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Reflection.ParameterInfo, netstandard",
+          "target": "System.Reflection.Assembly, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "ParametersOf(System.Type)"
+          "member": "TypesOf(System.Reflection.Assembly)"
         },
         {
           "kind": "Expose",
           "target": "System.Reflection.ParameterInfo, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "parameters"
+          "member": "ParametersOf(System.Type)"
         },
         {
           "kind": "Expose",
@@ -14018,7 +14003,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "KeyOf(System.String)"
+          "member": "KeyOf(System.String,System.Text.Json.JsonSerializerOptions)"
         },
         {
           "kind": "Expose",
@@ -14040,6 +14025,13 @@
           "args": [],
           "access": "Internal",
           "member": "WordsField"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "KeyOf(System.String,System.Text.Json.JsonSerializerOptions)"
         },
         {
           "kind": "Expose",
@@ -14102,7 +14094,7 @@
           "target": "System.Type, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "parameters"
+          "member": "TypesOf(System.Reflection.Assembly)"
         },
         {
           "kind": "Expose",
@@ -14162,12 +14154,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Array, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Char, netstandard",
+          "target": "Facts.Infrastructure.Json.JsonFiles, Umpire.Engine",
           "args": []
         },
         {
@@ -14187,27 +14174,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Int32, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Linq.Enumerable, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Reflection.Assembly, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Reflection.BindingFlags, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.ConstructorInfo, netstandard",
           "args": []
         },
         {
@@ -14223,6 +14195,16 @@
         {
           "kind": "Use",
           "target": "System.Reflection.MethodBase, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.ReflectionTypeLoadException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonNamingPolicy, System.Text.Json",
           "args": []
         },
         {
@@ -27911,13 +27893,6 @@
       "relations": []
     },
     {
-      "ref": "System.Text.Encodings.Web.JavaScriptEncoder, System.Text.Encodings.Web",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Text.Json.JsonCommentHandling, System.Text.Json",
       "local": false,
       "paths": [],
@@ -28032,20 +28007,6 @@
           "args": []
         }
       ]
-    },
-    {
-      "ref": "System.Text.Json.Serialization.JsonIgnoreCondition, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
     },
     {
       "ref": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
@@ -50371,6 +50332,13 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],

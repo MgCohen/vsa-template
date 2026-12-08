@@ -965,6 +965,13 @@
       "relations": []
     },
     {
+      "ref": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Text.Json.Utf8JsonReader, System.Text.Json",
       "local": false,
       "paths": [],
@@ -17164,6 +17171,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsStrict(System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Object, netstandard",
           "args": [],
           "access": "Public",
@@ -17175,6 +17189,13 @@
           "args": [],
           "access": "Internal",
           "member": "MissingValue(System.Type,System.Text.Json.Nodes.JsonObject)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "IsStrict(System.Text.Json.JsonSerializerOptions)"
         },
         {
           "kind": "Expose",
@@ -17345,6 +17366,11 @@
         {
           "kind": "Use",
           "target": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
           "args": []
         },
         {
