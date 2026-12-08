@@ -2,12 +2,13 @@ using Tests.Shared;
 
 namespace CheckModel.Tests;
 
+using Engine.Tests;
 using Umpire.CheckModel;
 
 public sealed class SourceLibraryTests {
     const string EngineDefinition = "UmpireEngine.EngineDefinition";
-    static readonly string EngineBin =
-        Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration);
+    static string EngineBin =>
+        EngineConsole.Built(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration));
 
     [Test]
     public void The_engine_check_finds_the_facts_of_each_concept_next_to_the_DLL() {

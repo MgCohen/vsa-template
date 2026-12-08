@@ -16,5 +16,6 @@
     <InternalsVisibleTo Include="Architecture.Tests" />
     <InternalsVisibleTo Include="Framework.Tests" />
     <InternalsVisibleTo Include="Tests.Shared" />
+    <InternalsVisibleTo Include="Rules.Tests" />
   </ItemGroup>
 </Project>

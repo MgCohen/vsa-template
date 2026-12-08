@@ -6,8 +6,6 @@ using Umpire.Config;
 using Umpire.IO;
 
 public sealed class RepositoryConfigTests {
-    const string OutputFolder = "artifacts";
-
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
         ["src/architecture/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/engine/Versions/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
@@ -42,6 +40,6 @@ public sealed class RepositoryConfigTests {
     static IEnumerable<string> Files() =>
         Directory.EnumerateFiles(Repo.Root, UmpireConfig.FileName, SearchOption.AllDirectories)
             .Select(file => PathText.SlashOf(Repo.Root, file))
-            .Where(file => !file.Split('/').Any(part => part == OutputFolder || part.EndsWith('~')) && !file.StartsWith(".", StringComparison.Ordinal))
+            .Where(file => !IgnoredFolders.Default.Contains(file))
             .Order(StringComparer.Ordinal);
 }

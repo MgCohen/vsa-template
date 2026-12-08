@@ -112,7 +112,9 @@ public sealed class JobTests {
 
     [Test]
     public void The_engine_reports_UMP030401_for_a_call_of_the_old_hook_and_runs_no_job() {
-        var engine = Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration, "umpire-engine.dll");
+        var engine = Path.Combine(
+            EngineConsole.Built(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration)),
+            "umpire-engine.dll");
 
         var run = Dotnet.Run(root, null, "exec", engine, "--stage", "Check", "--project", root, "--bin", root,
             "--mode", "Error");
