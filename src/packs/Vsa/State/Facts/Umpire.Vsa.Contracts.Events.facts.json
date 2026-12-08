@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Umpire.Vsa.Contracts.Events"},
   "projectFile": "Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj",
   "references": ["Umpire.Messages.Contracts", "netstandard"],

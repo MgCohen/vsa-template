@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Umpire.Vsa.Presenters"},
   "projectFile": "Kernel/Presenters/Umpire.Vsa.Presenters.csproj",
   "references": [
@@ -42,10 +42,10 @@
         "base System.Object@netstandard",
         "implements System.IDisposable@netstandard",
         "expose:public:'Changed' System.Action@netstandard",
-        "expose:public:'Dispose(System.Boolean)' System.Boolean@netstandard System.Void@netstandard",
-        "expose:public:'Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)' System.Func`1@netstandard System.Threading.Tasks.Task@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Vsa.Presenters.OpState",
+        "expose:public:'Dispose(Boolean)' System.Boolean@netstandard System.Void@netstandard",
+        "expose:public:'Run(OpState,Func`1<Task`1<Error>>)' System.Func`1@netstandard System.Threading.Tasks.Task@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Vsa.Presenters.OpState",
         "expose:internal:'RaiseChanged()' System.Void@netstandard",
-        "expose:public:'.ctor(Umpire.Messages.Contracts.IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "expose:public:'Bus' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use System.GC@netstandard"
@@ -57,8 +57,8 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'AddPresenters(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Kernels.AppTypes@Umpire.Kernels",
-        "expose:internal:'EnsureEachPresenterIsScoped(System.Collections.Generic.IEnumerable`1<Umpire.Kernels.ServiceImplementation>)' System.Collections.Generic.IEnumerable`1@netstandard System.Void@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Kernels",
+        "expose:public:'AddPresenters(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:internal:'EnsureEachPresenterIsScoped(IEnumerable`1<ServiceImplementation>)' System.Collections.Generic.IEnumerable`1@netstandard System.Void@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Kernels",
         "use Microsoft.Extensions.DependencyInjection.ServiceLifetime@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use System.InvalidOperationException@netstandard",
         "use System.Linq.Enumerable@netstandard",

@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Umpire.Vsa.Domain"},
   "projectFile": "Kernel/Domain/Umpire.Vsa.Domain.csproj",
   "references": ["netstandard"],

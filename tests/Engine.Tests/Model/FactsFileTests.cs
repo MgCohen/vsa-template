@@ -38,7 +38,7 @@ public sealed class FactsFileTests {
         Assert.Multiple(() => {
             Assert.That(text.Split(["\"id\""], StringSplitOptions.None), Has.Length.EqualTo(2));
             Assert.That(text, Does.Contain("\"id\": {\"project\": \"Sample\"}"));
-            Assert.That(text, Does.Contain("\"version\": 10"));
+            Assert.That(text, Does.Contain("\"version\": 11"));
             Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.Root", "Sample.Store" }));
             Assert.That(text, Does.Contain("\"base Kit.Base`1@Kit<Sample.Note>\""));
         });
