@@ -9,7 +9,6 @@ public sealed class BundleSourceTests {
     const string BundleFactsProject = "src/packages/BundleFacts/BundleFacts.csproj";
 
     static readonly string[] RuntimeProjects = [
-        "src/framework/Kernel/Markers/Umpire.Markers.csproj",
         "src/framework/Components/Config/Umpire.Config.csproj",
         "src/framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj",
         "src/framework/Kernel/Umpire.Kernels.csproj",

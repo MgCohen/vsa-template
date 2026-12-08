@@ -7,7 +7,7 @@
   <!-- The runtime projects and the definition projects ship in the bundle packages of src/packages/ (Umpire, Umpire.Vsa,
        Umpire.Definition, Umpire.Vsa.Definition, Umpire.Web, Umpire.Console, Umpire.Binding, Umpire.Testing), so they are not packages. -->
   <PropertyGroup>
-    <UmpireBundled Condition="$([System.String]::Copy(';Umpire.Markers;Umpire.Architecture;Umpire.Config;Umpire.Components.Binding;Umpire.Kernels;Umpire.Kernels.Definition;Umpire.Messages.Contracts;Umpire.Vsa;Umpire.Vsa.Composition;Umpire.Vsa.Domain;Umpire.Vsa.Infrastructure;Umpire.Vsa.Presenters;Umpire.Vsa.Contracts.Requests;Umpire.Vsa.Contracts.Events;Umpire.Vsa.Contracts.Commands;Umpire.Vsa.Handlers.Requests;Umpire.Vsa.Handlers.Events;Umpire.Vsa.Handlers.Commands;Umpire.Vsa.Views;Umpire.Vsa.Plugins.JsInterop;Umpire.Vsa.Plugins.JsInterop.Contracts;Umpire.Hosts.Web;Umpire.Hosts.Console;Umpire.Vsa.Testing.Unit;').Contains(';$(MSBuildProjectName);'))">true</UmpireBundled>
+    <UmpireBundled Condition="$([System.String]::Copy(';Umpire.Architecture;Umpire.Config;Umpire.Components.Binding;Umpire.Kernels;Umpire.Kernels.Definition;Umpire.Messages.Contracts;Umpire.Vsa;Umpire.Vsa.Composition;Umpire.Vsa.Domain;Umpire.Vsa.Infrastructure;Umpire.Vsa.Presenters;Umpire.Vsa.Contracts.Requests;Umpire.Vsa.Contracts.Events;Umpire.Vsa.Contracts.Commands;Umpire.Vsa.Handlers.Requests;Umpire.Vsa.Handlers.Events;Umpire.Vsa.Handlers.Commands;Umpire.Vsa.Views;Umpire.Vsa.Plugins.JsInterop;Umpire.Vsa.Plugins.JsInterop.Contracts;Umpire.Hosts.Web;Umpire.Hosts.Console;Umpire.Vsa.Testing.Unit;').Contains(';$(MSBuildProjectName);'))">true</UmpireBundled>
     <IsPackable Condition="'$(UmpireBundled)' == 'true'">false</IsPackable>
   </PropertyGroup>
 

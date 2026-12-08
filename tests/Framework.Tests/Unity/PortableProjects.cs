@@ -28,6 +28,6 @@ public static class PortableProjects {
     ];
 
     public static readonly string[] OtherNetstandard20Projects = [
-        "Umpire.Markers", "Umpire.Engine",
+        "Umpire.Engine",
     ];
 }

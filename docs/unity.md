@@ -14,7 +14,6 @@ The framework obeys the limits that Unity 6 gives, and a test checks each limit 
 | Compiler assemblies of the analyzer items | SCI and `System.Reflection.Metadata` 8.0 at most, other references in the analyzer folder | `Directory.Packages.props` | `AnalyzerRoslynTests` |
 | The analyzer entry loads and reads `.umpireconfig` in the Unity compiler | .NET 8, Roslyn 4.10, SCI 8.0 | The analyzer items | `AnalyzerLoadTests` |
 | The engine runs on the .NET 8 of a Unity 6000.6 Editor | `net8.0`, `RollForward` `Major` | `Directory.Build.props` (`UmpireEngineLayer`) | `Net8EngineTests` (`UMPIRE_NET8_DOTNET_ROOT`) |
-| Target of `Umpire.Markers` | `netstandard2.0` | `src/framework/Kernel/Markers/Umpire.Markers.csproj` | `PortableTargetTests` |
 
 The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a project to `UmpirePortableLayer`, also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
 

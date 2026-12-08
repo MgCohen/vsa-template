@@ -335,7 +335,7 @@ AppTypes.Registered()
 | `[AutoClose]` | Type argument, its base class or its interface | Closes open generic types over this type. A struct or a concrete class. |
 | `[assembly: AutoClose(typeof(int))]` | Type argument | A type that cannot have the attribute. |
 
-The markers are in `Umpire.Markers`. `MarkedTypes` reads them by full name. They are the only markers of the core, because the scan needs them on each host.
+The markers are in `Umpire.Kernels`, folder `Markers/`, namespace `Umpire.Markers`. `MarkedTypes` reads them by full name. They are the only markers of the core, because the scan needs them on each host.
 
 The template bases have `[AutoRegister]`: `CommandHandler<,>`, `RequestHandler<,>`, `IntegrationEventHandler<>`, `Validator<>`, the four hook bases and `Presenter`. A class that derives from one of them needs no marker.
 
@@ -505,7 +505,7 @@ src/framework/Kernel/                      Umpire.Kernels
   Modules/                             Module, Module<TSettings>, ModuleSettings, ISettingsProvider, UmpireConfigSettings
   Services/                            ServiceCollectionExtensions: Replace<TService, TImplementation>
   Scan/                                AppTypes, ModuleRoot, ServiceImplementation, ConstraintTypeArguments, MarkedTypes, OpenGenerics
-  Markers/                             Umpire.Markers: AutoRegister, AutoClose
+  Markers/                             namespace Umpire.Markers: AutoRegister, AutoClose
   Utility/                             Umpire.Utility: LoadedTypes, ClosedBase
   Paths/                               Umpire.Utility: RelativePath, BuildOutput, CompilerNames
   Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
@@ -530,8 +530,7 @@ src/framework/Hosts/
 
 ```mermaid
 flowchart BT
-    Kernel["Umpire.Kernels"] --> Markers["Umpire.Markers"]
-    Kernel --> Contracts["Umpire.Messages.Contracts"]
+    Kernel["Umpire.Kernels"] --> Contracts["Umpire.Messages.Contracts"]
     Kernel --> Config["Umpire.Config"]
     Web["Umpire.Hosts.Web"] --> Kernel
     Console["Umpire.Hosts.Console"] --> Kernel

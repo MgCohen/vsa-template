@@ -37,11 +37,6 @@ public sealed class PortableTargetTests {
             + "If the project is not a portable layer, add it to PortableProjects.OtherNetstandard20Projects.");
     }
 
-    [Test]
-    public void The_markers_target_netstandard2_0() {
-        Assert.That(BuiltAssembly.OfSingleTarget("Umpire.Markers").TargetFramework, Is.EqualTo(Netstandard20));
-    }
-
     static Dictionary<string, string> EvaluatedFrameworks() {
         var file = Path.Combine(AppContext.BaseDirectory, "portable-frameworks.txt");
         Assert.That(file, Does.Exist, "Build Framework.Tests: its build writes the target frameworks of the portable projects.");

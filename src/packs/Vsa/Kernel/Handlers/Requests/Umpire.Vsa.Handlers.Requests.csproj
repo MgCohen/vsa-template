@@ -1,8 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="../../../../../framework/Kernel/Markers/Umpire.Markers.csproj" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="../../Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
   </ItemGroup>
   <!-- The kernel holds the message bus (Messages/), and the registration of the layer uses AppTypes. Not private: a module project of this layer uses the bus types, for example Validator<T>. -->
