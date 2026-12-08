@@ -190,6 +190,20 @@ public sealed class ChangesTests {
     }
 
     [Test]
+    public void The_same_project_built_in_two_roots_gives_the_same_bin_inputs() {
+        var props = System.Xml.Linq.XDocument.Load(Repo.Path("Directory.Build.props"));
+        var pathMap = props.Descendants("PathMap").Single();
+        var first = TempFolder.Create();
+        var second = TempFolder.Create();
+        try {
+            Assert.That(BinInputs(first, pathMap), Is.EqualTo(BinInputs(second, pathMap)));
+        } finally {
+            TempFolder.Delete(first);
+            TempFolder.Delete(second);
+        }
+    }
+
+    [Test]
     public void The_engine_build_has_each_umpire_dll_next_to_the_engine() =>
         Assert.That(
             Changes.Infrastructure.EngineBuild.Id(),
@@ -203,6 +217,23 @@ public sealed class ChangesTests {
         Assert.That(options.Stamps, Is.Null);
         Assert.That(options.Root, Is.Null);
         Assert.That(StampScope.NoState(notes).HasState, Is.False);
+    }
+
+    static string BinInputs(string root, System.Xml.Linq.XElement pathMap) {
+        var app = Directory.CreateDirectory(Path.Combine(root, "App")).FullName;
+        File.WriteAllText(
+            Path.Combine(root, "Directory.Build.props"),
+            $"<Project><PropertyGroup>{pathMap}</PropertyGroup></Project>");
+        File.WriteAllText(Path.Combine(app, "App.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup>"
+            + "<TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>");
+        File.WriteAllText(Path.Combine(app, "Item.cs"), "namespace App;\npublic sealed record Item(string Name);\n");
+        var bin = Path.Combine(app, "out");
+        Dotnet.Run(app, null, "build", "-o", bin, "-nologo").EnsureSuccess();
+        var dll = new BinDll(
+            Path.Combine(bin, "App.dll"), "App", false, [], [Path.Combine(app, "Item.cs")], [], [], true);
+        var block = new BlockEntry(app, EntryForm.App, null, app);
+        var inputs = StampBin.Of(block, new BinIndex(bin, [dll], []), root, []);
+        return string.Join(";", inputs.Select(input => input.Name + "=" + input.Hash));
     }
 
     static string Deps(string version) =>
