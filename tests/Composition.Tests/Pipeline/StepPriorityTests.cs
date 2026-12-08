@@ -95,7 +95,7 @@ public sealed class StepPriorityTests {
         var first = Send(run, new Move(MoveHandler.Waits));
         await slow.Started.Task;
         var second = Send(run, new Move(3));
-        await Task.Delay(50);
+        await run.Services.GetRequiredService<MatchLock>().Contended.Task;
         var logBeforeRelease = Log(run);
         slow.Release();
         await Task.WhenAll(first, second);
@@ -169,7 +169,14 @@ public sealed class StepPriorityTests {
 
         public bool IsFree => gate.CurrentCount == 1;
 
-        public Task EnterAsync() => gate.WaitAsync();
+        public TaskCompletionSource Contended { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public Task EnterAsync() {
+            if (!IsFree) {
+                Contended.TrySetResult();
+            }
+            return gate.WaitAsync();
+        }
 
         public void Exit() => gate.Release();
     }

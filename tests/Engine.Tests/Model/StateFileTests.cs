@@ -149,10 +149,15 @@ public sealed class StateFileTests {
         var file = name == "definition" ? temp.State.Layout.DefinitionFile(TempState.Definition) : temp.State.FactsFileOf("Sample");
         var writer = new FileStream(file, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
         File.SetLastWriteTimeUtc(writer.SafeFileHandle, DateTime.UtcNow.AddSeconds(1));
-        _ = Task.Delay(200).ContinueWith(_ => writer.Dispose(), TaskScheduler.Default);
+        var released = false;
+        _ = Task.Delay(200).ContinueWith(_ => {
+            Volatile.Write(ref released, true);
+            writer.Dispose();
+        }, TaskScheduler.Default);
 
         var app = temp.Load();
 
+        Assert.That(Volatile.Read(ref released), Is.True, "The load returned while the writer held the file.");
         Assert.That(app.Trust.Problems, Is.Empty);
     }
 }
