@@ -2,7 +2,7 @@ namespace Umpire.Messages.Handlers;
 
 using Umpire.Config;
 
-public sealed record MessageChecks {
+sealed record MessageChecks {
     public const string NoHandlerKey = "umpire.messages.no_handler";
     public const string OnlyDefaultKey = "umpire.messages.only_default";
 

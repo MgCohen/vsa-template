@@ -1,6 +1,6 @@
 namespace Umpire.Messages.Handlers;
 
-public enum MessageCheckLevel {
+enum MessageCheckLevel {
     Off,
     Info,
     Warning,

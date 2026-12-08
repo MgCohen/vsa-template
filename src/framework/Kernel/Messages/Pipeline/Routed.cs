@@ -9,12 +9,12 @@ sealed class Routed(Dictionary<Pipeline, List<RouteHandler>> handlers, IReadOnly
 
     internal RoutedHandlers Final(Type message) => final ??= RoutedHandlers.Of(handlers, message, closeFailures);
 
-    internal RoutedHandlers With(IReadOnlyList<Subscription> scoped, Pipelines hub, Type message) {
+    internal RoutedHandlers With(IReadOnlyList<Subscription> scoped, HandlerRoutes routes, Type message) {
         if (scoped.Count == 0) {
             return Final(message);
         }
         var merged = handlers.ToDictionary(e => e.Key, e => new List<RouteHandler>(e.Value));
-        foreach (var added in hub.Distribute(hub.FromInstances(scoped, message))) {
+        foreach (var added in routes.Distribute(routes.FromInstances(scoped, message))) {
             if (!merged.TryGetValue(added.Key, out var list)) {
                 merged[added.Key] = list = [];
             }
