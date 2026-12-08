@@ -298,7 +298,7 @@ public sealed class RunEngineTests {
         using var fixture = FixtureLock.Take(Path.GetFileName(block));
         DeleteBlockStamps(block);
         var report = await Report(project: project);
-        Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(ChangesCodes.BlockSame),
+        Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(FindBlockStampCommand.BlockSame),
             "A block skipped its check.");
         return report;
     }
