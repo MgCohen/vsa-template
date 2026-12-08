@@ -155,26 +155,23 @@ public sealed class BlocksTests {
 
     [Test]
     public void The_engine_reads_the_definitions_in_the_definitions_folder_of_the_bin() {
-        var bin = TempFolder.Create();
-        try {
-            var definitions = Directory.CreateDirectory(BinReader.DefinitionsFolder(bin)).FullName;
-            foreach (var file in Directory.GetFiles(AppContext.BaseDirectory, "Umpire.*.dll")) {
-                File.Copy(file, Path.Combine(bin, Path.GetFileName(file)));
-            }
-            foreach (var name in new[] { "Engine.Definition.dll", "Engine.Definition.pdb" }) {
-                File.Copy(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(definitions, name));
-            }
-
-            using var reader = PdbSources.Reader(bin);
-            var found = reader.Index().Definitions.Single(d => d.Type.Assembly == "Engine.Definition");
-            var created = new AppLoader(bin).CreateDefinition(found.Type);
-
-            Assert.That(found.Folder, Is.EqualTo(Repo.Path("src", "engine")));
-            Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
-            Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineDefinition).FullName));
-        } finally {
-            TempFolder.Delete(bin);
+        using var temp = TempScope.Create();
+        var bin = temp.Path;
+        var definitions = Directory.CreateDirectory(BinReader.DefinitionsFolder(bin)).FullName;
+        foreach (var file in Directory.GetFiles(AppContext.BaseDirectory, "Umpire.*.dll")) {
+            File.Copy(file, Path.Combine(bin, Path.GetFileName(file)));
         }
+        foreach (var name in new[] { "Engine.Definition.dll", "Engine.Definition.pdb" }) {
+            File.Copy(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(definitions, name));
+        }
+
+        using var reader = PdbSources.Reader(bin);
+        var found = reader.Index().Definitions.Single(d => d.Type.Assembly == "Engine.Definition");
+        var created = new AppLoader(bin).CreateDefinition(found.Type);
+
+        Assert.That(found.Folder, Is.EqualTo(Repo.Path("src", "engine")));
+        Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
+        Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineDefinition).FullName));
     }
 
     [Test]
@@ -415,22 +412,19 @@ public sealed class BlocksTests {
 
     [Test]
     public void The_projects_of_a_block_skip_the_inner_blocks_and_the_build_output() {
-        var root = TempFolder.Create();
-        try {
-            WriteFile(root, "App.csproj", """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><PackageReference Include="Umpire.Web" Version="0.0.1" /></ItemGroup></Project>""");
-            WriteFile(root, "Tests/App.Tests.csproj", "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <ItemGroup>\n    <PackageReference Include=\"Umpire.Testing\" Version=\"$(UmpireVersion)\" />\n  </ItemGroup>\n</Project>");
-            WriteFile(root, "Tools/Tool.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
-            WriteFile(root, "Inner/Inner.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
-            WriteFile(root, "artifacts/Copy.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
-            var full = Path.GetFullPath(root);
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        WriteFile(root, "App.csproj", """<Project Sdk="Microsoft.NET.Sdk.Web"><ItemGroup><PackageReference Include="Umpire.Web" Version="0.0.1" /></ItemGroup></Project>""");
+        WriteFile(root, "Tests/App.Tests.csproj", "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <ItemGroup>\n    <PackageReference Include=\"Umpire.Testing\" Version=\"$(UmpireVersion)\" />\n  </ItemGroup>\n</Project>");
+        WriteFile(root, "Tools/Tool.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
+        WriteFile(root, "Inner/Inner.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
+        WriteFile(root, "artifacts/Copy.csproj", """<Project Sdk="Microsoft.NET.Sdk" />""");
+        var full = Path.GetFullPath(root);
 
-            var projects = BlockProjects.In(full, [Path.Combine(full, "Inner")]);
+        var projects = BlockProjects.In(full, [Path.Combine(full, "Inner")]);
 
-            Assert.That(projects.Select(p => $"{Path.GetRelativePath(full, p.File).Replace('\\', '/')} {p.HasUmpirePackage}"),
-                Is.EqualTo(new[] { "App.csproj True", "Tests/App.Tests.csproj True", "Tools/Tool.csproj False" }));
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(projects.Select(p => $"{Path.GetRelativePath(full, p.File).Replace('\\', '/')} {p.HasUmpirePackage}"),
+            Is.EqualTo(new[] { "App.csproj True", "Tests/App.Tests.csproj True", "Tools/Tool.csproj False" }));
     }
 
     [Test]
@@ -470,50 +464,41 @@ public sealed class BlocksTests {
 
     [Test]
     public void The_search_for_entry_files_skips_the_build_output() {
-        var root = TempFolder.Create();
-        try {
-            foreach (var folder in new[] { "Tools", "bin", "obj", "artifacts", Path.Combine("Tools", "obj") }) {
-                Directory.CreateDirectory(Path.Combine(root, folder));
-                File.WriteAllText(Path.Combine(root, folder, EntryFiles.Name), $"umpire.architecture = \"{VsaDefinition}\"");
-            }
-
-            var found = EntryFiles.Below(root);
-
-            Assert.That(found.Select(f => f.Folder), Is.EqualTo(new[] { Path.Combine(Path.GetFullPath(root), "Tools") }));
-            Assert.That(found.Single().Type, Is.EqualTo(TypeName.Parse(VsaDefinition)));
-        } finally {
-            TempFolder.Delete(root);
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        foreach (var folder in new[] { "Tools", "bin", "obj", "artifacts", Path.Combine("Tools", "obj") }) {
+            Directory.CreateDirectory(Path.Combine(root, folder));
+            File.WriteAllText(Path.Combine(root, folder, EntryFiles.Name), $"umpire.architecture = \"{VsaDefinition}\"");
         }
+
+        var found = EntryFiles.Below(root);
+
+        Assert.That(found.Select(f => f.Folder), Is.EqualTo(new[] { Path.Combine(Path.GetFullPath(root), "Tools") }));
+        Assert.That(found.Single().Type, Is.EqualTo(TypeName.Parse(VsaDefinition)));
     }
 
     [TestCase("umpire.architecture = \"\"", "does not name a definition: the key umpire.architecture has no value")]
     [TestCase("umpire.architecture = \"Lib.X\"", "names \"Lib.X\", but the name has no assembly")]
     public void A_bad_entry_file_gives_its_reason(string text, string reason) {
-        var root = TempFolder.Create();
-        try {
-            var file = Path.Combine(root, EntryFiles.Name);
-            File.WriteAllText(file, text);
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        var file = Path.Combine(root, EntryFiles.Name);
+        File.WriteAllText(file, text);
 
-            Assert.That(EntryFiles.Read(file)!.Problem, Does.StartWith(reason));
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(EntryFiles.Read(file)!.Problem, Does.StartWith(reason));
     }
 
     [TestCase("")]
     [TestCase("umpire.UMP010101.max = 140")]
     [TestCase("[Tools]\numpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"")]
     public void An_umpireconfig_file_with_no_top_level_architecture_key_is_no_entry(string text) {
-        var root = TempFolder.Create();
-        try {
-            var file = Path.Combine(root, EntryFiles.Name);
-            File.WriteAllText(file, text);
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        var file = Path.Combine(root, EntryFiles.Name);
+        File.WriteAllText(file, text);
 
-            Assert.That(EntryFiles.Read(file), Is.Null);
-            Assert.That(EntryFiles.Above(root), Is.Empty);
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(EntryFiles.Read(file), Is.Null);
+        Assert.That(EntryFiles.Above(root), Is.Empty);
     }
 
     [Test]
@@ -526,38 +511,32 @@ public sealed class BlocksTests {
 
     [Test]
     public void A_native_dll_in_the_bin_is_not_in_the_index_and_stays_free() {
-        var bin = TempFolder.Create();
-        try {
-            var native = Path.Combine(bin, "native.dll");
-            File.Copy(NativeRuntimeFile(), native);
-            File.Copy(typeof(Repo).Assembly.Location, Path.Combine(bin, "Tests.Shared.dll"));
+        using var temp = TempScope.Create();
+        var bin = temp.Path;
+        var native = Path.Combine(bin, "native.dll");
+        File.Copy(NativeRuntimeFile(), native);
+        File.Copy(typeof(Repo).Assembly.Location, Path.Combine(bin, "Tests.Shared.dll"));
 
-            using (var reader = PdbSources.Reader(bin)) {
-                Assert.That(reader.Index().Dlls.Select(d => d.Name), Is.EqualTo(new[] { "Tests.Shared" }));
-            }
-
-            Assert.DoesNotThrow(() => File.Delete(native));
-        } finally {
-            TempFolder.Delete(bin);
+        using (var reader = PdbSources.Reader(bin)) {
+            Assert.That(reader.Index().Dlls.Select(d => d.Name), Is.EqualTo(new[] { "Tests.Shared" }));
         }
+
+        Assert.DoesNotThrow(() => File.Delete(native));
     }
 
     [Test]
     public void A_dll_with_a_pdb_that_is_not_portable_keeps_its_references() {
-        var bin = TempFolder.Create();
-        try {
-            File.Copy(typeof(Repo).Assembly.Location, Path.Combine(bin, "Tests.Shared.dll"));
-            File.WriteAllText(Path.Combine(bin, "Tests.Shared.pdb"), "not a portable pdb");
+        using var temp = TempScope.Create();
+        var bin = temp.Path;
+        File.Copy(typeof(Repo).Assembly.Location, Path.Combine(bin, "Tests.Shared.dll"));
+        File.WriteAllText(Path.Combine(bin, "Tests.Shared.pdb"), "not a portable pdb");
 
-            using var reader = PdbSources.Reader(bin);
-            var dll = reader.Index().Dlls.Single();
+        using var reader = PdbSources.Reader(bin);
+        var dll = reader.Index().Dlls.Single();
 
-            Assert.That(dll.References, Is.Not.Empty);
-            Assert.That(dll.Documents, Is.Empty);
-            Assert.That(dll.Types, Is.Empty);
-        } finally {
-            TempFolder.Delete(bin);
-        }
+        Assert.That(dll.References, Is.Not.Empty);
+        Assert.That(dll.Documents, Is.Empty);
+        Assert.That(dll.Types, Is.Empty);
     }
 
     [Test]
@@ -565,15 +544,12 @@ public sealed class BlocksTests {
         if (!OperatingSystem.IsWindows()) {
             Assert.Ignore("Only Windows has paths that ignore the case.");
         }
-        var root = TempFolder.Create();
-        try {
-            var file = Path.Combine(root, EntryFiles.Name);
-            File.WriteAllText(file, $"umpire.architecture = \"{VsaDefinition}\"");
+        using var temp = TempScope.Create();
+        var root = temp.Path;
+        var file = Path.Combine(root, EntryFiles.Name);
+        File.WriteAllText(file, $"umpire.architecture = \"{VsaDefinition}\"");
 
-            Assert.That(EntryFiles.Read(file.ToUpperInvariant()), Is.EqualTo(EntryFiles.Read(file.ToLowerInvariant())));
-        } finally {
-            TempFolder.Delete(root);
-        }
+        Assert.That(EntryFiles.Read(file.ToUpperInvariant()), Is.EqualTo(EntryFiles.Read(file.ToLowerInvariant())));
     }
 
     static string NativeRuntimeFile() {

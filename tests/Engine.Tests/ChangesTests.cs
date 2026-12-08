@@ -4,13 +4,12 @@ using CheckModel.Tests.Probe;
 using Facts.Domain.Shared;
 using Facts.Infrastructure.Json;
 using Jobs.Slices.BuildJob;
-using Microsoft.Extensions.DependencyInjection;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
-using Umpire.Messages.Contracts;
+using Umpire.Kernels;
 using UmpireEngine;
 
 namespace Engine.Tests;
@@ -209,9 +208,8 @@ public sealed class ChangesTests {
 
     // A build job on Notes with the probe check, which gives a rule finding for each type.
     static async Task<ConsoleOutput> RunWithProbe(string findings) {
-        using var host = new EngineTestApp([.. RunEngineTests.EngineModules(), new ProbeModule()]).Build();
-        await using var scope = host.Services.CreateAsyncScope();
         var request = new BuildJobRequest(notes, AppContext.BaseDirectory, notes, ReportMode.Warn, Findings: findings);
-        return ConsoleReport.Of((await scope.ServiceProvider.GetRequiredService<IBus>().Publish(request, default)).Value);
+        Module[] modules = [.. RunEngineTests.EngineModules(), new ProbeModule()];
+        return ConsoleReport.Of((await EngineTestApp.Publish(request, modules)).Value);
     }
 }

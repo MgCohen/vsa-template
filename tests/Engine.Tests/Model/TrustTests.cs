@@ -23,7 +23,7 @@ public sealed class TrustTests {
 
     [Test]
     public void A_type_with_an_old_base_type_gives_a_warning() {
-        using var build = new SampleBuild("Ui", "Data");
+        using var build = new SampleBuild();
         build.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Data)] });
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store : Base;\n");
@@ -39,7 +39,7 @@ public sealed class TrustTests {
 
     [Test]
     public void A_helper_with_an_old_user_gives_a_warning() {
-        using var build = new SampleBuild("First", "Second");
+        using var build = new SampleBuild();
         var parent = Samples.Part(Samples.Data, "Data", Samples.Part(Samples.Ui, "Ui") with { Folder = null, Types = [Samples.Name("IUser")] });
         build.Save(Samples.Layers with {
             Parts = [parent], Uses = [], Traits = [Samples.Static(Samples.Data)],
@@ -144,7 +144,7 @@ public sealed class TrustTests {
     }
 
     static SampleBuild Wrong() {
-        var build = new SampleBuild("Ui", "Data");
+        var build = new SampleBuild();
         build.Save(Traited);
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n");

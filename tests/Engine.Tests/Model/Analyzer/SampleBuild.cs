@@ -28,8 +28,7 @@ sealed class SampleBuild : IDisposable {
 
     readonly TempState temp = new();
 
-    public SampleBuild(params string[] projects) {
-        _ = projects;
+    public SampleBuild() {
         Save(Samples.Layers);
     }
 

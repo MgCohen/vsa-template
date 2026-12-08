@@ -2,7 +2,6 @@ namespace CheckModel.Tests;
 
 using Engine.Tests;
 using Jobs.Slices.CheckJob;
-using Microsoft.Extensions.DependencyInjection;
 using Operations.Domain.Shared;
 using StateHelpers;
 using Umpire.CheckModel;
@@ -144,10 +143,7 @@ public sealed class ModelJobTests {
     static string FactsFileOf(string block) =>
         new StateLayout(Path.Combine(block, RootConfig.DefaultStatePath)).FactsFile("Sample", null, null);
     static async Task<ConsoleOutput> Run(string block, string state = "", ReportMode? mode = null) {
-        using var host = new EngineTestApp(RunEngineTests.EngineModules()).Build();
-        await using var scope = host.Services.CreateAsyncScope();
-        var requests = scope.ServiceProvider.GetRequiredService<Umpire.Messages.Contracts.IBus>();
         var check = new CheckJobRequest(block, block, block, mode, Model: true, State: state);
-        return ConsoleReport.Of((await requests.Publish(check, default)).Value);
+        return ConsoleReport.Of((await EngineTestApp.Publish(check)).Value);
     }
 }
