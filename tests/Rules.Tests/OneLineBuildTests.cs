@@ -124,9 +124,9 @@ public sealed class OneLineBuildTests {
 
         var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", $"-p:_UmpireDotnet={host}");
 
-        Assert.That(run.Succeeded, Is.True, run.Output);
+        Assert.That(run.Succeeded, Is.EqualTo(isRun), run.Output);
         Assert.That(run.Output, Does.Contain("warning UMP030401"));
-        Assert.That(run.Output.Contains("warning UMP030004", StringComparison.Ordinal), Is.Not.EqualTo(isRun), run.Output);
+        Assert.That(run.Output.Contains("error UMP030004", StringComparison.Ordinal), Is.Not.EqualTo(isRun), run.Output);
     }
 
     [Test]
