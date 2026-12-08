@@ -12,7 +12,6 @@ using Umpire.Serialization;
 using Umpire.Vsa.Domain;
 
 public sealed class JsonFiles {
-    const string LineFeed = "\n";
     const string VersionKey = "version";
     const string NullableName = "System.Runtime.CompilerServices.NullableAttribute";
     const string NullableContextName = "System.Runtime.CompilerServices.NullableContextAttribute";
