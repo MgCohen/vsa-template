@@ -20,7 +20,8 @@ sealed record AppEngine(string File, string RollForward, string Bin, string Bloc
         DotnetRun read;
         try {
             read = Dotnet.RunWithoutNodeReuse(block, [
-                "msbuild", project, "-restore", "-nologo", $"-t:{DefinitionEntries}", $"-getTargetResult:{DefinitionEntries}",
+                "msbuild", project, "-restore", "-nologo",
+                $"-t:{DefinitionEntries}", $"-getTargetResult:{DefinitionEntries}",
                 .. properties.Select(name => $"-getProperty:{name}"), .. build]);
         } catch (TimeoutException e) {
             throw new UmpireException($"The restore of {project} did not end in time. {e.Message}");
@@ -35,9 +36,12 @@ sealed record AppEngine(string File, string RollForward, string Bin, string Bloc
     public IReadOnlyList<string> CheckArguments(string block, string? mode) {
         string[] blockArgument = Block.Length > 0 ? ["--block", Trimmed(Block)] : [];
         string[] modeArgument = mode is null ? [] : ["--mode", mode];
-        string[] definitionsArgument = Definitions.Count > 0 ? ["--definitions", string.Join(";", Definitions.Select(Trimmed))] : [];
+        string[] definitionsArgument = Definitions.Count > 0
+            ? ["--definitions", string.Join(";", Definitions.Select(Trimmed))]
+            : [];
         return ["exec", "--roll-forward", RollForward, File, "jobs", "check",
-            "--project", Trimmed(block), "--bin", Trimmed(Bin), .. definitionsArgument, .. blockArgument, .. modeArgument];
+            "--project", Trimmed(block), "--bin", Trimmed(Bin), .. definitionsArgument, .. blockArgument,
+            .. modeArgument];
     }
 
     internal static AppEngine FromProperties(string block, string output) {
@@ -68,9 +72,11 @@ sealed record AppEngine(string File, string RollForward, string Bin, string Bloc
     }
 
     static IReadOnlyList<string> Entries(JsonElement json) =>
-        json.TryGetProperty("TargetResults", out var results) && results.TryGetProperty(DefinitionEntries, out var result)
+        json.TryGetProperty("TargetResults", out var results)
+            && results.TryGetProperty(DefinitionEntries, out var result)
             && result.TryGetProperty("Items", out var items)
-            ? [.. items.EnumerateArray().Select(item => item.GetProperty("Identity").GetString() ?? "").Where(entry => entry.Length > 0)]
+            ? [.. items.EnumerateArray().Select(item => item.GetProperty("Identity").GetString() ?? "")
+                .Where(entry => entry.Length > 0)]
             : [];
 
     static string Value(JsonElement values, string name) =>
