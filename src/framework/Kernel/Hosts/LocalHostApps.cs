@@ -8,7 +8,4 @@ public static class LocalHostApps {
 
     public static IMessageResult Send(this LocalHost host, object message) =>
         host.SendMessageAsync(message, default).GetAwaiter().GetResult();
-
-    internal static InvalidOperationException NotRunning(string name) =>
-        new($"{name} does not run. Run the app with this host before Send.");
 }

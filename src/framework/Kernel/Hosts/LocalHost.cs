@@ -62,7 +62,7 @@ public class LocalHost : AppHost {
 
     IServiceProvider Begin(Type message) {
         lock (gate) {
-            var provider = scope?.ServiceProvider ?? throw LocalHostApps.NotRunning(GetType().Name);
+            var provider = scope?.ServiceProvider ?? throw NotRunning();
             if (!typeof(IRequest).IsAssignableFrom(message) || !handled!.Contains(message)) {
                 throw new InvalidOperationException(
                     $"{GetType().Name} does not expose {message.FullName}. A host exposes only requests: "
@@ -73,6 +73,9 @@ public class LocalHost : AppHost {
             return provider;
         }
     }
+
+    InvalidOperationException NotRunning() =>
+        new($"{GetType().Name} does not run. Run the app with this host before Send.");
 
     void End() {
         lock (gate) {

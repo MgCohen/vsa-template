@@ -35,7 +35,7 @@ public sealed class LocalHostTests {
 
     [Test]
     public async Task SendAsync_of_a_request_gives_the_typed_result() {
-        var result = await app.Host.SendAsync(new PingRequest("Bo"));
+        Result<PingResponse> result = await app.Host.SendAsync(new PingRequest("Bo"));
 
         Assert.That(result.Value.Text, Is.EqualTo("Hello Bo"));
     }

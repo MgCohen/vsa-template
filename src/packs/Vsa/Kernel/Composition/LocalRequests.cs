@@ -7,7 +7,7 @@ public static class LocalRequests {
     public static async Task<Result<TResponse>> SendAsync<TResponse>(
         this LocalHost host, IRequest<TResponse> request, CancellationToken ct = default)
         where TResponse : IResponse =>
-        ResultOf<TResponse>(await LocalHostApps.SendAsync(host, (object)request, ct).ConfigureAwait(false));
+        ResultOf<TResponse>(await host.SendMessageAsync(request, ct).ConfigureAwait(false));
 
     public static Result<TResponse> Send<TResponse>(this LocalHost host, IRequest<TResponse> request)
         where TResponse : IResponse =>
