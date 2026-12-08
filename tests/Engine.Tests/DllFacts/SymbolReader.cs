@@ -244,15 +244,10 @@ sealed class SymbolReader : IDisposable {
 
     IReadOnlyList<string> SourceFoldersAndParents() =>
         [.. sourceFiles.Value
-            .SelectMany(file => Parents(Path.GetDirectoryName(file)))
+            .Where(file => Path.GetDirectoryName(file) is { Length: > 0 })
+            .SelectMany(file => FolderWalk.Up(Path.GetDirectoryName(file)!))
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .OrderByDescending(folder => folder.Length)];
-
-    static IEnumerable<string> Parents(string? folder) {
-        for (; folder is { Length: > 0 }; folder = Path.GetDirectoryName(folder)) {
-            yield return folder;
-        }
-    }
 
     static string[] HintPath(string[] underOutput) {
         var generated = underOutput.Length > OutputFolders ? From(underOutput, OutputFolders) : From(underOutput, underOutput.Length - 1);
