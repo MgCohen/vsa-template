@@ -38,8 +38,8 @@ public sealed class FactsFileTests {
         Assert.Multiple(() => {
             Assert.That(text.Split(["\"id\""], StringSplitOptions.None), Has.Length.EqualTo(2));
             Assert.That(text, Does.Contain("\"id\": {\"project\": \"Sample\"}"));
-            Assert.That(text, Does.Contain("\"version\": 9"));
-            Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
+            Assert.That(text, Does.Contain("\"version\": 10"));
+            Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.Root", "Sample.Store" }));
             Assert.That(text, Does.Contain("\"base Kit.Base`1@Kit<Sample.Note>\""));
         });
     }
@@ -53,8 +53,8 @@ public sealed class FactsFileTests {
             Assert.That(lines, Does.Contain("        \"base Kit.Base`1@Kit<Sample.Note>\","));
             var relations = lines.Where(line => Regex.IsMatch(line, "^        \"(base|implements|use) "));
             Assert.That(relations, Has.Exactly(5).Items);
-            Assert.That(lines, Does.Contain("      \"ref\": \"Sample.Note\","));
-            Assert.That(lines, Does.Contain("      \"local\": false"));
+            Assert.That(lines, Does.Contain("  \"references\": [\"Sample\", \"netstandard\"],"));
+            Assert.That(lines, Has.None.Contains("\"local\""));
             Assert.That(lines, Has.None.Contains("\"notCompiled\""));
         });
     }
@@ -70,6 +70,13 @@ public sealed class FactsFileTests {
             Assert.That(store.Base!.Types, Is.EqualTo(new[] { Base, Note }));
             Assert.That(store.IsSealed, Is.True);
         });
+    }
+
+    [Test]
+    public void An_outside_type_with_no_relation_is_only_its_assembly_and_reads_as_a_reference() {
+        var read = FactsText.Read(StateText.Write(Sample()));
+
+        Assert.That(read.References.Select(r => r.Name), Is.EqualTo(new[] { "Kit", "Sample", "netstandard" }));
     }
 
     [Test]

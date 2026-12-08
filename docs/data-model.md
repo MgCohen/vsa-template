@@ -126,7 +126,7 @@ The examples are copies of the files.
 |---|---|
 | `id` | The full type name of the definition. The file name is `<id>.definition.json` |
 | `data` | The definition data: the fields below |
-| `version` | 9 |
+| `version` | 10 |
 | `name` | Index of the definition type |
 | `kernel` | Index of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
 | `tags` | The option tags of the definition, for example `permission:allow` |
@@ -244,9 +244,10 @@ The writer (`FactsText.Lines`) puts each key on its own line. A list of values t
 
 ```json
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Engine.Definition"},
   "projectFile": "Definition/Engine.Definition.csproj",
+  "references": ["System.Runtime"],
   "types": [
     {
       "ref": "UmpireEngine.ConfigLibraries",
@@ -263,18 +264,20 @@ The writer (`FactsText.Lines`) puts each key on its own line. A list of values t
 
 | Field | Contains |
 |---|---|
-| `version` | 9 |
+| `version` | 10 |
 | `id` | `FactsId`: `project` (the assembly name) and `target` (only for a project with two or more target frameworks). The file name is `<project>.facts.json` or `<project>.<target>.facts.json` |
 | `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
 | `notCompiled` | Source files of the project folder that the compile does not read. Absent if empty |
 | `filesWithNoType` | Compiled files with no type, for example `AssemblyInfo.cs`. Absent if empty |
-| `types` | `FactsEntry` rows, sorted by name, then by assembly |
+| `references` | The assemblies of the outside types with no relation, sorted. An assembly that an outside entry of `types` has is not in the list. Absent if empty |
+| `types` | `FactsEntry` rows, sorted by name, then by assembly. An outside type with no relation, no path and no tag has no entry: its assembly is in `references` |
 
 Each path in a facts file is relative to the job root: the folder of the root `.umpireconfig`. A file outside the job root gets a path with `../`, for example a shared build file; only a file on another drive keeps its full path. So a facts file has no path of the clone. The reader computes the other values of a compile:
 
 | Value | Source on read |
 |---|---|
 | Project | `id.project` |
+| Referenced assemblies | The assemblies of the outside entries of `types`, and `references` |
 | Target | `id.target`, if the id has one |
 | Project folder | The folder of `projectFile`. With no `projectFile`, the common folder of the written paths. A path outside the job root or in a shared build folder (a name that ends with `~`) does not count |
 | Block | The nearest folder with a `.umpireconfig`, from the project folder up to the job root |
@@ -387,8 +390,8 @@ public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyLis
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
 | Definition data | `data.version` | 9 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
-| Facts file | `version` | 9 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
-| Library facts | `version` | 9 | Refuses the file |
+| Facts file | `version` | 10 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
+| Library facts | `version` | 10 | Refuses the file |
 | Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.
