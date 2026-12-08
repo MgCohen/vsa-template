@@ -6,9 +6,8 @@ using Umpire.CheckModel;
 
 public sealed class SourceLibraryTests {
     const string EngineDefinition = "UmpireEngine.EngineDefinition";
-    static readonly string configuration =
-        Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-    static readonly string EngineBin = Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration);
+    static readonly string EngineBin =
+        Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration);
 
     [Test]
     public void The_engine_check_finds_the_facts_of_each_concept_next_to_the_DLL() {

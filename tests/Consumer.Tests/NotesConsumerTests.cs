@@ -35,6 +35,8 @@ public sealed partial class NotesConsumerTests {
 
         var again = Build(workspace).EnsureSuccess();
         Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
+        Assert.That(LoadedUmpireAssemblies(), Is.SubsetOf(new[] { "Umpire.Files", "Umpire.Kernels.Definition" }),
+            "The test process loads only the helper libraries of Tests.Shared.");
     }
 
     [Test]
@@ -82,6 +84,10 @@ public sealed partial class NotesConsumerTests {
             File.WriteAllText(file, text);
         }
     }
+
+    static IEnumerable<string> LoadedUmpireAssemblies() => AppDomain.CurrentDomain.GetAssemblies()
+        .Select(assembly => assembly.GetName().Name!)
+        .Where(name => name.StartsWith("Umpire", StringComparison.Ordinal));
 
     static Workspace CopyOfNotes() {
         using var notes = FixtureLock.Take("Notes");

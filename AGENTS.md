@@ -165,11 +165,11 @@ The public surface of `tests/Shared` (namespace `Tests.Shared`). Other test proj
 
 | Member | Use |
 |--------|-----|
-| `Repo.Root`, `Repo.Path(params string[])` | The repository root, and a path in it |
+| `Repo.Root`, `Repo.Path(params string[])`, `Repo.Configuration` | The repository root, a path in it, and the build configuration folder of the test (`debug` or `release`) |
 | `LocalFeed.Path`, `LocalFeed.NuGetCache`, `LocalFeed.Version`, `LocalFeed.Packages` | The feed folder (packs on first use of a new hash), the NuGet cache of the feed, `0.0.0-test`, the package ids. It packs each packable project under `LocalFeed.PackRoots` |
 | `Workspace.Create(string copyFrom)` | Copies a folder to `Src` and writes `global.json` in `Src` (the block folder), and `nuget.config`, `Directory.Build.props` and `Directory.Packages.props` in `Root` |
 | `workspace.Root`, `.Src`, `.Env`, `.Dotnet(params string[])`, `.Start(params string[])`, `.Dispose()` | Run dotnet in `Src` with the NuGet cache of the feed. `Dispose` deletes the workspace folder |
-| `Dotnet.Run(workDir, env, params string[])`, `Dotnet.Start(...)` | Run the dotnet CLI without the MSBuild variables of the test host |
+| `Dotnet.Run(workDir, env, params string[])`, `Dotnet.Start(...)`, `Dotnet.GlobalPackages` | Run the dotnet CLI without the MSBuild variables of the test host. `GlobalPackages` is the global NuGet packages folder (`NUGET_PACKAGES` or `~/.nuget/packages`) |
 | `DotnetResult(Command, ExitCode, Output)`, `.Succeeded`, `.EnsureSuccess()` | The result of a run |
 | `TempFolder.Create()`, `.Stable(name)`, `.Copy(from, to, skipFolder, keepTimes)`, `.Delete(path)` | Short temporary folders in `<temp>/umpire/`. Make each temporary folder of a test with `Create` or `Stable`. `Stable` gives the same empty folder for the same name and repository root in each run. `Copy` skips `bin`, `obj` and `artifacts` by default. `Delete` tries again for 1 s, then writes a message and continues |
 | `WebApp.StartAsync(process, readyPath, ct)`, `WebApp.AnyPort`, `.Url`, `.Output`, `.DisposeAsync()` | A web app in a started dotnet process. Start it on `AnyPort` (port 0): `Url` is the address that the app logs. `StartAsync` returns when a GET of `readyPath` gives 200. The app must log an http "Now listening on:" line (log level Information for `Microsoft.Hosting.Lifetime`); with only https or other endpoints, `StartAsync` waits the full 3 min and fails. `DisposeAsync` stops the process tree |

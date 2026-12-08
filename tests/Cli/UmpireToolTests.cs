@@ -199,9 +199,7 @@ public sealed class UmpireToolTests {
     }
 
     string NewApp(string name = "Hello") {
-        var globalPackages = Environment.GetEnvironmentVariable("NUGET_PACKAGES")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
-        Tool(root, "new", "app", name, "--source", LocalFeed.Path, "--source", globalPackages).EnsureSuccess();
+        Tool(root, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages).EnsureSuccess();
         return Path.Combine(root, name);
     }
 

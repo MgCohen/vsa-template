@@ -1,5 +1,7 @@
 namespace Tests.Shared;
 
+using Umpire.IO;
+
 public static class TempFolder {
     const int DeleteTries = 10;
 
@@ -48,7 +50,7 @@ public static class TempFolder {
 
     internal static void DeleteUnused(string keep, TimeSpan life) {
         var before = DateTime.UtcNow - life;
-        foreach (var folder in Directory.EnumerateDirectories(Base).Where(folder => folder != keep)) {
+        foreach (var folder in Directory.EnumerateDirectories(Base).Where(folder => !PathText.Equal(folder, keep))) {
             if (!Path.GetFileName(folder).StartsWith(LocalFeed.FeedPrefix, StringComparison.Ordinal)) {
                 if (Directory.GetLastWriteTimeUtc(folder) < before && NewestWriteIn(folder) < before) {
                     Delete(folder);

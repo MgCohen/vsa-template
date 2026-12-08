@@ -45,10 +45,7 @@ public sealed class SpikeRunTests {
         Assert.That(lower.Lines, Has.None.Contains("UMP030202"), string.Join(Environment.NewLine, lower.Lines));
     }
 
-    static string Bin(string project) => Path.Combine(spike, "artifacts", "bin", project, Configuration());
-
-    static string Configuration() =>
-        Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+    static string Bin(string project) => Path.Combine(spike, "artifacts", "bin", project, Repo.Configuration);
 
     static string[] Stamps(string block) => RunEngineTests.BlockStampFiles(block);
 

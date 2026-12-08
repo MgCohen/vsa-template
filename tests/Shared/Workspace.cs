@@ -31,15 +31,13 @@ public sealed class Workspace : IDisposable {
     void WriteConsumerFiles() {
         File.Copy(Repo.Path("global.json"), Path.Combine(Src, "global.json"), overwrite: true);
 
-        var globalPackages = Environment.GetEnvironmentVariable("NUGET_PACKAGES")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
         File.WriteAllText(Path.Combine(Root, "nuget.config"), $"""
             <?xml version="1.0" encoding="utf-8"?>
             <configuration>
               <packageSources>
                 <clear />
                 <add key="umpire" value="{LocalFeed.Path}" />
-                <add key="cache" value="{globalPackages}" />
+                <add key="cache" value="{Shared.Dotnet.GlobalPackages}" />
               </packageSources>
             </configuration>
             """);
