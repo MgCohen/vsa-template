@@ -8,7 +8,6 @@ static class NugetConfig {
     public const string FileName = "nuget.config";
     const string UmpireFeedKey = "umpire";
     const string Sources = "packageSources";
-    const string Credentials = "packageSourceCredentials";
     const string Root = "configuration";
 
     public static string Write(string template, IReadOnlyList<string> sources) {
@@ -17,7 +16,6 @@ static class NugetConfig {
         }
         var document = XDocument.Parse(template);
         UmpireFeed(document).ReplaceWith(SourceFeeds(sources, []));
-        document.Descendants(Credentials).Remove();
         return TextFile.ToLf($"{document.Declaration}\n{document}\n");
     }
 
@@ -42,10 +40,6 @@ static class NugetConfig {
                 existing.Select(feed => (string?)feed.Attribute("key")).OfType<string>().ToHashSet());
         var feedGroup = Group(root, Sources, unit);
         feeds.ForEach(feed => XmlText.AddAtEnd(feedGroup, feed, unit));
-        if (sources.Count == 0 && !document.Descendants(Credentials).Elements(UmpireFeedKey).Any()) {
-            var umpireCredential = templateDocument.Descendants(Credentials).Elements().Single();
-            XmlText.AddAtEnd(Group(root, Credentials, unit), umpireCredential, unit);
-        }
         return true;
     }
 

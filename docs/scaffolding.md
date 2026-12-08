@@ -32,7 +32,7 @@ Rules for all commands:
 - `add request` and `add command` stop if the module does not exist.
 - `add module` stops if `App/Plugins/<Name>/` exists, and `add plugin` stops if `App/Features/<Name>/` exists: the two would have the same module name.
 - `add pack` stops if `App/Packs/<Name>/` exists.
-- `new app` writes a `nuget.config` that gets the Umpire packages from GitHub Packages, with the token in `GITHUB_TOKEN` (see `docs/consumers.md`). Each `--source` replaces that feed, for example a local folder.
+- `new app` writes a `nuget.config` that gets the Umpire packages from GitHub Packages, with no token: the token is in the user NuGet config (see "Feed access" in `docs/consumers.md`). Each `--source` replaces that feed, for example a local folder.
 - `new app` writes a `Directory.Build.props` with `UseArtifactsOutput` and `ArtifactsPath`, so all build output goes to `artifacts/` in the app folder. No `bin/` or `obj/` folder is next to the code. A folder whose name ends with `~` is not source: the rule engine and `umpire init` do not read it. To use another folder, change `ArtifactsPath`.
 - `new app` writes a `.gitignore` for the build folders and the local files (`artifacts/`, `bin/`, `obj/`, `TestResults/`, `*.user`, `.vs/`).
 - The app has one root project. A module, a request, a command and a plugin add only source files, and the root project compiles them.
@@ -100,7 +100,7 @@ src/tooling/Templates/
 ├─ SampleApp.csproj                   new app (the root project, becomes <Name>.csproj)
 ├─ SampleApp.slnx.template           new app (becomes <Name>.slnx)
 ├─ .umpireconfig                     setup (only for an app with more than one project)
-├─ nuget.config.template             setup (each --source replaces the umpire feed and removes the credentials)
+├─ nuget.config.template             setup (each --source replaces the umpire feed)
 ├─ .gitignore.template               setup
 ├─ appsettings.json, Properties/       new app
 ├─ Views/                                         new app
@@ -175,7 +175,7 @@ SetupTasks.Plan ──► each task: Done | Change(file, content) | ByHand(messa
 | Task | File | Done when | No file | A file without the setup | By hand |
 |---|---|---|---|---|---|
 | `global-json` | `global.json` | No file, or a file with no `msbuild-sdks` → `Umpire.Sdk` or `Umpire.Sdk.Web` | Nothing: the app needs no `global.json` | Nothing | A pin of the removed Umpire SDK (the version is on each package reference), comments |
-| `nuget-config` | `nuget.config` | A source has the key `umpire`. With `--source`: each source path is a source | The template | Adds the `umpire` source and its credentials. With `--source`: each missing source, with a free key | Not valid XML |
+| `nuget-config` | `nuget.config` | A source has the key `umpire`. With `--source`: each source path is a source | The template | Adds the `umpire` source. With `--source`: each missing source, with a free key | Not valid XML |
 | `git-ignore` | `.gitignore` | Each line of the template is in the file | The template | Adds the missing lines | None |
 | `build-props` | `Directory.Build.props` | The file exists | The template (`UseArtifactsOutput`, `ArtifactsPath`, and an import of the `Directory.Build.props` of a parent folder, if one exists) | Nothing: the app owns the file | None |
 | `umpire-packages` | The root project | The project references the package of its pack and `Umpire.Engine` | Not possible | Adds `Umpire.Web` (a web project) or `Umpire.Vsa`, if the project has neither and does not reference `Umpire` itself, and `Umpire.Engine` with `PrivateAssets="all"`, with the tool version (`VersionOverride` with central package versions). The removed `Umpire.Sdk` becomes `Microsoft.NET.Sdk`, and `Umpire.Sdk.Web` becomes `Microsoft.NET.Sdk.Web`, with `TargetFramework` `net10.0`, `Nullable` and `ImplicitUsings` if the project has no target | An `<Sdk>` element of the removed Umpire SDK, no `Sdk` attribute, not valid XML |

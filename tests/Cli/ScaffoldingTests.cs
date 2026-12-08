@@ -229,7 +229,7 @@ public sealed class ScaffoldingTests {
         var config = NewApp("Hello").Single(f => f.Path == NugetConfig.FileName).Content;
 
         Assert.That(config, Does.Contain($"<add key=\"umpire\" value=\"{GitHubFeed}\" />"));
-        Assert.That(config, Does.Contain("<add key=\"ClearTextPassword\" value=\"%GITHUB_TOKEN%\" />"));
+        Assert.That(config, Does.Not.Contain("packageSourceCredentials"));
     }
 
     [Test]

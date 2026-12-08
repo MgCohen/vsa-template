@@ -87,10 +87,9 @@ public sealed class SetupTests {
         var config = Written("nuget.config");
 
         Assert.That(config, Does.Contain("    <add key=\"company\" value=\"https://example.com/index.json\" />\n    <add key=\"umpire\" value=\"https://nuget.pkg.github.com/MgCohen/index.json\" />\n  </packageSources>"));
-        Assert.That(config, Does.Contain("<packageSourceCredentials>"));
-        Assert.That(config, Does.Contain("%GITHUB_TOKEN%"));
+        Assert.That(config, Does.Not.Contain("packageSourceCredentials"));
         Assert.That(config, Does.Not.Contain("<clear />"));
-        Assert.That(System.Xml.Linq.XDocument.Parse(config).Descendants("add").Count(), Is.EqualTo(4));
+        Assert.That(System.Xml.Linq.XDocument.Parse(config).Descendants("add").Count(), Is.EqualTo(2));
     }
 
     [Test]
@@ -273,7 +272,6 @@ public sealed class SetupTests {
         var config = Written("nuget.config");
 
         Assert.That(config, Does.Contain("\n        <add key=\"umpire\" value=\"https://nuget.pkg.github.com/MgCohen/index.json\" />\n    </packageSources>"));
-        Assert.That(config, Does.Contain("\n    <packageSourceCredentials>\n        <umpire>\n            <add key=\"Username\" value=\"umpire\" />"));
     }
 
     [Test]

@@ -3,7 +3,7 @@
        gives its path to the architecture check of the package Umpire (UmpireEngineFile, UmpireEngineDir). analyzers/dotnet/cs/
        holds the analyzer entry and each DLL that it loads, because the compiler loads a dependency of an analyzer only if it is an
        analyzer item. The compiler gives Microsoft.CodeAnalysis and the System libraries, so the package does not hold them. The
-       package Umpire depends on this package, so each project with an Umpire package gets the analyzer. The package has no
+       package Umpire depends on this package, so each project with an Umpire package gets the analyzer and the props. The package has no
        library and no dependency. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>

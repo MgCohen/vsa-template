@@ -92,13 +92,17 @@ GitHub Packages needs a token to restore, also for public packages.
 | GitHub Actions | `GITHUB_TOKEN` of the workflow, with `packages: read` |
 | Dev machine | `gh auth token`, after `gh auth refresh -s read:packages` |
 
-The `nuget.config` that `umpire new app` writes reads the token from the environment variable `GITHUB_TOKEN`:
+The `nuget.config` that `umpire new app` writes has the source `umpire` and no token. Keep the token in your user NuGet config. NuGet applies the credentials of a source key from each config file, so the token applies to the source `umpire` of the app.
 
-```xml
-<add key="ClearTextPassword" value="%GITHUB_TOKEN%" />
+Add the source and its token to the user NuGet config one time. Run the command in a folder with no `nuget.config`, for example your home folder:
+
+```bash
+dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text
 ```
 
-If `GITHUB_TOKEN` is not set, restore fails with 401.
+If your user NuGet config already has a source `umpire`, use `dotnet nuget update source umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text`.
+
+In GitHub Actions, run the same command before the restore, with the `GITHUB_TOKEN` of the workflow. The checkout has a `nuget.config` with the source `umpire`, so run the command outside the checkout, for example after `cd ~`. If no config file has the token, restore fails with 401.
 
 ## An existing app
 
@@ -121,7 +125,7 @@ It shows each step that it cannot do, for example a `global.json` that pins `Ump
 
 ## The architecture check of a new app
 
-The package `Umpire.Engine` holds the rule engine. The root project references it with `PrivateAssets="all"`. After each build of the root project, the build files of the package `Umpire` run the engine check, and each finding is a build warning. If the root project has no `Umpire.Engine`, the build gives the warning `UMP030003`. `umpire.check.mode = "Error"` in `.umpireconfig` makes each error finding a build error, and `-p:UmpireCheckMode=Error` does it for one build. `TreatWarningsAsErrors` does not change an Umpire warning. The mode also applies to the type check of the compile (for example `UMP020303`), and `-p:UmpireCheckMode` wins over the key there too. The mode does not change the other analyzer findings: `umpire.<ID>.severity = "error"` makes one an error. `-p:UmpireCheck=false` stops the check and the type check of the compile for one build. The check also covers each block that the app uses: each inner block (for example `App/Packs/<Name>/`) and each block with a check entry in a project reference. A block in a package is not checked again. Each block has a check stamp in `State/Stamps/`, so a block that did not change is not checked again. A manual engine run builds the root project, then checks it, and gives one report with the build findings and the architecture findings. `Umpire.Engine` has the version of the other Umpire packages, and `umpire doctor` and `umpire update` read it as one more package.
+The package `Umpire.Engine` holds the rule engine. The root project references it with `PrivateAssets="all"`. After each build of the root project, the build files of the package `Umpire` run the engine check, and each finding is a build warning. The package `Umpire` depends on `Umpire.Engine`, so each Umpire project gets `UmpireEngineFile` and `UmpireEngineDir`, and only the root project runs the check. If the engine file does not exist, the build gives the warning `UMP030003`. `umpire.check.mode = "Error"` in `.umpireconfig` makes each error finding a build error, and `-p:UmpireCheckMode=Error` does it for one build. `TreatWarningsAsErrors` does not change an Umpire warning. The mode also applies to the type check of the compile (for example `UMP020303`), and `-p:UmpireCheckMode` wins over the key there too. The mode does not change the other analyzer findings: `umpire.<ID>.severity = "error"` makes one an error. `-p:UmpireCheck=false` stops the check and the type check of the compile for one build. The check also covers each block that the app uses: each inner block (for example `App/Packs/<Name>/`) and each block with a check entry in a project reference. A block in a package is not checked again. Each block has a check stamp in `State/Stamps/`, so a block that did not change is not checked again. A manual engine run builds the root project, then checks it, and gives one report with the build findings and the architecture findings. `Umpire.Engine` has the version of the other Umpire packages, and `umpire doctor` and `umpire update` read it as one more package.
 
 ## Packages of an app
 
@@ -130,7 +134,7 @@ An app project is a normal .NET project: `<Project Sdk="Microsoft.NET.Sdk">`, or
 | Project | File |
 |---|---|
 | Web root project | `<PackageReference Include="Umpire.Web" Version="0.2.0" />` and `<PackageReference Include="Umpire.Engine" Version="0.2.0" PrivateAssets="all" />` |
-| Console root project | `Umpire.Vsa`, `Umpire.Console` and `Umpire.Engine` (`PrivateAssets="all"`) |
+| Console root project | `Umpire.Vsa`, `Umpire.Console` and `Umpire.Engine` (`PrivateAssets="all"`). The app also needs a check entry, for example the app class `MyApp : App<VsaKernel>` (see "Entries of each kind" in `blocks.md`). With no check entry, each build gives `UMP030303` |
 | Definition project (`Definition/`) | `<PackageReference Include="Umpire.Vsa.Definition" Version="0.2.0" PrivateAssets="all" />` |
 | Test project (`*.Tests`) | `Umpire.Testing`, `NUnit` and `NUnit3TestAdapter`, with `OutputType` `Exe` and `EnableNUnitRunner` `true` |
 | Kernel of a pack variant, or a module library | `<PackageReference Include="Umpire.Vsa" Version="0.2.0" />` |
