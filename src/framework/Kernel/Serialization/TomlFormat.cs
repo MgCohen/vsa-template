@@ -13,8 +13,6 @@ sealed class TomlFormat : IFormat {
         _ => content,
     })!;
 
-    public object Write(JsonNode? node) => throw new NotSupportedException("The TOML format is read only.");
-
     static JsonNode? Node(object value) => value switch {
         ConfigTable table => new JsonObject(
             table.Entries.Select(pair => new KeyValuePair<string, JsonNode?>(pair.Key, Node(pair.Value)))),
@@ -22,7 +20,9 @@ sealed class TomlFormat : IFormat {
         string text => text,
         bool flag => flag,
         long number => number,
-        ConfigFloat number => number.IsFinite ? number.Value : number.Value.ToString(CultureInfo.InvariantCulture),
+        ConfigFloat number => number.IsFinite
+            ? JsonNode.Parse(number.Text.Replace("_", "").TrimStart('+'))
+            : number.Value.ToString(CultureInfo.InvariantCulture),
         _ => throw new ArgumentException($"TOML content is text or a table, not {value.GetType().Name}."),
     };
 }
