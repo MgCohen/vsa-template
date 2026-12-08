@@ -1,7 +1,6 @@
 namespace Facts.Infrastructure.Json;
 
 using System.Reflection;
-using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -76,6 +75,9 @@ public sealed class JsonFiles {
         return read.Error is { } error ? throw new FormatException(error.Message) : read.Value;
     }
 
+    internal static ConstructorInfo? WidestConstructorOf(Type type) =>
+        type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).FirstOrDefault();
+
     static void OnlyRecordFields(JsonTypeInfo info) {
         if (info.Kind != JsonTypeInfoKind.Object || WidestConstructorOf(info.Type) is not { } constructor) {
             return;
@@ -100,9 +102,6 @@ public sealed class JsonFiles {
             };
         }
     }
-
-    internal static ConstructorInfo? WidestConstructorOf(Type type) =>
-        type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).FirstOrDefault();
 
     static bool IsNullable(ParameterInfo parameter) {
         if (parameter.ParameterType.IsValueType) {

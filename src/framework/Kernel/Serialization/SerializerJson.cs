@@ -43,10 +43,6 @@ static class SerializerJson {
         }
     }
 
-    /// <summary>
-    /// A strict read refuses unknown fields. It gives the System.Text.Json message, and the options check the
-    /// required values. Other reads get the missing-value check and a short message.
-    /// </summary>
     static bool IsStrict(JsonSerializerOptions options) =>
         options.UnmappedMemberHandling == JsonUnmappedMemberHandling.Disallow;
 
