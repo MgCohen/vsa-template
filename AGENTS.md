@@ -135,7 +135,7 @@ If more than one agent works in this repository (for example in worktrees), obey
 | `tests/Release.Tests/`   | Tests of the release archive, on the local feed                          |
 | `tests/Rules.Tests/`     | Tests of the code check through the analyzer entry (Roslyn analyzer test library) and of the formatting rules in a real build |
 | `tests/Fixtures/`        | Small modules and apps that tests use. They are not in `Umpire.slnx`, except Notes |
-| `tests/Shared/`          | Helpers: `Dotnet` (run the CLI), `LocalFeed` (pack), `Workspace` (consumer copy) |
+| `tests/Shared/`          | Helpers: `Dotnet` (run the CLI), `LocalFeed` (pack), `Workspace` (consumer copy), `WebApp` (start a web app) |
 
 Each first folder in `tests/Fixtures/` is one block:
 
@@ -172,6 +172,7 @@ The public surface of `tests/Shared` (namespace `Tests.Shared`). Other test proj
 | `Dotnet.Run(workDir, env, params string[])`, `Dotnet.Start(...)` | Run the dotnet CLI without the MSBuild variables of the test host |
 | `DotnetResult(Command, ExitCode, Output)`, `.Succeeded`, `.EnsureSuccess()` | The result of a run |
 | `TempFolder.Create()`, `.Stable(name)`, `.Copy(from, to)`, `.Delete(path)` | Short temporary folders. `Stable` gives the same empty folder for the same name in each run |
+| `WebApp.StartAsync(process, readyPath, ct)`, `WebApp.AnyPort`, `.Url`, `.Output`, `.DisposeAsync()` | A web app in a started dotnet process. Start it on `AnyPort` (port 0): `Url` is the address that the app logs. `StartAsync` returns when a GET of `readyPath` gives 200. `DisposeAsync` stops the process tree |
 | `FixtureLock.Take(fixture)` | A lock across test processes for one folder of `tests/Fixtures/`. Take it in a test that changes a file of the fixture, and in a test that reads the files of the fixture while another test process can change them (for example the parity test and the copy of Notes) |
 
 ## Core principles
