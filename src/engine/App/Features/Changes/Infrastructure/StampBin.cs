@@ -9,7 +9,8 @@ using Umpire.IO;
 
 public static class StampBin {
     public static IReadOnlyList<StampInput> Of(
-        BlockEntry block, BinIndex bin, string root, IReadOnlyList<string> ignoredFolders, IReadOnlyList<string> definitionEntries) {
+        BlockEntry block, BinIndex bin, string root, IReadOnlyList<string> ignoredFolders,
+        IReadOnlyList<string> definitionEntries) {
         var definitions = DefinitionDlls.Of(bin.Bin, definitionEntries);
         var dlls = bin.AppDlls(block.Folder, [])
             .Concat(bin.Dlls.Where(dll => dll.Definitions.Count > 0 || IsAssemblyOf(dll, block.Type?.Assembly) || IsAssemblyOf(dll, block.Packed?.Assembly)))
@@ -21,11 +22,15 @@ public static class StampBin {
             .Select(slot => new StampInput($"version|{slot.File}|{slot.Package}", slot.Text ?? ""));
         var folders = DefinitionFolder.WithSource(block.Folder, ignoredFolders)
             .Select(folder => new StampInput("definition folder|" + PathText.SlashOf(root, folder), ""));
-        var facts = (Directory.Exists(bin.Bin) ? Directory.GetFiles(bin.Bin, "*" + StateLayout.FactsExtension) : Array.Empty<string>())
+        var binFacts = Directory.Exists(bin.Bin)
+            ? Directory.GetFiles(bin.Bin, "*" + StateLayout.FactsExtension)
+            : Array.Empty<string>();
+        var facts = binFacts
             .Concat(definitions.Select(DefinitionDlls.FactsOf).Where(File.Exists))
             .Select(file => new StampInput("facts|" + PathText.SlashOf(bin.Bin, file), FileContent.Hash(file)));
         var own = DefinitionFolder.Of(block.Folder, ignoredFolders);
-        return [.. dlls, .. facts, .. slots, .. folders, new StampInput("own definition folder", $"{own.HasSource}|{own.HasProject}")];
+        return [.. dlls, .. facts, .. slots, .. folders,
+            new StampInput("own definition folder", $"{own.HasSource}|{own.HasProject}")];
     }
 
     static bool IsAssemblyOf(BinDll dll, string? assembly) =>

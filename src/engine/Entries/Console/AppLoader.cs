@@ -12,7 +12,8 @@ public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
     readonly AssemblyDependencyResolver? resolver;
     readonly string bin;
 
-    public AppLoader(string bin, IReadOnlyList<string>? references = null, IReadOnlyList<string>? definitionEntries = null)
+    public AppLoader(
+        string bin, IReadOnlyList<string>? references = null, IReadOnlyList<string>? definitionEntries = null)
         : base("umpire-app", isCollectible: false) {
         folders = [.. references ?? [], .. SharedFrameworks.Web() is { } web ? [web] : Array.Empty<string>()];
         definitions = DefinitionDlls.Of(bin, definitionEntries ?? [])
@@ -41,7 +42,7 @@ public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
             return null;
         }
         var path = resolver?.ResolveAssemblyToPath(assemblyName)
-            ?? (File.Exists(Path.Combine(bin, assemblyName.Name + ".dll")) ? Path.Combine(bin, assemblyName.Name + ".dll") : null)
+            ?? InBin(assemblyName.Name + ".dll")
             ?? definitions.GetValueOrDefault(assemblyName.Name!)
             ?? folders.Select(folder => Path.Combine(folder, assemblyName.Name + ".dll")).FirstOrDefault(File.Exists);
         return path is null ? null : LoadFromAssemblyPath(path);
@@ -51,4 +52,6 @@ public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
 
     Type TypeOf(TypeName name) =>
         LoadFromAssemblyName(new AssemblyName(name.Assembly)).GetType(name.FullName, throwOnError: true)!;
+
+    string? InBin(string file) => File.Exists(Path.Combine(bin, file)) ? Path.Combine(bin, file) : null;
 }

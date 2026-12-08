@@ -33,7 +33,8 @@ public sealed class BinReader : IDisposable {
         context = new MetadataLoadContext(new PathAssemblyResolver(dlls.Concat(shared)));
     }
 
-    public static IEnumerable<string> ReferencesFirst(string bin, IReadOnlyList<string> references, IReadOnlyList<string> definitions) {
+    public static IEnumerable<string> ReferencesFirst(
+        string bin, IReadOnlyList<string> references, IReadOnlyList<string> definitions) {
         var own = Dlls([bin]).Concat(DefinitionDlls.Of(bin, definitions)).ToList();
         var names = own.Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return Dlls(references).Where(dll => !names.Contains(Path.GetFileName(dll))).Concat(own);

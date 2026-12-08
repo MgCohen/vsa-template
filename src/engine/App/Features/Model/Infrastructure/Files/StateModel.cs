@@ -247,7 +247,7 @@ public static class StateModel {
         }
         var name = assembly + StateLayout.FactsExtension;
         return new[] { Path.Combine(bin, name) }.Concat(input.Definitions.Select(DefinitionDlls.FactsOf))
-            .FirstOrDefault(file => Path.GetFileName(file).Equals(name, StringComparison.OrdinalIgnoreCase) && File.Exists(file));
+            .FirstOrDefault(file => File.Exists(file) && Path.GetFileName(file).Equals(name, StringComparison.OrdinalIgnoreCase));
     }
 
     static IEnumerable<FileMark> Inputs(UmpireConfig config, string block) =>

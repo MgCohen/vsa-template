@@ -174,7 +174,8 @@ public sealed class ChangesTests {
             Assert.That(new[] { first, dll, version, folder }, Is.Unique);
 
             string Inputs() =>
-                string.Join(";", StampBin.Of(block, index, root, [], []).Select(input => input.Name + "=" + input.Hash));
+                string.Join(";", StampBin.Of(block, index, root, [], [])
+                    .Select(input => input.Name + "=" + input.Hash));
         } finally {
             TempFolder.Delete(root);
         }

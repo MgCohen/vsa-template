@@ -24,7 +24,8 @@ public sealed class TargetRuntimeTests {
     [Test]
     public void A_newer_dll_in_the_definitions_folder_is_found() {
         var bin = Directory.CreateTempSubdirectory("umpire-runtime").FullName;
-        File.Copy(Notes, Path.Combine(Directory.CreateDirectory(Path.Combine(bin, DefinitionDlls.FolderInBin)).FullName, "Notes.dll"));
+        var definitions = Directory.CreateDirectory(Path.Combine(bin, DefinitionDlls.FolderInBin)).FullName;
+        File.Copy(Notes, Path.Combine(definitions, "Notes.dll"));
 
         Assert.That(TargetRuntime.NewerThan(bin, [], new Version(8, 0, 21))?.Runtime.Major, Is.EqualTo(10));
         Directory.Delete(bin, recursive: true);

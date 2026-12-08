@@ -18,6 +18,7 @@ public sealed record CheckJobRequest(
     string State = "",
     string Findings = "",
     string Definitions = "")
-    : JobRequest<CheckJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State, Definitions) {
+    : JobRequest<CheckJobReport>(
+        Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State, Definitions) {
     public static string Name => "check";
 }
