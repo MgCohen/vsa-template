@@ -37,4 +37,8 @@ public sealed class NodeConverterTests {
     [TestCase("true")]
     public void A_text_that_is_not_a_known_tag_is_an_error(string text) =>
         Assert.Throws<JsonException>(() => JsonFiles.Default.Read<IVerb>(text));
+
+    [Test]
+    public void A_field_key_is_the_written_name_of_the_naming_policy() =>
+        Assert.That(NodeConverter.KeyOf("IDs", Umpire.Serialization.SerializerJson.WriteOptions), Is.EqualTo("iDs"));
 }
