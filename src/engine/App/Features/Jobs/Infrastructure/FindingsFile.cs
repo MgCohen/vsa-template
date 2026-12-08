@@ -48,7 +48,7 @@ public static class FindingsFile {
         var blocks = run.Properties?.Umpire.Blocks ?? new Dictionary<string, string>();
         return new SavedFindings(
             [.. run.Results.Select(r => FindingOf(root, r))],
-            blocks.ToDictionary(pair => FolderOf(root, pair.Key), pair => pair.Value, StringComparer.OrdinalIgnoreCase));
+            blocks.ToDictionary(pair => FolderOf(root, pair.Key), pair => pair.Value, PathText.Comparer));
     }
 
     public static SarifLog Of(string root, IReadOnlyList<Finding> findings, IReadOnlyDictionary<string, string> blocks) {

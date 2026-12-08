@@ -1,8 +1,10 @@
 namespace Facts.Infrastructure;
 
+using Umpire.IO;
+
 public static class DiskPath {
     public static string Of(string path) {
-        var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(path));
+        var full = PathText.Full(path);
         var root = Path.GetPathRoot(full)!;
         var current = OperatingSystem.IsWindows() ? root.ToUpperInvariant() : root;
         foreach (var name in full.Substring(root.Length).Split(Path.DirectorySeparatorChar, StringSplitOptions.RemoveEmptyEntries)) {

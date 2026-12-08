@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.Architecture;
+using Umpire.IO;
 using Umpire.Messages.Contracts;
 using UmpireEngine;
 
@@ -330,6 +331,5 @@ public sealed class LoadAppTests {
     }
 
     static bool Same(string a, string b) =>
-        string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)), Path.TrimEndingDirectorySeparator(b),
-            StringComparison.OrdinalIgnoreCase);
+        PathText.Equal(PathText.Full(a), Path.TrimEndingDirectorySeparator(b));
 }

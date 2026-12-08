@@ -57,7 +57,7 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
             .Concat(InnerConfigs())
             .OfType<string>()
             .Select(System.IO.Path.GetFullPath)
-            .Distinct(StringComparer.OrdinalIgnoreCase);
+            .Distinct(PathText.Comparer);
         return [.. files.Select(file => new StampInput(PathText.Of(Root, file).Replace('\\', '/'), HashOf(Text(file))))];
     }
 

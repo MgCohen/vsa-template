@@ -5,6 +5,7 @@ using Facts.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
+using Umpire.IO;
 
 public static class ArchitectureLoader {
     public static CompileLoad Load(CompileProject project, IFactSource<ModelQuery, IModelFacts> source) {
@@ -105,10 +106,8 @@ public static class ArchitectureLoader {
         return new CompileLoad.LoadedApp(block, facts, app, notCompiled);
     }
 
-    static bool IsInBlock(FactsTarget target, string file, string block) => string.Equals(
-        Path.GetDirectoryName(BlockPath.In(RootOf(target), file)),
-        BlockPath.Full(block),
-        StringComparison.OrdinalIgnoreCase);
+    static bool IsInBlock(FactsTarget target, string file, string block) =>
+        PathText.Equal(Path.GetDirectoryName(BlockPath.In(RootOf(target), file)), PathText.Full(block));
 
     static IReadOnlyList<ProjectFacts> ReferenceFacts(CompileProject project, string block) =>
         [.. project.Model.ReferenceFacts.Select(file => StateModel.ReadLibrary(block, file)).OfType<ProjectFacts>()];
