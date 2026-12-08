@@ -40,7 +40,8 @@ public sealed class StateRoundTripTests {
     }
 
     static IEnumerable<TestCaseData> Texts(string folder, string pattern) => Files(folder, pattern)
-        .Select(file => new TestCaseData(File.ReadAllText(file)).SetArgDisplayNames(Path.GetRelativePath(Repo.Root, file)))
+        .Select(file => new TestCaseData(File.ReadAllText(file))
+            .SetArgDisplayNames(Path.GetRelativePath(Repo.Root, file)))
         .ToList();
 
     static IEnumerable<string> Files(string folder, string pattern) => blocks

@@ -45,12 +45,16 @@ public sealed class FactsFileTests {
 
     [Test]
     public void Each_key_is_on_its_own_line_and_each_relation_is_one_line() {
+        const string Tags = "      \"tags\": [\"kind:class\", \"visibility:public\", \"sealed\"],";
+        const string BaseRelation =
+            "        {\"kind\": \"Base\", \"target\": \"Kit.Base`1, Kit\", \"args\": [\"Sample.Note, Sample\"]},";
         var lines = StateText.Write(Sample()).Split('\n');
 
         Assert.Multiple(() => {
-            Assert.That(lines, Does.Contain("      \"tags\": [\"kind:class\", \"visibility:public\", \"sealed\"],"));
-            Assert.That(lines, Does.Contain("        {\"kind\": \"Base\", \"target\": \"Kit.Base`1, Kit\", \"args\": [\"Sample.Note, Sample\"]},"));
-            Assert.That(lines.Where(line => line.TrimStart().StartsWith("{\"kind\": ", StringComparison.Ordinal)), Has.Exactly(5).Items);
+            Assert.That(lines, Does.Contain(Tags));
+            Assert.That(lines, Does.Contain(BaseRelation));
+            var relations = lines.Where(line => line.TrimStart().StartsWith("{\"kind\": ", StringComparison.Ordinal));
+            Assert.That(relations, Has.Exactly(5).Items);
         });
     }
 
