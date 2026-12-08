@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Umpire.Console.dll: the console host. A console app references it. -->
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
     <Description>The Umpire console host.</Description>
   </PropertyGroup>
 </Project>

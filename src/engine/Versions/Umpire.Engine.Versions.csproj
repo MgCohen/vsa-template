@@ -4,6 +4,7 @@
        It is a library with no pack, so it references only the package Umpire and the file library
        (Umpire.Files), which writes a changed project file. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>

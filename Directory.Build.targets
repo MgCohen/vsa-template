@@ -49,6 +49,13 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- netstandard2.0 does not have some types that the compiler needs. Each netstandard2.0 project of the framework adds the
+       polyfill that the package Umpire gives to the consumers. A project with the package Polyfill (UmpireEnginePolyfill) or
+       with no use of these types (UmpirePolyfills false) does not. An app gets the polyfill from Umpire.After.targets. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' and '$(UsingUmpireBuild)' != 'true' and '$(UmpireEnginePolyfill)' != 'true' and '$(UmpirePolyfills)' != 'false'">
+    <Compile Include="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Polyfills~/*.cs" />
+  </ItemGroup>
+
   <!-- A bundle compiles the source files of its parts (src/packages/Directory.Build.targets). This target gives them. -->
   <Target Name="UmpireSourceFiles" Returns="@(Compile->'%(FullPath)')" />
 

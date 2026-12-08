@@ -4,6 +4,7 @@
        hook find tools/net8.0/umpire-engine.dll. It is the executable of the engine block, so the hook runs the engine
        check after its build (UmpireEngine). -->
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <AssemblyName>umpire-engine</AssemblyName>
     <RootNamespace>UmpireEngine</RootNamespace>

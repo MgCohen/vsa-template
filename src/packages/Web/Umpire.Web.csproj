@@ -2,6 +2,7 @@
   <!-- Umpire.Web.dll: the web host and the views of the VSA pack. A web app references it. The views need the
        VSA kernel, so the package depends on Umpire.Vsa. -->
   <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
     <Description>The Umpire web host and the views of the VSA pack.</Description>
   </PropertyGroup>
   <ItemGroup>

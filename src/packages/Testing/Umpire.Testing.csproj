@@ -3,6 +3,7 @@
        The definition test base needs the definition packages, so the package depends on them. The answers of the rules
        (the queries) are in Umpire.Definition.dll, so a test project does not get the engine. -->
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
     <Description>The Umpire test bases: VsaUnitTest and VsaArchitectureTest.</Description>
   </PropertyGroup>
   <ItemGroup>

@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The umpire tool. It ships as a .NET tool with the same version as the Umpire packages. -->
   <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>Umpire.Cli</RootNamespace>
     <IsPackable>true</IsPackable>

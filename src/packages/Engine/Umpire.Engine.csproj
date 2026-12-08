@@ -7,6 +7,8 @@
        library and no dependency. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- The package has no library, so it needs no polyfill (Directory.Build.targets). -->
+    <UmpirePolyfills>false</UmpirePolyfills>
     <Description>The Umpire rule engine: the analyzer of each Umpire project and the architecture check after the build of the root project of an app.</Description>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>

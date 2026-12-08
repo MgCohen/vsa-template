@@ -4,6 +4,7 @@
        Umpire.Vsa.Definition holds it. The source project of the VSA definition has the name Umpire.Vsa, and a solution
        cannot hold two projects with one name, so this project has the name Umpire.Vsa.Kernel. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <AssemblyName>Umpire.Vsa</AssemblyName>
     <PackageId>Umpire.Vsa</PackageId>
     <Description>The Umpire VSA kernel: VsaKernel and the VSA layer bases.</Description>

@@ -6,17 +6,17 @@ The framework obeys the limits that Unity 6 gives, and a test checks each limit 
 
 | Limit | Value | Set in | Test |
 |---|---|---|---|
-| Target of the portable projects | `netstandard2.0` only (one build for Unity, .NET apps, the engine and the compiler) | `Directory.Build.props` (`UmpirePortableLayer`) | `PortableTargetTests` |
+| Target of the portable projects | `netstandard2.0` only (one build for Unity, .NET apps, the engine and the compiler) | The `TargetFramework` of each project file | `PortableTargetTests` |
 | APIs of the portable projects | `netstandard2.0` only | The compiler, on the `netstandard2.0` target | The build |
 | `Microsoft.Extensions` on `netstandard2.0` | 8.0 | `Directory.Packages.props` | `PortableReferenceTests` |
 | Roslyn of the analyzer entry | 4.10 at most | `src/engine/Entries/Analyzer/Engine.Analyzer.csproj` | `AnalyzerRoslynTests` |
-| Target of the analyzer items | `netstandard2.0` | `Directory.Build.props` (`UmpireEngineCore`) | `AnalyzerRoslynTests` |
+| Target of the analyzer items | `netstandard2.0` | The `TargetFramework` of each project file | `AnalyzerRoslynTests` |
 | Compiler assemblies of the analyzer items | SCI and `System.Reflection.Metadata` 8.0 at most, other references in the analyzer folder | `Directory.Packages.props` | `AnalyzerRoslynTests` |
 | The analyzer entry loads and reads `.umpireconfig` in the Unity compiler | .NET 8, Roslyn 4.10, SCI 8.0 | The analyzer items | `AnalyzerLoadTests` |
-| The engine runs on the .NET 8 of a Unity 6000.6 Editor | `net8.0`, `RollForward` `Major` | `Directory.Build.props` (`UmpireEngineLayer`) | `Net8EngineTests` (`UMPIRE_NET8_DOTNET_ROOT`) |
+| The engine runs on the .NET 8 of a Unity 6000.6 Editor | `net8.0`, `RollForward` `Major` | The `TargetFramework` of each project file | `Net8EngineTests` (`UMPIRE_NET8_DOTNET_ROOT`) |
 | Target of `Umpire.Markers` | `netstandard2.0` | `src/framework/Kernel/Markers/Umpire.Markers.csproj` | `PortableTargetTests` |
 
-The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a project to `UmpirePortableLayer`, also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
+The tests are in `tests/Framework.Tests/Unity/`. They read the built DLLs in `artifacts/bin/`, so `Framework.Tests` builds the `netstandard2.0` target of each portable project first. If you add a portable project (`TargetFramework` `netstandard2.0`), also add it to `PortableProjects.cs` and to the table "Layers that Unity can use".
 
 The reasons for the limits:
 

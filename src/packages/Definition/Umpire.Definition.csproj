@@ -3,6 +3,7 @@
        framework blocks (Umpire.Kernels.Definition). It is check-time code: a definition project references it, and the
        runtime package Umpire does not hold it. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <Description>The Umpire architecture definition API and the definitions of the framework blocks.</Description>
   </PropertyGroup>
   <!-- The answers of the rules read the compiled form of a definition: the engine and the copy of the answers in

@@ -5,6 +5,7 @@
        analyzers/dotnet/cs/ (src/packages/Engine/Umpire.Engine.csproj). Its PackageId is not Umpire.Engine, so a restore of the
        package build does not see two projects with one name. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <AssemblyName>Umpire.Engine</AssemblyName>
     <PackageId>Umpire.Engine.Core</PackageId>
     <RootNamespace>UmpireEngine</RootNamespace>

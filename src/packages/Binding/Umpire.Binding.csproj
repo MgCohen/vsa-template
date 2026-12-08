@@ -3,6 +3,7 @@
        references it, for example the Unity host. It needs only the DI abstractions, not the kernel. The reference to the
        package Umpire gives each project that gets it the analyzer of the engine, as each Umpire package does. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <Description>The Umpire binder and factories: IBinder, IBindable, IFactory and AddFactory.</Description>
   </PropertyGroup>
   <ItemGroup>

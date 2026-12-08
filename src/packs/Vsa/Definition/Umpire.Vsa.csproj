@@ -2,6 +2,9 @@
   <!-- The VSA architecture definition: the VSA layers and rules. VsaDefinition names its kernel, VsaKernel, and no kernel
        project references this project. It references each layer base of the VSA kernel. The package Umpire.Vsa.Definition (src/packages/VsaDefinition/) ships it.
        It has no test framework and no Mono.Cecil. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../architecture/Umpire.Architecture.csproj" />
     <ProjectReference Include="../../../framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />

@@ -4,6 +4,7 @@
        Umpire.Vsa.Definition hold it. Kernel/Definition/ is a part of Umpire.Definition (Umpire.Bundles.props). The platform
        hosts (src/framework/Hosts/) are in Umpire.Web.dll and Umpire.Console.dll. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <Description>The Umpire runtime core: the kernel and the messages.</Description>
   </PropertyGroup>
   <ItemGroup>
