@@ -8,6 +8,8 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Umpire.Architecture;
 using Umpire.Files;
+using Umpire.Kernels;
+using Umpire.Serialization;
 using Umpire.Vsa.Domain;
 
 public sealed class JsonFiles {
@@ -43,7 +45,8 @@ public sealed class JsonFiles {
     public static IReadOnlyList<JsonConverter> ConvertersOf(TagTypes tags) =>
         [
             new TypeRefConverter(), new AccessConverter(), new TagConverter(tags), new TagSetConverter(tags),
-            new TraitConverter(tags), new DataNodeConverter(),
+            new TraitConverter(tags),
+            new ConverterBridge(new Serializer(new AppTypes(), [new NodeConverter()], [new JsonFormat()])),
         ];
 
     public static JsonNode Parse(string text) {

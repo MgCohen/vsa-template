@@ -11,6 +11,10 @@ abstract class Converter {
     internal abstract Result<Type> TypeOf(SerializerContext context);
 
     internal abstract Result<object> Make(Type type, SerializerContext context);
+
+    internal abstract Result<JsonNode> ValuesOf(Type type, SerializerContext context);
+
+    internal abstract JsonNode? NodeOf(object value, JsonSerializerOptions options);
 }
 
 class Converter<TBase> : Converter {
@@ -29,6 +33,10 @@ class Converter<TBase> : Converter {
         return bound.Error is { } notBound ? notBound : bound.Value!;
     }
 
+    internal override Result<JsonNode> ValuesOf(Type type, SerializerContext context) => GetValues(type, context);
+
+    internal override JsonNode? NodeOf(object value, JsonSerializerOptions options) => ToNode((TBase)value, options);
+
     protected virtual Result<Type> GetType(SerializerContext context) =>
         context.Base is { IsAbstract: false, IsInterface: false } ? context.Base : Find(context);
 
@@ -44,6 +52,9 @@ class Converter<TBase> : Converter {
         var bound = SerializerJson.Bind(type, values);
         return bound.Error is { } error ? error : (TBase)bound.Value;
     }
+
+    protected virtual JsonNode? ToNode(TBase value, JsonSerializerOptions options) =>
+        JsonSerializer.SerializeToNode(value, value!.GetType(), options);
 
     protected virtual IEnumerable<Type> Candidates(SerializerContext context) =>
         context.Types.Declared().Where(context.Base.IsAssignableFrom);

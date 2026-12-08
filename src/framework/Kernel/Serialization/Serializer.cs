@@ -10,6 +10,8 @@ sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnum
     readonly IReadOnlyList<IFormat> formats = [.. formats];
     readonly ConcurrentDictionary<Type, Converter> byType = new();
 
+    internal AppTypes Types => types;
+
     public Result<T> From<T, TFormat>(object? content, Func<Type, bool>? accepts = null) where TFormat : IFormat {
         var context = new SerializerContext(typeof(T), types, Format<TFormat>()) {
             Content = content,
@@ -34,6 +36,9 @@ sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnum
     public Result<Type> Find<T>(string? key, Func<Type, bool>? accepts = null) =>
         ConverterOf(typeof(T)).TypeOf(
             new SerializerContext(typeof(T), types, Format<JsonFormat>()) { Key = key, Accepts = accepts });
+
+    internal Converter? CustomOf(Type type) =>
+        ConverterOf(type) is var found && converters.Contains(found) ? found : null;
 
     Converter ConverterOf(Type type) => byType.GetOrAdd(type, Choose);
 

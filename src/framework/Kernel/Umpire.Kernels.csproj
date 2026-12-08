@@ -24,6 +24,7 @@
     <InternalsVisibleTo Include="Umpire.Hosts.Web" />
     <InternalsVisibleTo Include="Umpire.Hosts.Console" />
     <InternalsVisibleTo Include="Umpire.Cli" />
+    <InternalsVisibleTo Include="Umpire.Engine" />
     <InternalsVisibleTo Include="Framework.Tests" />
     <InternalsVisibleTo Include="Composition.Tests" />
     <InternalsVisibleTo Include="Engine.Tests" />
