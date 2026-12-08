@@ -1,5 +1,6 @@
 namespace Umpire.Serialization;
 
+using System.Collections.Concurrent;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Umpire.Messages.Contracts;
@@ -13,6 +14,8 @@ abstract class Converter {
 }
 
 class Converter<TBase> : Converter {
+    readonly ConcurrentDictionary<Type, IReadOnlyList<KeyedType>> keyed = new();
+
     internal override Type Base => typeof(TBase);
 
     internal override Result<Type> TypeOf(SerializerContext context) => GetType(context);
@@ -42,26 +45,31 @@ class Converter<TBase> : Converter {
         return bound.Error is { } error ? error : (TBase)bound.Value;
     }
 
-    static Result<Type> Find(SerializerContext context) {
-        var types = context.Types.Declared().Where(context.Base.IsAssignableFrom).ToList();
+    protected virtual IEnumerable<Type> Candidates(SerializerContext context) =>
+        context.Types.Declared().Where(context.Base.IsAssignableFrom);
+
+    Result<Type> Find(SerializerContext context) {
+        var all = keyed.GetOrAdd(context.Base, _ => KeysOf(context));
+        var accepted = context.Accepts is { } accepts ? [.. all.Where(k => accepts(k.Type))] : all;
+        var types = accepted.Select(k => k.Type).Distinct().ToList();
         if (context.Key is null && types.Count == 1) {
             return types[0];
         }
-        var keyed = types
-            .SelectMany(type => TypeKeys.Of(type, context.Base, context.Types)
-                .Distinct()
-                .Select(key => new KeyedType(key, type)))
-            .ToList();
-        var found = keyed.Where(k => string.Equals(k.Key, context.Key, StringComparison.OrdinalIgnoreCase))
+        var found = accepted.Where(k => string.Equals(k.Key, context.Key, StringComparison.OrdinalIgnoreCase))
             .Select(k => k.Type)
             .Distinct()
             .ToList();
         return found.Count switch {
             1 => found[0],
-            0 => SerializerErrors.NotFound(context.Base, context.Key, keyed.Select(k => k.Key).Distinct()),
+            0 => SerializerErrors.NotFound(context.Base, context.Key, accepted.Select(k => k.Key).Distinct()),
             _ => SerializerErrors.Ambiguous(context.Base, context.Key!, found),
         };
     }
+
+    IReadOnlyList<KeyedType> KeysOf(SerializerContext context) =>
+        [.. Candidates(context).SelectMany(type => TypeKeys.Of(type, context.Base, context.Types)
+            .Distinct()
+            .Select(key => new KeyedType(key, type)))];
 
     sealed record KeyedType(string Key, Type Type);
 }

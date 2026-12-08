@@ -56,15 +56,12 @@ public class ConsoleHost : AppHost {
     protected virtual Result<object> RequestOf(IServiceProvider provider) {
         var key = CommandLine.KeyOf(Args);
         var serializer = provider.GetRequiredService<ISerializer>();
-        var type = serializer.Find<IRequest>(key);
+        var type = serializer.Find<IRequest>(key, Exposes);
         if (type.Error is { } error) {
             throw new InvalidOperationException($"Name one request on the command line: {error.Message}");
         }
-        if (!Exposes(type.Value) || !MessageScan.IsHandled(provider.GetRequiredService<AppTypes>(), type.Value)) {
-            throw new InvalidOperationException($"Name one request on the command line: the host does not run {key}.");
-        }
         var values = CommandLine.ValuesOf(provider.GetRequiredService<HostArguments>());
-        var read = serializer.FromJson<IRequest>(new Serialized(key, values));
+        var read = serializer.FromJson<IRequest>(new Serialized(key, values), Exposes);
         if (read.Error is { } notValid) {
             return notValid;
         }

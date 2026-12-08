@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Serialization;
+using Umpire.Vsa.Handlers.Requests;
 
 public sealed class SerializerTests {
     static readonly AppTypes appTypes = new(appAssembly: typeof(SerializerTests).Assembly);
@@ -48,6 +49,29 @@ public sealed class SerializerTests {
     }
 
     [Test]
+    public void A_flags_enum_takes_a_list_and_a_guid_takes_its_text() {
+        var item = Guid.NewGuid();
+
+        var buy = Serializer().FromJson<Buy>($$"""{"item": "{{item}}", "colors": "Red, Blue"}""");
+
+        Assert.That(buy.Value, Is.EqualTo(new Buy(item, Colors.Red | Colors.Blue)));
+    }
+
+    [Test]
+    public void A_null_for_a_value_type_is_not_valid() {
+        var order = Serializer().FromJson<Order>("""{"count": null}""");
+
+        Assert.That(order.Error?.Code, Is.EqualTo("value.not_valid"));
+    }
+
+    [Test]
+    public void A_handler_of_an_abstract_request_makes_each_derived_request_a_candidate() {
+        var circle = Serializer().FromJson<IRequest>(new Serialized("circle", """{"radius": 2}"""));
+
+        Assert.That(circle.Value, Is.EqualTo(new CircleRequest(2)));
+    }
+
+    [Test]
     public void A_converter_changes_a_step() {
         var serializer = new Serializer(appTypes, [new MoneyConverter()], [new JsonFormat()]);
 
@@ -82,6 +106,26 @@ public sealed class SerializerTests {
     }
 
     public sealed record Money(decimal Amount, string Currency);
+
+    [Flags]
+    public enum Colors {
+        None = 0,
+        Red = 1,
+        Blue = 2,
+    }
+
+    public sealed record Buy(Guid Item, Colors Colors = Colors.None);
+
+    public abstract record ShapeRequest : IRequest<ShapeResponse>;
+
+    public sealed record CircleRequest(int Radius) : ShapeRequest;
+
+    public sealed record ShapeResponse : IResponse;
+
+    public sealed class ShapeHandler : RequestHandler<ShapeRequest, ShapeResponse> {
+        public override Task<Result<ShapeResponse>> HandleAsync(IEnvelope<ShapeRequest> envelope) =>
+            Task.FromResult<Result<ShapeResponse>>(new ShapeResponse());
+    }
 
     sealed class MoneyConverter : Converter<Money> {
         protected override Result<JsonNode> GetValues(Type type, SerializerContext context) {

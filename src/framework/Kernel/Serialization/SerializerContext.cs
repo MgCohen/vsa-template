@@ -12,4 +12,6 @@ sealed class SerializerContext(Type baseType, AppTypes types, IFormat format) {
     public string? Key { get; set; }
 
     public object? Content { get; set; }
+
+    public Func<Type, bool>? Accepts { get; set; }
 }
