@@ -1,6 +1,5 @@
 namespace Umpire.CheckModel;
 
-using System.Text;
 using System.Text.Json;
 using Facts.Infrastructure.Json;
 using Umpire.Config;
@@ -82,5 +81,5 @@ public static class StampFiles {
     static bool IsNameChar(char c) => !char.IsControl(c) && NotInNames.IndexOf(c) < 0;
 
     static string ShortHash(string path) =>
-        PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(path)).Substring(0, HashLength).ToLowerInvariant();
+        FileHash.OfText(path).Substring(0, HashLength).ToLowerInvariant();
 }

@@ -988,15 +988,36 @@
           "kind": "Expose",
           "target": "System.Byte, System.Runtime",
           "args": [],
+          "access": "Internal",
+          "member": "Hex(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, System.Runtime",
+          "args": [],
           "access": "Public",
-          "member": "Of(System.Byte[])"
+          "member": "OfBytes(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Hex(System.Byte[])"
         },
         {
           "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Of(System.Byte[])"
+          "member": "OfBytes(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "OfFile(System.String)"
         },
         {
           "kind": "Expose",
@@ -1008,6 +1029,26 @@
         {
           "kind": "Use",
           "target": "System.Convert, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileAccess, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileMode, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileShare, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileStream, System.Runtime",
           "args": []
         },
         {

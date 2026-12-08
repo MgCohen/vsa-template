@@ -1,17 +1,10 @@
 namespace Facts.Infrastructure;
 
-using System.Security.Cryptography;
 using Umpire.CheckModel;
 using Umpire.IO;
 
 public static class DiskFiles {
     const string Sources = "*.cs";
-
-    public static string Hash(string file) {
-        using var sha = SHA256.Create();
-        using var stream = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-        return FileHash.Of(sha.ComputeHash(stream));
-    }
 
     public static FileMark Mark(string block, string file) {
         var path = BlockPath.Of(block, file);
@@ -22,7 +15,7 @@ public static class DiskFiles {
             return new FileMark(path, "", 0);
         }
         var modified = File.GetLastWriteTimeUtc(file).Ticks;
-        return new FileMark(path, Hash(file), modified);
+        return new FileMark(path, FileHash.OfFile(file), modified);
     }
 
     public static bool IsCurrent(FileMark mark, string block) {
@@ -40,7 +33,7 @@ public static class DiskFiles {
     public static bool IsCurrent(string path, string hash, long modified) {
         try {
             var file = new FileInfo(path);
-            return file.Exists && (file.LastWriteTimeUtc.Ticks == modified || Hash(path) == hash);
+            return file.Exists && (file.LastWriteTimeUtc.Ticks == modified || FileHash.OfFile(path) == hash);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return false;
         }

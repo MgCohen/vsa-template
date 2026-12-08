@@ -1,6 +1,7 @@
 namespace Blocks.Infrastructure;
 
-using System.Text.RegularExpressions;
+using System.Text.Json.Nodes;
+using Facts.Infrastructure.Json;
 using Umpire.Config;
 using Umpire.IO;
 
@@ -10,9 +11,9 @@ using Umpire.IO;
 // common folder of the paths.
 public sealed class StateFacts {
     const string DefinitionFolder = "Definition";
-    static readonly Regex ProjectFileField = new(@"""projectFile""\s*:\s*""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
-    static readonly Regex PathsField = new(@"""paths""\s*:\s*\[(?<list>[^\]]*)\]", RegexOptions.Compiled);
-    static readonly Regex Text = new(@"""(?<value>(?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
+    const string ProjectFileKey = "projectFile";
+    const string TypesKey = "types";
+    const string PathsKey = "paths";
 
     readonly IReadOnlyList<SavedRoot> saved;
 
@@ -43,28 +44,29 @@ public sealed class StateFacts {
             var roots = new List<SavedRoot>();
             var ignored = RootConfig.IgnoredIn(config.Folder);
             foreach (var file in Directory.GetFiles(layout.Facts, "*" + StateLayout.FactsExtension)) {
-                var text = File.ReadAllText(file);
-                var folder = FolderOf(config.Folder, ignored, text);
+                if (SafeFile.Read(file) is not { } text) {
+                    continue;
+                }
+                var folder = FolderOf(config.Folder, ignored, JsonFiles.Parse(text));
                 var owner = PathText.Full(Path.Combine(config.Folder, RootConfig.BlockOf(config.Folder, folder)));
                 if (PathText.Equal(owner, full)) {
                     roots.Add(new SavedRoot(folder, File.GetLastWriteTimeUtc(file)));
                 }
             }
             return new StateFacts(roots);
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException) {
             return new StateFacts([]);
         }
     }
 
-    static string FolderOf(string root, IgnoredFolders ignored, string text) =>
-        ProjectFileField.Match(text) is { Success: true } project
-        ? PathText.Full(
-            Path.GetDirectoryName(Path.Combine(root, Regex.Unescape(project.Groups["value"].Value))) ?? root)
-        : PathText.Full(Path.Combine(root, FactsPaths.FolderOf(ignored, PathsIn(text))));
+    static string FolderOf(string root, IgnoredFolders ignored, JsonNode facts) =>
+        facts[ProjectFileKey]?.GetValue<string>() is { } project
+        ? PathText.Full(Path.GetDirectoryName(Path.Combine(root, project)) ?? root)
+        : PathText.Full(Path.Combine(root, FactsPaths.FolderOf(ignored, PathsIn(facts))));
 
-    static IEnumerable<string> PathsIn(string text) => PathsField.Matches(text).Cast<Match>()
-        .SelectMany(list => Text.Matches(list.Groups["list"].Value).Cast<Match>())
-        .Select(path => Regex.Unescape(path.Groups["value"].Value));
+    static IEnumerable<string> PathsIn(JsonNode facts) => (facts[TypesKey] as JsonArray ?? new JsonArray())
+        .SelectMany(type => type?[PathsKey] as JsonArray ?? new JsonArray())
+        .Select(path => path?.GetValue<string>() ?? "");
 
     static DateTime LastSourceChange(string folder) => !Directory.Exists(folder) ? DateTime.MinValue
         : Directory.EnumerateFiles(folder, "*.cs", SearchOption.AllDirectories).Select(File.GetLastWriteTimeUtc)

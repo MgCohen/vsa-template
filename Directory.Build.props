@@ -127,7 +127,7 @@
   </ItemGroup>
   <!-- The engine gives InternalsVisibleTo to the analyzer entry, to
        umpire-engine and to the test projects. EmbeddedAttribute hides the internal types of the package from them, so two
-       copies of one type do not give CS0436. The helpers that the package does not give are in src/engine/Polyfills~/. -->
+       copies of one type do not give CS0436. -->
   <PropertyGroup Condition="'$(UmpireEnginePolyfill)' == 'true'">
     <PolyUseEmbeddedAttribute>true</PolyUseEmbeddedAttribute>
     <!-- The package gives IsExternalInit, so the copy of the package Umpire (Umpire.After.targets) stays out. -->

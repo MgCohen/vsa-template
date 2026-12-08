@@ -1,6 +1,5 @@
 namespace Umpire.CheckModel;
 
-using System.Text;
 using Facts.Infrastructure.Json;
 using Umpire.Config;
 using Umpire.Files;
@@ -20,7 +19,7 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
     public static StampState NoState(string block) => new("", BlockPath.Full(block), null, false, "", [], []);
 
     public static string HashOf(string text) =>
-        PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(TextFile.ToLf(text)));
+        FileHash.OfText(TextFile.ToLf(text));
 
     public StampState Read(string? loaded, JsonFileRepository<StampRecord, string> stamps) =>
         new(File, Path, StampFiles.Read(stamps, Path), true, Definition(loaded), Facts(), Configs());
