@@ -27,9 +27,7 @@ public sealed record StateInput(string Block) {
 
 // The check model of one block, made at each run from State/ and .umpireconfig. No block file and no definition file.
 public static class StateModel {
-    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     const string ExternalRoot = "/_/externals/";
-    static readonly char[] ListSeparators = [',', ';'];
     static readonly Regex SeverityKey =
         new(@"^umpire\.(?<code>UMP\d+)\.severity$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
@@ -118,10 +116,10 @@ public static class StateModel {
         var config = UmpireConfig.Find(block);
         var inner = input.InnerBlocks ?? InnerOf(state, block);
         return new CheckConfig(
-            input.Mode ?? CheckModes.Of(config.Value(CheckModes.Key)),
+            input.Mode ?? CheckModes.Of(CheckOptions.Of(config).Mode),
             Severities(config.Values()),
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
-            input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
+            input.IgnoredFolders ?? CheckOptions.Of(config).IgnoredFolderList,
             [.. inner.Select(folder => PathText.SlashOf(block, folder))],
             [.. Inputs(config, block)]) {
             Artifacts = RootConfig.Find(block)?.Artifacts ?? IgnoredFolders.DefaultArtifacts,
@@ -254,7 +252,4 @@ public static class StateModel {
         (config.FilePath is { } file ? new[] { file } : [])
             .Concat(SourceFiles.ProjectFiles(block)).Concat(SourceFiles.ConfigFiles(block))
             .Distinct(StringComparer.OrdinalIgnoreCase).Select(file => DiskFiles.Mark(block, file));
-
-    static string[] List(string? list) =>
-        list is null ? [] : [.. list.Split(ListSeparators).Select(item => item.Trim()).Where(item => item.Length > 0)];
 }

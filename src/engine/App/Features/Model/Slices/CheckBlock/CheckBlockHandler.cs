@@ -60,7 +60,7 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
 
     static CheckMode ConfiguredMode(string block) {
         try {
-            return CheckModes.Of(UmpireConfig.Find(block).Value(CheckModes.Key));
+            return CheckModes.Of(CheckOptions.Of(UmpireConfig.Find(block)).Mode);
         } catch (Exception e) when (e is not OperationCanceledException) {
             return CheckModes.Default;
         }

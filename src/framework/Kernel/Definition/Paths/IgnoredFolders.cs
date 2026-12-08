@@ -1,7 +1,6 @@
 namespace Umpire.IO;
 
 internal sealed class IgnoredFolders(string root, IReadOnlyList<string> list, string artifacts) {
-    public const string ArtifactsKey = "umpire.paths.artifacts";
     public const string DefaultArtifacts = "artifacts";
     const string CurrentFolder = ".";
     const string ParentFolder = "..";

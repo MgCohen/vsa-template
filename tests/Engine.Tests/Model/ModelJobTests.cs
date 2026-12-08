@@ -99,7 +99,7 @@ public sealed class ModelJobTests {
         Assert.That((await Run(temp.Block, state)).ExitCode, Is.Zero);
 
         File.WriteAllText(Path.Combine(temp.Block, ".umpireconfig"),
-            $"{RootConfig.StatePathKey} = \"Library/Umpire\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
+            $"umpire.paths.state = \"Library/Umpire\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
 
         Assert.That((await Run(temp.Block)).ExitCode, Is.Zero);
     }

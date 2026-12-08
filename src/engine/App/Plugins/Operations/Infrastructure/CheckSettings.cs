@@ -4,12 +4,6 @@ using Umpire.Config;
 
 public sealed record CheckSettings(
     IReadOnlyList<string> References, IReadOnlyList<string> IgnoredFolders, bool ProjectChecks, string? State = null) {
-    public const string ReferencesKey = "umpire.check.references";
-    public const string IgnoredFoldersKey = "umpire.check.ignored_folders";
-    public const string ProjectChecksKey = "umpire.check.project_checks";
-    static readonly char[] ListSeparators = [',', ';'];
-    static readonly string[] Off = ["false", "0", "no", "off"];
-
     public string? Root { get; init; }
 
     public IReadOnlyList<string> Configs { get; init; } = [];
@@ -20,12 +14,13 @@ public sealed record CheckSettings(
         string folder, string references, string ignoredFolders, bool? projectChecks, string definitions = "") {
         var config = Config(folder);
         var root = config.FilePath is { } file ? Path.GetDirectoryName(file)! : Path.GetFullPath(folder);
+        var options = CheckOptions.Of(config);
         var given = Folders(references, Directory.GetCurrentDirectory());
-        var ignored = List(ignoredFolders);
+        var ignored = UmpireConfig.List(ignoredFolders);
         return new CheckSettings(
-            given.Count > 0 ? given : Folders(config.Value(ReferencesKey), root),
-            ignored.Length > 0 ? ignored : List(config.Value(IgnoredFoldersKey)),
-            projectChecks ?? IsOn(config.Value(ProjectChecksKey)),
+            given.Count > 0 ? given : Folders(options.References, root),
+            ignored.Count > 0 ? ignored : options.IgnoredFolderList,
+            projectChecks ?? options.ProjectChecks,
             ConfiguredState(folder)) {
             Root = RootOf(folder)?.Folder,
             Configs = [.. new[] { config.FilePath, RootOf(folder)?.Config.FilePath }.OfType<string>()],
@@ -43,13 +38,8 @@ public sealed record CheckSettings(
         }
     }
 
-    static bool IsOn(string? value) => !Off.Contains(value ?? "", StringComparer.OrdinalIgnoreCase);
-
     static IReadOnlyList<string> Folders(string? list, string root) =>
-        [.. List(list).Select(folder => Path.GetFullPath(Path.Combine(root, folder)))];
-
-    static string[] List(string? list) =>
-        list is null ? [] : [.. list.Split(ListSeparators).Select(item => item.Trim()).Where(item => item.Length > 0)];
+        [.. UmpireConfig.List(list).Select(folder => Path.GetFullPath(Path.Combine(root, folder)))];
 
     static UmpireConfig Config(string folder) {
         try {

@@ -1,7 +1,6 @@
 namespace Umpire.CheckModel;
 
 public static class CheckModes {
-    public const string Key = "umpire.check.mode";
     public const CheckMode Default = CheckMode.Warn;
 
     public static CheckMode Of(string? text) => Parse(text) ?? Default;

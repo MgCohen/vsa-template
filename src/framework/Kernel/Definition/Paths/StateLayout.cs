@@ -25,7 +25,7 @@ internal sealed class StateLayout {
     public string Stamps => Path.GetFullPath(Path.Combine(Folder, Paths.Stamps));
 
     public static StateLayout For(string folder, string? root = null) =>
-        new(folder, (RootConfig.OwnerOf(folder) ?? (root is null ? null : RootConfig.Find(root)))?.Paths);
+        new(folder, (RootConfig.OwnerOf(folder) ?? (root is null ? null : RootConfig.Find(root)))?.StatePaths);
 
     public static string DefinitionFileName(string fullTypeName) => fullTypeName + DefinitionExtension;
 

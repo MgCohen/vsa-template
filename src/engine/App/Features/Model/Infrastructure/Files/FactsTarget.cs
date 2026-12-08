@@ -20,7 +20,7 @@ public sealed record FactsTarget(
             return null;
         }
         return new FactsTarget(
-            new StateLayout(root.StateFolder, root.Paths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
+            new StateLayout(root.StateFolder, root.StatePaths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
             new FactsId(project.Name, StateLayout.FactsTargetOf(model.TargetFrameworks, model.Target)),
             model.ProjectFile is { Length: > 0 } file ? PathText.SlashOf(root.Folder, file) : null,
             RootConfig.DefinitionNameOf(nearest),
@@ -65,8 +65,6 @@ public sealed record FactsTarget(
 // ignored folder does not skip it. The notCompiled list of a facts file also leaves out the files in the ignored folders.
 public static class FactsScope {
     const string UmpireAssembly = "Umpire";
-    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
-    static readonly char[] Separators = [',', ';'];
 
     public static bool UsesUmpire(CompileProject project) => IsUmpire(project.Name) || project.References.Any(IsUmpire);
 
@@ -84,9 +82,7 @@ public static class FactsScope {
     }
 
     internal static Umpire.IO.IgnoredFolders IgnoredFolders(string block) {
-        var configured = UmpireConfig.In(block).Value(IgnoredFoldersKey) ?? "";
-        return RootConfig.IgnoredIn(
-            block, [.. configured.Split(Separators).Select(item => item.Trim().Trim('/', '\\')).Where(item => item.Length > 0).Concat(Umpire.IO.IgnoredFolders.DefaultList)]);
+        return RootConfig.IgnoredIn(block, [.. CheckOptions.In(block).IgnoredFolderList, .. Umpire.IO.IgnoredFolders.DefaultList]);
     }
 
     static bool IsUmpire(string name) =>

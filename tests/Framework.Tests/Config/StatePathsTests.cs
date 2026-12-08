@@ -9,7 +9,7 @@ public sealed class StatePathsTests {
         var paths = StatePaths.Of(UmpireConfig.Empty);
 
         Assert.Multiple(() => {
-            Assert.That(paths.State, Is.EqualTo("State"));
+            Assert.That(paths.State, Is.Null);
             Assert.That(paths.Facts, Is.EqualTo("Facts"));
             Assert.That(paths.Definitions, Is.EqualTo("Definitions"));
             Assert.That(paths.Stamps, Is.EqualTo("Stamps"));
