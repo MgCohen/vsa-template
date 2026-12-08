@@ -1,7 +1,7 @@
 namespace Changes.Domain.Shared;
 
 using Umpire.CheckModel;
-using System.Text;
+using Umpire.IO;
 
 public sealed record StampInputs(
     string Engine, string Run, string Target, string Definition, IReadOnlyList<StampInput> Facts,
@@ -16,7 +16,7 @@ public sealed record StampInputs(
         lines.AddRange(Named("facts", Facts));
         lines.AddRange(Named("config", Configs));
         lines.AddRange(Named("bin", Bin));
-        return PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(string.Join(LineFeed, lines)));
+        return FileHash.OfText(string.Join(LineFeed, lines));
     }
 
     static IEnumerable<string> Named(string kind, IReadOnlyList<StampInput> inputs) =>

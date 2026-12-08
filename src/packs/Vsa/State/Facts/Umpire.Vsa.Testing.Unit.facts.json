@@ -1289,7 +1289,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.CompilerNames, Umpire.Kernels",
+          "target": "Umpire.Utility.CompilerNames, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -1498,7 +1498,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Utility.CompilerNames, Umpire.Kernels",
+      "ref": "Umpire.Utility.CompilerNames, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],

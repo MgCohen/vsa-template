@@ -12,13 +12,6 @@
       "relations": []
     },
     {
-      "ref": "Polyfills.SHA256Polyfill, Umpire.Engine.Versions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Action, netstandard",
       "local": false,
       "paths": [],
@@ -41,13 +34,6 @@
     },
     {
       "ref": "System.Boolean, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Byte, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -90,13 +76,6 @@
     },
     {
       "ref": "System.Collections.Generic.List`1, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Convert, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -159,13 +138,6 @@
       "relations": []
     },
     {
-      "ref": "System.IO.Stream, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Int32, netstandard",
       "local": false,
       "paths": [],
@@ -216,13 +188,6 @@
     },
     {
       "ref": "System.Reflection.CustomAttributeExtensions, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Security.Cryptography.SHA256, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -353,73 +318,6 @@
       "paths": [],
       "tags": [],
       "relations": []
-    },
-    {
-      "ref": "Umpire.Engine.Polyfills.PlatformPolyfills, Umpire.Engine.Versions",
-      "local": true,
-      "paths": [
-        "Polyfills~/PlatformPolyfills.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Byte, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IO.Stream, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.IO.Stream)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Sha256Hex(System.IO.Stream)"
-        },
-        {
-          "kind": "Use",
-          "target": "Polyfills.Polyfill, Umpire.Engine.Versions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Polyfills.SHA256Polyfill, Umpire.Engine.Versions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Convert, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Security.Cryptography.SHA256, netstandard",
-          "args": []
-        }
-      ]
     },
     {
       "ref": "Umpire.Engine.Versions.AppFolder, Umpire.Engine.Versions",

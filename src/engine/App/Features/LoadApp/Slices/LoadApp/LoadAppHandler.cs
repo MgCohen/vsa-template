@@ -15,7 +15,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
     public override Task<Result<AppInput>> HandleAsync(IEnvelope<LoadAppCommand> envelope) =>
         Task.FromResult(Load(envelope.Message));
 
-    static bool IsInInnerBlock(BinDll dll, BlockTree blocks, IReadOnlyList<string> ignored) =>
+    static bool IsInInnerBlock(BinDll dll, BlockTree blocks, Umpire.IO.IgnoredFolders ignored) =>
         blocks.InnerFolders.Any(inner => dll.HasSourceUnder(inner, ignored));
 
     Result<AppInput> Load(LoadAppCommand command) {
@@ -46,7 +46,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
             // A definition assembly is not a required project: the check reads the definition facts file of the block apart
             // (StateModel.DefinitionOf), and StateModel.OwnOf adds a definition project below the block if it wrote facts.
             Projects = [.. app
-                .Where(dll => dll.Definitions.Count == 0 && !IsInInnerBlock(dll, blocks, options.IgnoredFolders))
+                .Where(dll => dll.Definitions.Count == 0 && !IsInInnerBlock(dll, blocks, bin.IgnoredFolders))
                 .Select(dll => dll.Name)],
         };
     }

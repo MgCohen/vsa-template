@@ -1869,14 +1869,35 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Config.RootConfig, Umpire.Config",
+      "ref": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Config.StateLayout, Umpire.Config",
+      "ref": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
       "tags": [],
@@ -3402,6 +3423,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.INamedTypeSymbol, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPackageType(Microsoft.CodeAnalysis.INamedTypeSymbol)"
+        },
+        {
+          "kind": "Expose",
           "target": "Microsoft.CodeAnalysis.Location, Microsoft.CodeAnalysis",
           "args": [],
           "access": "Public",
@@ -3441,6 +3469,13 @@
           "args": [],
           "access": "Internal",
           "member": "IsOwnFile(Microsoft.CodeAnalysis.Compilation,Microsoft.CodeAnalysis.SyntaxTree,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPackageType(Microsoft.CodeAnalysis.INamedTypeSymbol)"
         },
         {
           "kind": "Expose",
@@ -3737,11 +3772,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
           "args": []
         },
@@ -3763,6 +3793,21 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.TypeLocation, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -4754,12 +4799,17 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.StateLayout, Umpire.Config",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -5836,7 +5886,21 @@
           "target": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
           "args": [],
           "access": "Public",
+          "member": "HasHeader(Microsoft.CodeAnalysis.SyntaxTree,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Public",
           "member": "Is(Microsoft.CodeAnalysis.SyntaxTree,Microsoft.CodeAnalysis.Diagnostics.AnalyzerOptions,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "HasHeader(Microsoft.CodeAnalysis.SyntaxTree,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -5865,6 +5929,13 @@
           "args": [],
           "access": "Internal",
           "member": "Marker"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "HasHeader(Microsoft.CodeAnalysis.SyntaxTree,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -7108,7 +7179,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Config",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -8385,10 +8456,24 @@
         },
         {
           "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.SyntaxTree, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Public",
+          "member": "IsPackageSource(Microsoft.CodeAnalysis.SyntaxTree)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsOutput(System.String)"
+          "member": "IsGeneratorOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInPackageContent(System.String)"
         },
         {
           "kind": "Expose",
@@ -8403,6 +8488,13 @@
           "args": [],
           "access": "Public",
           "member": "IsGenerated(Microsoft.CodeAnalysis.SyntaxTree)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsPackageSource(Microsoft.CodeAnalysis.SyntaxTree)"
         },
         {
           "kind": "Expose",
@@ -8458,7 +8550,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsOutput(System.String)"
+          "member": "IsGeneratorOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInPackageContent(System.String)"
         },
         {
           "kind": "Expose",
@@ -8466,6 +8565,13 @@
           "args": [],
           "access": "Internal",
           "member": "ObjectFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PackageContentFolder"
         },
         {
           "kind": "Expose",
@@ -8501,6 +8607,13 @@
           "args": [],
           "access": "Internal",
           "member": "projectFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "root"
         },
         {
           "kind": "Expose",
@@ -8565,11 +8678,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.IO.Path, netstandard",
           "args": []
         },
@@ -8580,12 +8688,37 @@
         },
         {
           "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.StringComparison, netstandard",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "UmpireEngine.GeneratedFiles, Umpire.Engine.Analyzer",
           "args": []
         },
         {

@@ -25,11 +25,6 @@
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/Definition/Umpire.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
   </ItemGroup>
-  <!-- The own helpers of the netstandard2.0 build that the package Polyfill does not give (Directory.Build.props). Their
-       folder name ends with ~, so the engine does not check it as a source folder. -->
-  <ItemGroup>
-    <Using Include="Umpire.Engine.Polyfills" />
-  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="System.Reflection.MetadataLoadContext" />
     <PackageReference Include="System.Text.Json" />

@@ -15,8 +15,6 @@
   <!-- The engine core targets netstandard2.0, so the JSON reader comes from its package. -->
   <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
     <PackageReference Include="System.Text.Json" />
-    <Compile Include="$(UmpireFrameworkSourceDir)src/engine/Polyfills~/*.cs" LinkBase="Polyfills~" />
-    <Using Include="Umpire.Engine.Polyfills" />
   </ItemGroup>
   <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
   <ItemGroup>

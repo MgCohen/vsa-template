@@ -40,13 +40,6 @@
       "relations": []
     },
     {
-      "ref": "System.Char, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Collections.Generic.Dictionary`2, netstandard",
       "local": false,
       "paths": [],
@@ -325,13 +318,6 @@
       "relations": []
     },
     {
-      "ref": "System.Text.StringBuilder, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Threading.CancellationToken, netstandard",
       "local": false,
       "paths": [],
@@ -450,6 +436,13 @@
     },
     {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Utility.KebabCase, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1307,11 +1300,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Char, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Int32, netstandard",
           "args": []
         },
@@ -1337,12 +1325,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.StringBuilder, netstandard",
+          "target": "Umpire.Kernels.Module, Umpire.Kernels",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Kernels.Module, Umpire.Kernels",
+          "target": "Umpire.Utility.KebabCase, Umpire.Kernels",
           "args": []
         }
       ]
