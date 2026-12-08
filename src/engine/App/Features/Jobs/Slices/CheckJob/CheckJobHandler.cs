@@ -21,32 +21,30 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
     FindingsCache cache = null!;
 
     public override async Task<Result<CheckJobReport>> HandleAsync(IEnvelope<CheckJobRequest> envelope) {
+        var given = envelope.Message;
+        ReportMode configured;
         try {
-            return await Run(envelope.Message, envelope.Cancellation);
-        } catch (Exception e) when (RunCodes.IsConfigError(e)) {
-            return new CheckJobReport(ReportMode.Error, [RunCodes.ConfigError(e)]);
-        }
-    }
-
-    async Task<CheckJobReport> Run(CheckJobRequest given, CancellationToken ct) {
-        if (given.Model) {
+            configured = CheckMode.Of(given.Mode, given.Folder);
             options.Apply(CheckSettings.Of(
                 given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks, given.Definitions));
+        } catch (Exception e) when (RunCodes.IsConfigError(e) && !given.FailFast) {
+            return new CheckJobReport(ReportMode.Error, [RunCodes.ConfigError(e)]);
+        }
+        if (given.Model) {
             options.Use(given.State, given.Bin);
-            var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), ct);
-            var mode = model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder);
+            var model = await bus.Publish(
+                new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), envelope.Cancellation);
+            var mode = model.IsSuccess ? model.Value.Mode : configured;
             var onlyExplicitFindingsFile = FindingsCache.Of(log, given.Findings, "", given.Folder);
             return onlyExplicitFindingsFile.Save(new CheckJobReport(mode, [.. log.Findings]));
         }
-        var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
+        var job = given with { Mode = configured };
         options.FailFast = job.FailFast;
-        options.Apply(
-            CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks, job.Definitions));
         options.Use(job.State, job.Bin);
         cache = FindingsCache.Of(log, job.Findings, job.Bin, job.Folder);
-        var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), ct);
+        var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), envelope.Cancellation);
         if (build.IsSuccess && !build.Value.Failed) {
-            await Check(job, ct);
+            await Check(job, envelope.Cancellation);
         } else {
             log.Skip<FindBlocksCommand, FindBlocksResult>();
         }
