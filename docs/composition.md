@@ -234,7 +234,7 @@ Composer.Compose(services)                                fixed order
 └─ DefaultLogging                                          if no logger exists: NullLoggerFactory, ILogger<> -> Logger<>
 ```
 
-The order is inside the `Composer`, so a host or a step cannot change it. A step comes after the modules, so a registration of a step wins. An open generic that a step registers does not close. A module replaces a default with `services.Replace(descriptor)` (Microsoft.Extensions.DependencyInjection.Extensions). A pack variant kernel derives from `VsaKernel`, overrides the protected `Configure` and calls `base.Configure` first. An app that owns its container calls `new Composer(kernel, types, arguments, settings).Then(steps).Compose(services)` with its own services. A caller of Composer runs the start check of the bus itself.
+The order is inside the `Composer`, so a host or a step cannot change it. A step comes after the modules, so a `Replace` or a last `Add` in a step wins. An open generic that a step registers does not close. A module replaces a default with `services.Replace(descriptor)` (Microsoft.Extensions.DependencyInjection.Extensions). A pack variant kernel derives from `VsaKernel`, overrides the protected `Configure` and calls `base.Configure` first. An app that owns its container calls `new Composer(kernel, types, arguments, settings).Then(steps).Compose(services)` with its own services. A caller of Composer runs the start check of the bus itself.
 
 The core uses only `Microsoft.Extensions.Logging.Abstractions` for logs. It adds the null logger last, with `TryAdd`, so a logger of a module, of a step, of the host `Configure` or of ASP.NET Core wins. If an app adds a logger after the composition, it must replace `ILoggerFactory`. The core does not call `AddLogging`, so it registers no `IOptions<>`. If a service registers an `ILoggerProvider` and no service registers an `ILoggerFactory`, the composition stops with an error, because the null logger ignores each provider.
 
@@ -402,7 +402,7 @@ Composer.Compose
 | Duplicates | A module registration of a scanned class gives one list item. |
 | Dispatch | The pipeline closes an open handler, validator or hook for a sent message with the same matcher. |
 
-`OpenGenerics.Unify(openImplementation, service)` matches the closed service against each type that the open class implements: the class, its base classes and its interfaces. It solves each type parameter, then it checks each constraint itself, because IL2CPP does not check constraints in `MakeGenericType`.
+The internal `OpenGenerics.Unify(openImplementation, service)` matches the closed service against each type that the open class implements: the class, its base classes and its interfaces. It solves each type parameter, then it checks each constraint itself, because IL2CPP does not check constraints in `MakeGenericType`.
 
 ```csharp
 OpenGenerics.Unify(typeof(Entry<>), typeof(IEntry<Put<Coin>>));          // Entry<Coin>
