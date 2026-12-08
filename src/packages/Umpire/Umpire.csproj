@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Umpire.dll: the core of the runtime: the markers, the config reader, the kernel and the messages. It holds no pack:
        the package Umpire.Vsa holds the VSA kernel. It holds no definition code: the packages Umpire.Definition and
-       Umpire.Vsa.Definition hold it. Kernel/Definition/ is a part of
-       Umpire.Definition (Umpire.Bundles.props). The platform hosts (src/framework/Hosts/) are in Umpire.Web.dll and Umpire.Console.dll. -->
+       Umpire.Vsa.Definition hold it. Kernel/Definition/ is a part of Umpire.Definition (Umpire.Bundles.props). The platform
+       hosts (src/framework/Hosts/) are in Umpire.Web.dll and Umpire.Console.dll. -->
   <PropertyGroup>
     <Description>The Umpire runtime core: the kernel and the messages.</Description>
   </PropertyGroup>
