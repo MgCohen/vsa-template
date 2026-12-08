@@ -9698,13 +9698,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(System.Diagnostics.ProcessStartInfo)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Int32, System.Runtime",
           "args": [],
           "access": "Public",
@@ -9716,20 +9709,6 @@
           "args": [],
           "access": "Public",
           "member": "StreamWithoutNodeReuse(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Run(System.String,System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RunWithoutNodeReuse(System.String,System.String[])"
         },
         {
           "kind": "Expose",
@@ -9781,27 +9760,6 @@
           "member": "StopTime"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(System.Diagnostics.ProcessStartInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Run(System.String,System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "RunWithoutNodeReuse(System.String,System.String[])"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
           "args": []
@@ -9813,72 +9771,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.IO.ProcessResult, Umpire.Files",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.IO.ProcessRunner, Umpire.Files",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
-      "local": true,
-      "paths": [
-        "App/Plugins/Commands/Infrastructure/DotnetRun.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "ExitCode"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Output"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
           "args": []
         }
       ]
@@ -10006,13 +9899,6 @@
     },
     {
       "ref": "Umpire.IO.ProcessArguments, Umpire.Files",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.IO.ProcessResult, Umpire.Files",
       "local": false,
       "paths": [],
       "tags": [],
