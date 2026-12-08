@@ -6,24 +6,24 @@ using Umpire.CheckModel;
 public sealed class RelationTextTests {
     const string Project = "Sample";
 
-    static readonly TypeRef Note = new("Sample.Note", Project);
-    static readonly TypeRef Text = new("System.String", "netstandard");
-    static readonly TypeRef Flag = new("System.Boolean", "netstandard");
-    static readonly TypeRef Handler = new("Kit.IHandler`1", "Kit");
+    static readonly TypeRef note = new("Sample.Note", Project);
+    static readonly TypeRef text = new("System.String", "netstandard");
+    static readonly TypeRef flag = new("System.Boolean", "netstandard");
+    static readonly TypeRef handler = new("Kit.IHandler`1", "Kit");
 
     [Test]
     public void A_type_of_the_own_assembly_has_no_assembly_name() =>
         Assert.Multiple(() => {
-            Assert.That(RelationText.RefText(Note, Project), Is.EqualTo("Sample.Note"));
-            Assert.That(RelationText.RefText(Text, Project), Is.EqualTo("System.String@netstandard"));
-            Assert.That(RelationText.RefOf("Sample.Note", Project), Is.EqualTo(Note));
-            Assert.That(RelationText.RefOf("System.String@netstandard", Project), Is.EqualTo(Text));
+            Assert.That(RelationText.RefText(note, Project), Is.EqualTo("Sample.Note"));
+            Assert.That(RelationText.RefText(text, Project), Is.EqualTo("System.String@netstandard"));
+            Assert.That(RelationText.RefOf("Sample.Note", Project), Is.EqualTo(note));
+            Assert.That(RelationText.RefOf("System.String@netstandard", Project), Is.EqualTo(text));
         });
 
     [Test]
     public void A_relation_with_type_arguments_is_one_text() {
         const string Line = "implements Kit.IHandler`1@Kit<Sample.Note>";
-        var relation = new Relation(RelationKind.Implements, Handler, [Note]);
+        var relation = new Relation(RelationKind.Implements, handler, [note]);
 
         Assert.Multiple(() => {
             Assert.That(RelationText.Write([relation], Project), Is.EqualTo(new[] { Line }));
@@ -34,9 +34,9 @@ public sealed class RelationTextTests {
     [Test]
     public void The_exposed_targets_of_one_member_are_one_line() {
         var relations = new[] {
-            new Relation(RelationKind.Expose, Flag, [], Access.Public, "Of(System.String)"),
-            new Relation(RelationKind.Expose, Text, [], Access.Public, "Of(System.String)"),
-            new Relation(RelationKind.Expose, Text, [], Access.Internal, "Name"),
+            new Relation(RelationKind.Expose, flag, [], Access.Public, "Of(System.String)"),
+            new Relation(RelationKind.Expose, text, [], Access.Public, "Of(System.String)"),
+            new Relation(RelationKind.Expose, text, [], Access.Internal, "Name"),
         };
 
         var lines = RelationText.Write(relations, Project);
@@ -53,7 +53,7 @@ public sealed class RelationTextTests {
 
     [Test]
     public void A_member_with_a_quote_and_a_space_reads_back() {
-        var relation = new Relation(RelationKind.MemberAttribute, Note, [], Member: "it's a (x)");
+        var relation = new Relation(RelationKind.MemberAttribute, note, [], Member: "it's a (x)");
 
         var line = RelationText.Write([relation], Project).Single();
 
