@@ -22,12 +22,12 @@ public sealed class TargetRuntimeTests {
         Assert.That(TargetRuntime.NewerThan(AppContext.BaseDirectory, [], new Version(10, 0, 0)), Is.Null);
 
     [Test]
-    public void A_newer_dll_in_the_definitions_folder_is_found() {
+    public void A_newer_dll_of_the_definitions_is_found() {
         var bin = Directory.CreateTempSubdirectory("umpire-runtime").FullName;
-        var definitions = Directory.CreateDirectory(Path.Combine(bin, DefinitionDlls.FolderInBin)).FullName;
+        var definitions = Directory.CreateDirectory(Path.Combine(bin, "definitions")).FullName;
         File.Copy(Notes, Path.Combine(definitions, "Notes.dll"));
 
-        Assert.That(TargetRuntime.NewerThan(bin, [], new Version(8, 0, 21))?.Runtime.Major, Is.EqualTo(10));
+        Assert.That(TargetRuntime.NewerThan(bin, [definitions], new Version(8, 0, 21))?.Runtime.Major, Is.EqualTo(10));
         Directory.Delete(bin, recursive: true);
     }
 

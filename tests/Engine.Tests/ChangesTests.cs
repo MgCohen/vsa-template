@@ -155,7 +155,7 @@ public sealed class ChangesTests {
         var root = TempFolder.Create();
         try {
             var bin = Directory.CreateDirectory(Path.Combine(root, "bin")).FullName;
-            var definitions = Directory.CreateDirectory(Path.Combine(bin, "umpire-definitions")).FullName;
+            var definitions = Directory.CreateDirectory(Path.Combine(root, "definitions")).FullName;
             var deps = Path.Combine(bin, "App.deps.json");
             var block = new BlockEntry(root, EntryForm.App, null, root);
             var index = new BinIndex(bin, [], []);
@@ -174,7 +174,7 @@ public sealed class ChangesTests {
             Assert.That(new[] { first, dll, version, folder }, Is.Unique);
 
             string Inputs() =>
-                string.Join(";", StampBin.Of(block, index, root, [], [])
+                string.Join(";", StampBin.Of(block, index, root, [], [definitions])
                     .Select(input => input.Name + "=" + input.Hash));
         } finally {
             TempFolder.Delete(root);

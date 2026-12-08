@@ -3,11 +3,10 @@ namespace Facts.Infrastructure;
 using Umpire.Config;
 
 public static class DefinitionDlls {
-    public const string FolderInBin = "umpire-definitions";
     static readonly string[] runtimePrefixes = ["System.", "Microsoft.Extensions.", "Microsoft.AspNetCore."];
 
     public static IReadOnlyList<string> Of(string bin, IReadOnlyList<string> definitions) =>
-        [.. (definitions.Count > 0 ? definitions : [Path.Combine(bin, FolderInBin)])
+        [.. definitions
             .SelectMany(Dlls)
             .Where(dll => !IsRuntime(Path.GetFileName(dll)))
             .Where(dll => !File.Exists(Path.Combine(bin, Path.GetFileName(dll))))

@@ -4,12 +4,13 @@ using System.Text.Json;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Cli.Plugins.Commands.Infrastructure;
 
-sealed record AppEngine(string File, string RollForward, string Bin, string Block) {
+sealed record AppEngine(string File, string RollForward, string Bin, string Block, IReadOnlyList<string> Definitions) {
     const string EngineFile = "UmpireEngineFile";
     const string EngineRollForward = "UmpireEngineRollForward";
     const string TargetDir = "TargetDir";
     const string UmpireBlock = "UmpireBlock";
     const string DefaultRollForward = "LatestMajor";
+    const string DefinitionEntries = "UmpireDefinitionEntries";
 
     static readonly string[] properties = [EngineFile, EngineRollForward, TargetDir, UmpireBlock];
 
@@ -19,7 +20,7 @@ sealed record AppEngine(string File, string RollForward, string Bin, string Bloc
         DotnetRun read;
         try {
             read = Dotnet.RunWithoutNodeReuse(block, [
-                "msbuild", project, "-restore", "-nologo",
+                "msbuild", project, "-restore", "-nologo", $"-t:{DefinitionEntries}", $"-getTargetResult:{DefinitionEntries}",
                 .. properties.Select(name => $"-getProperty:{name}"), .. build]);
         } catch (TimeoutException e) {
             throw new UmpireException($"The restore of {project} did not end in time. {e.Message}");
@@ -34,8 +35,9 @@ sealed record AppEngine(string File, string RollForward, string Bin, string Bloc
     public IReadOnlyList<string> CheckArguments(string block, string? mode) {
         string[] blockArgument = Block.Length > 0 ? ["--block", Trimmed(Block)] : [];
         string[] modeArgument = mode is null ? [] : ["--mode", mode];
+        string[] definitionsArgument = Definitions.Count > 0 ? ["--definitions", string.Join(";", Definitions.Select(Trimmed))] : [];
         return ["exec", "--roll-forward", RollForward, File, "jobs", "check",
-            "--project", Trimmed(block), "--bin", Trimmed(Bin), .. blockArgument, .. modeArgument];
+            "--project", Trimmed(block), "--bin", Trimmed(Bin), .. definitionsArgument, .. blockArgument, .. modeArgument];
     }
 
     internal static AppEngine FromProperties(string block, string output) {
@@ -43,23 +45,33 @@ sealed record AppEngine(string File, string RollForward, string Bin, string Bloc
         if (start < 0) {
             throw new UmpireException($"MSBuild gave no properties for the app in {block}: {output.Trim()}");
         }
-        var values = Parse(block, output[start..]);
+        var json = Parse(block, output[start..]);
+        var values = json.GetProperty("Properties");
         var engine = new AppEngine(
             Value(values, EngineFile),
             Value(values, EngineRollForward) is { Length: > 0 } rollForward ? rollForward : DefaultRollForward,
             Value(values, TargetDir),
-            Value(values, UmpireBlock));
+            Value(values, UmpireBlock),
+            Entries(json));
         engine.EnsureFound();
         return engine;
     }
 
     static JsonElement Parse(string block, string json) {
         try {
-            return JsonDocument.Parse(json).RootElement.GetProperty("Properties").Clone();
+            var root = JsonDocument.Parse(json).RootElement;
+            _ = root.GetProperty("Properties");
+            return root.Clone();
         } catch (Exception e) when (e is JsonException or KeyNotFoundException or InvalidOperationException) {
             throw new UmpireException($"MSBuild gave no properties for the app in {block}: {json.Trim()}");
         }
     }
+
+    static IReadOnlyList<string> Entries(JsonElement json) =>
+        json.TryGetProperty("TargetResults", out var results) && results.TryGetProperty(DefinitionEntries, out var result)
+            && result.TryGetProperty("Items", out var items)
+            ? [.. items.EnumerateArray().Select(item => item.GetProperty("Identity").GetString() ?? "").Where(entry => entry.Length > 0)]
+            : [];
 
     static string Value(JsonElement values, string name) =>
         values.TryGetProperty(name, out var value) ? value.GetString() ?? "" : "";
