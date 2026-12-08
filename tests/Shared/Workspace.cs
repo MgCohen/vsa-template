@@ -40,7 +40,6 @@ public sealed class Workspace : IDisposable {
                 <clear />
                 <add key="umpire" value="{LocalFeed.Path}" />
                 <add key="cache" value="{globalPackages}" />
-                <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
               </packageSources>
             </configuration>
             """);
