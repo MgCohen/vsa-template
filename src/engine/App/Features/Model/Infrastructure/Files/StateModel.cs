@@ -43,25 +43,28 @@ public static class StateModel {
 
     // The facts files of the block, with no facts file of its definition project.
     public static IReadOnlyList<SavedFacts> OwnOf(
-        StateFiles state, string block, IReadOnlyList<string>? projects = null, IReadOnlyList<string>? ignoredFolders = null) {
+        StateFiles state, string block, IReadOnlyList<string>? projects = null, IReadOnlyList<string>? ignoredFolders = null) =>
+        OwnOf(state, block, projects, projects is null ? null : RootConfig.IgnoredIn(block, ignoredFolders ?? []));
+
+    static IReadOnlyList<SavedFacts> OwnOf(StateFiles state, string block, IReadOnlyList<string>? projects, IgnoredFolders? ignored) {
         var definition = state.DefinitionOf(block);
         var own = state.FactsOf(block).Where(s => !ReferenceEquals(s, definition));
-        return projects is null
+        return projects is null || ignored is null
             ? [.. own]
             : [.. own.Where(s => projects.Contains(s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)
-                || IsInnerDefinition(s, block, ignoredFolders ?? []))];
+                || IsInnerDefinition(s, block, ignored))];
     }
 
-    static bool IsInnerDefinition(SavedFacts saved, string block, IReadOnlyList<string> ignoredFolders) {
+    static bool IsInnerDefinition(SavedFacts saved, string block, IgnoredFolders ignored) {
         var folder = BlockPath.Full(saved.ProjectFacts.Folder ?? saved.Loaded.Root);
         return DefinitionType.BlockFolder(Path.Combine(folder, DefinitionType.FolderName)) is { } owner && BlockPath.IsUnder(block, owner)
-            && !DefinitionFolder.IsSkippedFolder(block, folder, ignoredFolders);
+            && !DefinitionFolder.IsSkippedFolder(block, folder, ignored);
     }
 
     public static CheckInput Load(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
         var config = Config(input, block, state);
-        var own = OwnOf(state, block, input.Projects, config.IgnoredFolders);
+        var own = OwnOf(state, block, input.Projects, RootConfig.IgnoredIn(block, config.IgnoredFolders));
         var name = (input.Selected is { } selected && state.Definition(selected) is not null ? selected : null)
             ?? DefinitionNameOf(state, block, own, input.Definition)
             ?? throw new InvalidOperationException(

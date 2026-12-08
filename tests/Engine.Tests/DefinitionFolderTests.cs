@@ -3,6 +3,7 @@ using Tests.Shared;
 namespace Engine.Tests;
 
 using Facts.Infrastructure;
+using Umpire.Config;
 
 public sealed class DefinitionFolderTests {
     string block = null!;
@@ -39,7 +40,9 @@ public sealed class DefinitionFolderTests {
     [TestCase("..gen/Stub.cs", true)]
     [TestCase("gen/Stub.cs", false)]
     public void A_source_in_a_tests_folder_of_the_block_is_skipped(string file, bool skipped) {
-        Assert.That(DefinitionFolder.IsSkippedSource(block, Path.Combine(block, file), []), Is.EqualTo(skipped));
+        var ignored = RootConfig.IgnoredIn(block, []);
+
+        Assert.That(DefinitionFolder.IsSkippedSource(block, Path.Combine(block, file), ignored), Is.EqualTo(skipped));
     }
 
     [Test]

@@ -27,8 +27,12 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
                 + "Build the projects of the block with the Umpire analyzer, so that each compile writes its facts file, "
                 + "and give the output folder of the host project to --bin.");
         }
-        var searched = app.Select(dll => dll with { Unloaded = [.. dll.Unloaded.Where(u => !IsSkipped(u.Source, root))] }).ToList();
-        var found = Definition(blocks, searched, [.. bin.Definitions.Where(d => !IsSkipped(d.Source, root))], loader,
+        var ignored = Umpire.Config.RootConfig.IgnoredIn(root, options.IgnoredFolders);
+        bool IsSkipped(string? source) {
+            return source is not null && DefinitionFolder.IsSkippedSource(root, source, ignored);
+        }
+        var searched = app.Select(dll => dll with { Unloaded = [.. dll.Unloaded.Where(u => !IsSkipped(u.Source))] }).ToList();
+        var found = Definition(blocks, searched, [.. bin.Definitions.Where(d => !IsSkipped(d.Source))], loader,
             DefinitionFolder.Of(root, options.IgnoredFolders).HasSource);
         if (found.Error is { } error) {
             return error;
@@ -49,9 +53,6 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
             + $"If the folder has no project, add one, for example <Name>.{DefinitionType.FolderName}.csproj. If the folder is below "
             + "a nested project, reference the nested project from the root project. If the files are not a definition of this app, add the folder to "
             + "umpire.check.ignored_folders.", folder))];
-
-    bool IsSkipped(string? source, string root) =>
-        source is not null && DefinitionFolder.IsSkippedSource(root, source, options.IgnoredFolders);
 
     internal static Result<Definition> Definition(
         BlockTree blocks, IReadOnlyList<BinDll> app, IReadOnlyList<DefinitionType> definitions, IDefinitionLoader loader,

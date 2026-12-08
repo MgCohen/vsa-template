@@ -34,11 +34,12 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
             .Order(StringComparer.OrdinalIgnoreCase)];
     }
 
-    public static bool IsSkippedSource(string block, string source, IReadOnlyList<string> ignoredFolders) =>
-        RootConfig.IgnoredIn(block, ignoredFolders).Contains(source) || IsInTests(block, source);
+    // The caller makes ignored one time (RootConfig.IgnoredIn reads the disk) and gives it for each path.
+    internal static bool IsSkippedSource(string block, string source, IgnoredFolders ignored) =>
+        ignored.Contains(source) || IsInTests(block, source);
 
-    public static bool IsSkippedFolder(string block, string folder, IReadOnlyList<string> ignoredFolders) =>
-        RootConfig.IgnoredIn(block, ignoredFolders).ContainsFolder(folder) || IsInTests(block, folder);
+    internal static bool IsSkippedFolder(string block, string folder, IgnoredFolders ignored) =>
+        ignored.ContainsFolder(folder) || IsInTests(block, folder);
 
     static bool IsInTests(string block, string path) {
         var relative = PathText.Of(block, path);
