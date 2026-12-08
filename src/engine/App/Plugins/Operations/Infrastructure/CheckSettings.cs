@@ -1,6 +1,7 @@
 namespace Operations.Infrastructure;
 
 using Umpire.Config;
+using Umpire.IO;
 
 public sealed record CheckSettings(
     IReadOnlyList<string> References, IReadOnlyList<string> IgnoredFolders, bool ProjectChecks, string? State = null) {
@@ -14,7 +15,7 @@ public sealed record CheckSettings(
         var root = config.FilePath is { } file ? Path.GetDirectoryName(file)! : Path.GetFullPath(folder);
         var options = CheckOptions.Of(config);
         var given = Folders(references, Directory.GetCurrentDirectory());
-        var ignored = UmpireConfig.List(ignoredFolders);
+        IReadOnlyList<string> ignored = [.. UmpireConfig.List(ignoredFolders).Select(PathText.Normal)];
         return new CheckSettings(
             given.Count > 0 ? given : Folders(options.References, root),
             ignored.Count > 0 ? ignored : options.IgnoredFolderList,

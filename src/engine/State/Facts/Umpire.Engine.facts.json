@@ -25993,6 +25993,11 @@
           "kind": "Use",
           "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "args": []
         }
       ]
     },
