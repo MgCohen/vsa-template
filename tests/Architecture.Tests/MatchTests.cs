@@ -32,7 +32,7 @@ public sealed class MatchTests {
         Assert.That(matches.Select(m => m.Subjects.Single().Concept?.GetType()), Is.EquivalentTo(new[] { typeof(Tag), typeof(Others.Tag) }));
     }
 
-    static CountDefinition With(Action<PartGroup> declare, Func<PartGroup, PartGroup>? add = null) => new(parts: box => {
+    static CountDefinition With(Action<IPartChain> declare, Func<IPartChain, IPartChain>? add = null) => new(parts: box => {
         box.Add<Item>().And<Item.Small>().And<Tag>().InParentFolder();
         declare((add ?? (group => group.Add<Tag>()))(box));
     });

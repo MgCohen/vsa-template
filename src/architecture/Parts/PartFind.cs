@@ -17,16 +17,16 @@ public sealed class PartFind {
         return this;
     }
 
-    public PartGroup Add<T>() where T : Concept, new() => new PartGroup(Found(), overlay: true).Add<T>();
+    public IPartChain Add<T>() where T : Concept, new() => new PartGroup(Found(), overlay: true).Add<T>();
 
-    public PartGroup ExtendedBy<T>() where T : Block, new() {
+    public IPartChain ExtendedBy<T>() where T : Block, new() {
         var body = new T();
         var found = Found();
         foreach (var part in found) {
             part.StackBody(body);
         }
         start.AddExtension(new Extension(body, concept, [.. under]));
-        return new(found, overlay: true);
+        return new PartGroup(found, overlay: true);
     }
 
     IReadOnlyList<Part> Found() {

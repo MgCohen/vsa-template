@@ -79,8 +79,8 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
 | Call | Effect |
 |---|---|
 | `Add<T>()` | A part in the folder of the layer. It returns the `Part` |
-| `And<T>()` | A sibling part. It returns a `PartGroup`: the next call applies to each part in it |
-| `AddGroup<T>()` | A group: one part instance for each subfolder. It returns a `PartGroup` |
+| `And<T>()` | A sibling part. It returns an `IPartChain`: the next call applies to each part in it |
+| `AddGroup<T>()` | A group: one part instance for each subfolder. It returns an `IPartChain` |
 | `AddBlock<T>()` | The place of the block `T` in its folder. The place gets the body of the record `T` (see "Blocks and check entries") |
 | `For<T>()` | A find: `For<T>().Add<TPart>()` adds a part to each placed part of concept `T`, a block or a plain concept. `Under<S>()` narrows the find, and more `Under` calls go deeper. `For<T>().ExtendedBy<TBlock>()` stacks the body of the block record on each found part and adds its rules one time. A find with no match is an error. It only adds: it cannot remove, move or replace a part |
 | Two `Add<T>()` calls | Two calls of one concept under one parent give one part: the second call returns the first part. Two different concepts with one folder under one parent give a Define error |

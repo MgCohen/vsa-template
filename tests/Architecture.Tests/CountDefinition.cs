@@ -34,7 +34,7 @@ public record NeededByConcept : Concept {
     public override IReadOnlyList<Type> OfTypes => [typeof(INeeded)];
 }
 
-public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<PartGroup>? parts = null, bool? required = null)
+public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<IPartChain>? parts = null, bool? required = null)
     : Definition {
     public const string BlockFolder = "C:/count-app/App";
     public const string OutsideFolder = "C:/count-app/Other";

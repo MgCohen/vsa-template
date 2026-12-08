@@ -191,7 +191,7 @@ public sealed class ContentTests {
         });
     }
 
-    static CountDefinition Named(Func<PartGroup, PartGroup> name) =>
+    static CountDefinition Named(Func<IPartChain, IPartChain> name) =>
         new(parts: box => name(box.Add<Item>()).And<Tag>().InParentFolder());
 
     static TypeFacts Item(string name, string box = "a") => Fact(name, box, typeof(ICounted));
