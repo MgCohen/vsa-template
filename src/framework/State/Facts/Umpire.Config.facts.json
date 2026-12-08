@@ -1562,21 +1562,21 @@
           "target": "System.Char, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "ListSeparators"
+          "member": "Separator"
         },
         {
           "kind": "Expose",
           "target": "System.Char, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Separator"
+          "member": "listSeparators"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Reads"
+          "member": "reads"
         },
         {
           "kind": "Expose",
@@ -1702,13 +1702,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Reads"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "Table(System.String)"
         },
         {
@@ -1717,6 +1710,13 @@
           "args": [],
           "access": "Internal",
           "member": "Text(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "reads"
         },
         {
           "kind": "Expose",
@@ -1821,7 +1821,7 @@
           "target": "Umpire.Config.UmpireConfig+Read, Umpire.Config",
           "args": [],
           "access": "Internal",
-          "member": "Reads"
+          "member": "reads"
         },
         {
           "kind": "Expose",
