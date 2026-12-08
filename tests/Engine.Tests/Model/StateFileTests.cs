@@ -160,4 +160,15 @@ public sealed class StateFileTests {
         Assert.That(Volatile.Read(ref released), Is.True, "The load returned while the writer held the file.");
         Assert.That(app.Trust.Problems, Is.Empty);
     }
+
+    [Test]
+    public void A_used_block_with_no_facts_in_state_gives_a_warning_that_it_was_not_checked() {
+        using var state = new StateBlock();
+
+        var report = StateCheck.Run(state.Files, new StateInput(state.Block) { Projects = ["App"] }, ModelChecks.All);
+
+        var finding = report.Findings.Single();
+        Assert.That(finding.Code, Is.EqualTo(DataCodes.NotChecked));
+        Assert.That(finding.Severity, Is.EqualTo(Operations.Domain.Shared.FindingSeverity.Warning));
+    }
 }
