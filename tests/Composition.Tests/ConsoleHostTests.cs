@@ -16,6 +16,10 @@ public sealed class ConsoleHostTests {
         Assert.That(Run("--NAME=Ann", "--Code=3"), Is.EqualTo(3));
 
     [Test]
+    public void A_kebab_option_binds_a_parameter_of_two_words() =>
+        Assert.That(Run("--name", "Ann", "--exit-code", "5"), Is.EqualTo(5));
+
+    [Test]
     public void A_parameter_with_a_default_value_is_optional() =>
         Assert.That(Run("--name", "Ann"), Is.EqualTo(0));
 

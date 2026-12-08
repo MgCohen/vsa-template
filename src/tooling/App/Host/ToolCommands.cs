@@ -7,6 +7,7 @@ using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Serialization;
+using Umpire.Utility;
 
 public sealed class ToolCommands {
     public const string Help = "help";
@@ -48,7 +49,8 @@ public sealed class ToolCommands {
             values["name"] = input.Name;
         }
         foreach (var option in form.Options) {
-            var name = option.Names.Last(n => n.StartsWith("--", StringComparison.Ordinal)).Substring(2);
+            var name = KebabCase.ToPascal((option.Names.LastOrDefault(n => n.StartsWith("--", StringComparison.Ordinal))
+                ?? option.Names[0]).TrimStart('-'));
             values[name] = option.Many ? Array(input.All(option)) : input.Value(option);
         }
         return values;

@@ -11,7 +11,7 @@ sealed class GreetHandler : RequestHandler<GreetRequest, GreetResponse> {
         }
         var code = request.Style == GreetStyle.Loud ? 10
             : request.Marks != GreetMarks.None ? 20 + (int)request.Marks
-            : request.Code;
+            : request.Code + request.ExitCode;
         return Task.FromResult<Result<GreetResponse>>(new GreetResponse($"Hello, {request.Name}", code));
     }
 }

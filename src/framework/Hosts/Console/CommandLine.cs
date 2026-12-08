@@ -2,6 +2,7 @@ namespace Umpire.Hosts.Console;
 
 using System.Text.Json.Nodes;
 using Umpire.Kernels;
+using Umpire.Utility;
 
 static class CommandLine {
     internal static string[] Options(string[] args) => [.. args.SkipWhile(IsWord)];
@@ -14,7 +15,7 @@ static class CommandLine {
     internal static JsonObject ValuesOf(HostArguments arguments) {
         var values = new JsonObject();
         foreach (var pair in arguments.All) {
-            values[pair.Key] = pair.Value;
+            values[KebabCase.ToPascal(pair.Key)] = pair.Value;
         }
         return values;
     }

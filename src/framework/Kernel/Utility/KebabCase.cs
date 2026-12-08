@@ -15,4 +15,8 @@ internal static class KebabCase {
         }
         return text.ToString();
     }
+
+    public static string ToPascal(string kebab) =>
+        string.Concat(kebab.Split('-').Where(part => part.Length > 0)
+            .Select(part => char.ToUpperInvariant(part[0]) + part.Substring(1)));
 }
