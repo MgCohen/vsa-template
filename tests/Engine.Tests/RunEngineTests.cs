@@ -248,13 +248,8 @@ public sealed class RunEngineTests {
     }
 
     [Test]
-    public void With_fail_fast_a_step_that_throws_stops_the_run() {
-        using var temp = TempScope.Create();
-        var root = temp.Path;
-        File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.UMP010101.max = 60\n[*.cs]\n");
-
-        Assert.CatchAsync(() => Run(block: root, failFast: true));
-    }
+    public void With_fail_fast_a_step_that_throws_stops_the_run() =>
+        Assert.CatchAsync(() => Run(bin: Path.Combine(Notes, "missing-bin"), failFast: true));
 
     [Test]
     public async Task A_umpireconfig_file_that_is_not_TOML_stops_the_run_with_the_line_of_the_error() {
@@ -266,7 +261,8 @@ public sealed class RunEngineTests {
         var result = await Run(block: root);
 
         Assert.That(result.ExitCode, Is.EqualTo(1));
-        Assert.That(result.Lines, Has.One.StartsWith("umpire-engine: error UMP030001: FindBlocks could not run: ")
+        Assert.That(result.Lines,
+            Has.One.StartsWith("umpire-engine: error UMP030001: The check could not read its .umpireconfig file: ")
             .And.Contains($"{Path.GetFullPath(file)}(2,"));
         Assert.That(result.Lines, Has.None.Contains("UMP030002"));
     }
