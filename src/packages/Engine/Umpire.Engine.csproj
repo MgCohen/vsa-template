@@ -24,7 +24,7 @@
     <_UmpireAnalyzerProject>$(UmpireRoot)src/engine/Entries/Analyzer/Engine.Analyzer.csproj</_UmpireAnalyzerProject>
     <_UmpireEngineProperties>_UmpireUseBundle=true;UmpireCheck=false;ArtifactsPath=$(ArtifactsPath)/engine-bundle</_UmpireEngineProperties>
   </PropertyGroup>
-  <Target Name="_UmpireEngineInPackage" BeforeTargets="_GetPackageFiles">
+  <Target Name="_UmpireEngineInPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="UmpireBundleFacts">
     <!-- The output folder of the entries is new, so they need their own restore. A restore needs its own evaluation. -->
     <MSBuild Projects="$(_UmpireEngineProject)" Targets="Restore"
              Properties="$(_UmpireEngineProperties);MSBuildRestoreSessionId=umpire-engine" />
@@ -45,6 +45,10 @@
     <ItemGroup>
       <_UmpireEngineFile Include="$(_UmpireEngineDir)**" Exclude="$(_UmpireEngineDir)**/*.pdb;$(_UmpireEngineDir).umpireconfig" />
       <None Include="@(_UmpireEngineFile)" Pack="true" PackagePath="tools/net8.0/%(RecursiveDir)" Visible="false" />
+      <!-- The facts of each bundle DLL of the engine, from the bundle merge (src/packages/Directory.Build.targets). -->
+      <_UmpireEngineFacts Include="@(_UmpireEngineFile->'$(_UmpireBundleFactsDir)%(Filename).facts.json')" Condition="'%(Extension)' == '.dll'" />
+      <_UmpireEngineFacts Remove="@(_UmpireEngineFacts)" Condition="!Exists('%(FullPath)')" />
+      <None Include="@(_UmpireEngineFacts)" Pack="true" PackagePath="tools/net8.0" Visible="false" />
       <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)*.dll;$(_UmpireAnalyzerDir)Umpire.Engine.Analyzer.deps.json"
                            Exclude="$(_UmpireAnalyzerDir)Microsoft.CodeAnalysis*.dll;$(_UmpireAnalyzerDir)System.*.dll" />
       <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)System.Reflection.MetadataLoadContext.dll" />

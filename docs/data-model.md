@@ -10,7 +10,7 @@ The checks that read this data are in [check-model.md](check-model.md). The open
 flowchart LR
     C["Definition (C#)"] -->|ExportModel writes| D["Definitions/*.definition.json"]
     S["Source code"] -->|analyzer writes| F["Facts/*.facts.json"]
-    P["Umpire projects"] -->|jobs bundle writes| L["BundleFacts/<Bundle>.facts.json"]
+    P["Umpire projects"] -->|jobs bundle writes, at pack| L["<Bundle>.facts.json in the package"]
     D -->|loads| A["Architecture (memory)"]
     F -->|loads| A
     L -->|loads| A
@@ -26,7 +26,7 @@ flowchart LR
 | Definition | `Definition/*.cs` of the block | The developer | By hand | ExportModel (`DefinitionSource`) |
 | Definition data | `State/Definitions/<FullTypeName>.definition.json` | ExportModel (`DefinitionFile.Write`) | Each `jobs build` | `StateModel.Load`, `StampScope` |
 | Facts file | `State/Facts/<Assembly>.facts.json` | Analyzer entry (`FactsFile.Save`) | End of each compile | `StateModel.Load`, `StampScope` |
-| Library facts | `<Assembly>.facts.json` next to each Umpire DLL; for a bundle, `src/packages/BundleFacts/<Bundle>.facts.json`, packed in `lib/<tfm>/` | Compile of an `Umpire.*` project (`UmpireLibrary`); for a bundle, `jobs bundle` (`BundleFactsFiles`) | Each build | `StateModel.Load` |
+| Library facts | `<Assembly>.facts.json` next to each Umpire DLL; for a bundle, `<Bundle>.facts.json` in the obj folder of the bundle at pack, packed in `lib/<tfm>/` | Compile of an `Umpire.*` project (`UmpireLibrary`); for a bundle, `jobs bundle` (`BundleFactsFiles`) | Each build; for a bundle, each pack | `StateModel.Load` |
 | Facts next to a DLL | `<bin>/<Assembly>.facts.json`, next to each Umpire DLL in source mode. MSBuild copies it with the DLL (`AllowedReferenceRelatedFileExtensions`). The engine also reads it next to a definition DLL of `--definitions` | Analyzer of each `Umpire.*` project under `src/` (`UmpireLibrary`, `Directory.Build.targets`) | Each compile of the project | `StateModel.Load`: the build job through `StateInput.Bin`, the compile through the additional files of the references and of the definition DLL (`_UmpireReferenceFacts`, `Umpire.Facts.targets`) |
 | Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckCompilation`, `Trust` |
 | Stamp | `State/Stamps/<dotted path>.stamp` | Changes (`WriteBlockStamp`) | After a clean check | Changes (`FindBlockStamp`) |

@@ -138,7 +138,7 @@ An editor compile reads `State/` of the last build (`ArchitectureLoader.Load`):
 
 The analyzer finds `.umpireconfig` with a search up from the source folders of the compile. It needs no MSBuild property, so it works in Unity too. The MSBuild values `TargetFrameworks` and `MSBuildProjectFullPath` are optional extras: the first gives the TFM suffix, the second gives `projectFile`.
 
-In source mode, the compile of each `Umpire.*` project saves its facts next to its DLL (`UmpireLibrary`), with the source paths under `/_/`. The project `src/packages/BundleFacts/` runs the job `jobs bundle` after these projects: it merges their facts into one `<Bundle>.facts.json` for each bundle DLL, in that folder, and the files are in git. Each bundle package ships its file next to its DLL (`lib/<tfm>/`), and the build of a consumer copies it into the bin (`_UmpireCopyBundleFacts`). No bundle compiles twice.
+In source mode, the compile of each `Umpire.*` project saves its facts next to its DLL (`UmpireLibrary`), with the source paths under `/_/`. The pack of each bundle runs the job `jobs bundle` after these projects (`UmpireBundleFacts` in `src/packages/Directory.Build.targets`): it merges their facts into one `<Bundle>.facts.json` for each bundle DLL, in the obj folder of the bundle. A build does not run it, and git holds no bundle facts. Each bundle package ships its file next to its DLL (`lib/<tfm>/`), and the build of a consumer copies it into the bin (`_UmpireCopyBundleFacts`). No bundle compiles twice.
 
 | Code | Meaning |
 |---|---|
