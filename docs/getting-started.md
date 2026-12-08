@@ -31,6 +31,8 @@ The Umpire packages are on GitHub Packages. GitHub Packages needs the token also
    dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text
    ```
 
+   If your user NuGet config already has a source `umpire`, use `dotnet nuget update source umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text`.
+
 2. Make the app `Hello`. Replace `<version>` with the latest version of `Umpire.Cli` on the [feed page](https://github.com/MgCohen/vsa-template/pkgs/nuget/Umpire.Cli):
 
    ```bash

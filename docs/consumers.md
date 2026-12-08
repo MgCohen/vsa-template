@@ -100,6 +100,8 @@ Add the source and its token to the user NuGet config one time. Run the command 
 dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text
 ```
 
+If your user NuGet config already has a source `umpire`, use `dotnet nuget update source umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text`.
+
 In GitHub Actions, run the same command before the restore, with the `GITHUB_TOKEN` of the workflow. The checkout has a `nuget.config` with the source `umpire`, so run the command outside the checkout, for example after `cd ~`. If no config file has the token, restore fails with 401.
 
 ## An existing app
