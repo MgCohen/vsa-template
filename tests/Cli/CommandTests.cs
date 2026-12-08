@@ -8,6 +8,7 @@ using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 namespace Cli.Tests;
 
+[NonParallelizable]
 public sealed class CommandTests {
     [Test]
     public void EachToolRequestIsASealedRecordWithAFormInTheList() {

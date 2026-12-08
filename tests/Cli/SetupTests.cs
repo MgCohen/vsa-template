@@ -6,6 +6,7 @@ using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 namespace Cli.Tests;
 
+[NonParallelizable]
 public sealed class SetupTests {
     const string Project = "Shop.csproj";
     const string BuildProps = "Directory.Build.props";

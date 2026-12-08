@@ -9,7 +9,6 @@ using UmpireEngine;
 
 namespace Engine.Tests;
 
-[NonParallelizable]
 public sealed class CompileJobTests {
     CompileHost app = null!;
     EngineApp running = null!;

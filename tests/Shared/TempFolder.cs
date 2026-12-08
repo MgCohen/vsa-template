@@ -10,7 +10,7 @@ public static class TempFolder {
     }
 
     public static string Stable(string name) {
-        var id = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(name)))[..8].ToLowerInvariant();
+        var id = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Repo.Root + "|" + name)))[..8].ToLowerInvariant();
         var path = Path.Combine(Base, $"s{id}");
         if (Directory.Exists(path)) {
             Directory.Delete(path, recursive: true);
