@@ -149,7 +149,7 @@ public sealed class StateFiles {
         other.Written > entry.Written && !string.Equals(other.Project, entry.Project, StringComparison.OrdinalIgnoreCase)
         && (other.ProjectFile is { Length: > 0 } project && entry.ProjectFile is { Length: > 0 } old
             ? PathText.Equal(project, old)
-            : other.ProjectFile is null && entry.ProjectFile is null && other.Paths.Intersect(entry.Paths, StringComparer.OrdinalIgnoreCase).Any()));
+            : other.ProjectFile is null && entry.ProjectFile is null && other.Paths.Intersect(entry.Paths, PathText.Comparer).Any()));
 
     static List<string> WrittenPaths(ProjectFacts facts) => [.. facts.Files.Where(f => !f.IsGenerated).Select(f => f.Path)];
 

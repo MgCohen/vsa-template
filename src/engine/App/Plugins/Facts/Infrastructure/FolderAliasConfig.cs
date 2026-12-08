@@ -59,7 +59,7 @@ public sealed record FolderAliasConfig(IReadOnlyList<FolderAlias> Aliases, IRead
         .. Aliases.Where(a => DefinitionType.IsFolderName(a.As)).Select(a => Path.Combine(blockFolder, a.Folder))];
 
     static bool IsAlias(FolderAlias alias, string folder, string target) =>
-        string.Equals(alias.Folder, folder, StringComparison.OrdinalIgnoreCase) && string.Equals(alias.As, target, StringComparison.OrdinalIgnoreCase);
+        PathText.Equal(alias.Folder, folder) && string.Equals(alias.As, target, StringComparison.OrdinalIgnoreCase);
 
     static bool IsBlockFolder(string configFolder, string blockFolder) =>
         PathText.Equal(PathText.Full(configFolder), PathText.Full(blockFolder));

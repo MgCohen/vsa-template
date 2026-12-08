@@ -24,7 +24,7 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
 
     public static IReadOnlyList<string> Below(string block, IReadOnlyList<string> ignoredFolders) {
         var own = FolderAliasConfig.Of(UmpireConfig.Find(block), block).DefinitionFolders(block).Select(Path.GetFullPath).ToList();
-        return [.. WithSource(block, ignoredFolders).Where(folder => !own.Contains(folder, StringComparer.OrdinalIgnoreCase))];
+        return [.. WithSource(block, ignoredFolders).Where(folder => !own.Contains(folder, PathText.Comparer))];
     }
 
     public static IReadOnlyList<string> WithSource(string block, IReadOnlyList<string> ignoredFolders) =>
