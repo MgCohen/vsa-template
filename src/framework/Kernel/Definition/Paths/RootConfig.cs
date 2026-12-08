@@ -48,8 +48,6 @@ internal sealed class RootConfig {
     public static string? StateFolderOf(string folder, string? given) =>
         given is { Length: > 0 } ? Path.GetFullPath(given) : Find(folder)?.StateFolder;
 
-    // The nearest .umpireconfig of a compilation with no additional file (T1, P-5): the search goes up from the common
-    // folder of the source folders. The block root is the folder of that file.
     public static string? NearestFile(IEnumerable<string> sourceFolders) {
         var folders = sourceFolders.Select(Path.GetFullPath).Select(f => f.TrimEnd('/', '\\')).ToList();
         if (folders.Count == 0) {
@@ -70,7 +68,9 @@ internal sealed class RootConfig {
                 break;
             }
             if (File.Exists(Path.Combine(path, UmpireConfig.FileName))) {
-                return path.Length == top.Length ? "." : path.Substring(top.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
+                return path.Length == top.Length
+                    ? "."
+                    : path.Substring(top.Length + 1).Replace(Path.DirectorySeparatorChar, '/');
             }
         }
         return ".";

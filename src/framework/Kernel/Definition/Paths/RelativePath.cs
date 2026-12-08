@@ -3,14 +3,14 @@ namespace Umpire.Utility;
 using System.Runtime.InteropServices;
 
 internal static class RelativePath {
-    static readonly char[] Separators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
+    static readonly char[] separators = [Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar];
 
-    static readonly OSPlatform[] CaseInsensitivePlatforms = [
+    static readonly OSPlatform[] caseInsensitivePlatforms = [
         OSPlatform.Windows, OSPlatform.OSX, OSPlatform.Create("IOS"), OSPlatform.Create("TVOS"),
         OSPlatform.Create("WATCHOS"), OSPlatform.Create("MACCATALYST"),
     ];
 
-    public static StringComparison Comparison { get; } = CaseInsensitivePlatforms.Any(RuntimeInformation.IsOSPlatform)
+    public static StringComparison Comparison { get; } = caseInsensitivePlatforms.Any(RuntimeInformation.IsOSPlatform)
         ? StringComparison.OrdinalIgnoreCase
         : StringComparison.Ordinal;
 
@@ -20,8 +20,8 @@ internal static class RelativePath {
         if (!string.Equals(Path.GetPathRoot(from), Path.GetPathRoot(to), Comparison)) {
             return to;
         }
-        var fromSegments = from.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
-        var toSegments = to.Split(Separators, StringSplitOptions.RemoveEmptyEntries);
+        var fromSegments = from.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+        var toSegments = to.Split(separators, StringSplitOptions.RemoveEmptyEntries);
         var common = 0;
         while (common < fromSegments.Length && common < toSegments.Length
             && string.Equals(fromSegments[common], toSegments[common], Comparison)) {
@@ -39,9 +39,9 @@ internal static class RelativePath {
     public static bool IsOutside(string relative) =>
         Path.IsPathRooted(relative)
         || relative == ".."
-        || Separators.Any(separator => relative.StartsWith(".." + separator, StringComparison.Ordinal));
+        || separators.Any(separator => relative.StartsWith(".." + separator, StringComparison.Ordinal));
 
     public static bool IsUnder(string folder, string path) => !IsOutside(Of(folder, path));
 
-    static bool EndsInSeparator(string path) => path.Length > 0 && Separators.Contains(path[path.Length - 1]);
+    static bool EndsInSeparator(string path) => path.Length > 0 && separators.Contains(path[path.Length - 1]);
 }
