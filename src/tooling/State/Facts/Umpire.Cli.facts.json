@@ -582,6 +582,13 @@
       "relations": []
     },
     {
+      "ref": "System.TimeoutException, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Type, System.Runtime",
       "local": false,
       "paths": [],
@@ -937,6 +944,11 @@
         {
           "kind": "Use",
           "target": "System.Text.Json.JsonException, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.TimeoutException, System.Runtime",
           "args": []
         },
         {
