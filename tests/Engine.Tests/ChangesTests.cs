@@ -9,6 +9,7 @@ using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
+using Umpire.IO;
 using Umpire.Kernels;
 using UmpireEngine;
 
@@ -21,8 +22,16 @@ public sealed class ChangesTests {
         "engine", "run", "App", "definition", [new StampInput("A.facts.json", "facts")],
         [new StampInput(".umpireconfig", "config")], [new StampInput("dll|A.dll", "dll")]);
 
+    IDisposable? notesStamps;
+
     [SetUp]
-    public void Delete() => RunEngineTests.DeleteBlockStamps(notes);
+    public void Delete() {
+        notesStamps = FixtureLock.Take("Notes");
+        RunEngineTests.DeleteBlockStamps(notes);
+    }
+
+    [TearDown]
+    public void Free() => notesStamps?.Dispose();
 
     [Test]
     public async Task A_check_with_no_finding_writes_the_root_stamp_with_the_path_of_the_folder() {
@@ -101,10 +110,10 @@ public sealed class ChangesTests {
             File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
             var facts = Directory.CreateDirectory(Path.Combine(root, "State", "Facts")).FullName;
             var other = Path.Combine(facts, "Other.facts.json");
-            File.WriteAllText(other, "{\"block\":\"Other\",\"types\":[]}");
+            SafeFile.Write(other, "{\"block\":\"Other\",\"types\":[]}", touches: true);
             var before = Read(Scope(block, root)).Facts;
 
-            File.WriteAllText(other, "{\"block\":\"Other\",\"types\":[1]}");
+            SafeFile.Write(other, "{\"block\":\"Other\",\"types\":[1]}", touches: true);
 
             Assert.That(Read(Scope(block, root)).Facts, Is.Not.EqualTo(before));
         } finally {

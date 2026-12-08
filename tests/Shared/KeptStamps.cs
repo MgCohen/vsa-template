@@ -1,5 +1,7 @@
 namespace Tests.Shared;
 
+using Umpire.IO;
+
 // Keeps the State/Stamps/ files under the given folders, and writes them back on Dispose.
 // A test that runs the engine in process on a block of the repository writes stamps with the inputs of the test host
 // (its entry assembly and its bin). No build writes these stamps back, so without this guard a test run changes the
@@ -11,7 +13,7 @@ public sealed class KeptStamps : IDisposable {
     static readonly StringComparer Names = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
 
     readonly string[] roots;
-    readonly Dictionary<string, Dictionary<string, byte[]>> kept;
+    readonly Dictionary<string, Dictionary<string, string>> kept;
 
     KeptStamps(string[] roots) {
         this.roots = roots;
@@ -33,21 +35,18 @@ public sealed class KeptStamps : IDisposable {
         }
     }
 
-    static void Restore(string folder, Dictionary<string, byte[]> files) {
+    static void Restore(string folder, Dictionary<string, string> files) {
         Directory.CreateDirectory(folder);
         foreach (var file in Directory.GetFiles(folder).Where(file => !files.ContainsKey(Path.GetFileName(file)))) {
-            File.Delete(file);
+            SafeFile.Delete(file);
         }
-        foreach (var (name, bytes) in files) {
-            var file = Path.Combine(folder, name);
-            if (!File.Exists(file) || !File.ReadAllBytes(file).AsSpan().SequenceEqual(bytes)) {
-                File.WriteAllBytes(file, bytes);
-            }
+        foreach (var (name, text) in files) {
+            SafeFile.Write(Path.Combine(folder, name), text, touches: false);
         }
     }
 
-    static Dictionary<string, byte[]> Read(string folder) =>
-        Directory.GetFiles(folder).ToDictionary(file => Path.GetFileName(file), File.ReadAllBytes, Names);
+    static Dictionary<string, string> Read(string folder) =>
+        Directory.GetFiles(folder).ToDictionary(file => Path.GetFileName(file), file => SafeFile.Read(file)!, Names);
 
     static IEnumerable<string> Folders(string[] roots) =>
         roots.Where(Directory.Exists).SelectMany(Search).Distinct(Names).ToList();

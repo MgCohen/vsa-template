@@ -84,6 +84,6 @@ public sealed class StateFactsTests {
             ["version"] = 6,
             ["types"] = new[] { new Dictionary<string, object> { ["local"] = true, ["name"] = "Type", ["assembly"] = project, ["paths"] = new[] { path } } },
         });
-        File.WriteAllText(Path.Combine(folder, project + ".facts.json"), text);
+        SafeFile.Write(Path.Combine(folder, project + ".facts.json"), text, touches: true);
     }
 }

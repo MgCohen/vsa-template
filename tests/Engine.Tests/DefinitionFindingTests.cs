@@ -5,9 +5,11 @@ namespace Engine.Tests;
 public sealed class DefinitionFindingTests {
     static readonly string Blocks = Repo.Path("tests", "Fixtures", "Blocks");
     string bin = null!;
+    IDisposable? blocksStamps;
 
     [SetUp]
     public void Create() {
+        blocksStamps = FixtureLock.Take("Blocks");
         bin = TempFolder.Create();
         foreach (var block in Directory.GetDirectories(Blocks, "*", SearchOption.AllDirectories).Prepend(Blocks)) {
             RunEngineTests.DeleteBlockStamps(block);
@@ -15,7 +17,10 @@ public sealed class DefinitionFindingTests {
     }
 
     [TearDown]
-    public void Delete() => TempFolder.Delete(bin);
+    public void Delete() {
+        TempFolder.Delete(bin);
+        blocksStamps?.Dispose();
+    }
 
     [Test]
     public async Task A_definition_that_is_not_in_the_bin_gives_UMP030512() {

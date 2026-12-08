@@ -3,6 +3,7 @@ namespace StateHelpers;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
+using Umpire.IO;
 
 sealed class StateBlock : IDisposable {
     readonly string root;
@@ -22,8 +23,7 @@ sealed class StateBlock : IDisposable {
 
     public string Save(string definition, DefinitionData data) {
         var file = Layout.DefinitionFile(definition);
-        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, StateText.Definition(definition, data));
+        SafeFile.Write(file, StateText.Definition(definition, data), touches: true);
         return file;
     }
 
