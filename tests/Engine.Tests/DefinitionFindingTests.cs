@@ -18,8 +18,8 @@ public sealed class DefinitionFindingTests {
 
     [TearDown]
     public void Delete() {
-        TempFolder.Delete(bin);
         blocksStamps?.Dispose();
+        TempFolder.Delete(bin);
     }
 
     [Test]
