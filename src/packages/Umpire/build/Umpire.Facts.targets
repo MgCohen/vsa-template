@@ -17,14 +17,14 @@
        concepts of the definition. -->
   <Target Name="_UmpireReferenceFacts" AfterTargets="ResolveAssemblyReferences" BeforeTargets="CoreCompile">
     <PropertyGroup>
-      <_UmpireDefinitionFacts>@(_UmpireDefinition->'%(RootDir)%(Directory)*.facts.json')</_UmpireDefinitionFacts>
+      <_UmpireDefinitionFacts>@(_UmpireDefinition->'%(RootDir)%(Directory)*$(_UmpireFactsExtension)')</_UmpireDefinitionFacts>
     </PropertyGroup>
     <ItemGroup>
-      <_UmpireReferenceFacts Include="@(ReferenceCopyLocalPaths)" Condition="'%(Extension)' == '.json' and $([System.String]::Copy('%(Filename)').EndsWith('.facts'))" />
+      <_UmpireReferenceFacts Include="@(ReferenceCopyLocalPaths)" Condition="$([System.String]::Copy('%(Filename)%(Extension)').EndsWith('$(_UmpireFactsExtension)'))" />
       <_UmpireReferenceFacts Include="$(_UmpireDefinitionFacts)" Condition="'$(_UmpireDefinitionFacts)' != ''" />
-      <_UmpireReferenceFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename).facts.json')"
+      <_UmpireReferenceFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename)$(_UmpireFactsExtension)')"
                              Condition="$([System.String]::Copy('%(ReferencePath.NuGetPackageId)').StartsWith('Umpire'))" />
-      <_UmpireReferenceFacts Include="$(UmpireEngineDir)*.facts.json" Condition="'$(UmpireEngineDir)' != ''" />
+      <_UmpireReferenceFacts Include="$(UmpireEngineDir)*$(_UmpireFactsExtension)" Condition="'$(UmpireEngineDir)' != ''" />
       <_UmpireReferenceFacts Remove="@(_UmpireReferenceFacts)" Condition="!Exists('%(FullPath)')" />
       <AdditionalFiles Include="@(_UmpireReferenceFacts)" />
     </ItemGroup>

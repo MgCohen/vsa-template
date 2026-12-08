@@ -46,7 +46,7 @@
       <_UmpireEngineFile Include="$(_UmpireEngineDir)**" Exclude="$(_UmpireEngineDir)**/*.pdb;$(_UmpireEngineDir).umpireconfig" />
       <None Include="@(_UmpireEngineFile)" Pack="true" PackagePath="tools/net8.0/%(RecursiveDir)" Visible="false" />
       <!-- The facts of each bundle DLL of the engine, from the bundle merge (src/packages/Directory.Build.targets). -->
-      <_UmpireEngineFacts Include="@(_UmpireEngineFile->'$(_UmpireBundleFactsDir)%(Filename).facts.json')" Condition="'%(Extension)' == '.dll'" />
+      <_UmpireEngineFacts Include="@(_UmpireEngineFile->'$(_UmpireBundleFactsDir)%(Filename)$(_UmpireFactsExtension)')" Condition="'%(Extension)' == '.dll'" />
       <_UmpireEngineFacts Remove="@(_UmpireEngineFacts)" Condition="!Exists('%(FullPath)')" />
       <None Include="@(_UmpireEngineFacts)" Pack="true" PackagePath="tools/net8.0" Visible="false" />
       <_UmpireAnalyzerFile Include="$(_UmpireAnalyzerDir)*.dll;$(_UmpireAnalyzerDir)Umpire.Engine.Analyzer.deps.json"

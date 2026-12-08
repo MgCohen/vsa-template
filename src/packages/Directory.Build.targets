@@ -39,7 +39,7 @@
       <_UmpireBundleName>%(UmpireBundle.Identity)</_UmpireBundleName>
     </PropertyGroup>
     <ItemGroup>
-      <_UmpireBundleLine Include="@(_UmpireBundlePart->'$(_UmpireBundleName)|%(RootDir)%(Directory)%(Filename).facts.json')" />
+      <_UmpireBundleLine Include="@(_UmpireBundlePart->'$(_UmpireBundleName)|%(RootDir)%(Directory)%(Filename)$(_UmpireFactsExtension)')" />
       <_UmpireBundlePart Remove="@(_UmpireBundlePart)" />
     </ItemGroup>
   </Target>
@@ -55,7 +55,7 @@
   <Target Name="_UmpireBundleFactsInPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="UmpireBundleFacts"
           Condition="'@(_UmpireThisBundle)' != ''">
     <ItemGroup>
-      <None Include="$(_UmpireBundleFactsDir)$(AssemblyName).facts.json" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
+      <None Include="$(_UmpireBundleFactsDir)$(AssemblyName)$(_UmpireFactsExtension)" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
     </ItemGroup>
   </Target>
 </Project>

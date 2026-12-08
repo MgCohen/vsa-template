@@ -70,7 +70,7 @@
        The architecture check reads it next to the DLL in the output, so the build copies it from the package folder. -->
   <Target Name="_UmpireCopyBundleFacts" AfterTargets="CopyFilesToOutputDirectory">
     <ItemGroup>
-      <_UmpireBundleFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename).facts.json')"
+      <_UmpireBundleFacts Include="@(ReferencePath->'%(RootDir)%(Directory)%(Filename)$(_UmpireFactsExtension)')"
                           Condition="$([System.String]::Copy('%(ReferencePath.NuGetPackageId)').StartsWith('Umpire'))" />
       <_UmpireBundleFacts Remove="@(_UmpireBundleFacts)" Condition="!Exists('%(FullPath)')" />
     </ItemGroup>
