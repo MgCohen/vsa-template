@@ -31,7 +31,8 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
 
     async Task<CheckJobReport> Run(CheckJobRequest given, CancellationToken ct) {
         if (given.Model) {
-            options.Use(CheckSettings.Of(given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks), given.State);
+            options.Use(
+                CheckSettings.Of(given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks), given.State);
             var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), ct);
             var mode = model.IsSuccess ? model.Value.Mode : ReportModes.Of(given.Mode, given.Folder);
             return FindingsCache.Of(log, given.Findings, given.Bin).Save(new CheckJobReport(mode, [.. log.Findings]), given.Folder);
