@@ -82,7 +82,8 @@
        with the engine option definitions. They are the output folders of the definitions of this project, the definitions of the pack (source
        mode: the output folder of its definition project; package mode: its DLLs in the engine folder UmpireEngineDir), and
        the entries of each project that this project references. The engine leaves out the DLLs that the runtime gives and
-       the DLLs of the bin. A publish has no definition. -->
+       the DLLs of the bin. A publish has no definition. The entries are folders, not DLL files, because Exec runs through
+       cmd.exe: its command line has a limit of 8191 characters, about 60 definition folders. -->
   <Target Name="UmpireDefinitionEntries" DependsOnTargets="ResolveProjectReferences" Returns="@(UmpireDefinitionEntry->Distinct())"
           Condition="'$(UmpireTestProject)' != 'true'">
     <ItemGroup>
