@@ -49,6 +49,19 @@ public sealed class StateFactsTests {
         }
     }
 
+    [Test]
+    public void A_bad_facts_file_does_not_hide_the_other_facts_files() {
+        var block = UnityBlock();
+        try {
+            ProjectFacts(block, "Game", block);
+            File.WriteAllText(Path.Combine(block, "State", "Facts", "Broken.facts.json"), "{ not json");
+
+            Assert.That(StateFacts.Of(block).Roots, Has.Count.EqualTo(1));
+        } finally {
+            TempFolder.Delete(block);
+        }
+    }
+
     static string UnityBlock() {
         var block = TempFolder.Create();
         File.WriteAllText(Path.Combine(block, ".umpireconfig"), "");

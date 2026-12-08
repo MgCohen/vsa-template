@@ -44,10 +44,9 @@ public sealed class StateFacts {
             var roots = new List<SavedRoot>();
             var ignored = RootConfig.IgnoredIn(config.Folder);
             foreach (var file in Directory.GetFiles(layout.Facts, "*" + StateLayout.FactsExtension)) {
-                if (SafeFile.Read(file) is not { } text) {
+                if (RootOf(config.Folder, ignored, file) is not { } folder) {
                     continue;
                 }
-                var folder = FolderOf(config.Folder, ignored, JsonFiles.Parse(text));
                 var owner = PathText.Full(Path.Combine(config.Folder, RootConfig.BlockOf(config.Folder, folder)));
                 if (PathText.Equal(owner, full)) {
                     roots.Add(new SavedRoot(folder, File.GetLastWriteTimeUtc(file)));
@@ -56,6 +55,15 @@ public sealed class StateFacts {
             return new StateFacts(roots);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException) {
             return new StateFacts([]);
+        }
+    }
+
+    static string? RootOf(string root, IgnoredFolders ignored, string file) {
+        try {
+            return SafeFile.Read(file) is { } text ? FolderOf(root, ignored, JsonFiles.Parse(text)) : null;
+        } catch (Exception e)
+            when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException) {
+            return null;
         }
     }
 
