@@ -6,4 +6,6 @@ public sealed record ReadOptions(
 
     public IReadOnlyDictionary<string, ProjectSources> Projects { get; init; } =
         new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);
+
+    public IReadOnlyList<string> Definitions { get; init; } = [];
 }

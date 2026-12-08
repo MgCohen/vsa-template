@@ -23,7 +23,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         var given = envelope.Message;
         if (given.Model) {
             options.Apply(CheckSettings.Of(
-                given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks));
+                given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks, given.Definitions));
             options.Use(given.State, given.Bin);
             var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), envelope.Cancellation);
             var mode = model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder);
@@ -32,7 +32,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
         options.FailFast = job.FailFast;
         options.Apply(
-            CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));
+            CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks, job.Definitions));
         options.Use(job.State, job.Bin);
         cache = FindingsCache.Of(log, job.Findings, job.Bin);
         var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), envelope.Cancellation);

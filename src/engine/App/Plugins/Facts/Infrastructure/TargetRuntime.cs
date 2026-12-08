@@ -9,12 +9,12 @@ public static class TargetRuntime {
     const string Attribute = "TargetFrameworkAttribute";
     const string CoreApp = ".NETCoreApp,Version=v";
 
-    public static NewerDll? NewerThanEngine(string bin) =>
-        NewerThan(bin, Environment.Version);
+    public static NewerDll? NewerThanEngine(string bin, IReadOnlyList<string> definitions) =>
+        NewerThan(bin, definitions, Environment.Version);
 
-    public static NewerDll? NewerThan(string bin, Version engine) {
-        var folders = new[] { bin, BinReader.DefinitionsFolder(bin) }.Where(Directory.Exists);
-        return folders.SelectMany(folder => Directory.GetFiles(folder, "*.dll")).Order(StringComparer.OrdinalIgnoreCase)
+    public static NewerDll? NewerThan(string bin, IReadOnlyList<string> definitions, Version engine) {
+        var own = Directory.Exists(bin) ? Directory.GetFiles(bin, "*.dll") : [];
+        return own.Concat(DefinitionDlls.Of(bin, definitions)).Order(StringComparer.OrdinalIgnoreCase)
             .Select(dll => Of(dll) is { } runtime ? new NewerDll(dll, runtime) : null)
             .FirstOrDefault(newer => newer is not null && newer.Runtime.Major > engine.Major);
     }

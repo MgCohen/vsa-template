@@ -19,6 +19,8 @@ public sealed class RunOptions {
 
     public IReadOnlyList<string> Configs { get; set; } = [];
 
+    public IReadOnlyList<string> Definitions { get; set; } = [];
+
     public string? Root => ConfiguredRoot ?? (State is null ? null : Path.GetDirectoryName(State));
 
     public void Apply(CheckSettings settings) {
@@ -28,6 +30,7 @@ public sealed class RunOptions {
         ConfiguredState = settings.State;
         ConfiguredRoot = settings.Root;
         Configs = settings.Configs;
+        Definitions = settings.Definitions;
     }
 
     // --state names the State/ folder. Else umpire.paths.state of the root config (default State). Null with neither.

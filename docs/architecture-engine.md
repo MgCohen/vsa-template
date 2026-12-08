@@ -517,6 +517,7 @@ The engine knows no host build system. A host that compiles the app in its own w
 | `umpire.check.references` | `--references` | None | More folders of DLLs. The engine reads them as it reads `--bin`: a DLL with source files under the block is app code, and each DLL resolves the types of the others |
 | `umpire.check.ignored_folders` | `--ignoredfolders` | None | Folders of the block (relative paths) that hold no app code, for example a package cache. The change check does not read them |
 | `umpire.check.project_checks` | `--projectchecks` | `true` | `false` stops the project checks (`UMP030305`, `UMP030306`), for example for project files that the host writes |
+| None | `--definitions` | `<bin>/umpire-definitions/` | The definition DLLs of the app, as folders or DLL files. The engine reads them in addition to `--bin`, with no `System.*`, `Microsoft.Extensions.*` or `Microsoft.AspNetCore.*` DLL and no DLL that `--bin` has. The build job, the check job and the stamp read them |
 
 | Case | Result |
 |---|---|

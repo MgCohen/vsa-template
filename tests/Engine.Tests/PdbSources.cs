@@ -11,7 +11,7 @@ static class PdbSources {
 
     public static IReadOnlyDictionary<string, ProjectSources> Of(string bin, ReadOptions? options = null) {
         var found = new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);
-        foreach (var dll in BinReader.ReferencesFirst(bin, options?.References ?? [])) {
+        foreach (var dll in BinReader.ReferencesFirst(bin, options?.References ?? [], options?.Definitions ?? [])) {
             try {
                 using var symbols = new SymbolReader(WithPdb(bin, dll));
                 if (symbols.HasSymbols) {
@@ -50,7 +50,7 @@ static class PdbSources {
     static string WithPdb(string bin, string dll) {
         var folder = Path.GetFileName(Path.GetDirectoryName(dll));
         if (File.Exists(Path.ChangeExtension(dll, ".pdb"))
-            || !string.Equals(folder, BinReader.DefinitionsName, StringComparison.OrdinalIgnoreCase)) {
+            || !string.Equals(folder, DefinitionDlls.FolderInBin, StringComparison.OrdinalIgnoreCase)) {
             return dll;
         }
         var outputs = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(bin)));

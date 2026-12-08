@@ -157,7 +157,7 @@ public sealed class BlocksTests {
     public void The_engine_reads_the_definitions_in_the_definitions_folder_of_the_bin() {
         var bin = TempFolder.Create();
         try {
-            var definitions = Directory.CreateDirectory(BinReader.DefinitionsFolder(bin)).FullName;
+            var definitions = Directory.CreateDirectory(Path.Combine(bin, DefinitionDlls.FolderInBin)).FullName;
             foreach (var file in Directory.GetFiles(AppContext.BaseDirectory, "Umpire.*.dll")) {
                 File.Copy(file, Path.Combine(bin, Path.GetFileName(file)));
             }

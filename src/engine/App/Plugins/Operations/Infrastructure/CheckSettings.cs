@@ -14,8 +14,10 @@ public sealed record CheckSettings(
 
     public IReadOnlyList<string> Configs { get; init; } = [];
 
+    public IReadOnlyList<string> Definitions { get; init; } = [];
+
     public static CheckSettings Of(
-        string folder, string references, string ignoredFolders, bool? projectChecks) {
+        string folder, string references, string ignoredFolders, bool? projectChecks, string definitions = "") {
         var config = Config(folder);
         var root = config.FilePath is { } file ? Path.GetDirectoryName(file)! : Path.GetFullPath(folder);
         var given = Folders(references, Directory.GetCurrentDirectory());
@@ -27,6 +29,7 @@ public sealed record CheckSettings(
             ConfiguredState(folder)) {
             Root = RootOf(folder)?.Folder,
             Configs = [.. new[] { config.FilePath, RootOf(folder)?.Config.FilePath }.OfType<string>()],
+            Definitions = Folders(definitions, Directory.GetCurrentDirectory()),
         };
     }
 

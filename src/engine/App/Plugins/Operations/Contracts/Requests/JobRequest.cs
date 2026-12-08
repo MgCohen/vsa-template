@@ -13,7 +13,8 @@ public abstract record JobRequest<TReport>(
     string References = "",
     string IgnoredFolders = "",
     bool? ProjectChecks = null,
-    string State = "")
+    string State = "",
+    string Definitions = "")
     : IRequest<TReport> where TReport : JobReport {
     public string Folder => Block.Length > 0 ? Block : Project;
 }

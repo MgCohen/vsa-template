@@ -19,6 +19,7 @@ public sealed record StateInput(string Block) {
     public string? Target { get; init; }
     public CurrentProject? Current { get; init; }
     public string? Bin { get; init; }
+    public IReadOnlyList<string> Definitions { get; init; } = [];
     public string? Selected { get; init; }
     public CheckConfig? Config { get; init; }
 
@@ -87,14 +88,14 @@ public static class StateModel {
         }
         var others = Others(state, block, loadedOwn, names, input.Target);
         var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedFacts.Of(block, l)).ToList();
-        libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names, input.Bin));
+        libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names, input));
         var facts = new List<LoadedFacts>([.. loadedOwn, .. others, .. libraries]);
         var rest = RestOf(state, names, input.Target);
         facts.AddRange(rest);
         var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.ProjectFacts.Project), StringComparer.OrdinalIgnoreCase);
         var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.ProjectFacts.Project));
         var merged = TypeMerge.Of([.. loadedOwn, .. others, .. shadowed, .. libraries, .. rest], architecture.Data, loaded => SourceOf(loaded, state));
-        var chains = new MergedChains(merged.Types, assembly => LibraryNextTo(input.Bin, block, assembly), state.Bridge);
+        var chains = new MergedChains(merged.Types, assembly => LibraryNextTo(input, block, assembly), state.Bridge);
         var noFacts = Parts.NoFacts(architecture.Data, chains);
         problems.AddRange(noFacts.Select(concept => new FactsProblem(
             concept.Assembly, architecture.File, $"no facts of concept {concept.FullName}, so the concept matches only itself.", IsLibrary: true)));
@@ -186,7 +187,7 @@ public static class StateModel {
 
     // The facts of the other external assemblies: the facts file next to the DLL, else the externals of the facts.
     static List<LoadedFacts> Libraries(
-        StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names, string? bin) {
+        StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names, StateInput input) {
         var libraries = new List<LoadedFacts>();
         var externals = loaded.SelectMany(s => s.ProjectFacts.Externals ?? []).GroupBy(t => t.Name.Assembly, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.GroupBy(t => t.Name).Select(t => t.First()).ToList(), StringComparer.OrdinalIgnoreCase);
@@ -197,7 +198,7 @@ public static class StateModel {
             if (!names.Add(assembly)) {
                 continue;
             }
-            if (NextToDll(bin, assembly) is { } local && ReadLibrary(block, local) is { } facts) {
+            if (NextToDll(input, assembly) is { } local && ReadLibrary(block, local) is { } facts) {
                 libraries.Add(LoadedFacts.Of(block, facts));
                 foreach (var reference in facts.References.Select(r => r.Name).Where(name => !names.Contains(name))) {
                     assemblies.Enqueue(reference);
@@ -229,8 +230,8 @@ public static class StateModel {
 
     static FileMark Old(string block, string file) => DiskFiles.Mark(block, file) with { Hash = FileMark.Unknown, Modified = 0 };
 
-    static ProjectFacts? LibraryNextTo(string? bin, string block, string assembly) =>
-        NextToDll(bin, assembly) is { } file ? ReadLibrary(block, file) : null;
+    static ProjectFacts? LibraryNextTo(StateInput input, string block, string assembly) =>
+        NextToDll(input, assembly) is { } file ? ReadLibrary(block, file) : null;
 
     public static ProjectFacts? ReadLibrary(string block, string file) {
         try {
@@ -240,12 +241,13 @@ public static class StateModel {
         }
     }
 
-    static string? NextToDll(string? bin, string assembly) {
-        if (bin is not { Length: > 0 }) {
+    static string? NextToDll(StateInput input, string assembly) {
+        if (input.Bin is not { Length: > 0 } bin) {
             return null;
         }
         var name = assembly + StateLayout.FactsExtension;
-        return new[] { Path.Combine(bin, name), Path.Combine(bin, BinReader.DefinitionsName, name) }.FirstOrDefault(File.Exists);
+        return new[] { Path.Combine(bin, name) }.Concat(input.Definitions.Select(DefinitionDlls.FactsOf))
+            .FirstOrDefault(file => Path.GetFileName(file).Equals(name, StringComparison.OrdinalIgnoreCase) && File.Exists(file));
     }
 
     static IEnumerable<FileMark> Inputs(UmpireConfig config, string block) =>
