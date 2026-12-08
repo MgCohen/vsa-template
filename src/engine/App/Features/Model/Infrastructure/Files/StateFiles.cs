@@ -107,7 +107,7 @@ public sealed class StateFiles {
         var removed = new List<string>();
         foreach (var entry in saved.Where(entry => IsGone(entry) || IsCovered(entry, saved))) {
             try {
-                File.Delete(entry.File);
+                SafeFile.Delete(entry.File);
                 removed.Add(entry.File);
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
                 continue;

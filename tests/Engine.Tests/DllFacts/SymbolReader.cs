@@ -195,7 +195,7 @@ sealed class SymbolReader : IDisposable {
     string HashOf(Document document) =>
         document.HashAlgorithm.IsNil || pdb.GetGuid(document.HashAlgorithm) != Sha256 || document.Hash.IsNil
             ? ""
-            : BitConverter.ToString(pdb.GetBlobBytes(document.Hash)).Replace("-", "").ToLowerInvariant();
+            : Convert.ToHexStringLower(pdb.GetBlobBytes(document.Hash));
 
     string DocumentName(DocumentHandle handle) {
         if (!documentNames.TryGetValue(handle, out var name)) {
