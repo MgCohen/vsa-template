@@ -65,7 +65,7 @@ public sealed record FactsTarget(
 // ignored folder does not skip it. The notCompiled list of a facts file also leaves out the files in the ignored folders.
 public static class FactsScope {
     const string UmpireAssembly = "Umpire";
-    static readonly string[] Defaults = ["Library", "Packages"];
+    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     static readonly char[] Separators = [',', ';'];
 
     public static bool UsesUmpire(CompileProject project) => IsUmpire(project.Name) || project.References.Any(IsUmpire);
@@ -84,9 +84,9 @@ public static class FactsScope {
     }
 
     internal static Umpire.IO.IgnoredFolders IgnoredFolders(string block) {
-        var configured = UmpireConfig.In(block).Value(Umpire.IO.IgnoredFolders.ListKey) ?? "";
+        var configured = UmpireConfig.In(block).Value(IgnoredFoldersKey) ?? "";
         return RootConfig.IgnoredIn(
-            block, [.. configured.Split(Separators).Select(item => item.Trim()).Where(item => item.Length > 0).Concat(Defaults)]);
+            block, [.. configured.Split(Separators).Select(item => item.Trim().Trim('/', '\\')).Where(item => item.Length > 0).Concat(Umpire.IO.IgnoredFolders.DefaultList)]);
     }
 
     static bool IsUmpire(string name) =>

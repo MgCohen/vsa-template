@@ -59,7 +59,7 @@ public sealed class BinReader : IDisposable {
     public BinIndex Index() {
         var read = dlls.Select(Read).OfType<DllRead>().ToList();
         return new BinIndex(bin, [.. read.Select(r => r.Dll)], [.. read.SelectMany(r => r.Entries)]) {
-            IgnoredFolders = options.IgnoredFolders,
+            IgnoredFolders = RootConfig.IgnoredIn(bin, options.IgnoredFolders),
         };
     }
 

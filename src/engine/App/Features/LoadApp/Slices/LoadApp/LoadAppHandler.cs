@@ -43,7 +43,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
     }
 
     List<Finding> Unloaded(string root, BinIndex bin) => [.. DefinitionFolder.Below(root, options.IgnoredFolders)
-        .Where(folder => !bin.Dlls.Any(dll => dll.HasSourceUnder(folder)))
+        .Where(folder => !bin.Dlls.Any(dll => dll.HasSourceUnder(folder, Umpire.IO.IgnoredFolders.Default)))
         .Select(folder => new Finding(LoadAppCodes.UnloadedDefinition, FindingSeverity.Warning,
             $"The folder {folder} has definition source files, and no DLL of the bin has them, so no check uses them. "
             + $"If the folder has no project, add one, for example <Name>.{DefinitionType.FolderName}.csproj. If the folder is below "

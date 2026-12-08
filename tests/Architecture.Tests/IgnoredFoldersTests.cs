@@ -54,17 +54,18 @@ public sealed class IgnoredFoldersTests {
     [TestCase("Draft/X.cs")]
     [TestCase("Draft")]
     [TestCase("Packs/Draft/Y.cs")]
+    [TestCase("Tools/X.cs")]
     public void A_path_at_or_under_a_listed_folder_is_ignored(string path) {
-        var ignored = IgnoredFolders.Of(".", ["Draft", "./Packs/Draft/"]);
+        var ignored = RootConfig.IgnoredIn(".", ["Draft", "./Packs/Draft/", "/Tools"]);
         Assert.That(ignored.Contains(path) || ignored.ContainsFolder(path), Is.True);
     }
 
     [Test]
-    public void An_absolute_listed_folder_outside_the_root_matches_no_path() {
+    public void A_listed_folder_outside_the_root_is_ignored() {
+        var other = Path.GetRandomFileName();
         var root = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        var outside = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName(), "Lib");
-        var ignored = IgnoredFolders.Of(root, [outside]);
-        Assert.That(ignored.Contains(outside.TrimStart('/').Replace('\\', '/') + "/X.cs"), Is.False);
+        var ignored = RootConfig.IgnoredIn(root, [$"../{other}/Shared"]);
+        Assert.That(ignored.Contains($"../{other}/Shared/X.cs"), Is.True);
         Assert.That(ignored.Contains(Path.Combine(root, "Lib", "X.cs")), Is.False);
     }
 }

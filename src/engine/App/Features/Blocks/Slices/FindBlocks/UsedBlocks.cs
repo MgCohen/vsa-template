@@ -16,6 +16,6 @@ static class UsedBlocks {
             .Order(StringComparer.OrdinalIgnoreCase)];
     }
 
-    static string? Deepest(BinDll dll, IReadOnlyList<string> blocks, IReadOnlyList<string> ignored) =>
+    static string? Deepest(BinDll dll, IReadOnlyList<string> blocks, IgnoredFolders ignored) =>
         blocks.Where(block => dll.HasSourceUnder(block, ignored)).OrderByDescending(f => f.Length).FirstOrDefault();
 }

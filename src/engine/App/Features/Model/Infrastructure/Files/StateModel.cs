@@ -26,6 +26,7 @@ public sealed record StateInput(string Block) {
 
 // The check model of one block, made at each run from State/ and .umpireconfig. No block file and no definition file.
 public static class StateModel {
+    const string IgnoredFoldersKey = "umpire.check.ignored_folders";
     const string ExternalRoot = "/_/externals/";
     static readonly char[] ListSeparators = [',', ';'];
     static readonly Regex SeverityKey =
@@ -54,7 +55,7 @@ public static class StateModel {
     static bool IsInnerDefinition(SavedFacts saved, string block, IReadOnlyList<string> ignoredFolders) {
         var folder = BlockPath.Full(saved.ProjectFacts.Folder ?? saved.Loaded.Root);
         return DefinitionType.BlockFolder(Path.Combine(folder, DefinitionType.FolderName)) is { } owner && BlockPath.IsUnder(block, owner)
-            && !DefinitionFolder.IsSkippedSource(block, folder, ignoredFolders);
+            && !DefinitionFolder.IsSkippedFolder(block, folder, ignoredFolders);
     }
 
     public static CheckInput Load(StateFiles state, StateInput input) {
@@ -116,7 +117,7 @@ public static class StateModel {
             input.Mode ?? CheckModes.Of(config.Value(CheckModes.Key)),
             Severities(config.Values()),
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
-            input.IgnoredFolders ?? List(config.Value(IgnoredFolders.ListKey)),
+            input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
             [.. inner.Select(folder => PathText.SlashOf(block, folder))],
             [.. Inputs(config, block)]) {
             Artifacts = RootConfig.Find(block)?.Artifacts ?? IgnoredFolders.DefaultArtifacts,

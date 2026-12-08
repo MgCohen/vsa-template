@@ -1,24 +1,24 @@
 namespace Umpire.IO;
 
 internal sealed class IgnoredFolders(string root, IReadOnlyList<string> list, string artifacts) {
-    public const string ListKey = "umpire.check.ignored_folders";
     public const string ArtifactsKey = "umpire.paths.artifacts";
     public const string DefaultArtifacts = "artifacts";
     const string CurrentFolder = ".";
     const string ParentFolder = "..";
     static readonly string[] buildOutput = ["bin", "obj"];
-    readonly string[] list = [.. list.Select(folder => InRoot(root, folder)).Where(folder => folder.Length > 0)];
+    readonly IReadOnlyList<string> given = list;
+    readonly string[] listed = [.. list.Select(folder => Listed(root, folder)).OfType<string>()];
 
-    public static IgnoredFolders Default { get; } = Of(CurrentFolder, []);
+    public static IgnoredFolders Default { get; } = new(CurrentFolder, [], DefaultArtifacts);
 
-    public static IgnoredFolders Of(string root, IReadOnlyList<string> list) => new(root, list, DefaultArtifacts);
+    public static IReadOnlyList<string> DefaultList { get; } = ["Library", "Packages"];
 
     public static bool IsBuildOutput(string folderName) =>
         buildOutput.Contains(folderName, StringComparer.OrdinalIgnoreCase);
 
     public static bool IsInBuildOutput(string path) => PathText.FoldersOf(Slashed(path)).Any(IsBuildOutput);
 
-    public IgnoredFolders With(IReadOnlyList<string> more) => new(root, [.. list, .. more], artifacts);
+    public IgnoredFolders At(string folder) => new(folder, given, artifacts);
 
     public bool IsName(string folderName) =>
         IsBuildOutput(folderName)
@@ -29,24 +29,27 @@ internal sealed class IgnoredFolders(string root, IReadOnlyList<string> list, st
 
     public bool Contains(string path) {
         var relative = Relative(path);
-        return !PathText.IsOutside(relative) && (IsInList(relative) || PathText.FoldersOf(relative).Any(IsName));
+        return IsListed(path) || (!PathText.IsOutside(relative) && PathText.FoldersOf(relative).Any(IsName));
     }
 
     public bool ContainsFolder(string folder) => Contains(Relative(folder).TrimEnd('/') + "/");
 
+    static bool HasDrive(string folder) => folder.Length > 1 && folder[1] == ':';
+
     static string Slashed(string path) => path.Replace('\\', '/');
 
-    static string InRoot(string root, string folder) {
-        if (!Path.IsPathRooted(folder)) {
-            return PathText.Normal(folder);
-        }
-        var relative = PathText.Of(root, folder);
-        return PathText.IsOutside(relative) ? "" : PathText.Normal(relative);
+    static string? Listed(string root, string folder) {
+        var path = HasDrive(folder) ? folder : PathText.Normal(folder);
+        return path is "" or CurrentFolder ? null : PathText.Full(Path.Combine(root, path));
     }
 
     string Relative(string path) => Slashed(Path.IsPathRooted(path) ? PathText.Of(root, path) : path);
 
-    bool IsInList(string relative) => list.Any(folder =>
-        relative.StartsWith(folder + "/", StringComparison.OrdinalIgnoreCase)
-        || relative.Equals(folder, StringComparison.OrdinalIgnoreCase));
+    bool IsListed(string path) {
+        if (listed.Length == 0) {
+            return false;
+        }
+        var full = PathText.Full(Path.Combine(root, path));
+        return listed.Any(folder => PathText.IsAtOrUnder(full, folder));
+    }
 }

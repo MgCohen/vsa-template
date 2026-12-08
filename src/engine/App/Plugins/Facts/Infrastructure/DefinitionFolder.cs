@@ -34,11 +34,16 @@ public sealed record DefinitionFolder(bool HasSource, bool HasProject) {
             .Order(StringComparer.OrdinalIgnoreCase)];
     }
 
-    public static bool IsSkippedSource(string block, string source, IReadOnlyList<string> ignoredFolders) {
-        var relative = PathText.Of(block, source);
-        return RootConfig.IgnoredIn(block, ignoredFolders).Contains(source)
-            || (!PathText.IsOutside(relative)
-                && relative.Split(Path.DirectorySeparatorChar).Contains(Tests, StringComparer.OrdinalIgnoreCase));
+    public static bool IsSkippedSource(string block, string source, IReadOnlyList<string> ignoredFolders) =>
+        RootConfig.IgnoredIn(block, ignoredFolders).Contains(source) || IsInTests(block, source);
+
+    public static bool IsSkippedFolder(string block, string folder, IReadOnlyList<string> ignoredFolders) =>
+        RootConfig.IgnoredIn(block, ignoredFolders).ContainsFolder(folder) || IsInTests(block, folder);
+
+    static bool IsInTests(string block, string path) {
+        var relative = PathText.Of(block, path);
+        return !PathText.IsOutside(relative)
+            && relative.Split(Path.DirectorySeparatorChar).Contains(Tests, StringComparer.OrdinalIgnoreCase);
     }
 
     static IEnumerable<string> Nested(string folder, IgnoredFolders ignored) =>
