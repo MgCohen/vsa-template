@@ -144,13 +144,6 @@
       "relations": []
     },
     {
-      "ref": "System.Collections.Generic.KeyNotFoundException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Collections.Generic.KeyValuePair`2, System.Runtime",
       "local": false,
       "paths": [],
@@ -492,20 +485,6 @@
       "relations": []
     },
     {
-      "ref": "System.Text.Json.JsonDocument, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.Json.JsonElement, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Text.Json.JsonException, System.Text.Json",
       "local": false,
       "paths": [],
@@ -699,269 +678,6 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Features.Checks.Infrastructure.AppEngine, Umpire.Cli",
-      "local": true,
-      "paths": [
-        "App/Features/Checks/Infrastructure/AppEngine.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Cli.Features.Checks.Infrastructure.AppEngine, Umpire.Cli"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CheckArguments(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "DefaultRollForward"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "EngineFile"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "EngineRollForward"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "FromProperties(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Parse(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "TargetDir"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Trimmed(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "UmpireBlock"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.Text.Json.JsonElement,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "properties"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Bin"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Block"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CheckArguments(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "File"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RollForward"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonElement, System.Text.Json",
-          "args": [],
-          "access": "Internal",
-          "member": "Parse(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.JsonElement, System.Text.Json",
-          "args": [],
-          "access": "Internal",
-          "member": "Value(System.Text.Json.JsonElement,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "EnsureFound()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Features.Checks.Infrastructure.AppEngine, Umpire.Cli",
-          "args": [],
-          "access": "Internal",
-          "member": "FromProperties(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Features.Checks.Infrastructure.AppEngine, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.String,System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.KeyNotFoundException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Environment, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Index, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonDocument, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonException, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.RootProject, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.Dotnet, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Infrastructure.DotnetRun, Umpire.Cli",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Cli.Features.Checks.Slices.Check.CheckHandler, Umpire.Cli",
       "local": true,
       "paths": [
@@ -995,6 +711,20 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "BuildArguments(System.String,Umpire.Cli.Features.Checks.Slices.Check.CheckRequest)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "BuildArguments(System.String,Umpire.Cli.Features.Checks.Slices.Check.CheckRequest)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
@@ -1018,6 +748,13 @@
           "kind": "Expose",
           "target": "Umpire.Cli.Features.Checks.Slices.Check.CheckRequest, Umpire.Cli",
           "args": [],
+          "access": "Internal",
+          "member": "BuildArguments(System.String,Umpire.Cli.Features.Checks.Slices.Check.CheckRequest)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Cli.Features.Checks.Slices.Check.CheckRequest, Umpire.Cli",
+          "args": [],
           "access": "Public",
           "member": "Run(Umpire.Cli.Features.Checks.Slices.Check.CheckRequest,System.Threading.CancellationToken)"
         },
@@ -1031,6 +768,11 @@
         {
           "kind": "Use",
           "target": "System.Console, System.Console",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, System.Runtime",
           "args": []
         },
         {
@@ -1051,11 +793,6 @@
         {
           "kind": "Use",
           "target": "System.StringComparer, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Features.Checks.Infrastructure.AppEngine, Umpire.Cli",
           "args": []
         },
         {
@@ -9954,6 +9691,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "StreamWithoutNodeReuse(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
           "args": [],
           "access": "Internal",
@@ -9965,6 +9709,13 @@
           "args": [],
           "access": "Public",
           "member": "Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "StreamWithoutNodeReuse(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -9989,7 +9740,28 @@
         },
         {
           "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "StreamWithoutNodeReuse(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "StreamWithoutNodeReuse(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, System.Runtime",
           "args": [],
           "access": "Public",
           "member": "Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
@@ -9999,7 +9771,7 @@
           "target": "System.Threading.Tasks.Task`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Stream(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
+          "member": "StreamWithoutNodeReuse(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",

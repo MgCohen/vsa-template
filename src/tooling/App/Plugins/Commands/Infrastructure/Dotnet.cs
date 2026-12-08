@@ -14,6 +14,9 @@ public static class Dotnet {
     public static Task<int> Stream(string folder, IReadOnlyList<string> args, CancellationToken ct) =>
         ChildProcess.Stream(ProcessRunner.UserDotnet([], folder), args, StopTime, ct);
 
+    public static Task<int> StreamWithoutNodeReuse(string folder, IReadOnlyList<string> args, CancellationToken ct) =>
+        ChildProcess.Stream(ProcessRunner.WithoutNodeReuse(ProcessRunner.UserDotnet([], folder)), args, StopTime, ct);
+
     static DotnetRun Run(System.Diagnostics.ProcessStartInfo start) {
         var result = ProcessRunner.Run(start);
         return new DotnetRun(result.ExitCode, result.Text);
