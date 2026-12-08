@@ -233,7 +233,7 @@ public sealed class ChangesTests {
         var dll = new BinDll(
             Path.Combine(bin, "App.dll"), "App", false, [], [Path.Combine(app, "Item.cs")], [], [], true);
         var block = new BlockEntry(app, EntryForm.App, null, app);
-        var inputs = StampBin.Of(block, new BinIndex(bin, [dll], []), root, []);
+        var inputs = StampBin.Of(block, new BinIndex(bin, [dll], []), root, [], []);
         return string.Join(";", inputs.Select(input => input.Name + "=" + input.Hash));
     }
 

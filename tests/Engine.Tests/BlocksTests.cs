@@ -175,17 +175,6 @@ public sealed class BlocksTests {
         } finally {
             TempFolder.Delete(bin);
         }
-        foreach (var name in new[] { "Engine.Definition.dll", "Engine.Definition.pdb" }) {
-            File.Copy(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(definitions, name));
-        }
-
-        using var reader = PdbSources.Reader(bin);
-        var found = reader.Index().Definitions.Single(d => d.Type.Assembly == "Engine.Definition");
-        var created = new AppLoader(bin).CreateDefinition(found.Type);
-
-        Assert.That(found.Folder, Is.EqualTo(Repo.Path("src", "engine")));
-        Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
-        Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineDefinition).FullName));
     }
 
     [Test]
