@@ -25,7 +25,7 @@ static class SerializerJson {
     };
 
     public static Result<object> Bind(Type type, JsonNode values, JsonSerializerOptions options) {
-        if (ReferenceEquals(options, Options)
+        if (!IsStrict(options)
             && values is JsonObject fields
             && MissingValue(type, fields) is { } missing) {
             return SerializerErrors.NotValid($"{type.Name} needs the value '{missing}'.");
@@ -36,12 +36,15 @@ static class SerializerJson {
                 : SerializerErrors.NotValid($"{type.Name} has no value.");
         } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException
             or InvalidOperationException or ArgumentException or System.Reflection.TargetInvocationException) {
-            return SerializerErrors.NotValid(!ReferenceEquals(options, Options) ? e.Message
+            return SerializerErrors.NotValid(IsStrict(options) ? e.Message
                 : e is JsonException { Path: { Length: > 2 } path }
                     ? $"The value '{path.Substring(2)}' of {type.Name} is not valid."
                 : $"The values of {type.Name} are not valid.");
         }
     }
+
+    static bool IsStrict(JsonSerializerOptions options) =>
+        options.UnmappedMemberHandling == JsonUnmappedMemberHandling.Disallow;
 
     static string? MissingValue(Type type, JsonObject values) {
         var constructors = type.GetConstructors();

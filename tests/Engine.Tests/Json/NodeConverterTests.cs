@@ -31,6 +31,8 @@ public sealed class NodeConverterTests {
     [TestCase("\"never\"")]
     [TestCase("{\"type\":\"count\",\"piece\":2}")]
     [TestCase("{\"type\":\"atLeast\"}")]
+    [TestCase("{\"type\":\"count\"}")]
+    [TestCase("{\"type\":\"count\",\"concept\":2,\"concept\":3}")]
     [TestCase("{\"concept\":2}")]
     [TestCase("true")]
     public void A_text_that_is_not_a_known_tag_is_an_error(string text) =>

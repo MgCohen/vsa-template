@@ -14,11 +14,9 @@ sealed class NodeConverter : Converter<IDataNode> {
     const string TypeKey = "type";
     const string WordsField = "Words";
 
-    static readonly ConcurrentDictionary<Type, ParameterInfo[]> parameters = new();
     static readonly ConcurrentDictionary<Type, PropertyInfo[]> properties = new();
 
-    static readonly IReadOnlyList<NodeForm> forms =
-        [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<NodeForm>()];
+    readonly IReadOnlyList<NodeForm> forms = [.. TypesOf(typeof(IDataNode).Assembly).Select(FormOf).OfType<NodeForm>()];
 
     protected override Result<Type> GetType(SerializerContext context) {
         if (context.Content is not JsonNode) {
@@ -37,7 +35,7 @@ sealed class NodeConverter : Converter<IDataNode> {
             ? (JsonObject)node.DeepClone()
             : new JsonObject { [TypeKey] = WordOf(context.Content) };
         foreach (var parameter in ParametersOf(type)) {
-            var key = KeyOf(parameter.Name!);
+            var key = KeyOf(parameter.Name!, context.Format.ReadOptions);
             if (values[key] is null && MissingOf(parameter.ParameterType) is { } missing) {
                 values[key] = missing;
             }
@@ -49,7 +47,7 @@ sealed class NodeConverter : Converter<IDataNode> {
         var node = (JsonObject)base.ToNode(value, options)!;
         foreach (var property in PropertiesOf(value.GetType())) {
             if (!IsWritten(property.GetValue(value))) {
-                node.Remove(KeyOf(property.Name));
+                node.Remove(KeyOf(property.Name, options));
             }
         }
         return node.Count == 1 && node.ContainsKey(TypeKey) ? JsonValue.Create(value.Type) : node;
@@ -64,10 +62,18 @@ sealed class NodeConverter : Converter<IDataNode> {
     static PropertyInfo[] PropertiesOf(Type type) => properties.GetOrAdd(type, t =>
         [.. ParametersOf(t).Select(parameter => t.GetProperty(parameter.Name!)!)]);
 
-    static ParameterInfo[] ParametersOf(Type type) => parameters.GetOrAdd(type, t =>
-        t.GetConstructors().OrderByDescending(c => c.GetParameters().Length).First().GetParameters());
+    static ParameterInfo[] ParametersOf(Type type) => JsonFiles.WidestConstructorOf(type)?.GetParameters() ?? [];
 
-    static string KeyOf(string name) => char.ToLowerInvariant(name[0]) + name.Substring(1);
+    static string KeyOf(string name, JsonSerializerOptions options) =>
+        options.PropertyNamingPolicy?.ConvertName(name) ?? name;
+
+    static IEnumerable<Type> TypesOf(Assembly assembly) {
+        try {
+            return assembly.GetTypes();
+        } catch (ReflectionTypeLoadException e) {
+            return e.Types.OfType<Type>();
+        }
+    }
 
     static JsonNode? MissingOf(Type type) =>
         type == typeof(bool) ? false

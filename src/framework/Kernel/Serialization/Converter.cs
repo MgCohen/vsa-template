@@ -20,15 +20,25 @@ class Converter<TBase> : Converter {
 
     internal override Type Base => typeof(TBase);
 
-    internal override Result<Type> TypeOf(SerializerContext context) => GetType(context);
+    internal override Result<Type> TypeOf(SerializerContext context) {
+        try {
+            return GetType(context);
+        } catch (ArgumentException e) {
+            return SerializerErrors.NotValid(e.Message);
+        }
+    }
 
     internal override Result<object> Make(Type type, SerializerContext context) {
-        var values = GetValues(type, context);
-        if (values.Error is { } notRead) {
-            return notRead;
+        try {
+            var values = GetValues(type, context);
+            if (values.Error is { } notRead) {
+                return notRead;
+            }
+            var bound = Bind(type, values.Value, context);
+            return bound.Error is { } notBound ? notBound : bound.Value!;
+        } catch (ArgumentException e) {
+            return SerializerErrors.NotValid(e.Message);
         }
-        var bound = Bind(type, values.Value, context);
-        return bound.Error is { } notBound ? notBound : bound.Value!;
     }
 
     internal override JsonNode? NodeOf(object value, JsonSerializerOptions options) => ToNode((TBase)value, options);
