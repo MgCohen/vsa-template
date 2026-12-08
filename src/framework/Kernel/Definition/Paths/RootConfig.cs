@@ -13,10 +13,6 @@ internal sealed class RootConfig {
 
     public static ConfigKey Paths { get; } = new("umpire.paths");
 
-    public static ConfigKey Check { get; } = new("umpire.check");
-
-    public static ConfigKeys CheckKeys { get; } = new(Paths, Check);
-
     public UmpireConfig Config { get; }
 
     public string Folder { get; }

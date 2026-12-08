@@ -7,7 +7,8 @@ public sealed class UmpireConfig {
     public const string FileName = ".umpireconfig";
     const char Separator = '.';
 
-    static readonly ConcurrentDictionary<string, Read> Reads = new(StringComparer.OrdinalIgnoreCase);
+    static readonly ConcurrentDictionary<string, Read> Reads = new(
+        Path.DirectorySeparatorChar == '\\' ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
     readonly ConfigTable root;
 
     UmpireConfig(ConfigTable root, string? filePath) {
@@ -25,15 +26,14 @@ public sealed class UmpireConfig {
         if (string.IsNullOrWhiteSpace(folder)) {
             return Empty;
         }
-        var file = Path.Combine(folder, FileName);
-        return File.Exists(file) ? Load(Path.GetFullPath(file)) : Empty;
+        return Load(Path.GetFullPath(Path.Combine(folder, FileName))) ?? Empty;
     }
 
     public static UmpireConfig Find(string folder) {
         for (var current = new DirectoryInfo(Path.GetFullPath(folder)); current is not null; current = current.Parent) {
             var file = Path.Combine(current.FullName, FileName);
-            if (File.Exists(file)) {
-                return Load(file);
+            if (Load(file) is { } config) {
+                return config;
             }
         }
         return Empty;
@@ -56,7 +56,11 @@ public sealed class UmpireConfig {
 
     static UmpireConfig Parse(string toml, string? file) => new(TomlReader.Read(toml, file ?? ""), file);
 
-    static UmpireConfig Load(string file) {
+    static UmpireConfig? Load(string file) {
+        if (!File.Exists(file)) {
+            Reads.TryRemove(file, out _);
+            return null;
+        }
         var written = File.GetLastWriteTimeUtc(file).Ticks;
         if (Reads.TryGetValue(file, out var known) && known.Written == written) {
             return known.Config;
