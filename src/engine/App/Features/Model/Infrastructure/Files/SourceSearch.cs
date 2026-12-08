@@ -1,49 +1,44 @@
 namespace Umpire.CheckModel;
 
 using System.Collections.Concurrent;
-using System.Text.RegularExpressions;
-using Umpire.Files;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 static class SourceSearch {
-    const string Kind = @"\b(?:class|struct|interface|enum|record(?:\s+(?:class|struct))?)\s+";
-    const string Delegate = @"\bdelegate\b[^\n;({]*?\b";
-    const string Comment = "//";
-    const string Using = "using ";
-    const string Name = "name";
+    static readonly ConcurrentDictionary<string, Tree> Trees = new(StringComparer.OrdinalIgnoreCase);
 
-    static readonly ConcurrentDictionary<string, Text> Texts = new(StringComparer.OrdinalIgnoreCase);
-
-    public static SourcePosition? Find(string file, string word, int fromLine, bool isDeclaration) {
-        if (Lines(file) is not { } lines) {
+    public static SourcePosition? Find(string file, string name) {
+        if (Root(file) is not { } root) {
             return null;
         }
-        var name = $"(?<{Name}>{Regex.Escape(word)})\\b";
-        var pattern = new Regex(isDeclaration ? $"{Kind}{name}|{Delegate}{name}(?=\\s*[<(])" : $"\\b{name}");
-        for (var i = Math.Max(0, fromLine - 1); i < lines.Count; i++) {
-            var line = lines[i].TrimStart();
-            if (line.StartsWith(Comment, StringComparison.Ordinal) || !isDeclaration && line.StartsWith(Using, StringComparison.Ordinal)) {
-                continue;
-            }
-            if (pattern.Match(lines[i]) is { Success: true } match) {
-                return new SourcePosition(i + 1, match.Groups[Name].Index + 1);
-            }
+        var identifier = root.DescendantNodes().Select(Identifier).FirstOrDefault(token => token.ValueText == name);
+        if (identifier == default) {
+            return null;
         }
-        return null;
+        var start = identifier.GetLocation().GetLineSpan().StartLinePosition;
+        return new SourcePosition(start.Line + 1, start.Character + 1);
     }
 
-    static IReadOnlyList<string>? Lines(string file) {
+    static SyntaxToken Identifier(SyntaxNode node) => node switch {
+        BaseTypeDeclarationSyntax type => type.Identifier,
+        DelegateDeclarationSyntax method => method.Identifier,
+        _ => default,
+    };
+
+    static SyntaxNode? Root(string file) {
         try {
             var modified = File.GetLastWriteTimeUtc(file).Ticks;
-            if (Texts.TryGetValue(file, out var known) && known.Modified == modified) {
-                return known.Lines;
+            if (Trees.TryGetValue(file, out var known) && known.Modified == modified) {
+                return known.Root;
             }
-            var lines = TextFile.ToLf(File.ReadAllText(file)).Split('\n');
-            Texts[file] = new Text(modified, lines);
-            return lines;
+            var root = CSharpSyntaxTree.ParseText(File.ReadAllText(file)).GetRoot();
+            Trees[file] = new Tree(modified, root);
+            return root;
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) {
             return null;
         }
     }
 
-    sealed record Text(long Modified, IReadOnlyList<string> Lines);
+    sealed record Tree(long Modified, SyntaxNode Root);
 }

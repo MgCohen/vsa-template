@@ -40,7 +40,7 @@ public sealed class AreCheck : ArchCheck {
                 continue;
             }
             var file = instance.Files[0];
-            var position = input.Files.Find(file, type.Ref.Name.Split('`')[0], 0, true);
+            var position = input.Files.Find(file, type.Ref.Name.Split('`')[0]);
             var ruleText = $"{Text(data, rule.Selection)} types are {trait}";
             var text = $"{type.Ref.Name} is in {instance.Where}, but {fit.Miss(trait)}, so it breaks the rule "
                 + $"\"{ruleText}\". Change the type, or move it to another part.";

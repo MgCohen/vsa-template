@@ -8,6 +8,8 @@
     <AssemblyName>umpire-engine</AssemblyName>
     <RootNamespace>UmpireEngine</RootNamespace>
     <RollForward>Major</RollForward>
+    <!-- English only: the Roslyn DLLs of SourceSearch bring resource folders of other languages. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <UmpireEngine Condition="'$(UmpireEngine)' == ''">true</UmpireEngine>
   </PropertyGroup>
   <!-- No ASP.NET Core framework reference: the .NET of a Unity Editor can have only Microsoft.NETCore.App. AppLoader loads
@@ -15,6 +17,8 @@
   <ItemGroup>
     <PackageReference Include="Umpire.Console" Version="$(UmpireVersion)" />
     <ProjectReference Include="../../Engine.csproj" />
+    <!-- The runtime of SourceSearch in the engine core, which references it with PrivateAssets="all". -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Engine.Tests" />
