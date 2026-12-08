@@ -25,9 +25,9 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         options.Apply(
             CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));
         options.Use(job.State, job.Bin);
-        cache = FindingsCache.Of(log, job.Findings, job.Bin);
+        cache = FindingsCache.Of(log, job.Findings, job.Bin, job.Folder);
         await Check(job, envelope.Cancellation);
-        return cache.Save(new BuildJobReport(job.Mode!.Value, [.. log.Findings]), job.Folder);
+        return cache.Save(new BuildJobReport(job.Mode!.Value, [.. log.Findings]));
     }
 
     async Task Check(BuildJobRequest job, CancellationToken ct) {
@@ -52,6 +52,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         }
         var before = log.Findings.Count;
         await Check(job, find, blocks.Value, ct);
+        log.SetBlockSince(before, tree.Current.Folder);
         if (inputs is not null && cache.CanStamp(tree.Current.Folder, before)) {
             var written = await bus.Publish(new WriteBlockStampCommand(tree.Current, inputs), ct);
             if (written.IsSuccess) {

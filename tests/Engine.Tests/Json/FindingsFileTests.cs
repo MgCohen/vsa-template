@@ -1,6 +1,7 @@
 using Tests.Shared;
 using Engine.Tests.Json.Sarif;
 using Jobs.Infrastructure;
+using Jobs.Slices.BuildJob;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Architecture;
@@ -56,7 +57,7 @@ public sealed class FindingsFileTests {
         };
         FindingsFile.Write(File, root, [lowered], new Dictionary<string, string> { [block] = "s1" });
         var log = new OperationLog();
-        var cache = FindingsCache.Of(log, File, "");
+        var cache = FindingsCache.Of(log, File, "", root);
         var sameBlock = PathText.Comparison == StringComparison.Ordinal ? block : block.ToUpperInvariant();
 
         Assert.Multiple(() => {
@@ -72,7 +73,44 @@ public sealed class FindingsFileTests {
     public void The_cache_replays_a_block_that_is_the_root_folder() {
         FindingsFile.Write(File, root, [], new Dictionary<string, string> { [root] = "s1" });
 
-        Assert.That(FindingsCache.Of(new OperationLog(), File, "").Replay(root, "s1"), Is.True);
+        Assert.That(FindingsCache.Of(new OperationLog(), File, "", root).Replay(root, "s1"), Is.True);
+    }
+
+    [Test]
+    public void After_the_clone_moved_the_cache_reads_the_paths_under_the_root_of_the_current_run() {
+        var old = Path.Combine(root, "Old");
+        var block = Path.Combine(old, "Game");
+        var finding = new Finding("UMP020303", FindingSeverity.Warning, "text", Path.Combine(block, "A.cs")) {
+            Kind = FindingKind.Rule,
+            Block = block,
+        };
+        FindingsFile.Write(File, old, [finding], new Dictionary<string, string> { [block] = "s1" });
+        var moved = Path.Combine(root, "Moved");
+        Directory.CreateDirectory(moved);
+        var log = new OperationLog();
+
+        Assert.Multiple(() => {
+            Assert.That(FindingsCache.Of(log, File, "", moved).Replay(Path.Combine(moved, "Game"), "s1"), Is.True);
+            Assert.That(log.Findings.Single(f => f.Code == "UMP020303").File,
+                Is.EqualTo(Path.Combine(moved, "Game", "A.cs")));
+        });
+    }
+
+    [Test]
+    public void A_replayed_block_gives_back_the_run_infos_of_its_check() {
+        var block = Path.Combine(root, "Game");
+        var checkLog = new OperationLog();
+        checkLog.Add([new Finding("UMP030514", FindingSeverity.Info, "The check of the block leaves out inputs.")]);
+        checkLog.SetBlockSince(0, block);
+        var check = FindingsCache.Of(checkLog, File, "", root);
+        check.Stamped(block, "s1");
+        check.Save(new BuildJobReport(ReportMode.Error, [.. checkLog.Findings]));
+        var log = new OperationLog();
+
+        Assert.Multiple(() => {
+            Assert.That(FindingsCache.Of(log, File, "", root).Replay(block, "s1"), Is.True);
+            Assert.That(log.Findings.Select(f => f.Code), Does.Contain("UMP030514"));
+        });
     }
 
     [Test]
@@ -90,7 +128,7 @@ public sealed class FindingsFileTests {
 
         Assert.Multiple(() => {
             Assert.That(FindingsFile.Read(File), Is.Null);
-            Assert.That(FindingsCache.Of(new OperationLog(), File, "").Replay(root, "s1"), Is.False);
+            Assert.That(FindingsCache.Of(new OperationLog(), File, "", root).Replay(root, "s1"), Is.False);
         });
     }
 
