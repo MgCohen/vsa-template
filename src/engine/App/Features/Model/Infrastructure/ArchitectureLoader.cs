@@ -87,7 +87,7 @@ public static class ArchitectureLoader {
             return null;
         }
         var app = StateModel.Load(state, new StateInput(block) {
-            Mode = CheckModes.Parse(project.Model.Mode),
+            Mode = ReportModes.Parse(project.Model.Mode),
             Selected = name,
             Target = project.Model.Target,
             Current = facts.Current,

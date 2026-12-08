@@ -35,10 +35,10 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
                 given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks));
             options.Use(given.State, given.Bin);
             var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), ct);
-            var mode = model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder);
+            var mode = model.IsSuccess ? model.Value.Mode : ReportModes.Of(given.Mode, given.Folder);
             return FindingsCache.Of(log, given.Findings, given.Bin).Save(new CheckJobReport(mode, [.. log.Findings]), given.Folder);
         }
-        var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
+        var job = given with { Mode = ReportModes.Of(given.Mode, given.Folder) };
         options.FailFast = job.FailFast;
         options.Apply(
             CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));

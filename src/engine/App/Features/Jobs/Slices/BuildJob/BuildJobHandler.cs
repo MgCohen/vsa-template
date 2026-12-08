@@ -23,7 +23,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         var given = envelope.Message;
         BuildJobRequest job;
         try {
-            job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
+            job = given with { Mode = ReportModes.Of(given.Mode, given.Folder) };
             options.Apply(CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));
         } catch (Exception e) when (RunCodes.IsConfigError(e)) {
             return new BuildJobReport(ReportMode.Error, [RunCodes.ConfigError(e)]);

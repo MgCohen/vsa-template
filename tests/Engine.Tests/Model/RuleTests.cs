@@ -62,7 +62,7 @@ public sealed class RuleTests {
         temp.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
-            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
+            Config = CheckConfig.Of(ReportMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "warning" } },
         });
 
         var report = Report.Of(app);
@@ -77,7 +77,7 @@ public sealed class RuleTests {
         temp.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Ui)] },
             Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
         var app = temp.Load(new StateInput(temp.Block) {
-            Config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "none" } },
+            Config = CheckConfig.Of(ReportMode.Error) with { Severities = new Dictionary<string, string> { [RuleCodes.WrongTrait] = "none" } },
         });
 
         var report = Report.Of(app);

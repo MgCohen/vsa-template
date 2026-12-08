@@ -52,13 +52,13 @@ static class FixtureApps {
         DefinitionFile.Write(definition, state.Layout);
         var file = UmpireConfig.Find(blockFolder);
         var configured = FolderAliasConfig.Of(file, blockFolder);
-        var checkConfig = Model.CheckConfig.Of(Model.CheckMode.Error) with {
+        var checkConfig = Model.CheckConfig.Of(ReportMode.Error) with {
             Severities = Model.StateModel.Severities(config ?? file.Values()),
             FolderAliases = [.. configured.Aliases.Concat(aliases ?? []).Select(a => new Model.FolderAlias(a.Folder, a.As))],
             IgnoredFolders = options?.IgnoredFolders ?? [],
         };
         var input = new Model.StateInput(blockFolder) {
-            Mode = Model.CheckMode.Error,
+            Mode = ReportMode.Error,
             Projects = [.. app.Select(d => d.Name)],
             Libraries = libraries,
             Config = checkConfig,

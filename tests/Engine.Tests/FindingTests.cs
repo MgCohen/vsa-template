@@ -55,7 +55,7 @@ public sealed class FindingTests {
 
     [Test]
     public void The_severity_setting_none_turns_a_code_off() {
-        var config = CheckConfig.Of(CheckMode.Error) with { Severities = new Dictionary<string, string> { [RuleCode] = "none" } };
+        var config = CheckConfig.Of(ReportMode.Error) with { Severities = new Dictionary<string, string> { [RuleCode] = "none" } };
 
         Assert.That(config.Apply(new Finding(RuleCode, FindingSeverity.Error, "text")), Is.Null);
     }
