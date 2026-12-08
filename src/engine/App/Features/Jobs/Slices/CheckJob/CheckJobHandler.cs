@@ -27,8 +27,8 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             options.Use(given.State, given.Bin);
             var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), envelope.Cancellation);
             var mode = model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder);
-            // No --bin: a model run writes only an explicit --findings file, so it keeps the cache of the build job.
-            return FindingsCache.Of(log, given.Findings, "", given.Folder).Save(new CheckJobReport(mode, [.. log.Findings]));
+            var onlyExplicitFindingsFile = FindingsCache.Of(log, given.Findings, "", given.Folder);
+            return onlyExplicitFindingsFile.Save(new CheckJobReport(mode, [.. log.Findings]));
         }
         var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
         options.FailFast = job.FailFast;

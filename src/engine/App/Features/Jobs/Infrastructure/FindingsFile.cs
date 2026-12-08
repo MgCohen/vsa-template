@@ -35,8 +35,6 @@ public static class FindingsFile {
     // Null: no file, or a file that is not an Umpire findings file.
     public static IReadOnlyList<Finding>? Read(string path) => ReadSaved(path, null)?.Findings;
 
-    // Root: the root of the current run. The read uses it only if the root that the file stores does not exist, for
-    // example after the clone moved. So two jobs with other folders and one findings file keep their block keys.
     public static SavedFindings? ReadSaved(string path, string? root) {
         if (RepositoryOf(path).Read(path) is not { Runs.Count: > 0 } log) {
             return null;
@@ -47,7 +45,8 @@ public static class FindingsFile {
             return null;
         }
         var stored = RootOf(run);
-        root = root is null || Directory.Exists(stored) ? stored : root;
+        var rootOfMovedClone = root;
+        root = rootOfMovedClone is null || Directory.Exists(stored) ? stored : rootOfMovedClone;
         var blocks = run.Properties?.Umpire.Blocks ?? new Dictionary<string, string>();
         return new SavedFindings(
             [.. run.Results.Select(r => FindingOf(root, r))],

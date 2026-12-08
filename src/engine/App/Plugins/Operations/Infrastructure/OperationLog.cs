@@ -10,7 +10,6 @@ public sealed class OperationLog {
 
     public void Add(IEnumerable<Finding> added) => findings.AddRange(added);
 
-    // Gives the block to each run finding with no block since the count, so a replay of the block gives it back.
     public void SetBlockSince(int count, string block) {
         for (var i = count; i < findings.Count; i++) {
             if (findings[i] is { Kind: FindingKind.Run, Block: null } finding) {

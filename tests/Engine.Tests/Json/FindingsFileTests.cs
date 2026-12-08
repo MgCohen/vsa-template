@@ -81,7 +81,8 @@ public sealed class FindingsFileTests {
         var old = Path.Combine(root, "Old");
         var block = Path.Combine(old, "Game");
         var finding = new Finding("UMP020303", FindingSeverity.Warning, "text", Path.Combine(block, "A.cs")) {
-            Kind = FindingKind.Rule, Block = block,
+            Kind = FindingKind.Rule,
+            Block = block,
         };
         FindingsFile.Write(File, old, [finding], new Dictionary<string, string> { [block] = "s1" });
         var moved = Path.Combine(root, "Moved");
@@ -90,7 +91,8 @@ public sealed class FindingsFileTests {
 
         Assert.Multiple(() => {
             Assert.That(FindingsCache.Of(log, File, "", moved).Replay(Path.Combine(moved, "Game"), "s1"), Is.True);
-            Assert.That(log.Findings.Single(f => f.Code == "UMP020303").File, Is.EqualTo(Path.Combine(moved, "Game", "A.cs")));
+            Assert.That(log.Findings.Single(f => f.Code == "UMP020303").File,
+                Is.EqualTo(Path.Combine(moved, "Game", "A.cs")));
         });
     }
 
