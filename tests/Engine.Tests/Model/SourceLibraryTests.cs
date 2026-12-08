@@ -8,7 +8,7 @@ public sealed class SourceLibraryTests {
     const string EngineDefinition = "UmpireEngine.EngineDefinition";
     static readonly string configuration =
         Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-    static readonly string EngineBin = Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration);
+    static string EngineBin => BuiltEngine(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration));
 
     [Test]
     public void The_engine_check_finds_the_facts_of_each_concept_next_to_the_DLL() {
@@ -31,4 +31,7 @@ public sealed class SourceLibraryTests {
             Assert.That(facts.ProjectFile, Is.Null);
         });
     }
+
+    static string BuiltEngine(string folder) => Directory.Exists(folder) ? folder : throw new AssertionException(
+        $"The test needs the build output of Engine.Console at {folder}. Build Umpire.slnx first.");
 }

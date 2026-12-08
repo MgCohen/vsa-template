@@ -112,7 +112,8 @@ public sealed class JobTests {
     public void The_engine_reports_UMP030401_for_a_call_of_the_old_hook_and_runs_no_job() {
         var configuration = Path.GetFileName(
             AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-        var engine = Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration, "umpire-engine.dll");
+        var engine = Path.Combine(
+            BuiltEngine(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration)), "umpire-engine.dll");
 
         var run = Dotnet.Run(root, null, "exec", engine, "--stage", "Check", "--project", root, "--bin", root,
             "--mode", "Error");
@@ -165,4 +166,7 @@ public sealed class JobTests {
         Assert.That(output.Errors, Is.EqualTo(2));
         Assert.That(output.Warnings, Is.EqualTo(1));
     }
+
+    static string BuiltEngine(string folder) => Directory.Exists(folder) ? folder : throw new AssertionException(
+        $"The test needs the build output of Engine.Console at {folder}. Build Umpire.slnx first.");
 }

@@ -36,6 +36,9 @@ public sealed class Net8EngineTests {
 
     static string EngineBin() {
         var configuration = Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-        return Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration);
+        return BuiltEngine(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration));
     }
+
+    static string BuiltEngine(string folder) => Directory.Exists(folder) ? folder : throw new AssertionException(
+        $"The test needs the build output of Engine.Console at {folder}. Build Umpire.slnx first.");
 }

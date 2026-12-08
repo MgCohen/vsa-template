@@ -3,10 +3,9 @@ using Tests.Shared;
 namespace Framework.Tests.Config;
 
 using Umpire.Config;
+using Umpire.IO;
 
 public sealed class RepositoryConfigTests {
-    const string OutputFolder = "artifacts";
-
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
         ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["tests/Fixtures/Blocks/App/Tools/.umpireconfig"] = new() {
@@ -31,6 +30,6 @@ public sealed class RepositoryConfigTests {
     static IEnumerable<string> Files() =>
         Directory.EnumerateFiles(Repo.Root, UmpireConfig.FileName, SearchOption.AllDirectories)
             .Select(file => Path.GetRelativePath(Repo.Root, file).Replace('\\', '/'))
-            .Where(file => !file.Split('/').Any(part => part == OutputFolder || part.EndsWith('~')) && !file.StartsWith(".", StringComparison.Ordinal))
+            .Where(file => !IgnoredFolders.Default.Contains(file))
             .Order(StringComparer.Ordinal);
 }
