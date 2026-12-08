@@ -217,25 +217,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Config.ConfigBinder, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Components/Config/ConfigBinder.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Config.ConfigFloat, Umpire",
       "local": true,
       "paths": [
@@ -279,6 +260,57 @@
       ]
     },
     {
+      "ref": "Umpire.Config.ConfigKey, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Config/ConfigKey.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Config.ConfigKey, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.ConfigKey, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Config.ConfigKeys, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Config/ConfigKeys.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Config.ConfigTable, Umpire",
       "local": true,
       "paths": [
@@ -296,6 +328,19 @@
           "args": []
         }
       ]
+    },
+    {
+      "ref": "Umpire.Config.IUmpireOptions, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Config/IUmpireOptions.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": []
     },
     {
       "ref": "Umpire.Config.TomlCursor, Umpire",
@@ -364,6 +409,57 @@
         "kind:class",
         "visibility:public",
         "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Config.UmpireConfig+Read, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Config/UmpireConfig.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Config.UmpireConfig+Read, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.UmpireConfig+Read, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Config.UmpireConfigReads, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Modules/UmpireConfigReads.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
       ],
       "relations": [
         {
@@ -2525,6 +2621,11 @@
           ]
         },
         {
+          "kind": "Implements",
+          "target": "Umpire.Config.IUmpireOptions, Umpire",
+          "args": []
+        },
+        {
           "kind": "Use",
           "target": "Umpire.Messages.Handlers.MessageChecks, Umpire",
           "args": []
@@ -3518,6 +3619,30 @@
         {
           "kind": "Base",
           "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.TomlFormat, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/TomlFormat.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Serialization.IFormat, Umpire",
           "args": []
         }
       ]
