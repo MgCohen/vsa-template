@@ -1,5 +1,6 @@
 namespace Umpire.Serialization;
 
+using System.Collections.Concurrent;
 using System.Text.Json;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
@@ -7,9 +8,13 @@ using Umpire.Messages.Contracts;
 sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnumerable<IFormat> formats) : ISerializer {
     readonly IReadOnlyList<Converter> converters = [.. converters];
     readonly IReadOnlyList<IFormat> formats = [.. formats];
+    readonly ConcurrentDictionary<Type, Converter> byType = new();
 
-    public Result<T> From<T, TFormat>(object? content) where TFormat : IFormat {
-        var context = new SerializerContext(typeof(T), types, Format<TFormat>()) { Content = content };
+    public Result<T> From<T, TFormat>(object? content, Func<Type, bool>? accepts = null) where TFormat : IFormat {
+        var context = new SerializerContext(typeof(T), types, Format<TFormat>()) {
+            Content = content,
+            Accepts = accepts,
+        };
         if (content is Serialized serialized) {
             context.Key = serialized.Key;
             context.Content = serialized.Content;
@@ -26,10 +31,13 @@ sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnum
         Format<TFormat>().Write(
             JsonSerializer.SerializeToNode(value, value?.GetType() ?? typeof(T), SerializerJson.WriteOptions));
 
-    public Result<Type> Find<T>(string? key) =>
-        ConverterOf(typeof(T)).TypeOf(new SerializerContext(typeof(T), types, Format<JsonFormat>()) { Key = key });
+    public Result<Type> Find<T>(string? key, Func<Type, bool>? accepts = null) =>
+        ConverterOf(typeof(T)).TypeOf(
+            new SerializerContext(typeof(T), types, Format<JsonFormat>()) { Key = key, Accepts = accepts });
 
-    Converter ConverterOf(Type type) {
+    Converter ConverterOf(Type type) => byType.GetOrAdd(type, Choose);
+
+    Converter Choose(Type type) {
         var matches = converters.Where(converter => converter.Base.IsAssignableFrom(type)).ToList();
         return matches
             .OrderByDescending(converter => matches.Count(other => other.Base.IsAssignableFrom(converter.Base)))
