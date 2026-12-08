@@ -68,8 +68,12 @@ public sealed class SeverityBuildTests : ShopBuildTests {
         Fails(BuildWithNoRestore(missing), "error UMP030003");
         Fails(BuildWithNoRestore(broken), "error UMP030004");
         Fails(BuildWithNoRestore("-p:UmpireCheckMode=Loud"), "error UMP030004");
-        Passes(BuildWithNoRestore(missing, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"), "warning UMP030003");
-        Passes(BuildWithNoRestore(broken, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"), "warning UMP030004");
+        Passes(
+            BuildWithNoRestore(missing, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"),
+            "warning UMP030003");
+        Passes(
+            BuildWithNoRestore(broken, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"),
+            "warning UMP030004");
 
         Write(".umpireconfig", "umpire.check.mode = \"Warn\"\n");
         Fails(BuildWithNoRestore(broken), "error UMP030004");
