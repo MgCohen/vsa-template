@@ -23,7 +23,7 @@ public sealed class FixtureFindingsTests {
     public void The_findings_of_a_fixture_do_not_change(string name) {
         var lines = Fixtures[name]().Findings().Select(Line).OrderBy(l => l, StringComparer.Ordinal).ToList();
         var file = Path.Combine(Repo, "tests", "Architecture.Tests", "Findings", name + ".txt");
-        var expected = File.ReadAllLines(file);
+        var expected = File.Exists(file) ? File.ReadAllLines(file) : [];
         if (!lines.SequenceEqual(expected)) {
             var actual = Path.Combine(TestContext.CurrentContext.WorkDirectory, name + ".actual.txt");
             File.WriteAllText(actual, string.Concat(lines.Select(line => line + "\n")));
