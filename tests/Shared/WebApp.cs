@@ -84,6 +84,7 @@ public sealed partial class WebApp : IAsyncDisposable {
         var last = "no address";
         while (started.Elapsed < startLimit) {
             if (process.HasExited) {
+                await process.WaitForExitAsync(CancellationToken.None);
                 throw new InvalidOperationException($"The app stopped with exit code {process.ExitCode}:\n{Output}");
             }
             if (listening.Task.IsCompletedSuccessfully) {
