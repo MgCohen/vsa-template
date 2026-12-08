@@ -6,7 +6,7 @@ public static class DotnetBuild {
     const string HostPath = "DOTNET_HOST_PATH";
     const string MSBuildPrefix = "MSBuild";
 
-    public static async Task<BuildOutput> RunAsync(string project, string? configuration, CancellationToken cancellation) {
+    public static async Task<BuildLog> RunAsync(string project, string? configuration, CancellationToken cancellation) {
         var info = new ProcessStartInfo(Environment.GetEnvironmentVariable(HostPath) ?? "dotnet") {
             RedirectStandardOutput = true,
             RedirectStandardError = true,
@@ -23,7 +23,7 @@ public static class DotnetBuild {
         var errors = process.StandardError.ReadToEndAsync();
         await process.WaitForExitAsync(cancellation);
         var lines = (await output + await errors).Split('\n').Select(line => line.TrimEnd('\r')).ToList();
-        return new BuildOutput(process.ExitCode, lines);
+        return new BuildLog(process.ExitCode, lines);
     }
 
     static bool IsMSBuildValue(string key) => key.StartsWith(MSBuildPrefix, StringComparison.OrdinalIgnoreCase);

@@ -124,7 +124,7 @@ sealed class CompileRun {
 
     // A folder of the compilation that is not build output and not a shared build folder (a name that ends with ~).
     static bool IsOwnFolder(string folder) => !folder.Split('/', '\\').Any(part =>
-        part.EndsWith("~", StringComparison.Ordinal) || part is "obj" or "bin");
+        part.EndsWith("~", StringComparison.Ordinal) || Umpire.IO.IgnoredFolders.IsBuildOutput(part));
 
     static string TextOf(string file) {
         try {

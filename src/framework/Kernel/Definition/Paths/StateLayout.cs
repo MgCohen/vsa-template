@@ -1,6 +1,6 @@
 namespace Umpire.Config;
 
-public sealed class StateLayout {
+internal sealed class StateLayout {
     public const string DefinitionsFolder = "Definitions";
     public const string FactsFolder = "Facts";
     public const string StampsFolder = "Stamps";

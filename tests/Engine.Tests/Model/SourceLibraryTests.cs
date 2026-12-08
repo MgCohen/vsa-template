@@ -27,7 +27,7 @@ public sealed class SourceLibraryTests {
 
         Assert.Multiple(() => {
             Assert.That(File.Exists(Path.Combine(EngineBin, "Umpire.Kernels.dll")), Is.True);
-            Assert.That(facts.Files.Select(f => f.Path), Has.Some.EqualTo("/_/framework/Kernel/Paths/BuildOutput.cs"));
+            Assert.That(facts.Files.Select(f => f.Path), Has.Some.EqualTo("/_/framework/Kernel/App/App.cs"));
             Assert.That(facts.ProjectFile, Is.Null);
         });
     }

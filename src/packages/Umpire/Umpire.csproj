@@ -16,7 +16,6 @@
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Kernels/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Messages/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Modules/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Paths/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Scan/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Serialization/**/*.cs" Exclude="$(_UmpireNotBundled)" />
     <Compile Include="$(UmpireRoot)src/framework/Kernel/Services/**/*.cs" Exclude="$(_UmpireNotBundled)" />
@@ -35,6 +34,7 @@
     <InternalsVisibleTo Include="Umpire.Web" />
     <InternalsVisibleTo Include="Umpire.Console" />
     <InternalsVisibleTo Include="Umpire.Cli" />
+    <InternalsVisibleTo Include="Cli.Tests" />
   </ItemGroup>
   <!-- The build files of each project that gets the package: Umpire.props, Umpire.After.targets (the source folders, the
        definitions, the rule values, the polyfills and the architecture check) and Umpire.targets (empty: NuGet needs a targets

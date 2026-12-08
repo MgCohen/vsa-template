@@ -1,7 +1,7 @@
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
-using Umpire.Utility;
+using Umpire.IO;
 using Umpire.Vsa.Definition;
 
 public sealed class UmpireTypeBindingTests {
@@ -61,7 +61,7 @@ public sealed class UmpireTypeBindingTests {
     [Test]
     public void A_folder_with_another_case_is_in_an_inner_block_only_on_a_platform_that_ignores_case() {
         var note = Fact("App.Features.Notes.Domain.Note", "App", $"{AppFolder}/App/Features/notes/Domain/Note.cs");
-        var ignoresCase = RelativePath.Comparison == StringComparison.OrdinalIgnoreCase;
+        var ignoresCase = PathText.Comparison == StringComparison.OrdinalIgnoreCase;
 
         var bound = Resolved.Place([note], AppFolder, [$"{AppFolder}/App/Features/Notes"]).Of(note.FullName);
 

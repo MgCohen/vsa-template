@@ -1,6 +1,7 @@
 namespace Umpire.Cli.Features.Scaffold.Domain.Setup.Tasks;
 
 using Umpire.Files;
+using Umpire.IO;
 
 sealed class NugetConfigTask : SetupTask {
     const string FileName = NugetConfig.FileName;
@@ -16,13 +17,13 @@ sealed class NugetConfigTask : SetupTask {
             var kept = context.ParentFile(FileName) is null ? config : config.Replace(Clear, "");
             return new SetupResult.Change(new TextFile(FileName, kept));
         }
-        if (XmlText.Parse(text) is not { } document) {
+        if (XmlFile.Parse(text) is not { } document) {
             return new SetupResult.ByHand($"{FileName} is not valid XML. {ByHandFeed}");
         }
         return NugetConfig.HasFeeds(document, context.Sources)
             ? new SetupResult.Done()
-            : NugetConfig.AddFeeds(text, document, template, context.Sources) is string added
-                ? new SetupResult.Change(new TextFile(FileName, added))
+            : NugetConfig.AddFeeds(document, template, context.Sources)
+                ? new SetupResult.Change(new TextFile(FileName, XmlFile.Text(document)))
                 : new SetupResult.ByHand(ByHandFeed);
     }
 }

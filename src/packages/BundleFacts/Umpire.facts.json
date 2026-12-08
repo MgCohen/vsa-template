@@ -298,82 +298,6 @@
       ]
     },
     {
-      "ref": "Umpire.Config.FactsPaths, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Components/Config/FactsPaths.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Config.RootConfig, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Components/Config/RootConfig.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Config.StateLayout, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Components/Config/StateLayout.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Config.StatePaths, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Components/Config/StatePaths.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Config.TomlCursor, Umpire",
       "local": true,
       "paths": [
@@ -3580,25 +3504,6 @@
       ]
     },
     {
-      "ref": "Umpire.Utility.BuildOutput, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Paths/BuildOutput.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Utility.ClosedBase, Umpire",
       "local": true,
       "paths": [
@@ -3618,14 +3523,14 @@
       ]
     },
     {
-      "ref": "Umpire.Utility.CompilerNames, Umpire",
+      "ref": "Umpire.Utility.KebabCase, Umpire",
       "local": true,
       "paths": [
-        "/_/framework/Kernel/Paths/CompilerNames.cs"
+        "/_/framework/Kernel/Utility/KebabCase.cs"
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "static"
       ],
       "relations": [
@@ -3641,25 +3546,6 @@
       "local": true,
       "paths": [
         "/_/framework/Kernel/Utility/LoadedTypes.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Utility.RelativePath, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Paths/RelativePath.cs"
       ],
       "tags": [
         "kind:class",

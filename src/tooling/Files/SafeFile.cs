@@ -1,14 +1,20 @@
-namespace Facts.Infrastructure.Json;
+namespace Umpire.IO;
 
-public static class SafeFile {
+using System.Text;
+
+internal static class SafeFile {
     const string LockExtension = ".lock";
     const string TemporaryExtension = ".tmp";
     const int Tries = 100;
     const int WaitMilliseconds = 20;
 
+    static readonly Encoding noBom = new UTF8Encoding(false);
+
     public static string? Read(string file) => File.Exists(file) ? Retry(() => File.ReadAllText(file)) : null;
 
-    public static bool Write(string file, string text, bool touches) {
+    public static bool Write(string file, string text, bool touches) => Write(file, text, touches, noBom);
+
+    public static bool Write(string file, string text, bool touches, Encoding encoding) {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(file))!);
         using (Lock(file + LockExtension)) {
             if (Read(file) == text) {
@@ -17,9 +23,13 @@ public static class SafeFile {
                 }
                 return false;
             }
+            if (IsLink(file)) {
+                Retry(() => WriteInPlace(file, text, encoding));
+                return true;
+            }
             var temporary = $"{file}.{Guid.NewGuid():N}{TemporaryExtension}";
             try {
-                File.WriteAllText(temporary, text);
+                File.WriteAllText(temporary, text, encoding);
                 Retry(() => Move(temporary, file));
             } finally {
                 File.Delete(temporary);
@@ -32,6 +42,14 @@ public static class SafeFile {
 
     static bool Remove(string file) {
         File.Delete(file);
+        return true;
+    }
+
+    static bool IsLink(string file) =>
+        File.Exists(file) && File.GetAttributes(file).HasFlag(FileAttributes.ReparsePoint);
+
+    static bool WriteInPlace(string file, string text, Encoding encoding) {
+        File.WriteAllText(file, text, encoding);
         return true;
     }
 

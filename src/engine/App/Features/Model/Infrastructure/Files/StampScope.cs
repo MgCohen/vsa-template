@@ -3,12 +3,10 @@ namespace Umpire.CheckModel;
 using System.Text;
 using Facts.Infrastructure.Json;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.Files;
+using Umpire.IO;
 
 public sealed record StampScope(string Block, string Root, string Folder, StateFiles State, IReadOnlyList<string> JobConfigs) {
-    const string CarriageReturn = "\r\n";
-    const string LineFeed = "\n";
-
     public string Path => StampFiles.PathOf(Root, Block);
 
     public string File => System.IO.Path.Combine(Folder, StampFiles.FileName(Path));
@@ -22,7 +20,7 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
     public static StampState NoState(string block) => new("", BlockPath.Full(block), null, false, "", [], []);
 
     public static string HashOf(string text) =>
-        PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(text.Replace(CarriageReturn, LineFeed)));
+        PlatformPolyfills.Sha256Hex(Encoding.UTF8.GetBytes(TextFile.ToLf(text)));
 
     public StampState Read(string? loaded, JsonFileRepository<StampRecord, string> stamps) =>
         new(File, Path, StampFiles.Read(stamps, Path), true, Definition(loaded), Facts(), Configs());
@@ -57,8 +55,8 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
             .Concat(InnerConfigs())
             .OfType<string>()
             .Select(System.IO.Path.GetFullPath)
-            .Distinct(StringComparer.OrdinalIgnoreCase);
-        return [.. files.Select(file => new StampInput(RelativePath.Of(Root, file).Replace('\\', '/'), HashOf(Text(file))))];
+            .Distinct(PathText.Comparer);
+        return [.. files.Select(file => new StampInput(PathText.SlashOf(Root, file), HashOf(Text(file))))];
     }
 
     IReadOnlyList<string> InnerConfigs() {

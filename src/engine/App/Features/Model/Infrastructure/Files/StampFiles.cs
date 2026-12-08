@@ -4,7 +4,7 @@ using System.Text;
 using System.Text.Json;
 using Facts.Infrastructure.Json;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 public static class StampFiles {
     public const string Extension = StateLayout.StampExtension;
@@ -18,7 +18,7 @@ public static class StampFiles {
     const string NotInNames = "<>:\"|?*\\";
 
     public static string PathOf(string root, string block) =>
-        RelativePath.Of(root, block).Replace('\\', Separator).TrimEnd(Separator);
+        PathText.SlashOf(root, block).TrimEnd(Separator);
 
     public static string FileName(string path) => NameOf(path) + Extension;
 

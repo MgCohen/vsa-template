@@ -5,6 +5,7 @@ using Umpire.Cli.Features.Scaffold.Domain.Setup;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Cli.Plugins.Commands.Handlers.Requests;
 using Umpire.Files;
+using Umpire.IO;
 
 sealed class NewAppHandler : ToolHandler<NewAppRequest, NewAppResponse> {
     internal static IReadOnlyList<TextFile> Files(string name, IReadOnlyList<string> sources, string version) =>

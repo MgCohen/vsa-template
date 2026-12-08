@@ -176,13 +176,6 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.KernelParts+Paths, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Kernels.KernelParts+Utility, Umpire.Kernels.Definition",
       "local": false,
       "paths": [],
@@ -449,11 +442,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Kernels.Blocks.Module, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.KernelParts+Paths, Umpire.Kernels.Definition",
           "args": []
         },
         {

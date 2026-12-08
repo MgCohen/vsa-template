@@ -19,7 +19,7 @@ public sealed class FactsPlaceTests {
     [TestCase(new[] { "Screen.cs", "App/Store.cs" }, "")]
     [TestCase(new[] { "C:/Other/Screen.cs" }, "")]
     public void The_project_folder_is_the_common_folder_of_the_own_paths(string[] paths, string folder) =>
-        Assert.That(FactsPaths.FolderOf(paths), Is.EqualTo(folder));
+        Assert.That(FactsPaths.FolderOf(RootConfig.IgnoredIn(Path.GetTempPath()), paths), Is.EqualTo(folder));
 
     [Test]
     public void The_block_is_the_nearest_folder_with_a_config_up_to_the_root() {

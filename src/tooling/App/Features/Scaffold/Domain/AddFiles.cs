@@ -1,6 +1,7 @@
 namespace Umpire.Cli.Features.Scaffold.Domain;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
+using Umpire.IO;
 
 static class AddFiles {
     public static int Run(AddKind kind, string name, string? module, string missingModule) {

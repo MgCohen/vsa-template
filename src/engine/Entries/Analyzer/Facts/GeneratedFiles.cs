@@ -18,6 +18,9 @@ static class GeneratedFiles {
             || Endings.Any(ending => name.EndsWith(ending, StringComparison.OrdinalIgnoreCase))) {
             return true;
         }
-        return tree.GetRoot(cancellation).GetLeadingTrivia().Any(trivia => trivia.ToString().Contains(Marker));
+        return HasHeader(tree, cancellation);
     }
+
+    public static bool HasHeader(SyntaxTree tree, CancellationToken cancellation = default) =>
+        tree.GetRoot(cancellation).GetLeadingTrivia().Any(trivia => trivia.ToString().Contains(Marker));
 }

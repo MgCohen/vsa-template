@@ -499,6 +499,7 @@ If the app has one `ViewsRoot`, `WebHost` adds `AddRazorComponents().AddInteract
 src/framework/Kernel/                      Umpire.Kernels
   App/                                 App, App<TKernel>, AppBuilder<TApp>, Composer, ICompositionStep, IAppEntry<TKernel>, IApp, AppStop
   Definition/                          Umpire.Kernels.Definition: Definition<TKernel>, PackDefinition, the records Core, Module, Pack
+    Paths/                             internal: PathText, FolderWalk, IgnoredFolders (Umpire.IO); CompilerNames (Umpire.Utility); RootConfig, StateLayout, StatePaths, FactsPaths (Umpire.Config)
   Kernels/                             Kernel, the core step (AutoRegistration), OpenDescriptors
   Operations/                          Operation, IOperationConverter, OperationSends
   Hosts/                               AppHost, LocalHost
@@ -507,7 +508,6 @@ src/framework/Kernel/                      Umpire.Kernels
   Scan/                                AppTypes, ModuleRoot, ServiceImplementation, ConstraintTypeArguments, MarkedTypes, OpenGenerics
   Markers/                             Umpire.Markers: AutoRegister, AutoClose
   Utility/                             Umpire.Utility: LoadedTypes, ClosedBase
-  Paths/                               Umpire.Utility: RelativePath, BuildOutput, CompilerNames
   Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
 src/architecture/                          Umpire.Architecture: Definition
 src/framework/Components/Messages/

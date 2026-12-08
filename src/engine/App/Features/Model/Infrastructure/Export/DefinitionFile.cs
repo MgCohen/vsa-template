@@ -4,7 +4,7 @@ using Facts.Infrastructure.Json;
 using Umpire.Config;
 using Api = Umpire.Architecture;
 
-public static class DefinitionFile {
+internal static class DefinitionFile {
     public static string Write(Api.Definition definition, StateLayout layout) {
         var definitions = DefinitionFiles.In(JsonFiles.Default, layout);
         definitions.Touches = true;

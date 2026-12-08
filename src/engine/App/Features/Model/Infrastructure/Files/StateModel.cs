@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Umpire.Config;
-using Umpire.Utility;
+using Umpire.IO;
 
 // The input of one check of a block from State/. Projects, InnerBlocks and Definition are optional: the build job gives
 // them from its earlier operations, and a check with no compile (--model true) finds them in State/. Libraries: library
@@ -43,25 +43,28 @@ public static class StateModel {
 
     // The facts files of the block, with no facts file of its definition project.
     public static IReadOnlyList<SavedFacts> OwnOf(
-        StateFiles state, string block, IReadOnlyList<string>? projects = null, IReadOnlyList<string>? ignoredFolders = null) {
+        StateFiles state, string block, IReadOnlyList<string>? projects = null, IReadOnlyList<string>? ignoredFolders = null) =>
+        OwnOf(state, block, projects, projects is null ? null : RootConfig.IgnoredIn(block, ignoredFolders ?? []));
+
+    static IReadOnlyList<SavedFacts> OwnOf(StateFiles state, string block, IReadOnlyList<string>? projects, IgnoredFolders? ignored) {
         var definition = state.DefinitionOf(block);
         var own = state.FactsOf(block).Where(s => !ReferenceEquals(s, definition));
-        return projects is null
+        return projects is null || ignored is null
             ? [.. own]
             : [.. own.Where(s => projects.Contains(s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)
-                || IsInnerDefinition(s, block, ignoredFolders ?? []))];
+                || IsInnerDefinition(s, block, ignored))];
     }
 
-    static bool IsInnerDefinition(SavedFacts saved, string block, IReadOnlyList<string> ignoredFolders) {
+    static bool IsInnerDefinition(SavedFacts saved, string block, IgnoredFolders ignored) {
         var folder = BlockPath.Full(saved.ProjectFacts.Folder ?? saved.Loaded.Root);
         return DefinitionType.BlockFolder(Path.Combine(folder, DefinitionType.FolderName)) is { } owner && BlockPath.IsUnder(block, owner)
-            && !DefinitionFolder.IsSkippedSource(block, folder, ignoredFolders);
+            && !DefinitionFolder.IsSkippedFolder(block, folder, ignored);
     }
 
     public static CheckInput Load(StateFiles state, StateInput input) {
         var block = BlockPath.Full(input.Block);
         var config = Config(input, block, state);
-        var own = OwnOf(state, block, input.Projects, config.IgnoredFolders);
+        var own = OwnOf(state, block, input.Projects, RootConfig.IgnoredIn(block, config.IgnoredFolders));
         var name = (input.Selected is { } selected && state.Definition(selected) is not null ? selected : null)
             ?? DefinitionNameOf(state, block, own, input.Definition)
             ?? throw new InvalidOperationException(
@@ -107,7 +110,7 @@ public static class StateModel {
         if (input.Config is { } given) {
             return given with {
                 Mode = input.Mode ?? given.Mode,
-                InnerBlocks = input.InnerBlocks is { } blocks ? [.. blocks.Select(folder => Relative(block, folder))] : given.InnerBlocks,
+                InnerBlocks = input.InnerBlocks is { } blocks ? [.. blocks.Select(folder => PathText.SlashOf(block, folder))] : given.InnerBlocks,
                 IgnoredFolders = input.IgnoredFolders ?? given.IgnoredFolders,
             };
         }
@@ -118,8 +121,10 @@ public static class StateModel {
             Severities(config.Values()),
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
             input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
-            [.. inner.Select(folder => Relative(block, folder))],
-            [.. Inputs(config, block)]);
+            [.. inner.Select(folder => PathText.SlashOf(block, folder))],
+            [.. Inputs(config, block)]) {
+            Artifacts = RootConfig.Find(block)?.Artifacts ?? IgnoredFolders.DefaultArtifacts,
+        };
     }
 
     public static Dictionary<string, string> Severities(IEnumerable<KeyValuePair<string, string>> config) {
@@ -157,13 +162,13 @@ public static class StateModel {
 
     // The inner blocks with no value from the job: the blocks of other facts files under this block.
     static IReadOnlyList<string> InnerOf(StateFiles state, string block) => [.. state.Facts.Select(state.BlockOf)
-        .Where(folder => !string.Equals(BlockPath.Full(folder), block, RelativePath.Comparison) && BlockPath.IsUnder(block, folder))
-        .Distinct(StringComparer.OrdinalIgnoreCase)];
+        .Where(folder => !PathText.Equal(BlockPath.Full(folder), block) && BlockPath.IsUnder(block, folder))
+        .Distinct(PathText.Comparer)];
 
     // The facts files of other blocks that the own projects reference, also through other references.
     static List<LoadedFacts> Others(
         StateFiles state, string block, IReadOnlyList<LoadedFacts> own, HashSet<string> names, string? target) {
-        var byProject = state.Facts.Where(s => !string.Equals(state.BlockOf(s), block, RelativePath.Comparison))
+        var byProject = state.Facts.Where(s => !PathText.Equal(state.BlockOf(s), block))
             .GroupBy(s => s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => OfTarget(g, target), StringComparer.OrdinalIgnoreCase);
         var others = new List<LoadedFacts>();
@@ -250,6 +255,4 @@ public static class StateModel {
 
     static string[] List(string? list) =>
         list is null ? [] : [.. list.Split(ListSeparators).Select(item => item.Trim()).Where(item => item.Length > 0)];
-
-    static string Relative(string folder, string path) => RelativePath.Of(folder, path).Replace('\\', '/');
 }

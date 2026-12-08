@@ -5,7 +5,8 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
-using Umpire.Utility;
+using Umpire.Config;
+using Umpire.IO;
 
 public sealed class BinReader : IDisposable {
     public const string ArchitectureKey = "Umpire.Architecture";
@@ -51,13 +52,14 @@ public sealed class BinReader : IDisposable {
         if (CommonFolder(files) is not { } all) {
             return null;
         }
-        return CommonFolder([.. files.Where(file => !IsGenerated(RelativePath.Of(all, file)))]) ?? all;
+        var ignored = RootConfig.IgnoredIn(all);
+        return CommonFolder([.. files.Where(file => !ignored.Contains(PathText.Of(all, file)))]) ?? all;
     }
 
     public BinIndex Index() {
         var read = dlls.Select(Read).OfType<DllRead>().ToList();
         return new BinIndex(bin, [.. read.Select(r => r.Dll)], [.. read.SelectMany(r => r.Entries)]) {
-            IgnoredFolders = options.IgnoredFolders,
+            IgnoredFolders = RootConfig.IgnoredIn(bin, options.IgnoredFolders),
         };
     }
 
@@ -186,7 +188,7 @@ public sealed class BinReader : IDisposable {
         var folder = values.TryGetValue(RootKey, out var root) ? Path.GetFullPath(Path.Combine(project, root)) : project;
         var file = Directory.EnumerateFiles(project, "*.csproj").FirstOrDefault() ?? project;
         var type = TypeName.Parse(architecture);
-        var entry = new BlockEntry(PlatformPolyfills.TrimEndingDirectorySeparator(folder), EntryForm.Metadata, type, file);
+        var entry = new BlockEntry(Path.TrimEndingDirectorySeparator(folder), EntryForm.Metadata, type, file);
         yield return type is null ? entry.Names(architecture, TypeName.NoAssembly) : entry;
     }
 
@@ -249,24 +251,13 @@ public sealed class BinReader : IDisposable {
             return null;
         }
         var common = Enumerable.Range(0, folders.Min(f => f.Length))
-            .TakeWhile(i => folders.All(f => string.Equals(f[i], folders[0][i], StringComparison.OrdinalIgnoreCase)))
+            .TakeWhile(i => folders.All(f => string.Equals(f[i], folders[0][i], PathText.Comparison)))
             .Count();
         return common == 0 ? null : string.Join(Path.DirectorySeparatorChar.ToString(), folders[0].Take(common));
     }
 
-    static bool IsGenerated(string relative) =>
-        Folders(relative.Split('/', '\\')).Any(BuildOutput.IsIgnored);
-
-    static IEnumerable<string> Folders(string[] segments) => segments.Take(segments.Length - 1);
-
-    static string ProjectFolder(string start) {
-        for (var folder = new DirectoryInfo(start); folder is not null; folder = folder.Parent) {
-            if (folder.Exists && folder.EnumerateFiles("*.csproj").Any()) {
-                return folder.FullName;
-            }
-        }
-        return start;
-    }
+    static string ProjectFolder(string start) =>
+        FolderWalk.FindFolder(start, HasProject) ?? start;
 
     DllRead? Read(string dll) {
         IReadOnlyList<string> references;

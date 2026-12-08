@@ -67,6 +67,13 @@
       ]
     },
     {
+      "ref": "System.Action`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Array, System.Runtime",
       "local": false,
       "paths": [],
@@ -82,13 +89,6 @@
     },
     {
       "ref": "System.Boolean, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Char, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -527,13 +527,6 @@
       "relations": []
     },
     {
-      "ref": "System.Text.RegularExpressions.Capture, System.Text.RegularExpressions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Text.RegularExpressions.GeneratedRegexAttribute, System.Text.RegularExpressions",
       "local": false,
       "paths": [],
@@ -547,42 +540,7 @@
       ]
     },
     {
-      "ref": "System.Text.RegularExpressions.Group, System.Text.RegularExpressions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.RegularExpressions.GroupCollection, System.Text.RegularExpressions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.RegularExpressions.Match, System.Text.RegularExpressions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.RegularExpressions.RegexOptions, System.Text.RegularExpressions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.StringBuilder, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -645,21 +603,7 @@
       "relations": []
     },
     {
-      "ref": "System.Xml.ConformanceLevel, System.Xml.ReaderWriter",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Xml.Linq.Extensions, System.Xml.XDocument",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.Linq.LoadOptions, System.Xml.XDocument",
       "local": false,
       "paths": [],
       "tags": [],
@@ -722,21 +666,7 @@
       "relations": []
     },
     {
-      "ref": "System.Xml.XmlException, System.Xml.ReaderWriter",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.XmlWriter, System.Xml.ReaderWriter",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.XmlWriterSettings, System.Xml.ReaderWriter",
+      "ref": "System.Xml.Linq.XText, System.Xml.XDocument",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1763,11 +1693,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.CentralVersions, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Cli.Features.Scaffold.Domain.ModuleFolder, Umpire.Cli",
           "args": []
         },
@@ -1804,6 +1729,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Files.TextFile, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.CentralVersions, Umpire.Files",
           "args": []
         }
       ]
@@ -2051,11 +1981,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.Names, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Cli.Features.Scaffold.Domain.Templates, Umpire.Cli",
           "args": []
         },
@@ -2068,128 +1993,10 @@
           "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
           "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Features.Scaffold.Domain.CentralVersions, Umpire.Cli",
-      "local": true,
-      "paths": [
-        "App/Features/Scaffold/Domain/CentralVersions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static",
-        "partial"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Above(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "On(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "files"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Above(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "On(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Overrides(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
-          "args": [],
-          "access": "Internal",
-          "member": "PackageVersion()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
-          "args": [],
-          "access": "Internal",
-          "member": "Switch()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "System.Text.RegularExpressions.GeneratedRegexAttribute, System.Text.RegularExpressions",
-          "args": [],
-          "member": "PackageVersion"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "System.Text.RegularExpressions.GeneratedRegexAttribute, System.Text.RegularExpressions",
-          "args": [],
-          "member": "Switch"
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.DirectoryInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.RegexOptions, System.Text.RegularExpressions",
+          "target": "Umpire.Utility.KebabCase, Umpire.Kernels",
           "args": []
         }
       ]
@@ -2305,13 +2112,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Kebab(System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
           "args": [],
           "access": "Internal",
@@ -2322,16 +2122,6 @@
           "target": "System.Text.RegularExpressions.GeneratedRegexAttribute, System.Text.RegularExpressions",
           "args": [],
           "member": "PascalCase"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Boolean, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Char, System.Runtime",
-          "args": []
         },
         {
           "kind": "Use",
@@ -2350,22 +2140,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.MemoryExtensions, System.Memory",
           "args": []
         },
         {
           "kind": "Use",
           "target": "System.StringComparison, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, System.Runtime",
           "args": []
         },
         {
@@ -2474,6 +2254,13 @@
           "target": "System.Boolean, System.Runtime",
           "args": [],
           "access": "Public",
+          "member": "AddFeeds(System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Public",
           "member": "HasFeeds(System.Xml.Linq.XDocument,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
@@ -2509,7 +2296,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "AddFeeds(System.String,System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "AddFeeds(System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -2551,6 +2338,13 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "Group(System.Xml.Linq.XElement,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "Root"
         },
         {
@@ -2586,7 +2380,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "AddFeeds(System.String,System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "AddFeeds(System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -2628,7 +2422,7 @@
           "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
           "args": [],
           "access": "Public",
-          "member": "AddFeeds(System.String,System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "AddFeeds(System.Xml.Linq.XDocument,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -2643,6 +2437,13 @@
           "args": [],
           "access": "Internal",
           "member": "Feeds(System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "Group(System.Xml.Linq.XElement,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -2728,6 +2529,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Cli.Features.Scaffold.Domain.Setup.XmlText, Umpire.Cli",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Files.TextFile, Umpire.Files",
           "args": []
         }
       ]
@@ -3841,17 +3647,17 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.Setup.XmlText, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Cli.Features.Scaffold.Domain.Templates, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Umpire.Files.TextFile, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.XmlFile, Umpire.Files",
           "args": []
         }
       ]
@@ -3998,8 +3804,7 @@
       "tags": [
         "kind:class",
         "visibility:internal",
-        "sealed",
-        "partial"
+        "sealed"
       ],
       "relations": [
         {
@@ -4130,22 +3935,8 @@
           "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
-          "access": "Internal",
-          "member": "centralFiles"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
           "access": "Public",
           "member": "Id"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
-          "args": [],
-          "access": "Internal",
-          "member": "RootSdk()"
         },
         {
           "kind": "Expose",
@@ -4218,12 +4009,6 @@
           "member": "Plan(Umpire.Cli.Features.Scaffold.Domain.Setup.SetupContext)"
         },
         {
-          "kind": "MemberAttribute",
-          "target": "System.Text.RegularExpressions.GeneratedRegexAttribute, System.Text.RegularExpressions",
-          "args": [],
-          "member": "RootSdk"
-        },
-        {
           "kind": "Use",
           "target": "System.Array, System.Runtime",
           "args": []
@@ -4241,11 +4026,6 @@
         {
           "kind": "Use",
           "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Index, System.Runtime",
           "args": []
         },
         {
@@ -4270,26 +4050,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.RegularExpressions.Capture, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Group, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.GroupCollection, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Match, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Xml.Linq.XAttribute, System.Xml.XDocument",
           "args": []
         },
@@ -4306,11 +4066,6 @@
         {
           "kind": "Use",
           "target": "System.Xml.Linq.XName, System.Xml.XDocument",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.CentralVersions, Umpire.Cli",
           "args": []
         },
         {
@@ -4342,6 +4097,16 @@
           "kind": "Use",
           "target": "Umpire.Files.TextFile, Umpire.Files",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.CentralVersions, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.XmlFile, Umpire.Files",
+          "args": []
         }
       ]
     },
@@ -4367,84 +4132,110 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "DefaultIndent"
+          "member": "DefaultUnit"
         },
         {
           "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "OpenTag(System.String)"
+          "member": "Indented(System.Xml.Linq.XElement,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "Opened(System.String,System.String)"
+          "member": "LineIndent(System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "AddAtEnd(System.String,System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "AddAtStart(System.String,System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Indent(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Lines(System.Xml.Linq.XElement,System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
           "args": [],
           "access": "Internal",
-          "member": "OpenTag(System.String)"
+          "member": "OwnIndent(System.Xml.Linq.XElement)"
         },
         {
           "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
-          "args": [],
-          "access": "Internal",
-          "member": "childIndent"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Parse(System.String)"
+          "member": "AddAtEnd(System.Xml.Linq.XElement,System.Xml.Linq.XElement,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "AddAtStart(System.Xml.Linq.XElement,System.Xml.Linq.XElement,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Unit(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Indented(System.Xml.Linq.XElement,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "AddAtEnd(System.Xml.Linq.XElement,System.Xml.Linq.XElement,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "AddAtStart(System.Xml.Linq.XElement,System.Xml.Linq.XElement,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "Indented(System.Xml.Linq.XElement,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "OwnIndent(System.Xml.Linq.XElement)"
         },
         {
           "kind": "Expose",
           "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
           "args": [],
           "access": "Public",
-          "member": "Lines(System.Xml.Linq.XElement,System.String,System.String)"
+          "member": "AddAtEnd(System.Xml.Linq.XElement,System.Xml.Linq.XElement,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
+          "args": [],
+          "access": "Public",
+          "member": "AddAtStart(System.Xml.Linq.XElement,System.Xml.Linq.XElement,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
+          "args": [],
+          "access": "Public",
+          "member": "Unit(System.Xml.Linq.XElement)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, System.Collections",
+          "args": []
         },
         {
           "kind": "Use",
@@ -4458,57 +4249,22 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, System.Runtime",
+          "target": "System.Linq.Enumerable, System.Linq",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Text.RegularExpressions.Capture, System.Text.RegularExpressions",
+          "target": "System.Xml.Linq.XContainer, System.Xml.XDocument",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Text.RegularExpressions.Group, System.Text.RegularExpressions",
+          "target": "System.Xml.Linq.XNode, System.Xml.XDocument",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Text.RegularExpressions.GroupCollection, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Match, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.ConformanceLevel, System.Xml.ReaderWriter",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.Linq.LoadOptions, System.Xml.XDocument",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlException, System.Xml.ReaderWriter",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlWriter, System.Xml.ReaderWriter",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlWriterSettings, System.Xml.ReaderWriter",
+          "target": "System.Xml.Linq.XText, System.Xml.XDocument",
           "args": []
         }
       ]
@@ -4610,14 +4366,27 @@
       "tags": [
         "kind:class",
         "visibility:internal",
-        "static",
-        "partial"
+        "static"
       ],
       "relations": [
         {
           "kind": "Base",
           "target": "System.Object, System.Runtime",
           "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Action`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Edited(System.String,System.String,System.Action`1<System.Xml.Linq.XDocument>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPinnedReference(System.Xml.Linq.XElement)"
         },
         {
           "kind": "Expose",
@@ -4673,7 +4442,35 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "Edited(System.String,System.String,System.Action`1<System.Xml.Linq.XDocument>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "InactiveSuffix"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Include"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "PackageReference"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Packaged(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -4730,6 +4527,27 @@
           "args": [],
           "access": "Internal",
           "member": "ToPackageMode(System.String,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "VersionName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "VersionOverride"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "WithPackages(System.Xml.Linq.XDocument,System.String)"
         },
         {
           "kind": "Expose",
@@ -4817,10 +4635,45 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Text.RegularExpressions.Regex, System.Text.RegularExpressions",
+          "target": "System.Void, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "SourceReference()"
+          "member": "WithOverrides(System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "WithPackages(System.Xml.Linq.XDocument,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "Edited(System.String,System.String,System.Action`1<System.Xml.Linq.XDocument>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "WithOverrides(System.Xml.Linq.XDocument)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "WithPackages(System.Xml.Linq.XDocument,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
+          "args": [],
+          "access": "Internal",
+          "member": "IsPinnedReference(System.Xml.Linq.XElement)"
         },
         {
           "kind": "Expose",
@@ -4849,12 +4702,6 @@
           "args": [],
           "access": "Public",
           "member": "WithCentralVersions(System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>,System.Boolean)"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "System.Text.RegularExpressions.GeneratedRegexAttribute, System.Text.RegularExpressions",
-          "args": [],
-          "member": "SourceReference"
         },
         {
           "kind": "Use",
@@ -4908,32 +4755,32 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.RegularExpressions.Capture, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.GroupCollection, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.RegularExpressions.Match, System.Text.RegularExpressions",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Type, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.CentralVersions, Umpire.Cli",
+          "target": "System.Xml.Linq.Extensions, System.Xml.XDocument",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.Names, Umpire.Cli",
+          "target": "System.Xml.Linq.XAttribute, System.Xml.XDocument",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XContainer, System.Xml.XDocument",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XName, System.Xml.XDocument",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Xml.Linq.XText, System.Xml.XDocument",
           "args": []
         },
         {
@@ -4944,6 +4791,16 @@
         {
           "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.XmlFile, Umpire.Files",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.KebabCase, Umpire.Kernels",
           "args": []
         }
       ]
@@ -6623,11 +6480,6 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Domain.CentralVersions, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Cli.Features.Scaffold.Domain.Names, Umpire.Cli",
           "args": []
         },
@@ -6654,6 +6506,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolVersion, Umpire.Cli",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.CentralVersions, Umpire.Files",
           "args": []
         }
       ]
@@ -10012,6 +9869,20 @@
       ]
     },
     {
+      "ref": "Umpire.IO.CentralVersions, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.IO.XmlFile, Umpire.Files",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Kernels.App, Umpire.Kernels",
       "local": false,
       "paths": [],
@@ -10205,6 +10076,13 @@
     },
     {
       "ref": "Umpire.Serialization.TypeKeys, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Utility.KebabCase, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
