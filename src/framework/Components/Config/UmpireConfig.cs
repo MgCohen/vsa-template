@@ -6,6 +6,7 @@ using System.Globalization;
 public sealed class UmpireConfig {
     public const string FileName = ".umpireconfig";
     const char Separator = '.';
+    static readonly char[] ListSeparators = [',', ';'];
 
     static readonly ConcurrentDictionary<string, Read> Reads = new(
         Path.DirectorySeparatorChar == '\\' ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
@@ -38,6 +39,9 @@ public sealed class UmpireConfig {
         }
         return Empty;
     }
+
+    public static IReadOnlyList<string> List(string? text) =>
+        text is null ? [] : [.. text.Split(ListSeparators).Select(item => item.Trim()).Where(item => item.Length > 0)];
 
     public string? Value(string path) => Text(Node(path));
 
