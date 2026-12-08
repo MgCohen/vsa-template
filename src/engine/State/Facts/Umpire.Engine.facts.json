@@ -11773,6 +11773,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsRuntime(System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
@@ -11783,7 +11790,21 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "RuntimePrefixes"
+          "member": "Dlls(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsRuntime(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "runtimePrefixes"
         },
         {
           "kind": "Expose",
