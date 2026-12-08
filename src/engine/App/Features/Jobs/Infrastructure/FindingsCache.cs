@@ -13,12 +13,14 @@ using Umpire.IO;
 public sealed class FindingsCache {
     readonly OperationLog log;
     readonly SavedFindings? last;
+    readonly string? root;
     readonly Dictionary<string, string> stamps = new(PathText.Comparer);
 
-    FindingsCache(OperationLog log, string? path) {
+    FindingsCache(OperationLog log, string? path, string folder) {
         this.log = log;
         File = path;
-        last = path is null ? null : FindingsFile.ReadSaved(path);
+        root = folder.Length == 0 ? null : Directory.Exists(folder) ? folder : Path.GetDirectoryName(Path.GetFullPath(folder))!;
+        last = path is null ? null : FindingsFile.ReadSaved(path, root);
     }
 
     public string? File { get; }
@@ -27,7 +29,10 @@ public sealed class FindingsCache {
     // It has no path, so a stamp does not change with the folder of the clone.
     public string Run => File is null ? "none" : "file";
 
-    public static FindingsCache Of(OperationLog log, string findings, string bin) => new(log, FindingsFile.PathOf(findings, bin));
+    // Folder: the folder of the job. Its root is the root of the paths in the file. With no folder (no project and no
+    // block), the job writes no findings file.
+    public static FindingsCache Of(OperationLog log, string findings, string bin, string folder) =>
+        new(log, FindingsFile.PathOf(findings, bin), folder);
 
     // True if the block can skip its check: the log gets the findings of the block from the last file.
     public bool Replay(string block, string stamp) {
@@ -58,10 +63,8 @@ public sealed class FindingsCache {
     // the check, so it can differ from the value that the job read before the check.
     public void Stamped(string block, string stamp) => stamps[Key(block)] = stamp;
 
-    // Folder: the folder of the job. With no folder (no project and no block), the job writes no findings file.
-    public TReport Save<TReport>(TReport report, string folder) where TReport : JobReport {
-        if (File is not null && folder.Length > 0) {
-            var root = Directory.Exists(folder) ? folder : Path.GetDirectoryName(Path.GetFullPath(folder))!;
+    public TReport Save<TReport>(TReport report) where TReport : JobReport {
+        if (File is not null && root is not null) {
             FindingsFile.Write(File, root, report.Reported, stamps);
         }
         return report;

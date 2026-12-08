@@ -155,7 +155,7 @@ The package `Umpire` puts these codes and all rule codes in `WarningsNotAsErrors
 
 ## Check job with the model
 
-`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckBlock operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning.
+`umpire-engine jobs check --model true --project <block folder> --bin <folder> [--block <block folder>] [--state <State folder>] [--mode Error|Warn]` checks all types with no compile (the CheckBlock operation, group `08`). It reads `State/` of the root config, or the `--state` folder. Its lines are the lines of the engine report: `file(line,col): error|warning CODE: text`. The mode comes from `umpire.check.mode` in `.umpireconfig`, and `--mode` wins over it. The default is `Warn`: each error is a warning. The job writes a findings file only to the `--findings` path. It never writes `findings.sarif` in `--bin`, because that file is the cache of the build job.
 
 | Exit code | Meaning |
 |---|---|

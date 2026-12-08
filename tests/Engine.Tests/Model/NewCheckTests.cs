@@ -37,13 +37,13 @@ public sealed class NewCheckTests {
     }
 
     [Test]
-    public async Task With_no_findings_option_the_job_writes_findings_sarif_in_the_bin_folder() {
+    public async Task With_no_findings_option_the_model_job_writes_no_findings_file() {
         using var temp = new TempState();
         ModelJobTests.Save(temp, Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
         await Run(temp.Block, findings: null);
 
-        Assert.That(FindingsFile.Read(Path.Combine(temp.Block, FindingsFile.Name))!.Select(f => f.Code), Does.Contain(ProbeCode));
+        Assert.That(Path.Combine(temp.Block, FindingsFile.Name), Does.Not.Exist);
     }
 
     static async Task<JobReport> Run(string block, string? findings) {
