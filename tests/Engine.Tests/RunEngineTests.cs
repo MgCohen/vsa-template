@@ -311,6 +311,16 @@ public sealed class RunEngineTests {
         }
     }
 
+    internal static async Task<JobReport> ReportOfACheckThatRan(string? project = null) {
+        var block = project ?? Notes;
+        using var fixture = FixtureLock.Take(Path.GetFileName(block));
+        DeleteBlockStamps(block);
+        var report = await Report(project: project);
+        Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(ChangesCodes.BlockSame),
+            "A block skipped its check.");
+        return report;
+    }
+
     static Dictionary<string, string?> Values(HostArguments arguments) =>
         arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
@@ -330,16 +340,6 @@ public sealed class RunEngineTests {
         foreach (var file in BlockStampFiles(block)) {
             File.Delete(file);
         }
-    }
-
-    internal static async Task<JobReport> ReportOfACheckThatRan(string? project = null) {
-        var block = project ?? Notes;
-        using var fixture = FixtureLock.Take(Path.GetFileName(block));
-        DeleteBlockStamps(block);
-        var report = await Report(project: project);
-        Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(ChangesCodes.BlockSame),
-            "A block skipped its check.");
-        return report;
     }
 
     internal static async Task<ConsoleOutput> Run(
