@@ -139,7 +139,7 @@ public static class StateModel {
     static string? Configured(string block) {
         try {
             return RootConfig.DefinitionNameOf(UmpireConfig.Find(block));
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return null;
         }
     }

@@ -22,6 +22,7 @@ The editor and the build run the first group in each consumer project. The build
 | `UMP010002` | Analyzers | The `.umpireconfig` file of the block is valid TOML. Else the Umpire rules do not run. |
 | `UMP010003` | Analyzers | The analyzer entry loads the engine and each DLL that it needs. Else the Umpire rules do not run. |
 | `UMP010004` | Analyzers | Info: the Umpire rules that `NoWarn`, `.editorconfig` or the `.umpireconfig` file turn off in the project. A `#pragma warning disable` in one file gives no line. |
+| `UMP010005` | Analyzers | Each `umpire.*` table of `.umpireconfig` is a section (`umpire.messages`, `umpire.paths`, `umpire.check`) or a rule code (`umpire.UMP010101`). |
 | `UMP010101` | Analyzers | A line has at most `max` characters. Formatting, warning. |
 | `UMP010102` | Analyzers | A method, constructor, accessor or local function has at most `max` lines. Formatting, warning. |
 | `UMP010103` | Analyzers | A file has at most `max` lines. Formatting, warning. |

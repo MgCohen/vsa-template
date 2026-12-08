@@ -32,7 +32,13 @@ abstract class CodeRule {
         "The Umpire rules {0} are off in this project: NoWarn, .editorconfig or the .umpireconfig file turn them off.",
         FindingSeverity.Info);
 
-    public static IReadOnlyList<CodeNotice> Notices { get; } = [OptionNotice, ConfigNotice, OffNotice];
+    public static CodeNotice TableNotice { get; } = new(
+        "UMP010005",
+        "The .umpireconfig file has an unknown umpire table",
+        "The table umpire.{0} of the .umpireconfig file is not known. Use a section ({1}) or a rule code. "
+            + "Correct or remove the table.");
+
+    public static IReadOnlyList<CodeNotice> Notices { get; } = [OptionNotice, ConfigNotice, OffNotice, TableNotice];
 
     public static IReadOnlyList<FindingCode> Codes => [
         .. All.Select(rule => new FindingCode(rule.Id, rule.Title, AtEnd: false, IsCodeRule: true)),

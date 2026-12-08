@@ -58,11 +58,5 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
         return new CheckBlockResult(findings, effective == CheckMode.Error ? ReportMode.Error : ReportMode.Warn);
     }
 
-    static CheckMode ConfiguredMode(string block) {
-        try {
-            return CheckModes.Of(CheckOptions.Of(UmpireConfig.Find(block)).Mode);
-        } catch (Exception e) when (e is not OperationCanceledException) {
-            return CheckModes.Default;
-        }
-    }
+    static CheckMode ConfiguredMode(string block) => CheckModes.Of(CheckOptions.Of(UmpireConfig.Find(block)).Mode);
 }

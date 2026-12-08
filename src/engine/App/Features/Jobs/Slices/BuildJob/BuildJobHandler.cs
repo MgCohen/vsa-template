@@ -21,10 +21,15 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
 
     public override async Task<Result<BuildJobReport>> HandleAsync(IEnvelope<BuildJobRequest> envelope) {
         var given = envelope.Message;
-        var job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
+        BuildJobRequest job;
+        try {
+            job = given with { Mode = CheckMode.Of(given.Mode, given.Folder) };
+            options.Apply(
+                CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks, job.Definitions));
+        } catch (Exception e) when (RunCodes.IsConfigError(e)) {
+            return new BuildJobReport(ReportMode.Error, [RunCodes.ConfigError(e)]);
+        }
         options.FailFast = job.FailFast;
-        options.Apply(
-            CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks, job.Definitions));
         options.Use(job.State, job.Bin);
         cache = FindingsCache.Of(log, job.Findings, job.Bin, job.Folder);
         await Check(job, envelope.Cancellation);
