@@ -93,7 +93,7 @@ public sealed class FactsWriter {
                 ? Umpire.Architecture.Access.Public
                 : Umpire.Architecture.Access.Internal;
             foreach (var target in (member.Type?.Types ?? []).Concat(member.Parameters.SelectMany(p => p.Type.Types))) {
-                Add(name, RelationKind.Expose, target, [], access, MemberText.Short(member.Display));
+                Add(name, RelationKind.Expose, target, [], access, MemberText.Of(member.Display));
             }
         }
         foreach (var reference in placed.Where(p => !p.File.IsGenerated).SelectMany(p => p.Type.References)) {

@@ -18,10 +18,10 @@ public sealed class MemberTextTests {
         "System.Collections.Generic.IEnumerable<System.String>.GetEnumerator()",
         "IEnumerable<System.String>.GetEnumerator()")]
     public void A_member_text_has_no_namespace_and_keeps_two_name_parts(string text, string expected) =>
-        Assert.That(MemberText.Short(text), Is.EqualTo(expected));
+        Assert.That(MemberText.Of(text), Is.EqualTo(expected));
 
     [TestCase("Umpire.Architecture.IPartChain.OfType(System.Nullable`1<System.Boolean>)")]
     [TestCase(".ctor(System.Int32)")]
     public void A_short_member_text_does_not_change_again(string text) =>
-        Assert.That(MemberText.Short(MemberText.Short(text)), Is.EqualTo(MemberText.Short(text)));
+        Assert.That(MemberText.Of(MemberText.Of(text)), Is.EqualTo(MemberText.Of(text)));
 }

@@ -7,7 +7,7 @@ public static class MemberText {
     const char Open = '(';
     const int NameParts = 2;
 
-    public static string Short(string text) {
+    public static string Of(string text) {
         var open = text.IndexOf(Open);
         return open < 0 ? Name(text) : Name(text.Substring(0, open)) + Types(text.Substring(open));
     }
