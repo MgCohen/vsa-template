@@ -98,13 +98,13 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 | Contracts (`IMessage`, `Envelope`, `Result`) | `Umpire.Messages.Contracts` | Yes |
 | Handler pipeline | `Umpire.Kernels` (namespace `Umpire.Messages.Handlers`) | Yes |
 | Contracts, commands and events | `Umpire.Vsa.Contracts.Commands`, `Umpire.Vsa.Contracts.Events` | Yes |
-| Handlers, commands and events | `Umpire.Vsa.Handlers.Commands`, `Umpire.Vsa.Handlers.Events` | Yes |
+| Handlers, commands and events | `Umpire.Vsa.Handlers`, `Umpire.Vsa.Handlers.Events` | Yes |
 | Infrastructure | `Umpire.Vsa.Infrastructure` | Yes |
 | Kernel (`App`, `AppHost`, `Module`) | `Umpire.Kernels` | Yes |
 | The `.umpireconfig` reader | `Umpire.Config` (its own TOML reader, no package dependency) | Yes. `Get<T>` binds the settings with reflection on the public properties |
 | Composition | `Umpire.Vsa.Composition` | Yes, without presenters. `VsaKernel` and `Plugin` are here |
 | Contracts, requests | `Umpire.Vsa.Contracts.Requests` | Yes. `IRequest` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A request can declare them as static members, and the converter reads them by reflection |
-| Handlers, requests | `Umpire.Vsa.Handlers.Requests` | Yes |
+| Handlers, requests | `Umpire.Vsa.Handlers` | Yes |
 | Presenters | `Umpire.Vsa.Presenters` | Yes |
 | Architecture definition | `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |
 | The core: the kernel, the config reader and the messages, in one DLL | `Umpire` (`src/packages/Umpire/`) | Yes. Unity vendors this DLL, not the projects above |

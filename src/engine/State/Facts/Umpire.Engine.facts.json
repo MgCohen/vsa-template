@@ -1993,7 +1993,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Blocks.Slices.FindBlocks.FindBlocksCommand, Umpire.Engine",
             "Blocks.Domain.Shared.FindBlocksResult, Umpire.Engine"
@@ -3509,7 +3509,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Build.Slices.BuildApp.BuildAppCommand, Umpire.Engine",
             "Build.Domain.Shared.BuildAppResult, Umpire.Engine"
@@ -4637,7 +4637,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine",
             "Changes.Domain.Shared.BlockStampResult, Umpire.Engine"
@@ -4879,7 +4879,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Changes.Slices.WriteBlockStamp.WriteBlockStampCommand, Umpire.Engine",
             "Changes.Domain.Shared.StampResult, Umpire.Engine"
@@ -5274,7 +5274,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "CodeCheck.Slices.CheckCode.CheckCodeCommand, Umpire.Engine",
             "CodeCheck.Slices.CheckCode.CheckCodeResult, Umpire.Engine"
@@ -18708,7 +18708,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.BuildJob.BuildJobRequest, Umpire.Engine",
             "Jobs.Slices.BuildJob.BuildJobReport, Umpire.Engine"
@@ -19201,7 +19201,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.BundleJob.BundleJobRequest, Umpire.Engine",
             "Jobs.Slices.BundleJob.BundleJobReport, Umpire.Engine"
@@ -19472,7 +19472,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.CheckJob.CheckJobRequest, Umpire.Engine",
             "Jobs.Slices.CheckJob.CheckJobReport, Umpire.Engine"
@@ -19982,7 +19982,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.CompileJob.CompileJobRequest, Umpire.Engine",
             "Jobs.Slices.CompileJob.CompileJobReport, Umpire.Engine"
@@ -21364,7 +21364,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "LoadApp.Slices.LoadApp.LoadAppCommand, Umpire.Engine",
             "LoadApp.Domain.Shared.AppInput, Umpire.Engine"
@@ -22739,7 +22739,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.BundleFacts.BundleFactsCommand, Umpire.Engine",
             "Model.Slices.BundleFacts.BundleFactsResult, Umpire.Engine"
@@ -23064,7 +23064,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.CheckBlock.CheckBlockCommand, Umpire.Engine",
             "Model.Slices.CheckBlock.CheckBlockResult, Umpire.Engine"
@@ -23476,7 +23476,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.CheckCompilation.CheckCompilationCommand, Umpire.Engine",
             "Model.Slices.CheckCompilation.CheckCompilationResult, Umpire.Engine"
@@ -23869,7 +23869,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.ExportModel.ExportModelCommand, Umpire.Engine",
             "Model.Slices.ExportModel.ExportModelResult, Umpire.Engine"
@@ -24259,7 +24259,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.ReadSources.ReadSourcesCommand, Umpire.Engine",
             "Facts.Domain.Shared.SourceIndex, Umpire.Engine"
@@ -24620,7 +24620,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.ReadStamp.ReadStampCommand, Umpire.Engine",
             "Umpire.CheckModel.StampState, Umpire.Engine"
@@ -24839,7 +24839,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.SaveFacts.SaveFactsCommand, Umpire.Engine",
             "Model.Slices.SaveFacts.SaveFactsResult, Umpire.Engine"
@@ -25351,7 +25351,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.SaveStamp.SaveStampCommand, Umpire.Engine",
             "System.String, netstandard"
@@ -27795,12 +27795,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
           "args": []
         }
       ]
@@ -52651,7 +52651,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
@@ -52664,14 +52664,14 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
@@ -52905,7 +52905,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Versions.Slices.CheckVersions.CheckVersionsCommand, Umpire.Engine",
             "Versions.Domain.Shared.CheckVersionsResult, Umpire.Engine"

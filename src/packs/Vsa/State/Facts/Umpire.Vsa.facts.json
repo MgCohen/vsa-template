@@ -1119,7 +1119,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": []
         }
       ]
@@ -1195,12 +1195,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers",
           "args": []
         }
       ]
@@ -1419,7 +1419,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": []
         }
       ]
@@ -2586,21 +2586,21 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
@@ -2628,7 +2628,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],

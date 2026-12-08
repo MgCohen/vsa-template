@@ -206,7 +206,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
@@ -239,7 +239,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts"
           ]

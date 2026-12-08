@@ -5,7 +5,6 @@
     <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />
     <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
     <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj" />
+    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
   </ItemGroup>
 </Project>

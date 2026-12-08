@@ -367,7 +367,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp",
             "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp"
@@ -557,7 +557,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest, SampleApp",
             "SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse, SampleApp"
@@ -770,7 +770,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand, SampleApp",
             "SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult, SampleApp"
@@ -1560,7 +1560,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1573,7 +1573,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],

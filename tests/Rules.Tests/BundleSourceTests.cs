@@ -23,9 +23,8 @@ public sealed class BundleSourceTests {
         "src/packs/Vsa/Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj",
         "src/packs/Vsa/Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj",
         "src/packs/Vsa/Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj",
-        "src/packs/Vsa/Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj",
         "src/packs/Vsa/Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj",
-        "src/packs/Vsa/Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj",
+        "src/packs/Vsa/Kernel/Handlers/Umpire.Vsa.Handlers.csproj",
         "src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj",
     ];
 

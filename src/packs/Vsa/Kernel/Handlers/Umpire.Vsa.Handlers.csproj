@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The handlers of commands and requests (Commands/, Requests/). The event handlers stay in Events/, their own project,
+       because Presenters references them and must not see the command handlers. -->
+  <ItemGroup>
+    <Compile Remove="Events/**" />
+    <None Remove="Events/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../framework/Kernel/Markers/Umpire.Markers.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
+    <ProjectReference Include="../Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
+  </ItemGroup>
+  <!-- The kernel holds the message bus (Messages/), and the registration of the layer uses AppTypes. Not private: a module project of this layer uses the bus types, for example Validator<T>. -->
+  <ItemGroup>
+    <ProjectReference Include="../../../../framework/Kernel/Umpire.Kernels.csproj" />
+  </ItemGroup>
+</Project>

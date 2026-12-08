@@ -1012,7 +1012,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
             "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"
@@ -1384,7 +1384,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
             "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"
@@ -1701,7 +1701,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes",
             "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"
@@ -2150,7 +2150,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Notes.Features.Ping.Slices.Ping.PingRequest, Notes",
             "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"
@@ -3311,7 +3311,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],

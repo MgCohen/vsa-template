@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "projectFile": "Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj",
+  "projectFile": "Kernel/Handlers/Umpire.Vsa.Handlers.csproj",
   "notCompiled": [],
   "filesWithNoType": [],
   "types": [
@@ -26,7 +26,7 @@
       "relations": []
     },
     {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Handlers.Commands",
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Handlers",
       "local": true,
       "paths": [
         "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
@@ -176,7 +176,21 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers",
       "local": true,
       "paths": [
         "Kernel/Handlers/Commands/AfterCommandHook.cs"
@@ -241,7 +255,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers",
       "local": true,
       "paths": [
         "Kernel/Handlers/Commands/BeforeCommandHook.cs"
@@ -289,7 +303,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2, Umpire.Vsa.Handlers",
       "local": true,
       "paths": [
         "Kernel/Handlers/Commands/CommandHandlerCall.cs"
@@ -304,7 +318,7 @@
           "kind": "Base",
           "target": "Umpire.Messages.Handlers.HandlerCall`2, Umpire.Kernels",
           "args": [
-            "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands"
+            "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers"
           ]
         },
         {
@@ -335,7 +349,7 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [],
           "access": "Public",
           "member": "CallAsync(Umpire.Vsa.Handlers.Commands.CommandHandler`2<TCommand,TResult>,Umpire.Messages.Contracts.IEnvelope`1<TCommand>)"
@@ -353,7 +367,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
       "local": true,
       "paths": [
         "Kernel/Handlers/Commands/CommandHandlerServiceCollectionExtensions.cs"
@@ -393,28 +407,28 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2, Umpire.Vsa.Handlers",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1, Umpire.Vsa.Handlers",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
           "args": []
         }
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
       "local": true,
       "paths": [
         "Kernel/Handlers/Commands/CommandHandler.cs"
@@ -474,7 +488,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
       "local": true,
       "paths": [
         "Kernel/Handlers/Commands/CommandPipelineBuilderExtensions.cs"
@@ -499,13 +513,229 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2, Umpire.Vsa.Handlers",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandlerCall`2, Umpire.Vsa.Handlers",
+      "local": true,
+      "paths": [
+        "Kernel/Handlers/Requests/RequestHandlerCall.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Handlers.HandlerCall`2, Umpire.Kernels",
+          "args": [
+            "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Handlers.IHandlerCall, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "CallAsync(Umpire.Vsa.Handlers.Requests.RequestHandler`2<TRequest,TResponse>,Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "CallAsync(Umpire.Vsa.Handlers.Requests.RequestHandler`2<TRequest,TResponse>,Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "CallAsync(Umpire.Vsa.Handlers.Requests.RequestHandler`2<TRequest,TResponse>,Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
+          "args": [],
+          "access": "Public",
+          "member": "CallAsync(Umpire.Vsa.Handlers.Requests.RequestHandler`2<TRequest,TResponse>,Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
+      "local": true,
+      "paths": [
+        "Kernel/Handlers/Requests/RequestHandlerServiceCollectionExtensions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "AddRequestHandlers(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestPipelineBuilderExtensions, Umpire.Vsa.Handlers",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
+      "local": true,
+      "paths": [
+        "Kernel/Handlers/Requests/RequestHandler.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)"
+        },
+        {
+          "kind": "Attribute",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestPipelineBuilderExtensions, Umpire.Vsa.Handlers",
+      "local": true,
+      "paths": [
+        "Kernel/Handlers/Requests/RequestPipelineBuilderExtensions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "CallsRequestHandlers(Umpire.Messages.Handlers.PipelineBuilder)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandlerCall`2, Umpire.Vsa.Handlers",
           "args": []
         }
       ]
     }
   ],
   "id": {
-    "project": "Umpire.Vsa.Handlers.Commands"
+    "project": "Umpire.Vsa.Handlers"
   }
 }
