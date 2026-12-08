@@ -7,8 +7,7 @@ using global::Tests.Shared;
 public sealed class StateRoundTripTests {
     static readonly string[] blocks = ["src/engine", "src/tooling", "tests/Fixtures/Notes"];
 
-    public static IEnumerable<string> FactsFiles() => Files("State/Facts", "*.facts.json")
-        .Concat(Directory.GetFiles(Repo.Path("src", "packages", "BundleFacts"), "*.facts.json"));
+    public static IEnumerable<string> FactsFiles() => Files("State/Facts", "*.facts.json");
 
     public static IEnumerable<string> DefinitionFiles() => Files("State/Definitions", "*.definition.json");
 

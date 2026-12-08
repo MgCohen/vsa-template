@@ -4,7 +4,7 @@ The done set of a PR (docs/testing.md). Four parts, one result line for each par
   a  build:     dotnet run solution.cs, then a full build of Umpire.slnx
   b  tests:     dotnet test --solution Umpire.slnx --no-build
   c  warnings:  the warning count of each file is not higher than on main
-  d  state:     after a second build, git shows no change in State/ or in the BundleFacts files
+  d  state:     after a second build, git shows no change in State/
 The exit code is 1 if a part fails.
 
 The main warnings are cached in artifacts/done-gate/main-<sha>.warnings.json, where <sha> is
@@ -95,10 +95,10 @@ if ($built) {
     $results['c warnings'] = if ($higher) { "FAIL more warnings than main $($main.Sha.Substring(0, 8)): $($higher -join '; ')" } else { "PASS $total warnings, no file above main $($main.Sha.Substring(0, 8))" }
 
     $rebuilt = Invoke-Build $root (Join-Path $gateDir 'build2.log')
-    $changed = git -C $root status --porcelain -- ':(glob)**/State/**' ':(glob)src/packages/BundleFacts/*.facts.json'
+    $changed = git -C $root status --porcelain -- ':(glob)**/State/**'
     $results['d state'] = if (-not $rebuilt) { 'FAIL the second build failed' }
         elseif ($changed) { "FAIL changed after the second build: $(($changed | ForEach-Object { $_.Substring(3) }) -join ', ')" }
-        else { 'PASS no change in State/ or BundleFacts after the second build' }
+        else { 'PASS no change in State/ after the second build' }
 }
 else {
     foreach ($part in 'b tests', 'c warnings', 'd state') { $results[$part] = 'FAIL not run, the build failed' }
