@@ -862,7 +862,7 @@
       ],
       "tags": [
         "kind:interface",
-        "visibility:public",
+        "visibility:internal",
         "abstract"
       ],
       "relations": []
@@ -1228,7 +1228,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "static"
       ],
       "relations": [
@@ -1259,25 +1259,6 @@
         {
           "kind": "Implements",
           "target": "Umpire.Kernels.IModuleProvider, Umpire",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.ServiceCollectionExtensions, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Services/ServiceCollectionExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
           "args": []
         }
       ]

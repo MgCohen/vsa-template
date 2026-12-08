@@ -3,7 +3,7 @@ namespace Umpire.Kernels;
 using System.Globalization;
 using Umpire.Utility;
 
-public static class OpenGenerics {
+internal static class OpenGenerics {
     public static Type? Unify(Type openImplementation, Type service) =>
         service.ContainsGenericParameters
             ? null

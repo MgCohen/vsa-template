@@ -1,6 +1,6 @@
 namespace Umpire.Kernels;
 
-public interface IDispatchClose {
+internal interface IDispatchClose {
     Type Message { get; }
 
     IReadOnlyList<Type> ClosedServices { get; }
