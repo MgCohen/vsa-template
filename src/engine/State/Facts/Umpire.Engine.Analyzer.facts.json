@@ -4511,13 +4511,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "FrameworkProperty"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "IsFactsFile(System.String)"
         },
         {

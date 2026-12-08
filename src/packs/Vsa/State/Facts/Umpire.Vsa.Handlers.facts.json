@@ -59,7 +59,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
@@ -234,7 +234,7 @@
         },
         {
           "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
           "args": []
         },
         {
@@ -292,7 +292,7 @@
         },
         {
           "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
           "args": []
         },
         {
@@ -477,7 +477,7 @@
         },
         {
           "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
           "args": []
         },
         {
@@ -688,7 +688,7 @@
         },
         {
           "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
           "args": []
         },
         {

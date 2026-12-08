@@ -12,7 +12,7 @@
       "relations": []
     },
     {
-      "ref": "Facts.Infrastructure.BinReader, Umpire.Engine",
+      "ref": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
       "local": false,
       "paths": [],
       "tags": [],
@@ -169,7 +169,21 @@
       "relations": []
     },
     {
+      "ref": "System.Collections.Generic.CollectionExtensions, System.Collections",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Collections.Generic.IEnumerable`1, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -357,6 +371,13 @@
       "relations": []
     },
     {
+      "ref": "System.StringComparer, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.TimeSpan, System.Runtime",
       "local": false,
       "paths": [],
@@ -490,6 +511,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "definitions"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Internal",
@@ -500,7 +528,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -535,6 +563,27 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
+          "member": "InBin(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "bin"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "definitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
           "member": "folders"
         },
         {
@@ -542,7 +591,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -560,7 +609,7 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Infrastructure.BinReader, Umpire.Engine",
+          "target": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
           "args": []
         },
         {
@@ -581,6 +630,11 @@
         {
           "kind": "Use",
           "target": "System.Array, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.CollectionExtensions, System.Collections",
           "args": []
         },
         {
@@ -616,6 +670,11 @@
         {
           "kind": "Use",
           "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, System.Runtime",
           "args": []
         },
         {

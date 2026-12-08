@@ -212,7 +212,33 @@
       "local": false,
       "paths": [],
       "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.AttributeTargets, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
       "relations": []
+    },
+    {
+      "ref": "System.AttributeUsageAttribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        }
+      ]
     },
     {
       "ref": "System.BadImageFormatException, netstandard",
@@ -356,6 +382,13 @@
     },
     {
       "ref": "System.Delegate, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Double, netstandard",
       "local": false,
       "paths": [],
       "tags": [],
@@ -891,6 +924,13 @@
       "relations": []
     },
     {
+      "ref": "System.Text.Json.Nodes.JsonArray, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
       "local": false,
       "paths": [],
@@ -959,6 +999,13 @@
     },
     {
       "ref": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1119,11 +1166,179 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Config.ConfigFloat, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.ConfigKey, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.ConfigKeys, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.ConfigTable, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.IUmpireOptions, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.TomlReader, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Config.UmpireConfig, Umpire.Config",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
+    },
+    {
+      "ref": "Umpire.Config.UmpireConfigReads, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Modules/UmpireConfigReads.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Table(Umpire.Config.UmpireConfig,System.String,Umpire.Serialization.Serializer)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
+          "args": [],
+          "access": "Internal",
+          "member": "Table(Umpire.Config.UmpireConfig,System.String,Umpire.Serialization.Serializer)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
+          "args": [],
+          "access": "Public",
+          "member": "Get(Umpire.Config.UmpireConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Serialization.Serializer, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Modules"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Serialization.Serializer, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Table(Umpire.Config.UmpireConfig,System.String,Umpire.Serialization.Serializer)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Serialization.Serializer, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "sections"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.ConfigKey, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.ConfigTable, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.IUmpireOptions, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.Converter, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.IFormat, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.TomlFormat, Umpire.Kernels",
+          "args": []
+        }
+      ]
     },
     {
       "ref": "Umpire.Kernels.App, Umpire.Kernels",
@@ -5197,12 +5412,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Markers.AutoCloseAttribute, Umpire.Markers",
+          "target": "Umpire.Markers.AutoCloseAttribute, Umpire.Kernels",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
           "args": []
         }
       ]
@@ -7098,26 +7313,152 @@
           "args": [],
           "access": "Public",
           "member": "Get(Umpire.Kernels.Module)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.UmpireConfigReads, Umpire.Kernels",
+          "args": []
         }
       ]
     },
     {
-      "ref": "Umpire.Markers.AutoCloseAttribute, Umpire.Markers",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Markers.AutoCloseAttribute, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Markers/AutoCloseAttribute.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
       "relations": [
         {
           "kind": "Base",
           "target": "System.Attribute, netstandard",
           "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Type"
+        },
+        {
+          "kind": "Attribute",
+          "target": "System.AttributeUsageAttribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.AttributeTargets, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Markers/AutoRegisterAttribute.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Markers.Lifetime)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Lifetime"
+        },
+        {
+          "kind": "Attribute",
+          "target": "System.AttributeUsageAttribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.AttributeTargets, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Markers.Lifetime, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Markers/Lifetime.cs"
+      ],
+      "tags": [
+        "kind:enum",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Scoped"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Singleton"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Transient"
         }
       ]
     },
@@ -9607,32 +9948,9 @@
           ]
         },
         {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "LevelOf(Umpire.Config.UmpireConfig,System.String,Umpire.Messages.Handlers.MessageCheckLevel)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "NoHandlerKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "OnlyDefaultKey"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": [],
-          "access": "Internal",
-          "member": "LevelOf(Umpire.Config.UmpireConfig,System.String,Umpire.Messages.Handlers.MessageCheckLevel)"
+          "kind": "Implements",
+          "target": "Umpire.Config.IUmpireOptions, Umpire.Config",
+          "args": []
         },
         {
           "kind": "Expose",
@@ -9640,13 +9958,6 @@
           "args": [],
           "access": "Public",
           "member": "From(Umpire.Config.UmpireConfig)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.MessageCheckLevel, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "LevelOf(Umpire.Config.UmpireConfig,System.String,Umpire.Messages.Handlers.MessageCheckLevel)"
         },
         {
           "kind": "Expose",
@@ -9676,12 +9987,17 @@
         },
         {
           "kind": "Use",
-          "target": "System.Enum, netstandard",
+          "target": "Umpire.Config.ConfigKey, Umpire.Config",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
+          "target": "Umpire.Config.ConfigKeys, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.UmpireConfigReads, Umpire.Kernels",
           "args": []
         }
       ]
@@ -14823,7 +15139,7 @@
         },
         {
           "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
           "args": []
         }
       ]
@@ -15501,6 +15817,11 @@
         {
           "kind": "Use",
           "target": "System.Exception, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.FormatException, netstandard",
           "args": []
         },
         {
@@ -16552,6 +16873,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FromToml(Umpire.Serialization.ISerializer,System.Object)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
@@ -16573,10 +16901,24 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "FromToml(Umpire.Serialization.ISerializer,System.Object)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.Serialization.ISerializer, Umpire.Kernels",
           "args": [],
           "access": "Public",
           "member": "FromJson(Umpire.Serialization.ISerializer,System.Object,System.Func`2<System.Type,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Serialization.ISerializer, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "FromToml(Umpire.Serialization.ISerializer,System.Object)"
         },
         {
           "kind": "Expose",
@@ -16588,6 +16930,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Serialization.JsonFormat, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.TomlFormat, Umpire.Kernels",
           "args": []
         }
       ]
@@ -16611,6 +16958,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsStrict(System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Object, netstandard",
           "args": [],
           "access": "Public",
@@ -16622,6 +16976,13 @@
           "args": [],
           "access": "Internal",
           "member": "MissingValue(System.Type,System.Text.Json.Nodes.JsonObject)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "IsStrict(System.Text.Json.JsonSerializerOptions)"
         },
         {
           "kind": "Expose",
@@ -16792,6 +17153,11 @@
         {
           "kind": "Use",
           "target": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
           "args": []
         },
         {
@@ -17180,6 +17546,204 @@
         {
           "kind": "Use",
           "target": "Umpire.Serialization.Serializer, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.TomlFormat, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Serialization/TomlFormat.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Serialization.IFormat, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Node(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Nodes.JsonNode)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Source"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Text.Json.JsonSerializerOptions)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Options"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "ReadOptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Sections"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonSerializerOptions, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "WriteOptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Node(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Read(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": [],
+          "access": "Public",
+          "member": "Write(System.Text.Json.Nodes.JsonNode)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.ArgumentException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Boolean, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Double, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Globalization.CultureInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int64, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.NotSupportedException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.JsonNamingPolicy, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonArray, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Serialization.JsonNumberHandling, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.ConfigFloat, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.ConfigTable, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.TomlReader, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.SerializerJson, Umpire.Kernels",
           "args": []
         }
       ]

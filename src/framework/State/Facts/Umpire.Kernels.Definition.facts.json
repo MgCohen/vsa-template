@@ -2371,6 +2371,140 @@
       ]
     },
     {
+      "ref": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Paths/CheckOptions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Config.CheckOptions, Umpire.Kernels.Definition"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Config.IUmpireOptions, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ProjectChecks"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IgnoredFolderList"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IgnoredFolderList"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IgnoredFolders"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "In(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Mode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "References"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "In(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Config.UmpireConfig)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Config.UmpireConfig)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.ConfigKey, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.UmpireConfigReads, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Config.ConfigKey, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Config.FactsPaths, Umpire.Kernels.Definition",
       "local": true,
       "paths": [
@@ -2465,6 +2599,13 @@
           "args": []
         }
       ]
+    },
+    {
+      "ref": "Umpire.Config.IUmpireOptions, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
     },
     {
       "ref": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
@@ -2618,10 +2759,17 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
+          "target": "Umpire.Config.ConfigKey, Umpire.Config",
           "args": [],
           "access": "Public",
-          "member": "StatePathKey"
+          "member": "Check"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Config.ConfigKey, Umpire.Config",
+          "args": [],
+          "access": "Public",
+          "member": "Paths"
         },
         {
           "kind": "Expose",
@@ -2642,7 +2790,7 @@
           "target": "Umpire.Config.StatePaths, Umpire.Kernels.Definition",
           "args": [],
           "access": "Public",
-          "member": "Paths"
+          "member": "StatePaths"
         },
         {
           "kind": "Expose",
@@ -2904,13 +3052,25 @@
         "kind:class",
         "visibility:internal",
         "sealed",
-        "mutable:members:'State':'Facts':'Definitions':'Stamps'"
+        "mutable:members:'State':'Facts':'Definitions':'Stamps':'Artifacts'"
       ],
       "relations": [
         {
           "kind": "Base",
           "target": "System.Object, netstandard",
           "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Config.IUmpireOptions, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Artifacts"
         },
         {
           "kind": "Expose",
@@ -2942,13 +3102,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Table"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Config.StatePaths, Umpire.Kernels.Definition",
           "args": [],
           "access": "Public",
@@ -2963,6 +3116,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Config.ConfigKey, Umpire.Config",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
@@ -2970,11 +3128,23 @@
           "kind": "Use",
           "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.UmpireConfigReads, Umpire.Kernels",
+          "args": []
         }
       ]
     },
     {
       "ref": "Umpire.Config.UmpireConfig, Umpire.Config",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Config.UmpireConfigReads, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
@@ -3229,13 +3399,6 @@
           "args": [],
           "access": "Public",
           "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ArtifactsKey"
         },
         {
           "kind": "Expose",
