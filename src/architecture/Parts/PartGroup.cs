@@ -9,7 +9,8 @@ internal sealed class PartGroup : IPartChain {
         this.overlay = overlay;
     }
 
-    public IPartChain Add<T>() where T : Concept, new() => new PartGroup(parts.Select(p => In(p, part => part.Add<T>())), overlay);
+    public IPartChain Add<T>() where T : Concept, new() =>
+        new PartGroup(parts.Select(p => In(p, part => part.Add<T>())), overlay);
 
     public IPartChain AddGroup<T>(string? folder = null) where T : Concept, new() =>
         new PartGroup(parts.Select(p => In(p, part => part.Group<T>(folder, null))), overlay);
