@@ -18,25 +18,10 @@ static class Templates {
     const string SourceVersion = "$(UmpireVersion)";
     const string SourceNUnitVersion = "$(UmpireNUnitVersion)";
     const string SourceNUnitAdapterVersion = "$(UmpireNUnitAdapterVersion)";
-    const string SourceFolder = "$(UmpireFrameworkSourceDir)";
-    const string PackagePrefix = "Umpire.";
     const string PackageReference = "PackageReference";
     const string Include = "Include";
     const string VersionName = "Version";
     const string VersionOverride = "VersionOverride";
-    static readonly string[] projectOnlyMetadata = [
-        Include,
-        VersionName,
-        "ReferenceOutputAssembly",
-        "OutputItemType",
-        "SetTargetFramework",
-        "SkipGetTargetFrameworkProperties",
-        "GlobalPropertiesToRemove",
-        "AdditionalProperties",
-        "Properties",
-        "UndefineProperties",
-        "Targets",
-    ];
     static readonly string[] setupTemplates = [
         ".gitignore.template",
         ".umpireconfig",
@@ -129,30 +114,12 @@ static class Templates {
         foreach (var text in document.DescendantNodes().OfType<XText>()) {
             text.Value = Packaged(text.Value, version);
         }
-        foreach (var reference in document.Descendants().Where(IsSourceReference).ToList()) {
-            var file = Path.GetFileNameWithoutExtension(reference.Attribute(Include)!.Value.Replace('\\', '/'));
-            reference.ReplaceWith(new XElement(
-                reference.Name.Namespace + PackageReference,
-                new XAttribute(Include, file),
-                new XAttribute(VersionName, version),
-                reference.Attributes().Where(attribute => IsPackageMetadata(attribute.Name)),
-                reference.Nodes().Where(node => node is not XElement element || IsPackageMetadata(element.Name))));
-        }
     }
-
-    static bool IsPackageMetadata(XName name) => !projectOnlyMetadata.Contains(name.LocalName);
 
     static string Packaged(string value, string version) =>
         value.Replace(SourceVersion, version, StringComparison.Ordinal)
             .Replace(SourceNUnitVersion, ToolVersion.NUnit, StringComparison.Ordinal)
             .Replace(SourceNUnitAdapterVersion, ToolVersion.NUnitAdapter, StringComparison.Ordinal);
-
-    static bool IsSourceReference(XElement element) =>
-        element.Name.LocalName == "ProjectReference"
-        && (string?)element.Attribute(Include) is { } include
-        && include.StartsWith(SourceFolder, StringComparison.Ordinal)
-        && include.EndsWith(".csproj", StringComparison.Ordinal)
-        && Path.GetFileName(include.Replace('\\', '/')).StartsWith(PackagePrefix, StringComparison.Ordinal);
 
     static void WithOverrides(XDocument document) {
         foreach (var reference in document.Descendants().Where(IsPinnedReference)) {

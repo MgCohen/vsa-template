@@ -188,7 +188,15 @@ Rules of a task:
 2. A task adds. It does not remove, reorder or change a value of the app.
 3. A conflict is a by-hand task, with the fix in its message.
 4. The tool writes each file with `TextFile` (`src/tooling/Files/`). A new file is LF with no byte order mark. A changed file keeps its byte order mark and gets its dominant line ending: CRLF if the file has more CRLF lines than LF lines, else LF. The tool writes a changed file with `SafeFile`: it writes a temporary file, then replaces the file.
-5. A new XML element gets the indent of the first child element of the file. The tool edits an XML file (a project file, `nuget.config`) with `XDocument` and writes all of the XML again: each attribute gets double quotes and no spaces around `=`. The whitespace between the elements stays.
+5. A new XML element gets the indent of the first child element of the file. The tool edits an XML file (a project file, `nuget.config`) with `XDocument` (`XmlFile` in `src/tooling/Files/`) and writes all of the XML again. These format changes occur in all of the file:
+   - An empty element `<X/>` is written `<X />`. An element `<X></X>` stays.
+   - A `>` in an attribute value becomes `&gt;`.
+   - A multi-line attribute value becomes one line. Each line break becomes a space.
+   - A non-breaking space `&#160;` becomes the literal character.
+   - A declaration without an encoding gets `encoding="utf-8"`.
+   - Each attribute gets double quotes, no spaces around `=`, and one space before it.
+
+   The comments, the attribute order, the whitespace between the elements, the byte order mark and the line ends (rule 4) do not change.
 6. A changed JSON file keeps its indent, but the tool writes all of the JSON again in the indented form. So a JSON file with comments is a by-hand task.
 7. Two tasks can change one file. A task plans on the planned content of the tasks before it.
 8. A second run of `init` gives "done" for each task.
