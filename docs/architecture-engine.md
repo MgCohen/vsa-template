@@ -738,7 +738,7 @@ The table gives the severity in the mode `Error`.
 | `UMP030101` | 01 Build | Error | The build of the root project fails. The check job does not run its other operations |
 | `UMP030301` | 03 Blocks | Error | A block has more than one check entry |
 | `UMP030302` | 03 Blocks | Error | A check entry names a type that does not load or that is not a `Definition` |
-| `UMP030303` | 03 Blocks | Error | No check entry is at or above the project, and no `--block` is given. The run stops. Example: a console app with no app class and no `.umpireconfig` |
+| `UMP030303` | 03 Blocks | Error | No check entry is at or above the project, and no `--block` is given. The run stops. Example: a console app with no check entry |
 | `UMP030304` | 03 Blocks | Warning | A folder has a check entry in code and the key `umpire.architecture` in its `.umpireconfig`. The entry in code wins |
 | `UMP030305` | 03 Blocks | Warning | A project of the block has no Umpire package (see "Projects of a block") |
 | `UMP030306` | 03 Blocks | Warning | The block has more than one project and no `.umpireconfig` file |

@@ -2569,13 +2569,6 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "Credentials"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
           "member": "Root"
         },
         {

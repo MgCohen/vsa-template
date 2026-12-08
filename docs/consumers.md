@@ -100,7 +100,7 @@ Add the source and its token to the user NuGet config one time. Run the command 
 dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$GITHUB_TOKEN" --store-password-in-clear-text
 ```
 
-In GitHub Actions, run the same command before the restore, with the `GITHUB_TOKEN` of the workflow. If no config file has the token, restore fails with 401.
+In GitHub Actions, run the same command before the restore, with the `GITHUB_TOKEN` of the workflow. The checkout has a `nuget.config` with the source `umpire`, so run the command outside the checkout, for example after `cd ~`. If no config file has the token, restore fails with 401.
 
 ## An existing app
 
@@ -132,7 +132,7 @@ An app project is a normal .NET project: `<Project Sdk="Microsoft.NET.Sdk">`, or
 | Project | File |
 |---|---|
 | Web root project | `<PackageReference Include="Umpire.Web" Version="0.2.0" />` and `<PackageReference Include="Umpire.Engine" Version="0.2.0" PrivateAssets="all" />` |
-| Console root project | `Umpire.Vsa`, `Umpire.Console` and `Umpire.Engine` (`PrivateAssets="all"`). The app also needs a check entry, for example the app class `MyApp : App<VsaKernel>` (see "Two entries" in `blocks.md`). With no check entry, each build gives `UMP030303` |
+| Console root project | `Umpire.Vsa`, `Umpire.Console` and `Umpire.Engine` (`PrivateAssets="all"`). The app also needs a check entry, for example the app class `MyApp : App<VsaKernel>` (see "Entries of each kind" in `blocks.md`). With no check entry, each build gives `UMP030303` |
 | Definition project (`Definition/`) | `<PackageReference Include="Umpire.Vsa.Definition" Version="0.2.0" PrivateAssets="all" />` |
 | Test project (`*.Tests`) | `Umpire.Testing`, `NUnit` and `NUnit3TestAdapter`, with `OutputType` `Exe` and `EnableNUnitRunner` `true` |
 | Kernel of a pack variant, or a module library | `<PackageReference Include="Umpire.Vsa" Version="0.2.0" />` |
