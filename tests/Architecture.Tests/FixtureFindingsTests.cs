@@ -9,7 +9,6 @@ using Model = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
 public sealed class FixtureFindingsTests {
-    const string WriteKey = "UMPIRE_WRITE_FINDINGS";
 
     static readonly IReadOnlyDictionary<string, Func<CheckedApp>> Fixtures =
         new Dictionary<string, Func<CheckedApp>>(StringComparer.Ordinal) {
@@ -25,12 +24,13 @@ public sealed class FixtureFindingsTests {
     public void The_findings_of_a_fixture_do_not_change(string name) {
         var lines = Fixtures[name]().Findings().Select(Line).OrderBy(l => l, StringComparer.Ordinal).ToList();
         var file = Repo.Path("tests", "Architecture.Tests", "Findings", name + ".txt");
-        if (Environment.GetEnvironmentVariable(WriteKey) == "1") {
-            File.WriteAllText(file, string.Concat(lines.Select(line => line + "\n")));
-            Assert.Fail($"{WriteKey}=1 wrote {file}. Remove the variable, and run the test again.");
+        var expected = File.Exists(file) ? File.ReadAllLines(file) : [];
+        if (!lines.SequenceEqual(expected)) {
+            var actual = Path.Combine(TestContext.CurrentContext.WorkDirectory, name + ".actual.txt");
+            File.WriteAllText(actual, string.Concat(lines.Select(line => line + "\n")));
+            Assert.That(lines, Is.EqualTo(expected),
+                $"The findings changed. If the change is correct, copy {actual} over {file}.");
         }
-
-        Assert.That(lines, Is.EqualTo(File.ReadAllLines(file)), $"Set {WriteKey}=1 to write the expected findings again.");
     }
 
     [TestCaseSource(nameof(Names))]
