@@ -50,7 +50,8 @@ public sealed class RuleTests {
         var codes = StateHelpers.ModelChecks.All.SelectMany(check => check.Codes).ToList();
 
         Assert.Multiple(() => {
-            Assert.That(codes.Select(c => c.Id).Except([DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.SharedFolder]), Is.EquivalentTo(RuleCodes.All));
+            Assert.That(codes.Select(c => c.Id).Except([DataCodes.NoFacts, DataCodes.OldFacts, DataCodes.SharedFolder, DataCodes.OtherVersion]),
+                Is.EquivalentTo(RuleCodes.All));
             Assert.That(codes.Select(c => c.Id), Is.Unique);
             Assert.That(codes.Select(c => c.Title), Is.Unique);
         });
