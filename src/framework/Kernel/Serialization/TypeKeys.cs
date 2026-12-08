@@ -1,8 +1,8 @@
 namespace Umpire.Serialization;
 
 using System.Reflection;
-using System.Text;
 using Umpire.Kernels;
+using Umpire.Utility;
 
 static class TypeKeys {
     const string GroupMember = "Group";
@@ -19,7 +19,7 @@ static class TypeKeys {
             return name;
         }
         var suffix = BaseNameOf(baseType);
-        return Kebab(type.Name.Length > suffix.Length && type.Name.EndsWith(suffix, StringComparison.Ordinal)
+        return KebabCase.Of(type.Name.Length > suffix.Length && type.Name.EndsWith(suffix, StringComparison.Ordinal)
             ? type.Name.Substring(0, type.Name.Length - suffix.Length)
             : type.Name);
     }
@@ -35,18 +35,7 @@ static class TypeKeys {
                 && (space == name || space.StartsWith(name + ".", StringComparison.Ordinal)))
             .OrderByDescending(root => root.Namespace!.Length)
             .FirstOrDefault();
-        return Kebab(module is null ? AppTypes.NameOf(type) : AppTypes.NameOf(module));
-    }
-
-    public static string Kebab(string name) {
-        var text = new StringBuilder();
-        for (var i = 0; i < name.Length; i++) {
-            if (char.IsUpper(name[i]) && i > 0) {
-                text.Append('-');
-            }
-            text.Append(char.ToLowerInvariant(name[i]));
-        }
-        return text.ToString();
+        return KebabCase.Of(module is null ? AppTypes.NameOf(type) : AppTypes.NameOf(module));
     }
 
     public static string BaseNameOf(Type baseType) {

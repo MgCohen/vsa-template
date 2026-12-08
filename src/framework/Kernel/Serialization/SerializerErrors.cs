@@ -1,6 +1,7 @@
 namespace Umpire.Serialization;
 
 using Umpire.Messages.Contracts;
+using Umpire.Utility;
 
 static class SerializerErrors {
     public static Error NotFound(Type baseType, string? key, IEnumerable<string> keys) => new(
@@ -15,5 +16,5 @@ static class SerializerErrors {
 
     public static Error NotValid(string message) => new("value.not_valid", message);
 
-    static string CodeOf(Type baseType, string kind) => $"{TypeKeys.Kebab(TypeKeys.BaseNameOf(baseType))}.{kind}";
+    static string CodeOf(Type baseType, string kind) => $"{KebabCase.Of(TypeKeys.BaseNameOf(baseType))}.{kind}";
 }
