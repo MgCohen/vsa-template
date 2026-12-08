@@ -1,52 +1,38 @@
 {
-  "version": 8,
+  "version": 9,
+  "id": {"project": "SamplePack.Kernel"},
   "projectFile": "Templates/App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
   "types": [
     {
-      "ref": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel, SamplePack.Kernel",
-      "local": true,
+      "ref": "SampleApp.Packs.SamplePack.Kernel.SamplePackKernel",
       "paths": ["Templates/App/Packs/SamplePack/Kernel/SamplePackKernel.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        {"kind": "Base", "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition", "args": []}
+        "base Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
       ]
     },
     {
-      "ref": "System.Object, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Object@netstandard"
     },
     {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, SamplePack.Kernel",
-      "local": true,
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Kernels.Kernel, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.Kernel@Umpire.Kernels",
       "relations": [
-        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition",
       "relations": [
-        {"kind": "Base", "target": "Umpire.Kernels.Kernel, Umpire.Kernels", "args": []}
+        "base Umpire.Kernels.Kernel@Umpire.Kernels"
       ]
     }
-  ],
-  "id": {"project": "SamplePack.Kernel"}
+  ]
 }

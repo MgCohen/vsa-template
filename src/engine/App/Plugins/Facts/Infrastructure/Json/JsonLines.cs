@@ -35,7 +35,7 @@ public sealed class JsonLines(int width, IReadOnlyCollection<string> rowLists) {
     void Value(StringBuilder text, JsonNode? node, int indent, bool rows, string? key) {
         var start = indent + (key is null ? 0 : Scalar(key).Length + 2);
         switch (node) {
-            case JsonObject value when !rows && !(IsFlat(value) && Fits(start, value)):
+            case JsonObject value when !rows && !(key is not null && IsFlat(value) && Fits(start, value)):
                 Block(text, '{', '}', [.. value.Select(p => new Item(p.Key, p.Value))], indent, rows: false);
                 break;
             case JsonArray list when !rows && list.Count > 0 && (IsRowList(key) || !IsShort(start, list)):

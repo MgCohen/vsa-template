@@ -1,6 +1,7 @@
 namespace CheckModel.Tests;
 
 using System.Text;
+using System.Text.RegularExpressions;
 using StateHelpers;
 using Umpire.CheckModel;
 
@@ -37,24 +38,24 @@ public sealed class FactsFileTests {
         Assert.Multiple(() => {
             Assert.That(text.Split(["\"id\""], StringSplitOptions.None), Has.Length.EqualTo(2));
             Assert.That(text, Does.Contain("\"id\": {\"project\": \"Sample\"}"));
-            Assert.That(text, Does.Contain("\"version\": 8"));
+            Assert.That(text, Does.Contain("\"version\": 9"));
             Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
-            Assert.That(text, Does.Contain("\"kind\": \"Base\"").And.Contain("\"target\": \"Kit.Base`1, "));
+            Assert.That(text, Does.Contain("\"base Kit.Base`1@Kit<Sample.Note>\""));
         });
     }
 
     [Test]
     public void Each_key_is_on_its_own_line_and_each_relation_is_one_line() {
-        const string Tags = "      \"tags\": [\"kind:class\", \"visibility:public\", \"sealed\"],";
-        const string BaseRelation =
-            "        {\"kind\": \"Base\", \"target\": \"Kit.Base`1, Kit\", \"args\": [\"Sample.Note, Sample\"]},";
         var lines = StateText.Write(Sample()).Split('\n');
 
         Assert.Multiple(() => {
-            Assert.That(lines, Does.Contain(Tags));
-            Assert.That(lines, Does.Contain(BaseRelation));
-            var relations = lines.Where(line => line.TrimStart().StartsWith("{\"kind\": ", StringComparison.Ordinal));
+            Assert.That(lines, Does.Contain("      \"tags\": [\"kind:class\", \"visibility:public\", \"sealed\"],"));
+            Assert.That(lines, Does.Contain("        \"base Kit.Base`1@Kit<Sample.Note>\","));
+            var relations = lines.Where(line => Regex.IsMatch(line, "^        \"(base|implements|use) "));
             Assert.That(relations, Has.Exactly(5).Items);
+            Assert.That(lines, Does.Contain("      \"ref\": \"Sample.Note\","));
+            Assert.That(lines, Does.Contain("      \"local\": false"));
+            Assert.That(lines, Has.None.Contains("\"notCompiled\""));
         });
     }
 
@@ -104,5 +105,5 @@ public sealed class FactsFileTests {
 
     static IEnumerable<string> Names(string text) => text.Split('\n')
         .Where(line => line.TrimStart().StartsWith("\"ref\": ", StringComparison.Ordinal))
-        .Select(line => line.Trim().Substring("\"ref\": \"".Length).Split(',')[0]);
+        .Select(line => line.Trim().Substring("\"ref\": \"".Length).Split('"', '@')[0]);
 }
