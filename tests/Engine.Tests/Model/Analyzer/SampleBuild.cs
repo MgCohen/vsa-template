@@ -4,6 +4,7 @@ namespace CheckModel.Tests;
 
 using System.Collections.Immutable;
 using Facts.Infrastructure;
+using Operations.Domain.Shared;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
@@ -50,7 +51,7 @@ sealed class SampleBuild : IDisposable {
     }
 
     public void Save(
-        SampleDefinition definition, CheckMode mode = CheckMode.Error, IReadOnlyList<string>? sources = null) {
+        SampleDefinition definition, ReportMode mode = ReportMode.Error, IReadOnlyList<string>? sources = null) {
         Config($"umpire.architecture = \"{DefinitionName}\"\numpire.check.mode = \"{mode}\"\n");
         SampleState.Save(Layout.Folder, DefinitionName, definition, sources);
     }
@@ -60,7 +61,7 @@ sealed class SampleBuild : IDisposable {
 
     public string FactsFileOf(string project) => Layout.FactsFile(project, null, null);
 
-    public Report Check(CheckMode? mode = null) =>
+    public Report Check(ReportMode? mode = null) =>
         StateCheck.Run(StateFiles.Of(Block)!, new StateInput(Block) { Mode = mode }, ModelChecks.All);
 
     public string Write(string path, string text) {

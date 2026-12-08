@@ -3,6 +3,8 @@ namespace Umpire.CheckModel;
 using System.Text.RegularExpressions;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
+using Operations.Domain.Shared;
+using Operations.Infrastructure;
 using Umpire.Config;
 using Umpire.IO;
 
@@ -10,7 +12,7 @@ using Umpire.IO;
 // them from its earlier operations, and a check with no compile (--model true) finds them in State/. Libraries: library
 // facts that a caller gives in memory (the tests).
 public sealed record StateInput(string Block) {
-    public CheckMode? Mode { get; init; }
+    public ReportMode? Mode { get; init; }
     public IReadOnlyList<string>? Projects { get; init; }
     public IReadOnlyList<string>? InnerBlocks { get; init; }
     public IReadOnlyList<string>? IgnoredFolders { get; init; }
@@ -116,7 +118,7 @@ public static class StateModel {
         var config = UmpireConfig.Find(block);
         var inner = input.InnerBlocks ?? InnerOf(state, block);
         return new CheckConfig(
-            input.Mode ?? CheckModes.Of(CheckOptions.Of(config).Mode),
+            input.Mode ?? ReportModes.Of(CheckOptions.Of(config).Mode),
             Severities(config.Values()),
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
             input.IgnoredFolders ?? CheckOptions.Of(config).IgnoredFolderList,

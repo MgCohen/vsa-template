@@ -3,6 +3,7 @@ namespace Model.Infrastructure;
 using Facts.Domain.Shared.Compile;
 using Facts.Infrastructure;
 using Operations.Domain.Shared;
+using Operations.Infrastructure;
 using Umpire.CheckModel;
 using Umpire.Config;
 using Umpire.IO;
@@ -87,7 +88,7 @@ public static class ArchitectureLoader {
             return null;
         }
         var app = StateModel.Load(state, new StateInput(block) {
-            Mode = CheckModes.Parse(project.Model.Mode),
+            Mode = ReportModes.Parse(project.Model.Mode),
             Selected = name,
             Target = project.Model.Target,
             Current = facts.Current,

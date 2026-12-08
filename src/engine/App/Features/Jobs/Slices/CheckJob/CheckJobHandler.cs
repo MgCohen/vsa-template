@@ -24,7 +24,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
         var given = envelope.Message;
         ReportMode configured;
         try {
-            configured = CheckMode.Of(given.Mode, given.Folder);
+            configured = ReportModes.Of(given.Mode, given.Folder);
             options.Apply(CheckSettings.Of(
                 given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks, given.Definitions));
         } catch (Exception e) when (RunCodes.IsConfigError(e) && !given.FailFast) {

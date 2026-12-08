@@ -128,10 +128,10 @@ public sealed class TrustTests {
     [Test]
     public void The_mode_Warn_gives_warnings_and_the_mode_of_the_caller_wins() {
         using var build = Wrong();
-        build.Save(Traited, CheckMode.Warn);
+        build.Save(Traited, ReportMode.Warn);
 
         Assert.That(build.Check().HasErrors, Is.False);
-        Assert.That(build.Check(CheckMode.Error).HasErrors, Is.True);
+        Assert.That(build.Check(ReportMode.Error).HasErrors, Is.True);
     }
 
     static SampleBuild Wrong() {

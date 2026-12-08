@@ -18,9 +18,6 @@ public static class HookMismatch {
         var folder = arguments["block"] is { Length: > 0 } block ? block
             : arguments["project"] is { Length: > 0 } project ? project
             : Directory.GetCurrentDirectory();
-        ReportMode? given = Enum.TryParse<ReportMode>(arguments["mode"], ignoreCase: true, out var mode)
-            ? mode
-            : null;
-        return CheckMode.Of(given, folder);
+        return ReportModes.Of(ReportModes.Parse(arguments["mode"]), folder);
     }
 }

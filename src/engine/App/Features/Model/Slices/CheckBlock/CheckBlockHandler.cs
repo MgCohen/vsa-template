@@ -4,10 +4,8 @@ using Facts.Infrastructure;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.CheckModel;
-using Umpire.Config;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
-using CheckMode = Umpire.CheckModel.CheckMode;
 
 // The check reads only State/: the definition files and the facts. It makes the block settings from .umpireconfig at
 // each run. First it deletes each facts file whose project file does not exist (the clean step).
@@ -17,9 +15,6 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
         Task.FromResult<Result<CheckBlockResult>>(Check(envelope.Message));
 
     CheckBlockResult Check(CheckBlockCommand command) {
-        CheckMode? given = command.Mode is { } mode
-            ? mode == ReportMode.Error ? CheckMode.Error : CheckMode.Warn
-            : null;
         var block = Path.GetFullPath(command.Block);
         Report report;
         try {
@@ -34,7 +29,7 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
             } else {
                 state.Clean();
                 report = StateCheck.Run(state, new StateInput(block) {
-                    Mode = given ?? ConfiguredMode(block),
+                    Mode = ReportModes.Of(command.Mode, block),
                     Projects = command.Projects,
                     InnerBlocks = command.InnerBlocks,
                     IgnoredFolders = options.IgnoredFolders.Count > 0 ? options.IgnoredFolders : null,
@@ -47,18 +42,17 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
             report = new Report();
             report.Fail($"{e.GetType().Name}: {e.Message}");
         }
-        var effective = given ?? ConfiguredMode(block);
+        var mode = ReportModes.Of(command.Mode, block);
         var findings = report.Findings.Select(f => f with { Block = block }).ToList();
         if (report.Reason is { } reason) {
             findings.Add(new Finding(DataCodes.NoModel,
-                effective == CheckMode.Warn ? FindingSeverity.Warning : FindingSeverity.Error,
+                mode == ReportMode.Warn ? FindingSeverity.Warning : FindingSeverity.Error,
                 $"The check did not run to its end: {reason}") {
                 Kind = FindingKind.Data,
                 Block = block,
             });
         }
-        return new CheckBlockResult(findings, effective == CheckMode.Error ? ReportMode.Error : ReportMode.Warn);
+        return new CheckBlockResult(findings, mode);
     }
 
-    static CheckMode ConfiguredMode(string block) => CheckModes.Of(CheckOptions.Of(UmpireConfig.Find(block)).Mode);
 }
