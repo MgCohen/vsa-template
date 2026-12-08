@@ -37,6 +37,13 @@
       ]
     },
     {
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Collections.Generic.IEqualityComparer`1, netstandard",
       "local": false,
       "paths": [],
@@ -159,6 +166,45 @@
         {
           "kind": "Base",
           "target": "System.Exception, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter, System.Text.Json",
           "args": []
         }
       ]
@@ -835,19 +881,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Operations/IOperationConverter.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Kernels.ISettingsProvider, Umpire",
       "local": true,
       "paths": [
@@ -1192,57 +1225,6 @@
       "local": true,
       "paths": [
         "/_/framework/Kernel/Scan/OpenGenerics.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.Operation, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Operations/Operation.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Kernels.Operation, Umpire"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.Operation, Umpire",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.OperationSends, Umpire",
-      "local": true,
-      "paths": [
-        "/_/framework/Kernel/Operations/OperationSends.cs"
       ],
       "tags": [
         "kind:class",
@@ -1792,6 +1774,56 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Messages/Contracts/IRequest.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Messages/Contracts/IRequest.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IResponse, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Components/Messages/Contracts/IResponse.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire",
       "local": true,
       "paths": [
@@ -2113,6 +2145,25 @@
       "local": true,
       "paths": [
         "/_/framework/Kernel/Messages/Pipeline/FirstFault.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandledMessages, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Messages/Pipeline/HandledMessages.cs"
       ],
       "tags": [
         "kind:class",
@@ -3069,6 +3120,423 @@
         {
           "kind": "Attribute",
           "target": "Umpire.Markers.AutoRegisterAttribute, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Converter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/Converter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.ConverterBridge, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/ConverterBridge.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.ConverterBridge+Field`1, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/ConverterBridge.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Converter`1, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/Converter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Serialization.Converter, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Converter`1+KeyedType, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/Converter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Serialization.Converter`1+KeyedType, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.Converter`1+KeyedType, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.IFormat, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/IFormat.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:internal",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.ISerializer, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/ISerializer.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:internal",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.JsonFormat, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/JsonFormat.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Serialization.IFormat, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.RequestConverter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/RequestConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Serialization.Converter`1, Umpire",
+          "args": [
+            "Umpire.Messages.Contracts.IRequest, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Serialized, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/Serialized.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Serialization.Serialized, Umpire"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.Serialized, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.Serializer, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/Serializer.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Serialization.ISerializer, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerContext, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerContext.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerErrors, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerErrors.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerFormats, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerFormats.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+NameEnumConverter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverterFactory, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+OneName`1, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson+TextBoolConverter, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerJson.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Text.Json.Serialization.JsonConverter`1, System.Text.Json",
+          "args": [
+            "System.Boolean, netstandard"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "System.Boolean, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerServiceCollectionExtensions, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/SerializerServiceCollectionExtensions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Serialization.TypeKeys, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Serialization/TypeKeys.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
           "args": []
         }
       ]

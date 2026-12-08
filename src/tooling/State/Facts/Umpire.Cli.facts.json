@@ -5,13 +5,6 @@
   "filesWithNoType": [],
   "types": [
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
       "local": false,
       "paths": [],
@@ -19,7 +12,7 @@
       "relations": []
     },
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
       "local": false,
       "paths": [],
       "tags": [],
@@ -233,13 +226,6 @@
       ]
     },
     {
-      "ref": "System.Func`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Func`2, System.Runtime",
       "local": false,
       "paths": [],
@@ -338,6 +324,13 @@
       "relations": []
     },
     {
+      "ref": "System.IServiceProvider, System.ComponentModel",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.ISpanFormattable, System.Runtime",
       "local": false,
       "paths": [],
@@ -415,6 +408,13 @@
       "relations": []
     },
     {
+      "ref": "System.Reflection.BindingFlags, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Reflection.CustomAttributeExtensions, System.Runtime",
       "local": false,
       "paths": [],
@@ -422,21 +422,7 @@
       "relations": []
     },
     {
-      "ref": "System.Reflection.InterfaceMapping, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.MemberInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.MethodInfo, System.Runtime",
+      "ref": "System.Reflection.PropertyInfo, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -507,6 +493,13 @@
     },
     {
       "ref": "System.Text.Json.JsonException, System.Text.Json",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.Json.Nodes.JsonArray, System.Text.Json",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1129,7 +1122,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Checks.Slices.Check.CheckResponse, Umpire.Cli"
           ]
@@ -1157,13 +1155,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Checks.Slices.Check.CheckRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
@@ -1184,25 +1175,18 @@
           "member": "ModeOption"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Checks.Slices.Check.CheckResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Checks.Slices.Check.CheckRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Checks.Slices.Check.CheckResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -1246,7 +1230,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -1543,7 +1527,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Checks.Slices.Test.TestResponse, Umpire.Cli"
           ]
@@ -1564,13 +1553,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Checks.Slices.Test.TestRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
@@ -1584,25 +1566,18 @@
           "member": "ConfigurationOption"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Checks.Slices.Test.TestResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Checks.Slices.Test.TestRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Checks.Slices.Test.TestResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -1646,7 +1621,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -4973,7 +4948,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse, Umpire.Cli"
           ]
@@ -5008,13 +4988,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
@@ -5028,25 +5001,18 @@
           "member": "ModuleOption"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddCommand.AddCommandResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -5090,7 +5056,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -5226,7 +5192,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse, Umpire.Cli"
           ]
@@ -5247,24 +5218,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
           "member": "Form"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
         },
         {
           "kind": "Use",
@@ -5273,12 +5230,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddModule.AddModuleResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -5322,7 +5279,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -5458,7 +5415,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse, Umpire.Cli"
           ]
@@ -5479,24 +5441,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
           "member": "Form"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
         },
         {
           "kind": "Use",
@@ -5505,12 +5453,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPack.AddPackResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -5554,7 +5502,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -5690,7 +5638,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse, Umpire.Cli"
           ]
@@ -5711,24 +5664,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
           "member": "Form"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
         },
         {
           "kind": "Use",
@@ -5737,12 +5676,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddPlugin.AddPluginResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -5786,7 +5725,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -5922,7 +5861,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse, Umpire.Cli"
           ]
@@ -5957,13 +5901,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
@@ -5977,25 +5914,18 @@
           "member": "ModuleOption"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.AddRequest.AddRequestResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -6039,7 +5969,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -6259,7 +6189,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse, Umpire.Cli"
           ]
@@ -6276,7 +6211,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Sources"
+          "member": "Source"
         },
         {
           "kind": "Expose",
@@ -6297,14 +6232,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Sources"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
+          "member": "Source"
         },
         {
           "kind": "Expose",
@@ -6325,23 +6253,16 @@
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption, Umpire.Cli",
           "args": [],
           "access": "Public",
-          "member": "Source"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
+          "member": "SourceOption"
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.Init.InitRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.Init.InitResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -6385,7 +6306,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -6641,7 +6562,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse, Umpire.Cli"
           ]
@@ -6658,7 +6584,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Sources"
+          "member": "Source"
         },
         {
           "kind": "Expose",
@@ -6679,14 +6605,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Sources"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
+          "member": "Source"
         },
         {
           "kind": "Expose",
@@ -6700,23 +6619,16 @@
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption, Umpire.Cli",
           "args": [],
           "access": "Public",
-          "member": "Source"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
+          "member": "SourceOption"
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Scaffold.Slices.NewApp.NewAppResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -6760,7 +6672,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -6859,6 +6771,13 @@
           "member": "Usage(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"
         },
         {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Kernels.AppTypes)"
+        },
+        {
           "kind": "Use",
           "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
           "args": []
@@ -6891,6 +6810,16 @@
         {
           "kind": "Use",
           "target": "System.Threading.Tasks.Task, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForms, Umpire.Cli",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli",
           "args": []
         },
         {
@@ -6942,7 +6871,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Tool.Slices.Help.HelpResponse, Umpire.Cli"
           ]
@@ -6952,7 +6886,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -6963,17 +6897,10 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Commands"
-        },
-        {
-          "kind": "Expose",
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -6981,27 +6908,6 @@
           "args": [],
           "access": "Public",
           "member": "Args"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Features.Tool.Slices.Help.HelpRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Commands"
         },
         {
           "kind": "Expose",
@@ -7011,11 +6917,9 @@
           "member": "Form"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
+          "kind": "Use",
+          "target": "Umpire.Cli.Features.Tool.Slices.Help.HelpRequest, Umpire.Cli",
+          "args": []
         },
         {
           "kind": "Use",
@@ -7063,7 +6967,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -7199,17 +7103,15 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Tool.Slices.Version.VersionResponse, Umpire.Cli"
           ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Features.Tool.Slices.Version.VersionRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
         },
         {
           "kind": "Expose",
@@ -7219,13 +7121,6 @@
           "member": "Form"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": []
@@ -7233,6 +7128,11 @@
         {
           "kind": "Use",
           "target": "System.String, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.Features.Tool.Slices.Version.VersionRequest, Umpire.Cli",
           "args": []
         },
         {
@@ -7281,7 +7181,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -7497,17 +7397,15 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Versions.Slices.Doctor.DoctorResponse, Umpire.Cli"
           ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
         },
         {
           "kind": "Expose",
@@ -7517,13 +7415,6 @@
           "member": "Form"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": []
@@ -7531,6 +7422,11 @@
         {
           "kind": "Use",
           "target": "System.String, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.Features.Versions.Slices.Doctor.DoctorRequest, Umpire.Cli",
           "args": []
         },
         {
@@ -7579,7 +7475,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -7769,7 +7665,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": [
             "Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse, Umpire.Cli"
           ]
@@ -7790,13 +7691,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
@@ -7810,25 +7704,18 @@
           "member": "VersionOption"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Versions.Slices.Update.UpdateRequest, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
+          "target": "Umpire.Cli.Features.Versions.Slices.Update.UpdateResponse, Umpire.Cli",
           "args": []
         }
       ]
@@ -7872,7 +7759,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -7929,36 +7816,22 @@
           "kind": "Expose",
           "target": "System.Boolean, System.Runtime",
           "args": [],
-          "access": "Internal",
-          "member": "IsToolRequest(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Accepts(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
           "access": "Public",
           "member": "CancelsOnSignal(System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
           "args": [],
-          "access": "Public",
-          "member": "Names"
+          "access": "Internal",
+          "member": "Array(System.Collections.Generic.IEnumerable`1<System.String>)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Host.ToolCommands+ToolCommand>)"
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm>)"
         },
         {
           "kind": "Expose",
@@ -7966,6 +7839,13 @@
           "args": [],
           "access": "Internal",
           "member": "Find(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "ValuesOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -7993,13 +7873,6 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "LineOf(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
           "member": "Of(System.Collections.Generic.IReadOnlyList`1<System.Type>)"
         },
         {
@@ -8007,14 +7880,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>,System.IServiceProvider)"
         },
         {
           "kind": "Expose",
@@ -8025,10 +7891,24 @@
         },
         {
           "kind": "Expose",
+          "target": "System.IServiceProvider, System.ComponentModel",
+          "args": [],
+          "access": "Public",
+          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>,System.IServiceProvider)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Object, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>,System.IServiceProvider)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Array(System.Collections.Generic.IEnumerable`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -8042,7 +7922,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "KeyOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
+          "member": "ValuesOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -8063,28 +7943,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "LineOf(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Names"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>,System.IServiceProvider)"
         },
         {
           "kind": "Expose",
@@ -8095,17 +7954,17 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Type, System.Runtime",
+          "target": "System.Text.Json.Nodes.JsonArray, System.Text.Json",
           "args": [],
           "access": "Internal",
-          "member": "IsToolRequest(System.Type)"
+          "member": "Array(System.Collections.Generic.IEnumerable`1<System.String>)"
         },
         {
           "kind": "Expose",
-          "target": "System.Type, System.Runtime",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
           "args": [],
-          "access": "Public",
-          "member": "Accepts(System.Type)"
+          "access": "Internal",
+          "member": "ValuesOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -8113,27 +7972,6 @@
           "args": [],
           "access": "Public",
           "member": "Of(System.Collections.Generic.IReadOnlyList`1<System.Type>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Host.ToolCommands+ToolCommand, Umpire.Cli",
-          "args": [],
-          "access": "Internal",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Host.ToolCommands+ToolCommand>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Host.ToolCommands+ToolCommand, Umpire.Cli",
-          "args": [],
-          "access": "Internal",
-          "member": "Find(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Host.ToolCommands+ToolCommand, Umpire.Cli",
-          "args": [],
-          "access": "Internal",
-          "member": "all"
         },
         {
           "kind": "Expose",
@@ -8147,7 +7985,7 @@
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Internal",
-          "member": "KeyOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
+          "member": "ValuesOf(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -8165,41 +8003,40 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli",
           "args": [],
-          "access": "Public",
-          "member": "LineOf(Umpire.Kernels.Operation)"
+          "access": "Internal",
+          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm>)"
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli",
+          "args": [],
+          "access": "Internal",
+          "member": "Find(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli",
+          "args": [],
+          "access": "Internal",
+          "member": "all"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
           "args": [],
           "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Request(System.Collections.Generic.IReadOnlyList`1<System.String>,System.IServiceProvider)"
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.Dictionary`2, System.Collections",
+          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.KeyValuePair`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Func`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Globalization.CultureInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
           "args": []
         },
         {
@@ -8214,230 +8051,37 @@
         },
         {
           "kind": "Use",
+          "target": "System.StringComparison, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Contracts.Requests.IChildProcessRequest`1, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Contracts.Requests.IToolRequest`2, Umpire.Cli",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForms, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Host.ToolCommands+ToolCommand, Umpire.Cli",
-      "local": true,
-      "paths": [
-        "App/Host/ToolCommands.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:private",
-        "sealed",
-        "record"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Cli.Host.ToolCommands+ToolCommand, Umpire.Cli"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`2, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Create"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Create"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.InterfaceMapping, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Target(System.Reflection.InterfaceMapping,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.MethodInfo, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Target(System.Reflection.InterfaceMapping,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Target(System.Reflection.InterfaceMapping,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Request"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Host.ToolCommands+ToolCommand, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Form"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm,System.Func`2<Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall,System.Object>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Create"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, System.Runtime",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Func`1, System.Runtime",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandOption, Umpire.Cli",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Contracts.Requests.IToolRequest`2, Umpire.Cli",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Cli.Host.ToolConverter, Umpire.Cli",
-      "local": true,
-      "paths": [
-        "App/Host/ToolConverter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Host.ToolCommands, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Cli.Host.ToolCommands)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Type, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
           "args": []
         },
         {
@@ -8447,7 +8091,32 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.ISerializer, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.Serialized, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.TypeKeys, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Utility.KebabCase, Umpire.Kernels",
           "args": []
         }
       ]
@@ -8494,14 +8163,7 @@
           "target": "System.Boolean, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "CancelsOnSignal(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
+          "member": "CancelsOnSignal(System.Object)"
         },
         {
           "kind": "Expose",
@@ -8509,6 +8171,27 @@
           "args": [],
           "access": "Internal",
           "member": "line"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, System.ComponentModel",
+          "args": [],
+          "access": "Public",
+          "member": "RequestOf(System.IServiceProvider)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "CancelsOnSignal(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "RequestOf(System.IServiceProvider)"
         },
         {
           "kind": "Expose",
@@ -8523,13 +8206,6 @@
           "args": [],
           "access": "Public",
           "member": ".ctor(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
         },
         {
           "kind": "Expose",
@@ -8554,33 +8230,14 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Kernels.HostArguments, Umpire.Kernels",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
           "args": [],
           "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "CancelsOnSignal(Umpire.Kernels.Operation)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "OperationOf(System.Collections.Generic.IReadOnlyCollection`1<System.String>,System.String[],Umpire.Kernels.HostArguments)"
+          "member": "RequestOf(System.IServiceProvider)"
         },
         {
           "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "target": "System.Exception, System.Runtime",
           "args": []
         },
         {
@@ -8590,7 +8247,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Cli.Host.ToolConverter, Umpire.Cli",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.UmpireException, Umpire.Cli",
           "args": []
         },
         {
@@ -8600,7 +8257,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
           "args": []
         }
       ]
@@ -8694,12 +8351,17 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         }
       ]
@@ -8723,7 +8385,12 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -8734,15 +8401,8 @@
           "member": "Form"
         },
         {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "From(Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall)"
-        },
-        {
           "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         }
       ]
@@ -8779,7 +8439,7 @@
         },
         {
           "kind": "Implements",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -8986,6 +8646,106 @@
         {
           "kind": "Use",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForms, Umpire.Cli",
+      "local": true,
+      "paths": [
+        "App/Plugins/Commands/Domain/Shared/CommandForms.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "IsToolRequest(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Collections.Generic.IEnumerable`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Collections.Generic.IEnumerable`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "FormOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "IsToolRequest(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Collections.Generic.IEnumerable`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
+          "args": [],
+          "access": "Internal",
+          "member": "FormOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Collections.Generic.IEnumerable`1<System.Type>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, System.Linq",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.BindingFlags, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.PropertyInfo, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Cli.Plugins.Commands.Contracts.Requests.IToolRequest`2, Umpire.Cli",
           "args": []
         }
       ]
@@ -9352,10 +9112,10 @@
       ]
     },
     {
-      "ref": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
+      "ref": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli",
       "local": true,
       "paths": [
-        "App/Plugins/Commands/Domain/Shared/ToolCall.cs"
+        "App/Plugins/Commands/Domain/Shared/ToolForm.cs"
       ],
       "tags": [
         "kind:class",
@@ -9373,85 +9133,40 @@
           "kind": "Implements",
           "target": "System.IEquatable`1, System.Runtime",
           "args": [
-            "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli"
+            "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli"
           ]
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "target": "System.Type, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"
+          "member": ".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "target": "System.Type, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Args"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Commands"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Args"
+          "member": "Request"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm>)"
+          "member": ".ctor(System.Type,Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
           "args": [],
           "access": "Public",
-          "member": "Commands"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Input(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.CommandInput, Umpire.Cli",
-          "args": [],
-          "access": "Public",
-          "member": "Input(Umpire.Cli.Plugins.Commands.Domain.Shared.CommandForm)"
+          "member": "Form"
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolCall, Umpire.Cli",
+          "target": "Umpire.Cli.Plugins.Commands.Domain.Shared.ToolForm, Umpire.Cli",
           "args": []
         }
       ]
@@ -9670,7 +9385,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
           "args": []
         }
       ]
@@ -10272,13 +9987,6 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "Umpire.Kernels.IApp, Umpire.Kernels",
       "local": false,
       "paths": [],
@@ -10287,13 +9995,6 @@
     },
     {
       "ref": "Umpire.Kernels.IAppEntry`1, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
@@ -10314,13 +10015,6 @@
     },
     {
       "ref": "Umpire.Kernels.NoSettings, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.Operation, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
@@ -10376,7 +10070,56 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.ISerializer, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.Serialized, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.TypeKeys, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
@@ -10404,20 +10147,6 @@
     },
     {
       "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
       "local": false,
       "paths": [],
       "tags": [],
