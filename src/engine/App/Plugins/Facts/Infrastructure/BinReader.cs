@@ -250,7 +250,7 @@ public sealed class BinReader : IDisposable {
             return null;
         }
         var common = Enumerable.Range(0, folders.Min(f => f.Length))
-            .TakeWhile(i => folders.All(f => string.Equals(f[i], folders[0][i], StringComparison.OrdinalIgnoreCase)))
+            .TakeWhile(i => folders.All(f => string.Equals(f[i], folders[0][i], PathText.Comparison)))
             .Count();
         return common == 0 ? null : string.Join(Path.DirectorySeparatorChar.ToString(), folders[0].Take(common));
     }

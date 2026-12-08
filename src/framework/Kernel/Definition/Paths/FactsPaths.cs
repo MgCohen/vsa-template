@@ -1,5 +1,7 @@
 namespace Umpire.Config;
 
+using Umpire.IO;
+
 internal static class FactsPaths {
     public static string FolderOf(IEnumerable<string> paths) {
         var folders = paths.Where(IsOwn).Select(FolderPartsOf).ToList();
@@ -10,7 +12,7 @@ internal static class FactsPaths {
         foreach (var folder in folders.Skip(1)) {
             var length = 0;
             while (length < common.Length && length < folder.Length
-                && string.Equals(common[length], folder[length], StringComparison.OrdinalIgnoreCase)) {
+                && string.Equals(common[length], folder[length], PathText.Comparison)) {
                 length++;
             }
             common = [.. common.Take(length)];

@@ -17,7 +17,7 @@ public sealed record BinDll(
         return Documents
             .Where(System.IO.Path.IsPathRooted)
             .Select(System.IO.Path.GetFullPath)
-            .Any(file => file.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)
+            .Any(file => file.StartsWith(prefix, Umpire.IO.PathText.Comparison)
                 && !ReadOptions.IsIgnored(file.Substring(prefix.Length), ignoredFolders ?? []));
     }
 }
