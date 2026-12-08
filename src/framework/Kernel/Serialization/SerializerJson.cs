@@ -9,7 +9,7 @@ using Umpire.Messages.Contracts;
 static class SerializerJson {
     public static JsonSerializerOptions Options { get; } = new() {
         PropertyNameCaseInsensitive = true,
-        NumberHandling = JsonNumberHandling.AllowReadingFromString | JsonNumberHandling.AllowNamedFloatingPointLiterals,
+        NumberHandling = JsonNumberHandling.AllowReadingFromString,
         Converters = {
             new NameEnumConverter(),
             new TextBoolConverter(),

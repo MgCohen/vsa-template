@@ -2,13 +2,18 @@ namespace Umpire.Serialization;
 
 using System.Globalization;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.Json.Nodes;
 using Umpire.Config;
 
 sealed class TomlFormat : IFormat {
     const string Source = "the TOML text";
 
-    public JsonSerializerOptions ReadOptions => SerializerJson.Options;
+    public static JsonSerializerOptions Options { get; } = new(SerializerJson.Options) {
+        NumberHandling = SerializerJson.Options.NumberHandling | JsonNumberHandling.AllowNamedFloatingPointLiterals,
+    };
+
+    public JsonSerializerOptions ReadOptions => Options;
 
     public JsonSerializerOptions WriteOptions => SerializerJson.WriteOptions;
 
