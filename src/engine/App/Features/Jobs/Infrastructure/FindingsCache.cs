@@ -29,8 +29,8 @@ public sealed class FindingsCache {
     // It has no path, so a stamp does not change with the folder of the clone.
     public string Run => File is null ? "none" : "file";
 
-    // Folder: the folder of the job. Its root is the root of the paths in the file. With no folder (no project and no
-    // block), the job writes no findings file.
+    // Folder: the folder of the job. Its root is the root of the paths that the job writes, and the read root if the
+    // stored root does not exist. With no folder (no project and no block), the job writes no findings file.
     public static FindingsCache Of(OperationLog log, string findings, string bin, string folder) =>
         new(log, FindingsFile.PathOf(findings, bin), folder);
 

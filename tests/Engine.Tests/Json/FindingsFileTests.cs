@@ -77,12 +77,13 @@ public sealed class FindingsFileTests {
     }
 
     [Test]
-    public void The_cache_reads_the_paths_under_the_root_of_the_current_run() {
-        var block = Path.Combine(root, "Game");
+    public void After_the_clone_moved_the_cache_reads_the_paths_under_the_root_of_the_current_run() {
+        var old = Path.Combine(root, "Old");
+        var block = Path.Combine(old, "Game");
         var finding = new Finding("UMP020303", FindingSeverity.Warning, "text", Path.Combine(block, "A.cs")) {
             Kind = FindingKind.Rule, Block = block,
         };
-        FindingsFile.Write(File, root, [finding], new Dictionary<string, string> { [block] = "s1" });
+        FindingsFile.Write(File, old, [finding], new Dictionary<string, string> { [block] = "s1" });
         var moved = Path.Combine(root, "Moved");
         Directory.CreateDirectory(moved);
         var log = new OperationLog();
