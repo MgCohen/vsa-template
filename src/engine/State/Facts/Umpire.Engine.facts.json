@@ -27251,6 +27251,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "CheckOff"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "CouldNotRun"
         },
         {
