@@ -17,7 +17,9 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
         Task.FromResult<Result<CheckBlockResult>>(Check(envelope.Message));
 
     CheckBlockResult Check(CheckBlockCommand command) {
-        CheckMode? given = command.Mode is { } mode ? mode == ReportMode.Error ? CheckMode.Error : CheckMode.Warn : null;
+        CheckMode? given = command.Mode is { } mode
+            ? mode == ReportMode.Error ? CheckMode.Error : CheckMode.Warn
+            : null;
         var block = Path.GetFullPath(command.Block);
         Report report;
         try {

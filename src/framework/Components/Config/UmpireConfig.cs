@@ -6,9 +6,9 @@ using System.Globalization;
 public sealed class UmpireConfig {
     public const string FileName = ".umpireconfig";
     const char Separator = '.';
-    static readonly char[] ListSeparators = [',', ';'];
+    static readonly char[] listSeparators = [',', ';'];
 
-    static readonly ConcurrentDictionary<string, Read> Reads = new(
+    static readonly ConcurrentDictionary<string, Read> reads = new(
         Path.DirectorySeparatorChar == '\\' ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
     readonly ConfigTable root;
 
@@ -41,7 +41,7 @@ public sealed class UmpireConfig {
     }
 
     public static IReadOnlyList<string> List(string? text) =>
-        text is null ? [] : [.. text.Split(ListSeparators).Select(item => item.Trim()).Where(item => item.Length > 0)];
+        text is null ? [] : [.. text.Split(listSeparators).Select(item => item.Trim()).Where(item => item.Length > 0)];
 
     public string? Value(string path) => Text(Node(path));
 
@@ -62,15 +62,15 @@ public sealed class UmpireConfig {
 
     static UmpireConfig? Load(string file) {
         if (!File.Exists(file)) {
-            Reads.TryRemove(file, out _);
+            reads.TryRemove(file, out _);
             return null;
         }
         var written = File.GetLastWriteTimeUtc(file).Ticks;
-        if (Reads.TryGetValue(file, out var known) && known.Written == written) {
+        if (reads.TryGetValue(file, out var known) && known.Written == written) {
             return known.Config;
         }
         var config = Parse(File.ReadAllText(file), file);
-        Reads[file] = new Read(written, config);
+        reads[file] = new Read(written, config);
         return config;
     }
 

@@ -18,6 +18,9 @@ sealed class NodeConverter : Converter<IDataNode> {
 
     readonly IReadOnlyList<NodeForm> forms = [.. TypesOf(typeof(IDataNode).Assembly).Select(FormOf).OfType<NodeForm>()];
 
+    internal static string KeyOf(string name, JsonSerializerOptions options) =>
+        options.PropertyNamingPolicy?.ConvertName(name) ?? name;
+
     protected override Result<Type> GetType(SerializerContext context) {
         if (context.Content is not JsonNode) {
             context.Content = context.Format.Read(context.Content);
@@ -52,9 +55,6 @@ sealed class NodeConverter : Converter<IDataNode> {
         }
         return node.Count == 1 && node.ContainsKey(TypeKey) ? JsonValue.Create(value.Type) : node;
     }
-
-    internal static string KeyOf(string name, JsonSerializerOptions options) =>
-        options.PropertyNamingPolicy?.ConvertName(name) ?? name;
 
     static string? WordOf(object? content) => content switch {
         JsonValue value when value.TryGetValue<string>(out var word) => word,

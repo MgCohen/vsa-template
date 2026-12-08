@@ -18,7 +18,8 @@ public static class UmpireConfigReads {
         var read = serializer.FromToml<T>(table);
         return read.Error is { } error
             ? throw new InvalidOperationException(
-                $"The table [{name}] of {config.FilePath ?? "the TOML text"} does not fit {typeof(T).Name}: {error.Message}")
+                $"The table [{name}] of {config.FilePath ?? "the TOML text"} does not fit {typeof(T).Name}: "
+                + error.Message)
             : read.Value;
     }
 }
