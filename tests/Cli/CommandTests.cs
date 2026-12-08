@@ -8,6 +8,7 @@ using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 namespace Cli.Tests;
 
+[NonParallelizable]
 public sealed class CommandTests {
     [Test]
     public void EachToolRequestIsASealedRecordWithAFormInTheList() {
@@ -142,7 +143,7 @@ public sealed class CommandTests {
     static IReadOnlyList<string> FilesAfter(string[] args, string app) {
         var files = new List<string>();
         RunInFolder(args, app, inspect: folder => files.AddRange(Directory.GetFiles(folder, "*.cs", SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(folder, file).Replace('\\', '/'))));
+            .Select(file => Repo.SlashOf(folder, file))));
         return files;
     }
 

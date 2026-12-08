@@ -29,7 +29,7 @@ public sealed class ReferenceTrustTests {
 
     [Test]
     public void A_new_file_of_a_nested_project_is_not_hidden_by_a_compile_of_the_root() {
-        using var build = new SampleBuild("Root", "Data");
+        using var build = new SampleBuild();
         build.Save(Definition);
         build.Options["build_property.ProjectDir"] = build.Block;
         build.Write("Ui/Base.cs", "namespace Sample;\npublic class Base;\n");
@@ -50,7 +50,7 @@ public sealed class ReferenceTrustTests {
 
     [Test]
     public void A_new_file_of_a_nested_project_with_no_facts_file_does_not_lower_a_finding() {
-        using var build = new SampleBuild("Ui", "Data");
+        using var build = new SampleBuild();
         build.Options["build_property.ProjectDir"] = build.Block;
         build.Write("Tests/Tests.csproj", "");
         build.Write("Tests/First.cs", "class First;");
@@ -66,7 +66,7 @@ public sealed class ReferenceTrustTests {
 
     [Test]
     public void A_file_with_an_old_time_that_moves_into_the_project_lowers_the_finding() {
-        using var build = new SampleBuild("Ui", "Data");
+        using var build = new SampleBuild();
         build.Write("Data/Store.Part.txt", "namespace Sample;\npublic partial class Store;\n");
         Fill(build);
 
@@ -86,7 +86,7 @@ public sealed class ReferenceTrustTests {
 
     [Test]
     public void An_older_file_that_no_project_compiles_does_not_lower_a_finding() {
-        using var build = new SampleBuild("Ui", "Data");
+        using var build = new SampleBuild();
         build.Write("Data/Excluded.cs", "class Excluded;");
 
         Fill(build);
@@ -96,7 +96,7 @@ public sealed class ReferenceTrustTests {
 
     [Test]
     public void A_generated_base_with_no_file_does_not_lower_the_finding() {
-        using var build = new SampleBuild("Data");
+        using var build = new SampleBuild();
         build.Save(Definition);
         build.Write("Data/Store.cs", Store);
         build.Write("obj/Base.cs", "namespace Sample;\npublic class Base;\n");
@@ -115,7 +115,7 @@ public sealed class ReferenceTrustTests {
     };
 
     static SampleBuild Built() {
-        var build = new SampleBuild("Ui", "Data");
+        var build = new SampleBuild();
         Fill(build);
         return build;
     }

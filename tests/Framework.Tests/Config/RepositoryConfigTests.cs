@@ -3,6 +3,7 @@ using Tests.Shared;
 namespace Framework.Tests.Config;
 
 using Umpire.Config;
+using Umpire.IO;
 
 public sealed class RepositoryConfigTests {
     const string OutputFolder = "artifacts";
@@ -33,7 +34,7 @@ public sealed class RepositoryConfigTests {
 
     static IEnumerable<string> Files() =>
         Directory.EnumerateFiles(Repo.Root, UmpireConfig.FileName, SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(Repo.Root, file).Replace('\\', '/'))
+            .Select(file => PathText.SlashOf(Repo.Root, file))
             .Where(file => !file.Split('/').Any(part => part == OutputFolder || part.EndsWith('~')) && !file.StartsWith(".", StringComparison.Ordinal))
             .Order(StringComparer.Ordinal);
 }

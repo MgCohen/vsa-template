@@ -43,7 +43,7 @@ public sealed class FactsSaveTests {
 
     [Test]
     public void The_facts_give_the_kernel_chain_of_the_app_class() {
-        using var build = new SampleBuild("App");
+        using var build = new SampleBuild();
         build.Config("[umpire]\narchitecture = \"Sample.Other\"\n");
         build.Write("App/Kernels.cs", "namespace Umpire.Kernels;\npublic interface IAppEntry<TKernel>;\n"
             + "public abstract class Definition<TKernel>;\npublic abstract class Kernel;\n");
@@ -165,7 +165,7 @@ public sealed class FactsSaveTests {
     static ProjectFacts Saved(SampleBuild build, string name) => SampleBuild.Read(FactsFileOf(build, name));
 
     static SampleBuild Wrong() {
-        var build = new SampleBuild("Ui", "Data");
+        var build = new SampleBuild();
         build.Save(Samples.Layers with { Traits = [Samples.Static(Samples.Data)] });
         build.Write("Ui/Screen.cs", "namespace Sample;\npublic class Screen;\n");
         build.Write("Data/Store.cs", "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n");

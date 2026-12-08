@@ -2,7 +2,6 @@ using Tests.Shared;
 
 namespace EngineCore.Tests;
 
-using System.Runtime.CompilerServices;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Model.Infrastructure;
@@ -14,13 +13,14 @@ using Umpire.Architecture;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Config;
+using Umpire.IO;
 using Model = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 using FolderAlias = Umpire.Architecture.FolderAlias;
 using Definition = Umpire.Architecture.Definition;
 
 static class FixtureApps {
-    public static readonly string Root = FixtureRoot();
+    public static readonly string Root = Repo.Path("tests", "Fixtures", "Architecture");
 
     static readonly Lazy<CheckedApp> GoodMap = new(() => Load(new GoodDefinition(), AppContext.BaseDirectory, Block("GoodApp")));
     static readonly Lazy<CheckedApp> BadMap = new(() => Load(new BadDefinition(), AppContext.BaseDirectory, Block("BadApp")));
@@ -69,10 +69,7 @@ static class FixtureApps {
     }
 
     public static string Line(Finding finding) {
-        var file = Path.GetRelativePath(Root, finding.File!).Replace('\\', '/');
+        var file = PathText.SlashOf(Root, finding.File!);
         return $"{file}({finding.Line}): error {finding.Code}: {finding.Message}";
     }
-
-    static string FixtureRoot([CallerFilePath] string path = "") =>
-        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(path)!, "..", "Fixtures", "Architecture"));
 }

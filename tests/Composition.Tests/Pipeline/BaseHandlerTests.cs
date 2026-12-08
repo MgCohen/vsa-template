@@ -18,6 +18,9 @@ public sealed class BaseHandlerTests {
     [OneTimeTearDown]
     public void Dispose() => services.Dispose();
 
+    [SetUp]
+    public void ClearLog() => Log.Lines.Clear();
+
     [Test]
     public async Task A_derived_command_goes_to_the_handler_of_its_base() {
         var pipeline = Commands(typeof(ShapeHandler));

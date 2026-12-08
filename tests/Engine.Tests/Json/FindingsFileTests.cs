@@ -1,3 +1,4 @@
+using Tests.Shared;
 using Engine.Tests.Json.Sarif;
 using Jobs.Infrastructure;
 using Operations.Domain.Shared;
@@ -12,12 +13,11 @@ public sealed class FindingsFileTests {
 
     [SetUp]
     public void Start() {
-        root = Path.Combine(Path.GetTempPath(), "umpire-findings-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(root);
+        root = TempFolder.Create();
     }
 
     [TearDown]
-    public void Stop() => Directory.Delete(root, recursive: true);
+    public void Stop() => TempFolder.Delete(root);
 
     string File => Path.Combine(root, FindingsFile.Name);
 

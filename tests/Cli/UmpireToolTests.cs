@@ -1,7 +1,3 @@
-using System.Diagnostics;
-using System.Net;
-using System.Net.Sockets;
-using System.Text;
 using Tests.Shared;
 
 namespace Cli.Tests;
@@ -68,10 +64,10 @@ public sealed class UmpireToolTests {
         Assert.That(Directory.Exists(stamps) ? Directory.GetFiles(stamps, "*.stamp") : [], Is.Not.Empty, build.Output);
         Assert.That(Tool(app, "test", "-c", "Release").EnsureSuccess().Output,
             Does.Contain("failed: 0").And.Match(@"succeeded: [1-9]\d*"));
-        await RunAndCall(app, ct, async (client, output) => {
+        await RunAndCall(app, ct, async (client, running) => {
             Assert.That(await client.GetStringAsync("/api/billing/get-status", ct), Does.Contain("\"status\":\"Ready\""));
             var created = await client.PostAsync("/api/billing/create-invoice", null, ct);
-            Assert.That(created.IsSuccessStatusCode, Is.True, $"POST /api/billing/create-invoice gave {created.StatusCode}.\n{output}");
+            Assert.That(created.IsSuccessStatusCode, Is.True, $"POST /api/billing/create-invoice gave {created.StatusCode}.\n{running.Output}");
             var page = await client.GetStringAsync("/billing", ct);
             Assert.That(page, Does.Contain("<h1>Billing</h1>"));
             Assert.That(page, Does.Contain("Status: Ready"));
@@ -98,7 +94,7 @@ public sealed class UmpireToolTests {
         var artifacts = Path.Combine(app, "artifacts");
         Assert.That(File.Exists(Path.Combine(artifacts, "bin", "Hello", "release", "Hello.dll")), Is.True);
         var outputFoldersNextToCode = Directory.EnumerateDirectories(app, "*", SearchOption.AllDirectories)
-            .Select(folder => Path.GetRelativePath(app, folder).Replace('\\', '/'))
+            .Select(folder => Repo.SlashOf(app, folder))
             .Where(folder => !folder.StartsWith("artifacts", StringComparison.Ordinal))
             .Where(folder => Path.GetFileName(folder) is "bin" or "obj");
         Assert.That(outputFoldersNextToCode, Is.Empty);
@@ -203,55 +199,19 @@ public sealed class UmpireToolTests {
     }
 
     string NewApp(string name = "Hello") {
-        var globalPackages = Environment.GetEnvironmentVariable("NUGET_PACKAGES")
-            ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
-        Tool(root, "new", "app", name, "--source", LocalFeed.Path, "--source", globalPackages).EnsureSuccess();
+        Tool(root, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages).EnsureSuccess();
         return Path.Combine(root, name);
     }
 
     DotnetResult Tool(string folder, params string[] args) =>
         Dotnet.Run(folder, env, ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
 
-    async Task RunAndCall(string app, CancellationToken ct, Func<HttpClient, StringBuilder, Task> calls) {
-        var url = $"http://127.0.0.1:{FreePort()}";
-        var dll = Directory.GetFiles(Path.Combine(app, "artifacts", "bin", "Hello", "release"), "Hello.dll", SearchOption.AllDirectories).Single();
-        using var process = Dotnet.Start(app, env, dll, "--urls", url);
-        var output = new StringBuilder();
-        process.OutputDataReceived += (_, e) => { lock (output) { output.AppendLine(e.Data); } };
-        process.ErrorDataReceived += (_, e) => { lock (output) { output.AppendLine(e.Data); } };
-        process.BeginOutputReadLine();
-        process.BeginErrorReadLine();
-        try {
-            using var client = new HttpClient { BaseAddress = new Uri(url) };
-            await WaitUntilStarted(client, process, output, ct);
-            await calls(client, output);
-        } finally {
-            process.Kill(entireProcessTree: true);
-            await process.WaitForExitAsync(CancellationToken.None);
-        }
-    }
-
-    static readonly TimeSpan StartLimitForVirusScannedBuild = TimeSpan.FromMinutes(3);
-
-    static async Task WaitUntilStarted(HttpClient client, Process app, StringBuilder output, CancellationToken ct) {
-        var started = DateTime.UtcNow;
-        while (DateTime.UtcNow - started < StartLimitForVirusScannedBuild) {
-            Assert.That(app.HasExited, Is.False, () => $"The app stopped with exit code {app.ExitCode}.\n{output}");
-            try {
-                if ((await client.GetAsync("/", ct)).StatusCode == HttpStatusCode.OK) {
-                    TestContext.Out.WriteLine($"The app started in {(DateTime.UtcNow - started).TotalSeconds:0} s.");
-                    return;
-                }
-            } catch (HttpRequestException) {
-            }
-            await Task.Delay(500, ct);
-        }
-        Assert.Fail($"The app did not start in {StartLimitForVirusScannedBuild.TotalMinutes} minutes.\n{output}");
-    }
-
-    static int FreePort() {
-        using var listener = new TcpListener(IPAddress.Loopback, 0);
-        listener.Start();
-        return ((IPEndPoint)listener.LocalEndpoint).Port;
+    async Task RunAndCall(string folder, CancellationToken ct, Func<HttpClient, WebApp, Task> calls) {
+        var release = Path.Combine(folder, "artifacts", "bin", "Hello", "release");
+        var dll = Directory.GetFiles(release, "Hello.dll", SearchOption.AllDirectories).Single();
+        var process = Dotnet.Start(folder, env, dll, "--urls", WebApp.AnyPort);
+        await using var app = await WebApp.StartAsync(process, "/", ct);
+        using var client = new HttpClient { BaseAddress = app.Url };
+        await calls(client, app);
     }
 }

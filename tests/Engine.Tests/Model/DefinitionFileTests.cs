@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace CheckModel.Tests;
 
 using System.Text.RegularExpressions;
@@ -98,7 +100,7 @@ public sealed class DefinitionFileTests {
     }
 
     sealed class TempRoot : IDisposable {
-        readonly string folder = Directory.CreateTempSubdirectory("arch").FullName;
+        readonly string folder = TempFolder.Create();
 
         public TempRoot() {
             File.WriteAllText(Path.Combine(folder, ".umpireconfig"), "");
@@ -107,6 +109,6 @@ public sealed class DefinitionFileTests {
 
         public string State { get; }
 
-        public void Dispose() => Directory.Delete(folder, recursive: true);
+        public void Dispose() => TempFolder.Delete(folder);
     }
 }

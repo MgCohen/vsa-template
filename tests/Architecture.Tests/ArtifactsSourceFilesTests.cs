@@ -2,6 +2,7 @@ namespace EngineCore.Tests;
 
 using Facts.Infrastructure;
 using Umpire.Architecture;
+using Umpire.IO;
 
 public sealed class ArtifactsSourceFilesTests {
     const string ProjectOutput = "artifacts/obj/Host/debug";
@@ -34,5 +35,5 @@ public sealed class ArtifactsSourceFilesTests {
         Assert.That(Relative(sources["Host.Info"]), Is.EqualTo("App/Host/Host.AssemblyInfo.cs"));
     }
 
-    string Relative(Source source) => Path.GetRelativePath(project.Root, source.File).Replace('\\', '/');
+    string Relative(Source source) => PathText.SlashOf(project.Root, source.File);
 }

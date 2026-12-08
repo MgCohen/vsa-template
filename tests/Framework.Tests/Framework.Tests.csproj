@@ -23,6 +23,7 @@
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Gauges/Gauges.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Cached/Cached.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
+    <ProjectReference Include="$(RepoRoot)tests/Apps/Tests.Apps.csproj" />
     <ProjectReference Include="$(RepoRoot)src/framework/Components/Config/Umpire.Config.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
   </ItemGroup>

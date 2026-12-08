@@ -1,5 +1,6 @@
 namespace Framework.Tests.Host;
 
+using System.Collections.Concurrent;
 using Cached;
 using Gauges;
 using Gauges.Domain.Shared;
@@ -125,13 +126,20 @@ public sealed class PresenterEventTests {
         first.ServiceProvider.JoinRouter();
         second.ServiceProvider.JoinRouter();
         var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
-        var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        two.Changed += () => reached.TrySetResult();
+        var bells = new ConcurrentQueue<string?>();
+        var door = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        two.Changed += () => {
+            bells.Enqueue(two.Last);
+            if (two.Last == "door") {
+                door.TrySetResult();
+            }
+        };
 
         await Publish(first, "silent");
+        await Publish(first, "door");
 
-        Assert.That(await Task.WhenAny(reached.Task, Task.Delay(200)), Is.Not.SameAs(reached.Task));
-        Assert.That(two.Last, Is.Null);
+        await door.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        Assert.That(bells, Is.EqualTo(new[] { "door" }));
     }
 
     [Test]

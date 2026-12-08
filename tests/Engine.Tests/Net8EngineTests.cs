@@ -34,8 +34,5 @@ public sealed class Net8EngineTests {
         Assert.That(config, Does.Contain("\"Microsoft.NETCore.App\"").And.Not.Contain("Microsoft.AspNetCore.App"), config);
     }
 
-    static string EngineBin() {
-        var configuration = Path.GetFileName(AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
-        return Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration);
-    }
+    static string EngineBin() => Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", Repo.Configuration);
 }

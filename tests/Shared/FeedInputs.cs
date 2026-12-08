@@ -11,9 +11,6 @@ static class FeedInputs {
 
     public static string Hash(IReadOnlyList<string> packRoots, string packArguments) {
         var files = Files(packRoots);
-        if (files is null) {
-            return $"x{Guid.NewGuid():N}"[..10];
-        }
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         Add(hash, packArguments);
         Add(hash, Dotnet.Run(Repo.Root, null, "--version").Output.Trim());
@@ -25,22 +22,22 @@ static class FeedInputs {
         return Convert.ToHexString(hash.GetHashAndReset())[..10].ToLowerInvariant();
     }
 
-    static List<string>? Files(IReadOnlyList<string> packRoots) {
-        DotnetResult listed;
-        DotnetResult ignored;
-        try {
-            listed = Git.Run(Repo.Root, "ls-files", "-z", "--cached", "--others", "--exclude-standard");
-            ignored = Git.Run(Repo.Root, "ls-files", "-z", "--others", "--ignored", "--exclude-standard");
-        } catch (System.ComponentModel.Win32Exception) {
-            return null;
-        }
-        if (!listed.Succeeded || !ignored.Succeeded) {
-            return null;
-        }
+    static List<string> Files(IReadOnlyList<string> packRoots) {
+        var listed = ListFiles("--cached", "--others", "--exclude-standard");
+        var ignored = ListFiles("--others", "--ignored", "--exclude-standard");
         return [.. Lines(listed).Concat(Lines(ignored).Where(file => !IsBuildOutput(file)))
             .Where(file => IsInput(file, packRoots) && !file.Split('/')[..^1].Contains(StateFolder))
             .Distinct()
             .Order(StringComparer.Ordinal)];
+    }
+
+    static DotnetResult ListFiles(params string[] options) {
+        try {
+            return Git.Run(Repo.Root, ["ls-files", "-z", .. options]).EnsureSuccess();
+        } catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) {
+            throw new InvalidOperationException(
+                $"The hash of the local feed needs git in a clone of the repository ({Repo.Root}).", e);
+        }
     }
 
     static IEnumerable<string> Lines(DotnetResult listed) =>

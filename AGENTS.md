@@ -135,7 +135,8 @@ If more than one agent works in this repository (for example in worktrees), obey
 | `tests/Release.Tests/`   | Tests of the release archive, on the local feed                          |
 | `tests/Rules.Tests/`     | Tests of the code check through the analyzer entry (Roslyn analyzer test library) and of the formatting rules in a real build |
 | `tests/Fixtures/`        | Small modules and apps that tests use. They are not in `Umpire.slnx`, except Notes |
-| `tests/Shared/`          | Helpers: `Dotnet` (run the CLI), `LocalFeed` (pack), `Workspace` (consumer copy) |
+| `tests/Shared/`          | Helpers: `Dotnet` (run the CLI), `LocalFeed` (pack), `Workspace` (consumer copy), `WebApp` (start a web app) |
+| `tests/Apps/`            | Helpers of the in-process tests (`Tests.Apps`): `TestComposition` (compose an app on a host), `Compilations` (references for a Roslyn compilation). The consumer and release tests do not use it |
 
 Each first folder in `tests/Fixtures/` is one block:
 
@@ -159,19 +160,21 @@ A new test project goes in `tests/<Name>.Tests/`, then run `dotnet run solution.
 
 A consumer tests its own definition with `ArchitectureTest<TDefinition>` (`VsaArchitectureTest` for a VSA app): "this type in this folder binds to this part" and "this use is allowed". See "Tests of a definition" in `docs/architecture-engine.md`.
 
-`LocalFeed` packs all framework packages, with version `0.0.0-test`, one time for each hash of its inputs. The inputs are the files at the repository root and under `src/`, the pack arguments and the SDK version. The files are the files that git lists: tracked, untracked, and ignored outside the folders `artifacts`, `bin`, `obj` and `node_modules`. If a file changes while the pack runs, the next run does not use that pack. The feed is in `<temp>/umpire/f-<hash>/feed/`, with its NuGet cache in `<temp>/umpire/f-<hash>/nuget/`. All test processes use the same feed. A lock file (`f-<hash>.lock`) makes parallel test processes wait for one pack. A `Workspace` and the Cli tests restore from that feed with the NuGet cache of the feed, and the workspace itself is in a short temporary folder. On each first use, `LocalFeed` deletes the folders in `<temp>/umpire/` that no test used for two hours. If you add a packed input outside these folders, add it to the hash (`tests/Shared/FeedInputs.cs`).
+`LocalFeed` packs all framework packages, with version `0.0.0-test`, one time for each hash of its inputs. The inputs are the files at the repository root and under `src/`, the pack arguments and the SDK version. The files are the files that git lists: tracked, untracked, and ignored outside the folders `artifacts`, `bin`, `obj` and `node_modules`. The hash needs git: with no git, the tests stop with a message. If a file changes while the pack runs, the next run does not use that pack. The feed is in `<temp>/umpire/f-<hash>/feed/`, with its NuGet cache in `<temp>/umpire/f-<hash>/nuget/`. All test processes use the same feed. A lock file (`f-<hash>.lock`) makes parallel test processes wait for one pack. A `Workspace` and the Cli tests restore from that feed with the NuGet cache of the feed. A `Workspace` takes the other packages from the global packages folder that the restore of the repository fills, not from nuget.org, and the workspace itself is in a short temporary folder. On each first use, `LocalFeed` deletes the folders in `<temp>/umpire/` that no test used for two hours. If you add a packed input outside these folders, add it to the hash (`tests/Shared/FeedInputs.cs`).
 
 The public surface of `tests/Shared` (namespace `Tests.Shared`). Other test projects use it, so keep these names stable:
 
 | Member | Use |
 |--------|-----|
-| `Repo.Root`, `Repo.Path(params string[])` | The repository root, and a path in it |
+| `Repo.Root`, `Repo.Path(params string[])`, `Repo.Configuration`, `Repo.SlashOf(relativeTo, path)` | The repository root, a path in it, the build configuration folder of the test (`debug` or `release`), and a relative path with `/` (the path library `PathText.SlashOf`) |
 | `LocalFeed.Path`, `LocalFeed.NuGetCache`, `LocalFeed.Version`, `LocalFeed.Packages` | The feed folder (packs on first use of a new hash), the NuGet cache of the feed, `0.0.0-test`, the package ids. It packs each packable project under `LocalFeed.PackRoots` |
 | `Workspace.Create(string copyFrom)` | Copies a folder to `Src` and writes `global.json` in `Src` (the block folder), and `nuget.config`, `Directory.Build.props` and `Directory.Packages.props` in `Root` |
 | `workspace.Root`, `.Src`, `.Env`, `.Dotnet(params string[])`, `.Start(params string[])`, `.Dispose()` | Run dotnet in `Src` with the NuGet cache of the feed. `Dispose` deletes the workspace folder |
-| `Dotnet.Run(workDir, env, params string[])`, `Dotnet.Start(...)` | Run the dotnet CLI without the MSBuild variables of the test host |
+| `Dotnet.Run(workDir, env, params string[])`, `Dotnet.Start(...)`, `Dotnet.GlobalPackages` | Run the dotnet CLI without the MSBuild variables of the test host. `GlobalPackages` is the global NuGet packages folder (`NUGET_PACKAGES` or `~/.nuget/packages`) |
 | `DotnetResult(Command, ExitCode, Output)`, `.Succeeded`, `.EnsureSuccess()` | The result of a run |
-| `TempFolder.Create()`, `.Stable(name)`, `.Copy(from, to)`, `.Delete(path)` | Short temporary folders. `Stable` gives the same empty folder for the same name in each run |
+| `TempFolder.Create()`, `.Stable(name)`, `.Copy(from, to, skipFolder, keepTimes)`, `.Delete(path)` | Short temporary folders in `<temp>/umpire/`. Make each temporary folder of a test with `Create` or `Stable`. `Stable` gives the same empty folder for the same name and repository root in each run. `Copy` skips `bin`, `obj` and `artifacts` by default. `Delete` tries again for 1 s, then writes a message and continues |
+| `TempScope.Create()`, `.Path`, `.Dispose()` | A temporary folder of `TempFolder.Create` that `Dispose` deletes: `using var temp = TempScope.Create();` |
+| `WebApp.StartAsync(process, readyPath, ct)`, `WebApp.AnyPort`, `.Url`, `.Output`, `.DisposeAsync()` | A web app in a started dotnet process. Start it on `AnyPort` (port 0): `Url` is the address that the app logs. `StartAsync` returns when a GET of `readyPath` gives 200. The app must log an http "Now listening on:" line (log level Information for `Microsoft.Hosting.Lifetime`); with only https or other endpoints, `StartAsync` waits the full 3 min and fails. `DisposeAsync` stops the process tree |
 | `FixtureLock.Take(fixture)` | A lock across test processes for one folder of `tests/Fixtures/`. Take it in a test that changes a file of the fixture, and in a test that reads the files of the fixture while another test process can change them (for example the parity test and the copy of Notes) |
 
 ## Core principles

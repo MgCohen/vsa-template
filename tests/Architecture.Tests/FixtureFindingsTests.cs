@@ -1,15 +1,15 @@
+using Tests.Shared;
+
 namespace EngineCore.Tests;
 
-using System.Runtime.CompilerServices;
 using StateHelpers;
+using Umpire.IO;
 using Umpire.Vsa.Definition;
 using Model = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
 public sealed class FixtureFindingsTests {
     const string WriteKey = "UMPIRE_WRITE_FINDINGS";
-
-    static readonly string Repo = RepoRoot();
 
     static readonly IReadOnlyDictionary<string, Func<CheckedApp>> Fixtures =
         new Dictionary<string, Func<CheckedApp>>(StringComparer.Ordinal) {
@@ -24,7 +24,7 @@ public sealed class FixtureFindingsTests {
     [TestCaseSource(nameof(Names))]
     public void The_findings_of_a_fixture_do_not_change(string name) {
         var lines = Fixtures[name]().Findings().Select(Line).OrderBy(l => l, StringComparer.Ordinal).ToList();
-        var file = Path.Combine(Repo, "tests", "Architecture.Tests", "Findings", name + ".txt");
+        var file = Repo.Path("tests", "Architecture.Tests", "Findings", name + ".txt");
         if (Environment.GetEnvironmentVariable(WriteKey) == "1") {
             File.WriteAllText(file, string.Concat(lines.Select(line => line + "\n")));
             Assert.Fail($"{WriteKey}=1 wrote {file}. Remove the variable, and run the test again.");
@@ -55,10 +55,7 @@ public sealed class FixtureFindingsTests {
         [.. report.Findings.Select(f => f.ToString()).OrderBy(l => l, StringComparer.Ordinal)];
 
     static string Line(Finding finding) {
-        var file = finding.File is null ? "" : Path.GetRelativePath(Repo, finding.File).Replace('\\', '/');
+        var file = finding.File is null ? "" : PathText.SlashOf(Repo.Root, finding.File);
         return $"{file}({finding.Line},{finding.Column}): {finding.Severity} {finding.Code}: {finding.Message}";
     }
-
-    static string RepoRoot([CallerFilePath] string path = "") =>
-        Path.GetFullPath(Path.Combine(Path.GetDirectoryName(path)!, "..", ".."));
 }

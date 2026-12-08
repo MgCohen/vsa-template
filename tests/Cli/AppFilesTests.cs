@@ -8,6 +8,7 @@ using Umpire.Engine.Versions;
 
 namespace Cli.Tests;
 
+[NonParallelizable]
 public sealed class AppFilesTests {
     static readonly string V = ToolVersion.Current;
     string root = "";

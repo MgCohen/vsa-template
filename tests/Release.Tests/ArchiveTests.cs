@@ -167,7 +167,7 @@ public sealed class ArchiveTests {
     public void The_manifest_lists_each_file_of_the_four_parts() {
         var listed = Files().Select(PathOf);
         var inTree = Directory.GetFiles(tree, "*", SearchOption.AllDirectories)
-            .Select(file => Path.GetRelativePath(tree, file).Replace(Path.DirectorySeparatorChar, '/'))
+            .Select(file => Repo.SlashOf(tree, file))
             .Where(path => path is not "manifest.json" and not Notices);
 
         Assert.That(listed, Is.EquivalentTo(inTree));
