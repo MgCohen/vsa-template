@@ -75,7 +75,7 @@ dotnet umpire-engine.dll jobs build --bin Library/ScriptAssemblies --block .
 | `--project` | Optional. With no `--project`, the block search starts at `--block` |
 | Projects of the block | From `State/Facts/`. With facts files, the IDE `.csproj` files give no `UMP030305` or `UMP030306` |
 | `Definition/` with an asmdef | Valid if a facts file has its root in `Definition/`: no `UMP030308` |
-| Definition DLL | In `Library/ScriptAssemblies`, so `--bin` has it. No `umpire-definitions/` copy |
+| Definition DLL | In `Library/ScriptAssemblies`, so `--bin` has it. No `--definitions` |
 | Unity packages | No facts file: `Library/` and `Packages/` are ignored folders |
 
 ## Build output

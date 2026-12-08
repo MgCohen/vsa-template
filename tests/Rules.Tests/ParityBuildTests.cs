@@ -17,8 +17,10 @@ public sealed class ParityBuildTests : ShopBuildTests {
             + "public sealed class Order {\n    public int Count { get; set; }\n}\n");
 
         var compile = BuildWithNoRestore("-p:UmpireEngine=false", "--no-incremental");
+        var entries = Workspace.Dotnet(DefinitionEntries.Arguments("Shop.csproj")).EnsureSuccess();
         var job = Workspace.Dotnet("exec", "--roll-forward", "LatestMajor", Engine, "jobs", "check", "--project", Workspace.Src,
-            "--bin", Path.Combine(Workspace.Src, "artifacts", "bin", "Shop", "debug"));
+            "--bin", Path.Combine(Workspace.Src, "artifacts", "bin", "Shop", "debug"),
+            "--definitions", DefinitionEntries.Joined(entries));
 
         Assert.Multiple(() => {
             Assert.That(Findings(compile), Has.Some.StartsWith("Order.cs UMP020303"), compile.Output);

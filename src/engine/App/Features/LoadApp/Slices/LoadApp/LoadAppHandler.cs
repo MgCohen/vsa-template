@@ -22,7 +22,7 @@ sealed class LoadAppHandler(RunOptions options, IFactSource<DefinitionQuery, IDe
         var blocks = command.Blocks;
         var root = blocks.Current.Folder;
         var bin = command.Bin;
-        var loader = definitions.Read(new DefinitionQuery(bin.Bin, options.References));
+        var loader = definitions.Read(new DefinitionQuery(bin.Bin, options.References, options.Definitions));
         var skip = Names(command.Skip);
         var app = bin.AppDlls(root, skip);
         if (app.Count == 0) {

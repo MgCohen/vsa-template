@@ -11,6 +11,11 @@
     <_UmpireOwnBuildRemovedProperties>TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath</_UmpireOwnBuildRemovedProperties>
   </PropertyGroup>
 
+  <!-- The extension of a facts file (StateLayout.FactsExtension in C#): each build file uses this property. -->
+  <PropertyGroup>
+    <_UmpireFactsExtension>.facts.json</_UmpireFactsExtension>
+  </PropertyGroup>
+
   <!-- No commit SHA in a DLL of a Debug build. A State/ stamp hashes the app DLLs. With the SHA, each commit changes
        each DLL and each stamp, so the State/ files committed from a build are stale after their own commit (#508, #530). The
        SHA comes from two places: the informational version (in each configuration), and the SourceLink data of the PDB, whose

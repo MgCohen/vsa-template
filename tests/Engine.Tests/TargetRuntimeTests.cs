@@ -13,21 +13,22 @@ public sealed class TargetRuntimeTests {
 
     [Test]
     public void A_bin_of_a_net10_app_is_newer_than_a_net8_engine() {
-        var newer = TargetRuntime.NewerThan(AppContext.BaseDirectory, new Version(8, 0, 21));
+        var newer = TargetRuntime.NewerThan(AppContext.BaseDirectory, [], new Version(8, 0, 21));
 
         Assert.That(newer?.Runtime.Major, Is.EqualTo(10));
     }
 
     [Test]
     public void A_bin_of_a_net10_app_is_not_newer_than_a_net10_engine() =>
-        Assert.That(TargetRuntime.NewerThan(AppContext.BaseDirectory, new Version(10, 0, 0)), Is.Null);
+        Assert.That(TargetRuntime.NewerThan(AppContext.BaseDirectory, [], new Version(10, 0, 0)), Is.Null);
 
     [Test]
-    public void A_newer_dll_in_the_definitions_folder_is_found() {
+    public void A_newer_dll_of_the_definitions_is_found() {
         var bin = TempFolder.Create();
-        File.Copy(Notes, Path.Combine(Directory.CreateDirectory(BinReader.DefinitionsFolder(bin)).FullName, "Notes.dll"));
+        var definitions = Directory.CreateDirectory(Path.Combine(bin, "definitions")).FullName;
+        File.Copy(Notes, Path.Combine(definitions, "Notes.dll"));
 
-        Assert.That(TargetRuntime.NewerThan(bin, new Version(8, 0, 21))?.Runtime.Major, Is.EqualTo(10));
+        Assert.That(TargetRuntime.NewerThan(bin, [definitions], new Version(8, 0, 21))?.Runtime.Major, Is.EqualTo(10));
         TempFolder.Delete(bin);
     }
 

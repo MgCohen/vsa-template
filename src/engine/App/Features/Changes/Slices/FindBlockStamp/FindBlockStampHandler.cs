@@ -18,7 +18,7 @@ sealed class FindBlockStampHandler(IBus bus, RunOptions options) : CommandHandle
         if (!state.Value.HasState || options.Root is not { } root) {
             return new BlockStampResult([], false, null);
         }
-        var bin = StampBin.Of(block, command.Bin, root, options.IgnoredFolders);
+        var bin = StampBin.Of(block, command.Bin, root, options.IgnoredFolders, options.Definitions);
         var inputs = StampInputs.Of(state.Value, EngineBuild.Id(), StampRun.Of(command.Run, root, options), block.Key, bin);
         var same = state.Value.Saved is { } saved && saved.Id == state.Value.Path && saved.Value == inputs.Value();
         return new BlockStampResult([], same, inputs);

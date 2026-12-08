@@ -8,10 +8,17 @@ using Umpire.Architecture;
 
 public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
     readonly IReadOnlyList<string> folders;
+    readonly IReadOnlyDictionary<string, string> definitions;
     readonly AssemblyDependencyResolver? resolver;
+    readonly string bin;
 
-    public AppLoader(string bin, IReadOnlyList<string>? references = null) : base("umpire-app", isCollectible: false) {
-        folders = [bin, BinReader.DefinitionsFolder(bin), .. references ?? [], .. SharedFrameworks.Web() is { } web ? [web] : Array.Empty<string>()];
+    public AppLoader(
+        string bin, IReadOnlyList<string>? references = null, IReadOnlyList<string>? definitionEntries = null)
+        : base("umpire-app", isCollectible: false) {
+        folders = [.. references ?? [], .. SharedFrameworks.Web() is { } web ? [web] : Array.Empty<string>()];
+        definitions = DefinitionDlls.Of(bin, definitionEntries ?? [])
+            .ToDictionary(dll => Path.GetFileNameWithoutExtension(dll), StringComparer.OrdinalIgnoreCase);
+        this.bin = bin;
         var main = Directory.GetFiles(bin, "*.deps.json")
             .Select(deps => Path.Combine(bin, Path.GetFileName(deps)[..^".deps.json".Length] + ".dll"))
             .FirstOrDefault(File.Exists);
@@ -35,6 +42,8 @@ public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
             return null;
         }
         var path = resolver?.ResolveAssemblyToPath(assemblyName)
+            ?? InBin(assemblyName.Name + ".dll")
+            ?? definitions.GetValueOrDefault(assemblyName.Name!)
             ?? folders.Select(folder => Path.Combine(folder, assemblyName.Name + ".dll")).FirstOrDefault(File.Exists);
         return path is null ? null : LoadFromAssemblyPath(path);
     }
@@ -43,4 +52,6 @@ public sealed class AppLoader : AssemblyLoadContext, IDefinitionLoader {
 
     Type TypeOf(TypeName name) =>
         LoadFromAssemblyName(new AssemblyName(name.Assembly)).GetType(name.FullName, throwOnError: true)!;
+
+    string? InBin(string file) => File.Exists(Path.Combine(bin, file)) ? Path.Combine(bin, file) : null;
 }

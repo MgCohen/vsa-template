@@ -31,7 +31,7 @@ One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR th
 |---|---|
 | a build | `dotnet run solution.cs`, then `dotnet build Umpire.slnx --no-incremental` |
 | c warnings | The warning count of each file is not higher than on main |
-| d state | After a second build, `git status` shows no change in a `State/` folder or in `src/packages/BundleFacts/*.facts.json` |
+| d state | After a second build, `git status` shows no change in a `State/` folder |
 
 Part c compares with a cache of the main warnings:
 

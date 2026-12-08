@@ -154,12 +154,26 @@ public sealed class BlocksTests {
     }
 
     [Test]
-    public void The_engine_reads_the_definitions_in_the_definitions_folder_of_the_bin() {
-        using var temp = TempScope.Create();
-        var bin = temp.Path;
-        var definitions = Directory.CreateDirectory(BinReader.DefinitionsFolder(bin)).FullName;
-        foreach (var file in Directory.GetFiles(AppContext.BaseDirectory, "Umpire.*.dll")) {
-            File.Copy(file, Path.Combine(bin, Path.GetFileName(file)));
+    public void The_engine_reads_the_definitions_of_the_definitions_argument() {
+        var bin = TempFolder.Create();
+        try {
+            var definitions = Directory.CreateDirectory(Path.Combine(bin, "definitions")).FullName;
+            foreach (var file in Directory.GetFiles(AppContext.BaseDirectory, "Umpire.*.dll")) {
+                File.Copy(file, Path.Combine(bin, Path.GetFileName(file)));
+            }
+            foreach (var name in new[] { "Engine.Definition.dll", "Engine.Definition.pdb" }) {
+                File.Copy(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(definitions, name));
+            }
+
+            using var reader = PdbSources.Reader(bin, ReadOptions.None with { Definitions = [definitions] });
+            var found = reader.Index().Definitions.Single(d => d.Type.Assembly == "Engine.Definition");
+            var created = new AppLoader(bin, [], [definitions]).CreateDefinition(found.Type);
+
+            Assert.That(found.Folder, Is.EqualTo(Repo.Path("src", "engine")));
+            Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
+            Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineDefinition).FullName));
+        } finally {
+            TempFolder.Delete(bin);
         }
         foreach (var name in new[] { "Engine.Definition.dll", "Engine.Definition.pdb" }) {
             File.Copy(Path.Combine(AppContext.BaseDirectory, name), Path.Combine(definitions, name));

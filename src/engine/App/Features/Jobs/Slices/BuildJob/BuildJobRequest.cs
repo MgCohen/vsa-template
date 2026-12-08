@@ -19,7 +19,10 @@ public sealed record BuildJobRequest(
     bool? ProjectChecks = null,
     string State = "",
     string Findings = "",
-    string LibraryRoot = "")
-    : JobRequest<BuildJobReport>(Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State, LibraryRoot) {
+    string LibraryRoot = "",
+    string Definitions = "")
+    : JobRequest<BuildJobReport>(
+        Project, Bin, Block, Mode, Skip, FailFast, References, IgnoredFolders, ProjectChecks, State, LibraryRoot,
+        Definitions) {
     public static string Name => "build";
 }

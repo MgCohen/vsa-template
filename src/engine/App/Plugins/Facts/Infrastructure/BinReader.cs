@@ -12,7 +12,6 @@ public sealed class BinReader : IDisposable {
     public const string ArchitectureKey = "Umpire.Architecture";
     public const string RootKey = "Umpire.Root";
     const string BlockBase = "Umpire.Architecture.Block`1";
-    public const string DefinitionsName = "umpire-definitions";
     const string PackDefinition = "Umpire.Kernels.PackDefinition";
     const string KernelDefinitionBase = "Umpire.Kernels.Definition`1";
     const string UmpirePrefix = "Umpire";
@@ -28,19 +27,18 @@ public sealed class BinReader : IDisposable {
     public BinReader(string bin, ReadOptions? options = null) {
         this.bin = bin;
         this.options = options ?? ReadOptions.None;
-        dlls = [.. ReferencesFirst(bin, this.options.References)];
+        dlls = [.. ReferencesFirst(bin, this.options.References, this.options.Definitions)];
         projects = DepsFile.ProjectAssemblies(bin);
         var shared = SharedFrameworks.Folders().SelectMany(folder => Directory.GetFiles(folder, "*.dll"));
         context = new MetadataLoadContext(new PathAssemblyResolver(dlls.Concat(shared)));
     }
 
-    public static IEnumerable<string> ReferencesFirst(string bin, IReadOnlyList<string> references) {
-        var own = Dlls([bin, DefinitionsFolder(bin)]).ToList();
+    public static IEnumerable<string> ReferencesFirst(
+        string bin, IReadOnlyList<string> references, IReadOnlyList<string> definitions) {
+        var own = Dlls([bin]).Concat(DefinitionDlls.Of(bin, definitions)).ToList();
         var names = own.Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
         return Dlls(references).Where(dll => !names.Contains(Path.GetFileName(dll))).Concat(own);
     }
-
-    public static string DefinitionsFolder(string bin) => Path.Combine(bin, DefinitionsName);
 
     static IEnumerable<string> Dlls(IEnumerable<string> folders) =>
         folders.Where(Directory.Exists)

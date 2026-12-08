@@ -282,9 +282,10 @@ public sealed class OneLineBuildTests {
     [Test]
     public void The_root_project_gives_the_definition_of_the_pack_only_to_the_check() {
         var bin = Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug");
+        var entries = workspace.Dotnet(DefinitionEntries.Arguments("OneLine.csproj")).EnsureSuccess();
         Assert.Multiple(() => {
             foreach (var dll in new[] { "Umpire.Definition.dll", "Umpire.Vsa.Definition.dll" }) {
-                Assert.That(File.Exists(Path.Combine(bin, "umpire-definitions", dll)), Is.True, dll);
+                Assert.That(DefinitionEntries.Dlls(entries, dll), Is.Not.Empty, dll);
                 Assert.That(File.Exists(Path.Combine(bin, dll)), Is.False, dll);
             }
         });

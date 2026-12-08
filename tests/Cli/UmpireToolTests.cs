@@ -148,7 +148,8 @@ public sealed class UmpireToolTests {
 
         Dotnet.Run(app, env, "build", "Shop.slnx").EnsureSuccess();
         var bin = Path.Combine(app, "artifacts", "bin", "Shop", "debug");
-        Assert.That(File.Exists(Path.Combine(bin, "umpire-definitions", "Shop.Definition.dll")), Is.True);
+        var entries = Dotnet.Run(app, env, DefinitionEntries.Arguments("Shop.csproj")).EnsureSuccess();
+        Assert.That(DefinitionEntries.Dlls(entries, "Shop.Definition.dll"), Is.Not.Empty);
         Assert.That(File.Exists(Path.Combine(bin, "Shop.Definition.dll")), Is.False);
     }
 

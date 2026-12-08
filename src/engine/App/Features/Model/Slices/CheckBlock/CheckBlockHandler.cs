@@ -1,5 +1,6 @@
 namespace Model.Slices.CheckBlock;
 
+using Facts.Infrastructure;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.CheckModel;
@@ -37,6 +38,7 @@ sealed class CheckBlockHandler(IEnumerable<ArchCheck> checks, RunOptions options
                     IgnoredFolders = options.IgnoredFolders.Count > 0 ? options.IgnoredFolders : null,
                     Definition = command.Definition,
                     Bin = command.Bin,
+                    Definitions = command.Bin is { } bin ? DefinitionDlls.Of(bin, options.Definitions) : [],
                 }, checks);
             }
         } catch (Exception e) when (e is not OperationCanceledException) {

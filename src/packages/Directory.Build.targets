@@ -21,19 +21,41 @@
     </ItemGroup>
   </Target>
 
-  <!-- Each bundle packs the facts of its DLL (BundleFacts/<Assembly>.facts.json, CR35) next to the DLL, in lib/<tfm>/. -->
+  <!-- The facts of each bundle DLL (CR35): the engine job "bundle" merges the facts files of the parts of each bundle into one
+       <Bundle>.facts.json in _UmpireBundleFactsDir. The merge needs the parts of all bundles, and a part builds with the
+       analyzer, which builds on the bundles. So only a pack runs the merge, never a build: the parts and the source engine
+       build first in the normal mode, with no check. -->
   <PropertyGroup>
-    <_UmpireBundleFactsFile>$(MSBuildThisFileDirectory)BundleFacts/$(AssemblyName).facts.json</_UmpireBundleFactsFile>
+    <_UmpireBundleFactsDir>$(IntermediateOutputPath)bundle-facts/</_UmpireBundleFactsDir>
+    <_UmpireBundleBuildProperties>UmpireCheck=false</_UmpireBundleBuildProperties>
+    <_UmpireBundleBuildRemoved>TargetFramework;RuntimeIdentifier;_UmpireUseBundle</_UmpireBundleBuildRemoved>
   </PropertyGroup>
-  <ItemGroup Condition="'$(IsPackable)' != 'false' and Exists('$(_UmpireBundleFactsFile)')">
-    <None Include="$(_UmpireBundleFactsFile)" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
-  </ItemGroup>
-  <!-- The bundle output also holds the file next to the DLL, so each project that references the bundle (the engine of the
-       package Umpire.Engine) copies it with the DLL (AllowedReferenceRelatedFileExtensions). -->
-  <Target Name="_UmpireCopyBundleFactsToOutput" AfterTargets="CopyFilesToOutputDirectory"
-          Condition="'$(IsPackable)' != 'false' and Exists('$(_UmpireBundleFactsFile)')">
-    <Copy SourceFiles="$(_UmpireBundleFactsFile)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true">
-      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
-    </Copy>
+  <Target Name="_UmpireBundleFactsLine" Outputs="%(UmpireBundle.Identity)">
+    <MSBuild Projects="@(UmpireBundle->Metadata('Parts'))" Targets="Build"
+             Properties="$(_UmpireBundleBuildProperties)" RemoveProperties="$(_UmpireBundleBuildRemoved)">
+      <Output TaskParameter="TargetOutputs" ItemName="_UmpireBundlePart" />
+    </MSBuild>
+    <PropertyGroup>
+      <_UmpireBundleName>%(UmpireBundle.Identity)</_UmpireBundleName>
+    </PropertyGroup>
+    <ItemGroup>
+      <_UmpireBundleLine Include="@(_UmpireBundlePart->'$(_UmpireBundleName)|%(RootDir)%(Directory)%(Filename)$(_UmpireFactsExtension)')" />
+      <_UmpireBundlePart Remove="@(_UmpireBundlePart)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="UmpireBundleFacts" DependsOnTargets="_UmpireBundleFactsLine">
+    <MSBuild Projects="$(UmpireRoot)src/engine/Entries/Console/Engine.Console.csproj" Targets="Build"
+             Properties="$(_UmpireBundleBuildProperties)" RemoveProperties="$(_UmpireBundleBuildRemoved)">
+      <Output TaskParameter="TargetOutputs" ItemName="_UmpireBundleEngine" />
+    </MSBuild>
+    <WriteLinesToFile File="$(IntermediateOutputPath)bundle-facts.list" Lines="@(_UmpireBundleLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <Exec Command="dotnet &quot;@(_UmpireBundleEngine)&quot; jobs bundle --bin &quot;$(_UmpireBundleFactsDir.TrimEnd('\').TrimEnd('/'))&quot; --sources &quot;$(IntermediateOutputPath)bundle-facts.list&quot;" />
+  </Target>
+  <!-- Each bundle packs the facts of its DLL next to the DLL, in lib/<tfm>/. -->
+  <Target Name="_UmpireBundleFactsInPackage" BeforeTargets="_GetPackageFiles" DependsOnTargets="UmpireBundleFacts"
+          Condition="'@(_UmpireThisBundle)' != ''">
+    <ItemGroup>
+      <None Include="$(_UmpireBundleFactsDir)$(AssemblyName)$(_UmpireFactsExtension)" Pack="true" PackagePath="lib/$(TargetFramework)" Visible="false" />
+    </ItemGroup>
   </Target>
 </Project>

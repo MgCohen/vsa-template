@@ -20,11 +20,12 @@ sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuer
     }
 
     Result<FindBlocksResult> Find(FindBlocksCommand command, string project, IReadOnlyDictionary<string, ProjectSources> projects) {
-        if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin)) is { } newer) {
+        if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin), options.Definitions) is { } newer) {
             return new Error(FindBlocksCommand.NewerRuntime, NewerRuntime(newer));
         }
         var read = new ReadOptions(options.References, options.IgnoredFolders) {
             Projects = LibrarySources.With(projects, Path.GetFullPath(command.Bin), command.LibraryRoot),
+            Definitions = options.Definitions,
         };
         using var facts = bins.Read(new BinQuery(Path.GetFullPath(command.Bin), read));
         var bin = facts.Index;
