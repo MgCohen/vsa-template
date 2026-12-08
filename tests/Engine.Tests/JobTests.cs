@@ -147,7 +147,8 @@ public sealed class JobTests {
         try {
             var build = () => HostBuilds.Build(host, new EngineApp(), RunEngineTests.EngineModules());
 
-            Assert.That(build, Throws.InvalidOperationException.With.Message.Contains("No Request has the key 'jobs/compile'"));
+            Assert.That(
+                build, Throws.InvalidOperationException.With.Message.Contains("No Request has the key 'jobs/compile'"));
         } finally {
             host.Dispose();
         }
