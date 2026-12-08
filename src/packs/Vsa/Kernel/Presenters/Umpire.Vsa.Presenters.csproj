@@ -9,7 +9,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
   </ItemGroup>
-  <!-- The registration of the layer uses AppTypes (Umpire.Kernels). Not private: a module project of this layer uses the markers of Umpire.Kernels, for example [AutoRegister]. -->
+  <!-- The registration of the layer uses AppTypes (Umpire.Kernels). -->
   <ItemGroup>
     <ProjectReference Include="../../../../framework/Kernel/Umpire.Kernels.csproj" />
   </ItemGroup>
