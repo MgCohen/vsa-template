@@ -18637,12 +18637,12 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Infrastructure.CheckMode, Umpire.Engine",
+          "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
+          "target": "Operations.Infrastructure.ReportModes, Umpire.Engine",
           "args": []
         },
         {
@@ -19210,13 +19210,6 @@
           "kind": "Expose",
           "target": "Jobs.Slices.CheckJob.CheckJobReport, Umpire.Engine",
           "args": [],
-          "access": "Internal",
-          "member": "Run(Jobs.Slices.CheckJob.CheckJobRequest,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Jobs.Slices.CheckJob.CheckJobReport, Umpire.Engine",
-          "args": [],
           "access": "Public",
           "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Jobs.Slices.CheckJob.CheckJobRequest>)"
         },
@@ -19240,13 +19233,6 @@
           "args": [],
           "access": "Internal",
           "member": "Check(Jobs.Slices.CheckJob.CheckJobRequest,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Jobs.Slices.CheckJob.CheckJobRequest, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(Jobs.Slices.CheckJob.CheckJobRequest,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -19327,13 +19313,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Threading.CancellationToken, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(Jobs.Slices.CheckJob.CheckJobRequest,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Threading.Tasks.Task, netstandard",
           "args": [],
           "access": "Internal",
@@ -19352,13 +19331,6 @@
           "args": [],
           "access": "Internal",
           "member": "Block(Jobs.Slices.CheckJob.CheckJobRequest,Blocks.Slices.FindBlocks.FindBlocksCommand,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(Jobs.Slices.CheckJob.CheckJobRequest,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -19475,12 +19447,12 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Infrastructure.CheckMode, Umpire.Engine",
+          "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
+          "target": "Operations.Infrastructure.ReportModes, Umpire.Engine",
           "args": []
         },
         {
@@ -21749,6 +21721,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Infrastructure.ReportModes, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.ArgumentException, netstandard",
           "args": []
         },
@@ -21815,11 +21792,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.CheckInput, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.CheckModes, Umpire.Engine",
           "args": []
         },
         {
@@ -22947,13 +22919,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "ConfiguredMode(System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Threading.Tasks.Task`1, netstandard",
           "args": [],
           "access": "Public",
@@ -22965,13 +22930,6 @@
           "args": [],
           "access": "Public",
           "member": ".ctor(System.Collections.Generic.IEnumerable`1<Umpire.CheckModel.ArchCheck>,Operations.Infrastructure.RunOptions)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "ConfiguredMode(System.String)"
         },
         {
           "kind": "Expose",
@@ -23010,6 +22968,11 @@
         {
           "kind": "Use",
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Operations.Infrastructure.ReportModes, Umpire.Engine",
           "args": []
         },
         {
@@ -23054,12 +23017,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Threading.Tasks.Task, netstandard",
+          "target": "System.String, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.CheckModel.CheckModes, Umpire.Engine",
+          "target": "System.Threading.Tasks.Task, netstandard",
           "args": []
         },
         {
@@ -23085,16 +23048,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.StateInput, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
           "args": []
         }
       ]
@@ -23850,11 +23803,6 @@
         },
         {
           "kind": "Use",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Collections.Generic.Dictionary`2, netstandard",
           "args": []
         },
@@ -23886,11 +23834,6 @@
         {
           "kind": "Use",
           "target": "System.Type, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
           "args": []
         },
         {
@@ -26500,68 +26443,6 @@
       ]
     },
     {
-      "ref": "Operations.Infrastructure.CheckMode, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Plugins/Operations/Infrastructure/CheckMode.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Configured(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Enum, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
       "local": true,
       "paths": [
@@ -27202,6 +27083,103 @@
       ]
     },
     {
+      "ref": "Operations.Infrastructure.ReportModes, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Operations/Infrastructure/ReportModes.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Default"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Nullable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Parse(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.CheckOptions, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.UmpireConfig, Umpire.Config",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Operations.Infrastructure.RunCodes, Umpire.Engine",
       "local": true,
       "paths": [
@@ -27306,7 +27284,7 @@
         "kind:class",
         "visibility:public",
         "sealed",
-        "mutable:members:'FailFast':'References':'IgnoredFolders':'ProjectChecks':'State':'ConfiguredState':'ConfiguredRoot':'Configs':'Definitions'"
+        "mutable:members:'FailFast':'Settings':'State'"
       ],
       "relations": [
         {
@@ -27319,7 +27297,14 @@
           "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Apply(Operations.Infrastructure.CheckSettings)"
+          "member": "Settings"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Use(Operations.Infrastructure.CheckSettings,System.String)"
         },
         {
           "kind": "Expose",
@@ -27382,20 +27367,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "ConfiguredRoot"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "ConfiguredState"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "Definitions"
         },
         {
@@ -27445,21 +27416,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Use(System.String,System.String)"
+          "member": "Use(Operations.Infrastructure.CheckSettings,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Void, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Apply(Operations.Infrastructure.CheckSettings)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Use(System.String,System.String)"
+          "member": "Use(Operations.Infrastructure.CheckSettings,System.String)"
         },
         {
           "kind": "Expose",
@@ -31549,10 +31513,31 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Mode"
+        },
+        {
+          "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Operations.Domain.Shared.ReportMode)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.CheckMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
+          "member": ".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
         },
         {
           "kind": "Expose",
@@ -31566,7 +31551,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.CheckMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
+          "member": ".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
         },
         {
           "kind": "Expose",
@@ -31622,7 +31607,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.CheckMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
+          "member": ".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
         },
         {
           "kind": "Expose",
@@ -31664,35 +31649,14 @@
           "target": "Umpire.CheckModel.CheckConfig, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Of(Umpire.CheckModel.CheckMode)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.CheckMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Mode"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Umpire.CheckModel.CheckMode)"
+          "member": "Of(Operations.Domain.Shared.ReportMode)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.FileMark, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.CheckMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
+          "member": ".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
         },
         {
           "kind": "Expose",
@@ -31706,7 +31670,7 @@
           "target": "Umpire.CheckModel.FolderAlias, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(Umpire.CheckModel.CheckMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
+          "member": ".ctor(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FileMark>)"
         },
         {
           "kind": "Expose",
@@ -31802,120 +31766,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.CheckInput, Umpire.Engine",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Files/CheckMode.cs"
-      ],
-      "tags": [
-        "kind:enum",
-        "visibility:public",
-        "sealed"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Enum, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IComparable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IConvertible, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IFormattable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Error"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Warn"
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.CheckModes, Umpire.Engine",
-      "local": true,
-      "paths": [
-        "App/Features/Model/Domain/Files/CheckModes.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Default"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Enum, netstandard",
           "args": []
         }
       ]
@@ -44094,6 +43944,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Collections.Generic.HashSet`1, netstandard",
           "args": []
         },
@@ -44120,11 +43975,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.Architecture, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
           "args": []
         },
         {
@@ -47544,6 +47394,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Mode"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
@@ -47660,13 +47517,6 @@
           "args": [],
           "access": "Public",
           "member": "Config"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.CheckModel.CheckMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Mode"
         },
         {
           "kind": "Expose",
@@ -48265,6 +48115,11 @@
         },
         {
           "kind": "Use",
+          "target": "Operations.Infrastructure.ReportModes, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Array, netstandard",
           "args": []
         },
@@ -48381,11 +48236,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.CheckModel.CheckModes, Umpire.Engine",
           "args": []
         },
         {
