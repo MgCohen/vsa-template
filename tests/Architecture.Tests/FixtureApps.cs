@@ -13,6 +13,7 @@ using Umpire.Architecture;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Config;
+using Umpire.IO;
 using Model = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 using FolderAlias = Umpire.Architecture.FolderAlias;
@@ -68,7 +69,7 @@ static class FixtureApps {
     }
 
     public static string Line(Finding finding) {
-        var file = Path.GetRelativePath(Root, finding.File!).Replace('\\', '/');
+        var file = PathText.SlashOf(Root, finding.File!);
         return $"{file}({finding.Line}): error {finding.Code}: {finding.Message}";
     }
 }

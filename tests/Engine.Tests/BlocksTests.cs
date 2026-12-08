@@ -423,7 +423,7 @@ public sealed class BlocksTests {
 
         var projects = BlockProjects.In(full, [Path.Combine(full, "Inner")]);
 
-        Assert.That(projects.Select(p => $"{Path.GetRelativePath(full, p.File).Replace('\\', '/')} {p.HasUmpirePackage}"),
+        Assert.That(projects.Select(p => $"{PathText.SlashOf(full, p.File)} {p.HasUmpirePackage}"),
             Is.EqualTo(new[] { "App.csproj True", "Tests/App.Tests.csproj True", "Tools/Tool.csproj False" }));
     }
 

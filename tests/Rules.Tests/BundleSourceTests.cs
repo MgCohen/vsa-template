@@ -117,7 +117,7 @@ public sealed class BundleSourceTests {
         }
     }
 
-    static string Relative(string path) => Path.GetRelativePath(Repo.Root, path).Replace('\\', '/');
+    static string Relative(string path) => Repo.SlashOf(Repo.Root, path);
 
     static IEnumerable<string> SourceFiles(string project) {
         var result = Dotnet.Run(Repo.Root, null, "msbuild", Repo.Path(project), "-getItem:Compile", "-p:TargetFramework=net10.0")

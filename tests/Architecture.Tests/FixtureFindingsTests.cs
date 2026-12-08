@@ -3,6 +3,7 @@ using Tests.Shared;
 namespace EngineCore.Tests;
 
 using StateHelpers;
+using Umpire.IO;
 using Umpire.Vsa.Definition;
 using Model = Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
@@ -54,7 +55,7 @@ public sealed class FixtureFindingsTests {
         [.. report.Findings.Select(f => f.ToString()).OrderBy(l => l, StringComparer.Ordinal)];
 
     static string Line(Finding finding) {
-        var file = finding.File is null ? "" : Path.GetRelativePath(Repo.Root, finding.File).Replace('\\', '/');
+        var file = finding.File is null ? "" : PathText.SlashOf(Repo.Root, finding.File);
         return $"{file}({finding.Line},{finding.Column}): {finding.Severity} {finding.Code}: {finding.Message}";
     }
 }

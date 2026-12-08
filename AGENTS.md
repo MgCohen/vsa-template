@@ -166,7 +166,7 @@ The public surface of `tests/Shared` (namespace `Tests.Shared`). Other test proj
 
 | Member | Use |
 |--------|-----|
-| `Repo.Root`, `Repo.Path(params string[])`, `Repo.Configuration` | The repository root, a path in it, and the build configuration folder of the test (`debug` or `release`) |
+| `Repo.Root`, `Repo.Path(params string[])`, `Repo.Configuration`, `Repo.SlashOf(relativeTo, path)` | The repository root, a path in it, the build configuration folder of the test (`debug` or `release`), and a relative path with `/` (the path library `PathText.SlashOf`) |
 | `LocalFeed.Path`, `LocalFeed.NuGetCache`, `LocalFeed.Version`, `LocalFeed.Packages` | The feed folder (packs on first use of a new hash), the NuGet cache of the feed, `0.0.0-test`, the package ids. It packs each packable project under `LocalFeed.PackRoots` |
 | `Workspace.Create(string copyFrom)` | Copies a folder to `Src` and writes `global.json` in `Src` (the block folder), and `nuget.config`, `Directory.Build.props` and `Directory.Packages.props` in `Root` |
 | `workspace.Root`, `.Src`, `.Env`, `.Dotnet(params string[])`, `.Start(params string[])`, `.Dispose()` | Run dotnet in `Src` with the NuGet cache of the feed. `Dispose` deletes the workspace folder |

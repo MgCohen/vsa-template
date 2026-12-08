@@ -94,7 +94,7 @@ public sealed class UmpireToolTests {
         var artifacts = Path.Combine(app, "artifacts");
         Assert.That(File.Exists(Path.Combine(artifacts, "bin", "Hello", "release", "Hello.dll")), Is.True);
         var outputFoldersNextToCode = Directory.EnumerateDirectories(app, "*", SearchOption.AllDirectories)
-            .Select(folder => Path.GetRelativePath(app, folder).Replace('\\', '/'))
+            .Select(folder => Repo.SlashOf(app, folder))
             .Where(folder => !folder.StartsWith("artifacts", StringComparison.Ordinal))
             .Where(folder => Path.GetFileName(folder) is "bin" or "obj");
         Assert.That(outputFoldersNextToCode, Is.Empty);

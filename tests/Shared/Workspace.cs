@@ -60,6 +60,6 @@ public sealed class Workspace : IDisposable {
         foreach (var id in LocalFeed.Packages) {
             items.Add(new XElement("PackageVersion", new XAttribute("Include", id), new XAttribute("Version", LocalFeed.Version)));
         }
-        packages.Save(Path.Combine(Root, "Directory.Packages.props"));
+        File.WriteAllText(Path.Combine(Root, "Directory.Packages.props"), packages.ToString());
     }
 }
