@@ -1,3 +1,4 @@
+using Tests.Apps;
 using Tests.Shared;
 
 namespace TagTests;
@@ -86,8 +87,6 @@ public sealed class UnityTagTests {
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
     }
 
-    static IEnumerable<MetadataReference> NetStandard() {
-        var folder = Path.Combine(Dotnet.GlobalPackages, "netstandard.library", "2.0.3", "build", "netstandard2.0", "ref");
-        return Directory.GetFiles(folder, "*.dll").Select(path => MetadataReference.CreateFromFile(path));
-    }
+    static IEnumerable<MetadataReference> NetStandard() =>
+        Compilations.References(Compilations.NetStandard20Files(Dotnet.GlobalPackages));
 }

@@ -136,6 +136,7 @@ If more than one agent works in this repository (for example in worktrees), obey
 | `tests/Rules.Tests/`     | Tests of the code check through the analyzer entry (Roslyn analyzer test library) and of the formatting rules in a real build |
 | `tests/Fixtures/`        | Small modules and apps that tests use. They are not in `Umpire.slnx`, except Notes |
 | `tests/Shared/`          | Helpers: `Dotnet` (run the CLI), `LocalFeed` (pack), `Workspace` (consumer copy), `WebApp` (start a web app) |
+| `tests/Apps/`            | Helpers of the in-process tests (`Tests.Apps`): `TestComposition` (compose an app on a host), `Compilations` (references for a Roslyn compilation). The consumer and release tests do not use it |
 
 Each first folder in `tests/Fixtures/` is one block:
 

@@ -1,3 +1,4 @@
+using Tests.Apps;
 using Tests.Shared;
 
 namespace EngineCore.Tests;
@@ -50,10 +51,7 @@ sealed class ProjectFolder : IDisposable {
         TempFolder.Delete(Output);
     }
 
-    static IEnumerable<MetadataReference> References() =>
-        ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
-            .Append(typeof(Umpire.Kernels.Module).Assembly.Location)
-            .Append(typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection).Assembly.Location)
-            .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Select(path => MetadataReference.CreateFromFile(path));
+    static IEnumerable<MetadataReference> References() => Compilations.References(Compilations.PlatformFiles()
+        .Append(typeof(Umpire.Kernels.Module).Assembly.Location)
+        .Append(typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection).Assembly.Location));
 }

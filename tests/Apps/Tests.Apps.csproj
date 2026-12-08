@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Helpers for the in-process tests of the framework and the engine: one app setup and one compilation builder.
+       It is not in Tests.Shared, because the consumer and release tests must load no Umpire DLL other than the helper
+       libraries of Tests.Shared (NotesConsumerTests). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Umpire.Kernels.csproj" />
+  </ItemGroup>
+</Project>

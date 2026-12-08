@@ -1,3 +1,5 @@
+using Tests.Apps;
+
 namespace CheckModel.Tests;
 
 using System.Collections.Immutable;
@@ -18,10 +20,8 @@ sealed class SampleBuild : IDisposable {
     const string CodeFindings = "UMP01";
     const string UmpireConfigFile = ".umpireconfig";
 
-    static readonly ImmutableArray<MetadataReference> runtime = [..
-        ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!).Split(Path.PathSeparator)
-            .Where(f => Path.GetFileName(f).StartsWith("System.", StringComparison.Ordinal) || Path.GetFileName(f) is "netstandard.dll")
-            .Select(f => MetadataReference.CreateFromFile(f))];
+    static readonly ImmutableArray<MetadataReference> runtime = [.. Compilations.References(Compilations.PlatformFiles()
+        .Where(f => Path.GetFileName(f).StartsWith("System.", StringComparison.Ordinal) || Path.GetFileName(f) is "netstandard.dll"))];
 
     // P-6: the analyzer saves a facts file only for a compilation that references an Umpire assembly.
     static readonly MetadataReference umpire = CSharpCompilation.Create("Umpire").ToMetadataReference();

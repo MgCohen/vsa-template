@@ -33,10 +33,7 @@ public sealed class ConsoleStopTests {
     public void Ctrl_C_ends_the_run_of_a_console_app_with_exit_code_zero() {
         var app = new TestApp<TestConsoleHost>(new WaitModule());
         var run = Task.Run(() => app.RunToEnd("wait"));
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Running && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
+        SpinWait.SpinUntil(() => app.State == AppState.Running || run.IsCompleted, limit);
 
         AppSignals.InterruptAllListeners();
 
@@ -48,10 +45,7 @@ public sealed class ConsoleStopTests {
     public void A_host_that_cancels_on_a_signal_ends_the_run_with_the_exit_code_of_the_operation() {
         var app = new TestApp<SignalConsoleHost>(new WaitModule());
         var run = Task.Run(() => app.RunToEnd("child"));
-        var deadline = DateTime.UtcNow + limit;
-        while (!ChildHandler.Waiting && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
+        SpinWait.SpinUntil(() => ChildHandler.Waiting || run.IsCompleted, limit);
 
         AppSignals.InterruptAllListeners();
 
@@ -63,10 +57,7 @@ public sealed class ConsoleStopTests {
     public void A_host_that_cancels_on_a_signal_ends_with_exit_code_zero_if_the_operation_throws_the_cancel() {
         var app = new TestApp<SignalConsoleHost>(new WaitModule());
         var run = Task.Run(() => app.RunToEnd("wait"));
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Running && !run.IsCompleted && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
+        SpinWait.SpinUntil(() => app.State == AppState.Running || run.IsCompleted, limit);
 
         AppSignals.InterruptAllListeners();
 
@@ -115,13 +106,7 @@ public sealed class ConsoleStopTests {
         Assert.That(run.Result, Is.EqualTo(1));
     }
 
-    static bool StopsInTime(IApp app) {
-        var deadline = DateTime.UtcNow + limit;
-        while (app.State != AppState.Stopped && DateTime.UtcNow < deadline) {
-            Thread.Sleep(5);
-        }
-        return app.State == AppState.Stopped;
-    }
+    static bool StopsInTime(IApp app) => SpinWait.SpinUntil(() => app.State == AppState.Stopped, limit);
 
     public sealed class WaitModule : Module;
 
