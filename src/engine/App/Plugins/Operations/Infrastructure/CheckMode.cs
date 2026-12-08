@@ -9,11 +9,5 @@ public static class CheckMode {
             ? mode
             : ReportMode.Warn);
 
-    static string? Configured(string folder) {
-        try {
-            return CheckOptions.Of(UmpireConfig.Find(folder)).Mode;
-        } catch (Exception e) when (e is not OperationCanceledException) {
-            return null;
-        }
-    }
+    static string? Configured(string folder) => CheckOptions.Of(UmpireConfig.Find(folder)).Mode;
 }

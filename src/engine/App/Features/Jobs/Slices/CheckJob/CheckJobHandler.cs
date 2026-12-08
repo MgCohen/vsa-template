@@ -10,6 +10,7 @@ using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
 using Model.Slices.CheckBlock;
 using Model.Slices.ExportModel;
+using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Requests;
@@ -21,11 +22,19 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
 
     public override async Task<Result<CheckJobReport>> HandleAsync(IEnvelope<CheckJobRequest> envelope) {
         var given = envelope.Message;
+        try {
+            return await Run(given, envelope.Cancellation);
+        } catch (Exception e) when (RunCodes.IsConfigError(e)) {
+            return new CheckJobReport(ReportMode.Error, [RunCodes.ConfigError(e)]);
+        }
+    }
+
+    async Task<CheckJobReport> Run(CheckJobRequest given, CancellationToken ct) {
         if (given.Model) {
             options.Apply(CheckSettings.Of(
                 given.Folder, given.References, given.IgnoredFolders, given.ProjectChecks));
             options.Use(given.State, given.Bin);
-            var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), envelope.Cancellation);
+            var model = await bus.Publish(new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode), ct);
             var mode = model.IsSuccess ? model.Value.Mode : CheckMode.Of(given.Mode, given.Folder);
             return FindingsCache.Of(log, given.Findings, given.Bin).Save(new CheckJobReport(mode, [.. log.Findings]), given.Folder);
         }
@@ -35,9 +44,9 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));
         options.Use(job.State, job.Bin);
         cache = FindingsCache.Of(log, job.Findings, job.Bin);
-        var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), envelope.Cancellation);
+        var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), ct);
         if (build.IsSuccess && !build.Value.Failed) {
-            await Check(job, envelope.Cancellation);
+            await Check(job, ct);
         } else {
             log.Skip<FindBlocksCommand, FindBlocksResult>();
         }

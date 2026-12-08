@@ -21,6 +21,7 @@ The editor and the build run the first group in each consumer project. The build
 | `UMP010001` | Analyzers | Each option of each running rule has a valid value: from the config, or the default of its rule. |
 | `UMP010002` | Analyzers | The `.umpireconfig` file of the block is valid TOML. Else the Umpire rules do not run. |
 | `UMP010003` | Analyzers | The analyzer entry loads the engine and each DLL that it needs. Else the Umpire rules do not run. |
+| `UMP010004` | Analyzers | Each `umpire.*` table of `.umpireconfig` is a section (`umpire.messages`, `umpire.paths`, `umpire.check`) or a rule code (`umpire.UMP010101`). |
 | `UMP010101` | Analyzers | A line has at most `max` characters. Formatting, warning. |
 | `UMP010102` | Analyzers | A method, constructor, accessor or local function has at most `max` lines. Formatting, warning. |
 | `UMP010103` | Analyzers | A file has at most `max` lines. Formatting, warning. |
@@ -33,7 +34,7 @@ The editor and the build run the first group in each consumer project. The build
 | `UMP020303` | Architecture | Each type of a part has the traits that `Are` needs. See "Content of a part" in `architecture-engine.md`. |
 | `UMP03xxxx` | Engine | The engine run: a step throws or is skipped, the check entries, the projects of a block, a version, the load of the app. One table: "Engine codes" in `architecture-engine.md`. |
 
-Each ID is `UMP` and six digits: the area (2), the group (2) and the case (2). Area `01` is the code check of the engine: group `00` the base (`UMP010001`, `UMP010002`, `UMP010003`), `01` the kernel rules (`KernelRule`), `02` the VSA rules (`VsaRule`). Area `02` is the rule findings of the engine: `02` the settings of the check, `03` the traits. Area `03` is the engine run: group `00` the run, then one group for each step. `tests/Rules.Tests/CodeTests.cs` and `tests/Engine.Tests/CodeTests.cs` check the form.
+Each ID is `UMP` and six digits: the area (2), the group (2) and the case (2). Area `01` is the code check of the engine: group `00` the base (`UMP010001` to `UMP010004`), `01` the kernel rules (`KernelRule`), `02` the VSA rules (`VsaRule`). Area `02` is the rule findings of the engine: `02` the settings of the check, `03` the traits. Area `03` is the engine run: group `00` the run, then one group for each step. `tests/Rules.Tests/CodeTests.cs` and `tests/Engine.Tests/CodeTests.cs` check the form.
 
 Retired analyzer IDs: `UMP010202`, `UMP010203`, `UMP010204`, `UMP010205`, `UMP010206` and `UMP010207`. Do not use a retired ID again (`CodeTests`).
 

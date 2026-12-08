@@ -21,4 +21,10 @@ sealed class CodeConfig {
     public static CodeConfig Parse(string toml) => toml.Length == 0 ? Empty : new(UmpireConfig.Parse(toml).Values());
 
     public string? Value(string path) => values.TryGetValue(path, out var value) ? value : null;
+
+    public IEnumerable<string> UmpireTables() => values.Keys
+        .Select(key => key.Split('.'))
+        .Where(parts => parts.Length > 2 && parts[0].Equals("umpire", StringComparison.OrdinalIgnoreCase))
+        .Select(parts => parts[1])
+        .Distinct(StringComparer.OrdinalIgnoreCase);
 }

@@ -3,9 +3,14 @@ namespace CodeCheck.Slices.CheckCode;
 using Facts.Domain.Shared.Compile;
 using Operations.Domain.Shared;
 using Umpire.Config;
+using Umpire.Messages.Handlers;
 
 sealed class CodeRun {
     const string ArchitectureKey = RootConfig.ArchitectureKey;
+    const string CodePrefix = "UMP";
+    const int CodeDigits = 6;
+    static readonly IUmpireOptions[] options = [new MessageChecks(), new StatePaths(), new CheckOptions()];
+    static readonly string[] sections = [.. options.Select(section => section.Key.Table)];
 
     readonly IReadOnlyList<RunningRule> rules;
 
@@ -33,7 +38,7 @@ sealed class CodeRun {
             .Where(rule => rule.PackNamespace is not { } pack || Selected(packs, pack, () => selects(architecture, pack)))
             .Where(rule => !(project.IsFrameworkCode && rule.IsModuleRule) && IsOn(rule, config, project.SuppressedRules))
             .ToList();
-        var notices = new List<Finding>();
+        var notices = UnknownTables(config).ToList();
         var valid = new List<RunningRule>();
         foreach (var rule in running) {
             var options = new RuleOptions(rule.Id, config, rule.Options);
@@ -67,6 +72,18 @@ sealed class CodeRun {
         }
         return !suppressed.Contains(rule.Id, StringComparer.Ordinal);
     }
+
+    static IEnumerable<Finding> UnknownTables(CodeConfig config) {
+        var known = string.Join(", ", sections);
+        return config.UmpireTables()
+            .Where(table => !IsCode(table) && !sections.Contains("umpire." + table, StringComparer.OrdinalIgnoreCase))
+            .Select(table => CodeRule.TableNotice.Finding(table, known));
+    }
+
+    static bool IsCode(string table) =>
+        table.Length == CodePrefix.Length + CodeDigits
+        && table.StartsWith(CodePrefix, StringComparison.OrdinalIgnoreCase)
+        && table.Skip(CodePrefix.Length).All(char.IsDigit);
 
     static IEnumerable<Finding> Invalid(CodeRule rule, RuleOptions options) {
         foreach (var option in rule.Options) {

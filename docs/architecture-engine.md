@@ -510,7 +510,7 @@ The framework has no host layout of its own: the host package (for example vsa-u
 
 ### Check settings
 
-The engine knows no host build system. A host that compiles the app in its own way (for example Unity) gives its folders to the engine with these settings. Each setting has a key in `.umpireconfig`, and a flag with the same name overrides it for one run. The order is: the flag, then `.umpireconfig`, then the default. A list is text with `,` or `;` between the items. A relative folder in `.umpireconfig` starts at the folder of that file, and a relative folder in a flag starts at the current folder.
+The engine knows no host build system. A host that compiles the app in its own way (for example Unity) gives its folders to the engine with these settings. Each setting has a key in `.umpireconfig`, and a flag with the same name overrides it for one run. The order is: the flag, then `.umpireconfig`, then the default. A list is text with `,` or `;` between the items. If the file is not valid TOML or a value does not fit, the job gives one error finding (`UMP030001`) with the file and the key, and it checks nothing. The mode and these settings have no silent default for a bad file. A relative folder in `.umpireconfig` starts at the folder of that file, and a relative folder in a flag starts at the current folder.
 
 | Key | Flag | Default | Effect |
 |---|---|---|---|

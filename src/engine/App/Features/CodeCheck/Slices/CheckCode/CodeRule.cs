@@ -26,7 +26,13 @@ abstract class CodeRule {
         "The .umpireconfig file is not valid TOML",
         "The .umpireconfig file is not valid TOML: {0} Correct the file. The Umpire rules do not run until the file is valid.");
 
-    public static IReadOnlyList<CodeNotice> Notices { get; } = [OptionNotice, ConfigNotice];
+    public static CodeNotice TableNotice { get; } = new(
+        "UMP010004",
+        "The .umpireconfig file has an unknown umpire table",
+        "The table umpire.{0} of the .umpireconfig file is not known. Use a section ({1}) or a rule code. "
+            + "Correct or remove the table.");
+
+    public static IReadOnlyList<CodeNotice> Notices { get; } = [OptionNotice, ConfigNotice, TableNotice];
 
     public static IReadOnlyList<FindingCode> Codes => [
         .. All.Select(rule => new FindingCode(rule.Id, rule.Title, AtEnd: false, IsCodeRule: true)),

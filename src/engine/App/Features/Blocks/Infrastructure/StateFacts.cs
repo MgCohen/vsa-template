@@ -53,7 +53,7 @@ public sealed class StateFacts {
                 }
             }
             return new StateFacts(roots);
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException or InvalidOperationException) {
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return new StateFacts([]);
         }
     }
