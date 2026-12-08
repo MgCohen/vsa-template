@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Umpire.Vsa.Handlers.Events"},
   "projectFile": "Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj",
   "references": [
@@ -36,7 +36,7 @@
       "relations": [
         "base System.Object@netstandard",
         "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
-        "expose:public:'AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "expose:public:'AfterAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
@@ -49,7 +49,7 @@
       "relations": [
         "base System.Object@netstandard",
         "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
-        "expose:public:'BeforeAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "expose:public:'BeforeAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
@@ -62,7 +62,7 @@
       "relations": [
         "base Umpire.Messages.Handlers.HandlerCall`2@Umpire.Kernels<Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1>",
         "implements Umpire.Messages.Handlers.IHandlerCall@Umpire.Kernels",
-        "expose:public:'CallAsync(Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1<TEvent>,Umpire.Messages.Contracts.IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1",
+        "expose:public:'CallAsync(IIntegrationEventHandler`1<TEvent>,IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
@@ -74,7 +74,7 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'AddEventHandlers(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type[])' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "expose:public:'AddEventHandlers(IServiceCollection,Type[])' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
         "use System.ArgumentNullException@netstandard",
         "use System.Collections.IEnumerable@netstandard",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
@@ -93,7 +93,7 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'CallsEventHandlers(Umpire.Messages.Handlers.PipelineBuilder)' Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "expose:public:'CallsEventHandlers(PipelineBuilder)' Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Vsa.Handlers.Events.EventHandlerCall`1"
       ]
     },
@@ -104,7 +104,7 @@
       "relations": [
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
       ]
     },
@@ -118,7 +118,7 @@
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "implements Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1",
         "expose:public:'Done' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use System.Threading.Tasks.Task@netstandard",
         "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"

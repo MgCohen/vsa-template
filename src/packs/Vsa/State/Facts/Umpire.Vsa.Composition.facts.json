@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Umpire.Vsa.Composition"},
   "projectFile": "Kernel/Composition/Umpire.Vsa.Composition.csproj",
   "references": [
@@ -37,9 +37,9 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'SendAsync(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:public:'Send(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>)' Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:internal:'ResultOf(Umpire.Messages.Contracts.IMessageResult)' Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'SendAsync(LocalHost,IRequest`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'Send(LocalHost,IRequest`1<TResponse>)' Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'ResultOf(IMessageResult)' Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard",
         "use System.Runtime.CompilerServices.TaskAwaiter`1@netstandard",
         "use Umpire.Kernels.LocalHostApps@Umpire.Kernels",
@@ -62,9 +62,9 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base Umpire.Vsa.Composition.Plugin",
-        "expose:internal:'InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings@Umpire.Kernels",
-        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
-        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,TSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:internal:'InstallWith(IServiceCollection,ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings@Umpire.Kernels",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:public:'Configure(IServiceCollection,TSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
         "expose:public:'Validate(TSettings)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard"
       ]
     },
@@ -74,7 +74,7 @@
       "tags": ["kind:class", "visibility:public"],
       "relations": [
         "base Umpire.Kernels.Kernel@Umpire.Kernels",
-        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
         "use Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers",
         "use Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers.Events",
         "use Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers",

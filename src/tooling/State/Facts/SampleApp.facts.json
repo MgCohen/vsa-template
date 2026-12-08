@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "SampleApp"},
   "projectFile": "Templates/SampleApp.csproj",
   "references": [
@@ -53,7 +53,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Domain.Shared.SampleModuleKey>",
-        "expose:public:'.ctor(System.String)' System.String@System.Runtime",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
         "expose:public:'Name' System.String@System.Runtime",
         "use SampleApp.Features.SampleModule.Domain.Shared.SampleModuleKey"
       ]
@@ -67,7 +67,7 @@
         "implements System.IDisposable@System.Runtime",
         "expose:public:'Status' System.String@System.Runtime",
         "expose:public:'LoadAsync()' System.Threading.Tasks.Task@System.Runtime",
-        "expose:public:'.ctor(Umpire.Messages.Contracts.IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "expose:public:'Load' Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse",
@@ -91,7 +91,7 @@
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>)' SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<GetStatusRequest>)' SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -118,7 +118,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(System.String,System.String)' System.String@System.Runtime",
+        "expose:public:'.ctor(String,String)' System.String@System.Runtime",
         "expose:public:'Module' System.String@System.Runtime",
         "expose:public:'Status' System.String@System.Runtime",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse"
@@ -132,7 +132,7 @@
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>)' SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<SampleActionRequest>)' SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -182,7 +182,7 @@
         "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>)' SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<SampleChangeCommand>)' SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -236,7 +236,7 @@
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "use Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.IComponentRenderMode@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.ImportMap@Microsoft.AspNetCore.Components.Endpoints",
@@ -255,7 +255,7 @@
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "attribute Microsoft.AspNetCore.Components.RouteAttribute@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.RenderFragment@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.Web.PageTitle@Microsoft.AspNetCore.Components.Web"
@@ -270,7 +270,7 @@
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "expose:internal:'Presenter' SampleApp.Features.SampleModule.Presenters.SampleModulePresenter",
         "expose:public:'OnInitializedAsync()' System.Threading.Tasks.Task@System.Runtime",
         "attribute Microsoft.AspNetCore.Components.RouteAttribute@Microsoft.AspNetCore.Components",
@@ -290,7 +290,7 @@
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "use Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.RenderFragment`1@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.RouteData@Microsoft.AspNetCore.Components",

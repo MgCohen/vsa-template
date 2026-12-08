@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Umpire.Vsa.Infrastructure"},
   "projectFile": "Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj",
   "references": ["Umpire.Vsa.Domain", "netstandard"],
@@ -17,9 +17,9 @@
       "paths": ["Kernel/Infrastructure/IRepository.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        "expose:public:'ListAsync(System.Func`2<T,System.Boolean>,System.Threading.CancellationToken)' System.Boolean@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
-        "expose:public:'GetAsync(TId,System.Threading.CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
-        "expose:public:'SaveChangesAsync(System.Threading.CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
+        "expose:public:'ListAsync(Func`2<T,Boolean>,CancellationToken)' System.Boolean@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'GetAsync(TId,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'SaveChangesAsync(CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
         "expose:public:'Add(T)' System.Void@netstandard",
         "expose:public:'Remove(T)' System.Void@netstandard",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
