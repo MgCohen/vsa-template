@@ -26,19 +26,6 @@ public sealed class ModelJobTests {
     }
 
     [Test]
-    [Ignore("T3 PR 1: the facts have no lines (K11); the check finds a line in the source file, and this test has no file (F3). See docs/t3-findings.md.")]
-    public async Task A_finding_is_a_line_with_the_file_the_line_and_the_code() {
-        using var temp = new TempState();
-        Save(temp, Samples.Layers, screen, store);
-
-        var result = await Run(temp.Block);
-
-        Assert.That(result.ExitCode, Is.EqualTo(1));
-        Assert.That(result.Lines, Has.Some.StartsWith(
-            $"{Path.Combine(temp.Block, "Data", "Store.cs")}(12,9): error UMP020101: Store in Data (Data) uses Screen in Ui (Ui): "));
-    }
-
-    [Test]
     public async Task A_changed_rule_is_found_with_no_compile() {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen);
