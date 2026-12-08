@@ -722,7 +722,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Defaults"
+          "member": "IgnoredFoldersKey"
         },
         {
           "kind": "Expose",
@@ -2322,7 +2322,7 @@
           "target": "Facts.Domain.Shared.BinDll, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
@@ -2343,7 +2343,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
@@ -2357,7 +2357,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
@@ -2365,6 +2365,13 @@
           "args": [],
           "access": "Public",
           "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BlockEntry>,Facts.Domain.Shared.BinIndex)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "Deepest(Facts.Domain.Shared.BinDll,System.Collections.Generic.IReadOnlyList`1<System.String>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Use",
@@ -7866,15 +7873,15 @@
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.TypeSource>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.AppClass>,System.Boolean)"
+          "access": "Internal",
+          "member": "HasSourceUnder(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "HasSourceUnder(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.TypeSource>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.AppClass>,System.Boolean)"
         },
         {
           "kind": "Expose",
@@ -7930,13 +7937,6 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "HasSourceUnder(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "References"
         },
         {
@@ -7957,6 +7957,13 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
+          "access": "Internal",
+          "member": "HasSourceUnder(System.String,Umpire.IO.IgnoredFolders)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
           "access": "Public",
           "member": ".ctor(System.String,System.String,System.Boolean,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.TypeSource>,System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.AppClass>,System.Boolean)"
         },
@@ -7966,13 +7973,6 @@
           "args": [],
           "access": "Public",
           "member": "Documents"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "HasSourceUnder(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -8003,6 +8003,13 @@
           "member": "References"
         },
         {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "HasSourceUnder(System.String,Umpire.IO.IgnoredFolders)"
+        },
+        {
           "kind": "Use",
           "target": "Facts.Domain.Shared.BinDll, Umpire.Engine",
           "args": []
@@ -8024,7 +8031,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -8178,13 +8185,6 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IgnoredFolders"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "ReferencedDlls(System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
@@ -8234,13 +8234,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "IgnoredFolders"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "ReferencedDlls(System.Collections.Generic.IReadOnlyList`1<Facts.Domain.Shared.BinDll>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
@@ -8249,6 +8242,13 @@
           "args": [],
           "access": "Public",
           "member": "WithDefinitionFolders(System.Func`2<System.String,System.String>,System.Func`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "IgnoredFolders"
         },
         {
           "kind": "Use",
@@ -11834,6 +11834,13 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "IsInTests(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "IsName(System.String,System.String)"
         },
         {
@@ -11876,6 +11883,13 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
+          "member": "IsSkippedFolder(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "IsSkippedSource(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
@@ -11905,6 +11919,13 @@
           "args": [],
           "access": "Public",
           "member": "Below(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsSkippedFolder(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -11947,6 +11968,13 @@
           "args": [],
           "access": "Internal",
           "member": "Files(System.String,Umpire.IO.IgnoredFolders)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsInTests(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -12003,6 +12031,13 @@
           "args": [],
           "access": "Public",
           "member": "Below(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsSkippedFolder(System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -12599,11 +12634,6 @@
           "kind": "Use",
           "target": "Umpire.CheckModel.FileHash, Umpire.Engine",
           "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
-          "args": []
         }
       ]
     },
@@ -12686,6 +12716,11 @@
         {
           "kind": "Use",
           "target": "System.UnauthorizedAccessException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -21440,11 +21475,6 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.UnauthorizedAccessException, netstandard",
           "args": []
         },
@@ -21521,6 +21551,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -26459,6 +26494,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "IgnoredFoldersKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>)"
         },
         {
@@ -26548,11 +26590,6 @@
         {
           "kind": "Use",
           "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -29907,6 +29944,11 @@
           "kind": "Use",
           "target": "Umpire.CheckModel.SourceTypes, Umpire.Engine",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": []
         }
       ]
     },
@@ -31520,6 +31562,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Artifacts"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "IgnoredFolders"
         },
         {
@@ -31607,6 +31656,11 @@
         {
           "kind": "Use",
           "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -37352,14 +37406,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Defaults"
+          "member": "IgnoredFolders(System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IgnoredFolders(System.String)"
+          "member": "IgnoredFoldersKey"
         },
         {
           "kind": "Expose",
@@ -39381,7 +39435,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
@@ -39402,7 +39456,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
@@ -39444,14 +39498,14 @@
           "target": "Umpire.CheckModel.FolderAlias, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
           "args": [],
-          "access": "Internal",
-          "member": "ignored"
+          "access": "Public",
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.FolderAlias>,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Use",
@@ -39466,11 +39520,6 @@
         {
           "kind": "Use",
           "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
           "args": []
         },
         {
@@ -48170,6 +48219,13 @@
           "args": [],
           "access": "Internal",
           "member": "ExternalRoot"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IgnoredFoldersKey"
         },
         {
           "kind": "Expose",
