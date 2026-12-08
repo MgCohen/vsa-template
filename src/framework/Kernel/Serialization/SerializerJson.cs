@@ -25,7 +25,9 @@ static class SerializerJson {
     };
 
     public static Result<object> Bind(Type type, JsonNode values, JsonSerializerOptions options) {
-        if (ReferenceEquals(options, Options) && values is JsonObject fields && MissingValue(type, fields) is { } missing) {
+        if (ReferenceEquals(options, Options)
+            && values is JsonObject fields
+            && MissingValue(type, fields) is { } missing) {
             return SerializerErrors.NotValid($"{type.Name} needs the value '{missing}'.");
         }
         try {
@@ -35,7 +37,8 @@ static class SerializerJson {
         } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException
             or InvalidOperationException or ArgumentException or System.Reflection.TargetInvocationException) {
             return SerializerErrors.NotValid(!ReferenceEquals(options, Options) ? e.Message
-                : e is JsonException { Path: { Length: > 2 } path } ? $"The value '{path.Substring(2)}' of {type.Name} is not valid."
+                : e is JsonException { Path: { Length: > 2 } path }
+                    ? $"The value '{path.Substring(2)}' of {type.Name} is not valid."
                 : $"The values of {type.Name} are not valid.");
         }
     }

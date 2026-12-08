@@ -12,6 +12,8 @@ sealed class ConverterBridge(Serializer serializer, ConverterBridge? root = null
 
     ConverterBridge Root => root ?? this;
 
+    Serializer Serializer => serializer;
+
     public override bool CanConvert(Type typeToConvert) =>
         typeToConvert != except && serializer.CustomOf(typeToConvert) is not null;
 
@@ -20,6 +22,7 @@ sealed class ConverterBridge(Serializer serializer, ConverterBridge? root = null
 
     internal static JsonSerializerOptions Except(Type type, JsonSerializerOptions options) =>
         options.Converters.OfType<ConverterBridge>().FirstOrDefault() is { } bridge
+            && bridge.Serializer.CustomOf(type) is not null
             ? bridge.Root.OptionsFor(type, options)
             : options;
 

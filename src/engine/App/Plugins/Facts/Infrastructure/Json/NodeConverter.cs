@@ -15,6 +15,7 @@ sealed class NodeConverter : Converter<IDataNode> {
     const string WordsField = "Words";
 
     static readonly ConcurrentDictionary<Type, ParameterInfo[]> parameters = new();
+    static readonly ConcurrentDictionary<Type, PropertyInfo[]> properties = new();
 
     static readonly IReadOnlyList<NodeForm> forms =
         [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<NodeForm>()];
@@ -46,10 +47,9 @@ sealed class NodeConverter : Converter<IDataNode> {
 
     protected override JsonNode? ToNode(IDataNode value, JsonSerializerOptions options) {
         var node = (JsonObject)base.ToNode(value, options)!;
-        foreach (var parameter in ParametersOf(value.GetType())) {
-            var property = value.GetType().GetProperty(parameter.Name!)!;
+        foreach (var property in PropertiesOf(value.GetType())) {
             if (!IsWritten(property.GetValue(value))) {
-                node.Remove(KeyOf(parameter.Name!));
+                node.Remove(KeyOf(property.Name));
             }
         }
         return node.Count == 1 && node.ContainsKey(TypeKey) ? JsonValue.Create(value.Type) : node;
@@ -60,6 +60,9 @@ sealed class NodeConverter : Converter<IDataNode> {
         JsonObject node when node[TypeKey] is JsonValue type && type.TryGetValue<string>(out var word) => word,
         _ => null,
     };
+
+    static PropertyInfo[] PropertiesOf(Type type) => properties.GetOrAdd(type, t =>
+        [.. ParametersOf(t).Select(parameter => t.GetProperty(parameter.Name!)!)]);
 
     static ParameterInfo[] ParametersOf(Type type) => parameters.GetOrAdd(type, t =>
         t.GetConstructors().OrderByDescending(c => c.GetParameters().Length).First().GetParameters());

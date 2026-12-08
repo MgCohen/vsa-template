@@ -3,7 +3,8 @@ namespace Umpire.Serialization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-sealed class JsonFormat(JsonSerializerOptions? readOptions = null, JsonSerializerOptions? writeOptions = null) : IFormat {
+sealed class JsonFormat(JsonSerializerOptions? readOptions = null, JsonSerializerOptions? writeOptions = null)
+    : IFormat {
     const string CarriageReturn = "\r\n";
     const string LineFeed = "\n";
 
