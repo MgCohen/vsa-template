@@ -9,10 +9,16 @@ public sealed class JsonLines(int width, IReadOnlyCollection<string> rowLists) {
     const int Step = 2;
     const char LineFeed = '\n';
 
-    static readonly JsonSerializerOptions ScalarOptions =
+    static readonly JsonSerializerOptions scalarOptions =
         new() { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public int Width { get; } = width;
+
+    public static string Compact(JsonNode? node) => node switch {
+        JsonObject value => "{" + string.Join(", ", value.Select(p => Scalar(p.Key) + ": " + Compact(p.Value))) + "}",
+        JsonArray list => "[" + string.Join(", ", list.Select(Compact)) + "]",
+        _ => node?.ToJsonString(scalarOptions) ?? "null",
+    };
 
     public string Write(JsonNode? node) {
         var text = new StringBuilder();
@@ -20,11 +26,11 @@ public sealed class JsonLines(int width, IReadOnlyCollection<string> rowLists) {
         return text.Append(LineFeed).ToString();
     }
 
-    public static string Compact(JsonNode? node) => node switch {
-        JsonObject value => "{" + string.Join(", ", value.Select(p => Scalar(p.Key) + ": " + Compact(p.Value))) + "}",
-        JsonArray list => "[" + string.Join(", ", list.Select(Compact)) + "]",
-        _ => node?.ToJsonString(ScalarOptions) ?? "null",
-    };
+    static bool IsFlat(JsonObject value) => value.All(p => p.Value is not JsonObject and not JsonArray);
+
+    static bool IsFlat(JsonArray list) => list.All(item => item is not JsonObject and not JsonArray);
+
+    static string Scalar(string text) => JsonValue.Create(text)!.ToJsonString(scalarOptions);
 
     void Value(StringBuilder text, JsonNode? node, int indent, bool rows, string? key) {
         var start = indent + (key is null ? 0 : Scalar(key).Length + 2);
@@ -66,12 +72,6 @@ public sealed class JsonLines(int width, IReadOnlyCollection<string> rowLists) {
     bool Fits(int start, JsonNode node) => start + Compact(node).Length <= Width;
 
     bool IsShort(int start, JsonArray list) => IsFlat(list) && Fits(start, list);
-
-    static bool IsFlat(JsonObject value) => value.All(p => p.Value is not JsonObject and not JsonArray);
-
-    static bool IsFlat(JsonArray list) => list.All(item => item is not JsonObject and not JsonArray);
-
-    static string Scalar(string text) => JsonValue.Create(text)!.ToJsonString(ScalarOptions);
 
     sealed record Item(string? Key, JsonNode? Node);
 }
