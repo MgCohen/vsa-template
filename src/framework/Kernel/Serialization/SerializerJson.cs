@@ -24,18 +24,18 @@ static class SerializerJson {
         Converters = { new JsonStringEnumConverter() },
     };
 
-    public static Result<object> Bind(Type type, JsonNode values) {
-        if (values is JsonObject fields && MissingValue(type, fields) is { } missing) {
+    public static Result<object> Bind(Type type, JsonNode values, JsonSerializerOptions options) {
+        if (ReferenceEquals(options, Options) && values is JsonObject fields && MissingValue(type, fields) is { } missing) {
             return SerializerErrors.NotValid($"{type.Name} needs the value '{missing}'.");
         }
         try {
-            return values.Deserialize(type, Options) is { } bound
+            return values.Deserialize(type, ConverterBridge.Except(type, options)) is { } bound
                 ? bound
                 : SerializerErrors.NotValid($"{type.Name} has no value.");
         } catch (Exception e) when (e is JsonException or NotSupportedException or FormatException
             or InvalidOperationException or ArgumentException or System.Reflection.TargetInvocationException) {
-            return SerializerErrors.NotValid(e is JsonException { Path: { Length: > 2 } path }
-                ? $"The value '{path.Substring(2)}' of {type.Name} is not valid."
+            return SerializerErrors.NotValid(!ReferenceEquals(options, Options) ? e.Message
+                : e is JsonException { Path: { Length: > 2 } path } ? $"The value '{path.Substring(2)}' of {type.Name} is not valid."
                 : $"The values of {type.Name} are not valid.");
         }
     }

@@ -1,10 +1,15 @@
 namespace Umpire.Serialization;
 
+using System.Text.Json;
 using System.Text.Json.Nodes;
 
-sealed class JsonFormat : IFormat {
+sealed class JsonFormat(JsonSerializerOptions? readOptions = null, JsonSerializerOptions? writeOptions = null) : IFormat {
     const string CarriageReturn = "\r\n";
     const string LineFeed = "\n";
+
+    public JsonSerializerOptions ReadOptions { get; } = readOptions ?? SerializerJson.Options;
+
+    public JsonSerializerOptions WriteOptions { get; } = writeOptions ?? SerializerJson.WriteOptions;
 
     public JsonNode Read(object? content) => content switch {
         null => new JsonObject(),
@@ -14,5 +19,5 @@ sealed class JsonFormat : IFormat {
     };
 
     public object Write(JsonNode? node) =>
-        (node?.ToJsonString(SerializerJson.WriteOptions) ?? "null").Replace(CarriageReturn, LineFeed) + LineFeed;
+        (node?.ToJsonString(WriteOptions) ?? "null").Replace(CarriageReturn, LineFeed) + LineFeed;
 }

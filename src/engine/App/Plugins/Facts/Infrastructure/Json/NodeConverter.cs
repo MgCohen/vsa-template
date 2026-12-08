@@ -20,6 +20,9 @@ sealed class NodeConverter : Converter<IDataNode> {
         [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<NodeForm>()];
 
     protected override Result<Type> GetType(SerializerContext context) {
+        if (context.Content is not JsonNode) {
+            context.Content = context.Format.Read(context.Content);
+        }
         if (WordOf(context.Content) is not { } word) {
             return new Error("value.not_valid", $"A {context.Base.Name} is a word or an object with a {TypeKey}.");
         }

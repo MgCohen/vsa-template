@@ -12,8 +12,6 @@ abstract class Converter {
 
     internal abstract Result<object> Make(Type type, SerializerContext context);
 
-    internal abstract Result<JsonNode> ValuesOf(Type type, SerializerContext context);
-
     internal abstract JsonNode? NodeOf(object value, JsonSerializerOptions options);
 }
 
@@ -29,16 +27,17 @@ class Converter<TBase> : Converter {
         if (values.Error is { } notRead) {
             return notRead;
         }
-        var bound = Bind(type, values.Value);
+        var bound = Bind(type, values.Value, context);
         return bound.Error is { } notBound ? notBound : bound.Value!;
     }
-
-    internal override Result<JsonNode> ValuesOf(Type type, SerializerContext context) => GetValues(type, context);
 
     internal override JsonNode? NodeOf(object value, JsonSerializerOptions options) => ToNode((TBase)value, options);
 
     protected virtual Result<Type> GetType(SerializerContext context) =>
-        context.Base is { IsAbstract: false, IsInterface: false } ? context.Base : Find(context);
+        context.Base is { IsAbstract: false, IsInterface: false }
+            || context.Format.ReadOptions.Converters.Any(converter => converter.CanConvert(context.Base))
+            ? context.Base
+            : Find(context);
 
     protected virtual Result<JsonNode> GetValues(Type type, SerializerContext context) {
         try {
@@ -48,8 +47,8 @@ class Converter<TBase> : Converter {
         }
     }
 
-    protected virtual Result<TBase> Bind(Type type, JsonNode values) {
-        var bound = SerializerJson.Bind(type, values);
+    protected virtual Result<TBase> Bind(Type type, JsonNode values, SerializerContext context) {
+        var bound = SerializerJson.Bind(type, values, context.Format.ReadOptions);
         return bound.Error is { } error ? error : (TBase)bound.Value;
     }
 

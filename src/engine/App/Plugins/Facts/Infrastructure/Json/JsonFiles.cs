@@ -7,7 +7,6 @@ using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
 using Umpire.Architecture;
-using Umpire.Files;
 using Umpire.Kernels;
 using Umpire.Serialization;
 using Umpire.Vsa.Domain;
@@ -22,6 +21,7 @@ public sealed class JsonFiles {
     static readonly Lazy<JsonFiles> shared = new(() => new JsonFiles(ConvertersOf(TagTypes.Scan(TagAssemblies))));
 
     readonly JsonSerializerOptions options;
+    readonly Serializer serializer;
 
     public JsonFiles(IEnumerable<JsonConverter> converters) {
         options = new JsonSerializerOptions {
@@ -36,6 +36,8 @@ public sealed class JsonFiles {
             options.Converters.Add(converter);
         }
         options.Converters.Add(new JsonStringEnumConverter());
+        serializer = new Serializer(new AppTypes(), [new NodeConverter()], [new JsonFormat(options, options)]);
+        options.Converters.Add(new ConverterBridge(serializer));
     }
 
     public static JsonFiles Default => shared.Value;
@@ -46,7 +48,6 @@ public sealed class JsonFiles {
         [
             new TypeRefConverter(), new AccessConverter(), new TagConverter(tags), new TagSetConverter(tags),
             new TraitConverter(tags),
-            new ConverterBridge(new Serializer(new AppTypes(), [new NodeConverter()], [new JsonFormat()])),
         ];
 
     public static JsonNode Parse(string text) {
@@ -69,17 +70,16 @@ public sealed class JsonFiles {
         where T : Entity<TId>
         where TId : notnull => new(folder, extension, nameOf, this);
 
-    public string Write<T>(T value) =>
-        TextFile.ToLf(JsonSerializer.Serialize(value, options)) + LineFeed;
+    public string Write<T>(T value) => serializer.ToJson(value);
 
-    public T? Read<T>(string text) => JsonSerializer.Deserialize<T>(text, options);
+    public T? Read<T>(string text) {
+        var read = serializer.FromJson<T>(text);
+        return read.Error is { } error ? throw new JsonException(error.Message) : read.Value;
+    }
 
     public T Read<T>(JsonNode node) {
-        try {
-            return node.Deserialize<T>(options) ?? throw new FormatException($"The file has no {typeof(T).Name}.");
-        } catch (Exception e) when (e is JsonException or ArgumentException) {
-            throw new FormatException(e.Message, e);
-        }
+        var read = serializer.FromJson<T>(node);
+        return read.Error is { } error ? throw new FormatException(error.Message) : read.Value;
     }
 
     static void OnlyRecordFields(JsonTypeInfo info) {

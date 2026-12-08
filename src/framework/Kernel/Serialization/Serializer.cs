@@ -29,9 +29,10 @@ sealed class Serializer(AppTypes types, IEnumerable<Converter> converters, IEnum
         return made.Error is { } error ? error : (T)made.Value;
     }
 
-    public object To<T, TFormat>(T value) where TFormat : IFormat =>
-        Format<TFormat>().Write(
-            JsonSerializer.SerializeToNode(value, value?.GetType() ?? typeof(T), SerializerJson.WriteOptions));
+    public object To<T, TFormat>(T value) where TFormat : IFormat {
+        var format = Format<TFormat>();
+        return format.Write(JsonSerializer.SerializeToNode(value, typeof(T), format.WriteOptions));
+    }
 
     public Result<Type> Find<T>(string? key, Func<Type, bool>? accepts = null) =>
         ConverterOf(typeof(T)).TypeOf(
