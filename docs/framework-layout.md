@@ -61,7 +61,7 @@ Each shipped DLL may reference only the packages in its row. A source-only packa
 | `Umpire.Web.dll` | The framework `Microsoft.AspNetCore.App` | None |
 | `Umpire.Console.dll` | None | None |
 | `Umpire.Binding.dll` | `Microsoft.Extensions.DependencyInjection.Abstractions` | None |
-| `Umpire.Testing.dll` | `NUnit`, `NSubstitute` | None |
+| `Umpire.Testing.dll` | `NUnit`, `NSubstitute`, the framework `Microsoft.AspNetCore.App` | None |
 | `Umpire.Engine.dll` (engine core) | `System.Reflection.MetadataLoadContext`, `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
 | `Umpire.Engine.Versions.dll` | `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
 | `Umpire.Engine.Analyzer.dll` | `Microsoft.CodeAnalysis.CSharp` (the compiler gives it) | None |
