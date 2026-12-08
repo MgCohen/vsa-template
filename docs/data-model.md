@@ -37,86 +37,49 @@ A facts file name gets a `.<tfm>` suffix only for a project with two or more tar
 
 ### Definition data
 
-`DefinitionData` holds the definition as the code wrote it. These fields are type indexes into `types`:
+`DefinitionData` holds the definition as the code wrote it. In memory, these fields are type indexes into `types`:
 
 - `name` and `kernel` of the definition.
 - `concept`, `types`, `takenBy` and `namePattern.group` of a part.
 - `concept` of a selection entry, a filter, a `count` verb and a `match` verb.
 - `of` of a `countTypes` verb and of a `required-type` or `not-required-type` tag.
 
-The other fields, for example `version`, `tags`, `folderAliases` and `id`, are not type indexes. Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`.
+The file gives each of these types by its short name (`DataNames`), except the `of` of a tag: a tag keeps the index. The short name is the shortest end of the full name that no other type of the file has, with `.` for `+`. If no end is unique, the name is `<full name>@<assembly>`. A short name is never the name of a tag. The reader makes the same names from `types`, and maps each name back to its index.
 
-The examples are copies of the files.
+The writer (`DefinitionFiles.Lines`) puts each key on its own line. A list of values that fits in 100 characters stays on one line. The writer leaves out an empty list, an empty tag set and a `false` `afterGroup` (`DefinitionForm`). Example: `State/Definitions/Umpire.Kernels.ComponentDefinition.definition.json`. The examples are copies of the files.
 
 ```json
 {
   "data": {
-    "version": 9,
-    "name": 4,
-    "tags": [
-      "permission:allow"
-    ],
+    "version": 10,
+    "name": "ComponentDefinition",
+    "tags": ["permission:allow"],
     "types": [
-      {
-        "name": "System.Object",
-        "assembly": "System.Private.CoreLib",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.App",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Component",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Definition",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.ComponentDefinition",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      }
+      "System.Object@System.Private.CoreLib",
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Kernels.ComponentDefinition@Umpire.Kernels.Definition"
     ],
-    "folderAliases": [],
     "parts": [
       {
-        "concept": 1,
+        "concept": "App",
         "id": "App",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": []
+        "tags": ["block"]
       },
       {
-        "concept": 2,
+        "concept": "Component",
         "id": "App:Component",
-        "tags": [
-          "block"
-        ],
-        "types": [
-          0
-        ],
-        "matches": []
+        "tags": ["block"],
+        "types": ["Object"]
       },
       {
-        "concept": 3,
+        "concept": "Definition",
         "id": "Definition",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": [],
+        "tags": ["block"],
         "folder": "Definition"
       }
-    ],
-    "rules": []
+    ]
   },
   "id": "Umpire.Kernels.ComponentDefinition"
 }
@@ -127,13 +90,13 @@ The examples are copies of the files.
 | `id` | The full type name of the definition. The file name is `<id>.definition.json` |
 | `data` | The definition data: the fields below |
 | `version` | 10 |
-| `name` | Index of the definition type |
-| `kernel` | Index of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
-| `tags` | The option tags of the definition, for example `permission:allow` |
-| `types` | `DataType`: `name`, `assembly`, the option `tags` of a concept `Configure` |
-| `folderAliases` | `FolderAlias`: `folder`, `as` |
+| `name` | The short name of the definition type |
+| `kernel` | The short name of the `TKernel` of `Definition<TKernel>`. Absent with no kernel |
+| `tags` | The option tags of the definition, for example `permission:allow`. Absent if empty |
+| `types` | `DataType` texts: `<full metadata name>@<assembly>`, then the option tags of a concept `Configure`, with a space between them. A type text has no space and no quote |
+| `folderAliases` | `FolderAlias`: `folder`, `as`. Absent if empty |
 | `parts` | `DataPart` rows, in preorder |
-| `rules` | `DataRule` rows, in code order: uses, counts, traits |
+| `rules` | `DataRule` rows, in code order: uses, counts, traits. Absent if empty |
 
 ### Part
 
@@ -141,100 +104,78 @@ The examples are copies of the files.
 
 ```json
 {
-  "concept": 46,
+  "concept": "Handlers.Requests",
   "id": "App:{Feature}:{Slice}:Handlers.Requests",
-  "tags": [],
-  "types": [
-    61
-  ],
-  "matches": [
-    {
-      "type": "match",
-      "concept": 37,
-      "filters": [
-        {
-          "type": "in",
-          "concept": 50
-        }
-      ]
-    }
-  ]
+  "types": ["RequestHandler`2"],
+  "matches": ["match Contracts.Requests in:Slice"]
 }
 ```
 
 | Field | Contains |
 |---|---|
-| `concept` | Index of the concept type |
+| `concept` | The short name of the concept type |
 | `id` | Concept names from the root, `:` between them, `{X}` for a group |
-| `tags` | Data tags (`group`, `block`, `block-place`, `kernel-root`, `required-type`, `not-required-type`) and the option tags of `Define` |
-| `types`, `takenBy` | Indexes of the `OfType` types and of the `TakenBy<T>` type |
-| `matches` | `match` verbs of `Takes` and `TakenBy` |
-| `namePattern` | `start`, `end`, `afterGroup`, `group` |
+| `tags` | Data tags (`group`, `block`, `block-place`, `kernel-root`, `required-type`, `not-required-type`) and the option tags of `Define`. Absent if empty |
+| `types`, `takenBy` | The short names of the `OfType` types and of the `TakenBy<T>` type |
+| `matches` | The verb texts of the `match` verbs of `Takes` and `TakenBy` |
+| `namePattern` | `start`, `end`, `afterGroup` (absent if `false`), `group` (a short name) |
 | `folder` | The resolved folder. Absent with no folder |
 | `type`, `assembly` | `"external"` and the assembly of an `External` |
 
 ### Rule
 
-`DataRule` has a `selection` and a `verb`. A selection has `entries` and `filters`. Example from `UmpireEngine.EngineDefinition.definition.json`:
+`DataRule` is two texts, `selection` and `verb` (`RuleText`), and a `trait` for the verb `are`. Examples from `UmpireEngine.EngineDefinition.definition.json`:
 
 ```json
 {
-  "selection": {
-    "entries": [
+  "selection": "Pack",
+  "verb": "countTypes Architecture.Definition atLeast:1"
+},
+{
+  "selection": "Contracts.Requests under:Feature",
+  "verb": "are",
+  "trait": {
+    "anyOf": [
+      "record",
       {
-        "concept": 8,
-        "tags": [
-          "depth:self"
-        ],
-        "filters": []
-      }
-    ],
-    "filters": []
-  },
-  "verb": {
-    "type": "countTypes",
-    "of": 24,
-    "limits": [
-      {
-        "type": "exactly",
-        "value": 1
+        "allOf": ["abstract", "kind:class"]
       }
     ]
   }
 }
 ```
 
+A text is words with a space between them. Each word is one of these:
+
+| Word | Form | Example |
+|---|---|---|
+| Entry | A short name | `Domain` |
+| Filter | `under:<name>` or `in:<name>` | `in:Slice` |
+| Limit | `atLeast:<n>`, `atMost:<n>` or `exactly:<n>` | `exactly:1` |
+| Tag | A tag name (see "Tags") | `depth:self` |
+
+A tag goes to the word before it: an entry, an `in` filter, or the verb word. The shared filters of a selection come after all its entries. The own filters of one entry come right after it, in parentheses, for example `Ui (under:Feature) Data`.
+
+| Verb | Text |
+|---|---|
+| `use` | `use <verb tags> <selection>`, for example `use permission:deny Domain depth:self in:Definition.Plugin other` |
+| `count` | `count <verb tags> <name> <limits>`, for example `count depth:self Handlers.Commands exactly:1` |
+| `countTypes` | `countTypes <verb tags> <name> <limits>` |
+| `match` | `match <verb tags> <name> <filters>` |
+| `are` | `are`. The trait is in `trait` |
+
 ### Tags
 
-A tag in a definition file is the name of a tag record (see [tags.md](tags.md)). A data node is an object with `type`, or a word.
+A tag in a definition file is the name of a tag record (see [tags.md](tags.md)).
 
 | Kind | Code | Names in the file |
 |---|---|---|
 | Option tag | `PartOption` records (Umpire.Architecture): `Permission`, `Access`, `Depth`, `Boundary`, `SameConcept`, `Presence` | `permission:deny`, `access:internal`, `depth:self`, `boundary:open`, `same-concept:uses` |
 | Data tag | `DataTag` records | `group`, `block`, `block-place`, `kernel-root`, `other`, `reverse`, `one-kind`, `required-type:of:<n>` |
-| Filter | `IFilter` (an `IDataNode`) | `under` (`concept`), `in` (`concept`, `tags`) |
-| Limit | `ILimit` (an `IDataNode`) | `atLeast`, `atMost`, `exactly` (`value`) |
+| Filter | `IFilter` (an `IDataNode`) | `under`, `in` |
+| Limit | `ILimit` (an `IDataNode`) | `atLeast`, `atMost`, `exactly` |
 | Verb | `IVerb` (an `IDataNode`) | `use`, `count`, `countTypes`, `are`, `match` |
 | Trait | `Trait` of an `are` verb | A `TypeTag` name (`static`, `kind:struct`), or `anyOf`, `allOf`, `not` |
-
-An `are` verb gives its trait as type tag names:
-
-```json
-"verb": {
-  "type": "are",
-  "trait": {
-    "anyOf": [
-      "record",
-      {
-        "allOf": [
-          "abstract",
-          "kind:class"
-        ]
-      }
-    ]
-  }
-}
-```
 
 ### Facts file
 
@@ -389,7 +330,7 @@ public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyLis
 
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
-| Definition data | `data.version` | 9 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
+| Definition data | `data.version` | 10 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
 | Facts file | `version` | 11 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
 | Library facts | `version` | 11 | Refuses the file |
 | Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
