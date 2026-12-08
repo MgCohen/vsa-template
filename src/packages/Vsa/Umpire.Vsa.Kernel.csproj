@@ -9,19 +9,6 @@
     <Description>The Umpire VSA kernel: VsaKernel and the VSA layer bases.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/*.cs" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Composition/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Contracts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Domain/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Handlers/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Infrastructure/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Presenters/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Plugins/JsInterop/Contracts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../Umpire/Umpire.csproj" PrivateAssets="none" />
-  </ItemGroup>
-  <ItemGroup>
     <None Remove="build/**" />
     <None Include="build/*" Pack="true" PackagePath="build;buildTransitive" />
   </ItemGroup>

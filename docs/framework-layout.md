@@ -77,11 +77,11 @@ Rules of the table:
 
 The core `Umpire` holds no pack and no definition code. The VSA kernel is in `Umpire.Vsa`, so an app with another pack and no web host gets no VSA code and no VSA rule. The definition code is check-time code, so it is in the two definition packages. The views and the VSA test bases stay in `Umpire.Web` and `Umpire.Testing`, so these two packages depend on `Umpire.Vsa`.
 
-The VSA kernel uses internal members of the kernel and of the messages, as the runtime projects do (`InternalsVisibleTo` of `Umpire.Kernels` to `Umpire.Vsa.Composition`, and to the VSA handler projects, for the bus in `src/framework/Kernel/Messages/`). Thus `Umpire.dll` gives its internals to `Umpire.Vsa`. The source project of the VSA definition has the name `Umpire.Vsa`, and a solution cannot hold two projects with one name. Thus the bundle project of `Umpire.Vsa` is `src/packages/Vsa/Umpire.Vsa.Kernel.csproj`, and it sets `AssemblyName` and `PackageId` to `Umpire.Vsa`. The `Bundle` metadata of an item in `src/packages/SourceMode/Umpire.SourceMode.targets` is the path of its bundle project.
+The VSA kernel uses internal members of the kernel and of the messages, as the runtime projects do (`InternalsVisibleTo` of `Umpire.Kernels` to `Umpire.Vsa.Composition`, and to the VSA handler projects, for the bus in `src/framework/Kernel/Messages/`). Thus `Umpire.dll` gives its internals to `Umpire.Vsa`. The source project of the VSA definition has the name `Umpire.Vsa`, and a solution cannot hold two projects with one name. Thus the bundle project of `Umpire.Vsa` is `src/packages/Vsa/Umpire.Vsa.Kernel.csproj`, and it sets `AssemblyName` and `PackageId` to `Umpire.Vsa`. The bundle map `src/packages/Umpire.Bundles.props` gives each bundle with its project file (`ProjectFile`), its source projects (`Parts`) and the bundles that it depends on (`DependsOn`). It is the one list of the bundles: the bundle projects, the source mode and the analyzer restore read it.
 
 The package `Umpire` depends on `Umpire.Engine`, which holds the analyzer entry of the engine and each DLL that it loads in `analyzers/dotnet/cs/`. The entry is the only Umpire analyzer. The VSA rules select their pack by namespace (`VsaRule.PackNamespace`, `PackSelection` in the analyzer entry): with no code entry, a reference to the assembly `Umpire.Vsa` selects VSA.
 
-`BundleSourceTests` makes sure that each bundle compiles the same files as its source projects, that a bundle lists whole folders with no `Exclude` of a subfolder, and that no source file is in two bundles. `_UmpireUseBundle=true` (private) makes the source mode (`src/packages/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The package `Umpire.Engine` builds its rule engine so, because the engine loads the definition of an app and its `Definition` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Definition` and `Concept` use `protected` members and internal call methods.
+Each bundle compiles the source files of its parts (`src/packages/Directory.Build.targets`), so a new file of a part is in the bundle with no change. `BundleSourceTests` makes sure that no source file is in two bundles. `_UmpireUseBundle=true` (private) makes the source mode (`src/packages/SourceMode/`) reference the bundle projects. Only the pack of `Umpire.Engine` sets it: a repository app built with it gives `UMP030001` for each framework block, because the check entries of those blocks are in the runtime DLLs. The package `Umpire.Engine` builds its rule engine so, because the engine loads the definition of an app and its `Definition` type must come from the same `Umpire.Definition.dll` as the definition of the app. The source build of the engine stays on the runtime projects, so it reads the fixtures of this repository. In one assembly, a `protected internal` member cannot be overridden as `protected`, so the bases of `Definition` and `Concept` use `protected` members and internal call methods.
 
 ## Layout rules
 
@@ -103,11 +103,11 @@ Inside `src/`:
 | R2 | One block is one folder: the unit that the engine checks. |
 | R3 | In a block, each root goes to one DLL kind: the runtime, `Definition/`, `Tests/`. A part that needs a platform (`Vsa/Kernel/Views/`) ships in the DLL of that platform. A platform host is a block of its own (`src/framework/Hosts/`). |
 | R4 | A DLL can merge the same root kind from many blocks. |
-| R5 | A package project lists whole folders. It has no `Exclude` of a subfolder. |
+| R5 | A package compiles the files of the source projects that the bundle map names. It lists no folder. |
 | R6 | One source file goes into exactly one DLL. |
 | R7 | One `.umpireconfig` for each block, in the block folder. Never one at the repo root: the nearest file is the block root. |
 
-`BundleSourceTests` enforces R5 and R6.
+The bundle targets enforce R5. `BundleSourceTests` enforces R6.
 
 ## Kinds of block
 

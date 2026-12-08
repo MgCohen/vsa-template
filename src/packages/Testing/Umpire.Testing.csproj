@@ -6,13 +6,7 @@
     <Description>The Umpire test bases: VsaUnitTest and VsaArchitectureTest.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Tests/Unit/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <ProjectReference Include="../Vsa/Umpire.Vsa.Kernel.csproj" PrivateAssets="none" />
-    <ProjectReference Include="../Definition/Umpire.Definition.csproj" PrivateAssets="none" />
-    <ProjectReference Include="../VsaDefinition/Umpire.Vsa.Definition.csproj" PrivateAssets="none" />
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="NUnit" />
   </ItemGroup>

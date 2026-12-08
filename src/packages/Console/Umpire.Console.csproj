@@ -3,10 +3,4 @@
   <PropertyGroup>
     <Description>The Umpire console host.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/framework/Hosts/Console/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../Umpire/Umpire.csproj" PrivateAssets="none" />
-  </ItemGroup>
 </Project>

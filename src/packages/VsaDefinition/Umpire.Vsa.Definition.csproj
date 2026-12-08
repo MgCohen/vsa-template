@@ -5,11 +5,4 @@
   <PropertyGroup>
     <Description>The Umpire VSA definition: the VSA layers and rules.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Definition/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../Definition/Umpire.Definition.csproj" PrivateAssets="none" />
-    <ProjectReference Include="../Vsa/Umpire.Vsa.Kernel.csproj" PrivateAssets="none" />
-  </ItemGroup>
 </Project>

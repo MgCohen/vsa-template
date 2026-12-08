@@ -5,13 +5,6 @@
   <PropertyGroup>
     <Description>The Umpire architecture definition API and the definitions of the framework blocks.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/architecture/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/framework/Kernel/Definition/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../Umpire/Umpire.csproj" PrivateAssets="none" />
-  </ItemGroup>
   <!-- The answers of the rules read the compiled form of a definition: the engine and the copy of the answers in
        Umpire.Testing.dll (the definition test base). -->
   <ItemGroup>
