@@ -1,14 +1,7 @@
 <Project>
-  <!-- The Umpire rules about any code (the format) also check the framework and its tests. The analyzer is the analyzer entry of
-       the engine. UmpireFrameworkCode turns off the rules about module code, for example the layers. A project with the Umpire build
-       (UsingUmpireBuild) gets the analyzer from its Umpire package (source mode: Umpire.SourceMode.targets). The analyzer build and
-       the bundles get no analyzer, because the analyzer builds on them. -->
-  <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true'">
-    <UmpireFrameworkCode>true</UmpireFrameworkCode>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(UsingUmpireBuild)' != 'true'">
-    <CompilerVisibleProperty Include="UmpireFrameworkCode" />
-  </ItemGroup>
+  <!-- The Umpire rules also check the framework and its tests. The analyzer is the analyzer entry of the engine. A project
+       with the Umpire build (UsingUmpireBuild) gets the analyzer from its Umpire package (source mode:
+       Umpire.SourceMode.targets). The analyzer build and the bundles get no analyzer, because the analyzer builds on them. -->
   <ItemGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true' and '$(MSBuildIsRestoring)' != 'true'">
     <ProjectReference Include="$(MSBuildThisFileDirectory)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" OutputItemType="_UmpireEngineAnalyzer"
                       ReferenceOutputAssembly="false" PrivateAssets="all" AdditionalProperties="UmpireAnalyzerBuild=true" />

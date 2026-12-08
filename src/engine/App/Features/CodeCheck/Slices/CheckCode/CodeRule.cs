@@ -41,8 +41,6 @@ abstract class CodeRule {
 
     public virtual FindingSeverity Severity => FindingSeverity.Warning;
 
-    public virtual bool IsModuleRule => true;
-
     public virtual bool IsOnByDefault => true;
 
     public virtual string? PackNamespace => null;

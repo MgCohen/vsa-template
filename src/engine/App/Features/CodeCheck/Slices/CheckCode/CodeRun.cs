@@ -31,7 +31,7 @@ sealed class CodeRun {
         var packs = new Dictionary<string, bool>(StringComparer.Ordinal);
         var running = all
             .Where(rule => rule.PackNamespace is not { } pack || Selected(packs, pack, () => selects(architecture, pack)))
-            .Where(rule => !(project.IsFrameworkCode && rule.IsModuleRule) && IsOn(rule, config, project.SuppressedRules))
+            .Where(rule => IsOn(rule, config, project.SuppressedRules))
             .ToList();
         var notices = new List<Finding>();
         var valid = new List<RunningRule>();
