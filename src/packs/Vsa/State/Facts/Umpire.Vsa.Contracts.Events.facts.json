@@ -35,20 +35,10 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Contracts.Events",
       "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -75,68 +65,19 @@
     {
       "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
       "local": true,
-      "paths": [
-        "Kernel/Contracts/Events/IntegrationEvent.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "record"
-      ],
+      "paths": ["Kernel/Contracts/Events/IntegrationEvent.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, netstandard",
-          "args": [
-            "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IEvent, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.DateTimeOffset, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "OccurredAt"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "EventId"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, netstandard", "args": ["Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IEvent, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Expose", "target": "System.DateTimeOffset, netstandard", "args": [], "access": "Public", "member": "OccurredAt"},
+        {"kind": "Expose", "target": "System.Guid, netstandard", "args": [], "access": "Public", "member": "EventId"},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Umpire.Vsa.Contracts.Events"
-  }
+  "id": {"project": "Umpire.Vsa.Contracts.Events"}
 }

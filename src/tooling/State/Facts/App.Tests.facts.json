@@ -52,11 +52,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Attribute, System.Runtime", "args": []}
       ]
     },
     {
@@ -65,11 +61,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "NUnit.Framework.NUnitAttribute, nunit.framework",
-          "args": []
-        }
+        {"kind": "Base", "target": "NUnit.Framework.NUnitAttribute, nunit.framework", "args": []}
       ]
     },
     {
@@ -96,160 +88,41 @@
     {
       "ref": "SampleApp.Tests.SampleAppArchitectureTests, App.Tests",
       "local": true,
-      "paths": [
-        "Templates/App/Tests/SampleAppArchitectureTests.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["Templates/App/Tests/SampleAppArchitectureTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Vsa.Testing.Unit",
-          "args": [
-            "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "A_view_does_not_use_the_infrastructure_of_a_module()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "The_app_class_binds_to_the_app_root()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "A_view_does_not_use_the_infrastructure_of_a_module"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "The_app_class_binds_to_the_app_root"
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Assert, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Is, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "SampleApp.Host.SampleAppApp, SampleApp",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Permission, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Vsa.Testing.Unit", "args": ["Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa"]},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "A_view_does_not_use_the_infrastructure_of_a_module()"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "The_app_class_binds_to_the_app_root()"},
+        {"kind": "MemberAttribute", "target": "NUnit.Framework.TestAttribute, nunit.framework", "args": [], "member": "A_view_does_not_use_the_infrastructure_of_a_module"},
+        {"kind": "MemberAttribute", "target": "NUnit.Framework.TestAttribute, nunit.framework", "args": [], "member": "The_app_class_binds_to_the_app_root"},
+        {"kind": "Use", "target": "NUnit.Framework.Assert, nunit.framework", "args": []},
+        {"kind": "Use", "target": "NUnit.Framework.Is, nunit.framework", "args": []},
+        {"kind": "Use", "target": "SampleApp.Host.SampleAppApp, SampleApp", "args": []},
+        {"kind": "Use", "target": "System.String, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit", "args": []},
+        {"kind": "Use", "target": "Umpire.Architecture.Decision, Umpire.Kernels.Definition", "args": []},
+        {"kind": "Use", "target": "Umpire.Architecture.Permission, Umpire.Architecture", "args": []},
+        {"kind": "Use", "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit", "args": []}
       ]
     },
     {
       "ref": "SampleApp.Tests.SampleModuleStatusTests, App.Tests",
       "local": true,
-      "paths": [
-        "Templates/App/Tests/SampleModuleStatusTests.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["Templates/App/Tests/SampleModuleStatusTests.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "The_module_is_ready()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TestAttribute, nunit.framework",
-          "args": [],
-          "member": "The_module_is_ready"
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Assert, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NUnit.Framework.Is, nunit.framework",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit", "args": []},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task, System.Runtime", "args": [], "access": "Public", "member": "The_module_is_ready()"},
+        {"kind": "MemberAttribute", "target": "NUnit.Framework.TestAttribute, nunit.framework", "args": [], "member": "The_module_is_ready"},
+        {"kind": "Use", "target": "NUnit.Framework.Assert, nunit.framework", "args": []},
+        {"kind": "Use", "target": "NUnit.Framework.Is, nunit.framework", "args": []},
+        {"kind": "Use", "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest, SampleApp", "args": []},
+        {"kind": "Use", "target": "SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse, SampleApp", "args": []},
+        {"kind": "Use", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": []}
       ]
     },
     {
@@ -300,11 +173,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -348,11 +217,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit", "args": []}
       ]
     },
     {
@@ -361,11 +226,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit", "args": []}
       ]
     },
     {
@@ -374,15 +235,9 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "App.Tests"
-  }
+  "id": {"project": "App.Tests"}
 }

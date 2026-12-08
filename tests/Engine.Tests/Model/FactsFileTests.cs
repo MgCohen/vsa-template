@@ -36,10 +36,25 @@ public sealed class FactsFileTests {
 
         Assert.Multiple(() => {
             Assert.That(text.Split(["\"id\""], StringSplitOptions.None), Has.Length.EqualTo(2));
-            Assert.That(text, Does.Contain("\"id\": {\n    \"project\": \"Sample\""));
+            Assert.That(text, Does.Contain("\"id\": {\"project\": \"Sample\"}"));
             Assert.That(text, Does.Contain("\"version\": 8"));
             Assert.That(Names(text), Is.EqualTo(new[] { "Kit.Base`1", "Kit.IHandler`1", "Kit.Root", "Sample.Note", "Sample.Store", "System.Object" }));
             Assert.That(text, Does.Contain("\"kind\": \"Base\"").And.Contain("\"target\": \"Kit.Base`1, "));
+        });
+    }
+
+    [Test]
+    public void Each_key_is_on_its_own_line_and_each_relation_is_one_line() {
+        const string Tags = "      \"tags\": [\"kind:class\", \"visibility:public\", \"sealed\"],";
+        const string BaseRelation =
+            "        {\"kind\": \"Base\", \"target\": \"Kit.Base`1, Kit\", \"args\": [\"Sample.Note, Sample\"]},";
+        var lines = StateText.Write(Sample()).Split('\n');
+
+        Assert.Multiple(() => {
+            Assert.That(lines, Does.Contain(Tags));
+            Assert.That(lines, Does.Contain(BaseRelation));
+            var relations = lines.Where(line => line.TrimStart().StartsWith("{\"kind\": ", StringComparison.Ordinal));
+            Assert.That(relations, Has.Exactly(5).Items);
         });
     }
 

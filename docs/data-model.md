@@ -240,6 +240,8 @@ An `are` verb gives its trait as type tag names:
 
 `FactsDocument` holds the types of one compile. Example: `State/Facts/Engine.Definition.facts.json`. The example shows one local entry, and its relations are shortened.
 
+The writer (`FactsText.Lines`) puts each key on its own line. A list of values that fits in 100 characters stays on one line. Each relation is one line.
+
 ```json
 {
   "version": 8,
@@ -250,33 +252,15 @@ An `are` verb gives its trait as type tag names:
     {
       "ref": "UmpireEngine.ConfigLibraries, Engine.Definition",
       "local": true,
-      "paths": [
-        "Definition/ConfigLibraries.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "record"
-      ],
+      "paths": ["Definition/ConfigLibraries.cs"],
+      "tags": ["kind:class", "visibility:public", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Architecture.External, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Assembly"
-        }
+        {"kind": "Base", "target": "Umpire.Architecture.External, Umpire.Architecture", "args": []},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Assembly"}
       ]
     }
   ],
-  "id": {
-    "project": "Engine.Definition"
-  }
+  "id": {"project": "Engine.Definition"}
 }
 ```
 

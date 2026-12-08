@@ -91,20 +91,10 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Presenters",
       "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -169,11 +159,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Attribute, netstandard", "args": []}
       ]
     },
     {
@@ -228,265 +214,63 @@
     {
       "ref": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
       "local": true,
-      "paths": [
-        "Kernel/Presenters/OpState.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'Busy':'Error'"
-      ],
+      "paths": ["Kernel/Presenters/OpState.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Busy':'Error'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Busy"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Error"
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "Busy"},
+        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Error"}
       ]
     },
     {
       "ref": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
       "local": true,
-      "paths": [
-        "Kernel/Presenters/Presenter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "mutable:members:'Changed'"
-      ],
+      "paths": ["Kernel/Presenters/Presenter.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "mutable:members:'Changed'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Action, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Changed"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Dispose(System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "RaiseChanged()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Dispose(System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Bus"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-          "args": [],
-          "access": "Public",
-          "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"
-        },
-        {
-          "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.GC, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Implements", "target": "System.IDisposable, netstandard", "args": []},
+        {"kind": "Expose", "target": "System.Action, netstandard", "args": [], "access": "Public", "member": "Changed"},
+        {"kind": "Expose", "target": "System.Boolean, netstandard", "args": [], "access": "Public", "member": "Dispose(System.Boolean)"},
+        {"kind": "Expose", "target": "System.Func`1, netstandard", "args": [], "access": "Public", "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task, netstandard", "args": [], "access": "Public", "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, netstandard", "args": [], "access": "Public", "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "RaiseChanged()"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Dispose(System.Boolean)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": ".ctor(Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "Bus"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters", "args": [], "access": "Public", "member": "Run(Umpire.Vsa.Presenters.OpState,System.Func`1<System.Threading.Tasks.Task`1<Umpire.Messages.Contracts.Error>>)"},
+        {"kind": "Attribute", "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels", "args": []},
+        {"kind": "Use", "target": "System.GC, netstandard", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa.Presenters",
       "local": true,
-      "paths": [
-        "Kernel/Presenters/PresenterServiceCollectionExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
+      "paths": ["Kernel/Presenters/PresenterServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "AddPresenters(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "EnsureEachPresenterIsScoped(System.Collections.Generic.IEnumerable`1<Umpire.Kernels.ServiceImplementation>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "EnsureEachPresenterIsScoped(System.Collections.Generic.IEnumerable`1<Umpire.Kernels.ServiceImplementation>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "AddPresenters(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.ServiceImplementation, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "EnsureEachPresenterIsScoped(System.Collections.Generic.IEnumerable`1<Umpire.Kernels.ServiceImplementation>)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceLifetime, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Type, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.MarkedTypes, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineBuilder`1, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions, Umpire.Vsa.Handlers.Events",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "AddPresenters(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IEnumerable`1, netstandard", "args": [], "access": "Internal", "member": "EnsureEachPresenterIsScoped(System.Collections.Generic.IEnumerable`1<Umpire.Kernels.ServiceImplementation>)"},
+        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "EnsureEachPresenterIsScoped(System.Collections.Generic.IEnumerable`1<Umpire.Kernels.ServiceImplementation>)"},
+        {"kind": "Expose", "target": "Umpire.Kernels.AppTypes, Umpire.Kernels", "args": [], "access": "Public", "member": "AddPresenters(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
+        {"kind": "Expose", "target": "Umpire.Kernels.ServiceImplementation, Umpire.Kernels", "args": [], "access": "Internal", "member": "EnsureEachPresenterIsScoped(System.Collections.Generic.IEnumerable`1<Umpire.Kernels.ServiceImplementation>)"},
+        {"kind": "Use", "target": "Microsoft.Extensions.DependencyInjection.ServiceLifetime, Microsoft.Extensions.DependencyInjection.Abstractions", "args": []},
+        {"kind": "Use", "target": "System.InvalidOperationException, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Linq.Enumerable, netstandard", "args": []},
+        {"kind": "Use", "target": "System.String, netstandard", "args": []},
+        {"kind": "Use", "target": "System.Type, netstandard", "args": []},
+        {"kind": "Use", "target": "Umpire.Kernels.MarkedTypes, Umpire.Kernels", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Handlers.PipelineBuilder`1, Umpire.Kernels", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire.Kernels", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions, Umpire.Vsa.Handlers.Events", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Umpire.Vsa.Presenters"
-  }
+  "id": {"project": "Umpire.Vsa.Presenters"}
 }

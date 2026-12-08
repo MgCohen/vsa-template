@@ -14,20 +14,10 @@
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Contracts.Commands",
       "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
       ]
     },
     {
@@ -40,24 +30,12 @@
     {
       "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
       "local": true,
-      "paths": [
-        "Kernel/Contracts/Commands/ICommand.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
+      "paths": ["Kernel/Contracts/Commands/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": []
-        }
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Umpire.Vsa.Contracts.Commands"
-  }
+  "id": {"project": "Umpire.Vsa.Contracts.Commands"}
 }

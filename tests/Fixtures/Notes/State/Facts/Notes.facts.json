@@ -31,11 +31,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -100,11 +96,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Attribute, System.Runtime", "args": []}
       ]
     },
     {
@@ -141,11 +133,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Attribute, System.Runtime", "args": []}
       ]
     },
     {
@@ -245,11 +233,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Attribute, System.Runtime", "args": []}
       ]
     },
     {
@@ -262,2673 +246,634 @@
     {
       "ref": "Notes.Features.Notebook.Domain.AuthorId, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Domain/AuthorId.cs"
-      ],
-      "tags": [
-        "kind:struct",
-        "visibility:public",
-        "sealed",
-        "record",
-        "read-only"
-      ],
+      "paths": ["App/Features/Notebook/Domain/AuthorId.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.ValueType, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Domain.AuthorId, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Value"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.AuthorId, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.ValueType, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Domain.AuthorId, Notes"]},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "Value"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.AuthorId, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Domain.Note, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Domain/Note.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'Author':'Title'"
-      ],
+      "paths": ["App/Features/Notebook/Domain/Note.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Author':'Title'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": [
-            "Notes.Features.Notebook.Domain.NoteId, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.AuthorId, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "Author"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.AuthorId, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "Create(Notes.Features.Notebook.Domain.AuthorId,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "Create(Notes.Features.Notebook.Domain.AuthorId,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "IsValidTitle(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "MaxTitleLength"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Create(Notes.Features.Notebook.Domain.AuthorId,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "IsValidTitle(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Title"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.ArgumentException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Guid, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain", "args": ["Notes.Features.Notebook.Domain.NoteId, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.AuthorId, Notes", "args": [], "access": "Public", "member": "Author"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.AuthorId, Notes", "args": [], "access": "Public", "member": "Create(Notes.Features.Notebook.Domain.AuthorId,System.String)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": [], "access": "Public", "member": "Create(Notes.Features.Notebook.Domain.AuthorId,System.String)"},
+        {"kind": "Expose", "target": "System.Boolean, System.Runtime", "args": [], "access": "Public", "member": "IsValidTitle(System.String)"},
+        {"kind": "Expose", "target": "System.Int32, System.Runtime", "args": [], "access": "Public", "member": "MaxTitleLength"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Create(Notes.Features.Notebook.Domain.AuthorId,System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "IsValidTitle(System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Title"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": []},
+        {"kind": "Use", "target": "System.ArgumentException, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Guid, System.Runtime", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Domain.NoteId, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Domain/NoteId.cs"
-      ],
-      "tags": [
-        "kind:struct",
-        "visibility:public",
-        "sealed",
-        "record",
-        "read-only"
-      ],
+      "paths": ["App/Features/Notebook/Domain/NoteId.cs"],
+      "tags": ["kind:struct", "visibility:public", "sealed", "record", "read-only"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.ValueType, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Domain.NoteId, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Value"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.ValueType, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Domain.NoteId, Notes"]},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "Value"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Infrastructure.NoteRepository, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Infrastructure/NoteRepository.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["App/Features/Notebook/Infrastructure/NoteRepository.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-          "args": [
-            "Notes.Features.Notebook.Domain.Note, Notes",
-            "Notes.Features.Notebook.Domain.NoteId, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange, Notes",
-          "args": [],
-          "access": "Internal",
-          "member": "pending"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Infrastructure.NoteStore, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Notes.Features.Notebook.Infrastructure.NoteStore)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": [],
-          "access": "Internal",
-          "member": "pending"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, System.Collections.Concurrent",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.CollectionExtensions, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Func`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure", "args": ["Notes.Features.Notebook.Domain.Note, Notes", "Notes.Features.Notebook.Domain.NoteId, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange, Notes", "args": [], "access": "Internal", "member": "pending"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Infrastructure.NoteStore, Notes", "args": [], "access": "Public", "member": ".ctor(Notes.Features.Notebook.Infrastructure.NoteStore)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.List`1, System.Collections", "args": [], "access": "Internal", "member": "pending"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": []},
+        {"kind": "Use", "target": "System.Collections.Concurrent.ConcurrentDictionary`2, System.Collections.Concurrent", "args": []},
+        {"kind": "Use", "target": "System.Collections.Generic.CollectionExtensions, System.Collections", "args": []},
+        {"kind": "Use", "target": "System.Func`2, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Linq.Enumerable, System.Linq", "args": []},
+        {"kind": "Use", "target": "System.Threading.CancellationToken, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Threading.Tasks.Task, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Infrastructure/NoteRepository.cs"
-      ],
-      "tags": [
-        "kind:struct",
-        "visibility:private",
-        "sealed",
-        "record",
-        "read-only"
-      ],
+      "paths": ["App/Features/Notebook/Infrastructure/NoteRepository.cs"],
+      "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.ValueType, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Notes.Features.Notebook.Domain.Note,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "Entity"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Notes.Features.Notebook.Domain.Note,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "IsAdd"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.ValueType, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": [], "access": "Public", "member": ".ctor(Notes.Features.Notebook.Domain.Note,System.Boolean)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": [], "access": "Public", "member": "Entity"},
+        {"kind": "Expose", "target": "System.Boolean, System.Runtime", "args": [], "access": "Public", "member": ".ctor(Notes.Features.Notebook.Domain.Note,System.Boolean)"},
+        {"kind": "Expose", "target": "System.Boolean, System.Runtime", "args": [], "access": "Public", "member": "IsAdd"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Infrastructure.NoteStore, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Infrastructure/NoteStore.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["App/Features/Notebook/Infrastructure/NoteStore.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": [],
-          "access": "Internal",
-          "member": "Notes"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": [],
-          "access": "Internal",
-          "member": "Notes"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, System.Collections.Concurrent",
-          "args": [],
-          "access": "Internal",
-          "member": "Notes"
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": [], "access": "Internal", "member": "Notes"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": [], "access": "Internal", "member": "Notes"},
+        {"kind": "Expose", "target": "System.Collections.Concurrent.ConcurrentDictionary`2, System.Collections.Concurrent", "args": [], "access": "Internal", "member": "Notes"}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.NotebookModule, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/NotebookModule.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["App/Features/Notebook/NotebookModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.Module, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Infrastructure.NoteRepository, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Infrastructure.NoteStore, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Kernels.Module, Umpire.Kernels", "args": []},
+        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
+        {"kind": "Use", "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Infrastructure.NoteRepository, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Infrastructure.NoteStore, Notes", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Presenters.NoteItem, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Presenters/NoteItem.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Presenters/NoteItem.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Presenters.NoteItem, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Presenters.NoteItem, Notes",
-          "args": [],
-          "access": "Internal",
-          "member": "From(Notes.Features.Notebook.Slices.ListNotes.NoteDto)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes",
-          "args": [],
-          "access": "Internal",
-          "member": "From(Notes.Features.Notebook.Slices.ListNotes.NoteDto)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Id"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Title"
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Presenters.NoteItem, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Presenters.NoteItem, Notes", "args": [], "access": "Internal", "member": "From(Notes.Features.Notebook.Slices.ListNotes.NoteDto)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes", "args": [], "access": "Internal", "member": "From(Notes.Features.Notebook.Slices.ListNotes.NoteDto)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "Id"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Title"}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Presenters/NotebookPresenter.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'Notes'"
-      ],
+      "paths": ["App/Features/Notebook/Presenters/NotebookPresenter.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Notes'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Presenters.NoteItem, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "Notes"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Notes"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "SampleAuthor"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "DeleteAsync(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CreateAsync(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CreateAsync(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "DeleteAsync(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "LoadAsync()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Refresh()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "Refresh()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-          "args": [],
-          "access": "Public",
-          "member": "Create"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-          "args": [],
-          "access": "Public",
-          "member": "Delete"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-          "args": [],
-          "access": "Public",
-          "member": "Load"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters", "args": []},
+        {"kind": "Implements", "target": "System.IDisposable, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events", "args": ["Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events", "args": ["Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Presenters.NoteItem, Notes", "args": [], "access": "Public", "member": "Notes"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime", "args": [], "access": "Public", "member": "Notes"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Internal", "member": "SampleAuthor"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "DeleteAsync(System.Guid)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "CreateAsync(System.String)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task, System.Runtime", "args": [], "access": "Public", "member": "CreateAsync(System.String)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task, System.Runtime", "args": [], "access": "Public", "member": "DeleteAsync(System.Guid)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task, System.Runtime", "args": [], "access": "Public", "member": "LoadAsync()"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": [], "access": "Internal", "member": "Refresh()"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts", "args": [], "access": "Internal", "member": "Refresh()"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": ".ctor(Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters", "args": [], "access": "Public", "member": "Create"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters", "args": [], "access": "Public", "member": "Delete"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters", "args": [], "access": "Public", "member": "Load"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes", "args": []},
+        {"kind": "Use", "target": "System.Linq.Enumerable, System.Linq", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteHandler, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/CreateNote/CreateNoteHandler.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["App/Features/Notebook/Slices/CreateNote/CreateNoteHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-            "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "TitleRequired"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "TitleTooLong"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Domain.AuthorId, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers", "args": ["Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes", "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts", "args": [], "access": "Internal", "member": "TitleRequired"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts", "args": [], "access": "Internal", "member": "TitleTooLong"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Domain.AuthorId, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes", "args": []},
+        {"kind": "Use", "target": "System.Int32, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.String, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Threading.Tasks.Task, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/CreateNote/CreateNoteRequest.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/CreateNote/CreateNoteRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "AuthorId"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Title"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"]},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "AuthorId"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Title"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/CreateNote/CreateNoteResponse.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/CreateNote/CreateNoteResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Id"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "Id"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/CreateNote/NoteCreated.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/CreateNote/NoteCreated.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IEvent, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "AuthorId"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "NoteId"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Title"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IEvent, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "AuthorId"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "NoteId"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Title"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteHandler, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/DeleteNote/DeleteNoteHandler.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["App/Features/Notebook/Slices/DeleteNote/DeleteNoteHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
-            "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "NotFound"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers", "args": ["Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes", "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts", "args": [], "access": "Internal", "member": "NotFound"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes", "args": []},
+        {"kind": "Use", "target": "System.Threading.Tasks.Task, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/DeleteNote/DeleteNoteRequest.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/DeleteNote/DeleteNoteRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Id"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Effect"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"]},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "Id"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "Effect"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/DeleteNote/DeleteNoteResponse.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/DeleteNote/DeleteNoteResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Id"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "Id"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/DeleteNote/NoteDeleted.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/DeleteNote/NoteDeleted.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IEvent, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "NoteId"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes"]},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IEvent, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"]},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "NoteId"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted, Notes", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.ListNotes.ListNotesHandler, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/ListNotes/ListNotesHandler.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["App/Features/Notebook/Slices/ListNotes/ListNotesHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
-          "args": [
-            "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes",
-            "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.Note, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Domain.NoteId, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>)"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers", "args": ["Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes", "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.Note, Notes", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Domain.NoteId, Notes", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure", "args": [], "access": "Public", "member": ".ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>)"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes", "args": []},
+        {"kind": "Use", "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Collections.Generic.List`1, System.Collections", "args": []},
+        {"kind": "Use", "target": "System.Linq.Enumerable, System.Linq", "args": []},
+        {"kind": "Use", "target": "System.String, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/ListNotes/ListNotesRequest.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/ListNotes/ListNotesRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Effect"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"]},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "Effect"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/ListNotes/ListNotesResponse.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/ListNotes/ListNotesResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Notes.Features.Notebook.Slices.ListNotes.NoteDto>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "Notes"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Notes.Features.Notebook.Slices.ListNotes.NoteDto>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Notes"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes", "args": [], "access": "Public", "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Notes.Features.Notebook.Slices.ListNotes.NoteDto>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes", "args": [], "access": "Public", "member": "Notes"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<Notes.Features.Notebook.Slices.ListNotes.NoteDto>)"},
+        {"kind": "Expose", "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime", "args": [], "access": "Public", "member": "Notes"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/ListNotes/NoteDto.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Notebook/Slices/ListNotes/NoteDto.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Id"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Title"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes"]},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Public", "member": "Id"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Title"},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Slices.ListNotes.NoteDto, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Notebook/Slices/LogNoteCreated/NoteCreatedHandler.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed",
-        "partial"
-      ],
+      "paths": ["App/Features/Notebook/Slices/LogNoteCreated/NoteCreatedHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "partial"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-          "args": [
-            "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.Logging.ILogger`1, Microsoft.Extensions.Logging.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Microsoft.Extensions.Logging.ILogger`1<Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler, Notes",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Microsoft.Extensions.Logging.ILogger`1<Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Guid, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "LogCreated(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "LogCreated(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "LogCreated(System.Guid,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "Microsoft.Extensions.Logging.LoggerMessageAttribute, Microsoft.Extensions.Logging.Abstractions",
-          "args": [],
-          "member": "LogCreated"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.Logging.LogLevel, Microsoft.Extensions.Logging.Abstractions",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1, Umpire.Vsa.Handlers.Events", "args": ["Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events", "args": ["Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes"]},
+        {"kind": "Expose", "target": "Microsoft.Extensions.Logging.ILogger`1, Microsoft.Extensions.Logging.Abstractions", "args": [], "access": "Public", "member": ".ctor(Microsoft.Extensions.Logging.ILogger`1<Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler, Notes", "args": [], "access": "Public", "member": ".ctor(Microsoft.Extensions.Logging.ILogger`1<Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler>)"},
+        {"kind": "Expose", "target": "System.Guid, System.Runtime", "args": [], "access": "Internal", "member": "LogCreated(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Internal", "member": "LogCreated(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Internal", "member": "LogCreated(System.Guid,System.String)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)"},
+        {"kind": "MemberAttribute", "target": "Microsoft.Extensions.Logging.LoggerMessageAttribute, Microsoft.Extensions.Logging.Abstractions", "args": [], "member": "LogCreated"},
+        {"kind": "Use", "target": "Microsoft.Extensions.Logging.LogLevel, Microsoft.Extensions.Logging.Abstractions", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Ping.PingModule, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Ping/PingModule.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "paths": ["App/Features/Ping/PingModule.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.Module, Umpire.Kernels",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Kernels.Module, Umpire.Kernels", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Ping.Slices.Ping.PingHandler, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Ping/Slices/Ping/PingHandler.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "paths": ["App/Features/Ping/Slices/Ping/PingHandler.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
-          "args": [
-            "Notes.Features.Ping.Slices.Ping.PingRequest, Notes",
-            "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Ping.Slices.Ping.PingRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Ping.Slices.Ping.PingRequest, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Ping.Slices.Ping.PingResponse, Notes",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers", "args": ["Notes.Features.Ping.Slices.Ping.PingRequest, Notes", "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Ping.Slices.Ping.PingRequest, Notes"]},
+        {"kind": "Expose", "target": "Notes.Features.Ping.Slices.Ping.PingRequest, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"},
+        {"kind": "Expose", "target": "Notes.Features.Ping.Slices.Ping.PingResponse, Notes", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, System.Runtime", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)"},
+        {"kind": "Use", "target": "System.Threading.Tasks.Task, System.Runtime", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Ping.Slices.Ping.PingRequest, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Ping/Slices/Ping/PingRequest.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Ping/Slices/Ping/PingRequest.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Ping.Slices.Ping.PingRequest, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
-          "args": [
-            "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Effect"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Ping.Slices.Ping.PingRequest, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Ping.Slices.Ping.PingResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Ping.Slices.Ping.PingRequest, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Ping.Slices.Ping.PingResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts", "args": ["Notes.Features.Ping.Slices.Ping.PingResponse, Notes"]},
+        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "Effect"},
+        {"kind": "Use", "target": "Notes.Features.Ping.Slices.Ping.PingRequest, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Ping.Slices.Ping.PingResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Features.Ping.Slices.Ping.PingResponse, Notes",
       "local": true,
-      "paths": [
-        "App/Features/Ping/Slices/Ping/PingResponse.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "paths": ["App/Features/Ping/Slices/Ping/PingResponse.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Notes.Features.Ping.Slices.Ping.PingResponse, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Message"
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Ping.Slices.Ping.PingResponse, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Implements", "target": "System.IEquatable`1, System.Runtime", "args": ["Notes.Features.Ping.Slices.Ping.PingResponse, Notes"]},
+        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts", "args": []},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": ".ctor(System.String)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Public", "member": "Message"},
+        {"kind": "Use", "target": "Notes.Features.Ping.Slices.Ping.PingResponse, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Host.NotesApp, Notes",
       "local": true,
-      "paths": [
-        "App/NotesApp.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public"
-      ],
+      "paths": ["App/NotesApp.cs"],
+      "tags": ["kind:class", "visibility:public"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.App`1, Umpire.Kernels",
-          "args": [
-            "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Kernels.IApp, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Kernels.IAppEntry`1, Umpire.Kernels",
-          "args": [
-            "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Kernels.App`1, Umpire.Kernels", "args": ["Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition"]},
+        {"kind": "Implements", "target": "Umpire.Kernels.IApp, Umpire.Kernels", "args": []},
+        {"kind": "Implements", "target": "Umpire.Kernels.IAppEntry`1, Umpire.Kernels", "args": ["Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition"]},
+        {"kind": "Use", "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition", "args": []}
       ]
     },
     {
       "ref": "Notes.Views.App, Notes",
       "local": true,
-      "paths": [
-        "Views/App.razor"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "partial"
-      ],
+      "paths": ["Views/App.razor"],
+      "tags": ["kind:class", "visibility:public", "partial"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Hosts.Web.ViewsRoot, Umpire.Hosts.Web",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.IComponentRenderMode, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.ImportMap, Microsoft.AspNetCore.Components.Endpoints",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.ResourceAssetCollection, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.Web.HeadOutlet, Microsoft.AspNetCore.Components.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.Web.RenderMode, Microsoft.AspNetCore.Components.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Views.Routes, Notes",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Hosts.Web.ViewsRoot, Umpire.Hosts.Web", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Expose", "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.IComponentRenderMode, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.ImportMap, Microsoft.AspNetCore.Components.Endpoints", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.ResourceAssetCollection, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.Web.HeadOutlet, Microsoft.AspNetCore.Components.Web", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.Web.RenderMode, Microsoft.AspNetCore.Components.Web", "args": []},
+        {"kind": "Use", "target": "Notes.Views.Routes, Notes", "args": []}
       ]
     },
     {
       "ref": "Notes.Views.Pages.NotesPage, Notes",
       "local": true,
-      "paths": [
-        "Views/Pages/NotesPage.razor"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "partial",
-        "mutable:members:'Notebook'"
-      ],
+      "paths": ["Views/Pages/NotesPage.razor"],
+      "tags": ["kind:class", "visibility:public", "partial", "mutable:members:'Notebook'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes",
-          "args": [],
-          "access": "Internal",
-          "member": "Notebook"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Attribute",
-          "target": "Microsoft.AspNetCore.Components.RouteAttribute, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "Microsoft.AspNetCore.Components.InjectAttribute, Microsoft.AspNetCore.Components",
-          "args": [],
-          "member": "Notebook"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.RenderFragment, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.Web.PageTitle, Microsoft.AspNetCore.Components.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Views.Panels.NoteForm, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Views.Panels.NoteList, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Vsa.Views",
-          "args": []
-        }
+        {"kind": "Base", "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Expose", "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Expose", "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes", "args": [], "access": "Internal", "member": "Notebook"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Attribute", "target": "Microsoft.AspNetCore.Components.RouteAttribute, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "MemberAttribute", "target": "Microsoft.AspNetCore.Components.InjectAttribute, Microsoft.AspNetCore.Components", "args": [], "member": "Notebook"},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.RenderFragment, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.Web.PageTitle, Microsoft.AspNetCore.Components.Web", "args": []},
+        {"kind": "Use", "target": "Notes.Views.Panels.NoteForm, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Views.Panels.NoteList, Notes", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Vsa.Views", "args": []}
       ]
     },
     {
       "ref": "Notes.Views.Panels.NoteForm, Notes",
       "local": true,
-      "paths": [
-        "Views/Panels/NoteForm.razor"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "partial",
-        "mutable:members:'title'"
-      ],
+      "paths": ["Views/Panels/NoteForm.razor"],
+      "tags": ["kind:class", "visibility:public", "partial", "mutable:members:'title'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Vsa.Views",
-          "args": [
-            "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "title"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "CreateAsync()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.BindConverter, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.ChangeEventArgs, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.EventCallback, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.EventCallbackFactory, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.EventCallbackFactoryBinderExtensions, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.EventArgs, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Vsa.Views", "args": ["Notes.Features.Notebook.Presenters.NotebookPresenter, Notes"]},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "System.IDisposable, System.Runtime", "args": []},
+        {"kind": "Expose", "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Expose", "target": "System.String, System.Runtime", "args": [], "access": "Internal", "member": "title"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task, System.Runtime", "args": [], "access": "Internal", "member": "CreateAsync()"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.BindConverter, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.ChangeEventArgs, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.EventCallback, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.EventCallbackFactory, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.EventCallbackFactoryBinderExtensions, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes", "args": []},
+        {"kind": "Use", "target": "System.EventArgs, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters", "args": []}
       ]
     },
     {
       "ref": "Notes.Views.Panels.NoteList, Notes",
       "local": true,
-      "paths": [
-        "Views/Panels/NoteList.razor"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "partial"
-      ],
+      "paths": ["Views/Panels/NoteList.razor"],
+      "tags": ["kind:class", "visibility:public", "partial"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Vsa.Views",
-          "args": [
-            "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OnInitializedAsync()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.EventCallback, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.EventCallbackFactory, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.Web.MouseEventArgs, Microsoft.AspNetCore.Components.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Presenters.NoteItem, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Vsa.Views", "args": ["Notes.Features.Notebook.Presenters.NotebookPresenter, Notes"]},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "System.IDisposable, System.Runtime", "args": []},
+        {"kind": "Expose", "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Expose", "target": "System.Threading.Tasks.Task, System.Runtime", "args": [], "access": "Public", "member": "OnInitializedAsync()"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.EventCallback, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.EventCallbackFactory, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.Web.MouseEventArgs, Microsoft.AspNetCore.Components.Web", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Presenters.NoteItem, Notes", "args": []},
+        {"kind": "Use", "target": "Notes.Features.Notebook.Presenters.NotebookPresenter, Notes", "args": []},
+        {"kind": "Use", "target": "System.Collections.Generic.IEnumerable`1, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.String, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Umpire.Vsa.Presenters.OpState, Umpire.Vsa.Presenters", "args": []}
       ]
     },
     {
       "ref": "Notes.Views.Routes, Notes",
       "local": true,
-      "paths": [
-        "Views/Routes.razor"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "partial"
-      ],
+      "paths": ["Views/Routes.razor"],
+      "tags": ["kind:class", "visibility:public", "partial"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.RenderFragment`1, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.RouteData, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.RouteView, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate, Microsoft.AspNetCore.Components.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.AspNetCore.Components.Routing.Router, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Views.App, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.Assembly, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Type, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Expose", "target": "Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder, Microsoft.AspNetCore.Components", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)"},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.RenderFragment`1, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.RouteData, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.RouteView, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.Routing.FocusOnNavigate, Microsoft.AspNetCore.Components.Web", "args": []},
+        {"kind": "Use", "target": "Microsoft.AspNetCore.Components.Routing.Router, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Use", "target": "Notes.Views.App, Notes", "args": []},
+        {"kind": "Use", "target": "System.Reflection.Assembly, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Type, System.Runtime", "args": []}
       ]
     },
     {
       "ref": "Notes.Views._Imports, Notes",
       "local": true,
-      "paths": [
-        "Views/_Imports.razor"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "partial"
-      ],
+      "paths": ["Views/_Imports.razor"],
+      "tags": ["kind:class", "visibility:public", "partial"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Execute()"
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "Execute()"}
       ]
     },
     {
       "ref": "Program, Notes",
       "local": true,
-      "paths": [
-        "App/Program.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "partial"
-      ],
+      "paths": ["App/Program.cs"],
+      "tags": ["kind:class", "visibility:public", "partial"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Notes.Host.NotesApp, Notes",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Hosts.Web.WebHost, Umpire.Hosts.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.App, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Use", "target": "Notes.Host.NotesApp, Notes", "args": []},
+        {"kind": "Use", "target": "Umpire.Hosts.Web.WebHost, Umpire.Hosts.Web", "args": []},
+        {"kind": "Use", "target": "Umpire.Kernels.App, Umpire.Kernels", "args": []},
+        {"kind": "Use", "target": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels", "args": []}
       ]
     },
     {
@@ -3112,11 +1057,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
-          "args": []
-        }
+        {"kind": "Base", "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components", "args": []}
       ]
     },
     {
@@ -3132,11 +1073,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -3152,11 +1089,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.App, Umpire.Kernels",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Kernels.App, Umpire.Kernels", "args": []}
       ]
     },
     {
@@ -3179,11 +1112,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -3297,11 +1226,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -3310,11 +1235,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -3330,11 +1251,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -3343,11 +1260,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -3370,11 +1283,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -3383,11 +1292,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Views.PresenterWatcher, Umpire.Vsa.Views",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Views.PresenterWatcher, Umpire.Vsa.Views", "args": []}
       ]
     },
     {
@@ -3396,15 +1301,9 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
-          "args": []
-        }
+        {"kind": "Base", "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Notes"
-  }
+  "id": {"project": "Notes"}
 }

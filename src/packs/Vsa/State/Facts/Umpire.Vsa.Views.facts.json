@@ -10,11 +10,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Object, System.Runtime", "args": []}
       ]
     },
     {
@@ -23,11 +19,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Attribute, System.Runtime", "args": []}
       ]
     },
     {
@@ -57,11 +49,7 @@
       "paths": [],
       "tags": [],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "System.Attribute, System.Runtime", "args": []}
       ]
     },
     {
@@ -151,73 +139,24 @@
     {
       "ref": "Umpire.Vsa.Views.PresenterComponent`1, Umpire.Vsa.Views",
       "local": true,
-      "paths": [
-        "Kernel/Views/PresenterComponent.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "mutable:members:'Presenter'"
-      ],
+      "paths": ["Kernel/Views/PresenterComponent.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "mutable:members:'Presenter'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Views.PresenterWatcher, Umpire.Vsa.Views",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OnParametersSet()"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "Microsoft.AspNetCore.Components.EditorRequiredAttribute, Microsoft.AspNetCore.Components",
-          "args": [],
-          "member": "Presenter"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "Microsoft.AspNetCore.Components.ParameterAttribute, Microsoft.AspNetCore.Components",
-          "args": [],
-          "member": "Presenter"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-          "args": []
-        }
+        {"kind": "Base", "target": "Umpire.Vsa.Views.PresenterWatcher, Umpire.Vsa.Views", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "System.IDisposable, System.Runtime", "args": []},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "OnParametersSet()"},
+        {"kind": "MemberAttribute", "target": "Microsoft.AspNetCore.Components.EditorRequiredAttribute, Microsoft.AspNetCore.Components", "args": [], "member": "Presenter"},
+        {"kind": "MemberAttribute", "target": "Microsoft.AspNetCore.Components.ParameterAttribute, Microsoft.AspNetCore.Components", "args": [], "member": "Presenter"},
+        {"kind": "Use", "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters", "args": []}
       ]
     },
     {
       "ref": "Umpire.Vsa.Views.PresenterWatcher, Umpire.Vsa.Views",
       "local": true,
-      "paths": [
-        "Kernel/Views/PresenterWatcher.cs"
-      ],
+      "paths": ["Kernel/Views/PresenterWatcher.cs"],
       "tags": [
         "kind:class",
         "visibility:public",
@@ -225,126 +164,28 @@
         "mutable:members:'watched':'disposed'"
       ],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "disposed"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Dispose(System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "OnChanged()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Unwatch()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Dispose(System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Watch(Umpire.Vsa.Presenters.Presenter[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-          "args": [],
-          "access": "Internal",
-          "member": "watched"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-          "args": [],
-          "access": "Public",
-          "member": "Watch(Umpire.Vsa.Presenters.Presenter[])"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.ReferenceEqualityComparer, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.IEnumerable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.GC, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        }
+        {"kind": "Base", "target": "Microsoft.AspNetCore.Components.ComponentBase, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IComponent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleAfterRender, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "Microsoft.AspNetCore.Components.IHandleEvent, Microsoft.AspNetCore.Components", "args": []},
+        {"kind": "Implements", "target": "System.IDisposable, System.Runtime", "args": []},
+        {"kind": "Expose", "target": "System.Boolean, System.Runtime", "args": [], "access": "Internal", "member": "disposed"},
+        {"kind": "Expose", "target": "System.Boolean, System.Runtime", "args": [], "access": "Public", "member": "Dispose(System.Boolean)"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Internal", "member": "OnChanged()"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Internal", "member": "Unwatch()"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "Dispose(System.Boolean)"},
+        {"kind": "Expose", "target": "System.Void, System.Runtime", "args": [], "access": "Public", "member": "Watch(Umpire.Vsa.Presenters.Presenter[])"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters", "args": [], "access": "Internal", "member": "watched"},
+        {"kind": "Expose", "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters", "args": [], "access": "Public", "member": "Watch(Umpire.Vsa.Presenters.Presenter[])"},
+        {"kind": "Use", "target": "System.Collections.Generic.ReferenceEqualityComparer, System.Collections", "args": []},
+        {"kind": "Use", "target": "System.Collections.IEnumerable, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Exception, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.GC, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Linq.Enumerable, System.Linq", "args": []},
+        {"kind": "Use", "target": "System.Object, System.Runtime", "args": []},
+        {"kind": "Use", "target": "System.Threading.Tasks.Task, System.Runtime", "args": []}
       ]
     }
   ],
-  "id": {
-    "project": "Umpire.Vsa.Views"
-  }
+  "id": {"project": "Umpire.Vsa.Views"}
 }
