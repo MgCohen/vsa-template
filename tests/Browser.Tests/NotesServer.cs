@@ -4,9 +4,11 @@ namespace Browser.Tests;
 
 public sealed class NotesServer : IAsyncDisposable {
     readonly WebApp app;
+    readonly string copy;
 
-    NotesServer(WebApp app) {
+    NotesServer(WebApp app, string copy) {
         this.app = app;
+        this.copy = copy;
     }
 
     public static string OutputFolder { get; } = Repo.Path(
@@ -19,12 +21,23 @@ public sealed class NotesServer : IAsyncDisposable {
         if (!File.Exists(entry)) {
             throw new FileNotFoundException($"Build tests/Fixtures/Notes first: {entry} is missing.", entry);
         }
+        var copy = TempFolder.Create();
+        TempFolder.Copy(OutputFolder, copy);
         var env = new Dictionary<string, string> {
             ["ASPNETCORE_ENVIRONMENT"] = "Development",
             ["ASPNETCORE_URLS"] = WebApp.AnyPort,
         };
-        return new NotesServer(await WebApp.StartAsync(Dotnet.Start(OutputFolder, env, entry), "/"));
+        try {
+            var start = Dotnet.Start(copy, env, Path.Combine(copy, "Notes.dll"));
+            return new NotesServer(await WebApp.StartAsync(start, "/"), copy);
+        } catch {
+            TempFolder.Delete(copy);
+            throw;
+        }
     }
 
-    public ValueTask DisposeAsync() => app.DisposeAsync();
+    public async ValueTask DisposeAsync() {
+        await app.DisposeAsync();
+        TempFolder.Delete(copy);
+    }
 }
