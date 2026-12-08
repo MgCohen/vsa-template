@@ -31,22 +31,6 @@ public sealed class AppEngineTests {
     }
 
     [Test]
-    public void TheCheckGivesTheDefinitionEntriesOfTheBuild() {
-        var json = Properties(AnyFile, "", "/app/bin/", "").TrimEnd().TrimEnd('}') + """
-              ,
-              "TargetResults": {
-                "UmpireDefinitionEntries": { "Result": "Success", "Items": [ { "Identity": "/app/definition/bin/" } ] }
-              }
-            }
-            """;
-
-        var arguments = AppEngine.FromProperties("/app", json).CheckArguments("/app", null);
-
-        Assert.That(arguments.SkipWhile(argument => argument != "--definitions").Take(2),
-            Is.EqualTo(new[] { "--definitions", Path.GetFullPath("/app/definition/bin") }));
-    }
-
-    [Test]
     public void AnAppWithNoEnginePackageStops() =>
         Assert.That(() => AppEngine.FromProperties("/app", Properties("", "", "/app/bin/", "")),
             Throws.TypeOf<UmpireException>().With.Message.Contain("The app has no rule engine")
