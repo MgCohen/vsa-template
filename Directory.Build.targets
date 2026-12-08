@@ -20,7 +20,7 @@
        source paths under /_/ as in the library facts of the package. MSBuild copies the file with the DLL into each bin that references
        it, and the check reads it there, so a check in source mode reads no PDB. -->
   <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true' and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true' and '$(UmpireLibrary)' == '' and $(AssemblyName.StartsWith('Umpire.')) and !$(AssemblyName.StartsWith('Umpire.Engine')) and $(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src'))">
-    <UmpireLibrary>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(OutDir)', '$(AssemblyName).facts.json'))</UmpireLibrary>
+    <UmpireLibrary>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(OutDir)', '$(AssemblyName)$(_UmpireFactsExtension)'))</UmpireLibrary>
     <UmpireLibraryRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', 'src'))</UmpireLibraryRoot>
   </PropertyGroup>
   <ItemGroup Condition="'$(UmpireLibrary)' != ''">
@@ -33,7 +33,7 @@
   </Target>
   <PropertyGroup>
     <AllowedReferenceRelatedFileExtensions Condition="'$(AllowedReferenceRelatedFileExtensions)' == ''">.pdb;.xml;.pri;.dll.config;.exe.config</AllowedReferenceRelatedFileExtensions>
-    <AllowedReferenceRelatedFileExtensions>$(AllowedReferenceRelatedFileExtensions);.facts.json</AllowedReferenceRelatedFileExtensions>
+    <AllowedReferenceRelatedFileExtensions>$(AllowedReferenceRelatedFileExtensions);$(_UmpireFactsExtension)</AllowedReferenceRelatedFileExtensions>
   </PropertyGroup>
 
   <!-- Each NUnit test project of this repository can write a TRX file with the time of each test (the option report-trx, see docs/testing.md).
