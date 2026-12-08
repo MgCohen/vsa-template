@@ -244,7 +244,7 @@ The writer (`FactsText.Lines`) puts each key on its own line. A list of values t
 
 ```json
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Engine.Definition"},
   "projectFile": "Definition/Engine.Definition.csproj",
   "references": ["System.Runtime"],
@@ -264,7 +264,7 @@ The writer (`FactsText.Lines`) puts each key on its own line. A list of values t
 
 | Field | Contains |
 |---|---|
-| `version` | 10 |
+| `version` | 11 |
 | `id` | `FactsId`: `project` (the assembly name) and `target` (only for a project with two or more target frameworks). The file name is `<project>.facts.json` or `<project>.<target>.facts.json` |
 | `projectFile` | The project file. Absent for a compile with no MSBuild, for example Unity |
 | `notCompiled` | Source files of the project folder that the compile does not read. Absent if empty |
@@ -303,10 +303,10 @@ A relation text is `<head> <target>`. The head has the grammar of a tag (`TagTex
 |---|---|
 | Kind | `base`, `implements`, `expose`, `attribute`, `memberAttribute`, `use` (`RelationKind`, in this order) |
 | Access | `public` or `internal`, only on `expose` |
-| Member | The member name in quotes, only on `expose` and `memberAttribute`. A method has its parameter types, for example `'Replay(App.Created)'` |
+| Member | The member name in quotes, only on `expose` and `memberAttribute`. A method has its parameter types with no namespace, for example `'Replay(Created)'`. An explicit interface member keeps the interface name, for example `` 'IPartChain.OfType(Nullable`1<Boolean>)' `` (`MemberText`) |
 | Target | A type name text, as `ref`. Type arguments follow in `<...>`, separated by `,`, for example ``implements Kit.IHandler`1@Kit<Notes.Note>`` |
 
-An `expose` relation with no type arguments puts all targets of one member on one line, separated by a space, for example `expose:public:'Of(System.String)' System.Boolean@netstandard System.String@netstandard`. The reader gives one `Relation` for each target, sorted as the writer sorts them.
+An `expose` relation with no type arguments puts all targets of one member on one line, separated by a space, for example `expose:public:'Of(String)' System.Boolean@netstandard System.String@netstandard`. The reader gives one `Relation` for each target, sorted as the writer sorts them.
 
 ### Stamp
 
@@ -390,8 +390,8 @@ public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyLis
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
 | Definition data | `data.version` | 9 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
-| Facts file | `version` | 10 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
-| Library facts | `version` | 10 | Refuses the file |
+| Facts file | `version` | 11 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
+| Library facts | `version` | 11 | Refuses the file |
 | Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.
