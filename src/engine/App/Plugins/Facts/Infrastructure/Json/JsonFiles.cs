@@ -106,7 +106,7 @@ public sealed class JsonFiles {
         }
     }
 
-    static ConstructorInfo? WidestConstructorOf(Type type) =>
+    internal static ConstructorInfo? WidestConstructorOf(Type type) =>
         type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).FirstOrDefault();
 
     static bool IsNullable(ParameterInfo parameter) {
