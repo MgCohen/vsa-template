@@ -95,7 +95,7 @@ public sealed class StepPriorityTests {
         var first = Send(run, new Move(MoveHandler.Waits));
         await slow.Started.Task;
         var second = Send(run, new Move(3));
-        await run.Services.GetRequiredService<MatchLock>().Contended.Task;
+        await run.Services.GetRequiredService<MatchLock>().Contended.Task.WaitAsync(TimeSpan.FromSeconds(5));
         var logBeforeRelease = Log(run);
         slow.Release();
         await Task.WhenAll(first, second);
