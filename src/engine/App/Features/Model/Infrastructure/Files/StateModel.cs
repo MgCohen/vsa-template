@@ -119,7 +119,9 @@ public static class StateModel {
             [.. FolderAliasConfig.Of(config, block).Aliases.Select(alias => new FolderAlias(alias.Folder, alias.As))],
             input.IgnoredFolders ?? List(config.Value(IgnoredFoldersKey)),
             [.. inner.Select(folder => PathText.SlashOf(block, folder))],
-            [.. Inputs(config, block)]);
+            [.. Inputs(config, block)]) {
+            Artifacts = RootConfig.Find(block)?.Artifacts ?? IgnoredFolders.DefaultArtifacts,
+        };
     }
 
     public static Dictionary<string, string> Severities(IEnumerable<KeyValuePair<string, string>> config) {

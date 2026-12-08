@@ -2,7 +2,6 @@ namespace Facts.Infrastructure;
 
 using System.Security.Cryptography;
 using Umpire.CheckModel;
-using Umpire.Config;
 using Umpire.IO;
 
 public static class DiskFiles {
@@ -57,7 +56,7 @@ public static class DiskFiles {
     }
 
     static string FolderHash(string folder) => FileHash.OfText(
-        string.Join("|", Files(folder, RootConfig.IgnoredIn(folder)).OrderBy(f => f, StringComparer.Ordinal)));
+        string.Join("|", Files(folder, IgnoredFolders.Default).OrderBy(f => f, StringComparer.Ordinal)));
 
     static IEnumerable<string> Files(string folder, IgnoredFolders ignored) =>
         Directory.GetFiles(folder, Sources).Select(Path.GetFileName)

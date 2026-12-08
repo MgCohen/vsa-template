@@ -1,6 +1,5 @@
 namespace Umpire.Architecture;
 
-using Umpire.Config;
 using Umpire.IO;
 using Umpire.Utility;
 
@@ -28,7 +27,7 @@ sealed class PartOf {
         aliases = [.. resolved.Config.FolderAliases, .. folderAliases];
         this.blockFolder = blockFolder;
         this.innerBlocks = [.. innerBlocks.Select(Path.GetFullPath)];
-        ignored = RootConfig.IgnoredIn(blockFolder);
+        ignored = IgnoredFolders.Default;
     }
 
     public static Bindings Bind(

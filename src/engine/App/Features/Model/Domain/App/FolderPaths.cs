@@ -1,11 +1,10 @@
 namespace Umpire.CheckModel;
 
-using Umpire.Config;
 using Umpire.IO;
 
-sealed class FolderPaths(string block, IReadOnlyList<FolderAlias> aliases, IReadOnlyList<string> ignored) {
+sealed class FolderPaths(
+    string block, IReadOnlyList<FolderAlias> aliases, IReadOnlyList<string> ignored, IgnoredFolders names) {
     readonly IReadOnlyList<string> ignored = [.. ignored.Select(PathText.Normal)];
-    readonly IgnoredFolders names = RootConfig.IgnoredIn(block);
 
     public bool IsInBlock(string file) => BlockPath.IsUnder(block, file);
 

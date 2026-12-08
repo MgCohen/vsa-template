@@ -9,6 +9,8 @@ public sealed record CheckConfig(
     IReadOnlyList<string> IgnoredFolders,
     IReadOnlyList<string> InnerBlocks,
     IReadOnlyList<FileMark> Inputs) {
+    public string Artifacts { get; init; } = Umpire.IO.IgnoredFolders.DefaultArtifacts;
+
     public static CheckConfig Of(CheckMode mode) => new(mode, new Dictionary<string, string>(), [], [], [], []);
 
     public FindingSeverity? SeverityOf(string code, FindingSeverity usual) =>

@@ -1,6 +1,7 @@
 namespace Umpire.CheckModel;
 
 using Umpire.Architecture;
+using Umpire.IO;
 
 public sealed record Architecture(Inputs Inputs, IReadOnlyList<ArchType> Types, Map Map) {
     readonly Dictionary<TypeRef, ArchType> byRef = Types.ToDictionary(t => t.Ref);
@@ -18,7 +19,8 @@ public sealed record Architecture(Inputs Inputs, IReadOnlyList<ArchType> Types, 
         var lineage = new Lineage(source.All);
         var parts = Parts.Of(inputs.Definition, chains);
         var paths = new FolderPaths(
-            block, [.. inputs.Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders);
+            block, [.. inputs.Definition.FolderAliases, .. config.FolderAliases], config.IgnoredFolders,
+            new IgnoredFolders(config.Artifacts));
         var inner = config.InnerBlocks.Select(folder => BlockPath.In(block, folder)).ToList();
         var binder = new Binder(parts, paths, inner, lineage, source.Local);
         var types = source.Local.Where(binder.IsBound).ToList();
