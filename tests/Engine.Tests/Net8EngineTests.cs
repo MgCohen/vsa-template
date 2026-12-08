@@ -17,7 +17,7 @@ public sealed class Net8EngineTests {
             using var engineStamps = FixtureLock.Take("engine");
             RunEngineTests.DeleteBlockStamps(Repo.Path("src", "engine"));
 
-            var entries = Dotnet.Run(Repo.Path("src", "engine"), null, DefinitionEntries.Arguments(EngineProject())).EnsureSuccess();
+            var entries = DefinitionEntries.Read(Repo.Path("src", "engine"), EngineProject());
 
             var run = dotnet.Run(null, "exec", Path.Combine(bin, "umpire-engine.dll"), "jobs", "build",
                 "--project", Repo.Path("src", "engine"), "--block", Repo.Path("src", "engine"), "--bin", bin,
