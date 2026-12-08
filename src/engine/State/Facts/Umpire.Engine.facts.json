@@ -3765,14 +3765,14 @@
           "target": "Facts.Domain.Shared.BinIndex, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
           "target": "Facts.Domain.Shared.BlockEntry, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -3786,14 +3786,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Files(System.String)"
+          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -3807,14 +3800,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
           "target": "Umpire.CheckModel.StampInput, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Use",
@@ -3833,12 +3826,17 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Infrastructure.BinReader, Umpire.Engine",
+          "target": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Facts.Infrastructure.DefinitionFolder, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
           "args": []
         },
         {
@@ -3854,6 +3852,11 @@
         {
           "kind": "Use",
           "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
           "args": []
         },
         {
@@ -10049,6 +10052,13 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Definitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "IgnoredFolders"
         },
         {
@@ -10064,6 +10074,13 @@
           "args": [],
           "access": "Public",
           "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Definitions"
         },
         {
           "kind": "Expose",
@@ -10896,7 +10913,7 @@
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "ReferencesFirst(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "ReferencesFirst(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -10931,7 +10948,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "ReferencesFirst(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "ReferencesFirst(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -11197,20 +11214,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "DefinitionsFolder(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "DefinitionsName"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
           "member": "Problem(Facts.Domain.Shared.TypeName)"
         },
         {
@@ -11218,7 +11221,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "ReferencesFirst(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": "ReferencesFirst(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -11357,6 +11360,11 @@
         {
           "kind": "Use",
           "target": "Facts.Domain.Shared.TypeSource, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
           "args": []
         },
         {
@@ -11742,6 +11750,93 @@
         {
           "kind": "Use",
           "target": "Facts.Infrastructure.BinReader, Umpire.Engine",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Plugins/Facts/Infrastructure/DefinitionDlls.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "RuntimePrefixes"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FactsOf(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Use",
+          "target": "Polyfills.Polyfill, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -12144,7 +12239,14 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Definitions"
         },
         {
           "kind": "Expose",
@@ -12158,7 +12260,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -12166,6 +12268,13 @@
           "args": [],
           "access": "Public",
           "member": "Bin"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Definitions"
         },
         {
           "kind": "Expose",
@@ -15612,14 +15721,28 @@
           "target": "Facts.Infrastructure.NewerDll, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "NewerThan(System.String,System.Version)"
+          "member": "NewerThan(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Version)"
         },
         {
           "kind": "Expose",
           "target": "Facts.Infrastructure.NewerDll, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "NewerThanEngine(System.String)"
+          "member": "NewerThanEngine(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NewerThan(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Version)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NewerThanEngine(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -15668,14 +15791,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "NewerThan(System.String,System.Version)"
+          "member": "NewerThan(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Version)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "NewerThanEngine(System.String)"
+          "member": "NewerThanEngine(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -15696,7 +15819,7 @@
           "target": "System.Version, netstandard",
           "args": [],
           "access": "Public",
-          "member": "NewerThan(System.String,System.Version)"
+          "member": "NewerThan(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Version)"
         },
         {
           "kind": "Expose",
@@ -15707,7 +15830,7 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Infrastructure.BinReader, Umpire.Engine",
+          "target": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
           "args": []
         },
         {
@@ -15718,11 +15841,6 @@
         {
           "kind": "Use",
           "target": "System.BadImageFormatException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": []
         },
         {
@@ -18360,28 +18478,28 @@
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -19134,14 +19252,14 @@
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -19155,14 +19273,14 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -22379,6 +22497,11 @@
         },
         {
           "kind": "Use",
+          "target": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
           "args": []
         },
@@ -22400,6 +22523,11 @@
         {
           "kind": "Use",
           "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": []
         },
         {
@@ -24925,7 +25053,7 @@
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24939,7 +25067,7 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24960,7 +25088,7 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24981,7 +25109,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24996,6 +25124,13 @@
           "args": [],
           "access": "Public",
           "member": "Block"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Definitions"
         },
         {
           "kind": "Expose",
@@ -26054,7 +26189,7 @@
           "target": "Operations.Infrastructure.CheckSettings, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>)"
+          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
         },
         {
           "kind": "Expose",
@@ -26075,7 +26210,7 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>)"
+          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
         },
         {
           "kind": "Expose",
@@ -26117,6 +26252,13 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Definitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "IgnoredFolders"
         },
         {
@@ -26131,7 +26273,7 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>)"
+          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
         },
         {
           "kind": "Expose",
@@ -26201,6 +26343,13 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Definitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "IgnoredFolders"
         },
         {
@@ -26215,7 +26364,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>)"
+          "member": "Of(System.String,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
         },
         {
           "kind": "Expose",
@@ -26768,7 +26917,7 @@
         "kind:class",
         "visibility:public",
         "sealed",
-        "mutable:members:'FailFast':'References':'IgnoredFolders':'ProjectChecks':'State':'ConfiguredState':'ConfiguredRoot':'Configs'"
+        "mutable:members:'FailFast':'References':'IgnoredFolders':'ProjectChecks':'State':'ConfiguredState':'ConfiguredRoot':'Configs':'Definitions'"
       ],
       "relations": [
         {
@@ -26809,6 +26958,13 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Definitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "IgnoredFolders"
         },
         {
@@ -26838,6 +26994,13 @@
           "args": [],
           "access": "Public",
           "member": "ConfiguredState"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Definitions"
         },
         {
           "kind": "Expose",
@@ -47466,6 +47629,13 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Public",
+          "member": "Definitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
           "member": "IgnoredFolders"
         },
         {
@@ -47523,6 +47693,13 @@
           "args": [],
           "access": "Public",
           "member": "Definition"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Definitions"
         },
         {
           "kind": "Expose",
@@ -47637,7 +47814,7 @@
           "target": "System.Collections.Generic.HashSet`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,System.String)"
+          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,Umpire.CheckModel.StateInput)"
         },
         {
           "kind": "Expose",
@@ -47693,7 +47870,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,System.String)"
+          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,Umpire.CheckModel.StateInput)"
         },
         {
           "kind": "Expose",
@@ -47735,7 +47912,7 @@
           "target": "System.Collections.Generic.List`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,System.String)"
+          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,Umpire.CheckModel.StateInput)"
         },
         {
           "kind": "Expose",
@@ -47805,14 +47982,14 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,System.String)"
+          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,Umpire.CheckModel.StateInput)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "LibraryNextTo(System.String,System.String,System.String)"
+          "member": "LibraryNextTo(Umpire.CheckModel.StateInput,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -47826,7 +48003,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "NextToDll(System.String,System.String)"
+          "member": "NextToDll(Umpire.CheckModel.StateInput,System.String)"
         },
         {
           "kind": "Expose",
@@ -47952,7 +48129,7 @@
           "target": "Umpire.CheckModel.LoadedFacts, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,System.String)"
+          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,Umpire.CheckModel.StateInput)"
         },
         {
           "kind": "Expose",
@@ -47980,7 +48157,7 @@
           "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "LibraryNextTo(System.String,System.String,System.String)"
+          "member": "LibraryNextTo(Umpire.CheckModel.StateInput,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -48050,7 +48227,7 @@
           "target": "Umpire.CheckModel.StateFiles, Umpire.Engine",
           "args": [],
           "access": "Internal",
-          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,System.String)"
+          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,Umpire.CheckModel.StateInput)"
         },
         {
           "kind": "Expose",
@@ -48112,6 +48289,27 @@
           "kind": "Expose",
           "target": "Umpire.CheckModel.StateInput, Umpire.Engine",
           "args": [],
+          "access": "Internal",
+          "member": "Libraries(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.CheckModel.LoadedFacts>,System.Collections.Generic.HashSet`1<System.String>,Umpire.CheckModel.StateInput)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.StateInput, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "LibraryNextTo(Umpire.CheckModel.StateInput,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.StateInput, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "NextToDll(Umpire.CheckModel.StateInput,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.StateInput, Umpire.Engine",
+          "args": [],
           "access": "Public",
           "member": "Config(Umpire.CheckModel.StateInput,System.String,Umpire.CheckModel.StateFiles)"
         },
@@ -48150,7 +48348,7 @@
         },
         {
           "kind": "Use",
-          "target": "Facts.Infrastructure.BinReader, Umpire.Engine",
+          "target": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
           "args": []
         },
         {
