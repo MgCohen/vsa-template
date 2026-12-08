@@ -23,7 +23,9 @@ sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuer
         if (TargetRuntime.NewerThanEngine(Path.GetFullPath(command.Bin)) is { } newer) {
             return new Error(BlocksCodes.NewerRuntime, NewerRuntime(newer));
         }
-        var read = new ReadOptions(options.References, options.IgnoredFolders) { Projects = projects };
+        var read = new ReadOptions(options.References, options.IgnoredFolders) {
+            Projects = LibrarySources.With(projects, Path.GetFullPath(command.Bin), command.LibraryRoot),
+        };
         using var facts = bins.Read(new BinQuery(Path.GetFullPath(command.Bin), read));
         var bin = facts.Index;
         var above = EntryFiles.Above(BlockSearch.IsDeclared(command.Declared) ? Path.GetFullPath(command.Declared) : project);

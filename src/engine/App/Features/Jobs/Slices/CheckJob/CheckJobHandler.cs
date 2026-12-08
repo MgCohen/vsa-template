@@ -45,7 +45,8 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
     }
 
     async Task Check(CheckJobRequest job, CancellationToken ct) {
-        var used = await Block(job, new FindBlocksCommand(job.Project.Length > 0 ? job.Project : job.Folder, job.Bin, job.Block), ct);
+        var project = job.Project.Length > 0 ? job.Project : job.Folder;
+        var used = await Block(job, new FindBlocksCommand(project, job.Bin, job.Block, LibraryRoot: job.LibraryRoot), ct);
         foreach (var folder in used) {
             await Block(job, new FindBlocksCommand(folder, job.Bin, "", IsUsed: true), ct);
         }

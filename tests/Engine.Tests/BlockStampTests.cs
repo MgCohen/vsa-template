@@ -8,7 +8,7 @@ public sealed class BlockStampTests {
     static readonly string pack = Repo.Path("src", "packs", "Vsa");
 
     [Test]
-    public async Task A_second_run_skips_a_block_that_did_not_change_and_a_used_block_with_no_facts_file_gets_no_stamp() {
+    public async Task A_second_run_skips_a_block_that_did_not_change_and_a_used_block_with_its_own_state_gets_no_stamp() {
         var engine = Repo.Path("src", "engine");
         Delete(engine);
         Delete(pack);
@@ -88,7 +88,7 @@ public sealed class BlockStampTests {
     }
 
     [Test]
-    public void The_clean_step_deletes_an_old_stamp_and_a_bad_stamp_and_keeps_a_locked_stamp() {
+    public void The_clean_step_deletes_an_old_stamp_and_a_bad_stamp_and_keeps_a_locked_stamp_only_on_windows() {
         var root = TempFolder.Create();
         try {
             var scope = Scope(root, root);
@@ -104,8 +104,12 @@ public sealed class BlockStampTests {
 
             var removed = StampFiles.Clean(In(scope), root);
 
-            Assert.That(removed.Select(Path.GetFileName).Order(), Is.EqualTo(new[] { "bad.stamp", "old.stamp" }));
-            Assert.That(File.Exists(scope.File) && File.Exists(file), Is.True);
+            var lockStopsDelete = OperatingSystem.IsWindows();
+            string[] expected = lockStopsDelete
+                ? ["bad.stamp", "old.stamp"]
+                : ["Locked.stamp", "bad.stamp", "old.stamp"];
+            Assert.That(removed.Select(Path.GetFileName).Order(StringComparer.Ordinal), Is.EqualTo(expected));
+            Assert.That(File.Exists(scope.File) && File.Exists(file) == lockStopsDelete, Is.True);
         } finally {
             TempFolder.Delete(root);
         }

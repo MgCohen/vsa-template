@@ -1,0 +1,207 @@
+{
+  "data": {
+    "version": 9,
+    "name": 4,
+    "tags": [
+      "permission:allow"
+    ],
+    "types": [
+      {
+        "name": "Umpire.Architecture.Blocks.App",
+        "assembly": "Umpire.Architecture",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Architecture.Blocks.Definition",
+        "assembly": "Umpire.Architecture",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Architecture.Hosts",
+        "assembly": "Umpire.Architecture",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.Blocks.Core",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelDefinition",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Analyzers",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+App",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Kernels",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Markers",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Messages",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Modules",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Operations",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Scan",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Services",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Kernels.KernelParts+Utility",
+        "assembly": "Umpire.Kernels.Definition",
+        "tags": []
+      }
+    ],
+    "folderAliases": [],
+    "parts": [
+      {
+        "concept": 0,
+        "id": "App",
+        "tags": [
+          "block"
+        ],
+        "types": [],
+        "matches": []
+      },
+      {
+        "concept": 3,
+        "id": "App:Core",
+        "tags": [
+          "block"
+        ],
+        "types": [],
+        "matches": []
+      },
+      {
+        "concept": 6,
+        "id": "App:Core:KernelParts.App",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "App"
+      },
+      {
+        "concept": 7,
+        "id": "App:Core:KernelParts.Kernels",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Kernels"
+      },
+      {
+        "concept": 2,
+        "id": "App:Core:Hosts",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Hosts"
+      },
+      {
+        "concept": 11,
+        "id": "App:Core:KernelParts.Operations",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Operations"
+      },
+      {
+        "concept": 9,
+        "id": "App:Core:KernelParts.Messages",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Messages"
+      },
+      {
+        "concept": 10,
+        "id": "App:Core:KernelParts.Modules",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Modules"
+      },
+      {
+        "concept": 12,
+        "id": "App:Core:KernelParts.Scan",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Scan"
+      },
+      {
+        "concept": 13,
+        "id": "App:Core:KernelParts.Services",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Services"
+      },
+      {
+        "concept": 14,
+        "id": "App:Core:KernelParts.Utility",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Utility"
+      },
+      {
+        "concept": 5,
+        "id": "App:Core:KernelParts.Analyzers",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Analyzers"
+      },
+      {
+        "concept": 8,
+        "id": "App:Core:KernelParts.Markers",
+        "tags": [],
+        "types": [],
+        "matches": [],
+        "folder": "Markers"
+      },
+      {
+        "concept": 1,
+        "id": "Definition",
+        "tags": [
+          "block"
+        ],
+        "types": [],
+        "matches": [],
+        "folder": "Definition"
+      }
+    ],
+    "rules": []
+  },
+  "id": "Umpire.Kernels.KernelDefinition"
+}
