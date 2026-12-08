@@ -27,7 +27,7 @@ abstract class CodeRule {
         "The .umpireconfig file is not valid TOML: {0} Correct the file. The Umpire rules do not run until the file is valid.");
 
     public static CodeNotice TableNotice { get; } = new(
-        "UMP010004",
+        "UMP010005",
         "The .umpireconfig file has an unknown umpire table",
         "The table umpire.{0} of the .umpireconfig file is not known. Use a section ({1}) or a rule code. "
             + "Correct or remove the table.");

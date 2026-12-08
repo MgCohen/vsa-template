@@ -5,7 +5,7 @@
        Tests compare this list with the codes of the analyzers, the rule engine and the check model. -->
   <PropertyGroup>
     <UmpireCodes>$(UmpireCodes);
-      UMP010001;UMP010002;UMP010003;UMP010004;
+      UMP010001;UMP010002;UMP010003;UMP010005;
       UMP010101;UMP010102;UMP010103;UMP010104;UMP010105;UMP010106;UMP010107;
       UMP010201;
       UMP020205;UMP020206;
