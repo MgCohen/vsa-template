@@ -7,7 +7,6 @@ static class NugetConfig {
     public const string FileName = "nuget.config";
     const string UmpireFeedKey = "umpire";
     const string Sources = "packageSources";
-    const string Credentials = "packageSourceCredentials";
     const string Root = "configuration";
 
     public static string Write(string template, IReadOnlyList<string> sources) {
@@ -16,7 +15,6 @@ static class NugetConfig {
         }
         var document = XDocument.Parse(template);
         UmpireFeed(document).ReplaceWith(SourceFeeds(sources, []));
-        document.Descendants(Credentials).Remove();
         return $"{document.Declaration}\n{document}\n".Replace("\r\n", "\n");
     }
 
@@ -37,18 +35,9 @@ static class NugetConfig {
                 [.. sources.Where(source => !Values(existing).Contains(Path.GetFullPath(source)))],
                 existing.Select(feed => (string?)feed.Attribute("key")).OfType<string>().ToHashSet());
         var feedLines = string.Concat(feeds.Select(feed => XmlText.Lines(feed, unit + unit, unit)));
-        var withFeeds = document.Descendants(Sources).Any()
+        return document.Descendants(Sources).Any()
             ? XmlText.AddAtEnd(config, Sources, feedLines)
             : XmlText.AddAtEnd(config, Root, $"{unit}<{Sources}>\n{feedLines}{unit}</{Sources}>\n");
-        if (withFeeds is null || sources.Count > 0
-            || document.Descendants(Credentials).Elements(UmpireFeedKey).Any()) {
-            return withFeeds;
-        }
-        var umpireCredential = templateDocument.Descendants(Credentials).Elements().Single();
-        var credential = XmlText.Lines(umpireCredential, unit + unit, unit);
-        return document.Descendants(Credentials).Any()
-            ? XmlText.AddAtEnd(withFeeds, Credentials, credential)
-            : XmlText.AddAtEnd(withFeeds, Root, $"{unit}<{Credentials}>\n{credential}{unit}</{Credentials}>\n");
     }
 
     static List<XElement> Feeds(XDocument config) => [.. config.Descendants(Sources).Elements("add")];

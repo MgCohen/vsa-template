@@ -47,7 +47,7 @@ All build output goes to `artifacts/` in the app folder, the folder of `.umpirec
 
 The architecture check writes its state to `State/` in the folder of `.umpireconfig`: `Definitions/`, `Facts/` and `Stamps/`. The build writes these files. Do not edit them. Keep `State/` in git. To check a block again, delete its stamp in `State/Stamps/`.
 
-The Umpire packages come from GitHub Packages. Set `GITHUB_TOKEN` before a restore, for example to the output of `gh auth token`.
+The Umpire packages come from GitHub Packages. `nuget.config` has no token: the restore reads the token of the source `umpire` from the user NuGet config. To add it one time, run `dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$(gh auth token)" --store-password-in-clear-text` in a folder with no `nuget.config`.
 
 To update Umpire, run `update` with the new version of the tool, for example `dotnet tool exec Umpire.Cli@<new version> -y -- update`. It changes the version on the first line of each project and in each `Umpire.*` package reference.
 
