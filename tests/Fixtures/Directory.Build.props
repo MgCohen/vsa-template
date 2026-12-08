@@ -15,5 +15,9 @@
     <UmpireBlock>$(MSBuildThisFileDirectory)$(_UmpireDevApp.Substring(0, $(_UmpireDevApp.IndexOf('/'))))/</UmpireBlock>
     <ArtifactsPath>$(UmpireBlock)artifacts</ArtifactsPath>
   </PropertyGroup>
+  <!-- These fixtures have no Umpire package, so they stay plain .NET projects (no source mode). -->
+  <PropertyGroup>
+    <UmpireSourceMode Condition="$(_UmpireDevApp.StartsWith('Architecture/')) or '$(_UmpireDevApp)' == 'Blocks/App/Lib/App/Host/' or '$(_UmpireDevApp)' == 'PackVariant/App/Packs/Ecs/Tests/'">false</UmpireSourceMode>
+  </PropertyGroup>
   <Import Project="$(UmpireFrameworkSourceDir)src/packages/SourceMode/Umpire.SourceMode.props" />
 </Project>

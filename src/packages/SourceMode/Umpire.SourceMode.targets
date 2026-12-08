@@ -3,7 +3,7 @@
        the source projects of that package. The restore does not see the PackageReference. _UmpireUseBundle=true
        references the bundle projects (src/packages/) in place of the runtime projects, as a consumer gets them: the
        package Umpire.Engine builds its rule engine so (Umpire.Engine.csproj). A project reference does not bring analyzers,
-       so this file adds the analyzer entry of the engine too, as the package Umpire.Engine gives it. -->
+       so the root Directory.Build.targets adds the analyzer entry of the engine, as the package Umpire.Engine gives it. -->
 
   <!-- The units of the Umpire packages. A package holds the units of its dependencies too, as NuGet gives them.
        The package Umpire.Engine has no unit: source mode runs the engine of the source build (Umpire.After.targets). -->
@@ -32,11 +32,10 @@
     <_UmpirePackageUnit Include="Umpire.Engine" Unit="None" />
   </ItemGroup>
   <!-- The source projects of each unit. Source is the runtime project, and Bundle is the bundle project that ships it.
-       Kind Analyzer is the analyzer entry of the engine. Kind PackDefinition is the check-time definition of a pack (_UmpirePackDefinition). -->
+       Kind PackDefinition is the check-time definition of a pack (_UmpirePackDefinition). -->
   <ItemGroup>
     <_UmpireUnitPart Include="Core" Kind="Library" Source="src/framework/Kernel/Umpire.Kernels.csproj" Bundle="src/packages/Umpire/Umpire.csproj" />
     <_UmpireUnitPart Include="Core" Kind="Library" Source="src/framework/Kernel/Markers/Umpire.Markers.csproj" Bundle="src/packages/Umpire/Umpire.csproj" />
-    <_UmpireUnitPart Include="Core" Kind="Analyzer" Source="src/engine/Entries/Analyzer/Engine.Analyzer.csproj" />
     <_UmpireUnitPart Include="Vsa" Kind="Library" Source="src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" Bundle="src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <_UmpireUnitPart Include="Vsa" Kind="Library" Source="src/packs/Vsa/Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" Bundle="src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <_UmpireUnitPart Include="Vsa" Kind="Library" Source="src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" Bundle="src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
@@ -70,14 +69,6 @@
     <ProjectReference Include="@(_UmpireUsedPart->WithMetadataValue('Kind', 'Library')->'$(UmpireFrameworkSourceDir)%(Bundle)'->Distinct())"
                       GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
   </ItemGroup>
-  <!-- The analyzer build (UmpireAnalyzerBuild) and a build on the bundles get no analyzer: the analyzer builds on them. -->
-  <ItemGroup Condition="'$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true' and '$(MSBuildIsRestoring)' != 'true'">
-    <ProjectReference Include="@(_UmpireUsedPart->WithMetadataValue('Kind', 'Analyzer')->'$(UmpireFrameworkSourceDir)%(Source)'->Distinct())"
-                      OutputItemType="_UmpireEngineAnalyzer" ReferenceOutputAssembly="false" PrivateAssets="all"
-                      AdditionalProperties="UmpireAnalyzerBuild=true" />
-  </ItemGroup>
-  <Import Project="$(MSBuildThisFileDirectory)Umpire.EngineAnalyzer.targets" />
-
   <!-- The definition of a pack is check-time code (Umpire.After.targets). Source mode builds its project first, with no
        reference to its assembly. A project with its own reference to that project keeps it. -->
   <ItemGroup Condition="'$(UmpireDefinitionProject)' != 'true' and '$(UmpireTestProject)' != 'true'">
@@ -91,4 +82,22 @@
                       GlobalPropertiesToRemove="TargetFramework;RuntimeIdentifier;SelfContained;OutputPath;OutDir;_CommandLineDefinedOutputPath;UmpireAnalyzerBuild" />
   </ItemGroup>
 
+  <!-- A template has no central package versions (ImportDirectoryPackagesProps is false), so its test project gives the NUnit
+       versions as $(UmpireNUnitVersion) and $(UmpireNUnitAdapterVersion), and the tool writes the versions of this repository
+       in their place (Umpire.Cli.csproj). Source mode reads the two versions from Directory.Packages.props of this repository. -->
+  <Target Name="_UmpireRepoNUnitVersions" BeforeTargets="CollectPackageReferences;_GenerateRestoreProjectSpec"
+          Condition="'$(ImportDirectoryPackagesProps)' == 'false' and '$(UmpireNUnitVersion)$(UmpireNUnitAdapterVersion)' == ''">
+    <XmlPeek XmlInputPath="$(UmpireFrameworkSourceDir)Directory.Packages.props" Query="/Project/ItemGroup/PackageVersion[@Include='NUnit']/@Version">
+      <Output TaskParameter="Result" PropertyName="_UmpireRepoNUnitVersion" />
+    </XmlPeek>
+    <XmlPeek XmlInputPath="$(UmpireFrameworkSourceDir)Directory.Packages.props" Query="/Project/ItemGroup/PackageVersion[@Include='NUnit3TestAdapter']/@Version">
+      <Output TaskParameter="Result" PropertyName="_UmpireRepoNUnitAdapterVersion" />
+    </XmlPeek>
+    <Error Condition="'$(_UmpireRepoNUnitVersion)' == '' or '$(_UmpireRepoNUnitAdapterVersion)' == ''"
+           Text="Source mode did not find the versions of NUnit and NUnit3TestAdapter in Directory.Packages.props of this repository. Add the two PackageVersion items, or set UmpireNUnitVersion and UmpireNUnitAdapterVersion." />
+    <ItemGroup>
+      <PackageReference Condition="'%(PackageReference.Identity)' == 'NUnit' and '%(PackageReference.Version)' == ''" Version="$(_UmpireRepoNUnitVersion)" />
+      <PackageReference Condition="'%(PackageReference.Identity)' == 'NUnit3TestAdapter' and '%(PackageReference.Version)' == ''" Version="$(_UmpireRepoNUnitAdapterVersion)" />
+    </ItemGroup>
+  </Target>
 </Project>
