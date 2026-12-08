@@ -113,7 +113,7 @@ public sealed class JobTests {
         var configuration = Path.GetFileName(
             AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
         var engine = Path.Combine(
-            BuiltEngine(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration)), "umpire-engine.dll");
+            EngineConsole.Built(Repo.Path("src", "engine", "artifacts", "bin", "Engine.Console", configuration)), "umpire-engine.dll");
 
         var run = Dotnet.Run(root, null, "exec", engine, "--stage", "Check", "--project", root, "--bin", root,
             "--mode", "Error");
@@ -166,8 +166,4 @@ public sealed class JobTests {
         Assert.That(output.Errors, Is.EqualTo(2));
         Assert.That(output.Warnings, Is.EqualTo(1));
     }
-
-    static string BuiltEngine(string folder) =>
-        File.Exists(Path.Combine(folder, "umpire-engine.dll")) ? folder : throw new AssertionException(
-            $"The test needs the build output of Engine.Console at {folder}. Build Umpire.slnx first.");
 }
