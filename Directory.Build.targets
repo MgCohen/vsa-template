@@ -1,23 +1,15 @@
 <Project>
   <!-- The Umpire rules about any code (the format) also check the framework and its tests. The analyzer is the analyzer entry of
-       the engine. UmpireFrameworkCode turns off the rules about module code, for example the layers. A source mode project
-       (UmpireSourceMode) gets the same analyzer here, as the package Umpire.Engine gives it to a consumer. Another project with
-       the Umpire build (UsingUmpireBuild) gets the analyzer from its Umpire package. The analyzer build and the bundles get no
-       analyzer, because the analyzer builds on them (_UmpireGetsAnalyzer). -->
+       the engine (Umpire.EngineAnalyzer.targets, which sets _UmpireGetsAnalyzer). UmpireFrameworkCode turns off the rules about
+       module code, for example the layers. A project with the Umpire build (UsingUmpireBuild) gets the analyzer from its Umpire
+       package (source mode: Umpire.SourceMode.targets). -->
   <PropertyGroup Condition="'$(UsingUmpireBuild)' != 'true'">
     <UmpireFrameworkCode>true</UmpireFrameworkCode>
   </PropertyGroup>
   <ItemGroup Condition="'$(UsingUmpireBuild)' != 'true'">
     <CompilerVisibleProperty Include="UmpireFrameworkCode" />
   </ItemGroup>
-  <PropertyGroup Condition="('$(UsingUmpireBuild)' != 'true' or '$(UmpireSourceMode)' == 'true') and '$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true'">
-    <_UmpireGetsAnalyzer>true</_UmpireGetsAnalyzer>
-  </PropertyGroup>
-  <ItemGroup Condition="'$(_UmpireGetsAnalyzer)' == 'true' and '$(MSBuildIsRestoring)' != 'true'">
-    <ProjectReference Include="$(MSBuildThisFileDirectory)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" OutputItemType="_UmpireEngineAnalyzer"
-                      ReferenceOutputAssembly="false" PrivateAssets="all" AdditionalProperties="UmpireAnalyzerBuild=true" />
-  </ItemGroup>
-  <Import Project="$(MSBuildThisFileDirectory)src/packages/SourceMode/Umpire.EngineAnalyzer.targets" Condition="'$(UsingUmpireBuild)' != 'true' or '$(UmpireSourceMode)' == 'true'" />
+  <Import Project="$(MSBuildThisFileDirectory)src/packages/SourceMode/Umpire.EngineAnalyzer.targets" Condition="'$(UsingUmpireBuild)' != 'true'" />
   <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Facts.targets" Condition="'$(UsingUmpireBuild)' != 'true' and '$(_UmpireGetsAnalyzer)' == 'true'" />
 
   <!-- The facts of each Umpire DLL in source mode (CR35, step 2): the compile job saves <Assembly>.facts.json next to the DLL, with the

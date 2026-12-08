@@ -4,6 +4,17 @@
        gives Microsoft.CodeAnalysis and the System libraries, so they are not analyzer items. All items come from one folder, so the
        compiler server does not take a dependency from another folder (CS8032). A design-time build before the first build has only
        the entry DLL. -->
+  <!-- The one reference to the analyzer entry: the root Directory.Build.targets imports this file for the framework projects, and
+       Umpire.SourceMode.targets for the source mode projects. The analyzer build (UmpireAnalyzerBuild) and a build on the bundles
+       get no analyzer, because the analyzer builds on them (_UmpireGetsAnalyzer). -->
+  <PropertyGroup Condition="'$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true'">
+    <_UmpireGetsAnalyzer>true</_UmpireGetsAnalyzer>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_UmpireGetsAnalyzer)' == 'true' and '$(MSBuildIsRestoring)' != 'true'">
+    <ProjectReference Include="$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', '..', 'engine', 'Entries', 'Analyzer', 'Engine.Analyzer.csproj'))"
+                      OutputItemType="_UmpireEngineAnalyzer" ReferenceOutputAssembly="false" PrivateAssets="all"
+                      AdditionalProperties="UmpireAnalyzerBuild=true" />
+  </ItemGroup>
   <!-- The restore of a project does not see the reference to the entry (MSBuildIsRestoring), because the entry depends on the
        projects that it checks. A solution restore restores the entry. A build of one project with no restore of the entry
        restores the entry and the bundles of the analyzer build first. -->

@@ -3,7 +3,7 @@
        the source projects of that package. The restore does not see the PackageReference. _UmpireUseBundle=true
        references the bundle projects (src/packages/) in place of the runtime projects, as a consumer gets them: the
        package Umpire.Engine builds its rule engine so (Umpire.Engine.csproj). A project reference does not bring analyzers,
-       so the root Directory.Build.targets adds the analyzer entry of the engine, as the package Umpire.Engine gives it. -->
+       so Umpire.EngineAnalyzer.targets adds the analyzer entry of the engine, as the package Umpire.Engine gives it. -->
 
   <!-- The units of the Umpire packages. A package holds the units of its dependencies too, as NuGet gives them.
        The package Umpire.Engine has no unit: source mode runs the engine of the source build (Umpire.After.targets). -->
@@ -69,6 +69,8 @@
     <ProjectReference Include="@(_UmpireUsedPart->WithMetadataValue('Kind', 'Library')->'$(UmpireFrameworkSourceDir)%(Bundle)'->Distinct())"
                       GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
   </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)Umpire.EngineAnalyzer.targets" />
+
   <!-- The definition of a pack is check-time code (Umpire.After.targets). Source mode builds its project first, with no
        reference to its assembly. A project with its own reference to that project keeps it. -->
   <ItemGroup Condition="'$(UmpireDefinitionProject)' != 'true' and '$(UmpireTestProject)' != 'true'">
