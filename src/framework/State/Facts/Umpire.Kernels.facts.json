@@ -8114,6 +8114,110 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Handlers.ChainResults, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Messages/Pipeline/ChainResults.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NoValueCode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.EnvelopeResults, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Handlers.CurrentEnvelope, Umpire.Kernels",
       "local": true,
       "paths": [
@@ -8620,6 +8724,300 @@
         {
           "kind": "Use",
           "target": "Umpire.Messages.Handlers.HandlerKey, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandlerRoutes, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Messages/Bus/HandlerRoutes.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed",
+        "mutable:members:'appWide':'appTypes':'routed'"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "routed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "sourceOf"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "With(System.Type,System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "scanned"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "appWide"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IDisposable, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Subscribe(Umpire.Messages.Handlers.Subscription)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "gate"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Of(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "SourceOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "With(System.Type,System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "routed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "scanned"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "sourceOf"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Changed()"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "AppTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "SourceOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "appTypes"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "sourceOf"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.PipelineSet, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.PipelineSet, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "set"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Routed, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Of(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Routed, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "routed"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.RoutedHandlers, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "With(System.Type,System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Subscribe(Umpire.Messages.Handlers.Subscription)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "With(System.Type,System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "appWide"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Volatile, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.Unsubscribe, Umpire.Kernels",
           "args": []
         }
       ]
@@ -9527,7 +9925,7 @@
       ],
       "tags": [
         "kind:enum",
-        "visibility:public",
+        "visibility:internal",
         "sealed"
       ],
       "relations": [
@@ -9589,7 +9987,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "sealed",
         "record"
       ],
@@ -12768,6 +13166,224 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Handlers.PipelineSet, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Messages/Pipeline/PipelineSet.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "chains"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "owners"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.IServiceProvider,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.PipelineDefinition>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AfterHandledCall>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AddedStep>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Listed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "OwnersOf(Umpire.Messages.Handlers.RouteHandler)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "owners"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "pipelines"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.IServiceProvider,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.PipelineDefinition>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AfterHandledCall>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AddedStep>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ChainOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Listed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "chains"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.AddedStep, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.IServiceProvider,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.PipelineDefinition>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AfterHandledCall>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AddedStep>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.AfterHandledCall, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.IServiceProvider,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.PipelineDefinition>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AfterHandledCall>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AddedStep>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "ChainOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "chains"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.HandlerKey, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "owners"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Fallback"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "OwnersOf(Umpire.Messages.Handlers.RouteHandler)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "owners"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "pipelines"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.PipelineDefinition, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.IServiceProvider,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.PipelineDefinition>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AfterHandledCall>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AddedStep>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "OwnersOf(Umpire.Messages.Handlers.RouteHandler)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.MessageTypes, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Handlers.PipelineStep, Umpire.Kernels",
       "local": true,
       "paths": [
@@ -12835,9 +13451,8 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'appWide':'appTypes':'routed'"
+        "visibility:internal",
+        "sealed"
       ],
       "relations": [
         {
@@ -12864,42 +13479,7 @@
           "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "chains"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "owners"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "routed"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "sourceOf"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Concurrent.ConcurrentDictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "untypedRuns"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.Dictionary`2, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
         },
         {
           "kind": "Expose",
@@ -12907,62 +13487,6 @@
           "args": [],
           "access": "Internal",
           "member": ".ctor(System.IServiceProvider,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.PipelineDefinition>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.HubStepEntry>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AfterHandledCall>,System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.AddedStep>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "OwnersOf(Umpire.Messages.Handlers.RouteHandler)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "owners"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "pipelines"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "scanned"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "appWide"
         },
         {
           "kind": "Expose",
@@ -13039,13 +13563,6 @@
           "target": "System.Object, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "gate"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "untypedRuns"
         },
         {
@@ -13064,13 +13581,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "NoValueCode"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Threading.CancellationToken, netstandard",
           "args": [],
           "access": "Internal",
@@ -13158,41 +13668,6 @@
           "target": "System.Type, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "ChainOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "RoutedOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "SourceOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "UntypedRun(System.Type)"
         },
         {
@@ -13200,42 +13675,7 @@
           "target": "System.Type, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "chains"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "routed"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "scanned"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "sourceOf"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "untypedRuns"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Changed()"
         },
         {
           "kind": "Expose",
@@ -13243,13 +13683,6 @@
           "args": [],
           "access": "Internal",
           "member": "CheckStart(Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
         },
         {
           "kind": "Expose",
@@ -13285,13 +13718,6 @@
           "args": [],
           "access": "Internal",
           "member": "PublishAsync(Umpire.Messages.Contracts.IMessage`1<TResponse>,Umpire.Messages.Handlers.Bus,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
         },
         {
           "kind": "Expose",
@@ -13365,52 +13791,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
+          "target": "Umpire.Messages.Handlers.HandlerRoutes, Umpire.Kernels",
           "args": [],
           "access": "Internal",
-          "member": "ChainOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "Combine(Umpire.Messages.Handlers.Chain,Umpire.Messages.Contracts.Envelope[],System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "chains"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.HandlerKey, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "owners"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "SourceOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "appTypes"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "sourceOf"
+          "member": "routes"
         },
         {
           "kind": "Expose",
@@ -13442,41 +13826,6 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "OwnersOf(Umpire.Messages.Handlers.RouteHandler)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "fallback"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "owners"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "pipelines"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Messages.Handlers.PipelineDefinition, Umpire.Kernels",
           "args": [],
           "access": "Internal",
@@ -13484,38 +13833,10 @@
         },
         {
           "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
+          "target": "Umpire.Messages.Handlers.PipelineSet, Umpire.Kernels",
           "args": [],
           "access": "Internal",
-          "member": "Distribute(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.RouteHandler>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "OwnersOf(Umpire.Messages.Handlers.RouteHandler)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Routed, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "RoutedOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Routed, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "routed"
+          "member": "set"
         },
         {
           "kind": "Expose",
@@ -13529,21 +13850,7 @@
           "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
           "args": [],
           "access": "Internal",
-          "member": "FromInstances(System.Collections.Generic.IEnumerable`1<Umpire.Messages.Handlers.Subscription>,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
           "member": "Subscribe(Umpire.Messages.Handlers.Subscription)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "appWide"
         },
         {
           "kind": "Use",
@@ -13582,7 +13889,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Environment, netstandard",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
           "args": []
         },
         {
@@ -13602,27 +13914,17 @@
         },
         {
           "kind": "Use",
-          "target": "System.Linq.IGrouping`2, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Reflection.BindingFlags, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "System.Reflection.MemberInfo, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Volatile, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
           "args": []
         },
         {
@@ -13637,12 +13939,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
+          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Messages.Handlers.EnvelopeResults, Umpire.Kernels",
+          "target": "Umpire.Messages.Handlers.ChainResults, Umpire.Kernels",
           "args": []
         },
         {
@@ -13657,17 +13959,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Messages.Handlers.OwnedHandler, Umpire.Kernels",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineMessage, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineRun, Umpire.Kernels",
+          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
           "args": []
         },
         {
@@ -13682,7 +13979,7 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Messages.Handlers.Unsubscribe, Umpire.Kernels",
+          "target": "Umpire.Messages.Handlers.StartChecks, Umpire.Kernels",
           "args": []
         }
       ]
@@ -13908,7 +14205,7 @@
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.Pipelines,System.Type)"
+          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.HandlerRoutes,System.Type)"
         },
         {
           "kind": "Expose",
@@ -13950,7 +14247,14 @@
           "target": "System.Type, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.Pipelines,System.Type)"
+          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.HandlerRoutes,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.HandlerRoutes, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.HandlerRoutes,System.Type)"
         },
         {
           "kind": "Expose",
@@ -13958,13 +14262,6 @@
           "args": [],
           "access": "Public",
           "member": ".ctor(System.Collections.Generic.Dictionary`2<Umpire.Messages.Handlers.Pipeline,System.Collections.Generic.List`1<Umpire.Messages.Handlers.RouteHandler>>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.Pipelines, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.Pipelines,System.Type)"
         },
         {
           "kind": "Expose",
@@ -13985,7 +14282,7 @@
           "target": "Umpire.Messages.Handlers.RoutedHandlers, Umpire.Kernels",
           "args": [],
           "access": "Internal",
-          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.Pipelines,System.Type)"
+          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.HandlerRoutes,System.Type)"
         },
         {
           "kind": "Expose",
@@ -13999,7 +14296,7 @@
           "target": "Umpire.Messages.Handlers.Subscription, Umpire.Kernels",
           "args": [],
           "access": "Internal",
-          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.Pipelines,System.Type)"
+          "member": "With(System.Collections.Generic.IReadOnlyList`1<Umpire.Messages.Handlers.Subscription>,Umpire.Messages.Handlers.HandlerRoutes,System.Type)"
         },
         {
           "kind": "Use",
@@ -14640,6 +14937,262 @@
         {
           "kind": "Use",
           "target": "Umpire.Messages.Handlers.ScopeRun, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.StartChecks, Umpire.Kernels",
+      "local": true,
+      "paths": [
+        "Kernel/Messages/Bus/StartChecks.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Action`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Action`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Errors(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Errors(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Errors(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Errors(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.HandlerRoutes, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.MessageCheckLevel, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.MessageCheckLevel, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.MessageChecks, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.MessageChecks, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.PipelineSet, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Errors(Umpire.Messages.Handlers.PipelineSet,System.Collections.Generic.IReadOnlyList`1<System.Type>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.PipelineSet, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.PipelineSet, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Run(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.HandlerRoutes,Umpire.Kernels.AppTypes,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Handlers.Routed, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "Report(Umpire.Messages.Handlers.PipelineSet,Umpire.Messages.Handlers.Routed,System.Type,Umpire.Messages.Handlers.MessageChecks,System.Action`2<Umpire.Messages.Handlers.MessageCheckLevel,System.String>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Environment, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.IGrouping`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.Chain, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.HandlerSource, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.MessageScan, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.MessageTypes, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.OwnedHandler, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.PipelineMessage, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.PipelineRun, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.RouteHandler, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.RoutedHandlers, Umpire.Kernels",
           "args": []
         }
       ]

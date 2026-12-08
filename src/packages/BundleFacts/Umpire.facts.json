@@ -2103,6 +2103,25 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Handlers.ChainResults, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Messages/Pipeline/ChainResults.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Handlers.CurrentEnvelope, Umpire",
       "local": true,
       "paths": [
@@ -2250,6 +2269,25 @@
         {
           "kind": "Use",
           "target": "Umpire.Messages.Handlers.HandlerKey, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.HandlerRoutes, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Messages/Bus/HandlerRoutes.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
           "args": []
         }
       ]
@@ -2473,7 +2511,7 @@
       ],
       "tags": [
         "kind:enum",
-        "visibility:public",
+        "visibility:internal",
         "sealed"
       ],
       "relations": [
@@ -2507,7 +2545,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "sealed",
         "record"
       ],
@@ -2805,6 +2843,25 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Handlers.PipelineSet, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Messages/Pipeline/PipelineSet.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Handlers.PipelineStep, Umpire",
       "local": true,
       "paths": [
@@ -2844,7 +2901,7 @@
       ],
       "tags": [
         "kind:class",
-        "visibility:public",
+        "visibility:internal",
         "sealed"
       ],
       "relations": [
@@ -3048,6 +3105,25 @@
         {
           "kind": "Use",
           "target": "Umpire.Messages.Handlers.ScopeRun, Umpire",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.StartChecks, Umpire",
+      "local": true,
+      "paths": [
+        "/_/framework/Kernel/Messages/Bus/StartChecks.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
           "args": []
         }
       ]
