@@ -18,7 +18,7 @@ public static class StampFiles {
     const string NotInNames = "<>:\"|?*\\";
 
     public static string PathOf(string root, string block) =>
-        PathText.Of(root, block).Replace('\\', Separator).TrimEnd(Separator);
+        PathText.SlashOf(root, block).TrimEnd(Separator);
 
     public static string FileName(string path) => NameOf(path) + Extension;
 

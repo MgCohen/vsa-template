@@ -148,14 +148,8 @@ sealed class PartOf {
         return aliases.Count == 0 ? [relative] : AliasedPaths(relative);
     }
 
-    List<string> AliasedPaths(string relative) => [.. aliases
-        .Where(alias => IsRoot(alias) || PathText.IsInSlashFolder(relative, alias.Folder))
-        .Select(alias => alias.As.Length == 0 ? Rest(alias, relative) : $"{alias.As.TrimEnd('/')}/{Rest(alias, relative)}")];
-
-    static bool IsRoot(FolderAlias alias) => alias.Folder.TrimEnd('/').Length == 0;
-
-    static string Rest(FolderAlias alias, string relative) =>
-        IsRoot(alias) ? relative : relative.Substring(alias.Folder.TrimEnd('/').Length + 1);
+    List<string> AliasedPaths(string relative) =>
+        [.. aliases.Select(alias => PathText.Aliased(relative, alias.Folder, alias.As)).OfType<string>()];
 
     FolderMatch? Folder(IReadOnlyList<string> paths, Part? within = null) => paths
         .Select(PathText.FoldersOf)

@@ -10,7 +10,7 @@ public static class BlockPath {
     public static string Full(string path) => PathText.Full(path);
 
     public static string Of(string folder, string file) => IsUnder(folder, file)
-        ? Full(file).Substring(Prefix(folder).Length).Replace('\\', '/')
+        ? PathText.SlashOf(folder, Full(file))
         : Full(file).Replace('\\', '/');
 
     public static bool IsUnder(string folder, string file) =>

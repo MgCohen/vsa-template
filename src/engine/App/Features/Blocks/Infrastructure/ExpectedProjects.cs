@@ -33,7 +33,7 @@ public static class ExpectedProjects {
 
     static IEnumerable<string> Configured(string block) =>
         (UmpireConfig.In(block).Value(IgnoredFoldersKey) ?? "").Split(Separators)
-            .Select(item => item.Trim().Trim('/', '\\')).Where(item => item.Length > 0);
+            .Select(item => PathText.Normal(item.Trim())).Where(item => item.Length > 0);
 
     static string ProjectName(string file, IReadOnlyDictionary<string, ProjectSources> facts) =>
         facts.FirstOrDefault(project => project.Value.ProjectFile is { } given

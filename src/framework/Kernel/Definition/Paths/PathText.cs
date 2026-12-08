@@ -60,6 +60,15 @@ internal static class PathText {
     public static bool IsInSlashFolder(string path, string folder) =>
         path.StartsWith(folder.TrimEnd('/') + "/", StringComparison.OrdinalIgnoreCase);
 
+    public static string? Aliased(string path, string folder, string target) {
+        var from = folder.TrimEnd('/');
+        if (from.Length > 0 && !IsInSlashFolder(path, from)) {
+            return null;
+        }
+        var rest = from.Length == 0 ? path : path.Substring(from.Length + 1);
+        return target.Length == 0 ? rest : $"{target.TrimEnd('/')}/{rest}";
+    }
+
     public static bool IsOutside(string relative) =>
         Path.IsPathRooted(relative)
         || relative == ".."

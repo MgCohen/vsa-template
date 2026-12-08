@@ -225,7 +225,7 @@ sealed class SymbolReader : IDisposable {
         }
         if (!flatHints.TryGetValue(project, out var hints)) {
             hints = sourceFiles.Value
-                .Select(file => PathText.Of(project, file).Replace('\\', '/'))
+                .Select(file => PathText.SlashOf(project, file))
                 .ToLookup(FlatHint, StringComparer.Ordinal);
             flatHints[project] = hints;
         }

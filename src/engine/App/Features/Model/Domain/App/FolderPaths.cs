@@ -21,12 +21,5 @@ sealed class FolderPaths(string block, IReadOnlyList<FolderAlias> aliases, IRead
         return aliases.Count == 0 ? [relative] : [.. aliases.Select(alias => Aliased(alias, relative)).OfType<string>()];
     }
 
-    static string? Aliased(FolderAlias alias, string relative) {
-        var folder = alias.Folder.TrimEnd('/');
-        if (folder.Length > 0 && !PathText.IsInSlashFolder(relative, folder)) {
-            return null;
-        }
-        var rest = folder.Length == 0 ? relative : relative.Substring(folder.Length + 1);
-        return alias.As.Length == 0 ? rest : $"{alias.As.TrimEnd('/')}/{rest}";
-    }
+    static string? Aliased(FolderAlias alias, string relative) => PathText.Aliased(relative, alias.Folder, alias.As);
 }
