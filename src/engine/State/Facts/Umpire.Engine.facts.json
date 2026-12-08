@@ -3793,6 +3793,20 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
+          "member": "DefinitionKey(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "DefinitionKeyFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
           "member": "IsAssemblyOf(Facts.Domain.Shared.BinDll,System.String)"
         },
         {
@@ -3857,6 +3871,11 @@
         {
           "kind": "Use",
           "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
           "args": []
         },
         {
