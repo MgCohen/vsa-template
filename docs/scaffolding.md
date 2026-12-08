@@ -16,7 +16,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | `add plugin <Name>` | Plugin root (inherits `Plugin`), `Contracts/Commands/` with the base command `<Name>Step<TResult>` | None |
 | `add pack <Name>` | In `App/Packs/<Name>/`: the kernel project `Kernel/` (`<Name>Kernel`) and the definition project `Definition/` (`<Name>Definition`). See `pack-variants.md` | None |
 | `test [-c <configuration>]` | None | None. It runs `dotnet run --project` for each project of the app whose name ends with `.Tests`, so it needs no `test` entry in `global.json` |
-| `check [-c <Debug\|Release>] [--mode <Warn\|Error>]` | None | None. It builds the app and runs the check job with the rule engine of the app. See "The check of an app" |
+| `check [-c <Debug\|Release>] [--mode <Warn\|Error>]` | None | None. It builds the app, and the check of the build runs the rule engine of the app. See "The check of an app" |
 | `doctor` | None | None |
 | `update [--version <version>]` | None | The Umpire versions in the project files and `Directory.*.props` |
 
