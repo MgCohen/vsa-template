@@ -7,5 +7,5 @@ public interface IFileState {
 
     bool HasNewSources(SourceScope sources);
 
-    SourcePosition? Find(string file, string word, int fromLine, bool isDeclaration);
+    SourcePosition? Find(string file, string name);
 }

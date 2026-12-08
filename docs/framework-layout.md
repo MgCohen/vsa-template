@@ -63,15 +63,15 @@ Each shipped DLL may reference only the packages in its row. A source-only packa
 | `Umpire.Console.dll` | None | None |
 | `Umpire.Binding.dll` | `Microsoft.Extensions.DependencyInjection.Abstractions` | None |
 | `Umpire.Testing.dll` | `NUnit`, `NSubstitute`, the framework `Microsoft.AspNetCore.App` | None |
-| `Umpire.Engine.dll` (engine core) | `System.Reflection.MetadataLoadContext`, `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
+| `Umpire.Engine.dll` (engine core) | `Microsoft.CodeAnalysis.CSharp` (the compiler gives it in the analyzer), `System.Reflection.MetadataLoadContext`, `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
 | `Umpire.Engine.Versions.dll` | `System.Text.Json` (with `System.Text.Encodings.Web`) | `Polyfill` |
 | `Umpire.Engine.Analyzer.dll` | `Microsoft.CodeAnalysis.CSharp` (the compiler gives it) | None |
-| `umpire-engine.dll` | None (`net8.0` has `System.Text.Json` in the box) | None |
+| `umpire-engine.dll` | `Microsoft.CodeAnalysis.CSharp`, for the engine core (`net8.0` has `System.Text.Json` in the box) | None |
 | `Umpire.Files.dll` (`netstandard2.0` and `net8.0`) | None | `Polyfill` (the `netstandard2.0` build) |
 
 Rules of the table:
 
-- The analyzer folder of the package `Umpire.Engine` holds no `System.*.dll` except `System.Reflection.MetadataLoadContext.dll`, because the compiler gives them. Thus `System.Text.Json` and `System.Text.Encodings.Web` come from the compiler in the analyzer, and from the runtime in `umpire-engine`.
+- The analyzer folder of the package `Umpire.Engine` holds no `Microsoft.CodeAnalysis*.dll` and no `System.*.dll` except `System.Reflection.MetadataLoadContext.dll`, because the compiler gives them. Thus the engine core references `Microsoft.CodeAnalysis.CSharp` as the analyzer entry does: at `UmpireAnalyzerRoslynVersion`, with `PrivateAssets="all"`. The console entry references it for its runtime. A package that the compiler does not give, or a newer version of one that it gives, must not reach this folder or a DLL that the compiler loads. Thus `System.Text.Json` and `System.Text.Encodings.Web` come from the compiler in the analyzer, and from the runtime in `umpire-engine`.
 - `Umpire.Files.dll` (namespace `Umpire.IO`: `SafeFile`, `FileHash`; namespace `Umpire.Files`: `TextFile`) has two targets with one API. `SafeFile` and `FileHash` are internal, with an `InternalsVisibleTo` row for each user (`Umpire.Engine`). The `netstandard2.0` build goes with the engine core into `analyzers/dotnet/cs/` of `Umpire.Engine`. The `net8.0` build goes into `tools/net8.0/` of `Umpire.Engine` and into the tool. The pack of `Umpire.Engine` takes each DLL of the entry output folders, so the DLL needs no own row in the pack. Only the `net8.0` build saves the facts (`UmpireSaveFacts`).
 - `Umpire.Engine.dll` and `Umpire.Engine.Versions.dll` take the newer .NET APIs from the source-only package `Polyfill` (`Directory.Build.props`). The facts leave out the types of the package, as they leave out the types of a referenced DLL. The folder walk of the engine uses `Directory.EnumerateFiles` with `EnumerationOptions` from that package, so the engine has no `Microsoft.Extensions.FileSystemGlobbing.dll`. The engine has no polyfill folder of its own. The file hash comes from `FileHash` of `Umpire.Files`.
 

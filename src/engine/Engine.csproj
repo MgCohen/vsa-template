@@ -26,6 +26,9 @@
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The C# parser of SourceSearch, as in the analyzer entry: the compiler gives it in the analyzer. The console entry
+         references it for its runtime. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="$(UmpireAnalyzerRoslynVersion)" PrivateAssets="all" />
     <PackageReference Include="System.Reflection.MetadataLoadContext" />
     <PackageReference Include="System.Text.Json" />
   </ItemGroup>
