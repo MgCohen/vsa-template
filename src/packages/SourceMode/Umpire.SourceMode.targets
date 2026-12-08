@@ -3,7 +3,7 @@
        the source projects of that package. The restore does not see the PackageReference. _UmpireUseBundle=true
        references the bundle projects (src/packages/) in place of the runtime projects, as a consumer gets them: the
        package Umpire.Engine builds its rule engine so (Umpire.Engine.csproj). A project reference does not bring analyzers,
-       so this file adds the analyzer entry of the engine too, as the package Umpire.Engine gives it. -->
+       so Umpire.EngineAnalyzer.targets adds the analyzer entry of the engine, as the package Umpire.Engine gives it. -->
 
   <!-- The bundles of the project: each PackageReference to a bundle of the bundle map (Umpire.Bundles.props), and the bundles
        that they depend on (DependsOn), as NuGet gives them. The restore reads the project references at evaluation, and an evaluation
@@ -54,12 +54,6 @@
     <Error Condition="'@(_UmpireBundleDeeper)' != ''"
            Text="The bundle map (Umpire.Bundles.props) is deeper than the three steps of Umpire.SourceMode.targets. Add a step there. Missed: @(_UmpireBundleDeeper)." />
   </Target>
-  <!-- The analyzer build (UmpireAnalyzerBuild) and a build on the bundles get no analyzer: the analyzer builds on them. -->
-  <ItemGroup Condition="'$(UmpireAnalyzerBuild)' != 'true' and '$(_UmpireUseBundle)' != 'true' and '$(UmpireNoAnalyzer)' != 'true' and '$(MSBuildIsRestoring)' != 'true'">
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/engine/Entries/Analyzer/Engine.Analyzer.csproj" Condition="'@(_UmpireReferencedBundle)' != ''"
-                      OutputItemType="_UmpireEngineAnalyzer" ReferenceOutputAssembly="false" PrivateAssets="all"
-                      AdditionalProperties="UmpireAnalyzerBuild=true" />
-  </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory)Umpire.EngineAnalyzer.targets" />
 
   <!-- The definition of a pack is check-time code (Umpire.After.targets). Source mode builds its project first, with no
@@ -78,4 +72,23 @@
                       GlobalPropertiesToRemove="$(_UmpireOwnBuildRemovedProperties);UmpireAnalyzerBuild" />
   </ItemGroup>
 
+
+  <!-- A template has no central package versions (ImportDirectoryPackagesProps is false), so its test project gives the NUnit
+       versions as $(UmpireNUnitVersion) and $(UmpireNUnitAdapterVersion), and the tool writes the versions of this repository
+       in their place (Umpire.Cli.csproj). Source mode reads the two versions from Directory.Packages.props of this repository. -->
+  <Target Name="_UmpireRepoNUnitVersions" BeforeTargets="CollectPackageReferences;_GenerateRestoreProjectSpec"
+          Condition="'$(ImportDirectoryPackagesProps)' == 'false' and '$(UmpireNUnitVersion)$(UmpireNUnitAdapterVersion)' == ''">
+    <XmlPeek XmlInputPath="$(UmpireFrameworkSourceDir)Directory.Packages.props" Query="/Project/ItemGroup/PackageVersion[@Include='NUnit']/@Version">
+      <Output TaskParameter="Result" PropertyName="_UmpireRepoNUnitVersion" />
+    </XmlPeek>
+    <XmlPeek XmlInputPath="$(UmpireFrameworkSourceDir)Directory.Packages.props" Query="/Project/ItemGroup/PackageVersion[@Include='NUnit3TestAdapter']/@Version">
+      <Output TaskParameter="Result" PropertyName="_UmpireRepoNUnitAdapterVersion" />
+    </XmlPeek>
+    <Error Condition="'$(_UmpireRepoNUnitVersion)' == '' or '$(_UmpireRepoNUnitAdapterVersion)' == ''"
+           Text="Source mode did not find the versions of NUnit and NUnit3TestAdapter in Directory.Packages.props of this repository. Add the two PackageVersion items, or set UmpireNUnitVersion and UmpireNUnitAdapterVersion." />
+    <ItemGroup>
+      <PackageReference Condition="'%(PackageReference.Identity)' == 'NUnit' and '%(PackageReference.Version)' == ''" Version="$(_UmpireRepoNUnitVersion)" />
+      <PackageReference Condition="'%(PackageReference.Identity)' == 'NUnit3TestAdapter' and '%(PackageReference.Version)' == ''" Version="$(_UmpireRepoNUnitAdapterVersion)" />
+    </ItemGroup>
+  </Target>
 </Project>
