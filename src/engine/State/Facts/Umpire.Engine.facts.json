@@ -13526,17 +13526,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Text.Encodings.Web.JavaScriptEncoder, System.Text.Encodings.Web",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.Text.Json.JsonException, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.JsonNamingPolicy, System.Text.Json",
           "args": []
         },
         {
@@ -13547,16 +13537,6 @@
         {
           "kind": "Use",
           "target": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Serialization.JsonIgnoreCondition, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
           "args": []
         },
         {
@@ -13622,6 +13602,11 @@
         {
           "kind": "Use",
           "target": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.SerializerJson, Umpire.Kernels",
           "args": []
         },
         {
@@ -27610,13 +27595,6 @@
       "relations": []
     },
     {
-      "ref": "System.Text.Encodings.Web.JavaScriptEncoder, System.Text.Encodings.Web",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Text.Json.JsonCommentHandling, System.Text.Json",
       "local": false,
       "paths": [],
@@ -27731,20 +27709,6 @@
           "args": []
         }
       ]
-    },
-    {
-      "ref": "System.Text.Json.Serialization.JsonIgnoreCondition, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.Json.Serialization.JsonStringEnumConverter, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
     },
     {
       "ref": "System.Text.Json.Serialization.JsonUnmappedMemberHandling, System.Text.Json",
@@ -50063,6 +50027,13 @@
     },
     {
       "ref": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerJson, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],

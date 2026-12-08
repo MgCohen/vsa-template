@@ -23,18 +23,13 @@ public sealed class JsonFiles {
     readonly Serializer serializer;
 
     public JsonFiles(IEnumerable<JsonConverter> converters) {
-        options = new JsonSerializerOptions {
-            WriteIndented = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        options = new JsonSerializerOptions(SerializerJson.WriteOptions) {
             UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
             TypeInfoResolver = new DefaultJsonTypeInfoResolver { Modifiers = { OnlyRecordFields } },
         };
         foreach (var converter in converters) {
             options.Converters.Add(converter);
         }
-        options.Converters.Add(new JsonStringEnumConverter());
         serializer = new Serializer(new AppTypes(), [new NodeConverter()], [new JsonFormat(options, options)]);
         options.Converters.Add(new ConverterBridge(serializer));
     }

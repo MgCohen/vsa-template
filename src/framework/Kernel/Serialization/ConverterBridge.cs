@@ -4,7 +4,6 @@ using System.Collections.Concurrent;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
-using Umpire.Messages.Contracts;
 
 sealed class ConverterBridge(Serializer serializer, ConverterBridge? root = null, Type? except = null)
     : JsonConverterFactory {
@@ -43,13 +42,8 @@ sealed class ConverterBridge(Serializer serializer, ConverterBridge? root = null
             var context = new SerializerContext(typeToConvert, serializer.Types, new JsonFormat(options, options)) {
                 Content = JsonNode.Parse(ref reader),
             };
-            Result<object> bound;
-            try {
-                var type = converter.TypeOf(context);
-                bound = type.Error is { } notFound ? notFound : converter.Make(type.Value, context);
-            } catch (ArgumentException e) {
-                throw new JsonException(e.Message, e);
-            }
+            var type = converter.TypeOf(context);
+            var bound = type.Error is { } notFound ? notFound : converter.Make(type.Value, context);
             return bound.Error is { } error ? throw new JsonException(error.Message) : (T)bound.Value;
         }
 
