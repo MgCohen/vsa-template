@@ -294,14 +294,14 @@ public sealed class BusTests {
         Assert.That(Lines(services), Is.EqualTo(new[] { "each", "tick" }));
     }
 
-    [TestCase("off", MessageCheckLevel.Off)]
-    [TestCase("Info", MessageCheckLevel.Info)]
-    [TestCase("WARNING", MessageCheckLevel.Warning)]
-    [TestCase("error", MessageCheckLevel.Error)]
-    public void A_check_level_comes_from_the_config(string text, MessageCheckLevel level) {
+    [TestCase("off", nameof(MessageCheckLevel.Off))]
+    [TestCase("Info", nameof(MessageCheckLevel.Info))]
+    [TestCase("WARNING", nameof(MessageCheckLevel.Warning))]
+    [TestCase("error", nameof(MessageCheckLevel.Error))]
+    public void A_check_level_comes_from_the_config(string text, string level) {
         var checks = MessageChecks.From(Umpire.Config.UmpireConfig.Parse($"[umpire.messages]\nno_handler = \"{text}\"\n"));
 
-        Assert.That(checks.NoHandler, Is.EqualTo(level));
+        Assert.That(checks.NoHandler.ToString(), Is.EqualTo(level));
         Assert.That(checks.OnlyDefault, Is.EqualTo(MessageCheckLevel.Info));
     }
 
