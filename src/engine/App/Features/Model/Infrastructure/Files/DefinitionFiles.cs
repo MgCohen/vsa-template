@@ -26,7 +26,7 @@ internal static class DefinitionFiles {
 
     public static bool IsCurrent(JsonNode node) => VersionOf(node) == DefinitionData.CurrentVersion;
 
-    static int VersionOf(JsonNode node) {
+    public static int VersionOf(JsonNode node) {
         try {
             return JsonFiles.VersionOf((node as JsonObject)?[DataKey]);
         } catch (ArgumentException e) {

@@ -30,6 +30,7 @@ public sealed class Trust {
     public IReadOnlyList<BaseConflict> Conflicts { get; }
     public IReadOnlyList<LoadedFacts> OldLibraries { get; }
     public IReadOnlyList<TypeName> NoFacts { get; init; } = [];
+    public IReadOnlyList<SkippedDefinition> SkippedDefinitions { get; init; } = [];
     public IReadOnlyList<FileMark> OldInputs => [.. model.Inputs.Sources.Files.Concat(model.Inputs.Config.Inputs)
         .Where(mark => !files.IsCurrent(mark, block))];
     public bool IsBlockCurrent => isBlockCurrent.Value;

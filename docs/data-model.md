@@ -330,7 +330,7 @@ public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyLis
 
 | File | Version field | Current | Reader on another version |
 |---|---|---|---|
-| Definition data | `data.version` | 10 (`DefinitionData.CurrentVersion`) | Ignores the file. The next build writes it again |
+| Definition data | `data.version` | 10 (`DefinitionData.CurrentVersion`) | Ignores the file and gives the warning `UMP030810`. The next build of its block writes it again |
 | Facts file | `version` | 11 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
 | Library facts | `version` | 11 | Refuses the file |
 | Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
