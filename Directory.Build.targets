@@ -30,13 +30,27 @@
   </PropertyGroup>
 
   <!-- Each NUnit test project of this repository can write a TRX file with the time of each test (the option report-trx, see docs/testing.md).
-       The templates have no central package versions, so they give the version. A consumer test project does not get this package. -->
-  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' == 'true'">
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+       The templates have no central package versions, so the version is here and not in Directory.Packages.props. With central
+       versions, it is a VersionOverride. A consumer test project does not get this package. -->
+  <PropertyGroup>
+    <_UmpireTrxReportVersion>2.4.1</_UmpireTrxReportVersion>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true'">
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport">
+      <Version Condition="'$(ManagePackageVersionsCentrally)' != 'true'">$(_UmpireTrxReportVersion)</Version>
+      <VersionOverride Condition="'$(ManagePackageVersionsCentrally)' == 'true'">$(_UmpireTrxReportVersion)</VersionOverride>
+    </PackageReference>
   </ItemGroup>
-  <ItemGroup Condition="'$(EnableNUnitRunner)' == 'true' and '$(ManagePackageVersionsCentrally)' != 'true'">
-    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" Version="2.4.1" />
+
+  <!-- netstandard2.0 does not have some types that the compiler needs. Each netstandard2.0 project of the framework adds the
+       polyfill that the package Umpire gives to the consumers. A project with the package Polyfill (UmpireEnginePolyfill) does
+       not. An app gets the polyfill from Umpire.After.targets. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0' and '$(UsingUmpireBuild)' != 'true' and '$(UmpireEnginePolyfill)' != 'true'">
+    <Compile Include="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Polyfills~/*.cs" />
   </ItemGroup>
+
+  <!-- A bundle compiles the source files of its parts (src/packages/Directory.Build.targets). This target gives them. -->
+  <Target Name="UmpireSourceFiles" Returns="@(Compile->'%(FullPath)')" />
 
   <!-- The pack takes the documentation file from bin/. The file is not there, so the pack does not take it. -->
   <Target Name="_UmpireKeepDocumentationFileInObj" AfterTargets="DocumentationProjectOutputGroup"

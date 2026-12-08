@@ -2,6 +2,9 @@
   <!-- The architecture definition API: concepts, parts and rules. It has no test framework and references no project.
        The answers of the rules (the queries) are in src/framework/Kernel/Definition/Queries/, and they read the compiled
        form of a definition, so the queries, the engine and the definition test base see the internals. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Kernels.Definition" />
     <InternalsVisibleTo Include="Umpire.Engine" />

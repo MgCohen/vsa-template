@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The console host: ConsoleHost. It needs SIGTERM from .NET 8, so it is a block of its own and ships in Umpire.Console.dll. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../Kernel/Umpire.Kernels.csproj" />
   </ItemGroup>

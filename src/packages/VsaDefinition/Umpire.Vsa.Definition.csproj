@@ -3,13 +3,7 @@
        check-time code: a definition project references it, and the runtime package Umpire.Vsa does not hold it. It names
        the layer bases of the VSA kernel, so the package depends on Umpire.Vsa. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <Description>The Umpire VSA definition: the VSA layers and rules.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Definition/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../Definition/Umpire.Definition.csproj" PrivateAssets="none" />
-    <ProjectReference Include="../Vsa/Umpire.Vsa.Kernel.csproj" PrivateAssets="none" />
-  </ItemGroup>
 </Project>

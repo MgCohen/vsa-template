@@ -3,10 +3,7 @@
        This repository has one global.json, so this folder sets the block folder of the engine projects. -->
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
   <PropertyGroup>
-    <IsPackable>false</IsPackable>
-    <UmpireFrameworkSourceDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..'))</UmpireFrameworkSourceDir>
     <UmpireBlock>$(MSBuildThisFileDirectory)</UmpireBlock>
-    <ArtifactsPath>$(UmpireBlock)artifacts</ArtifactsPath>
   </PropertyGroup>
-  <Import Project="$(UmpireFrameworkSourceDir)src/packages/SourceMode/Umpire.SourceMode.props" />
+  <Import Project="$(MSBuildThisFileDirectory)../packages/SourceMode/Umpire.SourceMode.props" />
 </Project>

@@ -651,7 +651,7 @@ Modes = { easy = 1, hard = 5 }
 
 ## Portable target
 
-`Umpire.Kernels`, `Umpire.Vsa.Composition`, `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` and all definition layers are portable layers (`UmpirePortableLayer`): they build for `netstandard2.0` only (one build, #301). The transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core, and they build for `net9.0` only: Umpire.Hosts.Web calls `MapStaticAssets` (ASP.NET Core 9), and Umpire.Vsa.Views is in the same bundle, `Umpire.Web`. Each package targets the lowest framework that its code needs: see "Runtime targets" in `docs/requirements.md`. The limits of the `netstandard2.0` hosts (for example Unity) and their tests are in `docs/unity.md`.
+`Umpire.Kernels`, `Umpire.Vsa.Composition`, `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` and all definition layers are portable layers: their project files target `netstandard2.0` only (one build, #301). The transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core, and they build for `net9.0` only: Umpire.Hosts.Web calls `MapStaticAssets` (ASP.NET Core 9), and Umpire.Vsa.Views is in the same bundle, `Umpire.Web`. Each package targets the lowest framework that its code needs: see "Runtime targets" in `docs/requirements.md`. The limits of the `netstandard2.0` hosts (for example Unity) and their tests are in `docs/unity.md`.
 
 A host package (for example vsa-unity) gives its own host, which derives `AppHost` and overrides `Configure`, for example to add an `ILoggerFactory` of its platform. Its launcher runs the chain and keeps the app, then calls `app.Stop()`. `Run()` keeps the `SynchronizationContext` of its caller (the Unity main thread), so `AppStop.Request` from any thread stops the app on that thread:
 

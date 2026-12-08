@@ -1,5 +1,26 @@
 <Project>
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))" />
+  <!-- The bundle of this project in the bundle map (Umpire.Bundles.props), by its package ID. Each bundle references the bundles
+       of DependsOn, so the build files and the analyzers flow through each package (PrivateAssets none). -->
+  <ItemGroup>
+    <_UmpireThisBundle Include="@(UmpireBundle->WithMetadataValue('Identity', '$(PackageId)'))" />
+    <_UmpireDependency Include="@(_UmpireThisBundle->Metadata('DependsOn'))" />
+    <_UmpireNoDependency Include="@(UmpireBundle)" Exclude="@(_UmpireDependency)" />
+    <_UmpireDependencyBundle Include="@(UmpireBundle)" />
+    <_UmpireDependencyBundle Remove="@(_UmpireNoDependency)" />
+    <ProjectReference Include="@(_UmpireDependencyBundle->'%(ProjectFile)'->ClearMetadata())" PrivateAssets="none" />
+  </ItemGroup>
+  <!-- A bundle compiles the source files of its parts, so a new file of a part is in the bundle with no change here. -->
+  <Target Name="_UmpireBundleSources" BeforeTargets="BeforeCompile" Condition="'@(_UmpireThisBundle)' != ''">
+    <MSBuild Projects="@(_UmpireThisBundle->Metadata('Parts'))" Targets="UmpireSourceFiles" RemoveProperties="TargetFramework;RuntimeIdentifier">
+      <Output TaskParameter="TargetOutputs" ItemName="_UmpirePartSource" />
+    </MSBuild>
+    <ItemGroup>
+      <_UmpirePartSource Remove="@(Compile)" />
+      <Compile Include="@(_UmpirePartSource->Distinct())" />
+    </ItemGroup>
+  </Target>
+
   <!-- Each bundle packs the facts of its DLL (BundleFacts/<Assembly>.facts.json, CR35) next to the DLL, in lib/<tfm>/. -->
   <PropertyGroup>
     <_UmpireBundleFactsFile>$(MSBuildThisFileDirectory)BundleFacts/$(AssemblyName).facts.json</_UmpireBundleFactsFile>

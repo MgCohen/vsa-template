@@ -2,13 +2,10 @@
   <!-- Umpire.Web.dll: the web host and the views of the VSA pack. A web app references it. The views need the
        VSA kernel, so the package depends on Umpire.Vsa. -->
   <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
     <Description>The Umpire web host and the views of the VSA pack.</Description>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/framework/Hosts/Web/**/*.cs;$(UmpireRoot)src/packs/Vsa/Kernel/Views/**/*.cs;$(UmpireRoot)src/packs/Vsa/Plugins/JsInterop/*.cs;$(UmpireRoot)src/packs/Vsa/Plugins/JsInterop/Handlers/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <ProjectReference Include="../Vsa/Umpire.Vsa.Kernel.csproj" PrivateAssets="none" />
   </ItemGroup>
 </Project>

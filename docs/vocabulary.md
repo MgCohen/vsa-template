@@ -275,7 +275,6 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 | Two `FolderAlias` records with the same fields | One `FolderAlias` |
 | `TypeTag`, `Trait` | Subtypes of one base `Tag`. Merge them if the values are the same |
 | Installer class `Core` | `CoreServices` |
-| Flag `UmpireEngineCore` | `UmpireNetStandard` |
 | `CheckModel.Binder` | `PartBinder` |
 | `UmpireLibraries`, `EngineLibraries`, `ConfigLibraries` | `UmpireDlls`, `EngineDlls`, `ConfigDlls` |
 | `VersionLibraries`, `FilesLibraries` | `VersionDlls`, `FilesDlls` |

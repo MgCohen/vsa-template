@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The JsInterop plugin: its module class and the open handler that calls IJSRuntime. It needs ASP.NET Core, so it ships in Umpire.Web.dll. -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Contracts/**" />
     <None Remove="Contracts/**" />

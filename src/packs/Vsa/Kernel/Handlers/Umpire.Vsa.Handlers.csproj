@@ -1,4 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
   <!-- The handlers of commands and requests (Commands/, Requests/). The event handlers stay in Events/, their own project,
        because Presenters references them and must not see the command handlers. -->
   <ItemGroup>

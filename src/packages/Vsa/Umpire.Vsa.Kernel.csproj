@@ -4,23 +4,11 @@
        Umpire.Vsa.Definition holds it. The source project of the VSA definition has the name Umpire.Vsa, and a solution
        cannot hold two projects with one name, so this project has the name Umpire.Vsa.Kernel. -->
   <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
     <AssemblyName>Umpire.Vsa</AssemblyName>
     <PackageId>Umpire.Vsa</PackageId>
     <Description>The Umpire VSA kernel: VsaKernel and the VSA layer bases.</Description>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/*.cs" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Composition/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Contracts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Domain/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Handlers/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Infrastructure/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Kernel/Presenters/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-    <Compile Include="$(UmpireRoot)src/packs/Vsa/Plugins/JsInterop/Contracts/**/*.cs" Exclude="$(_UmpireNotBundled)" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="../Umpire/Umpire.csproj" PrivateAssets="none" />
-  </ItemGroup>
   <ItemGroup>
     <None Remove="build/**" />
     <None Include="build/*" Pack="true" PackagePath="build;buildTransitive" />
