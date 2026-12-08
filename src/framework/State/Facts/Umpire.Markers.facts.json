@@ -1,0 +1,240 @@
+{
+  "version": 8,
+  "projectFile": "Kernel/Markers/Umpire.Markers.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
+    {
+      "ref": "System.Attribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.AttributeTargets, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.AttributeUsageAttribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Enum, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.IComparable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IConvertible, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IFormattable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Type, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.ValueType, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Markers.AutoCloseAttribute, Umpire.Markers",
+      "local": true,
+      "paths": [
+        "Kernel/Markers/AutoCloseAttribute.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Type"
+        },
+        {
+          "kind": "Attribute",
+          "target": "System.AttributeUsageAttribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.AttributeTargets, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire.Markers",
+      "local": true,
+      "paths": [
+        "Kernel/Markers/AutoRegisterAttribute.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Attribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Markers",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(Umpire.Markers.Lifetime)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Markers",
+          "args": [],
+          "access": "Public",
+          "member": "Lifetime"
+        },
+        {
+          "kind": "Attribute",
+          "target": "System.AttributeUsageAttribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.AttributeTargets, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Markers.Lifetime, Umpire.Markers",
+      "local": true,
+      "paths": [
+        "Kernel/Markers/Lifetime.cs"
+      ],
+      "tags": [
+        "kind:enum",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Markers",
+          "args": [],
+          "access": "Public",
+          "member": "Scoped"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Markers",
+          "args": [],
+          "access": "Public",
+          "member": "Singleton"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Markers.Lifetime, Umpire.Markers",
+          "args": [],
+          "access": "Public",
+          "member": "Transient"
+        }
+      ]
+    }
+  ],
+  "id": {
+    "project": "Umpire.Markers"
+  }
+}

@@ -1,8 +1,7 @@
 #Requires -Version 7
 <#
-The done set of a PR (docs/testing.md). Four parts, one result line for each part:
+The done set of a PR (docs/testing.md). Three parts, one result line for each part. CI runs the tests (Q6).
   a  build:     dotnet run solution.cs, then a full build of Umpire.slnx
-  b  tests:     dotnet test --solution Umpire.slnx --no-build
   c  warnings:  the warning count of each file is not higher than on main
   d  state:     after a second build, git shows no change in State/ or in the BundleFacts files
 The exit code is 1 if a part fails.
@@ -80,11 +79,6 @@ $built = Invoke-Build $root $log -Full
 $results['a build'] = if ($built) { 'PASS dotnet run solution.cs, dotnet build Umpire.slnx' } else { 'FAIL dotnet build Umpire.slnx (see the output above)' }
 
 if ($built) {
-    Push-Location $root
-    try { dotnet test --solution Umpire.slnx --no-build | Out-Host; $tested = $LASTEXITCODE -eq 0 }
-    finally { Pop-Location }
-    $results['b tests'] = if ($tested) { 'PASS dotnet test --solution Umpire.slnx --no-build' } else { "FAIL dotnet test exit code $LASTEXITCODE" }
-
     $branchCounts = Get-WarningCounts $log $root
     $main = Get-MainWarnings
     $higher = foreach ($file in $branchCounts.Keys | Sort-Object) {
@@ -101,7 +95,7 @@ if ($built) {
         else { 'PASS no change in State/ or BundleFacts after the second build' }
 }
 else {
-    foreach ($part in 'b tests', 'c warnings', 'd state') { $results[$part] = 'FAIL not run, the build failed' }
+    foreach ($part in 'c warnings', 'd state') { $results[$part] = 'FAIL not run, the build failed' }
 }
 
 Write-Host ''

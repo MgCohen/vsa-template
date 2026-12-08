@@ -171,6 +171,7 @@
       <_UmpireModeArgument Condition="'$(UmpireCheckMode)' != ''"> --mode $(UmpireCheckMode)</_UmpireModeArgument>
       <_UmpireBlockArgument Condition="'$(UmpireBlock)' != ''"> --block &quot;$(UmpireBlock.TrimEnd('\').TrimEnd('/'))&quot;</_UmpireBlockArgument>
       <_UmpireStateArgument Condition="'$(UmpireStateFolder)' != ''"> --state &quot;$(UmpireStateFolder.TrimEnd('\').TrimEnd('/'))&quot;</_UmpireStateArgument>
+      <_UmpireLibraryArgument Condition="'$(UmpireFrameworkSourceDir)' != ''"> --libraryroot &quot;$([MSBuild]::NormalizeDirectory('$(UmpireFrameworkSourceDir)', 'src').TrimEnd('\').TrimEnd('/'))&quot;</_UmpireLibraryArgument>
     </PropertyGroup>
     <PropertyGroup Condition="'$(UmpireCheckMode)' != ''">
       <_UmpireHookMode>$(UmpireCheckMode)</_UmpireHookMode>
@@ -196,7 +197,7 @@
          app, so it runs on the newest installed runtime (LatestMajor): RollForward Major alone selects .NET 8 when it is
          installed, and a net10.0 app does not load there. -->
     <Exec Condition="'$(_UmpireEngineFound)' == 'true'" IgnoreExitCode="true" StandardOutputImportance="high" StandardErrorImportance="high" ConsoleToMSBuild="true"
-          Command="&quot;$(_UmpireDotnet)&quot; exec --roll-forward $(UmpireEngineRollForward) &quot;$(UmpireEngineFile)&quot; jobs build --project &quot;$(MSBuildProjectDirectory.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireBlockArgument) --bin &quot;$(TargetDir.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireStateArgument)$(_UmpireModeArgument)">
+          Command="&quot;$(_UmpireDotnet)&quot; exec --roll-forward $(UmpireEngineRollForward) &quot;$(UmpireEngineFile)&quot; jobs build --project &quot;$(MSBuildProjectDirectory.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireBlockArgument) --bin &quot;$(TargetDir.TrimEnd('\').TrimEnd('/'))&quot;$(_UmpireStateArgument)$(_UmpireLibraryArgument)$(_UmpireModeArgument)">
       <Output TaskParameter="ExitCode" PropertyName="_UmpireCheckExit" />
       <Output TaskParameter="ConsoleOutput" ItemName="_UmpireCheckLine" />
     </Exec>

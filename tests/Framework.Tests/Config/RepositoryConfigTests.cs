@@ -8,7 +8,10 @@ public sealed class RepositoryConfigTests {
     const string OutputFolder = "artifacts";
 
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
+        ["src/architecture/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/engine/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/framework/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/packs/Vsa/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["tests/Fixtures/Blocks/App/Tools/.umpireconfig"] = new() {
             ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
         },

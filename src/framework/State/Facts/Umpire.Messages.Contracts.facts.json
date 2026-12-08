@@ -1,0 +1,1399 @@
+{
+  "version": 8,
+  "projectFile": "Components/Messages/Contracts/Umpire.Messages.Contracts.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
+    {
+      "ref": "System.ArgumentNullException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.Dictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IDictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.List`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Enum, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Exception, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IComparable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IConvertible, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IDisposable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IEquatable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IFormattable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.IServiceProvider, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Int32, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Int64, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.InvalidOperationException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.MemberInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.String, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.CancellationToken, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Interlocked, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.ValueType, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Void, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/Effect.cs"
+      ],
+      "tags": [
+        "kind:enum",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Delete"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Read"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Write"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/Envelope.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract",
+        "mutable:members:'lastId':'State':'Stage':'Error':'Result':'EndedRun':'Exception'"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "EndedRun"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Items"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "HandlerExceptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "handlerExceptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "AddHandlerException(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Fault(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "handlerExceptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Exception"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Exception, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "HandlerExceptions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Messages.Contracts.Envelope,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "For(TMessage,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "InScope(System.IServiceProvider)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Services"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Depth"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int64, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "lastId"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int64, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Id"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Replace(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Items"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Message"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UntypedMessage"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Items"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Messages.Contracts.Envelope,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Cancellation"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "For(TMessage,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Accept(Umpire.Messages.Contracts.IMessageResult)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "AddHandlerException(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Fault(System.Exception)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Replace(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "EndRun()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Reject(Umpire.Messages.Contracts.Error)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(Umpire.Messages.Contracts.Envelope,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "InScope(System.IServiceProvider)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Parent"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Stage"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "State"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "For(TMessage,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Error"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Reject(Umpire.Messages.Contracts.Error)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "Accept(Umpire.Messages.Contracts.IMessageResult)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Result"
+        },
+        {
+          "kind": "Use",
+          "target": "System.ArgumentNullException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Threading.Interlocked, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/EnvelopeStage.cs"
+      ],
+      "tags": [
+        "kind:enum",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "AfterHooks"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "AfterSteps"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "BeforeHooks"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "BeforeSteps"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Done"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Handle"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Validate"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Waiting"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/EnvelopeState.cs"
+      ],
+      "tags": [
+        "kind:enum",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IComparable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IConvertible, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IFormattable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Accepted"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Faulted"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Listed"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Rejected"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Running"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Envelope`1, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/Envelope.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "mutable:members:'Message'"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(TMessage,Umpire.Messages.Contracts.Envelope,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "InScope(System.IServiceProvider)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Replace(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UntypedMessage"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(TMessage,Umpire.Messages.Contracts.Envelope,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Replace(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(TMessage,Umpire.Messages.Contracts.Envelope,System.IServiceProvider,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "InScope(System.IServiceProvider)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.ArgumentNullException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.String, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/Error.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Code"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Message"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IBus, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IBus.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Expose",
+          "target": "System.IDisposable, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Subscribe()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IDisposable, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Subscribe(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Subscribe(System.Object)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Publish(Umpire.Messages.Contracts.IMessage`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Publish(Umpire.Messages.Contracts.IMessage`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Publish(Umpire.Messages.Contracts.IMessage`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Publish(Umpire.Messages.Contracts.IMessage`1<TResponse>,System.Threading.CancellationToken)"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IEnvelope.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "EndedRun"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Items"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.IServiceProvider, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Services"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Depth"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int64, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Id"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Items"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Items"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Cancellation"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "EndRun()"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Reject(Umpire.Messages.Contracts.Error)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Parent"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeStage, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Stage"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.EnvelopeState, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "State"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Error"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Reject(Umpire.Messages.Contracts.Error)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Result"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IEnvelope.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IEvent, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IEvent.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
+          ]
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IExitCode, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IExitCode.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ExitCode"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IHandler.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IHandler.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IMessageResult.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsSuccess"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Value"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Error"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/IMessage.cs"
+      ],
+      "tags": [
+        "kind:interface",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/Result.cs"
+      ],
+      "tags": [
+        "kind:struct",
+        "visibility:public",
+        "sealed",
+        "record",
+        "read-only"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts"
+          ]
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsSuccess"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Umpire.Messages.Contracts.IMessageResult.Value"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(T,Umpire.Messages.Contracts.Error,Umpire.Messages.Contracts.Envelope)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "On(Umpire.Messages.Contracts.Envelope)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Envelope"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(T,Umpire.Messages.Contracts.Error,Umpire.Messages.Contracts.Envelope)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Error"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "op_Implicit(Umpire.Messages.Contracts.Error)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "On(Umpire.Messages.Contracts.Envelope)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "op_Implicit(T)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "op_Implicit(Umpire.Messages.Contracts.Error)"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
+      "local": true,
+      "paths": [
+        "Components/Messages/Contracts/Unit.cs"
+      ],
+      "tags": [
+        "kind:struct",
+        "visibility:public",
+        "sealed",
+        "record",
+        "read-only"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.ValueType, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Value"
+        }
+      ]
+    }
+  ],
+  "id": {
+    "project": "Umpire.Messages.Contracts"
+  }
+}

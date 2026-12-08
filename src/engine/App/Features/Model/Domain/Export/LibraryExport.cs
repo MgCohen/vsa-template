@@ -1,6 +1,8 @@
 namespace Umpire.CheckModel.Export;
 
 public static class LibraryExport {
+    public const string MappedRoot = "/_/";
+
     public static ProjectFacts Of(ProjectFacts project, FileMark? source, Func<string, string>? pathOf = null) {
         var loaded = LoadedFacts.Of("", project);
         var files = project.Files.Select(file => new FileFacts(

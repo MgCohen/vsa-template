@@ -9,7 +9,17 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 | None | During the edits of a plan step | | |
 | Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | 1 min for the tests |
 | Full set | Local checks, before the draft PR, and one time on the top PR of a stack, after the rebase onto main (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
-| Done set | Before the done report of a worker | `pwsh scripts/done-gate.ps1` (see "The done gate") | 10 min, plus about 3 min if the main cache is new |
+| Done set | Before the done report of a worker | `pwsh scripts/done-gate.ps1` (see "The done gate"). CI runs the tests | 5 min, plus about 3 min if the main cache is new |
+
+## CI
+
+| Workflow | Runs on | Test step |
+|---|---|---|
+| `ci.yml` | Each pull request, also a PR of a stack, and by hand. A new push stops the run of the old commit. A docs PR runs the tests too, because `CodeTests` reads each `*.md` file | The full set on Linux, with a .NET 8 folder in `UMPIRE_NET8_DOTNET_ROOT` |
+| `publish.yml` | Each push to `main` and each tag `v*` | The same full set, then the pack and the push |
+
+- The done report of a PR waits for green CI: `gh pr checks <pr> --watch`.
+- CI runs on Linux only. A PR that changes path or process code also runs the full set locally on Windows.
 
 One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
 
@@ -20,7 +30,6 @@ One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR th
 | Part | Check |
 |---|---|
 | a build | `dotnet run solution.cs`, then `dotnet build Umpire.slnx --no-incremental` |
-| b tests | `dotnet test --solution Umpire.slnx --no-build` |
 | c warnings | The warning count of each file is not higher than on main |
 | d state | After a second build, `git status` shows no change in a `State/` folder or in `src/packages/BundleFacts/*.facts.json` |
 

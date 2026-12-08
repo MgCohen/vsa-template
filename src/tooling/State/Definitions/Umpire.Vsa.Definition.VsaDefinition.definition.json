@@ -289,17 +289,17 @@
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2",
-        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1",
-        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.CommandHandler`2",
-        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       },
       {
@@ -319,7 +319,7 @@
       },
       {
         "name": "Umpire.Vsa.Handlers.Requests.RequestHandler`2",
-        "assembly": "Umpire.Vsa.Handlers.Requests",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       }
     ],

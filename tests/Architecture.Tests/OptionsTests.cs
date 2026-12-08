@@ -46,7 +46,7 @@ public sealed class OptionsDefinition(Boundary? architecture, bool closedConcept
         rules.For<User>().Uses<Target>();
     }
 
-    PartGroup Group<T>(Part block) where T : Concept, new() =>
+    IPartChain Group<T>(Part block) where T : Concept, new() =>
         part is { } boundary ? block.AddGroup<T>(boundary) : block.AddGroup<T>();
 }
 

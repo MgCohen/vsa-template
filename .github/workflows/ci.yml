@@ -1,17 +1,26 @@
-# Runs the same build and tests as Publish on each push to main, and by hand (workflow_dispatch). It does not run on a pull request (issue #134).
+# Runs the full test set on each pull request, also on a PR of a stack (any base branch), and by hand (workflow_dispatch).
+# A push to main runs no CI: Publish runs the same test step on main before it packs (issue #455).
+# A new push to the same PR stops the run of the old commit. A docs PR runs the tests too: CodeTests reads each *.md file.
 name: CI
 
 on:
-  push:
-    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The .NET 8 tests (Net8EngineTests, AnalyzerLoadTests, ArchiveTests) need a dotnet folder with only .NET 8.
+      UMPIRE_NET8_DOTNET_ROOT: ${{ github.workspace }}/../dotnet8
     steps:
       - uses: actions/checkout@v4
 
@@ -25,8 +34,15 @@ jobs:
           path: |
             ~/.nuget/packages
             ~/.cache/ms-playwright
-          key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props', '**/packages.lock.json') }}
+          key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props') }}
           restore-keys: test-${{ runner.os }}-
+
+      # A separate dotnet folder with only the .NET 8 SDK, as in a Unity 6000.6 editor. The global dotnet stays as it is.
+      - name: Install the .NET 8 folder
+        run: |
+          curl -sSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
+          bash dotnet-install.sh --channel 8.0 --install-dir "$UMPIRE_NET8_DOTNET_ROOT" --no-path
+          rm dotnet-install.sh
 
       # The same test step as Publish. It is the full set of docs/testing.md, in Debug, because the fixture tests
       # expect the facts of a Debug build. Browser.Tests needs the Chromium of its Playwright version.

@@ -17,7 +17,7 @@
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Tests/Unit/Umpire.Vsa.Testing.Unit.csproj" />
     <!-- The analyzer tests compile code against these assemblies. -->
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Presenters/Umpire.Vsa.Presenters.csproj" />
     <!-- The fixture module of the unit test base (UnitBaseTests). -->
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Good/Good.csproj" />

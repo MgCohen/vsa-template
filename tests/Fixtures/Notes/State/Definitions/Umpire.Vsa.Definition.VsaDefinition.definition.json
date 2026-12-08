@@ -2,7 +2,7 @@
   "data": {
     "version": 9,
     "name": 54,
-    "kernel": 29,
+    "kernel": 27,
     "tags": [
       "boundary:closed",
       "same-concept:uses"
@@ -129,16 +129,6 @@
         "tags": []
       },
       {
-        "name": "Umpire.Messages.Contracts.IRequest`1",
-        "assembly": "Umpire.Messages.Contracts",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Messages.Contracts.IResponse",
-        "assembly": "Umpire.Messages.Contracts",
-        "tags": []
-      },
-      {
         "name": "Umpire.Messages.Handlers.HubStep",
         "assembly": "Umpire.Kernels",
         "tags": []
@@ -166,6 +156,16 @@
       {
         "name": "Umpire.Vsa.Contracts.Events.IntegrationEvent",
         "assembly": "Umpire.Vsa.Contracts.Events",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Vsa.Contracts.Requests.IRequest`1",
+        "assembly": "Umpire.Vsa.Contracts.Requests",
+        "tags": []
+      },
+      {
+        "name": "Umpire.Vsa.Contracts.Requests.IResponse",
+        "assembly": "Umpire.Vsa.Contracts.Requests",
         "tags": []
       },
       {
@@ -289,17 +289,17 @@
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2",
-        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1",
-        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       },
       {
         "name": "Umpire.Vsa.Handlers.Commands.CommandHandler`2",
-        "assembly": "Umpire.Vsa.Handlers.Commands",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       },
       {
@@ -319,7 +319,7 @@
       },
       {
         "name": "Umpire.Vsa.Handlers.Requests.RequestHandler`2",
-        "assembly": "Umpire.Vsa.Handlers.Requests",
+        "assembly": "Umpire.Vsa.Handlers",
         "tags": []
       }
     ],
@@ -439,8 +439,8 @@
         "id": "App:{Plugin}:Contracts:Contracts.Requests",
         "tags": [],
         "types": [
-          24,
-          25
+          30,
+          31
         ],
         "matches": [],
         "folder": "Requests"
@@ -450,7 +450,7 @@
         "id": "App:{Plugin}:Contracts:Contracts.Events",
         "tags": [],
         "types": [
-          31
+          29
         ],
         "matches": [],
         "folder": "Events"
@@ -460,7 +460,7 @@
         "id": "App:{Plugin}:Contracts:Contracts.Commands",
         "tags": [],
         "types": [
-          30
+          28
         ],
         "matches": [],
         "folder": "Commands"
@@ -608,8 +608,8 @@
         "id": "App:{Feature}:{Slice}:Contracts.Requests",
         "tags": [],
         "types": [
-          24,
-          25
+          30,
+          31
         ],
         "matches": []
       },
@@ -618,7 +618,7 @@
         "id": "App:{Feature}:{Slice}:Contracts.Events",
         "tags": [],
         "types": [
-          31
+          29
         ],
         "matches": []
       },
@@ -627,7 +627,7 @@
         "id": "App:{Feature}:{Slice}:Contracts.Commands",
         "tags": [],
         "types": [
-          30
+          28
         ],
         "matches": []
       },
@@ -715,7 +715,7 @@
         "id": "App:{Feature}:{Slice}:Slice.Validators",
         "tags": [],
         "types": [
-          27
+          25
         ],
         "matches": []
       },
@@ -884,8 +884,8 @@
         "id": "Kernel:Contracts:Contracts.Requests",
         "tags": [],
         "types": [
-          24,
-          25
+          30,
+          31
         ],
         "matches": [],
         "folder": "Requests"
@@ -895,7 +895,7 @@
         "id": "Kernel:Contracts:Contracts.Events",
         "tags": [],
         "types": [
-          31
+          29
         ],
         "matches": [],
         "folder": "Events"
@@ -905,7 +905,7 @@
         "id": "Kernel:Contracts:Contracts.Commands",
         "tags": [],
         "types": [
-          30
+          28
         ],
         "matches": [],
         "folder": "Commands"
@@ -3289,7 +3289,7 @@
         },
         "verb": {
           "type": "countTypes",
-          "of": 28,
+          "of": 26,
           "limits": [
             {
               "type": "atLeast",
@@ -3311,7 +3311,7 @@
         },
         "verb": {
           "type": "countTypes",
-          "of": 26,
+          "of": 24,
           "limits": [
             {
               "type": "atMost",

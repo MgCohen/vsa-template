@@ -1,0 +1,1479 @@
+{
+  "version": 8,
+  "projectFile": "Kernel/Composition/Umpire.Vsa.Composition.csproj",
+  "notCompiled": [],
+  "filesWithNoType": [],
+  "types": [
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.ArgumentException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Array, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Boolean, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Char, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.Dictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.HashSet`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IEnumerable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.KeyValuePair`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Collections.Generic.List`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.ComponentModel.TypeConverter, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.ComponentModel.TypeDescriptor, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Convert, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.DateTime, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Enum, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Exception, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.FlagsAttribute, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.FormatException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Func`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Globalization.CultureInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Globalization.DateTimeStyles, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Int32, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Int64, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Linq.Enumerable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.NotSupportedException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Nullable, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Object, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.OverflowException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.BindingFlags, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.ConstructorInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.MemberInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.MethodBase, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.ParameterInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.PropertyInfo, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.TargetInvocationException, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "System.Runtime.CompilerServices.TaskAwaiter`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.String, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.StringComparer, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.StringComparison, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Text.StringBuilder, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.CancellationToken, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Threading.Tasks.Task`1, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Type, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Void, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.Kernel, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.LocalHost, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.LocalHostApps, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.Module, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ModuleSettings, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.Operation, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Kernels.ServiceImplementation, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/Composition/LocalRequests.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.CancellationToken, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Threading.Tasks.Task`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.LocalHost, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Send(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.LocalHost, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "ResultOf(Umpire.Messages.Contracts.IMessageResult)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "ResultOf(Umpire.Messages.Contracts.IMessageResult)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Send(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "args": [],
+          "access": "Public",
+          "member": "Send(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+          "args": [],
+          "access": "Public",
+          "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.CompilerServices.TaskAwaiter`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.LocalHostApps, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/Composition/Plugin.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Module, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Order"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.Plugin`1, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/Composition/PluginOfTSettings.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "abstract"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Internal",
+          "member": "InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,TSettings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Validate(TSettings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Validate(TSettings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,TSettings)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.ModuleSettings, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": "InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)"
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.RequestBinder, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/Composition/RequestBinder.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "EnumValue(System.Type,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Invalid(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.Reflection.ParameterInfo,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Object, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.ConstructorInfo, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "constructor"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.ParameterInfo, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.Reflection.ParameterInfo,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.ParameterInfo, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "parameters"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "EnumValue(System.Type,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Invalid(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Value(System.Reflection.ParameterInfo,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NotValidCode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "EnumValue(System.Type,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "request"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "Invalid(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Bind(System.Collections.Generic.IReadOnlyDictionary`2<System.String,System.String>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.ArgumentException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.ComponentModel.TypeConverter, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.ComponentModel.TypeDescriptor, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Convert, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.DateTime, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Enum, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.FlagsAttribute, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.FormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Globalization.CultureInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Globalization.DateTimeStyles, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int64, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.NotSupportedException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Nullable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.OverflowException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MethodBase, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.TargetInvocationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/Composition/RequestConverter.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Kernels.AppTypes,System.Func`2<System.Type,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "byName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "byShortName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.HashSet`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "requests"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.Collections.Generic.IEnumerable`1<System.Type>,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Func`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Kernels.AppTypes,System.Func`2<System.Type,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "byName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "byShortName"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "AmbiguousCode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NotFoundCode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.Collections.Generic.IEnumerable`1<System.Type>,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "requests"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Kernels.AppTypes,System.Func`2<System.Type,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Internal",
+          "member": ".ctor(System.Collections.Generic.IEnumerable`1<System.Type>,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Kernels.AppTypes,System.Func`2<System.Type,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Vsa.Composition.RequestBinder, Umpire.Vsa.Composition",
+          "args": [],
+          "access": "Internal",
+          "member": "byName"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Vsa.Composition.RequestBinder, Umpire.Vsa.Composition",
+          "args": [],
+          "access": "Internal",
+          "member": "byShortName"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa.Composition",
+          "args": [],
+          "access": "Public",
+          "member": "Of(Umpire.Kernels.AppTypes,System.Func`2<System.Type,System.Boolean>)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.ServiceImplementation, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Composition.RequestNames, Umpire.Vsa.Composition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.RequestConverterServiceCollectionExtensions, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/Composition/RequestConverterServiceCollectionExtensions.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "AddRequestConverter(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "AddRequestConverter(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.IOperationConverter, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Composition.RequestConverter, Umpire.Vsa.Composition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.RequestNames, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/Composition/RequestNames.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.BindingFlags, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Statics"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "GroupMember"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "NameMember"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "StaticText(System.Type,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "GroupOf(System.Type,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Kebab(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NameOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Type,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "StaticText(System.Type,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "GroupOf(System.Type,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "NameOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Type,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "GroupOf(System.Type,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.Type,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Char, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.PropertyInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Text.StringBuilder, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Kernels.Module, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
+      "local": true,
+      "paths": [
+        "Kernel/VsaKernel.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "Umpire.Kernels.Kernel, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
+          "args": [],
+          "access": "Public",
+          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Composition.RequestConverterServiceCollectionExtensions, Umpire.Vsa.Composition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers.Events",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa.Presenters",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers.Events",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa.Presenters",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    }
+  ],
+  "id": {
+    "project": "Umpire.Vsa.Composition"
+  }
+}

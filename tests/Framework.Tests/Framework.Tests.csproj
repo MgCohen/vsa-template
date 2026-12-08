@@ -40,9 +40,8 @@
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Domain/Umpire.Vsa.Domain.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj" />
+    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Presenters/Umpire.Vsa.Presenters.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />

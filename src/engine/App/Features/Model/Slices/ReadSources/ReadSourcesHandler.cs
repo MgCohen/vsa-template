@@ -8,8 +8,10 @@ using Umpire.Messages.Contracts;
 using Umpire.Vsa.Handlers.Commands;
 
 sealed class ReadSourcesHandler(RunOptions options) : CommandHandler<ReadSourcesCommand, SourceIndex> {
-    public override Task<Result<SourceIndex>> HandleAsync(IEnvelope<ReadSourcesCommand> envelope) =>
-        Task.FromResult<Result<SourceIndex>>(new SourceIndex(Of(StateFiles.Of(envelope.Message.Folder, options.State))));
+    public override Task<Result<SourceIndex>> HandleAsync(IEnvelope<ReadSourcesCommand> envelope) {
+        var folder = envelope.Message.Folder;
+        return Task.FromResult<Result<SourceIndex>>(new SourceIndex(Of(StateFiles.Of(folder, options.StateOf(folder)))));
+    }
 
     public static IReadOnlyDictionary<string, ProjectSources> Of(StateFiles? state) {
         var found = new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);

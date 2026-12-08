@@ -7,10 +7,9 @@
     <ProjectReference Include="../../../../architecture/Umpire.Architecture.csproj" />
     <ProjectReference Include="../../Definition/Umpire.Vsa.csproj" />
     <ProjectReference Include="../../Kernel/Composition/Umpire.Vsa.Composition.csproj" />
-    <ProjectReference Include="../../Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj" />
+    <ProjectReference Include="../../Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
     <ProjectReference Include="../../Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" />
     <ProjectReference Include="../../Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj" />
-    <ProjectReference Include="../../Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="NSubstitute" />

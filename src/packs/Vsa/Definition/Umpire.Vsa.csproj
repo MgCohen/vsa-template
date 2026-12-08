@@ -12,8 +12,7 @@
     <ProjectReference Include="../Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
     <ProjectReference Include="../Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj" />
     <ProjectReference Include="../Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
-    <ProjectReference Include="../Kernel/Handlers/Requests/Umpire.Vsa.Handlers.Requests.csproj" />
+    <ProjectReference Include="../Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
     <ProjectReference Include="../Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj" />
-    <ProjectReference Include="../Kernel/Handlers/Commands/Umpire.Vsa.Handlers.Commands.csproj" />
   </ItemGroup>
 </Project>
