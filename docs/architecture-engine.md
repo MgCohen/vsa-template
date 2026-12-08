@@ -744,7 +744,7 @@ The table gives the severity in the mode `Error`.
 |---|---|---|---|
 | `UMP030001` | 00 Run | Error | An operation throws an exception. The job continues |
 | `UMP030002` | 00 Run | Info | An operation is skipped, because an earlier operation failed |
-| `UMP030003` | 00 Run | Error | The hook does not find the engine file. Restore the project again. In source mode, build `src/engine/Entries/Console/Engine.Console.csproj` |
+| `UMP030003` | 00 Run | Error | The hook does not find the engine file. Restore the project again. In source mode, build `src/engine/Entries/Console/Engine.Console.csproj`. Also: the project of `umpire check` (`UmpireCheckProject`) does not run the hook |
 | `UMP030202` | 02 Changes | Info | The block did not change since its last clean check, so its check did not run |
 | `UMP030004` | 00 Run | Error | The engine stops with an exit code that is not 0 and does not report its findings, for example after a crash |
 | `UMP030101` | 01 Build | Error | The build of the root project fails. The check job does not run its other operations |

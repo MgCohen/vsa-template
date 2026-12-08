@@ -8,7 +8,8 @@ public sealed class CheckArgumentsTests {
     [Test]
     public void TheCheckBuildsTheAppWithTheCheckOfTheBuild() =>
         Assert.That(CheckHandler.BuildArguments(Project, new CheckRequest(null, null)), Is.EqualTo(new[] {
-            "build", Project, "-nologo", "-p:UmpireCheck=true", "-warnAsError:UMP030003;UMP030004",
+            "build", Project, "-nologo", "-tl:off", "-p:UmpireCheck=true", $"-p:UmpireCheckProject={Project}",
+            "-warnAsError:UMP030003;UMP030004",
         }));
 
     [Test]

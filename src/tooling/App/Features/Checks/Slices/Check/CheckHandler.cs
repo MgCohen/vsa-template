@@ -10,8 +10,8 @@ sealed class CheckHandler : ToolHandler<CheckRequest, CheckResponse> {
     internal static IReadOnlyList<string> BuildArguments(string project, CheckRequest request) {
         string[] configuration = request.Configuration is { } name ? ["-c", name] : [];
         string[] mode = request.Mode is { } value ? [$"-p:UmpireCheckMode={value}"] : [];
-        return ["build", project, "-nologo", "-p:UmpireCheck=true", "-warnAsError:UMP030003;UMP030004",
-            .. configuration, .. mode];
+        return ["build", project, "-nologo", "-tl:off", "-p:UmpireCheck=true", $"-p:UmpireCheckProject={project}",
+            "-warnAsError:UMP030003;UMP030004", .. configuration, .. mode];
     }
 
     protected override async Task<CheckResponse> Run(CheckRequest request, CancellationToken ct) {
