@@ -25,7 +25,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         try {
             job = given with { Mode = ReportModes.Of(given.Mode, given.Folder) };
             options.Apply(CheckSettings.Of(job.Folder, job.References, job.IgnoredFolders, job.ProjectChecks));
-        } catch (Exception e) when (RunCodes.IsConfigError(e)) {
+        } catch (Exception e) when (RunCodes.IsConfigError(e) && !given.FailFast) {
             return new BuildJobReport(ReportMode.Error, [RunCodes.ConfigError(e)]);
         }
         options.FailFast = job.FailFast;
