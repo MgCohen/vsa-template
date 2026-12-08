@@ -65,6 +65,9 @@ public sealed class JsonFiles {
 
     public string Write<T>(T value) => serializer.ToJson(value);
 
+    public string Write<T>(T value, JsonLines? lines) =>
+        lines is null ? Write(value) : lines.Write(JsonNode.Parse(Write(value)));
+
     public T? Read<T>(string text) {
         var read = serializer.FromJson<T>(text);
         return read.Error is { } error ? throw new JsonException(error.Message) : read.Value;
