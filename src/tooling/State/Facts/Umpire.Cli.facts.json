@@ -727,8 +727,29 @@
           "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
           "args": [],
+          "access": "Internal",
+          "member": "Entries(System.Text.Json.JsonElement)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
           "access": "Public",
           "member": "CheckArguments(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+          "args": [],
+          "access": "Public",
+          "member": "Definitions"
         },
         {
           "kind": "Expose",
@@ -736,6 +757,13 @@
           "args": [],
           "access": "Internal",
           "member": "DefaultRollForward"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "DefinitionEntries"
         },
         {
           "kind": "Expose",
@@ -750,6 +778,13 @@
           "args": [],
           "access": "Internal",
           "member": "EngineRollForward"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Entries(System.Text.Json.JsonElement)"
         },
         {
           "kind": "Expose",
@@ -805,7 +840,7 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -833,6 +868,13 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Public",
+          "member": "Definitions"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Public",
           "member": "File"
         },
         {
@@ -848,6 +890,13 @@
           "args": [],
           "access": "Public",
           "member": "RollForward"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Text.Json.JsonElement, System.Text.Json",
+          "args": [],
+          "access": "Internal",
+          "member": "Entries(System.Text.Json.JsonElement)"
         },
         {
           "kind": "Expose",
@@ -883,6 +932,11 @@
           "args": [],
           "access": "Public",
           "member": "Of(System.String,System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
+          "args": []
         },
         {
           "kind": "Use",
