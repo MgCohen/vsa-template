@@ -1,32 +1,9 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Engine.Definition"},
   "projectFile": "Definition/Engine.Definition.csproj",
+  "references": ["System.Runtime", "Umpire.Vsa.Composition"],
   "types": [
-    {
-      "ref": "System.IEquatable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
-    },
-    {
-      "ref": "Umpire.Architecture.Blocks.App@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Blocks.Definition@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Blocks.Kernel@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Chain`1@Umpire.Architecture"
-    },
     {
       "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
       "relations": [
@@ -40,79 +17,16 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.DefinitionConfig@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Depth@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.External@Umpire.Architecture",
       "relations": [
         "base Umpire.Architecture.Concept@Umpire.Architecture"
       ]
     },
     {
-      "ref": "Umpire.Architecture.From@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Host@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Roots@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Rule@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.RuleBook@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Kernels.Blocks.Core@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition"
-    },
-    {
       "ref": "Umpire.Kernels.Definition`1@Umpire.Kernels.Definition",
       "relations": [
         "base Umpire.Architecture.Definition@Umpire.Architecture"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.KernelParts+Utility@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Composition@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Domain@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Handlers+Commands@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Plugin@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa"
     },
     {
       "ref": "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa",

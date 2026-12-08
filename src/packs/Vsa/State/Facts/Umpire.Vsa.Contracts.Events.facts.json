@@ -1,20 +1,9 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa.Contracts.Events"},
   "projectFile": "Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj",
+  "references": ["Umpire.Messages.Contracts", "netstandard"],
   "types": [
-    {
-      "ref": "System.DateTimeOffset@netstandard"
-    },
-    {
-      "ref": "System.Guid@netstandard"
-    },
-    {
-      "ref": "System.IEquatable`1@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
-    },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
@@ -22,15 +11,6 @@
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
     },
     {
       "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent",

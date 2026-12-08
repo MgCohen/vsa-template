@@ -1,14 +1,24 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Cli"},
   "projectFile": "Umpire.Cli.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.Win32.Primitives",
+    "System.Collections",
+    "System.ComponentModel",
+    "System.Console",
+    "System.Diagnostics.Process",
+    "System.Linq",
+    "System.Memory",
+    "System.Text.Json",
+    "System.Xml.XDocument",
+    "Umpire.Config",
+    "Umpire.Engine.Versions",
+    "Umpire.Files",
+    "Umpire.Messages.Contracts"
+  ],
   "types": [
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
     {
       "ref": "Program",
       "paths": ["App/Program.cs"],
@@ -24,64 +34,10 @@
       ]
     },
     {
-      "ref": "System.Action`1@System.Runtime"
-    },
-    {
-      "ref": "System.Array@System.Runtime"
-    },
-    {
-      "ref": "System.Attribute@System.Runtime"
-    },
-    {
-      "ref": "System.Boolean@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.Dictionary`2@System.Collections"
-    },
-    {
-      "ref": "System.Collections.Generic.HashSet`1@System.Collections"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.KeyValuePair`2@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@System.Collections"
-    },
-    {
-      "ref": "System.Collections.IEnumerable@System.Runtime"
-    },
-    {
-      "ref": "System.ComponentModel.Win32Exception@Microsoft.Win32.Primitives"
-    },
-    {
-      "ref": "System.Console@System.Console"
-    },
-    {
-      "ref": "System.Diagnostics.Process@System.Diagnostics.Process"
-    },
-    {
-      "ref": "System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process"
-    },
-    {
       "ref": "System.Enum@System.Runtime",
       "relations": [
         "base System.ValueType@System.Runtime"
       ]
-    },
-    {
-      "ref": "System.Environment@System.Runtime"
     },
     {
       "ref": "System.Exception@System.Runtime",
@@ -90,187 +46,10 @@
       ]
     },
     {
-      "ref": "System.Func`2@System.Runtime"
-    },
-    {
-      "ref": "System.Globalization.CultureInfo@System.Runtime"
-    },
-    {
-      "ref": "System.IComparable@System.Runtime"
-    },
-    {
-      "ref": "System.IConvertible@System.Runtime"
-    },
-    {
-      "ref": "System.IDisposable@System.Runtime"
-    },
-    {
-      "ref": "System.IEquatable`1@System.Runtime"
-    },
-    {
-      "ref": "System.IFormattable@System.Runtime"
-    },
-    {
-      "ref": "System.IO.Directory@System.Runtime"
-    },
-    {
-      "ref": "System.IO.DirectoryInfo@System.Runtime"
-    },
-    {
-      "ref": "System.IO.File@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileSystemInfo@System.Runtime"
-    },
-    {
-      "ref": "System.IO.Path@System.Runtime"
-    },
-    {
-      "ref": "System.IO.SearchOption@System.Runtime"
-    },
-    {
-      "ref": "System.IO.StreamReader@System.Runtime"
-    },
-    {
-      "ref": "System.IServiceProvider@System.ComponentModel"
-    },
-    {
-      "ref": "System.ISpanFormattable@System.Runtime"
-    },
-    {
-      "ref": "System.Index@System.Runtime"
-    },
-    {
-      "ref": "System.Int32@System.Runtime"
-    },
-    {
-      "ref": "System.InvalidOperationException@System.Runtime"
-    },
-    {
-      "ref": "System.Linq.Enumerable@System.Linq"
-    },
-    {
-      "ref": "System.MemoryExtensions@System.Memory"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.OperatingSystem@System.Runtime"
-    },
-    {
-      "ref": "System.OperationCanceledException@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.Assembly@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.AssemblyMetadataAttribute@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.BindingFlags@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.CustomAttributeExtensions@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.PropertyInfo@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.Serialization.ISerializable@System.Runtime"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.StringComparer@System.Runtime"
-    },
-    {
-      "ref": "System.StringComparison@System.Runtime"
-    },
-    {
-      "ref": "System.StringSplitOptions@System.Runtime"
-    },
-    {
-      "ref": "System.Text.Json.JsonException@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonArray@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonNode@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonObject@System.Text.Json"
-    },
-    {
       "ref": "System.Text.RegularExpressions.GeneratedRegexAttribute@System.Text.RegularExpressions",
       "relations": [
         "base System.Attribute@System.Runtime"
       ]
-    },
-    {
-      "ref": "System.Text.RegularExpressions.Regex@System.Text.RegularExpressions"
-    },
-    {
-      "ref": "System.Threading.CancellationToken@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.CancellationTokenSource@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@System.Runtime"
-    },
-    {
-      "ref": "System.TimeSpan@System.Runtime"
-    },
-    {
-      "ref": "System.Type@System.Runtime"
-    },
-    {
-      "ref": "System.ValueType@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
-    },
-    {
-      "ref": "System.Xml.Linq.Extensions@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XAttribute@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XContainer@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XDeclaration@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XDocument@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XElement@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XName@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XNode@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XObject@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XText@System.Xml.XDocument"
     },
     {
       "ref": "Umpire.Cli.Features.Checks.ChecksModule",
@@ -1888,49 +1667,10 @@
       ]
     },
     {
-      "ref": "Umpire.Config.UmpireConfig@Umpire.Config"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.AppFolder@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.PackageVersion@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionCheck@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionFile@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionSlot@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionSlots@Umpire.Engine.Versions"
-    },
-    {
-      "ref": "Umpire.Files.FilesExistException@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.Files.TextFile@Umpire.Files"
-    },
-    {
       "ref": "Umpire.Hosts.Console.ConsoleHost@Umpire.Hosts.Console",
       "relations": [
         "base Umpire.Kernels.AppHost@Umpire.Kernels"
       ]
-    },
-    {
-      "ref": "Umpire.IO.CentralVersions@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.ProcessArguments@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.ProcessRunner@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.XmlFile@Umpire.Files"
     },
     {
       "ref": "Umpire.Kernels.App@Umpire.Kernels",
@@ -1939,16 +1679,10 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppBuilder`1@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.AppTypes@Umpire.Kernels"
     },
     {
       "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
@@ -1957,79 +1691,16 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.FixedModules@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.IApp@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Kernels.IAppEntry`1@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Kernels.Module@Umpire.Kernels",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.NoSettings@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Serialization.ISerializer@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.Serialized@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.SerializerFormats@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Serialization.TypeKeys@Umpire.Kernels"
-    },
-    {
-      "ref": "Umpire.Utility.KebabCase@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
       "relations": [
         "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
     },
     {
       "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers",

@@ -1,88 +1,21 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa.Plugins.JsInterop"},
   "projectFile": "Plugins/JsInterop/Umpire.Vsa.Plugins.JsInterop.csproj",
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.JSInterop",
+    "System.ComponentModel",
+    "System.Runtime",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa.Plugins.JsInterop.Contracts"
+  ],
   "types": [
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.JSInterop.IJSRuntime@Microsoft.JSInterop"
-    },
-    {
-      "ref": "Microsoft.JSInterop.JSDisconnectedException@Microsoft.JSInterop"
-    },
-    {
-      "ref": "Microsoft.JSInterop.JSException@Microsoft.JSInterop"
-    },
-    {
-      "ref": "Microsoft.JSInterop.JSRuntimeExtensions@Microsoft.JSInterop"
-    },
-    {
-      "ref": "System.Boolean@System.Runtime"
-    },
-    {
-      "ref": "System.Exception@System.Runtime"
-    },
-    {
-      "ref": "System.IServiceProvider@System.ComponentModel"
-    },
-    {
-      "ref": "System.InvalidOperationException@System.Runtime"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.OperationCanceledException@System.Runtime"
-    },
-    {
-      "ref": "System.Reflection.MemberInfo@System.Runtime"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.CancellationToken@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.ValueTask@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.ValueTask`1@System.Runtime"
-    },
-    {
-      "ref": "System.Type@System.Runtime"
-    },
     {
       "ref": "Umpire.Kernels.Module@Umpire.Kernels",
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
     },
     {
       "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
@@ -95,9 +28,6 @@
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts"
     },
     {
       "ref": "Umpire.Vsa.Plugins.JsInterop.Handlers.Commands.JsCommandHandler`1",

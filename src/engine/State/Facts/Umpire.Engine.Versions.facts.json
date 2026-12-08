@@ -1,144 +1,16 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Engine.Versions"},
   "projectFile": "Versions/Umpire.Engine.Versions.csproj",
+  "references": [
+    "System.Text.Json",
+    "Umpire.Config",
+    "Umpire.Engine.Versions",
+    "Umpire.Files",
+    "Umpire.Kernels.Definition",
+    "netstandard"
+  ],
   "types": [
-    {
-      "ref": "Polyfills.Polyfill",
-      "local": false
-    },
-    {
-      "ref": "System.Action@netstandard"
-    },
-    {
-      "ref": "System.Action`1@netstandard"
-    },
-    {
-      "ref": "System.Array@netstandard"
-    },
-    {
-      "ref": "System.Boolean@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.Dictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.KeyValuePair`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@netstandard"
-    },
-    {
-      "ref": "System.Diagnostics.FileVersionInfo@netstandard"
-    },
-    {
-      "ref": "System.IEquatable`1@netstandard"
-    },
-    {
-      "ref": "System.IO.Directory@netstandard"
-    },
-    {
-      "ref": "System.IO.DirectoryInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.File@netstandard"
-    },
-    {
-      "ref": "System.IO.FileSystemInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.Path@netstandard"
-    },
-    {
-      "ref": "System.IO.SearchOption@netstandard"
-    },
-    {
-      "ref": "System.Int32@netstandard"
-    },
-    {
-      "ref": "System.Linq.Enumerable@netstandard"
-    },
-    {
-      "ref": "System.Linq.IGrouping`2@netstandard"
-    },
-    {
-      "ref": "System.Nullable`1@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
-    },
-    {
-      "ref": "System.Reflection.Assembly@netstandard"
-    },
-    {
-      "ref": "System.Reflection.AssemblyInformationalVersionAttribute@netstandard"
-    },
-    {
-      "ref": "System.Reflection.CustomAttributeExtensions@netstandard"
-    },
-    {
-      "ref": "System.String@netstandard"
-    },
-    {
-      "ref": "System.StringComparer@netstandard"
-    },
-    {
-      "ref": "System.StringComparison@netstandard"
-    },
-    {
-      "ref": "System.Text.Json.JsonCommentHandling@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.JsonDocumentOptions@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonNode@System.Text.Json"
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonObject@System.Text.Json"
-    },
-    {
-      "ref": "System.Void@netstandard"
-    },
-    {
-      "ref": "System.Xml.IXmlLineInfo@netstandard"
-    },
-    {
-      "ref": "System.Xml.Linq.LoadOptions@netstandard"
-    },
-    {
-      "ref": "System.Xml.Linq.XAttribute@netstandard"
-    },
-    {
-      "ref": "System.Xml.Linq.XContainer@netstandard"
-    },
-    {
-      "ref": "System.Xml.Linq.XDocument@netstandard"
-    },
-    {
-      "ref": "System.Xml.Linq.XElement@netstandard"
-    },
-    {
-      "ref": "System.Xml.Linq.XName@netstandard"
-    },
-    {
-      "ref": "System.Xml.XmlException@netstandard"
-    },
-    {
-      "ref": "Umpire.Config.RootConfig@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Config.UmpireConfig@Umpire.Config"
-    },
     {
       "ref": "Umpire.Engine.Versions.AppFolder",
       "paths": ["Versions/AppFolder.cs"],
@@ -294,24 +166,6 @@
         "expose:public:'Document' System.Xml.Linq.XDocument@netstandard",
         "use Umpire.Engine.Versions.VersionSlots+ProjectDocument"
       ]
-    },
-    {
-      "ref": "Umpire.Files.TextFile@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.CentralVersions@Umpire.Files"
-    },
-    {
-      "ref": "Umpire.IO.FolderWalk@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.IO.PathText@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.IO.XmlFile@Umpire.Files"
     }
   ]
 }

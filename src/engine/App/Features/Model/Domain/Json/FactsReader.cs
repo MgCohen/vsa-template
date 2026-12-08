@@ -32,7 +32,8 @@ sealed class FactsReader {
             .Select(file => new FileFacts(file.Key, false, [.. file.Select(p => p.Type)]))
             .Concat((document.FilesWithNoType ?? []).Select(path => new FileFacts(path, false, [])));
         return CheckModel.ProjectFacts.Of(project, files) with {
-            References = [.. types.Where(t => !t.Local).Select(t => t.Ref.Assembly).Distinct(StringComparer.Ordinal)
+            References = [.. types.Where(t => !t.Local).Select(t => t.Ref.Assembly).Concat(document.References ?? [])
+                .Distinct(StringComparer.Ordinal)
                 .OrderBy(a => a, StringComparer.Ordinal).Select(a => new ProjectReference(a))],
             Unplaced = [.. local.Where(t => t.Paths.Count == 0).Select(t => new UnplacedType(t.Ref.FullName))],
             NotCompiled = document.NotCompiled ?? [],

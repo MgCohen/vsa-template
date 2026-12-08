@@ -1,11 +1,9 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa.Contracts.Commands"},
   "projectFile": "Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj",
+  "references": ["Umpire.Messages.Contracts", "netstandard"],
   "types": [
-    {
-      "ref": "System.Object@netstandard"
-    },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
@@ -13,9 +11,6 @@
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts"
     },
     {
       "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1",

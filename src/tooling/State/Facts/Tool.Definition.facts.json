@@ -1,23 +1,9 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Tool.Definition"},
   "projectFile": "Definition/Tool.Definition.csproj",
+  "references": ["System.Runtime", "Umpire.Vsa.Composition"],
   "types": [
-    {
-      "ref": "System.IEquatable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
-    },
-    {
-      "ref": "Umpire.Architecture.Chain`1@Umpire.Architecture"
-    },
     {
       "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
       "relations": [
@@ -35,18 +21,6 @@
       "relations": [
         "base Umpire.Architecture.Concept@Umpire.Architecture"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.From@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Host@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Rule@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.RuleBook@Umpire.Architecture"
     },
     {
       "ref": "Umpire.Cli.ConfigLibraries",
@@ -118,27 +92,6 @@
       "relations": [
         "base Umpire.Architecture.Definition@Umpire.Architecture"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Domain@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Handlers+Requests@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.Plugin@Umpire.Vsa"
     },
     {
       "ref": "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa",

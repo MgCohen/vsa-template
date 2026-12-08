@@ -1,41 +1,8 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Config"},
   "projectFile": "Components/Config/Umpire.Config.csproj",
   "types": [
-    {
-      "ref": "System.Boolean@netstandard"
-    },
-    {
-      "ref": "System.Char@netstandard"
-    },
-    {
-      "ref": "System.Collections.Concurrent.ConcurrentDictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.Dictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.KeyValuePair`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.IEnumerable@netstandard"
-    },
-    {
-      "ref": "System.DateTime@netstandard"
-    },
-    {
-      "ref": "System.Double@netstandard"
-    },
     {
       "ref": "System.Exception@netstandard",
       "relations": [
@@ -49,39 +16,6 @@
       ]
     },
     {
-      "ref": "System.Globalization.CultureInfo@netstandard"
-    },
-    {
-      "ref": "System.Globalization.NumberStyles@netstandard"
-    },
-    {
-      "ref": "System.IEquatable`1@netstandard"
-    },
-    {
-      "ref": "System.IO.DirectoryInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.File@netstandard"
-    },
-    {
-      "ref": "System.IO.FileSystemInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.Path@netstandard"
-    },
-    {
-      "ref": "System.Int32@netstandard"
-    },
-    {
-      "ref": "System.Int64@netstandard"
-    },
-    {
-      "ref": "System.Linq.Enumerable@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
-    },
-    {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
@@ -90,31 +24,10 @@
       ]
     },
     {
-      "ref": "System.Runtime.Serialization.ISerializable@netstandard"
-    },
-    {
-      "ref": "System.String@netstandard"
-    },
-    {
-      "ref": "System.StringComparer@netstandard"
-    },
-    {
-      "ref": "System.StringComparison@netstandard"
-    },
-    {
       "ref": "System.SystemException@netstandard",
       "relations": [
         "base System.Exception@netstandard"
       ]
-    },
-    {
-      "ref": "System.Text.StringBuilder@netstandard"
-    },
-    {
-      "ref": "System.Uri@netstandard"
-    },
-    {
-      "ref": "System.Void@netstandard"
     },
     {
       "ref": "Umpire.Config.ConfigFloat",

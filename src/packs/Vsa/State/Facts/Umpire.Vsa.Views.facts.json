@@ -1,7 +1,8 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Vsa.Views"},
   "projectFile": "Kernel/Views/Umpire.Vsa.Views.csproj",
+  "references": ["System.Collections", "System.Linq", "System.Runtime", "Umpire.Vsa.Presenters"],
   "types": [
     {
       "ref": "Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
@@ -16,55 +17,10 @@
       ]
     },
     {
-      "ref": "Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components"
-    },
-    {
-      "ref": "Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components"
-    },
-    {
       "ref": "Microsoft.AspNetCore.Components.ParameterAttribute@Microsoft.AspNetCore.Components",
       "relations": [
         "base System.Attribute@System.Runtime"
       ]
-    },
-    {
-      "ref": "System.Attribute@System.Runtime"
-    },
-    {
-      "ref": "System.Boolean@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.ReferenceEqualityComparer@System.Collections"
-    },
-    {
-      "ref": "System.Collections.IEnumerable@System.Runtime"
-    },
-    {
-      "ref": "System.Exception@System.Runtime"
-    },
-    {
-      "ref": "System.GC@System.Runtime"
-    },
-    {
-      "ref": "System.IDisposable@System.Runtime"
-    },
-    {
-      "ref": "System.Linq.Enumerable@System.Linq"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
-    },
-    {
-      "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters"
     },
     {
       "ref": "Umpire.Vsa.Views.PresenterComponent`1",

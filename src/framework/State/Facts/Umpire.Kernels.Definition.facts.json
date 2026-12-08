@@ -1,79 +1,14 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Kernels.Definition"},
   "projectFile": "Kernel/Definition/Umpire.Kernels.Definition.csproj",
+  "references": ["Umpire.Config", "Umpire.Kernels"],
   "types": [
-    {
-      "ref": "System.Array@netstandard"
-    },
-    {
-      "ref": "System.Attribute@netstandard"
-    },
-    {
-      "ref": "System.Boolean@netstandard"
-    },
-    {
-      "ref": "System.Char@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.Dictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.HashSet`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@netstandard"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@netstandard"
-    },
     {
       "ref": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",
       "relations": [
         "base System.Attribute@netstandard"
       ]
-    },
-    {
-      "ref": "System.Func`2@netstandard"
-    },
-    {
-      "ref": "System.IEquatable`1@netstandard"
-    },
-    {
-      "ref": "System.IO.DirectoryInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.File@netstandard"
-    },
-    {
-      "ref": "System.IO.FileSystemInfo@netstandard"
-    },
-    {
-      "ref": "System.IO.Path@netstandard"
-    },
-    {
-      "ref": "System.Int32@netstandard"
-    },
-    {
-      "ref": "System.InvalidOperationException@netstandard"
-    },
-    {
-      "ref": "System.Linq.Enumerable@netstandard"
-    },
-    {
-      "ref": "System.Linq.IGrouping`2@netstandard"
-    },
-    {
-      "ref": "System.Object@netstandard"
     },
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
@@ -82,33 +17,6 @@
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "System.Runtime.InteropServices.OSPlatform@netstandard"
-    },
-    {
-      "ref": "System.Runtime.InteropServices.RuntimeInformation@netstandard"
-    },
-    {
-      "ref": "System.String@netstandard"
-    },
-    {
-      "ref": "System.StringComparer@netstandard"
-    },
-    {
-      "ref": "System.StringComparison@netstandard"
-    },
-    {
-      "ref": "System.StringSplitOptions@netstandard"
-    },
-    {
-      "ref": "System.Type@netstandard"
-    },
-    {
-      "ref": "System.Void@netstandard"
-    },
-    {
-      "ref": "Umpire.Architecture.Binding@Umpire.Architecture"
     },
     {
       "ref": "Umpire.Architecture.Bindings",
@@ -127,9 +35,6 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Blocks.App@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.Blocks.Block@Umpire.Architecture",
       "relations": [
         "base Umpire.Architecture.Concept@Umpire.Architecture"
@@ -142,28 +47,16 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Blocks.Definition@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",
       "relations": [
         "base Umpire.Architecture.Blocks.Block@Umpire.Architecture"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Chain`1@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Compiler@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.Condition@Umpire.Architecture"
     },
     {
       "ref": "Umpire.Architecture.ContentCheck",
@@ -201,9 +94,6 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Count@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.Decision",
       "paths": ["Kernel/Definition/Queries/Decision.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
@@ -222,30 +112,6 @@
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.DefinitionConfig@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Depth@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.FolderAlias@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.From@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Hosts@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.IPartChain@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.NamePattern@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Part@Umpire.Architecture"
     },
     {
       "ref": "Umpire.Architecture.PartOf",
@@ -334,18 +200,6 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.PartOptions@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.PartRule@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Permission@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.PlaceStatement@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.ResolvedDefinition",
       "paths": ["Kernel/Definition/Queries/ResolvedDefinition.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
@@ -387,33 +241,6 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.Roots@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Rule@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.RuleBook@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.SameConcept@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Source@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Trait@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TraitStatement@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeFacts@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.TypeText@Umpire.Architecture"
-    },
-    {
       "ref": "Umpire.Architecture.UnmappedType",
       "paths": ["Kernel/Definition/Queries/UnmappedType.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
@@ -449,9 +276,6 @@
       ]
     },
     {
-      "ref": "Umpire.Config.ConfigKey@Umpire.Config"
-    },
-    {
       "ref": "Umpire.Config.FactsPaths",
       "paths": ["Kernel/Definition/Paths/FactsPaths.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
@@ -467,9 +291,6 @@
         "use System.StringComparison@netstandard",
         "use Umpire.IO.PathText"
       ]
-    },
-    {
-      "ref": "Umpire.Config.IUmpireOptions@Umpire.Config"
     },
     {
       "ref": "Umpire.Config.RootConfig",
@@ -559,12 +380,6 @@
         "use Umpire.Config.StateLayout",
         "use Umpire.Config.UmpireConfigReads@Umpire.Kernels"
       ]
-    },
-    {
-      "ref": "Umpire.Config.UmpireConfig@Umpire.Config"
-    },
-    {
-      "ref": "Umpire.Config.UmpireConfigReads@Umpire.Kernels"
     },
     {
       "ref": "Umpire.IO.FolderWalk",
@@ -825,9 +640,6 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.Kernel@Umpire.Kernels"
-    },
-    {
       "ref": "Umpire.Kernels.KernelDefinition",
       "paths": ["Kernel/Definition/KernelDefinition.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
@@ -1007,9 +819,6 @@
         "implements System.IEquatable`1@netstandard<Umpire.Kernels.MessagesParts+Contracts>",
         "use Umpire.Kernels.MessagesParts+Contracts"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.Module@Umpire.Kernels"
     },
     {
       "ref": "Umpire.Kernels.PackDefinition",

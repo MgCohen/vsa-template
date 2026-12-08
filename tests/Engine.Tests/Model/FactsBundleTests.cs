@@ -65,6 +65,19 @@ public sealed class FactsBundleTests {
             }));
     }
 
+    [Test]
+    public void The_references_of_the_projects_take_the_name_of_their_bundle() {
+        var handlers = new FactsDocument(new FactsId("Pack.Handlers"), ProjectFacts.CurrentFormat, types: [
+            Local(handler, "/_/Pack/Handler.cs"),
+        ], references: ["Core.Contracts", "Pack.Handlers", "netstandard"]);
+
+        var bundles = FactsBundle.Of(
+            [new BundleSources("Core", [kernel, contracts]), new BundleSources("Pack", [handlers])]);
+
+        var references = bundles.Single(b => b.Assembly == "Pack").Document.References;
+        Assert.That(references, Is.EqualTo(new[] { "Core", "netstandard" }));
+    }
+
     static IReadOnlyList<BundleFacts> Bundles() =>
         FactsBundle.Of([new BundleSources("Core", [kernel, contracts]), new BundleSources("Pack", [pack])]);
 

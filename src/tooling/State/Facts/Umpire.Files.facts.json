@@ -1,106 +1,24 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Umpire.Files"},
   "projectFile": "Files/Umpire.Files.csproj",
+  "references": [
+    "Microsoft.Win32.Primitives",
+    "System.Collections",
+    "System.Diagnostics.Process",
+    "System.Linq",
+    "System.Security.Cryptography",
+    "System.Text.Encoding.Extensions",
+    "System.Threading.Thread",
+    "System.Xml.ReaderWriter",
+    "System.Xml.XDocument"
+  ],
   "types": [
-    {
-      "ref": "System.AggregateException@System.Runtime"
-    },
-    {
-      "ref": "System.Array@System.Runtime"
-    },
-    {
-      "ref": "System.Boolean@System.Runtime"
-    },
-    {
-      "ref": "System.Byte@System.Runtime"
-    },
-    {
-      "ref": "System.Char@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IDictionary`2@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.List`1@System.Collections"
-    },
-    {
-      "ref": "System.ComponentModel.Win32Exception@Microsoft.Win32.Primitives"
-    },
-    {
-      "ref": "System.Convert@System.Runtime"
-    },
-    {
-      "ref": "System.DateTime@System.Runtime"
-    },
-    {
-      "ref": "System.Diagnostics.Process@System.Diagnostics.Process"
-    },
-    {
-      "ref": "System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process"
-    },
-    {
-      "ref": "System.Enum@System.Runtime"
-    },
-    {
-      "ref": "System.Environment@System.Runtime"
-    },
     {
       "ref": "System.Exception@System.Runtime",
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "System.Func`1@System.Runtime"
-    },
-    {
-      "ref": "System.Guid@System.Runtime"
-    },
-    {
-      "ref": "System.IEquatable`1@System.Runtime"
-    },
-    {
-      "ref": "System.IO.Directory@System.Runtime"
-    },
-    {
-      "ref": "System.IO.DirectoryInfo@System.Runtime"
-    },
-    {
-      "ref": "System.IO.DirectoryNotFoundException@System.Runtime"
-    },
-    {
-      "ref": "System.IO.File@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileAccess@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileAttributes@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileMode@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileNotFoundException@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileOptions@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileShare@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileStream@System.Runtime"
-    },
-    {
-      "ref": "System.IO.FileSystemInfo@System.Runtime"
     },
     {
       "ref": "System.IO.IOException@System.Runtime",
@@ -109,127 +27,10 @@
       ]
     },
     {
-      "ref": "System.IO.MemoryStream@System.Runtime"
-    },
-    {
-      "ref": "System.IO.Path@System.Runtime"
-    },
-    {
-      "ref": "System.IO.StreamReader@System.Runtime"
-    },
-    {
-      "ref": "System.Int32@System.Runtime"
-    },
-    {
-      "ref": "System.InvalidOperationException@System.Runtime"
-    },
-    {
-      "ref": "System.Linq.Enumerable@System.Linq"
-    },
-    {
-      "ref": "System.Nullable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.OperatingSystem@System.Runtime"
-    },
-    {
-      "ref": "System.OperationCanceledException@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.TaskAwaiter`1@System.Runtime"
-    },
-    {
-      "ref": "System.Runtime.Serialization.ISerializable@System.Runtime"
-    },
-    {
-      "ref": "System.Security.Cryptography.SHA256@System.Security.Cryptography"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.StringComparison@System.Runtime"
-    },
-    {
-      "ref": "System.StringSplitOptions@System.Runtime"
-    },
-    {
       "ref": "System.SystemException@System.Runtime",
       "relations": [
         "base System.Exception@System.Runtime"
       ]
-    },
-    {
-      "ref": "System.Text.Encoding@System.Runtime"
-    },
-    {
-      "ref": "System.Text.StringBuilder@System.Runtime"
-    },
-    {
-      "ref": "System.Text.UTF8Encoding@System.Text.Encoding.Extensions"
-    },
-    {
-      "ref": "System.Threading.CancellationToken@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.CancellationTokenSource@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Thread@System.Threading.Thread"
-    },
-    {
-      "ref": "System.TimeSpan@System.Runtime"
-    },
-    {
-      "ref": "System.TimeoutException@System.Runtime"
-    },
-    {
-      "ref": "System.UnauthorizedAccessException@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
-    },
-    {
-      "ref": "System.Xml.Linq.LoadOptions@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XContainer@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XDocument@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XElement@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.Linq.XName@System.Xml.XDocument"
-    },
-    {
-      "ref": "System.Xml.NewLineHandling@System.Xml.ReaderWriter"
-    },
-    {
-      "ref": "System.Xml.XmlException@System.Xml.ReaderWriter"
-    },
-    {
-      "ref": "System.Xml.XmlWriter@System.Xml.ReaderWriter"
-    },
-    {
-      "ref": "System.Xml.XmlWriterSettings@System.Xml.ReaderWriter"
     },
     {
       "ref": "Umpire.Files.FilesExistException",

@@ -1,38 +1,25 @@
 {
-  "version": 9,
+  "version": 10,
   "id": {"project": "Notes.Tests"},
   "projectFile": "App/Tests/Notes.Tests.csproj",
   "filesWithNoType": ["App/Tests/Usings.cs"],
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "NSubstitute",
+    "Notes",
+    "System.Linq",
+    "System.Runtime",
+    "Umpire.Architecture",
+    "Umpire.Kernels.Definition",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa",
+    "Umpire.Vsa.Contracts.Events",
+    "Umpire.Vsa.Domain",
+    "Umpire.Vsa.Presenters"
+  ],
   "types": [
     {
       "ref": "Microsoft.CodeAnalysis.EmbeddedAttribute"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceScope@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions"
-    },
-    {
-      "ref": "NSubstitute.Arg@NSubstitute"
-    },
-    {
-      "ref": "NSubstitute.ExceptionExtensions.ExceptionExtensions@NSubstitute"
-    },
-    {
-      "ref": "NUnit.Framework.Assert@nunit.framework"
-    },
-    {
-      "ref": "NUnit.Framework.Constraints.ConstraintExpression@nunit.framework"
-    },
-    {
-      "ref": "NUnit.Framework.Has@nunit.framework"
-    },
-    {
-      "ref": "NUnit.Framework.Is@nunit.framework"
     },
     {
       "ref": "NUnit.Framework.NUnitAttribute@nunit.framework",
@@ -45,45 +32,6 @@
       "relations": [
         "base NUnit.Framework.NUnitAttribute@nunit.framework"
       ]
-    },
-    {
-      "ref": "Notes.Features.Notebook.Domain.AuthorId@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Domain.Note@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Domain.NoteId@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Infrastructure.NoteRepository@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.NotebookModule@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Presenters.NoteItem@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Presenters.NotebookPresenter@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.CreateNote.NoteCreated@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse@Notes"
-    },
-    {
-      "ref": "Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted@Notes"
     },
     {
       "ref": "Notes.Tests.CreateNotePublisherTests",
@@ -239,97 +187,10 @@
       "ref": "Notes.Tests.SelfRegisteredExtensions"
     },
     {
-      "ref": "System.Attribute@System.Runtime"
-    },
-    {
-      "ref": "System.Boolean@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime"
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1@System.Runtime"
-    },
-    {
-      "ref": "System.Guid@System.Runtime"
-    },
-    {
-      "ref": "System.Int32@System.Runtime"
-    },
-    {
-      "ref": "System.Linq.Enumerable@System.Linq"
-    },
-    {
-      "ref": "System.Object@System.Runtime"
-    },
-    {
-      "ref": "System.String@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.CancellationToken@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task@System.Runtime"
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1@System.Runtime"
-    },
-    {
-      "ref": "System.TimeoutException@System.Runtime"
-    },
-    {
-      "ref": "System.Void@System.Runtime"
-    },
-    {
       "ref": "Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
       "relations": [
         "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Architecture.Decision@Umpire.Kernels.Definition"
-    },
-    {
-      "ref": "Umpire.Architecture.Permission@Umpire.Architecture"
-    },
-    {
-      "ref": "Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa"
-    },
-    {
-      "ref": "Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
-    },
-    {
-      "ref": "Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters"
-    },
-    {
-      "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters"
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit"
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
     },
     {
       "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit",
