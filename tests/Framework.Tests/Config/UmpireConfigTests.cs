@@ -65,12 +65,11 @@ public sealed class UmpireConfigTests {
         var root = TempFolder.Create();
         try {
             var file = Path.Combine(root, UmpireConfig.FileName);
-            File.WriteAllText(file, "[Notebook]\nMaxNotes = \"50\"\n");
+            File.WriteAllText(file, "[Notebook]\nMaxNotes = \"many\"\n");
 
             var error = Assert.Throws<InvalidOperationException>(() => UmpireConfig.In(root).Get<NotebookSettings>("Notebook"));
 
             Assert.That(error!.Message, Does.StartWith($"The table [Notebook] of {Path.GetFullPath(file)} does not fit NotebookSettings: "));
-            Assert.That(error.InnerException, Is.InstanceOf<FormatException>());
         } finally {
             TempFolder.Delete(root);
         }

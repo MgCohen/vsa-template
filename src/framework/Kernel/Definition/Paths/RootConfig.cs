@@ -3,7 +3,6 @@ namespace Umpire.Config;
 using Umpire.IO;
 
 internal sealed class RootConfig {
-    public const string StatePathKey = "umpire.paths.state";
     public const string ArchitectureKey = "umpire.architecture";
     public const string DefaultStatePath = "State";
 
@@ -12,21 +11,27 @@ internal sealed class RootConfig {
         Folder = Path.GetDirectoryName(config.FilePath!)!;
     }
 
+    public static ConfigKey Paths { get; } = new("umpire.paths");
+
+    public static ConfigKey Check { get; } = new("umpire.check");
+
+    public static ConfigKeys CheckKeys { get; } = new(Paths, Check);
+
     public UmpireConfig Config { get; }
 
     public string Folder { get; }
 
-    public bool SetsStatePath => Config.Value(StatePathKey) is { Length: > 0 };
+    public bool SetsStatePath => StatePaths.State is { Length: > 0 };
 
-    public StatePaths Paths => StatePaths.Of(Config);
+    public StatePaths StatePaths => StatePaths.Of(Config);
 
-    public string Artifacts => Config.Value(IgnoredFolders.ArtifactsKey) is { Length: > 0 } path
+    public string Artifacts => StatePaths.Artifacts is { Length: > 0 } path
         ? Path.GetFileName(PathText.Normal(path))
         : IgnoredFolders.DefaultArtifacts;
 
     public string StateFolder => Path.GetFullPath(Path.Combine(Folder, StatePath));
 
-    string StatePath => Config.Value(StatePathKey) is { Length: > 0 } path ? path : Paths.State;
+    string StatePath => StatePaths.State is { Length: > 0 } path ? path : DefaultStatePath;
 
     public static RootConfig? Find(string folder) {
         UmpireConfig? topmost = null;
@@ -35,7 +40,7 @@ internal sealed class RootConfig {
             if (config.FilePath is null) {
                 continue;
             }
-            if (config.Value(StatePathKey) is { Length: > 0 }) {
+            if (StatePaths.Of(config).State is { Length: > 0 }) {
                 return new RootConfig(config);
             }
             topmost = config;

@@ -1,9 +1,7 @@
 namespace Umpire.Config;
 
-internal sealed class StatePaths {
-    public const string Table = "umpire.paths";
-
-    public string State { get; set; } = RootConfig.DefaultStatePath;
+internal sealed class StatePaths : IUmpireOptions {
+    public string? State { get; set; }
 
     public string Facts { get; set; } = StateLayout.FactsFolder;
 
@@ -11,5 +9,9 @@ internal sealed class StatePaths {
 
     public string Stamps { get; set; } = StateLayout.StampsFolder;
 
-    public static StatePaths Of(UmpireConfig config) => config.Get<StatePaths>(Table) ?? new StatePaths();
+    public string? Artifacts { get; set; }
+
+    public ConfigKey Key => RootConfig.Paths;
+
+    public static StatePaths Of(UmpireConfig config) => config.Get<StatePaths>();
 }

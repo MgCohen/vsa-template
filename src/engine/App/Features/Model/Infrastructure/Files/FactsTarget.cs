@@ -20,7 +20,7 @@ public sealed record FactsTarget(
             return null;
         }
         return new FactsTarget(
-            new StateLayout(root.StateFolder, root.Paths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
+            new StateLayout(root.StateFolder, root.StatePaths).FactsFile(project.Name, model.TargetFrameworks, model.Target),
             new FactsId(project.Name, StateLayout.FactsTargetOf(model.TargetFrameworks, model.Target)),
             model.ProjectFile is { Length: > 0 } file ? PathText.SlashOf(root.Folder, file) : null,
             RootConfig.DefinitionNameOf(nearest),

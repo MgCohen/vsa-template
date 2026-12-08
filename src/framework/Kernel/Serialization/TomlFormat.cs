@@ -6,14 +6,18 @@ using System.Text.Json.Serialization;
 using System.Text.Json.Nodes;
 using Umpire.Config;
 
-sealed class TomlFormat : IFormat {
+sealed class TomlFormat(JsonSerializerOptions? readOptions = null) : IFormat {
     const string Source = "the TOML text";
 
     public static JsonSerializerOptions Options { get; } = new(SerializerJson.Options) {
         NumberHandling = SerializerJson.Options.NumberHandling | JsonNumberHandling.AllowNamedFloatingPointLiterals,
     };
 
-    public JsonSerializerOptions ReadOptions => Options;
+    public static JsonSerializerOptions Sections { get; } = new(Options) {
+        PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
+    };
+
+    public JsonSerializerOptions ReadOptions { get; } = readOptions ?? Options;
 
     public JsonSerializerOptions WriteOptions => SerializerJson.WriteOptions;
 

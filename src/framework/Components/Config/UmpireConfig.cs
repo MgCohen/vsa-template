@@ -1,11 +1,13 @@
 namespace Umpire.Config;
 
+using System.Collections.Concurrent;
 using System.Globalization;
 
 public sealed class UmpireConfig {
     public const string FileName = ".umpireconfig";
     const char Separator = '.';
 
+    static readonly ConcurrentDictionary<string, Read> Reads = new(StringComparer.OrdinalIgnoreCase);
     readonly ConfigTable root;
 
     UmpireConfig(ConfigTable root, string? filePath) {
@@ -24,29 +26,17 @@ public sealed class UmpireConfig {
             return Empty;
         }
         var file = Path.Combine(folder, FileName);
-        return File.Exists(file) ? Parse(File.ReadAllText(file), Path.GetFullPath(file)) : Empty;
+        return File.Exists(file) ? Load(Path.GetFullPath(file)) : Empty;
     }
 
     public static UmpireConfig Find(string folder) {
         for (var current = new DirectoryInfo(Path.GetFullPath(folder)); current is not null; current = current.Parent) {
             var file = Path.Combine(current.FullName, FileName);
             if (File.Exists(file)) {
-                return Parse(File.ReadAllText(file), file);
+                return Load(file);
             }
         }
         return Empty;
-    }
-
-    public T? Get<T>(string table) where T : class {
-        if (Node(table) is not ConfigTable found) {
-            return null;
-        }
-        try {
-            return (T)ConfigBinder.Bind(found, typeof(T), table);
-        } catch (FormatException e) {
-            throw new InvalidOperationException(
-                $"The table [{table}] of {FilePath ?? "the TOML text"} does not fit {typeof(T).Name}: {e.Message}", e);
-        }
     }
 
     public string? Value(string path) => Text(Node(path));
@@ -65,6 +55,16 @@ public sealed class UmpireConfig {
     internal ConfigTable? Table(string name) => Node(name) as ConfigTable;
 
     static UmpireConfig Parse(string toml, string? file) => new(TomlReader.Read(toml, file ?? ""), file);
+
+    static UmpireConfig Load(string file) {
+        var written = File.GetLastWriteTimeUtc(file).Ticks;
+        if (Reads.TryGetValue(file, out var known) && known.Written == written) {
+            return known.Config;
+        }
+        var config = Parse(File.ReadAllText(file), file);
+        Reads[file] = new Read(written, config);
+        return config;
+    }
 
     static IEnumerable<KeyValuePair<string, string>> Leaves(ConfigTable table, string prefix) {
         foreach (var pair in table.Entries) {
@@ -94,4 +94,6 @@ public sealed class UmpireConfig {
         }
         return current;
     }
+
+    sealed record Read(long Written, UmpireConfig Config);
 }
