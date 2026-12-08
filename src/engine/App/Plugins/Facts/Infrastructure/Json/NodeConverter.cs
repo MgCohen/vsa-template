@@ -1,6 +1,7 @@
 namespace Facts.Infrastructure.Json;
 
 using System.Collections;
+using System.Collections.Concurrent;
 using System.Reflection;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -12,6 +13,8 @@ using Umpire.Serialization;
 sealed class NodeConverter : Converter<IDataNode> {
     const string TypeKey = "type";
     const string WordsField = "Words";
+
+    static readonly ConcurrentDictionary<Type, ParameterInfo[]> parameters = new();
 
     static readonly IReadOnlyList<NodeForm> forms =
         [.. typeof(IDataNode).Assembly.GetTypes().Select(FormOf).OfType<NodeForm>()];
@@ -55,8 +58,8 @@ sealed class NodeConverter : Converter<IDataNode> {
         _ => null,
     };
 
-    static ParameterInfo[] ParametersOf(Type type) =>
-        type.GetConstructors().OrderByDescending(c => c.GetParameters().Length).First().GetParameters();
+    static ParameterInfo[] ParametersOf(Type type) => parameters.GetOrAdd(type, t =>
+        t.GetConstructors().OrderByDescending(c => c.GetParameters().Length).First().GetParameters());
 
     static string KeyOf(string name) => char.ToLowerInvariant(name[0]) + name.Substring(1);
 
