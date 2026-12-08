@@ -167,6 +167,7 @@ public sealed class JobTests {
         Assert.That(output.Warnings, Is.EqualTo(1));
     }
 
-    static string BuiltEngine(string folder) => Directory.Exists(folder) ? folder : throw new AssertionException(
-        $"The test needs the build output of Engine.Console at {folder}. Build Umpire.slnx first.");
+    static string BuiltEngine(string folder) =>
+        File.Exists(Path.Combine(folder, "umpire-engine.dll")) ? folder : throw new AssertionException(
+            $"The test needs the build output of Engine.Console at {folder}. Build Umpire.slnx first.");
 }
