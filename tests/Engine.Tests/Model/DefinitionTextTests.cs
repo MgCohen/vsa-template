@@ -24,23 +24,23 @@ public sealed class DefinitionTextTests {
         var text = Samples.LayersData.Write();
         var rules = JsonNode.Parse(text)!["data"]!["rules"]!.AsArray();
 
-        Assert.That(text, Does.Contain("\"version\": 9").And.Not.Contain("Ui uses"));
+        Assert.That(text, Does.Contain("\"version\": 10").And.Not.Contain("Ui uses"));
         Assert.That(rules.Select(rule => rule!.AsObject().ContainsKey("id")), Has.None.True);
     }
 
     [Test]
-    public void The_tags_are_key_value_texts_and_a_verb_with_data_is_an_object() {
+    public void The_tags_are_key_value_texts_and_a_rule_is_two_texts() {
         var text = DefinitionFile.Of(new EveryFormDefinition()).Write();
 
         Assert.That(text, Does.Contain("\"same-concept:uses\"").And.Contain("\"boundary:closed\"")
-            .And.Contain("\"type\": \"under\"").And.Contain("\"type\": \"atLeast\""));
+            .And.Contain(" under:").And.Contain(" atLeast:").And.Not.Contain("\"entries\""));
     }
 
-    [TestCase("\"version\": 9", "\"version\": 10")]
+    [TestCase("\"version\": 10", "\"version\": 11")]
     [TestCase("\"parts\"", "\"pieces\"")]
-    [TestCase("\"use\"", "\"never\"")]
+    [TestCase("\"use Data\"", "\"never Data\"")]
     [TestCase("\"concept\"", "\"piece\"")]
-    [TestCase("\"tags\": []", "\"tags\": [\"sealed\"]")]
+    [TestCase("\"Layers@Sample.Definition\"", "\"Layers@Sample.Definition sealed\"")]
     public void A_text_of_another_shape_fails(string name, string replacement) =>
         Assert.That(() => DefinitionJson.Read(Samples.LayersData.Write().Replace(name, replacement)), Throws.TypeOf<FormatException>());
 
@@ -89,7 +89,7 @@ public sealed class DefinitionTextTests {
 
     [Test]
     public void A_name_with_special_characters_is_the_same_after_a_read() {
-        var data = Samples.LayersData with { Types = [new DataType("a \"b\" \\ \n\t\u0001 é", "Sample", OptionTags.Set()), .. Samples.LayersData.Types.Skip(1)] };
+        var data = Samples.LayersData with { Types = [new DataType("a\"b\"\\\n\t\u0001é", "Sample", OptionTags.Set()), .. Samples.LayersData.Types.Skip(1)] };
 
         Assert.That(DefinitionJson.Read(data.Write()).NameType.FullName, Is.EqualTo(data.NameType.FullName));
     }

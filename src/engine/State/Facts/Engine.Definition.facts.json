@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Engine.Definition"},
   "projectFile": "Definition/Engine.Definition.csproj",
   "references": ["System.Runtime", "Umpire.Vsa.Composition"],
@@ -60,8 +60,8 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
-        "expose:public:'Configure(Umpire.Architecture.DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
-        "expose:public:'Rules(Umpire.Architecture.RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
         "use Umpire.Architecture.Blocks.App@Umpire.Architecture",
         "use Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
         "use Umpire.Architecture.Blocks.Kernel@Umpire.Architecture",

@@ -1,77 +1,38 @@
 {
   "data": {
-    "version": 9,
-    "name": 3,
-    "tags": [
-      "permission:allow"
-    ],
+    "version": 10,
+    "name": "MessagesDefinition",
+    "tags": ["permission:allow"],
     "types": [
-      {
-        "name": "Umpire.Architecture.Blocks.App",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Definition",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.MessagesComponent",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.MessagesDefinition",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.MessagesParts+Contracts",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      }
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
+      "Umpire.Kernels.MessagesDefinition@Umpire.Kernels.Definition",
+      "Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition"
     ],
-    "folderAliases": [],
     "parts": [
       {
-        "concept": 0,
+        "concept": "App",
         "id": "App",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": []
+        "tags": ["block"]
       },
       {
-        "concept": 2,
+        "concept": "MessagesComponent",
         "id": "App:MessagesComponent",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": []
+        "tags": ["block"]
       },
       {
-        "concept": 4,
+        "concept": "Contracts",
         "id": "App:MessagesComponent:MessagesParts.Contracts",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Contracts"
       },
       {
-        "concept": 1,
+        "concept": "Definition",
         "id": "Definition",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": [],
+        "tags": ["block"],
         "folder": "Definition"
       }
-    ],
-    "rules": []
+    ]
   },
   "id": "Umpire.Kernels.MessagesDefinition"
 }

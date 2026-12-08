@@ -1,123 +1,58 @@
 {
   "data": {
-    "version": 9,
-    "name": 4,
-    "tags": [
-      "permission:allow"
-    ],
+    "version": 10,
+    "name": "ApiDefinition",
+    "tags": ["permission:allow"],
     "types": [
-      {
-        "name": "System.Object",
-        "assembly": "System.Private.CoreLib",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.App",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Component",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Definition",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.ApiDefinition",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.ApiParts+Concepts",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.ApiParts+Options",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.ApiParts+Parts",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.ApiParts+Rules",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      }
+      "System.Object@System.Private.CoreLib",
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Kernels.ApiDefinition@Umpire.Kernels.Definition",
+      "Umpire.Kernels.ApiParts+Concepts@Umpire.Kernels.Definition",
+      "Umpire.Kernels.ApiParts+Options@Umpire.Kernels.Definition",
+      "Umpire.Kernels.ApiParts+Parts@Umpire.Kernels.Definition",
+      "Umpire.Kernels.ApiParts+Rules@Umpire.Kernels.Definition"
     ],
-    "folderAliases": [],
     "parts": [
       {
-        "concept": 1,
+        "concept": "App",
         "id": "App",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": []
+        "tags": ["block"]
       },
       {
-        "concept": 2,
+        "concept": "Component",
         "id": "App:Component",
-        "tags": [
-          "block"
-        ],
-        "types": [
-          0
-        ],
-        "matches": []
+        "tags": ["block"],
+        "types": ["Object"]
       },
       {
-        "concept": 5,
+        "concept": "Concepts",
         "id": "App:ApiParts.Concepts",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Concepts"
       },
       {
-        "concept": 6,
+        "concept": "Options",
         "id": "App:ApiParts.Options",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Options"
       },
       {
-        "concept": 7,
+        "concept": "Parts",
         "id": "App:ApiParts.Parts",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Parts"
       },
       {
-        "concept": 8,
+        "concept": "Rules",
         "id": "App:ApiParts.Rules",
-        "tags": [],
-        "types": [],
-        "matches": [],
         "folder": "Rules"
       },
       {
-        "concept": 3,
+        "concept": "Definition",
         "id": "Definition",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": [],
+        "tags": ["block"],
         "folder": "Definition"
       }
-    ],
-    "rules": []
+    ]
   },
   "id": "Umpire.Kernels.ApiDefinition"
 }

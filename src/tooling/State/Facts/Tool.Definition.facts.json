@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Tool.Definition"},
   "projectFile": "Definition/Tool.Definition.csproj",
   "references": ["System.Runtime", "Umpire.Vsa.Composition"],
@@ -56,7 +56,7 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
-        "expose:public:'Rules(Umpire.Architecture.RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
+        "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
         "use Umpire.Architecture.Chain`1@Umpire.Architecture",
         "use Umpire.Architecture.From@Umpire.Architecture",
         "use Umpire.Architecture.Host@Umpire.Architecture",

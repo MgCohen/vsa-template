@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "App.Tests"},
   "projectFile": "Templates/App/Tests/App.Tests.csproj",
   "references": [

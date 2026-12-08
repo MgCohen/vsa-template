@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Umpire.Vsa.Handlers"},
   "projectFile": "Kernel/Handlers/Umpire.Vsa.Handlers.csproj",
   "references": [
@@ -36,7 +36,7 @@
       "relations": [
         "base System.Object@netstandard",
         "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
-        "expose:public:'AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<TCommand>,Umpire.Messages.Contracts.Result`1<TResult>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'AfterAsync(IEnvelope`1<TCommand>,Result`1<TResult>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.EnvelopeResults@Umpire.Kernels",
@@ -50,7 +50,7 @@
       "relations": [
         "base System.Object@netstandard",
         "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
-        "expose:public:'BeforeAsync(Umpire.Messages.Contracts.IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "expose:public:'BeforeAsync(IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
       ]
@@ -62,7 +62,7 @@
       "relations": [
         "base Umpire.Messages.Handlers.HandlerCall`2@Umpire.Kernels<Umpire.Vsa.Handlers.Commands.CommandHandler`2>",
         "implements Umpire.Messages.Handlers.IHandlerCall@Umpire.Kernels",
-        "expose:public:'CallAsync(Umpire.Vsa.Handlers.Commands.CommandHandler`2<TCommand,TResult>,Umpire.Messages.Contracts.IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Handlers.Commands.CommandHandler`2",
+        "expose:public:'CallAsync(CommandHandler`2<TCommand,TResult>,IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Handlers.Commands.CommandHandler`2",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands"
       ]
@@ -73,7 +73,7 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'AddCommandHandlers(Microsoft.Extensions.DependencyInjection.IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'AddCommandHandlers(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
         "use Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands",
@@ -91,7 +91,7 @@
         "base System.Object@netstandard",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands"
       ]
@@ -102,7 +102,7 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'CallsCommandHandlers(Umpire.Messages.Handlers.PipelineBuilder)' Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "expose:public:'CallsCommandHandlers(PipelineBuilder)' Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Vsa.Handlers.Commands.CommandHandlerCall`2"
       ]
     },
@@ -113,7 +113,7 @@
       "relations": [
         "base Umpire.Messages.Handlers.HandlerCall`2@Umpire.Kernels<Umpire.Vsa.Handlers.Requests.RequestHandler`2>",
         "implements Umpire.Messages.Handlers.IHandlerCall@Umpire.Kernels",
-        "expose:public:'CallAsync(Umpire.Vsa.Handlers.Requests.RequestHandler`2<TRequest,TResponse>,Umpire.Messages.Contracts.IEnvelope`1<TRequest>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Handlers.Requests.RequestHandler`2",
+        "expose:public:'CallAsync(RequestHandler`2<TRequest,TResponse>,IEnvelope`1<TRequest>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Handlers.Requests.RequestHandler`2",
         "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
@@ -125,7 +125,7 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'AddRequestHandlers(Microsoft.Extensions.DependencyInjection.IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'AddRequestHandlers(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
@@ -141,7 +141,7 @@
         "base System.Object@netstandard",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TRequest>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<TRequest>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
@@ -153,7 +153,7 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'CallsRequestHandlers(Umpire.Messages.Handlers.PipelineBuilder)' Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "expose:public:'CallsRequestHandlers(PipelineBuilder)' Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Vsa.Handlers.Requests.RequestHandlerCall`2"
       ]
     }

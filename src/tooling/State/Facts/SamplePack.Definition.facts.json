@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "SamplePack.Definition"},
   "projectFile": "Templates/App/Packs/SamplePack/Definition/SamplePack.Definition.csproj",
   "references": ["SamplePack.Kernel", "netstandard"],

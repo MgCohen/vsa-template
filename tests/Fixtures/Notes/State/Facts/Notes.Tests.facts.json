@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Notes.Tests"},
   "projectFile": "App/Tests/Notes.Tests.csproj",
   "filesWithNoType": ["App/Tests/Usings.cs"],
@@ -39,7 +39,7 @@
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'bus'"],
       "relations": [
         "base Umpire.Vsa.Testing.Unit.VsaUnitTest@Umpire.Vsa.Testing.Unit",
-        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
         "expose:public:'Failure_of_the_publisher_stops_the_request()' System.Void@System.Runtime",
         "expose:internal:'bus' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "memberAttribute:'Failure_of_the_publisher_stops_the_request' NUnit.Framework.TestAttribute@nunit.framework",

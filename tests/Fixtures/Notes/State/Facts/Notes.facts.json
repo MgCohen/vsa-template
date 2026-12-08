@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "id": {"project": "Notes"},
   "projectFile": "Notes.csproj",
   "references": [
@@ -52,7 +52,7 @@
       "relations": [
         "base System.ValueType@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Domain.AuthorId>",
-        "expose:public:'.ctor(System.Guid)' System.Guid@System.Runtime",
+        "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
         "expose:public:'Value' System.Guid@System.Runtime",
         "use Notes.Features.Notebook.Domain.AuthorId"
       ]
@@ -64,8 +64,8 @@
       "relations": [
         "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain<Notes.Features.Notebook.Domain.NoteId>",
         "expose:public:'Author' Notes.Features.Notebook.Domain.AuthorId",
-        "expose:public:'Create(Notes.Features.Notebook.Domain.AuthorId,System.String)' Notes.Features.Notebook.Domain.AuthorId Notes.Features.Notebook.Domain.Note System.String@System.Runtime",
-        "expose:public:'IsValidTitle(System.String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:public:'Create(AuthorId,String)' Notes.Features.Notebook.Domain.AuthorId Notes.Features.Notebook.Domain.Note System.String@System.Runtime",
+        "expose:public:'IsValidTitle(String)' System.Boolean@System.Runtime System.String@System.Runtime",
         "expose:public:'MaxTitleLength' System.Int32@System.Runtime",
         "expose:public:'Title' System.String@System.Runtime",
         "use Notes.Features.Notebook.Domain.NoteId",
@@ -80,7 +80,7 @@
       "relations": [
         "base System.ValueType@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Domain.NoteId>",
-        "expose:public:'.ctor(System.Guid)' System.Guid@System.Runtime",
+        "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
         "expose:public:'Value' System.Guid@System.Runtime",
         "use Notes.Features.Notebook.Domain.NoteId"
       ]
@@ -93,7 +93,7 @@
         "base System.Object@System.Runtime",
         "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>",
         "expose:internal:'pending' Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange System.Collections.Generic.List`1@System.Collections",
-        "expose:public:'.ctor(Notes.Features.Notebook.Infrastructure.NoteStore)' Notes.Features.Notebook.Infrastructure.NoteStore",
+        "expose:public:'.ctor(NoteStore)' Notes.Features.Notebook.Infrastructure.NoteStore",
         "use Notes.Features.Notebook.Domain.Note",
         "use Notes.Features.Notebook.Domain.NoteId",
         "use System.Collections.Concurrent.ConcurrentDictionary`2@System.Collections.Concurrent",
@@ -113,7 +113,7 @@
       "relations": [
         "base System.ValueType@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange>",
-        "expose:public:'.ctor(Notes.Features.Notebook.Domain.Note,System.Boolean)' Notes.Features.Notebook.Domain.Note System.Boolean@System.Runtime",
+        "expose:public:'.ctor(Note,Boolean)' Notes.Features.Notebook.Domain.Note System.Boolean@System.Runtime",
         "expose:public:'Entity' Notes.Features.Notebook.Domain.Note",
         "expose:public:'IsAdd' System.Boolean@System.Runtime",
         "use Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange"
@@ -134,7 +134,7 @@
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base Umpire.Kernels.Module@Umpire.Kernels",
-        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Notes.Features.Notebook.Domain.Note",
         "use Notes.Features.Notebook.Domain.NoteId",
@@ -150,8 +150,8 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Presenters.NoteItem>",
-        "expose:internal:'From(Notes.Features.Notebook.Slices.ListNotes.NoteDto)' Notes.Features.Notebook.Presenters.NoteItem Notes.Features.Notebook.Slices.ListNotes.NoteDto",
-        "expose:public:'.ctor(System.Guid,System.String)' System.Guid@System.Runtime System.String@System.Runtime",
+        "expose:internal:'From(NoteDto)' Notes.Features.Notebook.Presenters.NoteItem Notes.Features.Notebook.Slices.ListNotes.NoteDto",
+        "expose:public:'.ctor(Guid,String)' System.Guid@System.Runtime System.String@System.Runtime",
         "expose:public:'Id' System.Guid@System.Runtime",
         "expose:public:'Title' System.String@System.Runtime"
       ]
@@ -170,11 +170,11 @@
         "implements Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1@Umpire.Vsa.Handlers.Events<Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted>",
         "expose:public:'Notes' Notes.Features.Notebook.Presenters.NoteItem System.Collections.Generic.IReadOnlyList`1@System.Runtime",
         "expose:internal:'SampleAuthor' System.Guid@System.Runtime",
-        "expose:public:'DeleteAsync(System.Guid)' System.Guid@System.Runtime System.Threading.Tasks.Task@System.Runtime",
-        "expose:public:'CreateAsync(System.String)' System.String@System.Runtime System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'DeleteAsync(Guid)' System.Guid@System.Runtime System.Threading.Tasks.Task@System.Runtime",
+        "expose:public:'CreateAsync(String)' System.String@System.Runtime System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'LoadAsync()' System.Threading.Tasks.Task@System.Runtime",
         "expose:internal:'Refresh()' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(Umpire.Messages.Contracts.IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "expose:public:'Create' Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters",
         "expose:public:'Delete' Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters",
         "expose:public:'Load' Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters",
@@ -201,8 +201,8 @@
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest,Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>",
-        "expose:public:'.ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>)' Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(IRepository`2<Note,NoteId>,IBus)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
+        "expose:public:'HandleAsync(IEnvelope`1<CreateNoteRequest>)' Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:internal:'TitleRequired' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "expose:internal:'TitleTooLong' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "use Notes.Features.Notebook.Domain.AuthorId",
@@ -225,7 +225,7 @@
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
-        "expose:public:'.ctor(System.Guid,System.String)' System.Guid@System.Runtime System.String@System.Runtime",
+        "expose:public:'.ctor(Guid,String)' System.Guid@System.Runtime System.String@System.Runtime",
         "expose:public:'AuthorId' System.Guid@System.Runtime",
         "expose:public:'Title' System.String@System.Runtime",
         "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest",
@@ -240,7 +240,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(System.Guid)' System.Guid@System.Runtime",
+        "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
         "expose:public:'Id' System.Guid@System.Runtime",
         "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse"
       ]
@@ -255,7 +255,7 @@
         "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events>",
         "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
-        "expose:public:'.ctor(System.Guid,System.Guid,System.String)' System.Guid@System.Runtime System.String@System.Runtime",
+        "expose:public:'.ctor(Guid,Guid,String)' System.Guid@System.Runtime System.String@System.Runtime",
         "expose:public:'AuthorId' System.Guid@System.Runtime",
         "expose:public:'NoteId' System.Guid@System.Runtime",
         "expose:public:'Title' System.String@System.Runtime",
@@ -271,8 +271,8 @@
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest,Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>",
-        "expose:public:'.ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>,Umpire.Messages.Contracts.IBus)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>)' Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(IRepository`2<Note,NoteId>,IBus)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
+        "expose:public:'HandleAsync(IEnvelope`1<DeleteNoteRequest>)' Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:internal:'NotFound' Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "use Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted",
         "use System.Threading.Tasks.Task@System.Runtime",
@@ -290,7 +290,7 @@
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
         "implements Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
-        "expose:public:'.ctor(System.Guid)' System.Guid@System.Runtime",
+        "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
         "expose:public:'Id' System.Guid@System.Runtime",
         "expose:public:'Effect' Umpire.Messages.Contracts.Effect@Umpire.Messages.Contracts",
         "use Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest",
@@ -305,7 +305,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(System.Guid)' System.Guid@System.Runtime",
+        "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
         "expose:public:'Id' System.Guid@System.Runtime",
         "use Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse"
       ]
@@ -320,7 +320,7 @@
         "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events>",
         "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
-        "expose:public:'.ctor(System.Guid)' System.Guid@System.Runtime",
+        "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
         "expose:public:'NoteId' System.Guid@System.Runtime",
         "use Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted",
         "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
@@ -334,8 +334,8 @@
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest,Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>",
-        "expose:public:'.ctor(Umpire.Vsa.Infrastructure.IRepository`2<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>)' Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(IRepository`2<Note,NoteId>)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
+        "expose:public:'HandleAsync(IEnvelope`1<ListNotesRequest>)' Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Notes.Features.Notebook.Slices.ListNotes.NoteDto",
         "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
         "use System.Collections.Generic.List`1@System.Collections",
@@ -368,7 +368,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(System.Collections.Generic.IReadOnlyList`1<Notes.Features.Notebook.Slices.ListNotes.NoteDto>)' Notes.Features.Notebook.Slices.ListNotes.NoteDto System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "expose:public:'.ctor(IReadOnlyList`1<NoteDto>)' Notes.Features.Notebook.Slices.ListNotes.NoteDto System.Collections.Generic.IReadOnlyList`1@System.Runtime",
         "expose:public:'Notes' Notes.Features.Notebook.Slices.ListNotes.NoteDto System.Collections.Generic.IReadOnlyList`1@System.Runtime",
         "use Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse"
       ]
@@ -380,7 +380,7 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.ListNotes.NoteDto>",
-        "expose:public:'.ctor(System.Guid,System.String)' System.Guid@System.Runtime System.String@System.Runtime",
+        "expose:public:'.ctor(Guid,String)' System.Guid@System.Runtime System.String@System.Runtime",
         "expose:public:'Id' System.Guid@System.Runtime",
         "expose:public:'Title' System.String@System.Runtime",
         "use Notes.Features.Notebook.Slices.ListNotes.NoteDto"
@@ -395,9 +395,9 @@
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
         "implements Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1@Umpire.Vsa.Handlers.Events<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
-        "expose:public:'.ctor(Microsoft.Extensions.Logging.ILogger`1<Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler>)' Microsoft.Extensions.Logging.ILogger`1@Microsoft.Extensions.Logging.Abstractions Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>)' Notes.Features.Notebook.Slices.CreateNote.NoteCreated System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
-        "expose:internal:'LogCreated(System.Guid,System.String)' System.Guid@System.Runtime System.String@System.Runtime System.Void@System.Runtime",
+        "expose:public:'.ctor(ILogger`1<NoteCreatedHandler>)' Microsoft.Extensions.Logging.ILogger`1@Microsoft.Extensions.Logging.Abstractions Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler",
+        "expose:public:'HandleAsync(IEnvelope`1<NoteCreated>)' Notes.Features.Notebook.Slices.CreateNote.NoteCreated System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "expose:internal:'LogCreated(Guid,String)' System.Guid@System.Runtime System.String@System.Runtime System.Void@System.Runtime",
         "memberAttribute:'LogCreated' Microsoft.Extensions.Logging.LoggerMessageAttribute@Microsoft.Extensions.Logging.Abstractions",
         "use Microsoft.Extensions.Logging.LogLevel@Microsoft.Extensions.Logging.Abstractions"
       ]
@@ -418,7 +418,7 @@
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Notes.Features.Ping.Slices.Ping.PingRequest,Notes.Features.Ping.Slices.Ping.PingResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Ping.Slices.Ping.PingRequest>",
-        "expose:public:'HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Notes.Features.Ping.Slices.Ping.PingRequest>)' Notes.Features.Ping.Slices.Ping.PingRequest Notes.Features.Ping.Slices.Ping.PingResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<PingRequest>)' Notes.Features.Ping.Slices.Ping.PingRequest Notes.Features.Ping.Slices.Ping.PingResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
       ]
     },
@@ -445,7 +445,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Ping.Slices.Ping.PingResponse>",
         "implements Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(System.String)' System.String@System.Runtime",
+        "expose:public:'.ctor(String)' System.String@System.Runtime",
         "expose:public:'Message' System.String@System.Runtime",
         "use Notes.Features.Ping.Slices.Ping.PingResponse"
       ]
@@ -470,7 +470,7 @@
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "use Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.IComponentRenderMode@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.ImportMap@Microsoft.AspNetCore.Components.Endpoints",
@@ -489,7 +489,7 @@
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "expose:internal:'Notebook' Notes.Features.Notebook.Presenters.NotebookPresenter",
         "attribute Microsoft.AspNetCore.Components.RouteAttribute@Microsoft.AspNetCore.Components",
         "memberAttribute:'Notebook' Microsoft.AspNetCore.Components.InjectAttribute@Microsoft.AspNetCore.Components",
@@ -511,7 +511,7 @@
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
         "implements System.IDisposable@System.Runtime",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "expose:internal:'title' System.String@System.Runtime",
         "expose:internal:'CreateAsync()' System.Threading.Tasks.Task@System.Runtime",
         "use Microsoft.AspNetCore.Components.BindConverter@Microsoft.AspNetCore.Components",
@@ -534,7 +534,7 @@
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
         "implements System.IDisposable@System.Runtime",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "expose:public:'OnInitializedAsync()' System.Threading.Tasks.Task@System.Runtime",
         "use Microsoft.AspNetCore.Components.EventCallback@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.EventCallbackFactory@Microsoft.AspNetCore.Components",
@@ -556,7 +556,7 @@
         "implements Microsoft.AspNetCore.Components.IComponent@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleAfterRender@Microsoft.AspNetCore.Components",
         "implements Microsoft.AspNetCore.Components.IHandleEvent@Microsoft.AspNetCore.Components",
-        "expose:public:'BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
+        "expose:public:'BuildRenderTree(RenderTreeBuilder)' Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder@Microsoft.AspNetCore.Components System.Void@System.Runtime",
         "use Microsoft.AspNetCore.Components.CompilerServices.RuntimeHelpers@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.RenderFragment`1@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.RouteData@Microsoft.AspNetCore.Components",
