@@ -659,13 +659,6 @@
       "relations": []
     },
     {
-      "ref": "System.Xml.Linq.XNamespace, System.Xml.XDocument",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Xml.Linq.XNode, System.Xml.XDocument",
       "local": false,
       "paths": [],
@@ -4423,21 +4416,7 @@
           "target": "System.Boolean, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "IsPackageMetadata(System.Xml.Linq.XName)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
           "member": "IsPinnedReference(System.Xml.Linq.XElement)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsSourceReference(System.Xml.Linq.XElement)"
         },
         {
           "kind": "Expose",
@@ -4514,13 +4493,6 @@
           "target": "System.String, System.Runtime",
           "args": [],
           "access": "Internal",
-          "member": "PackagePrefix"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
           "member": "PackageReference"
         },
         {
@@ -4557,13 +4529,6 @@
           "args": [],
           "access": "Internal",
           "member": "Resources()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "SourceFolder"
         },
         {
           "kind": "Expose",
@@ -4613,13 +4578,6 @@
           "args": [],
           "access": "Internal",
           "member": "WithPackages(System.Xml.Linq.XDocument,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "projectOnlyMetadata"
         },
         {
           "kind": "Expose",
@@ -4749,20 +4707,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
-          "args": [],
-          "access": "Internal",
-          "member": "IsSourceReference(System.Xml.Linq.XElement)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Xml.Linq.XName, System.Xml.XDocument",
-          "args": [],
-          "access": "Internal",
-          "member": "IsPackageMetadata(System.Xml.Linq.XName)"
-        },
-        {
-          "kind": "Expose",
           "target": "Umpire.Cli.Features.Scaffold.Domain.TemplateGroup, Umpire.Cli",
           "args": [],
           "access": "Public",
@@ -4861,12 +4805,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Xml.Linq.XNamespace, System.Xml.XDocument",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.Linq.XNode, System.Xml.XDocument",
+          "target": "System.Xml.Linq.XName, System.Xml.XDocument",
           "args": []
         },
         {
