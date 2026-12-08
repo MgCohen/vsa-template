@@ -1,17 +1,24 @@
 namespace Umpire.Serialization;
 
 using System.Globalization;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using Umpire.Config;
 
 sealed class TomlFormat : IFormat {
     const string Source = "the TOML text";
 
+    public JsonSerializerOptions ReadOptions => SerializerJson.Options;
+
+    public JsonSerializerOptions WriteOptions => SerializerJson.WriteOptions;
+
     public JsonNode Read(object? content) => Node(content switch {
         null => new ConfigTable(),
         string text => TomlReader.Read(text, Source),
         _ => content,
     })!;
+
+    public object Write(JsonNode? node) => throw new NotSupportedException("The TOML format is read only.");
 
     static JsonNode? Node(object value) => value switch {
         ConfigTable table => new JsonObject(
