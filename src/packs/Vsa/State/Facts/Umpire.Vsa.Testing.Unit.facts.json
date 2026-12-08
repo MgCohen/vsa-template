@@ -1417,6 +1417,20 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
       "local": false,
       "paths": [],
@@ -1534,20 +1548,6 @@
     },
     {
       "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
       "local": false,
       "paths": [],
       "tags": [],
@@ -2242,7 +2242,7 @@
           "target": "System.Threading.CancellationToken, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Handle(Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -2256,7 +2256,7 @@
           "target": "System.Threading.Tasks.Task`1, System.Runtime",
           "args": [],
           "access": "Public",
-          "member": "Handle(Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -2309,10 +2309,17 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Public",
+          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
           "args": [],
           "access": "Public",
-          "member": "Handle(Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
+          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -2341,13 +2348,6 @@
           "args": [],
           "access": "Public",
           "member": "Send(Umpire.Vsa.Contracts.Commands.ICommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
-          "args": [],
-          "access": "Public",
-          "member": "Handle(Umpire.Vsa.Contracts.Requests.IRequest`1<TResponse>,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -2488,6 +2488,11 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
           "args": []
         },
@@ -2514,11 +2519,6 @@
         {
           "kind": "Use",
           "target": "Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa.Composition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
           "args": []
         },
         {

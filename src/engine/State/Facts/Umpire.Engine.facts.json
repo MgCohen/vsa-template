@@ -1726,7 +1726,7 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Boolean)"
+          "member": ".ctor(System.String,System.String,System.String,System.Boolean,System.String)"
         },
         {
           "kind": "Expose",
@@ -1747,7 +1747,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Boolean)"
+          "member": ".ctor(System.String,System.String,System.String,System.Boolean,System.String)"
         },
         {
           "kind": "Expose",
@@ -1776,6 +1776,13 @@
           "args": [],
           "access": "Public",
           "member": "Declared"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "LibraryRoot"
         },
         {
           "kind": "Expose",
@@ -1857,7 +1864,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Blocks.Slices.FindBlocks.FindBlocksCommand, Umpire.Engine",
             "Blocks.Domain.Shared.FindBlocksResult, Umpire.Engine"
@@ -2054,6 +2061,11 @@
         },
         {
           "kind": "Use",
+          "target": "Blocks.Slices.FindBlocks.LibrarySources, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Blocks.Slices.FindBlocks.ProjectCheck, Umpire.Engine",
           "args": []
         },
@@ -2175,6 +2187,273 @@
         {
           "kind": "Use",
           "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Blocks.Slices.FindBlocks.LibrarySources, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Blocks/Slices/FindBlocks/LibrarySources.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Domain.Shared.ProjectSources, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Domain.Shared.ProjectSources, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "With(System.Collections.Generic.IReadOnlyDictionary`2<System.String,Facts.Domain.Shared.ProjectSources>,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Facts.Domain.Shared.TypeSource, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "TypeOf(Umpire.CheckModel.TypeFacts,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyDictionary`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "With(System.Collections.Generic.IReadOnlyDictionary`2<System.String,Facts.Domain.Shared.ProjectSources>,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "OnDisk(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Read(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "TypeOf(Umpire.CheckModel.TypeFacts,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "With(System.Collections.Generic.IReadOnlyDictionary`2<System.String,Facts.Domain.Shared.ProjectSources>,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.TypeFacts, Umpire.Engine",
+          "args": [],
+          "access": "Internal",
+          "member": "TypeOf(Umpire.CheckModel.TypeFacts,System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "Blocks.Slices.FindBlocks.LibrarySources+LibraryFile, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.Dictionary`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Collections.IEnumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.FormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Directory, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.IOException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.IGrouping`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Math, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.UnauthorizedAccessException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Architecture.Source, Umpire.Architecture",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.Export.LibraryExport, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.FactsCache, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.FileFacts, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.ProjectFacts, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.TypeLocation, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.TypeName, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Config.StateLayout, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Blocks.Slices.FindBlocks.LibrarySources+LibraryFile, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Blocks/Slices/FindBlocks/LibrarySources.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:private",
+        "sealed",
+        "record"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Implements",
+          "target": "System.IEquatable`1, netstandard",
+          "args": [
+            "Blocks.Slices.FindBlocks.LibrarySources+LibraryFile, Umpire.Engine"
+          ]
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,Umpire.CheckModel.FileFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Path"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.FileFacts, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,Umpire.CheckModel.FileFacts)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.FileFacts, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "Facts"
+        },
+        {
+          "kind": "Use",
+          "target": "Blocks.Slices.FindBlocks.LibrarySources+LibraryFile, Umpire.Engine",
           "args": []
         }
       ]
@@ -3024,7 +3303,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Build.Slices.BuildApp.BuildAppCommand, Umpire.Engine",
             "Build.Domain.Shared.BuildAppResult, Umpire.Engine"
@@ -4058,7 +4337,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Changes.Slices.FindBlockStamp.FindBlockStampCommand, Umpire.Engine",
             "Changes.Domain.Shared.BlockStampResult, Umpire.Engine"
@@ -4300,7 +4579,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Changes.Slices.WriteBlockStamp.WriteBlockStampCommand, Umpire.Engine",
             "Changes.Domain.Shared.StampResult, Umpire.Engine"
@@ -4695,7 +4974,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "CodeCheck.Slices.CheckCode.CheckCodeCommand, Umpire.Engine",
             "CodeCheck.Slices.CheckCode.CheckCodeResult, Umpire.Engine"
@@ -17819,7 +18098,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.BuildJob.BuildJobRequest, Umpire.Engine",
             "Jobs.Slices.BuildJob.BuildJobReport, Umpire.Engine"
@@ -18254,28 +18533,28 @@
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -18317,7 +18596,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.BundleJob.BundleJobRequest, Umpire.Engine",
             "Jobs.Slices.BundleJob.BundleJobReport, Umpire.Engine"
@@ -18593,7 +18872,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.CheckJob.CheckJobRequest, Umpire.Engine",
             "Jobs.Slices.CheckJob.CheckJobReport, Umpire.Engine"
@@ -19038,14 +19317,14 @@
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -19059,14 +19338,14 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.Boolean,System.String,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -19108,7 +19387,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+          "target": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Jobs.Slices.CompileJob.CompileJobRequest, Umpire.Engine",
             "Jobs.Slices.CompileJob.CompileJobReport, Umpire.Engine"
@@ -20452,7 +20731,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "LoadApp.Slices.LoadApp.LoadAppCommand, Umpire.Engine",
             "LoadApp.Domain.Shared.AppInput, Umpire.Engine"
@@ -21825,7 +22104,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.BundleFacts.BundleFactsCommand, Umpire.Engine",
             "Model.Slices.BundleFacts.BundleFactsResult, Umpire.Engine"
@@ -22145,7 +22424,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.CheckBlock.CheckBlockCommand, Umpire.Engine",
             "Model.Slices.CheckBlock.CheckBlockResult, Umpire.Engine"
@@ -22552,7 +22831,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.CheckCompilation.CheckCompilationCommand, Umpire.Engine",
             "Model.Slices.CheckCompilation.CheckCompilationResult, Umpire.Engine"
@@ -22940,7 +23219,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.ExportModel.ExportModelCommand, Umpire.Engine",
             "Model.Slices.ExportModel.ExportModelResult, Umpire.Engine"
@@ -23330,7 +23609,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.ReadSources.ReadSourcesCommand, Umpire.Engine",
             "Facts.Domain.Shared.SourceIndex, Umpire.Engine"
@@ -23691,7 +23970,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.ReadStamp.ReadStampCommand, Umpire.Engine",
             "Umpire.CheckModel.StampState, Umpire.Engine"
@@ -23905,7 +24184,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.SaveFacts.SaveFactsCommand, Umpire.Engine",
             "Model.Slices.SaveFacts.SaveFactsResult, Umpire.Engine"
@@ -24111,13 +24390,6 @@
           "args": [],
           "access": "Internal",
           "member": "LibraryPath(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "MappedRoot"
         },
         {
           "kind": "Expose",
@@ -24429,7 +24701,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Model.Slices.SaveStamp.SaveStampCommand, Umpire.Engine",
             "System.String, netstandard"
@@ -24785,7 +25057,7 @@
           "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24799,7 +25071,7 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24820,7 +25092,7 @@
           "target": "System.Nullable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24841,7 +25113,7 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String)"
+          "member": ".ctor(System.String,System.String,System.String,System.Nullable`1<Operations.Domain.Shared.ReportMode>,System.String,System.Boolean,System.String,System.String,System.Nullable`1<System.Boolean>,System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -24870,6 +25142,13 @@
           "args": [],
           "access": "Public",
           "member": "IgnoredFolders"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "LibraryRoot"
         },
         {
           "kind": "Expose",
@@ -26593,6 +26872,13 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
+          "access": "Internal",
+          "member": "OwnRootOutsideTheJob(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
           "access": "Public",
           "member": "Configs"
         },
@@ -26674,13 +26960,25 @@
           "member": "Use(System.String,System.String)"
         },
         {
+          "kind": "Expose",
+          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "OwnRootOutsideTheJob(System.String)"
+        },
+        {
           "kind": "Use",
           "target": "System.IO.Path, netstandard",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Config.RootConfig, Umpire.Kernels.Definition",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.BlockPath, Umpire.Engine",
           "args": []
         },
         {
@@ -26763,12 +27061,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
           "args": []
         }
       ]
@@ -35098,6 +35396,13 @@
           "args": [],
           "access": "Internal",
           "member": "Same(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "MappedRoot"
         },
         {
           "kind": "Expose",
@@ -50119,7 +50424,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
@@ -50132,14 +50437,14 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers.Commands",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers.Requests",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2, Umpire.Vsa.Handlers",
       "local": false,
       "paths": [],
       "tags": [],
@@ -50368,7 +50673,7 @@
       "relations": [
         {
           "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers.Commands",
+          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
           "args": [
             "Versions.Slices.CheckVersions.CheckVersionsCommand, Umpire.Engine",
             "Versions.Domain.Shared.CheckVersionsResult, Umpire.Engine"

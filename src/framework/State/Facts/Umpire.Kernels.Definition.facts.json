@@ -95,6 +95,13 @@
       ]
     },
     {
+      "ref": "System.Func`2, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.IEquatable`1, netstandard",
       "local": false,
       "paths": [],
@@ -930,13 +937,6 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsRoot(Umpire.Architecture.FolderAlias)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "IsTaken(Umpire.Architecture.Part,Umpire.Architecture.TypeFacts)"
         },
         {
@@ -1119,13 +1119,6 @@
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "FoldersOf(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
           "member": "InInnerBlock(System.String)"
         },
         {
@@ -1141,13 +1134,6 @@
           "args": [],
           "access": "Internal",
           "member": "PathsInBlock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Rest(Umpire.Architecture.FolderAlias,System.String)"
         },
         {
           "kind": "Expose",
@@ -1274,20 +1260,6 @@
           "args": [],
           "access": "Internal",
           "member": ".ctor(Umpire.Architecture.ResolvedDefinition,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.TypeFacts>,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<Umpire.Architecture.FolderAlias>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
-          "args": [],
-          "access": "Internal",
-          "member": "IsRoot(Umpire.Architecture.FolderAlias)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.FolderAlias, Umpire.Architecture",
-          "args": [],
-          "access": "Internal",
-          "member": "Rest(Umpire.Architecture.FolderAlias,System.String)"
         },
         {
           "kind": "Expose",
@@ -1514,6 +1486,13 @@
           "member": "Place(Umpire.Architecture.TypeFacts,System.Collections.Generic.List`1<Umpire.Architecture.Binding>,System.Collections.Generic.List`1<Umpire.Architecture.UnmappedType>)"
         },
         {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "ignored"
+        },
+        {
           "kind": "Use",
           "target": "System.Array, netstandard",
           "args": []
@@ -1580,17 +1559,12 @@
         },
         {
           "kind": "Use",
-          "target": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         },
         {
           "kind": "Use",
           "target": "Umpire.Utility.CompilerNames, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -2418,35 +2392,42 @@
           "target": "System.Boolean, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsOwn(System.String)"
+          "member": "IsOwn(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
           "target": "System.Collections.Generic.IEnumerable`1, netstandard",
           "args": [],
           "access": "Public",
-          "member": "FolderOf(System.Collections.Generic.IEnumerable`1<System.String>)"
+          "member": "FolderOf(Umpire.IO.IgnoredFolders,System.Collections.Generic.IEnumerable`1<System.String>)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "FolderPartsOf(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "IsOwn(System.String)"
+          "member": "IsOwn(System.String,Umpire.IO.IgnoredFolders)"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "FolderOf(System.Collections.Generic.IEnumerable`1<System.String>)"
+          "member": "FolderOf(Umpire.IO.IgnoredFolders,System.Collections.Generic.IEnumerable`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Internal",
+          "member": "IsOwn(System.String,Umpire.IO.IgnoredFolders)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "FolderOf(Umpire.IO.IgnoredFolders,System.Collections.Generic.IEnumerable`1<System.String>)"
         },
         {
           "kind": "Use",
@@ -2477,6 +2458,11 @@
           "kind": "Use",
           "target": "System.StringComparison, netstandard",
           "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "args": []
         }
       ]
     },
@@ -2501,13 +2487,6 @@
           "kind": "Expose",
           "target": "System.Boolean, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "IsSameOrUnder(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
           "access": "Public",
           "member": "SetsStatePath"
         },
@@ -2520,10 +2499,24 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IgnoredIn(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CommonFolderBelowRoot(System.Collections.Generic.List`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Internal",
-          "member": "IsSameOrUnder(System.String,System.String)"
+          "member": "CommonFolderBelowRoot(System.Collections.Generic.List`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -2536,15 +2529,15 @@
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
-          "access": "Internal",
-          "member": "Trimmed(System.String)"
+          "access": "Public",
+          "member": "ArchitectureKey"
         },
         {
           "kind": "Expose",
           "target": "System.String, netstandard",
           "args": [],
           "access": "Public",
-          "member": "ArchitectureKey"
+          "member": "Artifacts"
         },
         {
           "kind": "Expose",
@@ -2580,6 +2573,13 @@
           "args": [],
           "access": "Public",
           "member": "Folder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IgnoredIn(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Expose",
@@ -2666,23 +2666,15 @@
           "member": "DefinitionNameOf(Umpire.Config.UmpireConfig)"
         },
         {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.DirectoryInfo, netstandard",
-          "args": []
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "IgnoredIn(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>)"
         },
         {
           "kind": "Use",
           "target": "System.IO.File, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, netstandard",
           "args": []
         },
         {
@@ -2697,7 +2689,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparison, netstandard",
+          "target": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
           "args": []
         }
       ]
@@ -2982,6 +2979,575 @@
       "paths": [],
       "tags": [],
       "relations": []
+    },
+    {
+      "ref": "Umpire.IO.FolderWalk, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Paths/FolderWalk.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FindFolder(System.String,System.Func`2<System.String,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Up(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Func`2, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FindFolder(System.String,System.Func`2<System.String,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FindFile(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FindFolder(System.String,System.Func`2<System.String,System.Boolean>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Up(System.String)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.DirectoryInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.FileSystemInfo, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Paths/IgnoredFolders.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "sealed"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "HasDrive(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsListed(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ContainsFolder(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsBuildOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsInBuildOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsName(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "given"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DefaultList"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CurrentFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "HasDrive(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "IsListed(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Listed(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ParentFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Relative(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Slashed(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "buildOutput"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "given"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "listed"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ArtifactsKey"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "At(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Contains(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "ContainsFolder(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DefaultArtifacts"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "DefaultList"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsBuildOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsInBuildOutput(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsName(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "At(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.IO.IgnoredFolders, Umpire.Kernels.Definition",
+          "args": [],
+          "access": "Public",
+          "member": "Default"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparer, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.IO.PathText, Umpire.Kernels.Definition",
+      "local": true,
+      "paths": [
+        "Kernel/Definition/Paths/PathText.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "EndsInSeparator(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Equal(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsAtOrUnder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsInSlashFolder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsOutside(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsUnder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Char, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "separators"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Runtime.InteropServices.OSPlatform, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "caseInsensitivePlatforms"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CurrentFolder"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "EndsInSeparator(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Aliased(System.String,System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Equal(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "FoldersOf(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Full(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsAtOrUnder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsInSlashFolder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsOutside(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "IsUnder(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Normal(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Of(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "SlashOf(System.String,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringComparer, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Comparer"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.StringComparison, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Comparison"
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.Path, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Int32, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.Enumerable, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Runtime.InteropServices.RuntimeInformation, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringSplitOptions, netstandard",
+          "args": []
+        }
+      ]
     },
     {
       "ref": "Umpire.Kernels.ApiDefinition, Umpire.Kernels.Definition",
@@ -4714,108 +5280,6 @@
       ]
     },
     {
-      "ref": "Umpire.Utility.BuildOutput, Umpire.Kernels.Definition",
-      "local": true,
-      "paths": [
-        "Kernel/Definition/Paths/BuildOutput.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Contains(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsFolder(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsIgnored(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "separators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "ArtifactsFolder"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "folders"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Contains(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsFolder(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsIgnored(System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
       "ref": "Umpire.Utility.CompilerNames, Umpire.Kernels.Definition",
       "local": true,
       "paths": [
@@ -4849,125 +5313,6 @@
         {
           "kind": "Use",
           "target": "System.StringComparison, netstandard",
-          "args": []
-        }
-      ]
-    },
-    {
-      "ref": "Umpire.Utility.RelativePath, Umpire.Kernels.Definition",
-      "local": true,
-      "paths": [
-        "Kernel/Definition/Paths/RelativePath.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
-      "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "EndsInSeparator(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsOutside(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsUnder(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Char, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "separators"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Runtime.InteropServices.OSPlatform, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "caseInsensitivePlatforms"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "EndsInSeparator(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsOutside(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "IsUnder(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Of(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.StringComparison, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Comparison"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.InteropServices.RuntimeInformation, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringSplitOptions, netstandard",
           "args": []
         }
       ]

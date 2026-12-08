@@ -136,6 +136,20 @@
       "relations": []
     },
     {
+      "ref": "Microsoft.AspNetCore.Http.HttpResponse, Microsoft.AspNetCore.Http.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Microsoft.AspNetCore.Http.IHeaderDictionary, Microsoft.AspNetCore.Http.Features",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Microsoft.AspNetCore.Http.IResult, Microsoft.AspNetCore.Http.Abstractions",
       "local": false,
       "paths": [],
@@ -213,6 +227,13 @@
       "relations": []
     },
     {
+      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Microsoft.Extensions.Hosting.IHostApplicationLifetime, Microsoft.Extensions.Hosting.Abstractions",
       "local": false,
       "paths": [],
@@ -221,13 +242,6 @@
     },
     {
       "ref": "Microsoft.Extensions.Hosting.IHostLifetime, Microsoft.Extensions.Hosting.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.Logging.LoggerExtensions, Microsoft.Extensions.Logging.Abstractions",
       "local": false,
       "paths": [],
       "tags": [],
@@ -248,13 +262,6 @@
       "relations": []
     },
     {
-      "ref": "System.Collections.Generic.Dictionary`2, System.Collections",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
       "local": false,
       "paths": [],
@@ -262,14 +269,14 @@
       "relations": []
     },
     {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
+      "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
       "relations": []
     },
     {
-      "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
+      "ref": "System.Collections.Generic.KeyValuePair`2, System.Runtime",
       "local": false,
       "paths": [],
       "tags": [],
@@ -367,6 +374,13 @@
       "relations": []
     },
     {
+      "ref": "System.Reflection.PropertyInfo, System.Runtime",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Runtime.CompilerServices.TaskAwaiter, System.Runtime",
       "local": false,
       "paths": [],
@@ -402,13 +416,6 @@
       "relations": []
     },
     {
-      "ref": "System.StringComparer, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
       "ref": "System.StringComparison, System.Runtime",
       "local": false,
       "paths": [],
@@ -431,13 +438,6 @@
     },
     {
       "ref": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
       "local": false,
       "paths": [],
       "tags": [],
@@ -626,6 +626,13 @@
           "target": "Microsoft.AspNetCore.Http.HttpContext, Microsoft.AspNetCore.Http.Abstractions",
           "args": [],
           "access": "Internal",
+          "member": "Admit(Microsoft.AspNetCore.Http.HttpContext,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.AspNetCore.Http.HttpContext, Microsoft.AspNetCore.Http.Abstractions",
+          "args": [],
+          "access": "Internal",
           "member": "Handle(Microsoft.AspNetCore.Http.HttpContext)"
         },
         {
@@ -672,10 +679,24 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Admit(Microsoft.AspNetCore.Http.HttpContext,System.Type)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Void, System.Runtime",
           "args": [],
           "access": "Internal",
           "member": "Map(Microsoft.AspNetCore.Builder.WebApplication,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "Admit(Microsoft.AspNetCore.Http.HttpContext,System.Type)"
         },
         {
           "kind": "Expose",
@@ -701,6 +722,16 @@
         },
         {
           "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.HttpResponse, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.IHeaderDictionary, Microsoft.AspNetCore.Http.Features",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Microsoft.AspNetCore.Http.Results, Microsoft.AspNetCore.Http.Results",
           "args": []
         },
@@ -716,7 +747,12 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
+          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.Extensions.Primitives.StringValues, Microsoft.Extensions.Primitives",
           "args": []
         },
         {
@@ -741,22 +777,147 @@
         },
         {
           "kind": "Use",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Hosts.Web.HttpEffect, Umpire.Hosts.Web",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.Hosts.Web.HttpValues, Umpire.Hosts.Web",
           "args": []
         },
         {
           "kind": "Use",
-          "target": "Umpire.Kernels.Operation, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.OperationSends, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Handlers.Bus, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.ISerializer, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.Serialized, Umpire.Kernels",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
+          "args": []
+        }
+      ]
+    },
+    {
+      "ref": "Umpire.Hosts.Web.HttpEffect, Umpire.Hosts.Web",
+      "local": true,
+      "paths": [
+        "Hosts/Web/HttpEffect.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:internal",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.BindingFlags, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Statics"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Admit(System.String,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "EffectMember"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "MethodOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "WrongMethodCode"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "Admit(System.String,System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Type, System.Runtime",
+          "args": [],
+          "access": "Internal",
+          "member": "MethodOf(System.Type)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
+          "args": [],
+          "access": "Internal",
+          "member": "Admit(System.String,System.Type)"
+        },
+        {
+          "kind": "Use",
+          "target": "Microsoft.AspNetCore.Http.HttpMethods, Microsoft.AspNetCore.Http.Abstractions",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.MemberInfo, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.PropertyInfo, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
           "args": []
         }
       ]
@@ -801,13 +962,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Exception, System.Runtime",
           "args": [],
           "access": "Internal",
@@ -815,17 +969,17 @@
         },
         {
           "kind": "Expose",
-          "target": "System.String, System.Runtime",
+          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
           "args": [],
           "access": "Internal",
-          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+          "member": "Body(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
           "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
           "args": [],
           "access": "Internal",
-          "member": "Body(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
+          "member": "Read(Microsoft.AspNetCore.Http.HttpRequest,System.Threading.CancellationToken)"
         },
         {
           "kind": "Expose",
@@ -867,7 +1021,7 @@
         },
         {
           "kind": "Use",
-          "target": "System.Collections.Generic.Dictionary`2, System.Collections",
+          "target": "System.Collections.Generic.KeyValuePair`2, System.Runtime",
           "args": []
         },
         {
@@ -877,7 +1031,17 @@
         },
         {
           "kind": "Use",
-          "target": "System.StringComparer, System.Runtime",
+          "target": "System.Linq.Enumerable, System.Linq",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.String, System.Runtime",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.StringComparison, System.Runtime",
           "args": []
         },
         {
@@ -888,11 +1052,6 @@
         {
           "kind": "Use",
           "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Nodes.JsonValue, System.Text.Json",
           "args": []
         }
       ]
@@ -1283,11 +1442,6 @@
         },
         {
           "kind": "Use",
-          "target": "Microsoft.Extensions.Logging.LoggerExtensions, Microsoft.Extensions.Logging.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
           "target": "System.InvalidOperationException, System.Runtime",
           "args": []
         },
@@ -1355,11 +1509,6 @@
           "kind": "Use",
           "target": "Umpire.Kernels.HostWork, Umpire.Kernels",
           "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.OperationSends, Umpire.Kernels",
-          "args": []
         }
       ]
     },
@@ -1405,14 +1554,7 @@
       "relations": []
     },
     {
-      "ref": "Umpire.Kernels.Operation, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.OperationSends, Umpire.Kernels",
+      "ref": "Umpire.Messages.Contracts.Effect, Umpire.Messages.Contracts",
       "local": false,
       "paths": [],
       "tags": [],
@@ -1433,6 +1575,27 @@
       "relations": []
     },
     {
+      "ref": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.Bus, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "Umpire.Messages.Handlers.ScopeContext, Umpire.Kernels",
       "local": false,
       "paths": [],
@@ -1441,6 +1604,27 @@
     },
     {
       "ref": "Umpire.Messages.Handlers.ScopeRouting, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.ISerializer, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.Serialized, Umpire.Kernels",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
       "local": false,
       "paths": [],
       "tags": [],
