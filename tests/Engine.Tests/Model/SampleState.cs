@@ -3,6 +3,7 @@ namespace CheckModel.Tests;
 using StateHelpers;
 using Umpire.CheckModel;
 using Umpire.Config;
+using Umpire.IO;
 
 static class SampleState {
     public const string DefinitionProject = "Sample.Definition";
@@ -20,8 +21,7 @@ static class SampleState {
         var facts = layout.FactsFile(DefinitionProject, null, null);
         StateText.Save(facts, ProjectFacts.Of(DefinitionProject, files));
         var file = layout.DefinitionFile(name);
-        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        File.WriteAllText(file, data.Write(name));
+        SafeFile.Write(file, data.Write(name), touches: true);
         File.SetLastWriteTimeUtc(file, File.GetLastWriteTimeUtc(facts).AddSeconds(1));
     }
 }

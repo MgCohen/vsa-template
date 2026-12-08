@@ -10,6 +10,7 @@ public sealed class BlockStampTests {
     [Test]
     public async Task A_second_run_skips_a_block_that_did_not_change_and_a_used_block_with_its_own_state_gets_no_stamp() {
         var engine = Repo.Path("src", "engine");
+        using var engineStamps = FixtureLock.Take("engine");
         Delete(engine);
         Delete(pack);
 
@@ -27,6 +28,7 @@ public sealed class BlockStampTests {
     [Test]
     public async Task A_block_with_an_error_gets_no_stamp() {
         var app = Repo.Path("tests", "Fixtures", "TwoApps");
+        using var appStamps = FixtureLock.Take("TwoApps");
         Delete(app);
 
         var result = await RunEngineTests.Run(block: app);

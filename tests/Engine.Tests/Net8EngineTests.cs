@@ -14,6 +14,7 @@ public sealed class Net8EngineTests {
         var bin = TempFolder.Create();
         try {
             TempFolder.Copy(EngineBin(), bin);
+            using var engineStamps = FixtureLock.Take("engine");
             RunEngineTests.DeleteBlockStamps(Repo.Path("src", "engine"));
 
             var run = dotnet.Run(null, "exec", Path.Combine(bin, "umpire-engine.dll"), "jobs", "build",
