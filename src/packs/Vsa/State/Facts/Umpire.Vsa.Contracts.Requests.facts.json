@@ -1,49 +1,35 @@
 {
-  "version": 8,
+  "version": 9,
+  "id": {"project": "Umpire.Vsa.Contracts.Requests"},
   "projectFile": "Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
   "types": [
     {
-      "ref": "System.Object, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Object@netstandard"
     },
     {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Contracts.Requests",
-      "local": true,
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts"
     },
     {
-      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1, Umpire.Vsa.Contracts.Requests",
-      "local": true,
+      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1",
       "paths": ["Kernel/Contracts/Requests/IRequest.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        {"kind": "Implements", "target": "Umpire.Messages.Contracts.IMessage`1, Umpire.Messages.Contracts", "args": []},
-        {"kind": "Use", "target": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests", "args": []}
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Contracts.Requests.IResponse"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Contracts.Requests.IResponse, Umpire.Vsa.Contracts.Requests",
-      "local": true,
+      "ref": "Umpire.Vsa.Contracts.Requests.IResponse",
       "paths": ["Kernel/Contracts/Requests/IResponse.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"],
-      "relations": []
+      "tags": ["kind:interface", "visibility:public", "abstract"]
     }
-  ],
-  "id": {"project": "Umpire.Vsa.Contracts.Requests"}
+  ]
 }

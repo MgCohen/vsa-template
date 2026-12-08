@@ -1,273 +1,150 @@
 {
-  "version": 8,
+  "version": 9,
+  "id": {"project": "Umpire.Vsa.Composition"},
   "projectFile": "Kernel/Composition/Umpire.Vsa.Composition.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
   "types": [
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions"
     },
     {
-      "ref": "System.Collections.Generic.IEnumerable`1, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Collections.Generic.IEnumerable`1@netstandard"
     },
     {
-      "ref": "System.Int32, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Int32@netstandard"
     },
     {
-      "ref": "System.Object, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Object@netstandard"
     },
     {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard"
     },
     {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Composition",
-      "local": true,
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
       "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "System.Runtime.CompilerServices.TaskAwaiter`1, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Runtime.CompilerServices.TaskAwaiter`1@netstandard"
     },
     {
-      "ref": "System.String, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.String@netstandard"
     },
     {
-      "ref": "System.Threading.CancellationToken, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Threading.CancellationToken@netstandard"
     },
     {
-      "ref": "System.Threading.Tasks.Task`1, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Threading.Tasks.Task`1@netstandard"
     },
     {
-      "ref": "System.Void, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "System.Void@netstandard"
     },
     {
-      "ref": "Umpire.Kernels.AppTypes, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Kernels.AppTypes@Umpire.Kernels"
     },
     {
-      "ref": "Umpire.Kernels.Kernel, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.Kernel@Umpire.Kernels",
       "relations": [
-        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Kernels.LocalHost, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Kernels.LocalHost@Umpire.Kernels"
     },
     {
-      "ref": "Umpire.Kernels.LocalHostApps, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Kernels.LocalHostApps@Umpire.Kernels"
     },
     {
-      "ref": "Umpire.Kernels.Module, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
       "relations": [
-        {"kind": "Base", "target": "System.Object, netstandard", "args": []}
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Kernels.ModuleSettings, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Kernels.ModuleSettings@Umpire.Kernels"
     },
     {
-      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
     },
     {
-      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts"
     },
     {
-      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts"
     },
     {
-      "ref": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
     },
     {
-      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
     },
     {
-      "ref": "Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa.Composition",
-      "local": true,
+      "ref": "Umpire.Vsa.Composition.LocalRequests",
       "paths": ["Kernel/Composition/LocalRequests.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {"kind": "Base", "target": "System.Object, netstandard", "args": []},
-        {"kind": "Expose", "target": "System.Threading.CancellationToken, netstandard", "args": [], "access": "Public", "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"},
-        {"kind": "Expose", "target": "System.Threading.Tasks.Task`1, netstandard", "args": [], "access": "Public", "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"},
-        {"kind": "Expose", "target": "Umpire.Kernels.LocalHost, Umpire.Kernels", "args": [], "access": "Public", "member": "Send(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>)"},
-        {"kind": "Expose", "target": "Umpire.Kernels.LocalHost, Umpire.Kernels", "args": [], "access": "Public", "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"},
-        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts", "args": [], "access": "Internal", "member": "ResultOf(Umpire.Messages.Contracts.IMessageResult)"},
-        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "Send(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>)"},
-        {"kind": "Expose", "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"},
-        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Internal", "member": "ResultOf(Umpire.Messages.Contracts.IMessageResult)"},
-        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "Send(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>)"},
-        {"kind": "Expose", "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts", "args": [], "access": "Public", "member": "SendAsync(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"},
-        {"kind": "Use", "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, netstandard", "args": []},
-        {"kind": "Use", "target": "System.Runtime.CompilerServices.TaskAwaiter`1, netstandard", "args": []},
-        {"kind": "Use", "target": "Umpire.Kernels.LocalHostApps, Umpire.Kernels", "args": []},
-        {"kind": "Use", "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts", "args": []},
-        {"kind": "Use", "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts", "args": []}
+        "base System.Object@netstandard",
+        "expose:public:'SendAsync(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'Send(Umpire.Kernels.LocalHost,Umpire.Messages.Contracts.IRequest`1<TResponse>)' Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'ResultOf(Umpire.Messages.Contracts.IMessageResult)' Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard",
+        "use System.Runtime.CompilerServices.TaskAwaiter`1@netstandard",
+        "use Umpire.Kernels.LocalHostApps@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition",
-      "local": true,
+      "ref": "Umpire.Vsa.Composition.Plugin",
       "paths": ["Kernel/Composition/Plugin.cs"],
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {"kind": "Base", "target": "Umpire.Kernels.Module, Umpire.Kernels", "args": []},
-        {"kind": "Expose", "target": "System.Int32, netstandard", "args": [], "access": "Public", "member": "Order"}
+        "base Umpire.Kernels.Module@Umpire.Kernels",
+        "expose:public:'Order' System.Int32@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.Plugin`1, Umpire.Vsa.Composition",
-      "local": true,
+      "ref": "Umpire.Vsa.Composition.Plugin`1",
       "paths": ["Kernel/Composition/PluginOfTSettings.cs"],
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {"kind": "Base", "target": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition", "args": []},
-        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Internal", "member": "InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)"},
-        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
-        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,TSettings)"},
-        {"kind": "Expose", "target": "System.Collections.Generic.IEnumerable`1, netstandard", "args": [], "access": "Public", "member": "Validate(TSettings)"},
-        {"kind": "Expose", "target": "System.String, netstandard", "args": [], "access": "Public", "member": "Validate(TSettings)"},
-        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Internal", "member": "InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)"},
-        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"},
-        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,TSettings)"},
-        {"kind": "Expose", "target": "Umpire.Kernels.ModuleSettings, Umpire.Kernels", "args": [], "access": "Internal", "member": "InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)"}
+        "base Umpire.Vsa.Composition.Plugin",
+        "expose:internal:'InstallWith(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings@Umpire.Kernels",
+        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,TSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
+        "expose:public:'Validate(TSettings)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-      "local": true,
+      "ref": "Umpire.Vsa.Composition.VsaKernel",
       "paths": ["Kernel/VsaKernel.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        {"kind": "Base", "target": "Umpire.Kernels.Kernel, Umpire.Kernels", "args": []},
-        {"kind": "Expose", "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
-        {"kind": "Expose", "target": "System.Void, netstandard", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
-        {"kind": "Expose", "target": "Umpire.Kernels.AppTypes, Umpire.Kernels", "args": [], "access": "Public", "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"},
-        {"kind": "Use", "target": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers", "args": []},
-        {"kind": "Use", "target": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers.Events", "args": []},
-        {"kind": "Use", "target": "Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers", "args": []},
-        {"kind": "Use", "target": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters", "args": []},
-        {"kind": "Use", "target": "Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa.Presenters", "args": []}
+        "base Umpire.Kernels.Kernel@Umpire.Kernels",
+        "expose:public:'Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "use Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers",
+        "use Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers.Events",
+        "use Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers",
+        "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters",
+        "use Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions@Umpire.Vsa.Presenters"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers"
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers.Events",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers.Events"
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions@Umpire.Vsa.Handlers"
     },
     {
-      "ref": "Umpire.Vsa.Presenters.Presenter, Umpire.Vsa.Presenters",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters"
     },
     {
-      "ref": "Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions, Umpire.Vsa.Presenters",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
+      "ref": "Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions@Umpire.Vsa.Presenters"
     }
-  ],
-  "id": {"project": "Umpire.Vsa.Composition"}
+  ]
 }
