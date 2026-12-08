@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace EngineCore.Tests;
 
 using Umpire.Config;
@@ -40,14 +42,14 @@ public sealed class IgnoredFoldersTests {
 
     [Test]
     public void The_root_config_sets_the_artifacts_folder() {
-        var root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), Path.GetRandomFileName())).FullName;
+        var root = TempFolder.Create();
         try {
             File.WriteAllText(Path.Combine(root, ".umpireconfig"), "[umpire.paths]\nartifacts = \"build/out\"\n");
             var ignored = RootConfig.IgnoredIn(Directory.CreateDirectory(Path.Combine(root, "Shop")).FullName);
             Assert.That(ignored.IsName("out"), Is.True);
             Assert.That(ignored.IsName("artifacts"), Is.False);
         } finally {
-            Directory.Delete(root, true);
+            TempFolder.Delete(root);
         }
     }
 
@@ -63,9 +65,13 @@ public sealed class IgnoredFoldersTests {
     [Test]
     public void A_listed_folder_outside_the_root_is_ignored() {
         var other = Path.GetRandomFileName();
-        var root = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        var ignored = RootConfig.IgnoredIn(root, [$"../{other}/Shared"]);
-        Assert.That(ignored.Contains($"../{other}/Shared/X.cs"), Is.True);
-        Assert.That(ignored.Contains(Path.Combine(root, "Lib", "X.cs")), Is.False);
+        var root = TempFolder.Create();
+        try {
+            var ignored = RootConfig.IgnoredIn(root, [$"../{other}/Shared"]);
+            Assert.That(ignored.Contains($"../{other}/Shared/X.cs"), Is.True);
+            Assert.That(ignored.Contains(Path.Combine(root, "Lib", "X.cs")), Is.False);
+        } finally {
+            TempFolder.Delete(root);
+        }
     }
 }

@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace EngineCore.Tests;
 
 using System.Text;
@@ -9,8 +11,7 @@ using Microsoft.CodeAnalysis.Text;
 sealed class ProjectFolder : IDisposable {
     ProjectFolder(string block) {
         Root = block;
-        Output = block + "-out";
-        Directory.CreateDirectory(Output);
+        Output = TempFolder.Create();
         Write("global.json", "{}");
     }
 
@@ -18,8 +19,7 @@ sealed class ProjectFolder : IDisposable {
 
     public string Output { get; }
 
-    public static ProjectFolder Create() =>
-        new(Path.Combine(Path.GetTempPath(), "umpire-project-" + Guid.NewGuid().ToString("N")[..8]));
+    public static ProjectFolder Create() => new(TempFolder.Create());
 
     public string Write(string relativePath, string text) {
         var path = Path.Combine(Root, relativePath);
@@ -46,13 +46,8 @@ sealed class ProjectFolder : IDisposable {
     }
 
     public void Dispose() {
-        foreach (var folder in new[] { Root, Output }) {
-            try {
-                Directory.Delete(folder, recursive: true);
-            } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
-                TestContext.Progress.WriteLine($"The test could not delete {folder}: {e.Message}");
-            }
-        }
+        TempFolder.Delete(Root);
+        TempFolder.Delete(Output);
     }
 
     static IEnumerable<MetadataReference> References() =>

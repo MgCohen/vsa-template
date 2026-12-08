@@ -77,7 +77,7 @@ public sealed class OneLineBuildTests {
             Assert.That(run.Succeeded, Is.True, run.Output);
             Assert.That(run.Output, Does.Not.Contain("CS0436"), run.Output);
         } finally {
-            Directory.Delete(folder, true);
+            TempFolder.Delete(folder);
         }
     }
 
@@ -258,7 +258,7 @@ public sealed class OneLineBuildTests {
             Assert.That(definitions.Output, Does.Not.Contain("Umpire.Vsa"), definitions.Output);
             Assert.That(assets, Does.Contain("\"Umpire/").And.Not.Contain("\"Umpire.Vsa/"));
         } finally {
-            Directory.Delete(folder, true);
+            TempFolder.Delete(folder);
         }
     }
 

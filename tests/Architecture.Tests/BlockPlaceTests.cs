@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace EngineCore.Tests;
 
 using Umpire.Architecture;
@@ -24,10 +26,10 @@ public sealed class BlockPlaceTests {
     string block = "";
 
     [SetUp]
-    public void CreateBlock() => block = Directory.CreateTempSubdirectory("umpire-places-").FullName;
+    public void CreateBlock() => block = TempFolder.Create();
 
     [TearDown]
-    public void DeleteBlock() => Directory.Delete(block, recursive: true);
+    public void DeleteBlock() => TempFolder.Delete(block);
 
     [Test]
     public void A_type_in_an_inner_block_binds_to_its_place_and_not_to_the_outer_parts() {

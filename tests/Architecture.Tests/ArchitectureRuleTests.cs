@@ -1,3 +1,5 @@
+using Tests.Shared;
+
 namespace EngineCore.Tests;
 
 using System.Reflection;
@@ -42,7 +44,7 @@ public sealed class ArchitectureRuleTests {
 
     [Test]
     public void The_engine_reads_the_nearest_config_file_above_the_block_folder() {
-        var root = Directory.CreateTempSubdirectory("umpire-config").FullName;
+        var root = TempFolder.Create();
         try {
             var block = Directory.CreateDirectory(Path.Combine(root, "App", "Block")).FullName;
             File.WriteAllText(Path.Combine(root, "App", UmpireConfig.FileName), "umpire.UMP020303.severity = \"none\"");
@@ -52,7 +54,7 @@ public sealed class ArchitectureRuleTests {
 
             Assert.That(settings.SeverityOf(RuleCodes.WrongTrait, FindingSeverity.Error), Is.Null);
         } finally {
-            Directory.Delete(root, recursive: true);
+            TempFolder.Delete(root);
         }
     }
 
