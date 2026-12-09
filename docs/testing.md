@@ -137,17 +137,25 @@ dotnet test --project tests/Browser.Tests --no-build
    The first table gives the wall time of each test project. The longest project sets the time of the full set. The other two tables give the sum of the test times of each class and the time of each test.
 3. Look first at the classes that build. A build takes 1 to 40 s, and a code test takes less than 0.1 s. To make a set faster, change the build tests, not the code tests.
 
-## Times on 2026-11-28
+## Times at stop-1
 
-Measured on a 4-core machine with a warm feed and the shared compiler on. The full set has 2,168 tests (11 skipped).
+The full set has 2,225 tests (4 skipped on CI). CI runs it on Linux with 4 vCPU and takes 7 to 9 min. The local times come from a full run on 2026-12-06 on a 4-core machine (2,247 tests).
 
-| Value | Before the test cleanup | After the test cleanup |
-|---|---|---|
-| Full set, wall time | 4 min 27 s | 3 min 34 s and 3 min 35 s (two runs) |
-| Full set, new feed | | 4 min 20 s |
-| Engine.Tests | 239 s (ParityTests 198 s, one case at a time) | 166 s (the Parity cases at the same time) |
-| Rules.Tests | 223 s (DefinitionBuildTests 135 s) | 153 s (the build classes at the same time) |
-| ParityTests alone | 2 min 48 s wall, 2 min 57 s CPU | 1 min 26 s wall, 2 min 17 s CPU |
-| Inner loop | | 53 s for 1,954 tests |
+| Project | Tests | Local wall (s) | CI run 1 | CI run 2 |
+|---|---|---|---|---|
+| Engine.Tests | 670 | 115 | 6 min 53 s | 8 min 40 s |
+| Cli.Tests | 174 | 101 | 4 min 20 s | 5 min 10 s |
+| Consumer.Tests | 47 | 45 | 3 min 31 s | 5 min 04 s |
+| Rules.Tests | 222 | 114 | 3 min 12 s | 3 min 40 s |
+| Release.Tests | 22 | 15 | 1 min 46 s | 2 min 00 s |
+| Architecture.Tests | 483 | 21 | 57 s | 1 min 23 s |
+| Composition.Tests | 287 | 5 | 5 s | 7 s |
+| Framework.Tests | 321 | 5 | 4 s | 6 s |
+| Notes.Tests, Ecs.Tests, App.Tests, Browser.Tests | 21 | 13 | 10 s | 15 s |
+| Full set | 2,247 | | 7 min 00 s | 8 min 41 s |
 
-The full set is limited by the CPU: three test projects (Engine.Tests, Rules.Tests and Cli.Tests) now take about the same time. More parallel classes did not make it faster (a test with the Cli cases at the same time took 3 min 54 s). To make it faster again, remove builds.
+- Engine.Tests sets the CI time: its 66 classes run one after the other.
+- 93 tests use 89% of the test time. Each one builds, packs or runs the engine.
+- The about 2,150 in-process tests take about 60 s in total.
+
+To make the full set faster, remove builds.
