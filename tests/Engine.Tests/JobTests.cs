@@ -11,6 +11,7 @@ using UmpireEngine;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class JobTests {
     static readonly string Notes = Repo.Path("tests", "Fixtures", "Notes");
     string root = "";
@@ -59,7 +60,7 @@ public sealed class JobTests {
 
     [Test]
     public async Task The_check_job_gives_the_findings_of_the_build_job_in_Notes() {
-        using var notes = FixtureLock.Take("Notes");
+        using var notes = EngineFixture.Take("Notes");
         var checkOnly = await RunEngineTests.Run(project: Notes);
 
         var withBuild = await RunEngineTests.Run(project: Notes, build: true);

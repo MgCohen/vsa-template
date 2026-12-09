@@ -1,3 +1,5 @@
+using System.Security.Cryptography;
+using System.Text;
 using Blocks;
 using Build;
 using Changes;
@@ -7,6 +9,7 @@ using Facts;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 using Jobs;
+using Jobs.Infrastructure;
 using Jobs.Slices.BuildJob;
 using Jobs.Slices.CheckJob;
 using LoadApp;
@@ -25,6 +28,7 @@ using UmpireEngine;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class RunEngineTests {
     const string RulesSkipped =
         "umpire-engine: UMP030002: ExportModel skipped, because an earlier operation failed.";
@@ -270,6 +274,7 @@ public sealed class RunEngineTests {
     [Test]
     public async Task The_build_job_runs_with_only_the_bin_and_the_block() {
         var bin = AppContext.BaseDirectory;
+        using var notes = EngineFixture.ForFolder(Notes);
         DeleteBlockStamps(Notes);
         string[] args = ["jobs", "build", "--bin", bin, "--block", Notes, "--mode", "Error"];
         var host = new EngineConsoleHost(args);
@@ -278,7 +283,8 @@ public sealed class RunEngineTests {
             using var scope = services.CreateScope();
 
             var result = await scope.ServiceProvider.GetRequiredService<IBus>()
-                .Publish(new BuildJobRequest(Project: "", Bin: bin, Block: Notes, Mode: ReportMode.Error));
+                .Publish(new BuildJobRequest(
+                    Project: "", Bin: bin, Block: Notes, Mode: ReportMode.Error, Findings: FindingsOf(bin, Notes)));
 
             Assert.That(result.Error, Is.Null, result.Error?.Message);
             var report = result.Value;
@@ -291,7 +297,7 @@ public sealed class RunEngineTests {
 
     internal static async Task<JobReport> ReportOfACheckThatRan(string? project = null) {
         var block = project ?? Notes;
-        using var fixture = FixtureLock.Take(Path.GetFileName(block));
+        using var fixture = EngineFixture.ForFolder(block);
         DeleteBlockStamps(block);
         var report = await Report(project: project);
         Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(FindBlockStampCommand.BlockSame),
@@ -332,15 +338,26 @@ public sealed class RunEngineTests {
         ReportMode? mode = ReportMode.Error, string ignoredFolders = "", string skip = "") {
         var declared = project is null ? block ?? Notes : "";
         var output = bin ?? AppContext.BaseDirectory;
+        var folder = project ?? declared;
+        using var fixture = EngineFixture.ForFolder(folder);
+        var findings = FindingsOf(output, folder);
         if (build) {
             var check = new CheckJobRequest(
-                project ?? declared, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
-                ProjectChecks: projectChecks);
+                folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
+                ProjectChecks: projectChecks, Findings: findings);
             return (await EngineTestApp.Publish(check)).Value;
         }
         var request = new BuildJobRequest(
-            project ?? declared, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
-            ProjectChecks: projectChecks);
+            folder, output, declared, mode, FailFast: failFast, Skip: skip, IgnoredFolders: ignoredFolders,
+            ProjectChecks: projectChecks, Findings: findings);
         return (await EngineTestApp.Publish(request)).Value;
+    }
+
+    static string FindingsOf(string bin, string folder) {
+        if (!Directory.Exists(bin)) {
+            return "";
+        }
+        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(folder)));
+        return Path.Combine(bin, $"{Convert.ToHexString(hash, 0, 6)}.{FindingsFile.Name}");
     }
 }

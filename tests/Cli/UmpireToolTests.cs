@@ -13,9 +13,9 @@ public sealed class UmpireToolTests {
     [OneTimeSetUp]
     public void MakeScaffolds() {
         scaffolds = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
-        var scaffoldEnv = EnvIn(scaffolds);
+        env = ToolEnv(Path.Combine(scaffolds, "home"));
         foreach (var name in scaffoldNames) {
-            Tool(scaffolds, scaffoldEnv, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages)
+            Tool(scaffolds, env, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages)
                 .EnsureSuccess();
         }
     }
@@ -24,10 +24,7 @@ public sealed class UmpireToolTests {
     public void DeleteScaffolds() => TempFolder.Delete(scaffolds);
 
     [SetUp]
-    public void SetUp() {
-        root = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
-        env = EnvIn(root);
-    }
+    public void SetUp() => root = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
 
     [TearDown]
     public void TearDown() => TempFolder.Delete(root);
@@ -209,9 +206,9 @@ public sealed class UmpireToolTests {
         Dotnet.Run(app, env, "build", "Shop.csproj").EnsureSuccess();
     }
 
-    static Dictionary<string, string> EnvIn(string folder) => new() {
+    static Dictionary<string, string> ToolEnv(string home) => new() {
         ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
-        ["DOTNET_CLI_HOME"] = Path.Combine(folder, "home"),
+        ["DOTNET_CLI_HOME"] = home,
     };
 
     static DotnetResult Tool(string folder, Dictionary<string, string> toolEnv, params string[] args) =>

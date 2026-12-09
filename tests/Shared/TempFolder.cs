@@ -19,18 +19,14 @@ public static class TempFolder {
     public static string Stable(string name) {
         var id = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(Repo.Root + "|" + name)))[..8].ToLowerInvariant();
         var path = Path.Combine(Base, $"s{id}");
-        if (TryDelete(path) is { } error) {
+        if (TryDelete(path, DeleteTries) is { } error) {
             throw new IOException($"The test could not empty its folder {path}.", error);
         }
         Directory.CreateDirectory(path);
         return path;
     }
 
-    public static void Delete(string path) {
-        if (TryDelete(path) is { } error) {
-            Console.Error.WriteLine($"The test could not delete {path}: {error.Message}");
-        }
-    }
+    public static void Delete(string path) => Delete(path, DeleteTries);
 
     public static void Copy(string from, string to, Func<string, bool>? skipFolder = null, bool keepTimes = false) {
         Directory.CreateDirectory(to);
@@ -53,7 +49,7 @@ public static class TempFolder {
         foreach (var folder in Directory.EnumerateDirectories(Base).Where(folder => !PathText.Equal(folder, keep))) {
             if (!Path.GetFileName(folder).StartsWith(LocalFeed.FeedPrefix, StringComparison.Ordinal)) {
                 if (Directory.GetLastWriteTimeUtc(folder) < before && NewestWriteIn(folder) < before) {
-                    Delete(folder);
+                    Delete(folder, tries: 1);
                 }
                 continue;
             }
@@ -66,13 +62,19 @@ public static class TempFolder {
         }
     }
 
+    static void Delete(string path, int tries) {
+        if (TryDelete(path, tries) is { } error) {
+            Console.Error.WriteLine($"The test could not delete {path}: {error.Message}");
+        }
+    }
+
     static bool DeleteUnusedFeed(string feed, DateTime before) {
         using var taken = FeedLock.TryTake(feed);
         if (taken is null || LastUse(feed) >= before) {
             return false;
         }
-        Delete(feed);
-        return true;
+        Delete(feed, tries: 1);
+        return !Directory.Exists(feed);
     }
 
     static void DeleteLock(string feed) {
@@ -89,18 +91,32 @@ public static class TempFolder {
 
     static bool IsBuildOutput(string folder) => buildOutputs.Contains(Path.GetFileName(folder));
 
-    static Exception? TryDelete(string path) {
+    static Exception? TryDelete(string path, int tries) {
         for (var attempt = 1; ; attempt++) {
             try {
                 if (Directory.Exists(path)) {
+                    ClearReadOnly(path);
                     Directory.Delete(path, recursive: true);
                 }
                 return null;
             } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
-                if (attempt == DeleteTries) {
+                if (attempt >= tries) {
                     return e;
                 }
                 Thread.Sleep(deleteWait);
+            }
+        }
+    }
+
+    static void ClearReadOnly(string folder) {
+        var options = new EnumerationOptions {
+            RecurseSubdirectories = true,
+            IgnoreInaccessible = true,
+            AttributesToSkip = FileAttributes.ReparsePoint,
+        };
+        foreach (var entry in new DirectoryInfo(folder).EnumerateFileSystemInfos("*", options)) {
+            if (entry.Attributes.HasFlag(FileAttributes.ReadOnly)) {
+                entry.Attributes &= ~FileAttributes.ReadOnly;
             }
         }
     }
