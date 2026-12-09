@@ -59,7 +59,8 @@ public sealed class DefinitionFindingTests {
 
     [Test]
     public async Task An_ignored_definition_that_no_build_loads_gives_no_UMP030513() {
-        var result = await RunEngineTests.Run(project: Blocks, bin: withoutAlpha, ignoredFolders: "App/Packs/Alpha/Definition");
+        var result = await RunEngineTests.Run(
+            project: Blocks, bin: withoutAlpha, ignoredFolders: "App/Packs/Alpha/Definition");
 
         Assert.That(result.Lines, Has.None.Contains("UMP030513"), string.Join(Environment.NewLine, result.Lines));
     }
