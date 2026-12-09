@@ -54,6 +54,15 @@ public sealed class CheckAfterTestsBuildTests {
         }
         """;
 
+    const string ShopApp = """
+        namespace Shop.Host;
+
+        using Umpire.Kernels;
+        using Umpire.Vsa.Composition;
+
+        public sealed class ShopApp : App<VsaKernel>;
+        """;
+
     const string SkippedCheck = "UMP030202";
     const string TraitFinding = "UMP020303";
     const string TestProjectFile = "App/Tests/One/One.Tests.csproj";
@@ -71,7 +80,7 @@ public sealed class CheckAfterTestsBuildTests {
         workspace = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "Shop"));
         File.Delete(Path.Combine(workspace.Root, "Directory.Build.props"));
         Write("Definition/ShopDefinition.cs", SealedAppTypes);
-        Write("App/ShopApp.cs", Type("Shop.Host", "public sealed class ShopApp : Umpire.Kernels.App<Umpire.Vsa.Composition.VsaKernel>;"));
+        Write("App/ShopApp.cs", ShopApp);
         Write("App/Program.cs", Entry);
         Write("App/Price.cs", Price(1));
         Write("App/Tests/Support/Support.csproj", Library);
@@ -91,7 +100,7 @@ public sealed class CheckAfterTestsBuildTests {
 
     [SetUp]
     public void RestoreTheBuiltState() {
-        Directory.Delete(workspace.Src, recursive: true);
+        TempFolder.Delete(workspace.Src);
         TempFolder.Copy(template, workspace.Src, _ => false, keepTimes: true);
     }
 
@@ -129,7 +138,8 @@ public sealed class CheckAfterTestsBuildTests {
 
     [Test]
     public void A_build_with_no_edit_after_the_first_build_changes_no_state_file() {
-        Assert.That(stateOfFirst.Keys, Has.Some.Contains("One.Tests.facts.json").And.Some.Contains("Support.facts.json"));
+        Assert.That(stateOfFirst.Keys,
+            Has.Some.Contains("One.Tests.facts.json").And.Some.Contains("Support.facts.json"));
         Assert.That(stateOfSecond, Is.EqualTo(stateOfFirst));
     }
 
@@ -155,6 +165,22 @@ public sealed class CheckAfterTestsBuildTests {
 
         Assert.That(EngineRuns.In(build), Is.EqualTo(2), build.Output);
         Assert.That(EngineRuns.In(next), Is.EqualTo(1), next.Output);
+        Assert.That(State(), Is.EqualTo(state));
+    }
+
+    [Test]
+    public void A_new_test_type_starts_the_engine_two_times_and_the_next_build_skips_the_check() {
+        Write("App/Tests/One/SealedProbe.cs", Type("Shop.Tests.One", "public sealed class SealedProbe;"));
+
+        var build = Build();
+        var state = State();
+        var next = Build();
+
+        Assert.That(EngineRuns.In(build), Is.EqualTo(2), build.Output);
+        Assert.That(state.Single(file => file.Key.Contains("One.Tests.facts.json", StringComparison.Ordinal)).Value,
+            Does.Contain("SealedProbe"));
+        Assert.That(EngineRuns.In(next), Is.EqualTo(1), next.Output);
+        Assert.That(next.Output, Does.Contain(SkippedCheck), next.Output);
         Assert.That(State(), Is.EqualTo(state));
     }
 
@@ -217,7 +243,8 @@ public sealed class CheckAfterTestsBuildTests {
             && line.Contains("OpenProbe", StringComparison.Ordinal));
 
     static Dictionary<string, string> Stamps(Dictionary<string, string> state) =>
-        state.Where(file => file.Key.StartsWith("Stamps", StringComparison.Ordinal)).ToDictionary(file => file.Key, file => file.Value);
+        state.Where(file => file.Key.StartsWith("Stamps", StringComparison.Ordinal))
+            .ToDictionary(file => file.Key, file => file.Value);
 
     string[] Markers() => Directory.GetFiles(Path.Combine(workspace.Src, "artifacts", "obj", "One.Tests"),
         "umpire-check-after-tests.marker", SearchOption.AllDirectories);

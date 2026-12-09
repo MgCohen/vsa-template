@@ -210,11 +210,14 @@
        project starts the engine one time. A library that the root project also references is an input: its compile starts
        the second run, which is not necessary, but safe. The target writes the marker file in the intermediate folder of the
        test project after the run. Each state of the marker is safe: with no marker, the run starts. A marker that is older
-       than the facts starts the run. After a failed run in the mode Error, the target writes no marker, so the next build
-       starts the run again. In the mode Warn, a run with findings writes the marker: the check of the root project in the
-       next build checks the block again, because a check with findings writes no stamp. The extra global property gives a
-       new instance of the root project, because MSBuild runs each target one time in one instance. Its value is the name of
-       the test project, so each test project of a block gets its own instance. UmpireCheckAfterTests=false turns it off. -->
+       than an input starts the run. A run with findings writes the marker, in the mode Warn and in the mode Error: the
+       check of the root project in the next build checks the block again, because a check with findings writes no stamp.
+       A run that cannot start or that stops with a crash (UMP030003 and UMP030004 as errors) writes no marker, so the next
+       build starts the run again. A limit: a project of the block that gives no reference DLL to the test project is not an
+       input, for example a reference with ReferenceOutputAssembly=false. Its compile after the first run starts no second
+       run, and the check of the next build reads its facts. The extra global property gives a new instance of the root
+       project, because MSBuild runs each target one time in one instance. Its value is the name of the test project, so
+       each test project of a block gets its own instance. UmpireCheckAfterTests=false turns it off. -->
   <PropertyGroup Condition="'$(UmpireTestProject)' == 'true'">
     <_UmpireCheckAfterTestsMarker>$(IntermediateOutputPath)umpire-check-after-tests.marker</_UmpireCheckAfterTestsMarker>
   </PropertyGroup>

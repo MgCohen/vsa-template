@@ -95,15 +95,15 @@ public sealed class TestProjectsCheckBuildTests {
 
     static void StartsTheSecondRunOnlyAfterACompile(Workspace workspace, int runsAfterAPublicType, string stateFolder,
         string parallel) {
-        DotnetResult Build() => workspace.Dotnet("build", "Shop.slnx", parallel);
-        Build().EnsureSuccess();
+        string[] build = ["build", "Shop.slnx", parallel];
+        workspace.Dotnet(build).EnsureSuccess();
         var first = StateFiles.Of(workspace, stateFolder);
-        var second = Build();
+        var second = workspace.Dotnet(build);
         var stateOfSecond = StateFiles.Of(workspace, stateFolder);
         Write(workspace, "App/Stock.cs", "namespace Shop.Host;\n\npublic sealed class Stock;\n");
-        var third = Build();
+        var third = workspace.Dotnet(build);
         var stateOfThird = StateFiles.Of(workspace, stateFolder);
-        var fourth = Build();
+        var fourth = workspace.Dotnet(build);
 
         Assert.Multiple(() => {
             Assert.That(EngineRuns.In(second), Is.EqualTo(1), second.Output);
