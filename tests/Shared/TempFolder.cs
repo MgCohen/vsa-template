@@ -109,7 +109,7 @@ public static class TempFolder {
     }
 
     static void ClearReadOnly(string folder) {
-        var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = 0 };
+        var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
         foreach (var entry in new DirectoryInfo(folder).EnumerateFileSystemInfos("*", options)) {
             if (entry.Attributes.HasFlag(FileAttributes.ReadOnly)) {
                 entry.Attributes &= ~FileAttributes.ReadOnly;
