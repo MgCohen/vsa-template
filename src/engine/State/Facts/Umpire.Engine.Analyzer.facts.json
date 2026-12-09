@@ -4252,6 +4252,13 @@
           "target": "Microsoft.CodeAnalysis.Compilation, Microsoft.CodeAnalysis",
           "args": [],
           "access": "Internal",
+          "member": "ConfigSearchFolders(Microsoft.CodeAnalysis.Compilation,System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Microsoft.CodeAnalysis.Compilation, Microsoft.CodeAnalysis",
+          "args": [],
+          "access": "Internal",
           "member": "HasErrors(Microsoft.CodeAnalysis.Compilation,System.Boolean,System.Boolean,System.Threading.CancellationToken)"
         },
         {
@@ -4487,6 +4494,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.List`1, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ConfigSearchFolders(Microsoft.CodeAnalysis.Compilation,System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Int32, netstandard",
           "args": [],
           "access": "Internal",
@@ -4498,6 +4512,13 @@
           "args": [],
           "access": "Internal",
           "member": "CheckProperty"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ConfigSearchFolders(Microsoft.CodeAnalysis.Compilation,System.String)"
         },
         {
           "kind": "Expose",

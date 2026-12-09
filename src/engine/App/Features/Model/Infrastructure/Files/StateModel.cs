@@ -47,6 +47,23 @@ public static class StateModel {
         StateFiles state, string block, IReadOnlyList<string>? projects = null, IReadOnlyList<string>? ignoredFolders = null) =>
         OwnOf(state, block, projects, projects is null ? null : RootConfig.IgnoredIn(block, ignoredFolders ?? []));
 
+    public static IReadOnlyList<SavedFacts> UsedBy(StateFiles state, string block) {
+        var byProject = state.Facts.ToLookup(s => s.ProjectFacts.Project, StringComparer.OrdinalIgnoreCase);
+        var used = new List<SavedFacts>(state.FactsOf(block));
+        var names = new HashSet<string>(used.Select(s => s.ProjectFacts.Project), StringComparer.OrdinalIgnoreCase);
+        var next = new Queue<SavedFacts>(used);
+        while (next.Count > 0) {
+            var references = next.Dequeue().ProjectFacts.References.Where(reference => names.Add(reference.Name));
+            foreach (var reference in references) {
+                foreach (var other in byProject[reference.Name]) {
+                    used.Add(other);
+                    next.Enqueue(other);
+                }
+            }
+        }
+        return used;
+    }
+
     static IReadOnlyList<SavedFacts> OwnOf(StateFiles state, string block, IReadOnlyList<string>? projects, IgnoredFolders? ignored) {
         var definition = state.DefinitionOf(block);
         var own = state.FactsOf(block).Where(s => !ReferenceEquals(s, definition));

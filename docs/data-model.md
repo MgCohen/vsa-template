@@ -339,11 +339,11 @@ The clean step (`StampFiles.Clean`) deletes each stamp whose folder does not exi
 | `run` | The job, the references, the ignored folders, the project checks |
 | `target` | The check entry of the block |
 | `definition` | The hash of the definition data file |
-| `facts` | `StampInput` (`name`, `hash`) of each facts file and each library file |
+| `facts` | `StampInput` (`name`, `hash`) of each facts file that the check binds (`StateModel.UsedBy`: the facts of the block and of the projects that they reference, also through other references), and of each facts file that cannot be read |
 | `config` | `StampInput` of the root config, the nearest config of the block, the job configs and each config below the block |
 | `bin` | `StampInput` of the definition DLLs, app DLLs, the `*.facts.json` files in the bin, Umpire versions, the definition folders of the block and its own definition folder |
 
-`StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. A facts file has no full path of the job root, so its hash is the same in each clone.
+`StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. A facts file has no full path of the job root, so its hash is the same in each clone. A DLL hash (`DllContent.Hash`) sets the build ids to zero first: the PE time stamp, the MVID, and the time stamp and the data of each debug entry (for example the PDB id and the PDB checksum). These ids come from the PDB, and the PDB of a Razor app has absolute paths, so the full file is different in each clone. The facts of an unrelated block are not an input, because a test project can build after the check of another block.
 
 ### Architecture
 

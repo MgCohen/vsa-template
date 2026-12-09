@@ -3778,6 +3778,265 @@
       ]
     },
     {
+      "ref": "Changes.Infrastructure.DllContent, Umpire.Engine",
+      "local": true,
+      "paths": [
+        "App/Features/Changes/Infrastructure/DllContent.cs"
+      ],
+      "tags": [
+        "kind:class",
+        "visibility:public",
+        "static"
+      ],
+      "relations": [
+        {
+          "kind": "Base",
+          "target": "System.Object, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Boolean, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.Byte[],System.Byte[],System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Clear(System.Byte[],System.Int32,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ClearAll(System.Byte[],System.Byte[],System.Int32,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ClearDebugEntries(System.Byte[],System.Reflection.PortableExecutable.PEHeaders)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.Byte[],System.Byte[],System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Byte, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "WithNoBuildIds(System.Byte[])"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Clear(System.Byte[],System.Int32,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ClearAll(System.Byte[],System.Byte[],System.Int32,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "CoffTimeStamp"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "DebugEntryDataPointer"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "DebugEntryDataSize"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "DebugEntrySize"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "DebugEntryTimeStamp"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Matches(System.Byte[],System.Byte[],System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Int32, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "PeHeaderPointer"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Reflection.PortableExecutable.PEHeaders, System.Reflection.Metadata",
+          "args": [],
+          "access": "Internal",
+          "member": "ClearDebugEntries(System.Byte[],System.Reflection.PortableExecutable.PEHeaders)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "Hash(System.String)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "Clear(System.Byte[],System.Int32,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ClearAll(System.Byte[],System.Byte[],System.Int32,System.Int32)"
+        },
+        {
+          "kind": "Expose",
+          "target": "System.Void, netstandard",
+          "args": [],
+          "access": "Internal",
+          "member": "ClearDebugEntries(System.Byte[],System.Reflection.PortableExecutable.PEHeaders)"
+        },
+        {
+          "kind": "Use",
+          "target": "System.ArgumentException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Array, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.BadImageFormatException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.BitConverter, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Exception, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Guid, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.File, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.IOException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.IO.MemoryStream, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.InvalidOperationException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Math, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Nullable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.Metadata.MetadataReader, System.Reflection.Metadata",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.Metadata.ModuleDefinition, System.Reflection.Metadata",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.Metadata.PEReaderExtensions, System.Reflection.Metadata",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.PortableExecutable.DirectoryEntry, System.Reflection.Metadata",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.PortableExecutable.PEHeader, System.Reflection.Metadata",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Reflection.PortableExecutable.PEReader, System.Reflection.Metadata",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.UnauthorizedAccessException, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.IO.FileHash, Umpire.Files",
+          "args": []
+        }
+      ]
+    },
+    {
       "ref": "Changes.Infrastructure.EngineBuild, Umpire.Engine",
       "local": true,
       "paths": [
@@ -3831,7 +4090,7 @@
         },
         {
           "kind": "Use",
-          "target": "Changes.Infrastructure.FileContent, Umpire.Engine",
+          "target": "Changes.Infrastructure.DllContent, Umpire.Engine",
           "args": []
         },
         {
@@ -4023,6 +4282,11 @@
           "args": [],
           "access": "Public",
           "member": "Of(Facts.Domain.Shared.BlockEntry,Facts.Domain.Shared.BinIndex,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Use",
+          "target": "Changes.Infrastructure.DllContent, Umpire.Engine",
+          "args": []
         },
         {
           "kind": "Use",
@@ -27580,6 +27844,13 @@
       "relations": []
     },
     {
+      "ref": "System.BitConverter, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Boolean, netstandard",
       "local": false,
       "paths": [],
@@ -27908,6 +28179,13 @@
       "relations": []
     },
     {
+      "ref": "System.IO.MemoryStream, netstandard",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.IO.Path, netstandard",
       "local": false,
       "paths": [],
@@ -28209,6 +28487,13 @@
       "relations": []
     },
     {
+      "ref": "System.Reflection.Metadata.ModuleDefinition, System.Reflection.Metadata",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
       "ref": "System.Reflection.Metadata.PEReaderExtensions, System.Reflection.Metadata",
       "local": false,
       "paths": [],
@@ -28294,6 +28579,27 @@
     },
     {
       "ref": "System.Reflection.PathAssemblyResolver, System.Reflection.MetadataLoadContext",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.PortableExecutable.DirectoryEntry, System.Reflection.Metadata",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.PortableExecutable.PEHeader, System.Reflection.Metadata",
+      "local": false,
+      "paths": [],
+      "tags": [],
+      "relations": []
+    },
+    {
+      "ref": "System.Reflection.PortableExecutable.PEHeaders, System.Reflection.Metadata",
       "local": false,
       "paths": [],
       "tags": [],
@@ -46078,13 +46384,6 @@
         },
         {
           "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Files(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
           "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
           "args": [],
           "access": "Internal",
@@ -46131,13 +46430,6 @@
           "args": [],
           "access": "Internal",
           "member": "Definition(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, netstandard",
-          "args": [],
-          "access": "Internal",
-          "member": "Files(System.String,System.String)"
         },
         {
           "kind": "Expose",
@@ -46302,6 +46594,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.Collections.Generic.IEnumerable`1, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.Exception, netstandard",
           "args": []
         },
@@ -46342,6 +46639,11 @@
         },
         {
           "kind": "Use",
+          "target": "System.StringComparison, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "System.UnauthorizedAccessException, netstandard",
           "args": []
         },
@@ -46352,7 +46654,17 @@
         },
         {
           "kind": "Use",
+          "target": "Umpire.CheckModel.FactsProblem, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
           "target": "Umpire.CheckModel.SavedDefinition, Umpire.Engine",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "Umpire.CheckModel.SavedFacts, Umpire.Engine",
           "args": []
         },
         {
@@ -47663,6 +47975,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.Collections.Generic.IReadOnlyList`1, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UsedBy(Umpire.CheckModel.StateFiles,System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Collections.Generic.KeyValuePair`2, netstandard",
           "args": [],
           "access": "Public",
@@ -47831,6 +48150,13 @@
         },
         {
           "kind": "Expose",
+          "target": "System.String, netstandard",
+          "args": [],
+          "access": "Public",
+          "member": "UsedBy(Umpire.CheckModel.StateFiles,System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "System.Text.RegularExpressions.Regex, netstandard",
           "args": [],
           "access": "Internal",
@@ -47957,6 +48283,13 @@
         },
         {
           "kind": "Expose",
+          "target": "Umpire.CheckModel.SavedFacts, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "UsedBy(Umpire.CheckModel.StateFiles,System.String)"
+        },
+        {
+          "kind": "Expose",
           "target": "Umpire.CheckModel.StateFiles, Umpire.Engine",
           "args": [],
           "access": "Internal",
@@ -48031,6 +48364,13 @@
           "args": [],
           "access": "Public",
           "member": "OwnOf(Umpire.CheckModel.StateFiles,System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
+        },
+        {
+          "kind": "Expose",
+          "target": "Umpire.CheckModel.StateFiles, Umpire.Engine",
+          "args": [],
+          "access": "Public",
+          "member": "UsedBy(Umpire.CheckModel.StateFiles,System.String)"
         },
         {
           "kind": "Expose",
@@ -48171,6 +48511,11 @@
         {
           "kind": "Use",
           "target": "System.Linq.IGrouping`2, netstandard",
+          "args": []
+        },
+        {
+          "kind": "Use",
+          "target": "System.Linq.ILookup`2, netstandard",
           "args": []
         },
         {

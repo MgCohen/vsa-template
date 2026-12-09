@@ -201,6 +201,36 @@
     <Warning Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookWarns)' == 'true'" Code="UMP030004" Text="$(_UmpireCrash)" />
   </Target>
 
+  <!-- A test project of a block builds after the root project, so the check of the root project read the old facts file of
+       the test project. After its build, the test project runs the check of the root project again, with the same
+       arguments: the Changes operation skips it when no input changed, and checks the block again when the facts of the
+       test project changed. Thus one build leaves State/ stable. The extra global property gives a new instance of the root
+       project, because MSBuild runs each target one time in one instance. UmpireCheckAfterTests=false turns it off. -->
+  <Target Name="_UmpireCheckAfterTests" AfterTargets="Build"
+          Condition="'$(UmpireTestProject)' == 'true' and '$(UmpireCheck)' != 'false' and '$(UmpireCheckAfterTests)' != 'false' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+    <PropertyGroup>
+      <_UmpireBlockRootDir>$([MSBuild]::NormalizeDirectory('$(_UmpireBlockRoot)'))</_UmpireBlockRootDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <_UmpireBlockRootReference Include="@(_MSBuildProjectReferenceExistent)"
+                                 Condition="'%(_MSBuildProjectReferenceExistent.RootDir)%(_MSBuildProjectReferenceExistent.Directory)' == '$(_UmpireBlockRootDir)'" />
+    </ItemGroup>
+    <MSBuild Projects="@(_UmpireBlockRootReference)" Targets="UmpireCheck" SkipNonexistentTargets="true" BuildInParallel="false"
+             Properties="%(_UmpireBlockRootReference.SetConfiguration);%(_UmpireBlockRootReference.SetPlatform);%(_UmpireBlockRootReference.SetTargetFramework);_UmpireCheckAfterTests=true"
+             RemoveProperties="%(_UmpireBlockRootReference.GlobalPropertiesToRemove)"
+             Condition="'@(_UmpireBlockRootReference)' != ''" />
+  </Target>
+  <!-- In the instance of the check after the tests, the references of the root project do not get _UmpireCheckAfterTests,
+       so they are the instances that the build already built, and the engine does not check itself again. -->
+  <Target Name="_UmpireCheckAfterTestsReferences" BeforeTargets="AssignProjectConfiguration"
+          Condition="'$(_UmpireCheckAfterTests)' == 'true'">
+    <ItemGroup>
+      <ProjectReference>
+        <GlobalPropertiesToRemove>%(ProjectReference.GlobalPropertiesToRemove);_UmpireCheckAfterTests</GlobalPropertiesToRemove>
+      </ProjectReference>
+    </ItemGroup>
+  </Target>
+
   <!-- umpire check gives its project in UmpireCheckProject. If that project does not run UmpireCheck, the build fails, so
        umpire check does not pass with no check. -->
   <Target Name="_UmpireCheckProjectRuns" AfterTargets="Build"

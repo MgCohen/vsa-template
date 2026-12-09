@@ -13,7 +13,7 @@ public static class EngineBuild {
         var folder = Path.GetDirectoryName(typeof(EngineBuild).Assembly.Location);
         var dlls = folder is { Length: > 0 } && Directory.Exists(folder)
             ? Directory.GetFiles(folder, UmpireDlls).OrderBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase)
-                .Select(dll => Path.GetFileName(dll) + "=" + FileContent.Hash(dll))
+                .Select(dll => Path.GetFileName(dll) + "=" + DllContent.Hash(dll))
             : [typeof(EngineBuild).Assembly.ManifestModule.ModuleVersionId.ToString()];
         return string.Join(",", [entry, .. dlls]);
     }
