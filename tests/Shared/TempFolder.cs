@@ -28,12 +28,6 @@ public static class TempFolder {
 
     public static void Delete(string path) => Delete(path, DeleteTries);
 
-    static void Delete(string path, int tries) {
-        if (TryDelete(path, tries) is { } error) {
-            Console.Error.WriteLine($"The test could not delete {path}: {error.Message}");
-        }
-    }
-
     public static void Copy(string from, string to, Func<string, bool>? skipFolder = null, bool keepTimes = false) {
         Directory.CreateDirectory(to);
         foreach (var file in Directory.EnumerateFiles(from)) {
@@ -65,6 +59,12 @@ public static class TempFolder {
             if (DeleteUnusedFeed(folder, before)) {
                 DeleteLock(folder);
             }
+        }
+    }
+
+    static void Delete(string path, int tries) {
+        if (TryDelete(path, tries) is { } error) {
+            Console.Error.WriteLine($"The test could not delete {path}: {error.Message}");
         }
     }
 
@@ -109,7 +109,11 @@ public static class TempFolder {
     }
 
     static void ClearReadOnly(string folder) {
-        var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = FileAttributes.ReparsePoint };
+        var options = new EnumerationOptions {
+            RecurseSubdirectories = true,
+            IgnoreInaccessible = true,
+            AttributesToSkip = FileAttributes.ReparsePoint,
+        };
         foreach (var entry in new DirectoryInfo(folder).EnumerateFileSystemInfos("*", options)) {
             if (entry.Attributes.HasFlag(FileAttributes.ReadOnly)) {
                 entry.Attributes &= ~FileAttributes.ReadOnly;
