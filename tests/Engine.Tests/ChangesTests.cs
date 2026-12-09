@@ -14,7 +14,7 @@ using UmpireEngine;
 
 namespace Engine.Tests;
 
-[NonParallelizable]
+[Parallelizable(ParallelScope.Self)]
 public sealed class ChangesTests {
     static readonly string notes = Repo.Path("tests", "Fixtures", "Notes");
     static readonly StampInputs inputs = new(
@@ -25,7 +25,7 @@ public sealed class ChangesTests {
 
     [SetUp]
     public void Delete() {
-        notesStamps = FixtureLock.Take("Notes");
+        notesStamps = EngineFixture.Take("Notes");
         RunEngineTests.DeleteBlockStamps(notes);
     }
 

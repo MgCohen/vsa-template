@@ -14,7 +14,7 @@ public sealed class Net8EngineTests {
         var bin = TempFolder.Create();
         try {
             TempFolder.Copy(EngineBin(), bin);
-            using var engineStamps = FixtureLock.Take("engine");
+            using var engineStamps = EngineFixture.Take("src");
             RunEngineTests.DeleteBlockStamps(Repo.Path("src", "engine"));
 
             var entries = DefinitionEntries.Read(Repo.Path("src", "engine"), EngineProject());
