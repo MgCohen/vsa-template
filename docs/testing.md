@@ -7,7 +7,7 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 | Set | When | Commands | Budget on 4 cores |
 |---|---|---|---|
 | None | During the edits of a plan step | | |
-| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | 1 min for the tests |
+| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | 1 min for the tests |
 | Full set | Local checks, before the draft PR, and one time on the top PR of a stack, after the rebase onto main (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
 | Done set | Before the done report of a worker | `pwsh scripts/done-gate.ps1` (see "The done gate"). CI runs the tests | 5 min, plus about 3 min if the main cache is new |
 
@@ -65,6 +65,7 @@ A new workspace or a new pack needs a reason. Prefer one workspace for a class: 
 | Category | Put it on | The inner loop |
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
+| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CommitStampTests` and `SharedCompilerTests` | Skips it |
 | `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.

@@ -107,14 +107,15 @@ When to run each set is in `docs/testing.md`. Times are from a 4-core machine wi
 
 | Set | When | Commands | Time |
 |---|---|---|---|
-| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
+| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
 | Full set | One time on the top PR of a stack, before the merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
 
 - `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. Put the category on each new class of this kind.
+- `[Category("Build")]` marks a test class that runs MSBuild or `dotnet build` on the repository or on a temporary project, with no local feed (`BundleSourceTests`, `CommitStampTests`, `SharedCompilerTests`). The inner loop skips it too.
 - A slow class with no shared state runs at the same time as the other slow classes (`[Parallelizable(ParallelScope.Self)]` or `ParallelScope.Children`). A class that changes a global state stays `[NonParallelizable]`. See `docs/testing.md`.
 - For the time of each test, add `--report-trx --results-directory artifacts/test-results`, then run `dotnet run scripts/testtimes/testtimes.cs -- artifacts/test-results`.
 - With the filter, some projects run no test. `--ignore-exit-code 8` accepts this result.
-- Filter one project in the same way, for example `dotnet test --project tests/Rules.Tests --no-build --filter "TestCategory!=Package"`.
+- Filter one project in the same way, for example `dotnet test --project tests/Rules.Tests --no-build --filter "TestCategory!=Package&TestCategory!=Build"`.
 
 If more than one agent works in this repository (for example in worktrees), obey these rules:
 
