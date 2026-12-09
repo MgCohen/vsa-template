@@ -107,7 +107,10 @@ public static class StateModel {
         var libraries = input.Libraries.Where(l => names.Add(l.Project)).Select(l => LoadedFacts.Of(block, l)).ToList();
         libraries.AddRange(Libraries(state, block, [.. loadedOwn, .. others], names, input));
         var facts = new List<LoadedFacts>([.. loadedOwn, .. others, .. libraries]);
-        var rest = RestOf(state, names, input.Target);
+        var used = new HashSet<string>(
+            UsedBy(state, block).Select(s => s.ProjectFacts.Project), StringComparer.OrdinalIgnoreCase);
+        var rest = RestOf(state, names, input.Target)
+            .Where(s => used.Contains(s.ProjectFacts.Project)).ToList();
         facts.AddRange(rest);
         var loadedProjects = new HashSet<string>(loadedOwn.Concat(others).Select(s => s.ProjectFacts.Project), StringComparer.OrdinalIgnoreCase);
         var shadowed = RestOf(state, loadedProjects, input.Target).Where(s => names.Contains(s.ProjectFacts.Project));

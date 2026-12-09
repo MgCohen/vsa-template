@@ -9,7 +9,7 @@ public sealed class ConfigSearchTests {
     [Test]
     public void A_project_with_only_a_shared_build_file_searches_from_its_project_folder() {
         using var temp = TempScope.Create();
-        var project = Directory.CreateDirectory(Path.Combine(temp.Path, "Lib")).FullName;
+        var project = Directory.CreateDirectory(Path.Combine(temp.Path, "Lib")).FullName + Path.DirectorySeparatorChar;
         var polyfill = SourceFile(temp.Path, "build", "Polyfills~", "IsExternalInit.cs");
 
         var folders = CompileRun.ConfigSearchFolders(CompilationOf(polyfill), project);
