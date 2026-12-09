@@ -7,7 +7,9 @@ sealed class PdbBinSource : IFactSource<BinQuery, BinFacts> {
     readonly Dictionary<string, IReadOnlyDictionary<string, ProjectSources>> read = new(StringComparer.Ordinal);
 
     public BinFacts Read(BinQuery query) =>
-        new BinSource().Read(query with { Options = PdbSources.With(SourcesOf(query.Bin, query.Options), query.Options) });
+        new BinSource().Read(query with {
+            Options = PdbSources.With(SourcesOf(query.Bin, query.Options), query.Options),
+        });
 
     public IReadOnlyDictionary<string, ProjectSources> SourcesOf(string bin, ReadOptions options) {
         var key = KeyOf(bin, options);

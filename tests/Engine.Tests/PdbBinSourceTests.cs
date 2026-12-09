@@ -38,7 +38,8 @@ public sealed class PdbBinSourceTests {
     static void CopyBin(string bin) {
         foreach (var name in assemblies) {
             foreach (var extension in new[] { ".dll", ".pdb" }) {
-                File.Copy(Path.Combine(AppContext.BaseDirectory, name + extension), Path.Combine(bin, name + extension));
+                var file = name + extension;
+                File.Copy(Path.Combine(AppContext.BaseDirectory, file), Path.Combine(bin, file));
             }
         }
     }
