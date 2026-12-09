@@ -33,7 +33,7 @@ public sealed class KeptStampsTests {
 
     [Test]
     public async Task An_engine_run_on_Notes_in_the_test_process_leaves_each_committed_stamp_of_Notes() {
-        using var notes = FixtureLock.Take("Notes");
+        using var notes = EngineFixture.Take("Notes");
         var stamps = Path.Combine(Notes, "State", "Stamps");
         var before = Files(stamps);
 

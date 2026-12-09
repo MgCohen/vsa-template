@@ -15,7 +15,7 @@ public sealed class SpikeRunTests {
 
     [Test]
     public async Task One_run_at_Charlie_with_no_state_folder_reports_each_block_as_not_checked_and_writes_no_stamp() {
-        using var spikeStamps = FixtureLock.Take("Spike");
+        using var spikeStamps = EngineFixture.Take("Spike");
         DeleteStamps();
 
         var result = await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
@@ -39,7 +39,7 @@ public sealed class SpikeRunTests {
 
     [Test]
     public async Task A_run_at_Alpha_after_the_run_at_Charlie_with_no_state_folder_skips_no_block() {
-        using var spikeStamps = FixtureLock.Take("Spike");
+        using var spikeStamps = EngineFixture.Take("Spike");
         DeleteStamps();
         await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
 
