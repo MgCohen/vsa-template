@@ -40,7 +40,7 @@ public sealed class JsonFiles {
     public static IReadOnlyList<JsonConverter> ConvertersOf(TagTypes tags) =>
         [
             new TypeRefConverter(), new AccessConverter(), new TagConverter(tags), new TagSetConverter(tags),
-            new TraitConverter(tags),
+            new TraitConverter(tags), new DefinitionDataConverter(tags),
         ];
 
     public static JsonNode Parse(string text) {
@@ -59,11 +59,15 @@ public sealed class JsonFiles {
         }
     }
 
-    public JsonFileRepository<T, TId> In<T, TId>(string folder, string extension, Func<TId, string> nameOf)
+    public JsonFileRepository<T, TId> In<T, TId>(
+        string folder, string extension, Func<TId, string> nameOf, JsonLines? lines = null)
         where T : Entity<TId>
-        where TId : notnull => new(folder, extension, nameOf, this);
+        where TId : notnull => new(folder, extension, nameOf, this, lines);
 
     public string Write<T>(T value) => serializer.ToJson(value);
+
+    public string Write<T>(T value, JsonLines? lines) =>
+        lines is null ? Write(value) : lines.Write(JsonNode.Parse(Write(value)));
 
     public T? Read<T>(string text) {
         var read = serializer.FromJson<T>(text);

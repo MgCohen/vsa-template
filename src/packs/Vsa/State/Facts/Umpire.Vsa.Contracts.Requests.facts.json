@@ -1,37 +1,16 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Contracts.Requests"},
   "projectFile": "Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": ["netstandard"],
   "types": [
     {
-      "ref": "System.Object, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Contracts.Requests",
-      "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        "base System.Object@netstandard"
       ]
     }
-  ],
-  "id": {
-    "project": "Umpire.Vsa.Contracts.Requests"
-  }
+  ]
 }

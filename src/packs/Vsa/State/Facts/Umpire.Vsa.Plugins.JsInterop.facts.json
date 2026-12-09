@@ -1,459 +1,72 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Plugins.JsInterop"},
   "projectFile": "Plugins/JsInterop/Umpire.Vsa.Plugins.JsInterop.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.JSInterop",
+    "System.ComponentModel",
+    "System.Runtime",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa.Plugins.JsInterop.Contracts"
+  ],
   "types": [
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.JSInterop.IJSRuntime, Microsoft.JSInterop",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.JSInterop.JSDisconnectedException, Microsoft.JSInterop",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.JSInterop.JSException, Microsoft.JSInterop",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.JSInterop.JSRuntimeExtensions, Microsoft.JSInterop",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Boolean, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Exception, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IServiceProvider, System.ComponentModel",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.InvalidOperationException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.OperationCanceledException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.MemberInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.String, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.CancellationToken, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.ValueTask, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.ValueTask`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Type, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.Module, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.Module, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Plugins.JsInterop.Handlers.Commands.JsCommandHandler`1, Umpire.Vsa.Plugins.JsInterop",
-      "local": true,
-      "paths": [
-        "Plugins/JsInterop/Handlers/Commands/JsCommandHandler.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Handlers.Commands.JsCommandHandler`1",
+      "paths": ["Plugins/JsInterop/Handlers/Commands/JsCommandHandler.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": [
-            "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.JSInterop.IJSRuntime, Microsoft.JSInterop",
-          "args": [],
-          "access": "Internal",
-          "member": "InvokeAsync(Microsoft.JSInterop.IJSRuntime,Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsJsFailure(System.Exception,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Exception, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsJsFailure(System.Exception,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.IServiceProvider)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "FailedCode"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "NoRuntimeCode"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "NotReadyCode"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "InvokeAsync(Microsoft.JSInterop.IJSRuntime,Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsJsFailure(System.Exception,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "InvokeAsync(Microsoft.JSInterop.IJSRuntime,Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "InvokeAsync(Microsoft.JSInterop.IJSRuntime,Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1, Umpire.Vsa.Plugins.JsInterop.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1<TResult>>)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.JSInterop.JSDisconnectedException, Microsoft.JSInterop",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.JSInterop.JSException, Microsoft.JSInterop",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.JSInterop.JSRuntimeExtensions, Microsoft.JSInterop",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.OperationCanceledException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.ValueTask, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.ValueTask`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Type, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        }
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
+        "expose:internal:'InvokeAsync(IJSRuntime,JsCommand`1<TResult>,CancellationToken)' Microsoft.JSInterop.IJSRuntime@Microsoft.JSInterop System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts",
+        "expose:internal:'IsJsFailure(Exception,CancellationToken)' System.Boolean@System.Runtime System.Exception@System.Runtime System.Threading.CancellationToken@System.Runtime",
+        "expose:public:'.ctor(IServiceProvider)' System.IServiceProvider@System.ComponentModel",
+        "expose:public:'FailedCode' System.String@System.Runtime",
+        "expose:public:'NoRuntimeCode' System.String@System.Runtime",
+        "expose:public:'NotReadyCode' System.String@System.Runtime",
+        "expose:public:'HandleAsync(IEnvelope`1<JsCommand`1<TResult>>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.JSInterop.JSDisconnectedException@Microsoft.JSInterop",
+        "use Microsoft.JSInterop.JSException@Microsoft.JSInterop",
+        "use Microsoft.JSInterop.JSRuntimeExtensions@Microsoft.JSInterop",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Object@System.Runtime",
+        "use System.OperationCanceledException@System.Runtime",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Threading.Tasks.ValueTask@System.Runtime",
+        "use System.Threading.Tasks.ValueTask`1@System.Runtime",
+        "use System.Type@System.Runtime",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Plugins.JsInterop.JsInteropPlugin, Umpire.Vsa.Plugins.JsInterop",
-      "local": true,
-      "paths": [
-        "Plugins/JsInterop/JsInteropPlugin.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Umpire.Vsa.Plugins.JsInterop.JsInteropPlugin",
+      "paths": ["Plugins/JsInterop/JsInteropPlugin.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Composition.Plugin, Umpire.Vsa.Composition",
-          "args": []
-        }
+        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition"
       ]
     }
-  ],
-  "id": {
-    "project": "Umpire.Vsa.Plugins.JsInterop"
-  }
+  ]
 }

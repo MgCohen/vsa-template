@@ -1,2202 +1,318 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Testing.Unit"},
   "projectFile": "Tests/Unit/Umpire.Vsa.Testing.Unit.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Microsoft.Extensions.Logging",
+    "NSubstitute",
+    "System.Collections",
+    "System.ComponentModel",
+    "System.Linq",
+    "System.Runtime",
+    "Umpire.Architecture",
+    "Umpire.Kernels.Definition",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa",
+    "Umpire.Vsa.Composition",
+    "Umpire.Vsa.Contracts.Commands",
+    "Umpire.Vsa.Contracts.Events",
+    "Umpire.Vsa.Domain",
+    "Umpire.Vsa.Handlers",
+    "Umpire.Vsa.Infrastructure"
+  ],
   "types": [
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceScope, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.LoggingServiceCollectionExtensions, Microsoft.Extensions.Logging",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NSubstitute.Substitute, NSubstitute",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "NUnit.Framework.NUnitAttribute, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "NUnit.Framework.NUnitAttribute@nunit.framework",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, System.Runtime",
-          "args": []
-        }
+        "base System.Attribute@System.Runtime"
       ]
     },
     {
-      "ref": "NUnit.Framework.SetUpAttribute, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "NUnit.Framework.SetUpAttribute@nunit.framework",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "NUnit.Framework.NUnitAttribute, nunit.framework",
-          "args": []
-        }
+        "base NUnit.Framework.NUnitAttribute@nunit.framework"
       ]
     },
     {
-      "ref": "NUnit.Framework.TearDownAttribute, nunit.framework",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "NUnit.Framework.TearDownAttribute@nunit.framework",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "NUnit.Framework.NUnitAttribute, nunit.framework",
-          "args": []
-        }
+        "base NUnit.Framework.NUnitAttribute@nunit.framework"
       ]
     },
     {
-      "ref": "System.ArgumentNullException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Array, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Attribute, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Boolean, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Char, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.CollectionExtensions, System.Collections",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.Dictionary`2, System.Collections",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.ICollection`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IList`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.List`1, System.Collections",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.IEnumerable, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Func`2, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IDisposable, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IEquatable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.Path, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IServiceProvider, System.ComponentModel",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Int32, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.InvalidOperationException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Linq.Enumerable, System.Linq",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.MulticastDelegate, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.Assembly, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.AssemblyName, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.BindingFlags, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.ConstructorInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.CustomAttributeData, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.FieldInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.IntrospectionExtensions, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.MemberInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.MethodBase, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.MethodInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.ParameterInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.PropertyInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.CompilerGeneratedAttribute, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.String, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringComparison, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringSplitOptions, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.StringBuilder, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.CancellationToken, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Type, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.ValueType, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Void, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/ArchitectureTest.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract",
-        "mutable:members:'resolved'"
-      ],
+      "ref": "Umpire.Architecture.ArchitectureTest`1",
+      "paths": ["Tests/Unit/ArchitectureTest.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "mutable:members:'resolved'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Covers(System.String[],System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Fits(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "InnerBlocks(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Problems(Umpire.Architecture.Place)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "NotMapped(Umpire.Architecture.Place)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "BlockFolder"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Covers(System.String[],System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Fits(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "InnerBlocks(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Segments(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "SourceIn(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.String,System.Type[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.Type,System.String,System.Type[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Problems(Umpire.Architecture.Place)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.String,System.Type[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.Type,System.String,System.Type[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
-          "args": [],
-          "access": "Public",
-          "member": "MayUse(Umpire.Architecture.Place,Umpire.Architecture.Place)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Internal",
-          "member": "NotMapped(Umpire.Architecture.Place)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.String,System.Type[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "At(System.Type,System.String,System.Type[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "MayUse(Umpire.Architecture.Place,Umpire.Architecture.Place)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "Problems(Umpire.Architecture.Place)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.ResolvedDefinition, Umpire.Kernels.Definition",
-          "args": [],
-          "access": "Internal",
-          "member": "Resolved"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.ResolvedDefinition, Umpire.Kernels.Definition",
-          "args": [],
-          "access": "Internal",
-          "member": "resolved"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Source, Umpire.Architecture",
-          "args": [],
-          "access": "Internal",
-          "member": "SourceIn(System.String,System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Char, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringSplitOptions, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Part, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.TypeFactsOf, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:internal:'Covers(String[],String[])' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'Fits(String,String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'InnerBlocks(String)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Problems(Place)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime Umpire.Architecture.Place",
+        "expose:internal:'NotMapped(Place)' System.InvalidOperationException@System.Runtime Umpire.Architecture.Place",
+        "expose:internal:'BlockFolder' System.String@System.Runtime",
+        "expose:internal:'Segments(String)' System.String@System.Runtime",
+        "expose:internal:'SourceIn(String,String)' System.String@System.Runtime Umpire.Architecture.Source@Umpire.Architecture",
+        "expose:public:'At(String)' System.String@System.Runtime Umpire.Architecture.Place",
+        "expose:public:'At(String,Type[])' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.Place",
+        "expose:public:'At(Type,String,Type[])' System.String@System.Runtime System.Type@System.Runtime Umpire.Architecture.Place",
+        "expose:public:'MayUse(Place,Place)' Umpire.Architecture.Decision@Umpire.Kernels.Definition Umpire.Architecture.Place",
+        "expose:internal:'Resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Kernels.Definition",
+        "expose:internal:'resolved' Umpire.Architecture.ResolvedDefinition@Umpire.Kernels.Definition",
+        "use System.Array@System.Runtime",
+        "use System.Char@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.IO.Path@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.StringComparison@System.Runtime",
+        "use System.StringSplitOptions@System.Runtime",
+        "use Umpire.Architecture.Binding@Umpire.Architecture",
+        "use Umpire.Architecture.Bindings@Umpire.Kernels.Definition",
+        "use Umpire.Architecture.ContentResult@Umpire.Kernels.Definition",
+        "use Umpire.Architecture.Definition@Umpire.Architecture",
+        "use Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.TypeFacts@Umpire.Architecture",
+        "use Umpire.Architecture.TypeFactsOf"
       ]
     },
     {
-      "ref": "Umpire.Architecture.Binding, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.ContentResult, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Decision, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Definition, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Part, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/Place.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "ref": "Umpire.Architecture.Place",
+      "paths": ["Tests/Unit/Place.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "IsMapped"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Values"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,Umpire.Architecture.Binding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Folder"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Part"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Path"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Values"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,Umpire.Architecture.Binding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Binding, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": "Binding"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Bindings, Umpire.Kernels.Definition",
-          "args": [],
-          "access": "Internal",
-          "member": "Placed"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.Dictionary`2, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Part, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Place, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Architecture.Place>",
+        "expose:public:'IsMapped' System.Boolean@System.Runtime",
+        "expose:public:'Values' System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime System.String@System.Runtime",
+        "expose:public:'.ctor(String,Binding)' System.String@System.Runtime Umpire.Architecture.Binding@Umpire.Architecture",
+        "expose:public:'Folder' System.String@System.Runtime",
+        "expose:public:'Part' System.String@System.Runtime",
+        "expose:public:'Path' System.String@System.Runtime",
+        "expose:public:'Binding' Umpire.Architecture.Binding@Umpire.Architecture",
+        "expose:internal:'Placed' Umpire.Architecture.Bindings@Umpire.Kernels.Definition",
+        "use System.Collections.Generic.Dictionary`2@System.Collections",
+        "use Umpire.Architecture.Part@Umpire.Architecture",
+        "use Umpire.Architecture.Place"
       ]
     },
     {
-      "ref": "Umpire.Architecture.ResolvedDefinition, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Source, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.TypeExposure, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.TypeFactsOf, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/TypeFactsOf.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.Architecture.TypeFactsOf",
+      "paths": ["Tests/Unit/TypeFactsOf.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsDelegate(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsRecord(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsSettable(System.Reflection.PropertyInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsWritten(System.Reflection.MemberInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Arguments(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Attributes(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Bases(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "DirectBases(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Expand(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Inherited(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Mentions(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "MutableMembers(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Referenced(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Signature(System.Reflection.MethodInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.BindingFlags, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Declared"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.MemberInfo, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsWritten(System.Reflection.MemberInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.MethodInfo, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Signature(System.Reflection.MethodInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.PropertyInfo, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsSettable(System.Reflection.PropertyInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Arguments(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Attributes(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "MutableMembers(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "NameOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Plain(System.String,Umpire.Architecture.Source)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Arguments(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Attributes(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Bases(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "DirectBases(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Expand(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Inherited(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsDelegate(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsRecord(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Mentions(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "MutableMembers(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "NameOf(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Referenced(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Signature(System.Reflection.MethodInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Type(System.Type,Umpire.Architecture.Source)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Source, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": "Plain(System.String,Umpire.Architecture.Source)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.Source, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": "Type(System.Type,Umpire.Architecture.Source)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": "Plain(System.String,Umpire.Architecture.Source)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Architecture.TypeFacts, Umpire.Architecture",
-          "args": [],
-          "access": "Public",
-          "member": "Type(System.Type,Umpire.Architecture.Source)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.MulticastDelegate, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.Assembly, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.AssemblyName, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.ConstructorInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.CustomAttributeData, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.FieldInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.IntrospectionExtensions, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MethodBase, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.ParameterInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.CompilerGeneratedAttribute, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.TypeExposure, Umpire.Architecture",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Utility.CompilerNames, Umpire.Kernels.Definition",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:internal:'IsDelegate(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'IsRecord(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'IsSettable(PropertyInfo)' System.Boolean@System.Runtime System.Reflection.PropertyInfo@System.Runtime",
+        "expose:internal:'IsWritten(MemberInfo)' System.Boolean@System.Runtime System.Reflection.MemberInfo@System.Runtime",
+        "expose:internal:'Arguments(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.String@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Attributes(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.String@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Bases(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'DirectBases(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Expand(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Inherited(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Mentions(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'MutableMembers(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.String@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Referenced(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Signature(MethodInfo)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Reflection.MethodInfo@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Declared' System.Reflection.BindingFlags@System.Runtime",
+        "expose:internal:'NameOf(Type)' System.String@System.Runtime System.Type@System.Runtime",
+        "expose:public:'Plain(String,Source)' System.String@System.Runtime Umpire.Architecture.Source@Umpire.Architecture Umpire.Architecture.TypeFacts@Umpire.Architecture",
+        "expose:public:'Type(Type,Source)' System.Type@System.Runtime Umpire.Architecture.Source@Umpire.Architecture Umpire.Architecture.TypeFacts@Umpire.Architecture",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.MulticastDelegate@System.Runtime",
+        "use System.Reflection.Assembly@System.Runtime",
+        "use System.Reflection.AssemblyName@System.Runtime",
+        "use System.Reflection.ConstructorInfo@System.Runtime",
+        "use System.Reflection.CustomAttributeData@System.Runtime",
+        "use System.Reflection.FieldInfo@System.Runtime",
+        "use System.Reflection.IntrospectionExtensions@System.Runtime",
+        "use System.Reflection.MethodBase@System.Runtime",
+        "use System.Reflection.ParameterInfo@System.Runtime",
+        "use System.Runtime.CompilerServices.CompilerGeneratedAttribute@System.Runtime",
+        "use System.Text.StringBuilder@System.Runtime",
+        "use Umpire.Architecture.TypeExposure@Umpire.Architecture",
+        "use Umpire.Utility.CompilerNames@Umpire.Kernels.Definition"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.App@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.AppHost, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppTypes, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.App`1, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.App`1@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.App, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Kernels.App@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Kernels.IApp, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.IAppEntry`1, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.IModuleProvider, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.Kernel, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.LocalHost, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.LocalHost@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.AppHost, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Kernels.AppHost@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Kernels.ScannedModules, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.BeforeStep, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Messages.Handlers.BeforeStep@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.BeforeStep`1, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Messages.Handlers.BeforeStep, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Messages.Handlers.BeforeStep@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.HubStep, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.IBeforeCall, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Utility.ClosedBase, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Utility.CompilerNames, Umpire.Kernels.Definition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Utility.LoadedTypes, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa.Composition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.HoldEventHandlers, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/HoldEventHandlers.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.HoldEventHandlers",
+      "paths": ["Tests/Unit/HoldEventHandlers.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Messages.Handlers.BeforeStep`1, Umpire.Kernels",
-          "args": [
-            "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Handlers.IBeforeCall, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(Umpire.Messages.Contracts.IEnvelope`1<Umpire.Vsa.Contracts.Events.IntegrationEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(Umpire.Messages.Contracts.IEnvelope`1<Umpire.Vsa.Contracts.Events.IntegrationEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(Umpire.Messages.Contracts.IEnvelope`1<Umpire.Vsa.Contracts.Events.IntegrationEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Testing.Unit.RecordedEvents)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IEnvelope, Umpire.Messages.Contracts",
-          "args": []
-        }
+        "base Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels<Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events>",
+        "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
+        "expose:public:'BeforeAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events",
+        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/InMemoryRepository.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'SaveCount'"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
+      "paths": ["Tests/Unit/InMemoryRepository.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'SaveCount'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.Dictionary`2, System.Collections",
-          "args": [],
-          "access": "Internal",
-          "member": "saved"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyCollection`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Saved"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": [],
-          "access": "Internal",
-          "member": "pending"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "SaveCount"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Internal",
-          "member": "pending"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "With(T[])"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.CollectionExtensions, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.IEnumerable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Func`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
+        "expose:internal:'saved' System.Collections.Generic.Dictionary`2@System.Collections",
+        "expose:public:'Saved' System.Collections.Generic.IReadOnlyCollection`1@System.Runtime",
+        "expose:internal:'pending' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange",
+        "expose:public:'SaveCount' System.Int32@System.Runtime",
+        "expose:public:'With(T[])' Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
+        "use System.Collections.Generic.CollectionExtensions@System.Collections",
+        "use System.Collections.IEnumerable@System.Runtime",
+        "use System.Func`2@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Threading.CancellationToken@System.Runtime",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use System.Threading.Tasks.Task`1@System.Runtime",
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/InMemoryRepository.cs"
-      ],
-      "tags": [
-        "kind:struct",
-        "visibility:private",
-        "sealed",
-        "record",
-        "read-only"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange",
+      "paths": ["Tests/Unit/InMemoryRepository.cs"],
+      "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.ValueType, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Vsa.Testing.Unit"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(T,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "IsAdd"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base System.ValueType@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange>",
+        "expose:public:'.ctor(T,Boolean)' System.Boolean@System.Runtime",
+        "expose:public:'IsAdd' System.Boolean@System.Runtime",
+        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.RecordEvents, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/RecordEvents.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.RecordEvents",
+      "paths": ["Tests/Unit/RecordEvents.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Messages.Handlers.HubStep, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(System.Object,System.IServiceProvider,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(System.Object,System.IServiceProvider,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(System.Object,System.IServiceProvider,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(System.Object,System.IServiceProvider,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(System.Object,System.IServiceProvider,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(Umpire.Vsa.Testing.Unit.RecordedEvents)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        }
+        "base Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
+        "expose:public:'BeforeAsync(Object,IServiceProvider,CancellationToken)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/RecordedEvents.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'RunHandlers'"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.RecordedEvents",
+      "paths": ["Tests/Unit/RecordedEvents.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'RunHandlers'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RunHandlers"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OfType()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Published"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": [],
-          "access": "Internal",
-          "member": "published"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Add(Umpire.Vsa.Contracts.Events.IntegrationEvent)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": [],
-          "access": "Internal",
-          "member": "Add(Umpire.Vsa.Contracts.Events.IntegrationEvent)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": [],
-          "access": "Internal",
-          "member": "published"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": [],
-          "access": "Public",
-          "member": "Published"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:public:'RunHandlers' System.Boolean@System.Runtime",
+        "expose:public:'OfType()' System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "expose:public:'Published' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events",
+        "expose:internal:'published' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events",
+        "expose:internal:'Add(IntegrationEvent)' System.Void@System.Runtime Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events",
+        "use System.Linq.Enumerable@System.Linq"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.UnitTestApp`1, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/UnitTestApp.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.UnitTestApp`1",
+      "paths": ["Tests/Unit/UnitTestApp.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.App`1, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Kernels.IApp, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Kernels.IAppEntry`1, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Internal",
-          "member": "Provider"
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.App, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.Kernel, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Kernels.App`1@Umpire.Kernels",
+        "implements Umpire.Kernels.IApp@Umpire.Kernels",
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels",
+        "expose:internal:'Provider' System.IServiceProvider@System.ComponentModel",
+        "use System.InvalidOperationException@System.Runtime",
+        "use Umpire.Kernels.App@Umpire.Kernels",
+        "use Umpire.Kernels.Kernel@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.UnitTestHost, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/UnitTestHost.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.UnitTestHost",
+      "paths": ["Tests/Unit/UnitTestHost.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.LocalHost, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "TestServices"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Replaces(System.Type,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Replaces(System.Type,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceDescriptor, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.ICollection`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IList`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.AppHost, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Kernels.LocalHost@Umpire.Kernels",
+        "implements System.IDisposable@System.Runtime",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'TestServices' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'Replaces(Type,Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Collections.Generic.ICollection`1@System.Runtime",
+        "use System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "use System.Collections.Generic.IList`1@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use Umpire.Kernels.AppHost@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/VsaArchitectureTest.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest",
+      "paths": ["Tests/Unit/VsaArchitectureTest.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": [
-            "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
-          "args": []
-        }
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa>",
+        "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/VsaArchitectureTest.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1",
+      "paths": ["Tests/Unit/VsaArchitectureTest.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Architecture.ArchitectureTest`1, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Feature(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Plugin(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Slice(System.String,System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
-          "args": []
-        }
+        "base Umpire.Architecture.ArchitectureTest`1",
+        "expose:public:'Feature(String)' System.String@System.Runtime",
+        "expose:public:'Plugin(String)' System.String@System.Runtime",
+        "expose:public:'Slice(String,String)' System.String@System.Runtime",
+        "use Umpire.Architecture.Definition@Umpire.Architecture"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest, Umpire.Vsa.Testing.Unit",
-      "local": true,
-      "paths": [
-        "Tests/Unit/VsaUnitTest.cs"
-      ],
+      "ref": "Umpire.Vsa.Testing.Unit.VsaUnitTest",
+      "paths": ["Tests/Unit/VsaUnitTest.cs"],
       "tags": [
         "kind:class",
         "visibility:public",
@@ -2204,357 +320,57 @@
         "mutable:members:'services':'app':'host'"
       ],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "Services"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Internal",
-          "member": "services"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Public",
-          "member": "Provider"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Send(Umpire.Vsa.Contracts.Commands.ICommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Send(Umpire.Vsa.Contracts.Commands.ICommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "HandledMessage(System.Type,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "HandlerOf(System.Type,System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CreateServices()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "DisposeServices()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.IModuleProvider, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "Modules"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IRequest`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Handle(Umpire.Messages.Contracts.IRequest`1<TResponse>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Send(Umpire.Vsa.Contracts.Commands.ICommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-          "args": [],
-          "access": "Internal",
-          "member": "Started()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Composition.VsaKernel, Umpire.Vsa.Composition",
-          "args": [],
-          "access": "Internal",
-          "member": "app"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Contracts.Commands.ICommand`1, Umpire.Vsa.Contracts.Commands",
-          "args": [],
-          "access": "Public",
-          "member": "Send(Umpire.Vsa.Contracts.Commands.ICommand`1<TResult>,System.Threading.CancellationToken)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "Repository()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.RecordedEvents, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Public",
-          "member": "Events"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.UnitTestApp`1, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Internal",
-          "member": "Started()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.UnitTestApp`1, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Internal",
-          "member": "app"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Testing.Unit.UnitTestHost, Umpire.Vsa.Testing.Unit",
-          "args": [],
-          "access": "Internal",
-          "member": "host"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.SetUpAttribute, nunit.framework",
-          "args": [],
-          "member": "CreateServices"
-        },
-        {
-          "kind": "MemberAttribute",
-          "target": "NUnit.Framework.TearDownAttribute, nunit.framework",
-          "args": [],
-          "member": "DisposeServices"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceScope, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.LoggingServiceCollectionExtensions, Microsoft.Extensions.Logging",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "NSubstitute.Substitute, NSubstitute",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.ArgumentNullException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.Assembly, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.AssemblyName, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.String, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.App, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.ScannedModules, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IResponse, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.Pipeline, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Utility.ClosedBase, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Utility.LoadedTypes, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Composition.LocalRequests, Umpire.Vsa.Composition",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandHandler`2, Umpire.Vsa.Handlers",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions, Umpire.Vsa.Handlers",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Infrastructure.IRepository`2, Umpire.Vsa.Infrastructure",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.HoldEventHandlers, Umpire.Vsa.Testing.Unit",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Testing.Unit.RecordEvents, Umpire.Vsa.Testing.Unit",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
+        "expose:public:'Services' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'services' Microsoft.Extensions.DependencyInjection.ServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:public:'Provider' System.IServiceProvider@System.ComponentModel",
+        "expose:public:'Handle(IRequest`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'Send(ICommand`1<TResult>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands",
+        "expose:internal:'HandledMessage(Type,Type)' System.Type@System.Runtime",
+        "expose:internal:'HandlerOf(Type,Type)' System.Type@System.Runtime",
+        "expose:public:'CreateServices()' System.Void@System.Runtime",
+        "expose:public:'DisposeServices()' System.Void@System.Runtime",
+        "expose:public:'Modules' Umpire.Kernels.IModuleProvider@Umpire.Kernels",
+        "expose:internal:'Started()' Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition Umpire.Vsa.Testing.Unit.UnitTestApp`1",
+        "expose:internal:'app' Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition Umpire.Vsa.Testing.Unit.UnitTestApp`1",
+        "expose:public:'Repository()' Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
+        "expose:public:'Events' Umpire.Vsa.Testing.Unit.RecordedEvents",
+        "expose:internal:'host' Umpire.Vsa.Testing.Unit.UnitTestHost",
+        "memberAttribute:'CreateServices' NUnit.Framework.SetUpAttribute@nunit.framework",
+        "memberAttribute:'DisposeServices' NUnit.Framework.TearDownAttribute@nunit.framework",
+        "use Microsoft.Extensions.DependencyInjection.IServiceScope@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.LoggingServiceCollectionExtensions@Microsoft.Extensions.Logging",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use NSubstitute.Substitute@NSubstitute",
+        "use System.ArgumentNullException@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.Int32@System.Runtime",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Reflection.Assembly@System.Runtime",
+        "use System.Reflection.AssemblyName@System.Runtime",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime",
+        "use System.String@System.Runtime",
+        "use Umpire.Kernels.App@Umpire.Kernels",
+        "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels",
+        "use Umpire.Kernels.ScannedModules@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Pipeline@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
+        "use Umpire.Utility.ClosedBase@Umpire.Kernels",
+        "use Umpire.Utility.LoadedTypes@Umpire.Kernels",
+        "use Umpire.Vsa.Composition.LocalRequests@Umpire.Vsa.Composition",
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain",
+        "use Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers",
+        "use Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa.Handlers",
+        "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
+        "use Umpire.Vsa.Testing.Unit.HoldEventHandlers",
+        "use Umpire.Vsa.Testing.Unit.RecordEvents"
       ]
     }
-  ],
-  "id": {
-    "project": "Umpire.Vsa.Testing.Unit"
-  }
+  ]
 }

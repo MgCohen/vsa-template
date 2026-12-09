@@ -1,846 +1,100 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Umpire.Hosts.Console"},
   "projectFile": "Hosts/Console/Umpire.Hosts.Console.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Collections",
+    "System.ComponentModel",
+    "System.Console",
+    "System.Linq",
+    "System.Runtime",
+    "System.Runtime.InteropServices",
+    "System.Text.Json",
+    "Umpire.Messages.Contracts"
+  ],
   "types": [
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceScope, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Action, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Boolean, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.KeyValuePair`2, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.List`1, System.Collections",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Console, System.Console",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Exception, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IDisposable, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.TextWriter, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IServiceProvider, System.ComponentModel",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Int32, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.InvalidOperationException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Linq.Enumerable, System.Linq",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.ObjectDisposedException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.OperationCanceledException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.MemberInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.TaskAwaiter, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.InteropServices.PosixSignal, System.Runtime.InteropServices",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.InteropServices.PosixSignalContext, System.Runtime.InteropServices",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.InteropServices.PosixSignalRegistration, System.Runtime.InteropServices",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.String, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringComparison, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.CancellationTokenSource, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Type, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Void, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Hosts.Console.CommandLine, Umpire.Hosts.Console",
-      "local": true,
-      "paths": [
-        "Hosts/Console/CommandLine.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.Hosts.Console.CommandLine",
+      "paths": ["Hosts/Console/CommandLine.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsWord(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsWord(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "KeyOf(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Options(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
-          "args": [],
-          "access": "Internal",
-          "member": "ValuesOf(Umpire.Kernels.HostArguments)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "ValuesOf(Umpire.Kernels.HostArguments)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.KeyValuePair`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Nodes.JsonNode, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Utility.KebabCase, Umpire.Kernels",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:internal:'IsWord(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'KeyOf(String[])' System.String@System.Runtime",
+        "expose:internal:'Options(String[])' System.String@System.Runtime",
+        "expose:internal:'ValuesOf(HostArguments)' System.Text.Json.Nodes.JsonObject@System.Text.Json Umpire.Kernels.HostArguments@Umpire.Kernels",
+        "use System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "use System.Collections.Generic.KeyValuePair`2@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.StringComparison@System.Runtime",
+        "use System.Text.Json.Nodes.JsonNode@System.Text.Json",
+        "use Umpire.Utility.KebabCase@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Hosts.Console.ConsoleHost, Umpire.Hosts.Console",
-      "local": true,
-      "paths": [
-        "Hosts/Console/ConsoleHost.cs"
-      ],
+      "ref": "Umpire.Hosts.Console.ConsoleHost",
+      "paths": ["Hosts/Console/ConsoleHost.cs"],
       "tags": [
         "kind:class",
         "visibility:public",
         "mutable:members:'request':'signals':'terminate':'work'"
       ],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.AppHost, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "BuildProvider(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CancelsOnSignal(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Exposes(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(System.IServiceProvider,Umpire.Messages.Contracts.Result`1<System.Object>,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Public",
-          "member": "BuildProvider(Microsoft.Extensions.DependencyInjection.IServiceCollection)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Public",
-          "member": "RequestOf(System.IServiceProvider)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "ExitCodeOf(Umpire.Messages.Contracts.IMessageResult)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(System.IServiceProvider,Umpire.Messages.Contracts.Result`1<System.Object>,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "request"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CancelsOnSignal(System.Object)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Object, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RequestOf(System.IServiceProvider)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Runtime.InteropServices.PosixSignalRegistration, System.Runtime.InteropServices",
-          "args": [],
-          "access": "Internal",
-          "member": "terminate"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationTokenSource, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "signalled"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationTokenSource, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "stopping"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(System.IServiceProvider,Umpire.Messages.Contracts.Result`1<System.Object>,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "work"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Exposes(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "CancelOperation()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Dispose()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.AppSignals, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "signals"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.AppStop, Umpire.Kernels",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(System.IServiceProvider,Umpire.Messages.Contracts.Result`1<System.Object>,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.AppStop, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "Arguments(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "ExitCodeOf(Umpire.Messages.Contracts.IMessageResult)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "Run(System.IServiceProvider,Umpire.Messages.Contracts.Result`1<System.Object>,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Internal",
-          "member": "request"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "RequestOf(System.IServiceProvider)"
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceScope, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Action, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Console, System.Console",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.TextWriter, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.ObjectDisposedException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.OperationCanceledException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Reflection.MemberInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.TaskAwaiter, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.InteropServices.PosixSignal, System.Runtime.InteropServices",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.InteropServices.PosixSignalContext, System.Runtime.InteropServices",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Json.Nodes.JsonObject, System.Text.Json",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Hosts.Console.CommandLine, Umpire.Hosts.Console",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.HostWork, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IExitCode, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.Bus, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Serialization.ISerializer, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Serialization.Serialized, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Kernels.AppHost@Umpire.Kernels",
+        "implements System.IDisposable@System.Runtime",
+        "expose:public:'BuildProvider(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.IServiceProvider@System.ComponentModel",
+        "expose:public:'CancelsOnSignal(Object)' System.Boolean@System.Runtime System.Object@System.Runtime",
+        "expose:public:'Exposes(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'Run(IServiceProvider,Result`1<Object>,AppStop)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.Tasks.Task@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'RequestOf(IServiceProvider)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels",
+        "expose:public:'ExitCodeOf(IMessageResult)' System.Int32@System.Runtime Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'request' System.Object@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "expose:internal:'terminate' System.Runtime.InteropServices.PosixSignalRegistration@System.Runtime.InteropServices",
+        "expose:public:'.ctor(String[])' System.String@System.Runtime",
+        "expose:public:'Arguments(String[])' System.String@System.Runtime Umpire.Kernels.HostArguments@Umpire.Kernels",
+        "expose:internal:'signalled' System.Threading.CancellationTokenSource@System.Runtime",
+        "expose:internal:'stopping' System.Threading.CancellationTokenSource@System.Runtime",
+        "expose:internal:'work' System.Threading.Tasks.Task@System.Runtime",
+        "expose:internal:'CancelOperation()' System.Void@System.Runtime",
+        "expose:public:'Dispose()' System.Void@System.Runtime",
+        "expose:internal:'signals' Umpire.Kernels.AppSignals@Umpire.Kernels",
+        "use Microsoft.Extensions.DependencyInjection.IServiceScope@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Action@System.Runtime",
+        "use System.Console@System.Console",
+        "use System.Exception@System.Runtime",
+        "use System.IO.TextWriter@System.Runtime",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.ObjectDisposedException@System.Runtime",
+        "use System.OperationCanceledException@System.Runtime",
+        "use System.Reflection.MemberInfo@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime",
+        "use System.Runtime.CompilerServices.TaskAwaiter@System.Runtime",
+        "use System.Runtime.InteropServices.PosixSignal@System.Runtime.InteropServices",
+        "use System.Runtime.InteropServices.PosixSignalContext@System.Runtime.InteropServices",
+        "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
+        "use System.Threading.Tasks.Task`1@System.Runtime",
+        "use Umpire.Hosts.Console.CommandLine",
+        "use Umpire.Kernels.HostWork@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IExitCode@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Handlers.Bus@Umpire.Kernels",
+        "use Umpire.Serialization.ISerializer@Umpire.Kernels",
+        "use Umpire.Serialization.Serialized@Umpire.Kernels",
+        "use Umpire.Serialization.SerializerFormats@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppHost, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
-    },
-    {
-      "ref": "Umpire.Kernels.AppSignals, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.AppStop, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.HostWork, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Error, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IExitCode, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IRequest, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.Bus, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Serialization.ISerializer, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Serialization.Serialized, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Serialization.SerializerFormats, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Utility.KebabCase, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
     }
-  ],
-  "id": {
-    "project": "Umpire.Hosts.Console"
-  }
+  ]
 }

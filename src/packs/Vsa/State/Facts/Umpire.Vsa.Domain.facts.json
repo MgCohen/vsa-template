@@ -1,56 +1,24 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Domain"},
   "projectFile": "Kernel/Domain/Umpire.Vsa.Domain.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": ["netstandard"],
   "types": [
     {
-      "ref": "System.Object, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Domain",
-      "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Domain.Entity`1, Umpire.Vsa.Domain",
-      "local": true,
-      "paths": [
-        "Kernel/Domain/Entity.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract"
-      ],
+      "ref": "Umpire.Vsa.Domain.Entity`1",
+      "paths": ["Kernel/Domain/Entity.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        "base System.Object@netstandard"
       ]
     }
-  ],
-  "id": {
-    "project": "Umpire.Vsa.Domain"
-  }
+  ]
 }

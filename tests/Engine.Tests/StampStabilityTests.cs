@@ -23,7 +23,7 @@ public sealed class StampStabilityTests {
             var block = ThreeBlocks(root);
             var before = FactsOf(block, root);
 
-            WriteFacts(root, "Lib", "Lib.Other, Other");
+            WriteFacts(root, "Lib", "Other");
 
             Assert.That(FactsOf(block, root), Is.Not.EqualTo(before));
         } finally {
@@ -38,7 +38,7 @@ public sealed class StampStabilityTests {
             var block = ThreeBlocks(root);
             var before = FactsOf(block, root);
 
-            WriteFacts(root, "Other", "Other.Item, Lib");
+            WriteFacts(root, "Other", "Lib");
 
             Assert.That(FactsOf(block, root), Is.EqualTo(before));
             Assert.That(before.Select(f => f.Name), Is.EqualTo(new[] { "App.facts.json", "Lib.facts.json" }));
@@ -123,20 +123,17 @@ public sealed class StampStabilityTests {
             Directory.CreateDirectory(Path.Combine(root, name));
             File.WriteAllText(Path.Combine(root, name, ".umpireconfig"), "");
         }
-        WriteFacts(root, "App", "Lib.Item, Lib");
+        WriteFacts(root, "App", "Lib");
         WriteFacts(root, "Lib", null);
         WriteFacts(root, "Other", null);
         return Path.Combine(root, "App");
     }
 
-    static void WriteFacts(string root, string project, string? outsideType) {
-        var outside = outsideType is null
-            ? ""
-            : $"{{\"ref\":\"{outsideType}\",\"local\":false,\"paths\":[],\"tags\":[],\"relations\":[]}},";
-        var local = $"{{\"ref\":\"{project}.Own, {project}\",\"local\":true,\"paths\":[\"Own.cs\"],"
-            + "\"tags\":[\"kind:class\"],\"relations\":[]}";
-        var text = $"{{\"version\":8,\"projectFile\":\"{project}/{project}.csproj\",\"notCompiled\":[],"
-            + $"\"filesWithNoType\":[],\"types\":[{outside}{local}],\"id\":{{\"project\":\"{project}\"}}}}";
+    static void WriteFacts(string root, string project, string? reference) {
+        var references = reference is null ? "" : $"\"references\":[\"{reference}\"],";
+        var local = $"{{\"ref\":\"{project}.Own\",\"paths\":[\"{project}/Own.cs\"],\"tags\":[\"kind:class\"]}}";
+        var text = $"{{\"version\":{ProjectFacts.CurrentFormat},\"id\":{{\"project\":\"{project}\"}},"
+            + $"\"projectFile\":\"{project}/{project}.csproj\",{references}\"types\":[{local}]}}";
         var facts = Directory.CreateDirectory(Path.Combine(root, "State", "Facts")).FullName;
         SafeFile.Write(Path.Combine(facts, project + ".facts.json"), text, touches: true);
     }

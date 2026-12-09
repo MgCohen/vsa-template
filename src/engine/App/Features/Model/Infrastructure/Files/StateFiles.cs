@@ -12,6 +12,7 @@ public sealed class StateFiles {
     readonly Lazy<IReadOnlyList<SavedFacts>> facts;
     readonly Lazy<IReadOnlyList<SavedDefinition>> definitions;
     readonly List<FactsProblem> problems = [];
+    readonly List<SkippedDefinition> skipped = [];
     IgnoredFolders? ignored;
 
     StateFiles(string folder, string root, IConceptChains? bridge) {
@@ -32,6 +33,13 @@ public sealed class StateFiles {
     public IReadOnlyList<SavedFacts> Facts => facts.Value;
 
     public IReadOnlyList<SavedDefinition> Definitions => definitions.Value;
+
+    public IReadOnlyList<SkippedDefinition> SkippedDefinitions {
+        get {
+            _ = definitions.Value;
+            return skipped;
+        }
+    }
 
     public IReadOnlyList<FactsProblem> Problems {
         get {
@@ -166,6 +174,7 @@ public sealed class StateFiles {
                 }
                 var node = JsonFiles.Parse(text);
                 if (!DefinitionFiles.IsCurrent(node)) {
+                    skipped.Add(new SkippedDefinition(file, DefinitionFiles.VersionOf(node)));
                     continue;
                 }
                 var entry = DefinitionFiles.Read(JsonFiles.Default, node);

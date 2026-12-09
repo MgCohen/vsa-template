@@ -123,7 +123,10 @@ public static class StateModel {
             new Sources(DefinitionSources(state, block, architecture)), config, architecture.Data, facts);
         var set = new FactsSet(current, loadedOwn, others, libraries, problems);
         var model = Architecture.Of(inputs, block, chains);
-        var trust = new Trust(model, set, merged.Conflicts, DiskState.Instance) { NoFacts = noFacts };
+        var trust = new Trust(model, set, merged.Conflicts, DiskState.Instance) {
+            NoFacts = noFacts,
+            SkippedDefinitions = state.SkippedDefinitions,
+        };
         return new CheckInput(model, trust, DiskState.Instance);
     }
 

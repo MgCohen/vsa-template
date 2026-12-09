@@ -24,7 +24,7 @@ public sealed class StateRoundTripTests {
     public void A_definition_file_is_the_same_text_after_a_read_and_a_write(string text) {
         var entry = Umpire.CheckModel.DefinitionFiles.Read(JsonFiles.Default, text);
 
-        Assert.That(JsonFiles.Default.Write(entry), Is.EqualTo(text));
+        Assert.That(JsonFiles.Default.Write(entry, Umpire.CheckModel.DefinitionFiles.Lines), Is.EqualTo(text));
     }
 
     [Test]
@@ -40,7 +40,8 @@ public sealed class StateRoundTripTests {
     }
 
     static IEnumerable<TestCaseData> Texts(string folder, string pattern) => Files(folder, pattern)
-        .Select(file => new TestCaseData(File.ReadAllText(file)).SetArgDisplayNames(Path.GetRelativePath(Repo.Root, file)))
+        .Select(file => new TestCaseData(File.ReadAllText(file))
+            .SetArgDisplayNames(Path.GetRelativePath(Repo.Root, file)))
         .ToList();
 
     static IEnumerable<string> Files(string folder, string pattern) => blocks
