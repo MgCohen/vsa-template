@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -c \"import os, runpy, sys; p = 'C:/Dev/cleanup-review/spike-tools/l7-hook.py'; sys.argv = [p]; os.path.exists(p) and runpy.run_path(p, run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -c \"import os, runpy, sys; p = 'C:/Dev/cleanup-review/spike-tools/l7-hook.py'; sys.argv = [p]; os.path.exists(p) and runpy.run_path(p, run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -c \"import os, runpy, sys; p = 'C:/Dev/cleanup-review/spike-tools/l7-hook.py'; sys.argv = [p]; os.path.exists(p) and runpy.run_path(p, run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -c \"import os, runpy, sys; p = 'C:/Dev/cleanup-review/spike-tools/l7-hook.py'; sys.argv = [p]; os.path.exists(p) and runpy.run_path(p, run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
