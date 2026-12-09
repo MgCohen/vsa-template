@@ -15,7 +15,8 @@ public sealed class UmpireToolTests {
         scaffolds = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
         var scaffoldEnv = EnvIn(scaffolds);
         foreach (var name in scaffoldNames) {
-            Tool(scaffolds, scaffoldEnv, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages).EnsureSuccess();
+            Tool(scaffolds, scaffoldEnv, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages)
+                .EnsureSuccess();
         }
     }
 
@@ -193,6 +194,15 @@ public sealed class UmpireToolTests {
         BuildWithAPackVariant(app, "Umpire.Kernels", "AppHost");
     }
 
+    static Dictionary<string, string> EnvIn(string folder) => new() {
+        ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
+        ["DOTNET_CLI_HOME"] = Path.Combine(folder, "home"),
+    };
+
+    static DotnetResult Tool(string folder, Dictionary<string, string> toolEnv, params string[] args) =>
+        Dotnet.Run(folder, toolEnv,
+            ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
+
     void BuildWithAPackVariant(string app, string hostNamespace = "Umpire.Hosts.Web", string host = "WebHost") {
         Tool(app, "add", "pack", "Ecs").EnsureSuccess();
         File.WriteAllText(Path.Combine(app, "App", "ShopApp.cs"), $"""
@@ -216,15 +226,7 @@ public sealed class UmpireToolTests {
         return app;
     }
 
-    static Dictionary<string, string> EnvIn(string folder) => new() {
-        ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
-        ["DOTNET_CLI_HOME"] = Path.Combine(folder, "home"),
-    };
-
     DotnetResult Tool(string folder, params string[] args) => Tool(folder, env, args);
-
-    static DotnetResult Tool(string folder, Dictionary<string, string> toolEnv, params string[] args) =>
-        Dotnet.Run(folder, toolEnv, ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
 
     async Task RunAndCall(string folder, CancellationToken ct, Func<HttpClient, WebApp, Task> calls) {
         var release = Path.Combine(folder, "artifacts", "bin", "Hello", "release");
