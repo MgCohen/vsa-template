@@ -234,9 +234,13 @@
       <_UmpireBlockRootReference Include="@(_MSBuildProjectReferenceExistent)"
                                  Condition="'%(_MSBuildProjectReferenceExistent.RootDir)%(_MSBuildProjectReferenceExistent.Directory)' == '$(_UmpireBlockRootDir)'" />
       <_UmpireReferenceOutput Include="@(ReferencePath)" Condition="'%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference'" />
+      <_UmpireReferenceOutput>
+        <UmpireOutput>%(_UmpireReferenceOutput.FullPath)</UmpireOutput>
+      </_UmpireReferenceOutput>
+      <_UmpireReferenceProject Include="@(_UmpireReferenceOutput->'%(MSBuildSourceProjectFile)')" />
       <_UmpireCheckAfterTestsInput Include="@(IntermediateAssembly->'%(FullPath)')" />
-      <_UmpireCheckAfterTestsInput Include="@(_UmpireReferenceOutput)"
-                                   Condition="'$([MSBuild]::NormalizeDirectory($([System.IO.Path]::GetDirectoryName('%(_UmpireReferenceOutput.MSBuildSourceProjectFile)'))))' != '$(_UmpireBlockRootDir)'" />
+      <_UmpireCheckAfterTestsInput Include="@(_UmpireReferenceProject->'%(UmpireOutput)')"
+                                   Condition="'%(_UmpireReferenceProject.RootDir)%(_UmpireReferenceProject.Directory)' != '$(_UmpireBlockRootDir)'" />
     </ItemGroup>
   </Target>
   <Target Name="_UmpireCheckAfterTests" AfterTargets="Build" DependsOnTargets="_UmpireCheckAfterTestsInputs"
