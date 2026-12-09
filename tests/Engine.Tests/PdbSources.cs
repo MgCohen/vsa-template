@@ -32,10 +32,12 @@ static class PdbSources {
         return sources;
     }
 
-    public static ReadOptions Options(string bin, ReadOptions? options = null) {
-        var given = options ?? ReadOptions.None;
+    public static ReadOptions Options(string bin, ReadOptions? options = null) =>
+        With(Of(bin, options), options ?? ReadOptions.None);
+
+    public static ReadOptions With(IReadOnlyDictionary<string, ProjectSources> symbols, ReadOptions given) {
         var projects = new Dictionary<string, ProjectSources>(StringComparer.OrdinalIgnoreCase);
-        foreach (var project in Of(bin, given).Concat(given.Projects)) {
+        foreach (var project in symbols.Concat(given.Projects)) {
             projects[project.Key] = project.Value;
         }
         return given with { Projects = projects };
