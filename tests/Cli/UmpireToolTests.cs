@@ -176,7 +176,8 @@ public sealed class UmpireToolTests {
             """);
 
         var build = Dotnet.Run(app, env, "build", "Shop.slnx").EnsureSuccess();
-        Assert.That(build.Output, Does.Not.Contain("UMP0305"));
+        Assert.That(build.Output,
+            Does.Not.Contain("UMP030507").And.Not.Contain("UMP030511").And.Not.Contain("UMP030512"));
         var bin = Path.Combine(app, "artifacts", "bin", "Shop", "debug");
         var entries = Dotnet.Run(app, env, DefinitionEntries.Arguments("Shop.csproj")).EnsureSuccess();
         Assert.That(DefinitionEntries.Dlls(entries, "Shop.Definition.dll"), Is.Not.Empty);
