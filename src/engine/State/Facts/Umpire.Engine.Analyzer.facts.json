@@ -375,6 +375,7 @@
         "expose:internal:'Diagnostics(CompileJobReport)' Jobs.Slices.CompileJob.CompileJobReport@Umpire.Engine Microsoft.CodeAnalysis.Diagnostic@Microsoft.CodeAnalysis System.Collections.Generic.IEnumerable`1@netstandard",
         "expose:internal:'Report(CompileJobRequest,Action`1<Diagnostic>,CancellationToken)' Jobs.Slices.CompileJob.CompileJobRequest@Umpire.Engine Microsoft.CodeAnalysis.Diagnostic@Microsoft.CodeAnalysis System.Action`1@netstandard System.Threading.CancellationToken@netstandard System.Void@netstandard",
         "expose:internal:'ConfigFileOf(AnalyzerOptions)' Microsoft.CodeAnalysis.AdditionalText@Microsoft.CodeAnalysis Microsoft.CodeAnalysis.Diagnostics.AnalyzerOptions@Microsoft.CodeAnalysis",
+        "expose:internal:'ConfigSearchFolders(Compilation,String)' Microsoft.CodeAnalysis.Compilation@Microsoft.CodeAnalysis System.Collections.Generic.List`1@netstandard System.String@netstandard",
         "expose:internal:'HasErrors(Compilation,Boolean,Boolean,CancellationToken)' Microsoft.CodeAnalysis.Compilation@Microsoft.CodeAnalysis System.Boolean@netstandard System.Threading.CancellationToken@netstandard",
         "expose:internal:'SourceFolders(Compilation)' Microsoft.CodeAnalysis.Compilation@Microsoft.CodeAnalysis System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:internal:'compilation' Microsoft.CodeAnalysis.Compilation@Microsoft.CodeAnalysis",

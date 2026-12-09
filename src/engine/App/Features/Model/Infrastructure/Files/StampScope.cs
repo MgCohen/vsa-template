@@ -44,7 +44,11 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
     }
 
     IReadOnlyList<StampInput> Facts() {
-        return [.. Files(State.Layout.Facts, StateLayout.FactsExtension)
+        var unread = State.Problems.Select(problem => problem.File)
+            .Where(file => file.EndsWith(StateLayout.FactsExtension, StringComparison.OrdinalIgnoreCase));
+        return [.. StateModel.UsedBy(State, Block).Select(saved => saved.File).Concat(unread)
+            .Distinct(PathText.Comparer)
+            .OrderBy(file => System.IO.Path.GetFileName(file), StringComparer.Ordinal)
             .Select(file => new StampInput(System.IO.Path.GetFileName(file), HashOf(Text(file))))];
     }
 
@@ -65,8 +69,4 @@ public sealed record StampScope(string Block, string Root, string Folder, StateF
             return [Guid.NewGuid().ToString()];
         }
     }
-
-    static IEnumerable<string> Files(string folder, string extension) => Directory.Exists(folder)
-        ? Directory.GetFiles(folder, "*" + extension).OrderBy(file => System.IO.Path.GetFileName(file), StringComparer.Ordinal)
-        : [];
 }

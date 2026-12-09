@@ -9,7 +9,6 @@ using Operations.Infrastructure;
 using Tests.Shared;
 using Umpire.CheckModel;
 using Umpire.Config;
-using Umpire.IO;
 using Umpire.Kernels;
 using UmpireEngine;
 
@@ -100,25 +99,6 @@ public sealed class ChangesTests {
         Assert.That(read.Definition, Has.Length.EqualTo(64));
         Assert.That(read.Facts.Select(f => f.Name), Has.Some.EqualTo("Notes.facts.json"));
         Assert.That(read.Configs.Select(c => c.Name), Is.EqualTo(new[] { ".umpireconfig" }));
-    }
-
-    [Test]
-    public void A_change_in_the_facts_of_another_block_changes_the_inputs() {
-        var root = TempFolder.Create();
-        try {
-            var block = Directory.CreateDirectory(Path.Combine(root, "App")).FullName;
-            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
-            var facts = Directory.CreateDirectory(Path.Combine(root, "State", "Facts")).FullName;
-            var other = Path.Combine(facts, "Other.facts.json");
-            SafeFile.Write(other, "{\"block\":\"Other\",\"types\":[]}", touches: true);
-            var before = Read(Scope(block, root)).Facts;
-
-            SafeFile.Write(other, "{\"block\":\"Other\",\"types\":[1]}", touches: true);
-
-            Assert.That(Read(Scope(block, root)).Facts, Is.Not.EqualTo(before));
-        } finally {
-            TempFolder.Delete(root);
-        }
     }
 
     [Test]

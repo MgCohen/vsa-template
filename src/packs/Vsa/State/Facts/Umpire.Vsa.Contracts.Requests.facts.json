@@ -2,7 +2,7 @@
   "version": 11,
   "id": {"project": "Umpire.Vsa.Contracts.Requests"},
   "projectFile": "Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj",
-  "references": ["Umpire.Messages.Contracts", "netstandard"],
+  "references": ["netstandard"],
   "types": [
     {
       "ref": "System.Runtime.CompilerServices.IsExternalInit",
@@ -11,20 +11,6 @@
       "relations": [
         "base System.Object@netstandard"
       ]
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IRequest`1",
-      "paths": ["Kernel/Contracts/Requests/IRequest.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"],
-      "relations": [
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "use Umpire.Vsa.Contracts.Requests.IResponse"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Requests.IResponse",
-      "paths": ["Kernel/Contracts/Requests/IResponse.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"]
     }
   ]
 }

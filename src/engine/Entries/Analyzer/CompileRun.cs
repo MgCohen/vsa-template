@@ -47,7 +47,8 @@ sealed class CompileRun {
         var global = options.AnalyzerConfigOptionsProvider.GlobalOptions;
         _ = TreePaths.BaseOf(compilation, options);
         var config = ConfigFileOf(options);
-        var found = config is null ? RootConfig.NearestFile(SourceFolders(compilation).Where(IsOwnFolder)) : null;
+        var searched = ConfigSearchFolders(compilation, Value(global, FolderProperty));
+        var found = config is null ? RootConfig.NearestFile(searched) : null;
         var project = new CompileProject(
             compilation.AssemblyName ?? "",
             config?.Path ?? found ?? "",
@@ -100,6 +101,11 @@ sealed class CompileRun {
         while (atEnd.TryDequeue(out var diagnostic)) {
             context.ReportDiagnostic(diagnostic);
         }
+    }
+
+    internal static List<string> ConfigSearchFolders(Compilation compilation, string? projectFolder) {
+        var own = SourceFolders(compilation).Where(IsOwnFolder).ToList();
+        return own.Count == 0 && projectFolder is not null && IsOwnFolder(projectFolder) ? [projectFolder] : own;
     }
 
     static bool HasErrors(Compilation compiled, bool inModel, bool savesOwn, CancellationToken cancellation) {

@@ -26,6 +26,7 @@ public sealed class RepositoryConfigTests {
         ["tests/Fixtures/Notes/.umpireconfig"] = [],
         ["src/tooling/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/tooling/Templates/.umpireconfig"] = [],
+        ["src/tooling/Templates/App/Packs/SamplePack/.umpireconfig"] = [],
     };
 
     [Test]
