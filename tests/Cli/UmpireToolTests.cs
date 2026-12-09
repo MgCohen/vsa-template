@@ -4,16 +4,28 @@ namespace Cli.Tests;
 
 [Category("Package")]
 public sealed class UmpireToolTests {
+    static readonly string[] scaffoldNames = ["Hello", "Shop"];
+
+    string scaffolds = "";
     string root = "";
     Dictionary<string, string> env = [];
+
+    [OneTimeSetUp]
+    public void MakeScaffolds() {
+        scaffolds = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
+        var scaffoldEnv = EnvIn(scaffolds);
+        foreach (var name in scaffoldNames) {
+            Tool(scaffolds, scaffoldEnv, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages).EnsureSuccess();
+        }
+    }
+
+    [OneTimeTearDown]
+    public void DeleteScaffolds() => TempFolder.Delete(scaffolds);
 
     [SetUp]
     public void SetUp() {
         root = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
-        env = new Dictionary<string, string> {
-            ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
-            ["DOTNET_CLI_HOME"] = Path.Combine(root, "home"),
-        };
+        env = EnvIn(root);
     }
 
     [TearDown]
@@ -199,12 +211,20 @@ public sealed class UmpireToolTests {
     }
 
     string NewApp(string name = "Hello") {
-        Tool(root, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages).EnsureSuccess();
-        return Path.Combine(root, name);
+        var app = Path.Combine(root, name);
+        TempFolder.Copy(Path.Combine(scaffolds, name), app);
+        return app;
     }
 
-    DotnetResult Tool(string folder, params string[] args) =>
-        Dotnet.Run(folder, env, ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
+    static Dictionary<string, string> EnvIn(string folder) => new() {
+        ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
+        ["DOTNET_CLI_HOME"] = Path.Combine(folder, "home"),
+    };
+
+    DotnetResult Tool(string folder, params string[] args) => Tool(folder, env, args);
+
+    static DotnetResult Tool(string folder, Dictionary<string, string> toolEnv, params string[] args) =>
+        Dotnet.Run(folder, toolEnv, ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
 
     async Task RunAndCall(string folder, CancellationToken ct, Func<HttpClient, WebApp, Task> calls) {
         var release = Path.Combine(folder, "artifacts", "bin", "Hello", "release");
