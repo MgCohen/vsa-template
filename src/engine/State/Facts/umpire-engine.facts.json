@@ -1,1273 +1,180 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "umpire-engine"},
   "projectFile": "Entries/Console/Engine.Console.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Collections",
+    "System.ComponentModel",
+    "System.Console",
+    "System.Diagnostics.Process",
+    "System.Linq",
+    "System.Runtime",
+    "Umpire.Architecture",
+    "Umpire.Engine",
+    "Umpire.Engine.Versions",
+    "Umpire.Messages.Contracts"
+  ],
   "types": [
     {
-      "ref": "Facts.Domain.Shared.TypeName, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Facts.Infrastructure.DefinitionQuery, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Facts.Infrastructure.IDefinitionLoader, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Facts.Infrastructure.IFactSource`2, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Facts.Infrastructure.SharedAssemblies, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Facts.Infrastructure.SharedFrameworks, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Operations.Contracts.Requests.JobReport, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Operations.Contracts.Requests.JobRequest`1, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Operations.Domain.Shared.Finding, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Operations.Infrastructure.ReportModes, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Program, umpire-engine",
-      "local": true,
-      "paths": [
-        "Entries/Console/Program.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal"
-      ],
+      "ref": "Program",
+      "paths": ["Entries/Console/Program.cs"],
+      "tags": ["kind:class", "visibility:internal"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.App, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "UmpireEngine.EngineApp, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "UmpireEngine.EngineConsoleHost, umpire-engine",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "use Umpire.Kernels.App@Umpire.Kernels",
+        "use Umpire.Kernels.AppBuilder`1@Umpire.Kernels",
+        "use UmpireEngine.EngineApp@Umpire.Engine",
+        "use UmpireEngine.EngineConsoleHost"
       ]
     },
     {
-      "ref": "System.Activator, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Array, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Boolean, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.CollectionExtensions, System.Collections",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Console, System.Console",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.DateTime, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Diagnostics.Process, System.Diagnostics.Process",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IDisposable, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IEquatable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.Directory, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.File, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.Path, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.TextWriter, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IServiceProvider, System.ComponentModel",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Index, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Int32, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Int64, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.InvalidOperationException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Linq.Enumerable, System.Linq",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Nullable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.Assembly, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.AssemblyName, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Reflection.ConstructorInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.Loader.AssemblyDependencyResolver, System.Runtime.Loader",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.Loader.AssemblyLoadContext, System.Runtime.Loader",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "System.Runtime.Loader.AssemblyLoadContext@System.Runtime.Loader",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "System.String, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringComparer, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.TimeSpan, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Type, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Void, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Architecture.Definition, Umpire.Architecture",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Engine.Versions.VersionCheck, Umpire.Engine.Versions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Hosts.Console.ConsoleHost, Umpire.Hosts.Console",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Hosts.Console.ConsoleHost@Umpire.Hosts.Console",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Kernels.AppHost, Umpire.Kernels",
-          "args": []
-        }
+        "base Umpire.Kernels.AppHost@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Kernels.App, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.AppBuilder`1, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.AppHost, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Kernels.AppHost@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Kernels.AppStop, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.AppTypes, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "UmpireEngine.AppLoader, umpire-engine",
-      "local": true,
-      "paths": [
-        "Entries/Console/AppLoader.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "UmpireEngine.AppLoader",
+      "paths": ["Entries/Console/AppLoader.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Runtime.Loader.AssemblyLoadContext, System.Runtime.Loader",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Facts.Infrastructure.IDefinitionLoader, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Facts.Domain.Shared.TypeName, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "TypeOf(Facts.Domain.Shared.TypeName)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyDictionary`2, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "definitions"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "folders"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.Assembly, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Load(System.Reflection.AssemblyName)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.AssemblyName, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Load(System.Reflection.AssemblyName)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Reflection.ConstructorInfo, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "PackedConstructor(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Runtime.Loader.AssemblyDependencyResolver, System.Runtime.Loader",
-          "args": [],
-          "access": "Internal",
-          "member": "resolver"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "InBin(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "bin"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "definitions"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "folders"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "PackedConstructor(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "TypeOf(Facts.Domain.Shared.TypeName)"
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.DefinitionDlls, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.SharedAssemblies, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.SharedFrameworks, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Activator, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.CollectionExtensions, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Directory, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Index, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparer, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Architecture.Definition, Umpire.Architecture",
-          "args": []
-        }
+        "base System.Runtime.Loader.AssemblyLoadContext@System.Runtime.Loader",
+        "implements Facts.Infrastructure.IDefinitionLoader@Umpire.Engine",
+        "expose:internal:'TypeOf(TypeName)' Facts.Domain.Shared.TypeName@Umpire.Engine System.Type@System.Runtime",
+        "expose:internal:'definitions' System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime System.String@System.Runtime",
+        "expose:internal:'folders' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'.ctor(String,IReadOnlyList`1<String>,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Load(AssemblyName)' System.Reflection.Assembly@System.Runtime System.Reflection.AssemblyName@System.Runtime",
+        "expose:internal:'PackedConstructor(Type)' System.Reflection.ConstructorInfo@System.Runtime System.Type@System.Runtime",
+        "expose:internal:'resolver' System.Runtime.Loader.AssemblyDependencyResolver@System.Runtime.Loader",
+        "expose:internal:'InBin(String)' System.String@System.Runtime",
+        "expose:internal:'bin' System.String@System.Runtime",
+        "use Facts.Infrastructure.DefinitionDlls@Umpire.Engine",
+        "use Facts.Infrastructure.SharedAssemblies@Umpire.Engine",
+        "use Facts.Infrastructure.SharedFrameworks@Umpire.Engine",
+        "use System.Activator@System.Runtime",
+        "use System.Array@System.Runtime",
+        "use System.Collections.Generic.CollectionExtensions@System.Collections",
+        "use System.IO.Directory@System.Runtime",
+        "use System.IO.File@System.Runtime",
+        "use System.IO.Path@System.Runtime",
+        "use System.Index@System.Runtime",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Object@System.Runtime",
+        "use System.StringComparer@System.Runtime",
+        "use Umpire.Architecture.Definition@Umpire.Architecture"
       ]
     },
     {
-      "ref": "UmpireEngine.ConsoleOutput, umpire-engine",
-      "local": true,
-      "paths": [
-        "Entries/Console/ConsoleOutput.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "ref": "UmpireEngine.ConsoleOutput",
+      "paths": ["Entries/Console/ConsoleOutput.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "UmpireEngine.ConsoleOutput, umpire-engine"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Lines"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Errors"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "ExitCode"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Warnings"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.Collections.Generic.IReadOnlyList`1<System.String>,System.Int32,System.Int32)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Lines"
-        },
-        {
-          "kind": "Use",
-          "target": "UmpireEngine.ConsoleOutput, umpire-engine",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<UmpireEngine.ConsoleOutput>",
+        "expose:public:'.ctor(Int32,IReadOnlyList`1<String>,Int32,Int32)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Int32@System.Runtime System.String@System.Runtime",
+        "expose:public:'Lines' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Errors' System.Int32@System.Runtime",
+        "expose:public:'ExitCode' System.Int32@System.Runtime",
+        "expose:public:'Warnings' System.Int32@System.Runtime",
+        "use UmpireEngine.ConsoleOutput"
       ]
     },
     {
-      "ref": "UmpireEngine.ConsoleReport, umpire-engine",
-      "local": true,
-      "paths": [
-        "Entries/Console/ConsoleReport.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
+      "ref": "UmpireEngine.ConsoleReport",
+      "paths": ["Entries/Console/ConsoleReport.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Contracts.Requests.JobReport, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Operations.Contracts.Requests.JobReport)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Contracts.Requests.JobReport, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Operations.Contracts.Requests.JobReport)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "Line(Operations.Domain.Shared.Finding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Operations.Contracts.Requests.JobReport)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int64, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "ElapsedMilliseconds()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Line(Operations.Domain.Shared.Finding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Origin"
-        },
-        {
-          "kind": "Expose",
-          "target": "UmpireEngine.ConsoleOutput, umpire-engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Operations.Contracts.Requests.JobReport)"
-        },
-        {
-          "kind": "Expose",
-          "target": "UmpireEngine.ConsoleOutput, umpire-engine",
-          "args": [],
-          "access": "Public",
-          "member": "Of(Operations.Domain.Shared.ReportMode,System.Collections.Generic.IReadOnlyList`1<Operations.Domain.Shared.Finding>)"
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Console, System.Console",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.DateTime, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Diagnostics.Process, System.Diagnostics.Process",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.TextWriter, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.TimeSpan, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:public:'Of(JobReport)' Operations.Contracts.Requests.JobReport@Umpire.Engine UmpireEngine.ConsoleOutput",
+        "expose:public:'Write(JobReport)' Operations.Contracts.Requests.JobReport@Umpire.Engine System.Int32@System.Runtime",
+        "expose:internal:'Line(Finding)' Operations.Domain.Shared.Finding@Umpire.Engine System.String@System.Runtime",
+        "expose:public:'Of(ReportMode,IReadOnlyList`1<Finding>)' Operations.Domain.Shared.Finding@Umpire.Engine Operations.Domain.Shared.ReportMode@Umpire.Engine System.Collections.Generic.IReadOnlyList`1@System.Runtime UmpireEngine.ConsoleOutput",
+        "expose:public:'Write(ReportMode,IReadOnlyList`1<Finding>)' Operations.Domain.Shared.Finding@Umpire.Engine Operations.Domain.Shared.ReportMode@Umpire.Engine System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Int32@System.Runtime",
+        "expose:internal:'ElapsedMilliseconds()' System.Int64@System.Runtime",
+        "expose:public:'Origin' System.String@System.Runtime",
+        "use Operations.Domain.Shared.FindingSeverity@Umpire.Engine",
+        "use System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "use System.Console@System.Console",
+        "use System.DateTime@System.Runtime",
+        "use System.Diagnostics.Process@System.Diagnostics.Process",
+        "use System.IO.TextWriter@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.TimeSpan@System.Runtime"
       ]
     },
     {
-      "ref": "UmpireEngine.DefinitionSource, umpire-engine",
-      "local": true,
-      "paths": [
-        "Entries/Console/DefinitionSource.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "UmpireEngine.DefinitionSource",
+      "paths": ["Entries/Console/DefinitionSource.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Facts.Infrastructure.IFactSource`2, Umpire.Engine",
-          "args": [
-            "Facts.Infrastructure.DefinitionQuery, Umpire.Engine",
-            "Facts.Infrastructure.IDefinitionLoader, Umpire.Engine"
-          ]
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.DefinitionQuery, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.IDefinitionLoader, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "UmpireEngine.AppLoader, umpire-engine",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "implements Facts.Infrastructure.IFactSource`2@Umpire.Engine<Facts.Infrastructure.DefinitionQuery@Umpire.Engine,Facts.Infrastructure.IDefinitionLoader@Umpire.Engine>",
+        "use Facts.Infrastructure.DefinitionQuery@Umpire.Engine",
+        "use Facts.Infrastructure.IDefinitionLoader@Umpire.Engine",
+        "use UmpireEngine.AppLoader"
       ]
     },
     {
-      "ref": "UmpireEngine.EngineApp, Umpire.Engine",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "UmpireEngine.EngineConsoleHost, umpire-engine",
-      "local": true,
-      "paths": [
-        "Entries/Console/EngineConsoleHost.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "mutable:members:'mismatch'"
-      ],
+      "ref": "UmpireEngine.EngineConsoleHost",
+      "paths": ["Entries/Console/EngineConsoleHost.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'mismatch'"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Hosts.Console.ConsoleHost, Umpire.Hosts.Console",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IDisposable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "CreateServices()"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
-          "args": [],
-          "access": "Internal",
-          "member": "mismatch"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Exposes(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IServiceProvider, System.ComponentModel",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "ExitCodeOf(Umpire.Messages.Contracts.IMessageResult)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "mismatch"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "JobWords"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Exposes(System.Type)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.AppStop, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.IServiceProvider,Umpire.Kernels.AppStop)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.AppTypes, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "Configure(Microsoft.Extensions.DependencyInjection.IServiceCollection,Umpire.Kernels.AppTypes)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "ExitCodeOf(Umpire.Messages.Contracts.IMessageResult)"
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.DefinitionQuery, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.IDefinitionLoader, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Facts.Infrastructure.IFactSource`2, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Contracts.Requests.JobReport, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Contracts.Requests.JobRequest`1, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.AppHost, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "UmpireEngine.ConsoleReport, umpire-engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "UmpireEngine.DefinitionSource, umpire-engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "UmpireEngine.HookMismatch, umpire-engine",
-          "args": []
-        }
+        "base Umpire.Hosts.Console.ConsoleHost@Umpire.Hosts.Console",
+        "implements System.IDisposable@System.Runtime",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "expose:public:'CreateServices()' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "expose:internal:'mismatch' Operations.Domain.Shared.ReportMode@Umpire.Engine System.Nullable`1@System.Runtime",
+        "expose:public:'Exposes(Type)' System.Boolean@System.Runtime System.Type@System.Runtime",
+        "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@System.ComponentModel System.Void@System.Runtime Umpire.Kernels.AppStop@Umpire.Kernels",
+        "expose:public:'ExitCodeOf(IMessageResult)' System.Int32@System.Runtime Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'JobWords' System.String@System.Runtime",
+        "expose:public:'.ctor(String[])' System.String@System.Runtime",
+        "use Facts.Infrastructure.DefinitionQuery@Umpire.Engine",
+        "use Facts.Infrastructure.IDefinitionLoader@Umpire.Engine",
+        "use Facts.Infrastructure.IFactSource`2@Umpire.Engine",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Operations.Contracts.Requests.JobReport@Umpire.Engine",
+        "use Operations.Contracts.Requests.JobRequest`1@Umpire.Engine",
+        "use Operations.Domain.Shared.Finding@Umpire.Engine",
+        "use System.Collections.Generic.IReadOnlyList`1@System.Runtime",
+        "use Umpire.Kernels.AppHost@Umpire.Kernels",
+        "use Umpire.Kernels.HostArguments@Umpire.Kernels",
+        "use UmpireEngine.ConsoleReport",
+        "use UmpireEngine.DefinitionSource",
+        "use UmpireEngine.HookMismatch"
       ]
     },
     {
-      "ref": "UmpireEngine.HookMismatch, umpire-engine",
-      "local": true,
-      "paths": [
-        "Entries/Console/HookMismatch.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
+      "ref": "UmpireEngine.HookMismatch",
+      "paths": ["Entries/Console/HookMismatch.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.Finding, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Finding"
-        },
-        {
-          "kind": "Expose",
-          "target": "Operations.Domain.Shared.ReportMode, Umpire.Engine",
-          "args": [],
-          "access": "Public",
-          "member": "Mode(Umpire.Kernels.HostArguments)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HasNoJobWord(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "HasNoJobWord(System.String[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Message"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Kernels.HostArguments, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "Mode(Umpire.Kernels.HostArguments)"
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Domain.Shared.FindingSeverity, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Operations.Infrastructure.ReportModes, Umpire.Engine",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Directory, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Engine.Versions.VersionCheck, Umpire.Engine.Versions",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:public:'Finding' Operations.Domain.Shared.Finding@Umpire.Engine",
+        "expose:public:'Mode(HostArguments)' Operations.Domain.Shared.ReportMode@Umpire.Engine Umpire.Kernels.HostArguments@Umpire.Kernels",
+        "expose:public:'HasNoJobWord(String[])' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:public:'Message' System.String@System.Runtime",
+        "use Operations.Domain.Shared.FindingSeverity@Umpire.Engine",
+        "use Operations.Infrastructure.ReportModes@Umpire.Engine",
+        "use System.Array@System.Runtime",
+        "use System.IO.Directory@System.Runtime",
+        "use Umpire.Engine.Versions.VersionCheck@Umpire.Engine.Versions"
       ]
     }
-  ],
-  "id": {
-    "project": "umpire-engine"
-  }
+  ]
 }

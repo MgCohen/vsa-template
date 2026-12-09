@@ -1,71 +1,34 @@
 {
   "data": {
-    "version": 9,
-    "name": 4,
-    "tags": [
-      "permission:allow"
-    ],
+    "version": 10,
+    "name": "ComponentDefinition",
+    "tags": ["permission:allow"],
     "types": [
-      {
-        "name": "System.Object",
-        "assembly": "System.Private.CoreLib",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.App",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Component",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Architecture.Blocks.Definition",
-        "assembly": "Umpire.Architecture",
-        "tags": []
-      },
-      {
-        "name": "Umpire.Kernels.ComponentDefinition",
-        "assembly": "Umpire.Kernels.Definition",
-        "tags": []
-      }
+      "System.Object@System.Private.CoreLib",
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Kernels.ComponentDefinition@Umpire.Kernels.Definition"
     ],
-    "folderAliases": [],
     "parts": [
       {
-        "concept": 1,
+        "concept": "App",
         "id": "App",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": []
+        "tags": ["block"]
       },
       {
-        "concept": 2,
+        "concept": "Component",
         "id": "App:Component",
-        "tags": [
-          "block"
-        ],
-        "types": [
-          0
-        ],
-        "matches": []
+        "tags": ["block"],
+        "types": ["Object"]
       },
       {
-        "concept": 3,
+        "concept": "Definition",
         "id": "Definition",
-        "tags": [
-          "block"
-        ],
-        "types": [],
-        "matches": [],
+        "tags": ["block"],
         "folder": "Definition"
       }
-    ],
-    "rules": []
+    ]
   },
   "id": "Umpire.Kernels.ComponentDefinition"
 }

@@ -1,654 +1,128 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Umpire.Vsa.Handlers.Events"},
   "projectFile": "Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": [
+    "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "Umpire.Messages.Contracts",
+    "Umpire.Vsa.Contracts.Events",
+    "netstandard"
+  ],
   "types": [
     {
-      "ref": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.ArgumentNullException, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Attribute, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.IEnumerable, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.IsExternalInit, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "System.Threading.Tasks.Task, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Type, netstandard",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Attribute, netstandard",
-          "args": []
-        }
+        "base System.Attribute@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.HandlerCall`2, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "Umpire.Messages.Handlers.HandlerCall`2@Umpire.Kernels",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        }
+        "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.IAfterCall, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.IBeforeCall, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.IHandlerCall, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineBuilder`1, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire.Kernels",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Vsa.Handlers.Events.AfterEventHook`1, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "Kernel/Handlers/Events/AfterEventHook.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract"
-      ],
+      "ref": "Umpire.Vsa.Handlers.Events.AfterEventHook`1",
+      "paths": ["Kernel/Handlers/Events/AfterEventHook.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Handlers.IAfterCall, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "AfterAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        }
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
+        "expose:public:'AfterAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.BeforeEventHook`1, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "Kernel/Handlers/Events/BeforeEventHook.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract"
-      ],
+      "ref": "Umpire.Vsa.Handlers.Events.BeforeEventHook`1",
+      "paths": ["Kernel/Handlers/Events/BeforeEventHook.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Handlers.IBeforeCall, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "BeforeAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Envelope, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        }
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
+        "expose:public:'BeforeAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerCall`1, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "Kernel/Handlers/Events/EventHandlerCall.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerCall`1",
+      "paths": ["Kernel/Handlers/Events/EventHandlerCall.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "Umpire.Messages.Handlers.HandlerCall`2, Umpire.Kernels",
-          "args": [
-            "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events"
-          ]
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Handlers.IHandlerCall, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "CallAsync(Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1<TEvent>,Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "CallAsync(Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1<TEvent>,Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IMessageResult, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "CallAsync(Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1<TEvent>,Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-          "args": [],
-          "access": "Public",
-          "member": "CallAsync(Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1<TEvent>,Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        }
+        "base Umpire.Messages.Handlers.HandlerCall`2@Umpire.Kernels<Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1>",
+        "implements Umpire.Messages.Handlers.IHandlerCall@Umpire.Kernels",
+        "expose:public:'CallAsync(IIntegrationEventHandler`1<TEvent>,IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "Kernel/Handlers/Events/EventHandlerServiceCollectionExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
+      "ref": "Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions",
+      "paths": ["Kernel/Handlers/Events/EventHandlerServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Microsoft.Extensions.DependencyInjection.IServiceCollection, Microsoft.Extensions.DependencyInjection.Abstractions",
-          "args": [],
-          "access": "Public",
-          "member": "AddEventHandlers(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Type, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "AddEventHandlers(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Type[])"
-        },
-        {
-          "kind": "Use",
-          "target": "System.ArgumentNullException, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.IEnumerable, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineBuilder`1, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Messages.Handlers.PipelineServiceCollectionExtensions, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Events.AfterEventHook`1, Umpire.Vsa.Handlers.Events",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Events.BeforeEventHook`1, Umpire.Vsa.Handlers.Events",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions, Umpire.Vsa.Handlers.Events",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-          "args": []
-        }
+        "base System.Object@netstandard",
+        "expose:public:'AddEventHandlers(IServiceCollection,Type[])' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
+        "use System.ArgumentNullException@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.PipelineBuilder`1@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events",
+        "use Umpire.Vsa.Handlers.Events.AfterEventHook`1",
+        "use Umpire.Vsa.Handlers.Events.BeforeEventHook`1",
+        "use Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions",
+        "use Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "Kernel/Handlers/Events/EventPipelineBuilderExtensions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "static"
-      ],
+      "ref": "Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions",
+      "paths": ["Kernel/Handlers/Events/EventPipelineBuilderExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Handlers.PipelineBuilder, Umpire.Kernels",
-          "args": [],
-          "access": "Public",
-          "member": "CallsEventHandlers(Umpire.Messages.Handlers.PipelineBuilder)"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Handlers.Events.EventHandlerCall`1, Umpire.Vsa.Handlers.Events",
-          "args": []
-        }
+        "base System.Object@netstandard",
+        "expose:public:'CallsEventHandlers(PipelineBuilder)' Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "use Umpire.Vsa.Handlers.Events.EventHandlerCall`1"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "Kernel/Handlers/Events/IIntegrationEventHandler.cs"
-      ],
-      "tags": [
-        "kind:interface",
-        "visibility:public",
-        "abstract"
-      ],
+      "ref": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1",
+      "paths": ["Kernel/Handlers/Events/IIntegrationEventHandler.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        }
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-      "local": true,
-      "paths": [
-        "Kernel/Handlers/Events/IntegrationEventHandler.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "abstract"
-      ],
+      "ref": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1",
+      "paths": ["Kernel/Handlers/Events/IntegrationEventHandler.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Messages.Contracts.IHandler`1, Umpire.Messages.Contracts",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1, Umpire.Vsa.Handlers.Events",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "Done"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, netstandard",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.IEnvelope`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Done"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Result`1, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "Done"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Messages.Contracts.Unit, Umpire.Messages.Contracts",
-          "args": [],
-          "access": "Public",
-          "member": "HandleAsync(Umpire.Messages.Contracts.IEnvelope`1<TEvent>)"
-        },
-        {
-          "kind": "Attribute",
-          "target": "Umpire.Markers.AutoRegisterAttribute, Umpire.Kernels",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, netstandard",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Vsa.Contracts.Events.IntegrationEvent, Umpire.Vsa.Contracts.Events",
-          "args": []
-        }
+        "base System.Object@netstandard",
+        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
+        "implements Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1",
+        "expose:public:'Done' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
+        "use System.Threading.Tasks.Task@netstandard",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events"
       ]
     }
-  ],
-  "id": {
-    "project": "Umpire.Vsa.Handlers.Events"
-  }
+  ]
 }

@@ -1,1977 +1,267 @@
 {
-  "version": 8,
+  "version": 11,
+  "id": {"project": "Umpire.Files"},
   "projectFile": "Files/Umpire.Files.csproj",
-  "notCompiled": [],
-  "filesWithNoType": [],
+  "references": [
+    "Microsoft.Win32.Primitives",
+    "System.Collections",
+    "System.Diagnostics.Process",
+    "System.Linq",
+    "System.Security.Cryptography",
+    "System.Text.Encoding.Extensions",
+    "System.Threading.Thread",
+    "System.Xml.ReaderWriter",
+    "System.Xml.XDocument"
+  ],
   "types": [
     {
-      "ref": "System.AggregateException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Array, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Boolean, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Byte, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Char, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IDictionary`2, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Collections.Generic.List`1, System.Collections",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.ComponentModel.Win32Exception, Microsoft.Win32.Primitives",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Convert, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.DateTime, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Diagnostics.Process, System.Diagnostics.Process",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Enum, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Environment, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Exception, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "System.Exception@System.Runtime",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "System.Func`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Guid, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IEquatable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.Directory, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.DirectoryInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.DirectoryNotFoundException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.File, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileAccess, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileAttributes, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileMode, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileNotFoundException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileOptions, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileShare, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileStream, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.FileSystemInfo, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.IOException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "System.IO.IOException@System.Runtime",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.SystemException, System.Runtime",
-          "args": []
-        }
+        "base System.SystemException@System.Runtime"
       ]
     },
     {
-      "ref": "System.IO.MemoryStream, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.Path, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.IO.StreamReader, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Int32, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.InvalidOperationException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Linq.Enumerable, System.Linq",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Nullable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Object, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.OperatingSystem, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.OperationCanceledException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.CompilerServices.TaskAwaiter`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Runtime.Serialization.ISerializable, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Security.Cryptography.SHA256, System.Security.Cryptography",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.String, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringComparison, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.StringSplitOptions, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.SystemException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
+      "ref": "System.SystemException@System.Runtime",
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Exception, System.Runtime",
-          "args": []
-        }
+        "base System.Exception@System.Runtime"
       ]
     },
     {
-      "ref": "System.Text.Encoding, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.StringBuilder, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.CancellationToken, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.CancellationTokenSource, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Tasks.Task`1, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Threading.Thread, System.Threading.Thread",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.TimeSpan, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.TimeoutException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.UnauthorizedAccessException, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Void, System.Runtime",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.Linq.LoadOptions, System.Xml.XDocument",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.Linq.XContainer, System.Xml.XDocument",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.Linq.XDocument, System.Xml.XDocument",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.Linq.XElement, System.Xml.XDocument",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.Linq.XName, System.Xml.XDocument",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.NewLineHandling, System.Xml.ReaderWriter",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.XmlException, System.Xml.ReaderWriter",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.XmlWriter, System.Xml.ReaderWriter",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "System.Xml.XmlWriterSettings, System.Xml.ReaderWriter",
-      "local": false,
-      "paths": [],
-      "tags": [],
-      "relations": []
-    },
-    {
-      "ref": "Umpire.Files.FilesExistException, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/FilesExistException.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed"
-      ],
+      "ref": "Umpire.Files.FilesExistException",
+      "paths": ["Files/FilesExistException.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.IO.IOException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.Runtime.Serialization.ISerializable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Paths"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Collections.Generic.IReadOnlyList`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Paths"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Environment, System.Runtime",
-          "args": []
-        }
+        "base System.IO.IOException@System.Runtime",
+        "implements System.Runtime.Serialization.ISerializable@System.Runtime",
+        "expose:public:'.ctor(IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'Paths' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "use System.Environment@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Files.TextFile, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/TextFile.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:public",
-        "sealed",
-        "record"
-      ],
+      "ref": "Umpire.Files.TextFile",
+      "paths": ["Files/TextFile.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.Files.TextFile, Umpire.Files"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "WriteAllOrNone(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Crlf"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "DominantEnding(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "FullPath(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Lf"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "WriteNew(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Content"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Path"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "ToLf(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "WriteAllOrNone(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "WriteNew(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "WriteAllOrNone(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.Files.TextFile, Umpire.Files",
-          "args": [],
-          "access": "Public",
-          "member": "WriteAllOrNone(System.String,System.Collections.Generic.IReadOnlyList`1<Umpire.Files.TextFile>)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Array, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Byte, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Char, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Directory, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileAccess, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileMode, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileStream, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Encoding, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.Files.FilesExistException, Umpire.Files",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.IO.SafeFile, Umpire.Files",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Files.TextFile>",
+        "expose:public:'Write(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:public:'WriteAllOrNone(String,IReadOnlyList`1<TextFile>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime System.Void@System.Runtime Umpire.Files.TextFile",
+        "expose:internal:'Crlf' System.String@System.Runtime",
+        "expose:internal:'DominantEnding(String)' System.String@System.Runtime",
+        "expose:internal:'FullPath(String)' System.String@System.Runtime",
+        "expose:internal:'Lf' System.String@System.Runtime",
+        "expose:internal:'WriteNew(String)' System.String@System.Runtime System.Void@System.Runtime",
+        "expose:public:'.ctor(String,String)' System.String@System.Runtime",
+        "expose:public:'Content' System.String@System.Runtime",
+        "expose:public:'Path' System.String@System.Runtime",
+        "expose:public:'ToLf(String)' System.String@System.Runtime",
+        "use System.Array@System.Runtime",
+        "use System.Byte@System.Runtime",
+        "use System.Char@System.Runtime",
+        "use System.Collections.Generic.IEnumerable`1@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.IO.Directory@System.Runtime",
+        "use System.IO.File@System.Runtime",
+        "use System.IO.FileAccess@System.Runtime",
+        "use System.IO.FileMode@System.Runtime",
+        "use System.IO.FileStream@System.Runtime",
+        "use System.IO.Path@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Text.Encoding@System.Runtime",
+        "use System.Text.UTF8Encoding@System.Text.Encoding.Extensions",
+        "use Umpire.Files.FilesExistException",
+        "use Umpire.IO.SafeFile"
       ]
     },
     {
-      "ref": "Umpire.IO.CentralVersions, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/CentralVersions.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.IO.CentralVersions",
+      "paths": ["Files/CentralVersions.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Above(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "IsOn(System.Xml.Linq.XDocument)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "FilesAbove(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IReadOnlyList`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "FileNames"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "BuildFile"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Switch"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Above(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "FileNames"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "FilesAbove(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "PackagesFile"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "PackagesFileAbove(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
-          "args": [],
-          "access": "Public",
-          "member": "IsOn(System.Xml.Linq.XDocument)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.DirectoryInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileSystemInfo, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.Linq.XContainer, System.Xml.XDocument",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.Linq.XElement, System.Xml.XDocument",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.Linq.XName, System.Xml.XDocument",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.IO.XmlFile, Umpire.Files",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:public:'Above(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:public:'IsOn(XDocument)' System.Boolean@System.Runtime System.Xml.Linq.XDocument@System.Xml.XDocument",
+        "expose:public:'FilesAbove(String)' System.Collections.Generic.IEnumerable`1@System.Runtime System.String@System.Runtime",
+        "expose:public:'FileNames' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.String@System.Runtime",
+        "expose:internal:'BuildFile' System.String@System.Runtime",
+        "expose:internal:'Switch' System.String@System.Runtime",
+        "expose:public:'PackagesFile' System.String@System.Runtime",
+        "expose:public:'PackagesFileAbove(String)' System.String@System.Runtime",
+        "use System.IO.DirectoryInfo@System.Runtime",
+        "use System.IO.File@System.Runtime",
+        "use System.IO.FileSystemInfo@System.Runtime",
+        "use System.IO.Path@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.StringComparison@System.Runtime",
+        "use System.Xml.Linq.XContainer@System.Xml.XDocument",
+        "use System.Xml.Linq.XElement@System.Xml.XDocument",
+        "use System.Xml.Linq.XName@System.Xml.XDocument",
+        "use Umpire.IO.XmlFile"
       ]
     },
     {
-      "ref": "Umpire.IO.FileHash, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/FileHash.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.IO.FileHash",
+      "paths": ["Files/FileHash.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Byte, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Hex(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Byte, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OfBytes(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Hex(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OfBytes(System.Byte[])"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OfFile(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "OfText(System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Convert, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileAccess, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileMode, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileShare, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileStream, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Security.Cryptography.SHA256, System.Security.Cryptography",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Encoding, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:internal:'Hex(Byte[])' System.Byte@System.Runtime System.String@System.Runtime",
+        "expose:public:'OfBytes(Byte[])' System.Byte@System.Runtime System.String@System.Runtime",
+        "expose:public:'OfFile(String)' System.String@System.Runtime",
+        "expose:public:'OfText(String)' System.String@System.Runtime",
+        "use System.Convert@System.Runtime",
+        "use System.IO.FileAccess@System.Runtime",
+        "use System.IO.FileMode@System.Runtime",
+        "use System.IO.FileShare@System.Runtime",
+        "use System.IO.FileStream@System.Runtime",
+        "use System.Security.Cryptography.SHA256@System.Security.Cryptography",
+        "use System.Text.Encoding@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.IO.ProcessArguments, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/ProcessArguments.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.IO.ProcessArguments",
+      "paths": ["Files/ProcessArguments.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Quoted(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "CommandLine(System.Collections.Generic.IEnumerable`1<System.String>)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.Char, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Int32, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.StringBuilder, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:public:'CommandLine(IEnumerable`1<String>)' System.Collections.Generic.IEnumerable`1@System.Runtime System.String@System.Runtime",
+        "expose:internal:'Quoted(String)' System.String@System.Runtime",
+        "use System.Char@System.Runtime",
+        "use System.Int32@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.Text.StringBuilder@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.IO.ProcessResult, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/ProcessResult.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "sealed",
-        "record"
-      ],
+      "ref": "Umpire.IO.ProcessResult",
+      "paths": ["Files/ProcessResult.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Implements",
-          "target": "System.IEquatable`1, System.Runtime",
-          "args": [
-            "Umpire.IO.ProcessResult, Umpire.Files"
-          ]
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Succeeded"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "ExitCode"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": ".ctor(System.Int32,System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Errors"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Output"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Text"
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.IO.ProcessResult, Umpire.Files",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "implements System.IEquatable`1@System.Runtime<Umpire.IO.ProcessResult>",
+        "expose:public:'Succeeded' System.Boolean@System.Runtime",
+        "expose:public:'.ctor(Int32,String,String)' System.Int32@System.Runtime System.String@System.Runtime",
+        "expose:public:'ExitCode' System.Int32@System.Runtime",
+        "expose:public:'Errors' System.String@System.Runtime",
+        "expose:public:'Output' System.String@System.Runtime",
+        "expose:public:'Text' System.String@System.Runtime",
+        "use Umpire.IO.ProcessResult"
       ]
     },
     {
-      "ref": "Umpire.IO.ProcessRunner, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/ProcessRunner.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.IO.ProcessRunner",
+      "paths": ["Files/ProcessRunner.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsMSBuildValue(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Command(System.String,System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Dotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Collections.Generic.IEnumerable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "UserDotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.Process, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.Diagnostics.ProcessStartInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.Process, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "Stop(System.Diagnostics.Process)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "Command(System.String,System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "Dotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "Start(System.Diagnostics.ProcessStartInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "UserDotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Diagnostics.ProcessStartInfo, System.Diagnostics.Process",
-          "args": [],
-          "access": "Public",
-          "member": "WithoutNodeReuse(System.Diagnostics.ProcessStartInfo)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Nullable`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "HostPath"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsMSBuildValue(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "MSBuildPrefix"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "NoNodeReuse"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Command(System.String,System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Dotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "DotnetHost()"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "UserDotnet(System.Collections.Generic.IEnumerable`1<System.String>,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.CancellationToken, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Threading.Tasks.Task`1, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.TimeSpan, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "DefaultTimeLimit"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.TimeSpan, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.TimeSpan, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Stop(System.Diagnostics.Process)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.IO.ProcessResult, Umpire.Files",
-          "args": [],
-          "access": "Public",
-          "member": "Run(System.Diagnostics.ProcessStartInfo,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "Umpire.IO.ProcessResult, Umpire.Files",
-          "args": [],
-          "access": "Public",
-          "member": "RunAsync(System.Diagnostics.ProcessStartInfo,System.Threading.CancellationToken,System.Nullable`1<System.TimeSpan>)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.AggregateException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Char, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.IDictionary`2, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Collections.Generic.List`1, System.Collections",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.ComponentModel.Win32Exception, Microsoft.Win32.Primitives",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Environment, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Exception, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.StreamReader, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.InvalidOperationException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Linq.Enumerable, System.Linq",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.OperatingSystem, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.OperationCanceledException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Runtime.CompilerServices.TaskAwaiter`1, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringComparison, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.StringSplitOptions, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.CancellationTokenSource, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Tasks.Task, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.TimeoutException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "Umpire.IO.ProcessArguments, Umpire.Files",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:internal:'IsMSBuildValue(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:public:'Command(String,IEnumerable`1<String>,String)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process System.String@System.Runtime",
+        "expose:public:'Dotnet(IEnumerable`1<String>,String)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process System.String@System.Runtime",
+        "expose:public:'UserDotnet(IEnumerable`1<String>,String)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process System.String@System.Runtime",
+        "expose:public:'Start(ProcessStartInfo)' System.Diagnostics.Process@System.Diagnostics.Process System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process",
+        "expose:public:'Stop(Process)' System.Diagnostics.Process@System.Diagnostics.Process System.Void@System.Runtime",
+        "expose:public:'Run(ProcessStartInfo,Nullable`1<TimeSpan>)' System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process System.Nullable`1@System.Runtime System.TimeSpan@System.Runtime Umpire.IO.ProcessResult",
+        "expose:public:'RunAsync(ProcessStartInfo,CancellationToken,Nullable`1<TimeSpan>)' System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process System.Nullable`1@System.Runtime System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime System.TimeSpan@System.Runtime Umpire.IO.ProcessResult",
+        "expose:public:'WithoutNodeReuse(ProcessStartInfo)' System.Diagnostics.ProcessStartInfo@System.Diagnostics.Process",
+        "expose:internal:'HostPath' System.String@System.Runtime",
+        "expose:internal:'MSBuildPrefix' System.String@System.Runtime",
+        "expose:internal:'NoNodeReuse' System.String@System.Runtime",
+        "expose:public:'DotnetHost()' System.String@System.Runtime",
+        "expose:public:'DefaultTimeLimit' System.TimeSpan@System.Runtime",
+        "use System.AggregateException@System.Runtime",
+        "use System.Char@System.Runtime",
+        "use System.Collections.Generic.IDictionary`2@System.Runtime",
+        "use System.Collections.Generic.List`1@System.Collections",
+        "use System.ComponentModel.Win32Exception@Microsoft.Win32.Primitives",
+        "use System.Environment@System.Runtime",
+        "use System.Exception@System.Runtime",
+        "use System.IO.File@System.Runtime",
+        "use System.IO.Path@System.Runtime",
+        "use System.IO.StreamReader@System.Runtime",
+        "use System.InvalidOperationException@System.Runtime",
+        "use System.Linq.Enumerable@System.Linq",
+        "use System.OperatingSystem@System.Runtime",
+        "use System.OperationCanceledException@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable@System.Runtime",
+        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@System.Runtime",
+        "use System.Runtime.CompilerServices.TaskAwaiter`1@System.Runtime",
+        "use System.StringComparison@System.Runtime",
+        "use System.StringSplitOptions@System.Runtime",
+        "use System.Threading.CancellationTokenSource@System.Runtime",
+        "use System.Threading.Tasks.Task@System.Runtime",
+        "use System.TimeoutException@System.Runtime",
+        "use Umpire.IO.ProcessArguments"
       ]
     },
     {
-      "ref": "Umpire.IO.SafeFile, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/SafeFile.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.IO.SafeFile",
+      "paths": ["Files/SafeFile.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "CanPass(System.Exception)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsLink(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Move(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Remove(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Touch(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "WriteInPlace(System.String,System.String,System.Text.Encoding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.String,System.String,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Boolean, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.String,System.String,System.Boolean,System.Text.Encoding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Exception, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "CanPass(System.Exception)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Func`1, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Retry(System.Func`1<TResult>)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.IO.FileStream, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Lock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Tries"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Int32, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "WaitMilliseconds"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "IsLink(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Lock(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "LockExtension"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Move(System.String,System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Remove(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "TemporaryExtension"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "Touch(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "WriteInPlace(System.String,System.String,System.Text.Encoding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Delete(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Read(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.String,System.String,System.Boolean)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.String,System.String,System.Boolean,System.Text.Encoding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Encoding, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "WriteInPlace(System.String,System.String,System.Text.Encoding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Encoding, System.Runtime",
-          "args": [],
-          "access": "Internal",
-          "member": "noBom"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Text.Encoding, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Write(System.String,System.String,System.Boolean,System.Text.Encoding)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Void, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Delete(System.String)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.DateTime, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Enum, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Guid, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Directory, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.DirectoryNotFoundException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileAccess, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileAttributes, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileMode, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileNotFoundException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileOptions, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.FileShare, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.IOException, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.Path, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Threading.Thread, System.Threading.Thread",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.UnauthorizedAccessException, System.Runtime",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:internal:'CanPass(Exception)' System.Boolean@System.Runtime System.Exception@System.Runtime",
+        "expose:internal:'IsLink(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'Move(String,String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'Remove(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'Touch(String)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:internal:'WriteInPlace(String,String,Encoding)' System.Boolean@System.Runtime System.String@System.Runtime System.Text.Encoding@System.Runtime",
+        "expose:public:'Write(String,String,Boolean)' System.Boolean@System.Runtime System.String@System.Runtime",
+        "expose:public:'Write(String,String,Boolean,Encoding)' System.Boolean@System.Runtime System.String@System.Runtime System.Text.Encoding@System.Runtime",
+        "expose:internal:'Retry(Func`1<TResult>)' System.Func`1@System.Runtime",
+        "expose:internal:'Lock(String)' System.IO.FileStream@System.Runtime System.String@System.Runtime",
+        "expose:internal:'Tries' System.Int32@System.Runtime",
+        "expose:internal:'WaitMilliseconds' System.Int32@System.Runtime",
+        "expose:internal:'LockExtension' System.String@System.Runtime",
+        "expose:internal:'TemporaryExtension' System.String@System.Runtime",
+        "expose:public:'Delete(String)' System.String@System.Runtime System.Void@System.Runtime",
+        "expose:public:'Read(String)' System.String@System.Runtime",
+        "expose:internal:'noBom' System.Text.Encoding@System.Runtime",
+        "use System.DateTime@System.Runtime",
+        "use System.Enum@System.Runtime",
+        "use System.Guid@System.Runtime",
+        "use System.IO.Directory@System.Runtime",
+        "use System.IO.DirectoryNotFoundException@System.Runtime",
+        "use System.IO.File@System.Runtime",
+        "use System.IO.FileAccess@System.Runtime",
+        "use System.IO.FileAttributes@System.Runtime",
+        "use System.IO.FileMode@System.Runtime",
+        "use System.IO.FileNotFoundException@System.Runtime",
+        "use System.IO.FileOptions@System.Runtime",
+        "use System.IO.FileShare@System.Runtime",
+        "use System.IO.IOException@System.Runtime",
+        "use System.IO.Path@System.Runtime",
+        "use System.Text.UTF8Encoding@System.Text.Encoding.Extensions",
+        "use System.Threading.Thread@System.Threading.Thread",
+        "use System.UnauthorizedAccessException@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.IO.XmlFile, Umpire.Files",
-      "local": true,
-      "paths": [
-        "Files/XmlFile.cs"
-      ],
-      "tags": [
-        "kind:class",
-        "visibility:internal",
-        "static"
-      ],
+      "ref": "Umpire.IO.XmlFile",
+      "paths": ["Files/XmlFile.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
-        {
-          "kind": "Base",
-          "target": "System.Object, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Load(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.String, System.Runtime",
-          "args": [],
-          "access": "Public",
-          "member": "Text(System.Xml.Linq.XDocument)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Xml.Linq.LoadOptions, System.Xml.XDocument",
-          "args": [],
-          "access": "Internal",
-          "member": "KeepLayout"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
-          "args": [],
-          "access": "Public",
-          "member": "Load(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
-          "args": [],
-          "access": "Public",
-          "member": "Parse(System.String)"
-        },
-        {
-          "kind": "Expose",
-          "target": "System.Xml.Linq.XDocument, System.Xml.XDocument",
-          "args": [],
-          "access": "Public",
-          "member": "Text(System.Xml.Linq.XDocument)"
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.File, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.IO.MemoryStream, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.Encoding, System.Runtime",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Text.UTF8Encoding, System.Text.Encoding.Extensions",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.NewLineHandling, System.Xml.ReaderWriter",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlException, System.Xml.ReaderWriter",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlWriter, System.Xml.ReaderWriter",
-          "args": []
-        },
-        {
-          "kind": "Use",
-          "target": "System.Xml.XmlWriterSettings, System.Xml.ReaderWriter",
-          "args": []
-        }
+        "base System.Object@System.Runtime",
+        "expose:public:'Load(String)' System.String@System.Runtime System.Xml.Linq.XDocument@System.Xml.XDocument",
+        "expose:public:'Parse(String)' System.String@System.Runtime System.Xml.Linq.XDocument@System.Xml.XDocument",
+        "expose:public:'Text(XDocument)' System.String@System.Runtime System.Xml.Linq.XDocument@System.Xml.XDocument",
+        "expose:internal:'KeepLayout' System.Xml.Linq.LoadOptions@System.Xml.XDocument",
+        "use System.IO.File@System.Runtime",
+        "use System.IO.MemoryStream@System.Runtime",
+        "use System.Text.Encoding@System.Runtime",
+        "use System.Text.UTF8Encoding@System.Text.Encoding.Extensions",
+        "use System.Xml.NewLineHandling@System.Xml.ReaderWriter",
+        "use System.Xml.XmlException@System.Xml.ReaderWriter",
+        "use System.Xml.XmlWriter@System.Xml.ReaderWriter",
+        "use System.Xml.XmlWriterSettings@System.Xml.ReaderWriter"
       ]
     }
-  ],
-  "id": {
-    "project": "Umpire.Files"
-  }
+  ]
 }

@@ -36,7 +36,7 @@ public static class FactsBundle {
             .Distinct(StringComparer.Ordinal).OrderBy(path => path, StringComparer.Ordinal).ToList();
         return new FactsDocument(
             new FactsId(bundle.Assembly), ProjectFacts.CurrentFormat,
-            notCompiled: [], filesWithNoType: noType, types: entries);
+            notCompiled: [], filesWithNoType: noType, types: entries, references: References(bundle, owners));
     }
 
     static void Add(
@@ -73,6 +73,15 @@ public static class FactsBundle {
             Target = Renamed(relation.Target, owners),
             Args = [.. relation.Args.Select(arg => Renamed(arg, owners))],
         }));
+
+    static IReadOnlyList<string> References(BundleSources bundle, Dictionary<TypeRef, string> owners) {
+        var bundles = owners.GroupBy(owner => owner.Key.Assembly, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.First().Value, StringComparer.Ordinal);
+        return [.. bundle.Projects.SelectMany(project => project.References ?? [])
+            .Select(assembly => bundles.TryGetValue(assembly, out var owner) ? owner : assembly)
+            .Where(assembly => assembly != bundle.Assembly)
+            .Distinct(StringComparer.Ordinal).OrderBy(assembly => assembly, StringComparer.Ordinal)];
+    }
 
     static TypeRef Renamed(TypeRef type, Dictionary<TypeRef, string> owners) =>
         owners.TryGetValue(type, out var owner) ? type with { Assembly = owner } : type;

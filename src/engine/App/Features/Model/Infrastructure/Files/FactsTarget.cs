@@ -51,7 +51,7 @@ public sealed record FactsTarget(
             return saved.Count > 0 && !saved.Any(own.Contains) && saved.Any(path => System.IO.File.Exists(Path.Combine(RootFolder, path)))
                 ? FactsPaths.FolderOf(RootConfig.IgnoredIn(RootFolder), saved)
                 : null;
-        } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
+        } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return null;
         }
     }

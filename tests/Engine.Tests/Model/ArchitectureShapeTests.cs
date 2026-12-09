@@ -65,6 +65,26 @@ public sealed class ArchitectureShapeTests {
     }
 
     [Test]
+    public void A_definition_file_of_version_9_is_not_used_and_gives_an_other_version_finding() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
+        var old = Path.Combine(temp.State.Layout.Definitions, "Old.Layers.definition.json");
+        File.WriteAllText(old, "{\"id\": \"Old.Layers\", \"data\": {\"version\": 9, \"name\": 0}}\n");
+
+        var app = temp.Load();
+        var report = Report.Of(app);
+        new DataCheck().Check(app, report);
+
+        var finding = report.Findings.Single(f => f.Code == DataCodes.OtherVersion);
+        Assert.Multiple(() => {
+            Assert.That(temp.State.Files.Definitions.Select(d => d.Name), Is.EqualTo(new[] { TempState.Definition }));
+            Assert.That(finding.File, Is.EqualTo(old));
+            Assert.That(finding.Message, Does.Contain("has version 9, and the check reads only version 10"));
+            Assert.That(report.Findings.Where(f => f.Code != DataCodes.OtherVersion), Is.Empty);
+        });
+    }
+
+    [Test]
     public void Two_old_bases_in_outside_entries_are_an_old_facts_finding_and_do_not_stop_the_load() {
         var first = ProjectFacts.Of("First", []) with { Externals = [WithBase("OldBase")] };
         var second = ProjectFacts.Of("Second", []) with { Externals = [WithBase("NewBase")] };
