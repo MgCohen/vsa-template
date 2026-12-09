@@ -4,16 +4,29 @@ namespace Cli.Tests;
 
 [Category("Package")]
 public sealed class UmpireToolTests {
+    static readonly string[] scaffoldNames = ["Hello", "Shop"];
+
+    string scaffolds = "";
     string root = "";
     Dictionary<string, string> env = [];
+
+    [OneTimeSetUp]
+    public void MakeScaffolds() {
+        scaffolds = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
+        var scaffoldEnv = EnvIn(scaffolds);
+        foreach (var name in scaffoldNames) {
+            Tool(scaffolds, scaffoldEnv, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages)
+                .EnsureSuccess();
+        }
+    }
+
+    [OneTimeTearDown]
+    public void DeleteScaffolds() => TempFolder.Delete(scaffolds);
 
     [SetUp]
     public void SetUp() {
         root = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
-        env = new Dictionary<string, string> {
-            ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
-            ["DOTNET_CLI_HOME"] = Path.Combine(root, "home"),
-        };
+        env = EnvIn(root);
     }
 
     [TearDown]
@@ -22,13 +35,30 @@ public sealed class UmpireToolTests {
     [Test]
     [CancelAfter(600_000)]
     public async Task ScaffoldedAppBuildsAndRuns(CancellationToken ct) {
-        var app = NewApp();
-        Tool(app, "add", "module", "Billing").EnsureSuccess();
-        Tool(app, "add", "request", "CreateInvoice", "-m", "Billing").EnsureSuccess();
-        Tool(app, "add", "command", "ChangeLimit", "-m", "Billing").EnsureSuccess();
+        var app = AppWithBilling();
         Tool(app, "add", "command", "CloseInvoice", "-m", "Billing").EnsureSuccess();
         Assert.That(Directory.GetFiles(Path.Combine(app, "App", "Features"), "*.csproj", SearchOption.AllDirectories), Is.Empty);
-        Assert.That(Tool(app, "doctor").EnsureSuccess().Output, Does.Contain($"OK: all use Umpire {LocalFeed.Version}."));
+        Tool(app, "add", "plugin", "Game").EnsureSuccess();
+
+        var build = Dotnet.Run(app, env, "build", "Hello.slnx", "-c", "Release").EnsureSuccess();
+        Assert.That(build.Output, Does.Contain("umpire-engine: ").And.Contain("0 errors").And.Not.Contain("error UMP"));
+        var stamps = Path.Combine(app, "State", "Stamps");
+        Assert.That(Directory.Exists(stamps) ? Directory.GetFiles(stamps, "*.stamp") : [], Is.Not.Empty, build.Output);
+        Assert.That(Tool(app, "test", "-c", "Release").EnsureSuccess().Output,
+            Does.Contain("failed: 0").And.Match(@"succeeded: [1-9]\d*"));
+        await RunAndCall(app, ct, async (client, running) => {
+            Assert.That(await client.GetStringAsync("/api/billing/get-status", ct), Does.Contain("\"status\":\"Ready\""));
+            var created = await client.PostAsync("/api/billing/create-invoice", null, ct);
+            Assert.That(created.IsSuccessStatusCode, Is.True, $"POST /api/billing/create-invoice gave {created.StatusCode}.\n{running.Output}");
+            var page = await client.GetStringAsync("/billing", ct);
+            Assert.That(page, Does.Contain("<h1>Billing</h1>"));
+            Assert.That(page, Does.Contain("Status: Ready"));
+        });
+    }
+
+    [Test]
+    public void AddDoesNotWriteOverAFileAndNeedsAnExistingModule() {
+        var app = AppWithBilling();
 
         var again = Tool(app, "add", "request", "CreateInvoice", "-m", "Billing");
         Assert.That(again.Succeeded, Is.False);
@@ -41,6 +71,11 @@ public sealed class UmpireToolTests {
         var unknown = Tool(app, "add", "command", "ChangeLimit", "-m", "Shipping");
         Assert.That(unknown.Succeeded, Is.False);
         Assert.That(unknown.Output, Does.Contain("The module Shipping does not exist"));
+    }
+
+    [Test]
+    public void AddModuleAndAddPluginRefuseANameThatExists() {
+        var app = AppWithBilling();
 
         Directory.CreateDirectory(Path.Combine(app, "App", "Plugins", "Pipeline"));
         var plugin = Tool(app, "add", "module", "Pipeline");
@@ -57,21 +92,12 @@ public sealed class UmpireToolTests {
         var pluginOfModule = Tool(app, "add", "plugin", "Billing");
         Assert.That(pluginOfModule.Succeeded, Is.False);
         Assert.That(pluginOfModule.Output, Does.Contain("The module Billing exists"));
+    }
 
-        var build = Dotnet.Run(app, env, "build", "Hello.slnx", "-c", "Release").EnsureSuccess();
-        Assert.That(build.Output, Does.Contain("umpire-engine: ").And.Contain("0 errors").And.Not.Contain("error UMP"));
-        var stamps = Path.Combine(app, "State", "Stamps");
-        Assert.That(Directory.Exists(stamps) ? Directory.GetFiles(stamps, "*.stamp") : [], Is.Not.Empty, build.Output);
-        Assert.That(Tool(app, "test", "-c", "Release").EnsureSuccess().Output,
-            Does.Contain("failed: 0").And.Match(@"succeeded: [1-9]\d*"));
-        await RunAndCall(app, ct, async (client, running) => {
-            Assert.That(await client.GetStringAsync("/api/billing/get-status", ct), Does.Contain("\"status\":\"Ready\""));
-            var created = await client.PostAsync("/api/billing/create-invoice", null, ct);
-            Assert.That(created.IsSuccessStatusCode, Is.True, $"POST /api/billing/create-invoice gave {created.StatusCode}.\n{running.Output}");
-            var page = await client.GetStringAsync("/billing", ct);
-            Assert.That(page, Does.Contain("<h1>Billing</h1>"));
-            Assert.That(page, Does.Contain("Status: Ready"));
-        });
+    [Test]
+    public void DoctorFindsAVersionMismatchAndUpdateRepairsIt() {
+        var app = NewApp();
+        Assert.That(Tool(app, "doctor").EnsureSuccess().Output, Does.Contain($"OK: all use Umpire {LocalFeed.Version}."));
 
         var rootProject = Path.Combine(app, "Hello.csproj");
         File.WriteAllText(rootProject, File.ReadAllText(rootProject).Replace($"Include=\"Umpire.Web\" Version=\"{LocalFeed.Version}\"", "Include=\"Umpire.Web\" Version=\"0.0.1\""));
@@ -108,8 +134,9 @@ public sealed class UmpireToolTests {
 
     [Test]
     [CancelAfter(600_000)]
-    public void ADefinitionInTheAppNamesEachLayerWithNoFullName() {
+    public void ADefinitionInAnAppWithAPackVariantNamesEachLayerWithNoFullName() {
         var app = NewApp("Shop");
+        AddPackVariant(app);
         var definition = Directory.CreateDirectory(Path.Combine(app, "Definition")).FullName;
         File.WriteAllText(Path.Combine(definition, "Shop.Definition.csproj"), $"""
             <Project Sdk="Microsoft.NET.Sdk">
@@ -119,6 +146,7 @@ public sealed class UmpireToolTests {
               </PropertyGroup>
               <ItemGroup>
                 <PackageReference Include="Umpire.Vsa.Definition" Version="{LocalFeed.Version}" PrivateAssets="all" />
+                <ProjectReference Include="../App/Packs/Ecs/Definition/Ecs.Definition.csproj" />
               </ItemGroup>
             </Project>
 
@@ -126,11 +154,12 @@ public sealed class UmpireToolTests {
         File.WriteAllText(Path.Combine(definition, "ShopDefinition.cs"), """
             namespace Shop.Host;
 
+            using Shop.Packs.Ecs.Definition;
             using Umpire.Architecture;
             using Umpire.Architecture.Blocks;
             using Umpire.Vsa.Definition;
 
-            public sealed class ShopDefinition : VsaDefinition {
+            public sealed class ShopDefinition : EcsDefinition {
                 protected override void Rules(RuleBook rules) {
                     rules.For<Host>().Uses<Composition>().And<Kernel>();
                     rules.For<Views>().Uses<Presenters>();
@@ -146,16 +175,14 @@ public sealed class UmpireToolTests {
             }
             """);
 
-        Dotnet.Run(app, env, "build", "Shop.slnx").EnsureSuccess();
+        var build = Dotnet.Run(app, env, "build", "Shop.slnx").EnsureSuccess();
+        Assert.That(build.Output,
+            Does.Not.Contain("UMP030507").And.Not.Contain("UMP030511").And.Not.Contain("UMP030512"));
         var bin = Path.Combine(app, "artifacts", "bin", "Shop", "debug");
         var entries = Dotnet.Run(app, env, DefinitionEntries.Arguments("Shop.csproj")).EnsureSuccess();
         Assert.That(DefinitionEntries.Dlls(entries, "Shop.Definition.dll"), Is.Not.Empty);
         Assert.That(File.Exists(Path.Combine(bin, "Shop.Definition.dll")), Is.False);
     }
-
-    [Test]
-    [CancelAfter(600_000)]
-    public void AnAppWithAPackVariantBuilds() => BuildWithAPackVariant(NewApp("Shop"));
 
     [Test]
     [CancelAfter(600_000)]
@@ -178,10 +205,20 @@ public sealed class UmpireToolTests {
         Directory.Delete(Path.Combine(app, "Views"), recursive: true);
         Directory.Delete(Path.Combine(app, "App", "Tests"), recursive: true);
 
-        BuildWithAPackVariant(app, "Umpire.Kernels", "AppHost");
+        AddPackVariant(app, "Umpire.Kernels", "AppHost");
+        Dotnet.Run(app, env, "build", "Shop.csproj").EnsureSuccess();
     }
 
-    void BuildWithAPackVariant(string app, string hostNamespace = "Umpire.Hosts.Web", string host = "WebHost") {
+    static Dictionary<string, string> EnvIn(string folder) => new() {
+        ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
+        ["DOTNET_CLI_HOME"] = Path.Combine(folder, "home"),
+    };
+
+    static DotnetResult Tool(string folder, Dictionary<string, string> toolEnv, params string[] args) =>
+        Dotnet.Run(folder, toolEnv,
+            ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
+
+    void AddPackVariant(string app, string hostNamespace = "Umpire.Hosts.Web", string host = "WebHost") {
         Tool(app, "add", "pack", "Ecs").EnsureSuccess();
         File.WriteAllText(Path.Combine(app, "App", "ShopApp.cs"), $"""
             namespace Shop.Host;
@@ -194,17 +231,23 @@ public sealed class UmpireToolTests {
         File.WriteAllText(Path.Combine(app, "App", "Program.cs"), $"""
             return await Umpire.Kernels.AppBuilder<Shop.Host.ShopApp>.WithHost(new {hostNamespace}.{host}(args)).Run();
             """);
+    }
 
-        Dotnet.Run(app, env, "build", "Shop.csproj").EnsureSuccess();
+    string AppWithBilling() {
+        var app = NewApp();
+        Tool(app, "add", "module", "Billing").EnsureSuccess();
+        Tool(app, "add", "request", "CreateInvoice", "-m", "Billing").EnsureSuccess();
+        Tool(app, "add", "command", "ChangeLimit", "-m", "Billing").EnsureSuccess();
+        return app;
     }
 
     string NewApp(string name = "Hello") {
-        Tool(root, "new", "app", name, "--source", LocalFeed.Path, "--source", Dotnet.GlobalPackages).EnsureSuccess();
-        return Path.Combine(root, name);
+        var app = Path.Combine(root, name);
+        TempFolder.Copy(Path.Combine(scaffolds, name), app);
+        return app;
     }
 
-    DotnetResult Tool(string folder, params string[] args) =>
-        Dotnet.Run(folder, env, ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
+    DotnetResult Tool(string folder, params string[] args) => Tool(folder, env, args);
 
     async Task RunAndCall(string folder, CancellationToken ct, Func<HttpClient, WebApp, Task> calls) {
         var release = Path.Combine(folder, "artifacts", "bin", "Hello", "release");
