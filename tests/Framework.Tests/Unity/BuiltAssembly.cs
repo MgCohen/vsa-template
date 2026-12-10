@@ -14,6 +14,7 @@ public sealed record BuiltAssembly(string Path, string TargetFramework, IReadOnl
 
     static readonly Dictionary<string, string> AssemblyOfProject = new(StringComparer.Ordinal) {
         ["Umpire.Vsa.Kernel"] = "Umpire.Vsa",
+        ["Umpire.Vsa.Definition.Bundle"] = "Umpire.Vsa.Definition",
     };
 
     public static string BinFolder => Repo.Path("artifacts", "bin");

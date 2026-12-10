@@ -19,12 +19,12 @@
        definition of an app, so its Definition type must come from the same Umpire.Definition.dll as the app. -->
   <ItemGroup Condition="'$(_UmpireUseBundle)' != 'true'">
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/architecture/Umpire.Architecture.csproj" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/framework/Components/Config/Umpire.Config.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(_UmpireUseBundle)' == 'true'">
     <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/Definition/Umpire.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
-    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
+    <ProjectReference Include="$(UmpireFrameworkSourceDir)src/packages/VsaDefinition/Umpire.Vsa.Definition.Bundle.csproj" GlobalPropertiesToRemove="UmpireAnalyzerBuild" />
   </ItemGroup>
   <ItemGroup>
     <!-- The C# parser of SourceSearch, as in the analyzer entry: the compiler gives it in the analyzer. The console entry

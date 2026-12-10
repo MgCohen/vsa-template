@@ -17,8 +17,8 @@ public interface IBus {
 | `IMessage<TResponse>` | Umpire.Messages.Contracts | Each message. `TResponse` is the value of `Publish` |
 | `IEvent` | Umpire.Messages.Contracts | `IMessage<Unit>`: a message with no value |
 | `IRequest<TResponse>`, `IResponse` | Umpire.Messages.Contracts | The core request: one handler, one response. `TResponse` is an `IResponse` |
-| `ICommand<TResult>` | Umpire.Vsa.Contracts.Commands | The VSA command. It derives from `IMessage<T>` |
-| `IntegrationEvent` | Umpire.Vsa.Contracts.Events | The VSA event: an abstract record that is an `IEvent` |
+| `ICommand<TResult>` | Umpire.Vsa (`Contracts/Commands/`) | The VSA command. It derives from `IMessage<T>` |
+| `IntegrationEvent` | Umpire.Vsa (`Contracts/Events/`) | The VSA event: an abstract record that is an `IEvent` |
 
 There is no message type without a response type: a message with nothing to give returns `Unit`. A base of messages is generic too, for example `JobRequest<TReport> : IRequest<TReport>`.
 
@@ -211,10 +211,10 @@ A before step, a validator or a Before hook can reject the message (`envelope.Re
 |---|---|---|
 | `BeforeStep`, `AfterStep` | Umpire.Messages.Handlers | Each message of the pipeline, as `Envelope`. The step casts |
 | `BeforeStep<T>`, `AfterStep<T>` | Umpire.Messages.Handlers | Each `T` of the pipeline, as `IEnvelope<T>` |
-| `BeforeCommandHook<TCommand>` | Umpire.Vsa.Handlers | The command. It returns the command, or rejects it |
-| `AfterCommandHook<TCommand, TResult>` | Umpire.Vsa.Handlers | The command and its outcome, `Result<TResult>` |
-| `BeforeEventHook<TEvent>` | Umpire.Vsa.Handlers.Events | The event. It returns the event, or rejects it |
-| `AfterEventHook<TEvent>` | Umpire.Vsa.Handlers.Events | The event. No outcome |
+| `BeforeCommandHook<TCommand>` | Umpire.Vsa (`Handlers/Commands/`) | The command. It returns the command, or rejects it |
+| `AfterCommandHook<TCommand, TResult>` | Umpire.Vsa (`Handlers/Commands/`) | The command and its outcome, `Result<TResult>` |
+| `BeforeEventHook<TEvent>` | Umpire.Vsa (`Handlers/Events/`) | The event. It returns the event, or rejects it |
+| `AfterEventHook<TEvent>` | Umpire.Vsa (`Handlers/Events/`) | The event. No outcome |
 
 ```csharp
 sealed class ArmorHook : BeforeCommandHook<StrikeCommand> {
@@ -391,7 +391,7 @@ A module pipeline on a narrower type runs before the default of its kind, for ex
 |---|---|
 | Umpire.Messages.Contracts | `IMessage<T>`, `IEvent`, `IBus`, `IHandler<T>`, `IEnvelope`, `IEnvelope<T>`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
 | Umpire.Kernels (`src/framework/Kernel/Messages/`, namespace Umpire.Messages.Handlers) | `PipelineBuilder`, `PipelineBuilder<T>`, `Pipeline`, `Pipelines` (the hub), `ScopeContext`, `MessageChecks`, `HandlerCall<THandler, TMessage>`, `IRunner`, `InlineRunner`, `Validator<T>`, `IValidation`, `BeforeStep`, `AfterStep` and their typed forms, `IBeforeCall`, `IAfterCall`, `AddPipeline`, `AddPipelineStep`, `AddAfterHandled`, `AddHubStep`, `AddBus` |
-| Umpire.Vsa.Handlers (commands and requests), Umpire.Vsa.Handlers.Events | The handler bases, the handler calls and their short forms, the hook bases, and the default pipeline of each kind |
+| Umpire.Vsa (`Handlers/Commands/`, `Handlers/Requests/`, `Handlers/Events/`) | The handler bases, the handler calls and their short forms, the hook bases, and the default pipeline of each kind |
 
 The bus is in the kernel, in `src/framework/Kernel/Messages/`, with the folders `Bus/`, `Pipeline/`, `Hub/`, `Runners/`, `Stages/` and `Envelopes/`. The namespace of each file is `Umpire.Messages.Handlers`. In a definition, the bus is the part `KernelParts.Messages` of the record `Core`.
 

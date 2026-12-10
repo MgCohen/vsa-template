@@ -13,9 +13,7 @@
     "Umpire.Kernels.Definition",
     "Umpire.Messages.Contracts",
     "Umpire.Vsa",
-    "Umpire.Vsa.Contracts.Events",
-    "Umpire.Vsa.Domain",
-    "Umpire.Vsa.Presenters"
+    "Umpire.Vsa.Definition"
   ],
   "types": [
     {
@@ -111,7 +109,7 @@
         "use System.Threading.Tasks.Task`1@System.Runtime",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain",
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
         "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
       ]
@@ -146,9 +144,9 @@
         "use System.Int32@System.Runtime",
         "use System.Linq.Enumerable@System.Linq",
         "use System.String@System.Runtime",
-        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa.Contracts.Events",
-        "use Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters",
-        "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters",
+        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
+        "use Umpire.Vsa.Presenters.OpState@Umpire.Vsa",
+        "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
       ]
     },
@@ -157,7 +155,7 @@
       "paths": ["App/Tests/NotesArchitectureTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa>",
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
         "expose:public:'A_request_binds_to_the_request_contracts_of_its_slice()' System.Void@System.Runtime",
         "expose:public:'An_event_does_not_use_the_infrastructure()' System.Void@System.Runtime",
         "expose:public:'The_module_class_binds_to_the_module_root()' System.Void@System.Runtime",
@@ -179,7 +177,7 @@
         "use Umpire.Architecture.Decision@Umpire.Kernels.Definition",
         "use Umpire.Architecture.Permission@Umpire.Architecture",
         "use Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit",
-        "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa",
+        "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
       ]
     },

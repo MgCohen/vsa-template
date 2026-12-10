@@ -1408,7 +1408,7 @@
       "paths": ["App/Plugins/Commands/CommandsPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition"
+        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa"
       ]
     },
     {
@@ -1591,7 +1591,7 @@
       "paths": ["App/Plugins/Commands/Handlers/Requests/ToolHandler.cs"],
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers",
+        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "expose:public:'Run(TRequest,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime",
@@ -1660,10 +1660,10 @@
       "paths": ["App/UmpireTool.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
+        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
         "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa"
       ]
     },
     {
@@ -1697,13 +1697,13 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
+      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
       "relations": [
         "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]

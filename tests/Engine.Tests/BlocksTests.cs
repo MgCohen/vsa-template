@@ -13,7 +13,7 @@ namespace Engine.Tests;
 [Parallelizable(ParallelScope.Self)]
 public sealed class BlocksTests {
     const string PackDefinition = "Umpire.Kernels.PackDefinition, Umpire.Kernels.Definition";
-    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa";
+    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition";
     static readonly BinIndex NoBin = new("", [], []);
     static readonly string Fixture = Repo.Path("tests", "Fixtures", "Blocks");
     static BinIndex? index;
@@ -82,7 +82,7 @@ public sealed class BlocksTests {
         var definition = Entry("C:/a", EntryForm.Metadata);
 
         var result = BlockSearch.Find(
-            "C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", definition.Type!.FullName, "Umpire.Vsa"), definition], NoBin);
+            "C:/a", Path.GetFullPath("C:/a"), [Pack("C:/a", definition.Type!.FullName, "Umpire.Vsa.Definition"), definition], NoBin);
 
         Assert.That(result.Value.Blocks.Current.Form, Is.EqualTo(EntryForm.Metadata));
     }
@@ -494,7 +494,7 @@ public sealed class BlocksTests {
 
     [TestCase("")]
     [TestCase("umpire.UMP010101.max = 140")]
-    [TestCase("[Tools]\numpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"")]
+    [TestCase("[Tools]\numpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition\"")]
     public void An_umpireconfig_file_with_no_top_level_architecture_key_is_no_entry(string text) {
         using var temp = TempScope.Create();
         var root = temp.Path;

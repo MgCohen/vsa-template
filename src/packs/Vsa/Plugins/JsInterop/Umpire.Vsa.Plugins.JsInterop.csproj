@@ -12,6 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />
-    <ProjectReference Include="../../Kernel/Composition/Umpire.Vsa.Composition.csproj" />
+    <ProjectReference Include="../../Kernel/Umpire.Vsa.csproj" />
   </ItemGroup>
 </Project>

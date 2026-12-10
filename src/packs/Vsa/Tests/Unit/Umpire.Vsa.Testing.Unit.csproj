@@ -8,11 +8,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../architecture/Umpire.Architecture.csproj" />
-    <ProjectReference Include="../../Definition/Umpire.Vsa.csproj" />
-    <ProjectReference Include="../../Kernel/Composition/Umpire.Vsa.Composition.csproj" />
-    <ProjectReference Include="../../Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
-    <ProjectReference Include="../../Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" />
-    <ProjectReference Include="../../Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj" />
+    <ProjectReference Include="../../Definition/Umpire.Vsa.Definition.csproj" />
+    <ProjectReference Include="../../Kernel/Umpire.Vsa.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="NSubstitute" />

@@ -8,7 +8,7 @@
     "Umpire.Architecture",
     "Umpire.Kernels.Definition",
     "Umpire.Messages.Contracts",
-    "Umpire.Vsa"
+    "Umpire.Vsa.Definition"
   ],
   "types": [
     {
@@ -40,7 +40,7 @@
       "paths": ["Templates/App/Tests/SampleAppArchitectureTests.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa>",
+        "base Umpire.Vsa.Testing.Unit.VsaArchitectureTest@Umpire.Vsa.Testing.Unit<Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition>",
         "expose:public:'A_view_does_not_use_the_infrastructure_of_a_module()' System.Void@System.Runtime",
         "expose:public:'The_app_class_binds_to_the_app_root()' System.Void@System.Runtime",
         "memberAttribute:'A_view_does_not_use_the_infrastructure_of_a_module' NUnit.Framework.TestAttribute@nunit.framework",
@@ -53,7 +53,7 @@
         "use Umpire.Architecture.Decision@Umpire.Kernels.Definition",
         "use Umpire.Architecture.Permission@Umpire.Architecture",
         "use Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit",
-        "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa",
+        "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Testing.Unit.VsaArchitectureTest`1@Umpire.Vsa.Testing.Unit"
       ]
     },

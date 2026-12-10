@@ -5,8 +5,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)tests/Apps/Tests.Apps.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <ProjectReference Include="$(RepoRoot)src/framework/Hosts/Console/Umpire.Hosts.Console.csproj" />
     <ProjectReference Include="$(RepoRoot)src/framework/Components/Binding/Umpire.Components.Binding.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Echo/Echo.csproj" />

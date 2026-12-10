@@ -17,7 +17,7 @@ public sealed class PackGraphTests {
             .Except(Transports)
             .Distinct();
 
-        var pack = Repo.Path("src", "packs", "Vsa", "Definition", "Umpire.Vsa.csproj");
+        var pack = Repo.Path("src", "packs", "Vsa", "Definition", "Umpire.Vsa.Definition.csproj");
 
         Assert.That(ReferenceClosure(pack), Is.SupersetOf(named));
     }

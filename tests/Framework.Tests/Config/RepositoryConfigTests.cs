@@ -19,7 +19,7 @@ public sealed class RepositoryConfigTests {
         ["src/framework/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/packs/Vsa/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["tests/Fixtures/Blocks/App/Tools/.umpireconfig"] = new() {
-            ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa",
+            ["umpire.architecture"] = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition",
         },
         ["tests/Fixtures/Built/OneLine/.umpireconfig"] = new() { ["umpire.UMP010101.max"] = "60" },
         ["tests/Fixtures/Built/Shop/.umpireconfig"] = [],

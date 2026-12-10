@@ -76,7 +76,7 @@ A VSA app has three roots in its block folder:
 | `Definition` | `Definition/` | Optional: the definition project with the definition class, its records and externals, optional `Tests/` |
 | `Views` | `Views/` | The views of a web app |
 
-The project files and `.umpireconfig` stay at the top of the block folder. A pack has the same `Definition/` root, for example `src/packs/Vsa/Definition/Umpire.Vsa.csproj`.
+The project files and `.umpireconfig` stay at the top of the block folder. A pack has the same `Definition/` root, for example `src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj`.
 
 An app has one root project in the block folder. It compiles each file in its folder tree, so a module, a slice or a plugin needs no project of its own. All other projects are optional, for example a test project or a separate assembly.
 
@@ -192,7 +192,7 @@ sealed class PayCostHandler(IBus bus) : CommandHandler<PayCostCommand, PayCostRe
 
 - The definition lets each handler use the `Contracts.Commands` of each module, so each handler can send each command.
 - A command has exactly one handler. If two handlers handle one command, the start stops. If a command has no handler, the start logs a warning, and `Publish` gives the error `message.no_handler`.
-- `AddCommandHandlers` (`Umpire.Vsa.Handlers`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
+- `AddCommandHandlers` (`Umpire.Vsa`, `Handlers/Commands/`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
 - A unit test sends a command to its handler with `VsaUnitTest.Send` (see `architecture-rules.md`).
 
 VSA has no direction check for commands. See L-04 in "Open questions".

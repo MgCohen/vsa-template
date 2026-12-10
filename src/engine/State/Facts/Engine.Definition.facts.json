@@ -2,7 +2,7 @@
   "version": 11,
   "id": {"project": "Engine.Definition"},
   "projectFile": "Definition/Engine.Definition.csproj",
-  "references": ["System.Runtime", "Umpire.Vsa.Composition"],
+  "references": ["System.Runtime", "Umpire.Vsa"],
   "types": [
     {
       "ref": "Umpire.Architecture.Concept@Umpire.Architecture",
@@ -29,13 +29,13 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa",
+      "ref": "Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
       "relations": [
-        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa"
+        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa",
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition",
       "relations": [
         "base Umpire.Kernels.Definition`1@Umpire.Kernels.Definition"
       ]
@@ -59,7 +59,7 @@
       "paths": ["Definition/EngineDefinition.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
+        "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
         "expose:public:'Configure(DefinitionConfig)' System.Void@System.Runtime Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
         "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
         "use Umpire.Architecture.Blocks.App@Umpire.Architecture",
@@ -75,16 +75,16 @@
         "use Umpire.Kernels.Blocks.Module@Umpire.Kernels.Definition",
         "use Umpire.Kernels.KernelParts+Utility@Umpire.Kernels.Definition",
         "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition",
-        "use Umpire.Vsa.Definition.Composition@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Domain@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Handlers+Commands@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Plugin@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa",
+        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa",
+        "use Umpire.Vsa.Definition.Composition@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Handlers+Commands@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Plugin@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa.Definition",
         "use UmpireEngine.ConfigLibraries",
         "use UmpireEngine.EngineLibraries",
         "use UmpireEngine.Entries",

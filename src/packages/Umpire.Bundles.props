@@ -20,15 +20,7 @@
     <UmpireBundle Include="Umpire.Vsa" ProjectFile="$(_UmpireBundleDir)Vsa/Umpire.Vsa.Kernel.csproj" DependsOn="Umpire"
                   PackDefinition="Umpire.Vsa.Definition">
       <Parts>
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Domain/Umpire.Vsa.Domain.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Presenters/Umpire.Vsa.Presenters.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Handlers/Umpire.Vsa.Handlers.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj;
+        $(_UmpireBundleSrc)packs/Vsa/Kernel/Umpire.Vsa.csproj;
         $(_UmpireBundleSrc)packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj
       </Parts>
     </UmpireBundle>
@@ -38,8 +30,8 @@
         $(_UmpireBundleSrc)framework/Kernel/Definition/Umpire.Kernels.Definition.csproj
       </Parts>
     </UmpireBundle>
-    <UmpireBundle Include="Umpire.Vsa.Definition" ProjectFile="$(_UmpireBundleDir)VsaDefinition/Umpire.Vsa.Definition.csproj"
-                  DependsOn="Umpire.Definition;Umpire.Vsa" Parts="$(_UmpireBundleSrc)packs/Vsa/Definition/Umpire.Vsa.csproj" />
+    <UmpireBundle Include="Umpire.Vsa.Definition" ProjectFile="$(_UmpireBundleDir)VsaDefinition/Umpire.Vsa.Definition.Bundle.csproj"
+                  DependsOn="Umpire.Definition;Umpire.Vsa" Parts="$(_UmpireBundleSrc)packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <UmpireBundle Include="Umpire.Web" ProjectFile="$(_UmpireBundleDir)Web/Umpire.Web.csproj" DependsOn="Umpire.Vsa">
       <Parts>
         $(_UmpireBundleSrc)framework/Hosts/Web/Umpire.Hosts.Web.csproj;

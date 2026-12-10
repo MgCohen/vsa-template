@@ -25,7 +25,7 @@
     <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Apps/Tests.Apps.csproj" />
     <ProjectReference Include="$(RepoRoot)src/framework/Components/Config/Umpire.Config.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
   </ItemGroup>
   <!-- The Unity tests read the netstandard2.0 DLLs of the portable projects and the analyzer DLLs, so these builds come first. -->
   <ItemGroup>
@@ -35,21 +35,13 @@
     <PortableProject Include="$(RepoRoot)src/framework/Components/Binding/Umpire.Components.Binding.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Components/Config/Umpire.Config.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Contracts/Events/Umpire.Vsa.Contracts.Events.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Domain/Umpire.Vsa.Domain.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Handlers/Events/Umpire.Vsa.Handlers.Events.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Infrastructure/Umpire.Vsa.Infrastructure.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Presenters/Umpire.Vsa.Presenters.csproj" />
+    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
+    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Umpire/Umpire.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Definition/Umpire.Definition.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packages/VsaDefinition/Umpire.Vsa.Definition.csproj" />
+    <PortableProject Include="$(RepoRoot)src/packages/VsaDefinition/Umpire.Vsa.Definition.Bundle.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Binding/Umpire.Binding.csproj" />
     <ProjectReference Include="@(PortableProject)" Exclude="@(ProjectReference)" ReferenceOutputAssembly="false" />
   </ItemGroup>

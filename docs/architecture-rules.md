@@ -67,7 +67,7 @@ The deny lines check the part of the used type:
 
 ### Rules between the kernel layers
 
-`VsaDefinition.KernelRules` gives the uses between the VSA kernel layers. They are the project references of the kernel, with the references that these bring. A kernel part uses its own part and:
+`VsaDefinition.KernelRules` gives the uses between the VSA kernel layers. The kernel is one project (`Umpire.Vsa.csproj`), so no project reference enforces them. A kernel part uses its own part and:
 
 | Kernel part | Kernel parts that it uses |
 |---|---|
@@ -82,7 +82,7 @@ The deny lines check the part of the used type:
 
 The rules do not limit the uses of `Core`, the uses to and from the top of the kernel, or a new top layer of a pack variant. A part below a VSA layer, or a record that derives from a VSA layer, has the rules of that layer.
 
-The check of `src/packs/Vsa/` uses `PackDefinition`, which permits each use between kernel parts and does not read these rules. There, the project references enforce the layers.
+The check of `src/packs/Vsa/` uses `PackDefinition`, which permits each use between kernel parts and does not read these rules. So the kernel layer rules have no check until the engine use rule comes back (`RuleCodes.All`).
 
 ## Disabled rules
 
