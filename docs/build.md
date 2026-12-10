@@ -14,7 +14,7 @@ Inside this repository, the engine, the fixtures and the templates use source mo
 
 In this repository, `src/engine/`, `src/tooling/`, `tests/Fixtures/` and the templates set the block folder (`UmpireBlock`) for each app, because the repository has one `global.json`. In source mode, the check gets the definition of the pack from the build of `Umpire.Vsa.Definition` (`--definitions`).
 
-The hook runs the engine of the source build (`src/engine/artifacts/bin/Engine.Console/<config>/`), and the console entry is the project that runs the check of the engine block (`UmpireEngine=true`). The engine checks itself with its own new output, and each other root project builds the engine first: a `ProjectReference` to `src/engine/Entries/Console/Engine.Console.csproj` with no assembly. The hook gives `--libraryroot` (the `src/` folder), so a framework DLL binds to its block by its library facts. The fixtures set `UmpireCheck=false`, because some break the rules on purpose.
+The engine runs only on command in this repository: build with `-p:UmpireRunEngine=true` (`docs/checks.md`). The hook runs the engine of the source build (`src/engine/artifacts/bin/Engine.Console/<config>/`), and the console entry is the project that runs the check of the engine block (`UmpireEngine=true`). The engine checks itself with its own new output, and each other root project builds the engine first: a `ProjectReference` to `src/engine/Entries/Console/Engine.Console.csproj` with no assembly. The hook gives `--libraryroot` (the `src/` folder), so a framework DLL binds to its block by its library facts. The fixtures set `UmpireCheck=false`, because some break the rules on purpose.
 
 ## More than one session on one machine
 

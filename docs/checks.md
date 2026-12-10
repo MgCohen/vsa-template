@@ -50,12 +50,19 @@ The tests of the code rules are in `tests/Rules.Tests/AnalyzerTests.cs`, with th
 | Trigger | Starts | Writes |
 |---|---|---|
 | Compile of a project | Compiler, .NET analyzers, code rules, the type check, the facts writer | `State/Facts/` |
-| Build of a root project | The same, then the engine: model checks and operation findings | `State/Definitions/` |
+| Build of a root project | The same. In this repository, no engine: one `UMP030005` line for each root project | `State/Facts/` |
+| `-p:UmpireRunEngine=true` | The same, then the engine after the build of each root project: model checks and operation findings | `State/Facts/`, `State/Definitions/` |
 | `-p:UmpireCheck=false` | Compiler, .NET analyzers, code rules, the facts writer. No type check and no engine | `State/Facts/` |
-| `umpire check` | A build of the app, then the engine | The same as a build |
+| `umpire check` | A build of the app, then the engine | `State/Facts/`, `State/Definitions/` |
 | A test command | The test groups of its set. A test run with `--no-build` starts no compiler. The build tests build in temporary folders | Nothing in the repository |
 
-A build of `Umpire.slnx` starts the engine 3 times: for `src/engine/Entries/Console/Engine.Console.csproj`, `src/tooling/Umpire.Cli.csproj` and `src/tooling/Templates/SampleApp.csproj`. The fixtures in `tests/Fixtures/` set `UmpireCheck=false`.
+The rule engine runs on command in this repository, until the work flow is stable. The root `Directory.Build.props` sets `UmpireEngine=false`, except with `-p:UmpireRunEngine=true` or for `umpire check` (`UmpireCheckProject`). The type check of each compile stays on. The full set (`docs/testing.md`), `ci.yml` and `publish.yml` build with `-p:UmpireRunEngine=true`, so each pull request keeps its `State/` files current. An app outside this repository runs the engine after each build of its root project.
+
+```bash
+dotnet build Umpire.slnx -p:UmpireRunEngine=true
+```
+
+That build starts the engine 3 times: for `src/engine/Entries/Console/Engine.Console.csproj`, `src/tooling/Umpire.Cli.csproj` and `src/tooling/Templates/SampleApp.csproj`. The fixtures in `tests/Fixtures/` set `UmpireCheck=false`.
 
 ## Rules that are off
 

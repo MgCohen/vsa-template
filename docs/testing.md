@@ -40,9 +40,11 @@ With the filter, some test projects run no test. `--ignore-exit-code 8` accepts 
 | Cannot find | A fault that only Linux or .NET 8 shows, when the run is on Windows |
 
 ```bash
-dotnet build Umpire.slnx
+dotnet build Umpire.slnx -p:UmpireRunEngine=true
 dotnet test --solution Umpire.slnx --no-build
 ```
+
+`-p:UmpireRunEngine=true` runs the rule engine after the build of each root project, so the build writes the `State/` files of the change. The build of the inner loop runs no engine (`docs/checks.md`).
 
 The first build test packs all packages one time into a feed in the temporary folder. The name of the feed is a hash of the files at the repository root and below `src/`, so an edit of one of them during the run makes each test process pack again.
 

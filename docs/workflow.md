@@ -62,7 +62,7 @@ The full set gives failures. The review gives findings.
 - The review examines code and behavior. It does not report a finding that changes no code result: the wording of a document, of a name or of the pull request text. A finding in a test is a finding of code. The review reports one type of text fault: a behavior change that the pull request text does not name.
 - At the end of a group of tasks, the parent gives one task for the documents: correct each document that names an item that the group removed or renamed, or that gives a behavior that a pull request of the group changed. It needs no run.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
-- Each pull request holds the `State/` files of its own build: after the build, `git status` shows no change in a `State/` folder. CI fails a commit if its build changes a `State/` file. Never edit a `State/` file by hand.
+- Each pull request holds the `State/` files of its own build: after the build of the full set (`-p:UmpireRunEngine=true`), `git status` shows no change in a `State/` folder. A build with no `-p:UmpireRunEngine=true` runs no engine, so it does not write `State/Definitions/`. CI fails a commit if its build changes a `State/` file. Never edit a `State/` file by hand.
 - If a `State/` file has a merge conflict, take either side. Then build again and commit the result.
 
 Run this command one time in each clone. It turns on the merge driver of the facts files:

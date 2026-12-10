@@ -49,11 +49,11 @@ jobs:
           rm dotnet-install.sh
 
       # The same build and test commands as Publish. It is the full set of docs/testing.md, in Debug, because the fixture
-      # tests expect the facts of a Debug build.
+      # tests expect the facts of a Debug build. UmpireRunEngine=true runs the rule engine, so the State step sees its files.
       - name: Build
         run: |
           dotnet run solution.cs
-          dotnet build Umpire.slnx
+          dotnet build Umpire.slnx -p:UmpireRunEngine=true
 
       # The State/ files in git are the files that the build writes. A facts file that is older than its source fails here.
       - name: State has no change after the build
