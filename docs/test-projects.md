@@ -23,7 +23,7 @@ The tests use NUnit on Microsoft.Testing.Platform (the `test` entry of `global.j
 
 A new test project goes in `tests/<Name>.Tests/` (the project of the tool tests is `tests/Cli/Cli.Tests.csproj`). Then run `dotnet run solution.cs` to add it to `Umpire.slnx` (`docs/build.md`). Its project file has only its own references. `tests/Directory.Build.props` gives each project whose name ends with `.Tests` the NUnit settings: `OutputType` Exe, `EnableNUnitRunner`, the NUnit packages and `using NUnit.Framework`.
 
-To run one project with the filter of the inner loop, give the same filter: `dotnet test --project tests/Rules.Tests --no-build --filter "TestCategory!=Package&TestCategory!=Build"`.
+To run one project with the filter of the inner loop, give the filter of "Inner loop" in `docs/testing.md` to `dotnet test --project <folder>`.
 
 ## Fixtures
 
@@ -40,10 +40,10 @@ Each first folder in `tests/Fixtures/` is one block:
 | `PackVariant/` | An app with its own pack variant `App/Packs/Ecs/` and the module kind `EcsFeature`. Engine.Tests and Architecture.Tests use it |
 | `Spike/` | The ABC spike (#256): the blocks Alpha, Bravo and Charlie, each with its own `AssemblyMetadata` check entry, under one `UmpireBlock`. `SpikeDefinitionTests` and `SpikeRunTests` in Engine.Tests use it |
 
-There are two kinds of fixture:
+Two kinds of fixture have their own rules for the project files:
 
 - **Referenced fixture:** a module that must build. A test project references it with `ProjectReference`, and it builds in source mode (`tests/Fixtures/Directory.Build.props`).
-- **Built fixture:** a test builds it out of process to check the build result. Write its projects in the consumer form (`<Project Sdk="Microsoft.NET.Sdk">` with a `PackageReference` to each Umpire package and no version: the `Workspace` writes the central versions). Use `Workspace.Create(folder)`, then `workspace.Dotnet("build")`.
+- **A fixture in `Built/`:** a test builds it from the packages of the local feed. The rule for this kind of test is in "Choose the kind of a test" in `docs/testing.md`. Write its projects in the consumer form (`<Project Sdk="Microsoft.NET.Sdk">` with a `PackageReference` to each Umpire package and no version: the `Workspace` writes the central versions). Use `Workspace.Create(folder)`, then `workspace.Dotnet("build")`.
 
 ## The local feed
 
@@ -64,4 +64,4 @@ The table gives the members of `tests/Shared` (namespace `Tests.Shared`) that ot
 | `TempFolder.Create()`, `.Stable(name)`, `.Copy(from, to, skipFolder, keepTimes)`, `.Delete(path)` | Short temporary folders in `<temp>/umpire/`. Make each temporary folder of a test with `Create` or `Stable`. `Stable` gives the same empty folder for the same name and repository root in each run. `Copy` skips `bin`, `obj` and `artifacts` by default. `Delete` tries again for 1 s, then writes a message and continues |
 | `TempScope.Create()`, `.Path`, `.Dispose()` | A temporary folder of `TempFolder.Create` that `Dispose` deletes: `using var temp = TempScope.Create();` |
 | `WebApp.StartAsync(process, readyPath, ct)`, `WebApp.AnyPort`, `.Url`, `.Output`, `.DisposeAsync()` | A web app in a started dotnet process. Start it on `AnyPort` (port 0): `Url` is the address that the app logs. `StartAsync` returns when a GET of `readyPath` gives 200. The app must log an http "Now listening on:" line (log level Information for `Microsoft.Hosting.Lifetime`); with only https or other endpoints, `StartAsync` waits the full 3 min and fails. `DisposeAsync` stops the process tree |
-| `FixtureLock.Take(fixture)` | A lock across test processes for one folder of `tests/Fixtures/`. Take it in a test that changes a file of the fixture, and in a test that reads the files of the fixture while another test process can change them (for example the parity test and the copy of Notes) |
+| `FixtureLock.Take(fixture)` | A lock across test processes for one folder of `tests/Fixtures/`. The rule is in "FixtureLock" in `docs/testing.md` |

@@ -276,7 +276,6 @@ public sealed record ListNotesRequest : IRequest<ListNotesResponse> {
 A request declares `Group`, `Name` and `Effect` as public static properties, by convention. `TypeKeys` reads `Group` and `Name` by reflection, so the same request works on each target. `Umpire.Vsa.dll` has one build, `netstandard2.0`, so `IRequest<TResponse>` has no `static virtual` members.
 
 - `Effect` is in `Umpire.Messages.Contracts` (#199).
-- The serializer makes no generic call for a request type, and the hub sends the message with the existing pipelines. So IL2CPP needs no generic instance for a host input.
 - A response that implements `IExitCode` gives the exit code of the console. An error gives 1. Else the code is 0.
 - If the app has one request, the console words are optional. Else the console needs the name, or the group and the name.
 - `IResponse` is the marker of a response type. `IRequest<TResponse>` and `RequestHandler<,>` require it. The build files of the package `Umpire` also use it to find the contract files of a slice.
@@ -460,6 +459,9 @@ Umpire uses reflection only in the places below. Each other part gets its types 
 | `PipelineRun` (Messages.Handlers) | `GetServiceOrCreateInstance` | Creates the steps and hooks from their types |
 | `Views` (Hosts.Web) | `MakeGenericMethod` | Calls `MapRazorComponents<TRoot>` for the views root |
 | `TypeKeys` (Kernels, `Serialization/`) | `GetProperty` | Reads the static `Group` and `Name` of each request for its keys |
+| `Serializer` (Kernels, `Serialization/`) | `MakeGenericType`, `Activator.CreateInstance` | Makes a `Converter<T>` for a type with no registered converter |
+| `SerializerJson` (Kernels, `Serialization/`) | `GetConstructors`, `MakeGenericType`, `Activator.CreateInstance` | Finds a missing value of the one constructor of a type, and makes the JSON converter of an enum type |
+| `ConverterBridge` (Kernels, `Serialization/`) | `MakeGenericType`, `Activator.CreateInstance` | Makes the JSON converter of a type that has a custom converter |
 | `CommandLine` (Hosts.Console) | `GetConstructors`, `Invoke` | Binds the command-line values to the constructor of the request |
 | `VsaUnitTest` (Testing.Unit) | `LoadedTypes.Of`, `ClosedBase.Of` | Finds the handler of a command. A request goes through the `LocalHost` of the test app |
 | `AppLoader` (engine console entry) | `AssemblyLoadContext`, `Activator`, `GetProperty` | Creates the one definition type: the app class (then reads its definition) or the definition |
