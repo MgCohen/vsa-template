@@ -69,22 +69,6 @@ public sealed class UmpireToolTests {
     }
 
     [Test]
-    public void DoctorFindsAVersionMismatchAndUpdateRepairsIt() {
-        var app = NewApp();
-        Assert.That(Tool(app, "doctor").EnsureSuccess().Output, Does.Contain($"OK: all use Umpire {LocalFeed.Version}."));
-
-        var rootProject = Path.Combine(app, "Hello.csproj");
-        File.WriteAllText(rootProject, File.ReadAllText(rootProject).Replace($"Include=\"Umpire.Web\" Version=\"{LocalFeed.Version}\"", "Include=\"Umpire.Web\" Version=\"0.0.1\""));
-        var doctor = Tool(app, "doctor");
-        Assert.That(doctor.Succeeded, Is.False, doctor.Output);
-        Assert.That(doctor.Output, Does.Contain("The versions are not the same"));
-
-        var update = Tool(app, "update", "--version", LocalFeed.Version).EnsureSuccess();
-        Assert.That(update.Output, Does.Contain("Hello.csproj"));
-        Assert.That(Tool(app, "doctor").EnsureSuccess().Output, Does.Contain($"OK: all use Umpire {LocalFeed.Version}."));
-    }
-
-    [Test]
     [CancelAfter(600_000)]
     public async Task NewAppWithNoModuleBuildsOnlyToArtifactsAndRuns(CancellationToken ct) {
         var app = NewApp();

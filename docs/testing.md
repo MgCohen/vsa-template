@@ -117,8 +117,9 @@ Use the first kind in this list that can show the behavior.
 1. **In process.** The test calls the code directly: a query of the engine, a model rule, a host on a `LocalHost`, the analyzer entry through the Roslyn analyzer test library. Most tests are of this kind. Each one takes less than 0.1 s.
 2. **A referenced fixture.** The test project has a `ProjectReference` to a small module in `tests/Fixtures/`, and the test reads its types or its built DLL. The fixture builds with the solution, so the test itself runs in process.
 3. **A built fixture in the repository.** The test runs the engine or the compiler on a fixture folder in `tests/Fixtures/` that the solution builds. Mark the class `[Category("Package")]`.
-4. **A workspace.** The test copies a fixture to a temporary folder with `Workspace.Create(folder)` and builds it from the packages of the local feed. Use it only for a behavior that only a real consumer build shows: the build files of a package, the check after the build, the severity of a finding in the build output. Mark the class `[Category("Package")]`.
-5. **A package test.** The test reads the packed files of the local feed (`LocalFeed.Path`) with no build. Mark the class `[Category("Package")]`.
+4. **An MSBuild evaluation or a target run with no compile.** The test writes a project in a temporary folder that imports the build files of `src/packages/Umpire/build/`. Then it reads a property or an item (`dotnet msbuild -getProperty`, `-getItem`), or it runs one target (`dotnet msbuild -restore -t:<target>`). It uses no local feed and takes 1 to 3 s. Use it for a behavior of a build file that shows with no compile: a condition of a target, the items of a project, an error of the check hook (`NestedProjectTests`, `CheckTargetTests`). Mark the class `[Category("Build")]`.
+5. **A workspace.** The test copies a fixture to a temporary folder with `Workspace.Create(folder)` and builds it from the packages of the local feed. Use it only for a behavior that only a real consumer build shows: the build files of a package, the check after the build, the severity of a finding in the build output. Mark the class `[Category("Package")]`.
+6. **A package test.** The test reads the packed files of the local feed (`LocalFeed.Path`) with no build. Mark the class `[Category("Package")]`.
 
 A new workspace or a new pack needs a reason. Prefer one workspace for a class: build it one time in `[OneTimeSetUp]`, and give each test a fresh copy of the built folder (`BuiltCopy` in `tests/Rules.Tests/`). Do not make a workspace for each test case.
 
@@ -127,7 +128,7 @@ A new workspace or a new pack needs a reason. Prefer one workspace for a class: 
 | Category | Put it on | The inner loop |
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
-| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CommitBuildTests` and `SharedCompilerTests` | Skips it |
+| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CheckTargetTests`, `CommitBuildTests`, `NestedProjectTests` and `SharedCompilerTests` | Skips it |
 | `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.

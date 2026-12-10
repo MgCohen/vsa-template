@@ -149,17 +149,6 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     }
 
     [Test]
-    public void The_definition_below_a_nested_test_project_is_a_definition_of_the_outer_project() {
-        Write("App/Packs/X/X.Tests.csproj", Library);
-        Write("App/Packs/X/Definition/X.Definition.csproj", WithDefinitionPackage);
-        Write("App/Packs/X/Definition/XDefinition.cs", Passing.Replace("Shop", "X"));
-
-        Workspace.Dotnet("build", "Shop.csproj", "-p:UmpireCheck=false").EnsureSuccess();
-
-        Assert.That(Definitions("X.Definition.dll"), Is.Not.Empty);
-    }
-
-    [Test]
     public void A_definition_derives_from_a_definition_that_the_app_does_not_reference() {
         Write("company/Company.csproj", WithDefinitionPackage);
         Write("company/CompanyDefinition.cs", Failing.Replace("Shop.Definition", "Company")
@@ -219,7 +208,6 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Definitions("Tools.Definition.dll"), Is.Not.Empty);
     }
 
-    [TestCase("App/ShopDefinition.cs", "warning UMP030511")]
     [TestCase("App/Packs/X/Definition/ShopDefinition.cs", "warning UMP030511")]
     [TestCase("Definition/ShopDefinition.cs", "warning UMP030308")]
     public void A_definition_with_no_definition_project_gives_a_finding(string file, string finding) {
