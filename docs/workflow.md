@@ -1,6 +1,6 @@
 # Workflow
 
-One task is one pull request into `main`. The worker runs one local gate, and CI and one review run at the same time. The purpose of each gate is in `docs/testing.md`.
+One task is one pull request into the trunk. The trunk is the branch `integration/stop-1`: it holds the work that is not in `main`. The worker runs one local gate, and CI and one review run at the same time. The purpose of each gate is in `docs/testing.md`.
 
 ## The loop
 
@@ -18,7 +18,7 @@ flowchart LR
 |---|---|---|
 | 1 | Worker | Do all edits of the task. Run no tests during the edits |
 | 2 | Worker | Run the local gate of the moment (see "Moments"). Correct each failure, then run it again |
-| 3 | Worker | Push, and open the pull request into `main` |
+| 3 | Worker | Push, and open the pull request into the trunk |
 | 4 | Parent | Start one review agent at once. Do not wait for CI |
 | 5 | Worker | Fix the CI failures and the review findings in the same pull request |
 | 6 | Parent | Merge when CI is green and the review has no open finding |
@@ -38,7 +38,7 @@ The worker is the session that does the task. The parent is the session or the p
 A build input is a file that only the build tests read. The inner loop cannot find a fault of these files. This command prints the build inputs of a change:
 
 ```bash
-git diff --name-only origin/main...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built)/'
+git diff --name-only origin/integration/stop-1...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built)/'
 ```
 
 ## Rules
@@ -76,7 +76,7 @@ Task: <what must be true after the change>
 Why: <the reason, in one or two sentences>
 Not in scope: <what the worker must not change>
 Rules: AGENTS.md, docs/workflow.md, docs/testing.md
-Done: the pull request into main is open, and its text gives the result of the local gate
+Done: the pull request into the trunk is open, and its text gives the result of the local gate
 ```
 
 ## Non-goals
