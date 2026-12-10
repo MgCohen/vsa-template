@@ -19,7 +19,7 @@ flowchart LR
 | 2 | Worker | Run the full set (`docs/testing.md`) in rounds, as "Rounds" says. A change of only documents needs no run |
 | 3 | Worker | Push, and open the pull request into the trunk |
 | 4 | Parent | Start one review agent at once. It examines code and behavior |
-| 5 | Worker | Correct all review findings in one round, in the same pull request, in one push |
+| 5 | Worker | Correct all review findings in one round, in the same pull request |
 | 6 | Parent | Merge when the review has no open finding of code or behavior, the last full set of the worker is green, and the last complete CI run of the trunk is not red |
 | 7 | Parent | Read the CI run of the trunk after the merge. If it is red, see "Rules" |
 
@@ -36,7 +36,8 @@ A round is: all changes, then one run, then all results.
 | 3 | Collect each failure of the run |
 | 4 | Correct all failures that must be corrected. Then start the next round |
 
-- One round has one run. Do not run after each edit.
+- One round has one run. Do not run after each edit, each commit or each push.
+- A commit and a push are free. Make one commit for each correction, so each one is easy to find and to revert. The run comes one time, after the last commit of the round.
 - Do not run again if no file other than a document changed after the last run.
 - Stop when a run gives no new failure. A failure that stays on purpose is named in the pull request text.
 - After 3 rounds with new failures, stop and ask.
@@ -47,20 +48,21 @@ A round is: all changes, then one run, then all results.
 | Moment | Gate |
 |---|---|
 | During the edits | None. The inner loop is permitted |
-| Before each push | The last round is green. A change of only documents needs no run |
-| After the push | The review |
+| At a commit or a push | None |
+| Before the pull request opens, and at the end of each round of corrections | The run of the round is green for the head commit. A change of only documents needs no run |
+| After the pull request opens | The review |
 | After the merge | CI on the trunk. Nobody waits for it |
 | Before a merge into `main` | The CI run of the trunk commit is green |
 
 ## Rules
 
-- The full set runs on this machine in about 2 minutes, and CI needs about 9 minutes for the same tests. So the local full set is the gate for a push. CI is the net: it runs on each push to the trunk, it adds Linux and .NET 8, and it is the gate for the next merge and for `main`. A pull request has no CI run.
+- The full set runs on this machine in about 2 minutes, and CI needs about 9 minutes for the same tests. So the local full set is the gate for a pull request. CI is the net: it runs on each push to the trunk, it adds Linux and .NET 8, and it is the gate for the next merge and for `main`. A pull request has no CI run.
 - A red CI run of the trunk stops other merges. Run its failed job again one time (`gh run rerun <run> --failed`). If it stays red, correct it first.
 - The inner loop (`docs/testing.md`) is not a gate. Use it for a fast answer during the work.
 - A second local full set of a commit that passed is not permitted. This applies to each script, each branch level and each session.
 - One pull request has one review. The reviewer reads the diff against the task, and gives each finding with a file and a line.
 - The review examines code and behavior. It does not report the wording of a document, of a code comment or of the pull request text. It reports one type of text fault: a behavior change that the pull request text does not name.
-- A finding that changes no behavior (a comment, a name of a test, an empty line) does not get its own push. The worker corrects it in its next round, or in the next task of the chain.
+- A finding that changes no behavior (a comment, a name of a test, an empty line) does not get its own round. The worker corrects it in its next round, or in the next task of the chain.
 - The documents get one pass at the end of a group of tasks: one pull request that searches the documents for each name that the group removed or renamed, and corrects them. It needs no run.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
 - Each pull request holds the `State/` files of its own build: after the build, `git status` shows no change in a `State/` folder. CI fails a commit if its build changes a `State/` file. Never edit a `State/` file by hand.

@@ -4,7 +4,7 @@ This guide gives each gate of the repository and the inner loop: what it proves,
 
 ## Gates
 
-A gate is a run that can stop a push or a merge: if it fails, the change does not go on.
+A gate is a run that can stop a pull request or a merge: if it fails, the change does not go on.
 
 | Gate | Purpose | Time |
 |---|---|---|
