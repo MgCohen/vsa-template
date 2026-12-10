@@ -58,6 +58,7 @@ The full set gives failures. The review gives findings.
 - The inner loop (`docs/testing.md`) is not a gate. Use it for a fast answer during the work.
 - A second local full set of a commit that passed is not permitted. This applies to each script, each branch level and each session.
 - One pull request has one review. The reviewer reads the diff against the task, and gives each finding with a file and a line.
+- After a round that corrects findings of code, the parent gives the diff of the correction to the same review agent. The agent answers two questions: is each finding closed, and do the changed lines have a new fault. A correction of only documents gets no second read.
 - The review examines code and behavior. It does not report a finding that changes no code result: the wording of a document, of a name or of the pull request text. A finding in a test is a finding of code. The review reports one type of text fault: a behavior change that the pull request text does not name.
 - At the end of a group of tasks, the parent gives one task for the documents: correct each document that names an item that the group removed or renamed, or that gives a behavior that a pull request of the group changed. It needs no run.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
