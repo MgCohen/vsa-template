@@ -2,8 +2,6 @@ using System.Security.Cryptography;
 using System.Text;
 using Blocks;
 using Build;
-using Changes;
-using Changes.Slices.FindBlockStamp;
 using CodeCheck;
 using Facts;
 using Facts.Domain.Shared;
@@ -42,7 +40,7 @@ public sealed class RunEngineTests {
             .Select(module => module.Name);
 
         Assert.That(modules, Is.EqualTo(new[] {
-            "Facts", "Operations", "Blocks", "Build", "Changes", "CodeCheck", "Jobs", "LoadApp", "Model", "Versions" }));
+            "Facts", "Operations", "Blocks", "Build", "CodeCheck", "Jobs", "LoadApp", "Model", "Versions" }));
     }
 
     [Test]
@@ -275,7 +273,6 @@ public sealed class RunEngineTests {
     public async Task The_build_job_runs_with_only_the_bin_and_the_block() {
         var bin = AppContext.BaseDirectory;
         using var notes = EngineFixture.ForFolder(Notes);
-        DeleteBlockStamps(Notes);
         string[] args = ["jobs", "build", "--bin", bin, "--block", Notes, "--mode", "Error"];
         var host = new EngineConsoleHost(args);
         try {
@@ -298,33 +295,15 @@ public sealed class RunEngineTests {
     internal static async Task<JobReport> ReportOfACheckThatRan(string? project = null) {
         var block = project ?? Notes;
         using var fixture = EngineFixture.ForFolder(block);
-        DeleteBlockStamps(block);
-        var report = await Report(project: project);
-        Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(FindBlockStampCommand.BlockSame),
-            "A block skipped its check.");
-        return report;
+        return await Report(project: project);
     }
 
     static Dictionary<string, string?> Values(HostArguments arguments) =>
         arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
-        new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new ChangesModule(), new BlocksModule(),
+        new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new BlocksModule(),
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(), new PdbSourcesModule(),
     ];
-
-    internal static string[] BlockStampFiles(string block) {
-        var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.Stamps;
-        return folder is not null && Directory.Exists(folder)
-            ? Directory.GetFiles(folder, "*" + Umpire.CheckModel.StampFiles.Extension)
-            : [];
-    }
-
-    // Deletes only the stamp files, never a folder: the stamp folder can be State/Stamps/ or the block folder of an old layout.
-    internal static void DeleteBlockStamps(string block) {
-        foreach (var file in BlockStampFiles(block)) {
-            File.Delete(file);
-        }
-    }
 
     internal static async Task<ConsoleOutput> Run(
         string? block = null, string? bin = null, bool failFast = false, string? project = null,

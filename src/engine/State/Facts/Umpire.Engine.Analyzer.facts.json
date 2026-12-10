@@ -320,7 +320,6 @@
         "expose:public:'Send(IMessage`1<TResponse>)' Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Blocks.BlocksModule@Umpire.Engine",
         "use Build.BuildModule@Umpire.Engine",
-        "use Changes.ChangesModule@Umpire.Engine",
         "use CodeCheck.CodeCheckModule@Umpire.Engine",
         "use Facts.FactsPlugin@Umpire.Engine",
         "use Facts.Infrastructure.IFactSource`2@Umpire.Engine",

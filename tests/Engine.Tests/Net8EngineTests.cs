@@ -14,8 +14,7 @@ public sealed class Net8EngineTests {
         var bin = TempFolder.Create();
         try {
             TempFolder.Copy(EngineBin(), bin);
-            using var engineStamps = EngineFixture.Take("src");
-            RunEngineTests.DeleteBlockStamps(Repo.Path("src", "engine"));
+            using var engineFixture = EngineFixture.Take("src");
 
             var entries = DefinitionEntries.Read(Repo.Path("src", "engine"), EngineProject());
 
@@ -24,8 +23,7 @@ public sealed class Net8EngineTests {
                 "--definitions", DefinitionEntries.Joined(entries));
 
             Assert.That(run.ExitCode, Is.EqualTo(0), run.Output);
-            Assert.That(run.Output, Does.Contain("umpire-engine: 0 errors")
-                .And.Not.Contain($"The block {Repo.Path("src", "engine")} did not change"), run.Output);
+            Assert.That(run.Output, Does.Contain("umpire-engine: 0 errors"), run.Output);
         } finally {
             TempFolder.Delete(bin);
         }

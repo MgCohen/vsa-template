@@ -7,8 +7,6 @@ public sealed record CheckSettings(
     IReadOnlyList<string> References, IReadOnlyList<string> IgnoredFolders, bool ProjectChecks, string? State = null) {
     public string? Root { get; init; }
 
-    public IReadOnlyList<string> Configs { get; init; } = [];
-
     public IReadOnlyList<string> Definitions { get; init; } = [];
 
     public static CheckSettings Of(
@@ -24,7 +22,6 @@ public sealed record CheckSettings(
             projectChecks ?? options.ProjectChecks,
             ConfiguredState(folder)) {
             Root = RootOf(folder)?.Folder,
-            Configs = [.. new[] { config.FilePath, RootOf(folder)?.Config.FilePath }.OfType<string>()],
             Definitions = Folders(definitions, Directory.GetCurrentDirectory()),
         };
     }

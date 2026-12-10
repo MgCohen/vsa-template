@@ -2,7 +2,6 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using Blocks.Slices.FindBlocks;
 using Build.Slices.BuildApp;
-using Changes.Slices.FindBlockStamp;
 using LoadApp.Slices.LoadApp;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
@@ -30,7 +29,6 @@ public sealed class CodeTests {
     public void The_groups_follow_the_order_of_the_operations() {
         Assert.Multiple(() => {
             Assert.That(BuildAppCommand.Group, Is.EqualTo(1));
-            Assert.That(FindBlockStampCommand.Group, Is.EqualTo(2));
             Assert.That(FindBlocksCommand.Group, Is.EqualTo(3));
             Assert.That(CheckVersionsCommand.Group, Is.EqualTo(4));
             Assert.That(LoadAppCommand.Group, Is.EqualTo(5));
@@ -79,7 +77,6 @@ public sealed class CodeTests {
             Assert.That(FindBlocksCommand.NoConfigFile, Is.EqualTo("UMP030306"));
             Assert.That(FindBlocksCommand.NewerRuntime, Is.EqualTo("UMP030307"));
             Assert.That(BuildAppCommand.Failed, Is.EqualTo("UMP030101"));
-            Assert.That(FindBlockStampCommand.BlockSame, Is.EqualTo("UMP030202"));
             Assert.That(RunCodes.CouldNotRun, Is.EqualTo("UMP030001"));
             Assert.That(RunCodes.Skipped, Is.EqualTo("UMP030002"));
         });
@@ -104,7 +101,7 @@ public sealed class CodeTests {
     [Test]
     public void Each_engine_code_is_different() {
         string[] codes = [
-            VersionCheck.Code, RunCodes.CouldNotRun, RunCodes.Skipped, BuildAppCommand.Failed, FindBlockStampCommand.BlockSame,
+            VersionCheck.Code, RunCodes.CouldNotRun, RunCodes.Skipped, BuildAppCommand.Failed,
             FindBlocksCommand.TwoEntries, FindBlocksCommand.BadDefinition, FindBlocksCommand.NoBlock,
             FindBlocksCommand.CodeWins, FindBlocksCommand.NoUmpirePackage, FindBlocksCommand.NoConfigFile,
             LoadAppCommand.NoAppAssembly, LoadAppCommand.NoAppClass, LoadAppCommand.ManyAppClasses,

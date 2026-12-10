@@ -171,4 +171,36 @@ public sealed class StateFileTests {
         Assert.That(finding.Code, Is.EqualTo(DataCodes.NotChecked));
         Assert.That(finding.Severity, Is.EqualTo(Operations.Domain.Shared.FindingSeverity.Warning));
     }
+
+    [Test]
+    public void The_check_loads_the_facts_of_the_referenced_blocks_and_not_of_an_unrelated_block() {
+        var root = TempFolder.Create();
+        try {
+            File.WriteAllText(Path.Combine(root, ".umpireconfig"), "");
+            WriteBlock(root, "App", "Lib");
+            WriteBlock(root, "Lib", null);
+            WriteBlock(root, "Other", null);
+            var state = Path.Combine(root, "State");
+            SampleState.Save(state, TempState.Definition, Samples.Layers);
+
+            var input = new StateInput(Path.Combine(root, "App")) { Selected = TempState.Definition };
+            var app = StateModel.Load(StateFiles.At(state, root), input);
+
+            var projects = app.Model.Inputs.Facts.Select(facts => facts.ProjectFacts.Project).Distinct().Order();
+            Assert.That(projects, Is.EqualTo(new[] { "App", "Lib" }));
+        } finally {
+            TempFolder.Delete(root);
+        }
+    }
+
+    static void WriteBlock(string root, string project, string? reference) {
+        Directory.CreateDirectory(Path.Combine(root, project));
+        File.WriteAllText(Path.Combine(root, project, ".umpireconfig"), "");
+        var references = reference is null ? "" : $"\"references\":[\"{reference}\"],";
+        var local = $"{{\"ref\":\"{project}.Own\",\"paths\":[\"{project}/Own.cs\"],\"tags\":[\"kind:class\"]}}";
+        var text = $"{{\"version\":{ProjectFacts.CurrentFormat},\"id\":{{\"project\":\"{project}\"}},"
+            + $"\"projectFile\":\"{project}/{project}.csproj\",{references}\"types\":[{local}]}}";
+        var facts = Directory.CreateDirectory(Path.Combine(root, "State", "Facts")).FullName;
+        Umpire.IO.SafeFile.Write(Path.Combine(facts, project + ".facts.json"), text, touches: true);
+    }
 }

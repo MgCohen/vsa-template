@@ -58,7 +58,7 @@ Each UMP code has one descriptor: the SARIF `reportingDescriptor` and the Roslyn
 ```
 EvaluationJob (one block)
  ├─ Validator<EvaluationJobCommand>          job scope
- └─ job steps: find blocks, stamp, versions, load app, export, evaluate block
+ └─ job steps: find blocks, versions, load app, export, evaluate block
       ├─ Validator<StepCommand>                step scope: input notices
       ├─ the step; a failure gives a run notice
       └─ evaluate block: validators, then the block rules: findings
@@ -235,7 +235,7 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 </details>
 
 <details>
-<summary>PR 8.2 · messages, jobs, stamps</summary>
+<summary>PR 8.2 · messages, jobs</summary>
 
 | Name today | Name after step 8 |
 |---|---|
@@ -245,8 +245,6 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 | `JobOperation<T>` | `JobStep<T>` |
 | `IResponse` in the VSA pack | `IResponse` in the messages component, forced by `IMessage<TResponse>`. `Unit` implements it |
 | `BuildJobRequest`, `CheckJobRequest` | One `EvaluationJob` with a `Build` option |
-| `FindBlockStampCommand`, `SaveStampCommand` | `ReadBlockStampCommand`, `WriteStampCommand` |
-| `StampInput` | `StampHash` |
 | Job step names in the docs and the log | The command names |
 | Project `Engine`, namespace `UmpireEngine` | `Umpire.Engine` |
 

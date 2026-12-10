@@ -34,7 +34,7 @@ public sealed partial class NotesConsumerTests {
         }
 
         var again = Build(workspace).EnsureSuccess();
-        Assert.That(again.Output, Does.Contain("UMP030202"), "A build with no change runs the check again.");
+        Assert.That(again.Output, Does.Contain(Summary).And.Contain("0 errors"), "A build with no change runs the check again.");
         Assert.That(LoadedUmpireAssemblies(), Is.SubsetOf(new[] { "Umpire.Files", "Umpire.Kernels.Definition" }),
             "The test process loads only the helper libraries of Tests.Shared.");
     }

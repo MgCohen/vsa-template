@@ -45,7 +45,7 @@ The rule engine checks each type against the VSA definition. The package `Umpire
 
 All build output goes to `artifacts/` in the app folder, the folder of `.umpireconfig`. No `bin/` or `obj/` folder is next to the code. To get a clean build, delete `artifacts/`.
 
-The architecture check writes its state to `State/` in the folder of `.umpireconfig`: `Definitions/`, `Facts/` and `Stamps/`. The build writes these files. Do not edit them. Keep `State/` in git. To check a block again, delete its stamp in `State/Stamps/`.
+The architecture check writes its state to `State/` in the folder of `.umpireconfig`: `Definitions/` and `Facts/`. The build writes these files. Do not edit them. Keep `State/` in git.
 
 The Umpire packages come from GitHub Packages. `nuget.config` has no token: the restore reads the token of the source `umpire` from the user NuGet config. To add it one time, run `dotnet nuget add source https://nuget.pkg.github.com/MgCohen/index.json -n umpire -u umpire -p "$(gh auth token)" --store-password-in-clear-text` in a folder with no `nuget.config`. If the user NuGet config already has a source `umpire`, use `dotnet nuget update source umpire` with the same `-u`, `-p` and `--store-password-in-clear-text` options.
 

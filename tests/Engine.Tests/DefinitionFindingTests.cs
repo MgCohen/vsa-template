@@ -7,7 +7,7 @@ public sealed class DefinitionFindingTests {
     static readonly string Blocks = Repo.Path("tests", "Fixtures", "Blocks");
     string withoutBlocks = null!;
     string withoutAlpha = null!;
-    IDisposable? blocksStamps;
+    IDisposable? blocksFixture;
 
     [OneTimeSetUp]
     public void CopyTheBins() {
@@ -22,15 +22,10 @@ public sealed class DefinitionFindingTests {
     }
 
     [SetUp]
-    public void Create() {
-        blocksStamps = EngineFixture.Take("Blocks");
-        foreach (var block in Directory.GetDirectories(Blocks, "*", SearchOption.AllDirectories).Prepend(Blocks)) {
-            RunEngineTests.DeleteBlockStamps(block);
-        }
-    }
+    public void Create() => blocksFixture = EngineFixture.Take("Blocks");
 
     [TearDown]
-    public void Delete() => blocksStamps?.Dispose();
+    public void Delete() => blocksFixture?.Dispose();
 
     [Test]
     public async Task A_definition_that_is_not_in_the_bin_gives_UMP030512() {

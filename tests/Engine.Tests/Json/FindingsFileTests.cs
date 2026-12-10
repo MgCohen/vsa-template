@@ -1,11 +1,8 @@
 using Tests.Shared;
 using Engine.Tests.Json.Sarif;
 using Jobs.Infrastructure;
-using Jobs.Slices.BuildJob;
 using Operations.Domain.Shared;
-using Operations.Infrastructure;
 using Umpire.Architecture;
-using Umpire.IO;
 
 namespace Engine.Tests.Json;
 
@@ -50,71 +47,7 @@ public sealed class FindingsFileTests {
     }
 
     [Test]
-    public void The_cache_gives_the_findings_of_a_block_with_the_same_stamp_and_their_severity_before_the_mode() {
-        var block = Path.Combine(root, "Game");
-        var lowered = new Finding("UMP020303", FindingSeverity.Warning, "text") {
-            Kind = FindingKind.Rule, Block = block, Lowered = new Lowered(FindingSeverity.Error, LoweredReason.Mode),
-        };
-        FindingsFile.Write(File, root, [lowered], new Dictionary<string, string> { [block] = "s1" });
-        var log = new OperationLog();
-        var cache = FindingsCache.Of(log, File, "", root);
-        var sameBlock = PathText.Comparison == StringComparison.Ordinal ? block : block.ToUpperInvariant();
-
-        Assert.Multiple(() => {
-            Assert.That(cache.Replay(sameBlock, "s2"), Is.False);
-            Assert.That(cache.Replay(sameBlock, "s1"), Is.True);
-            Assert.That(log.Findings.Where(f => f.Code == "UMP020303"), Is.EqualTo(new[] {
-                lowered with { Severity = FindingSeverity.Error, Lowered = null },
-            }));
-        });
-    }
-
-    [Test]
-    public void The_cache_replays_a_block_that_is_the_root_folder() {
-        FindingsFile.Write(File, root, [], new Dictionary<string, string> { [root] = "s1" });
-
-        Assert.That(FindingsCache.Of(new OperationLog(), File, "", root).Replay(root, "s1"), Is.True);
-    }
-
-    [Test]
-    public void After_the_clone_moved_the_cache_reads_the_paths_under_the_root_of_the_current_run() {
-        var old = Path.Combine(root, "Old");
-        var block = Path.Combine(old, "Game");
-        var finding = new Finding("UMP020303", FindingSeverity.Warning, "text", Path.Combine(block, "A.cs")) {
-            Kind = FindingKind.Rule,
-            Block = block,
-        };
-        FindingsFile.Write(File, old, [finding], new Dictionary<string, string> { [block] = "s1" });
-        var moved = Path.Combine(root, "Moved");
-        Directory.CreateDirectory(moved);
-        var log = new OperationLog();
-
-        Assert.Multiple(() => {
-            Assert.That(FindingsCache.Of(log, File, "", moved).Replay(Path.Combine(moved, "Game"), "s1"), Is.True);
-            Assert.That(log.Findings.Single(f => f.Code == "UMP020303").File,
-                Is.EqualTo(Path.Combine(moved, "Game", "A.cs")));
-        });
-    }
-
-    [Test]
-    public void A_replayed_block_gives_back_the_run_infos_of_its_check() {
-        var block = Path.Combine(root, "Game");
-        var checkLog = new OperationLog();
-        checkLog.Add([new Finding("UMP030514", FindingSeverity.Info, "The check of the block leaves out inputs.")]);
-        checkLog.SetBlockSince(0, block);
-        var check = FindingsCache.Of(checkLog, File, "", root);
-        check.Stamped(block, "s1");
-        check.Save(new BuildJobReport(ReportMode.Error, [.. checkLog.Findings]));
-        var log = new OperationLog();
-
-        Assert.Multiple(() => {
-            Assert.That(FindingsCache.Of(log, File, "", root).Replay(block, "s1"), Is.True);
-            Assert.That(log.Findings.Select(f => f.Code), Does.Contain("UMP030514"));
-        });
-    }
-
-    [Test]
-    public void A_SARIF_file_of_another_tool_is_no_cache() {
+    public void A_SARIF_file_of_another_tool_gives_no_findings() {
         System.IO.File.WriteAllText(File, """
             {
               "version": "2.1.0",
@@ -126,10 +59,7 @@ public sealed class FindingsFileTests {
             }
             """);
 
-        Assert.Multiple(() => {
-            Assert.That(FindingsFile.Read(File), Is.Null);
-            Assert.That(FindingsCache.Of(new OperationLog(), File, "", root).Replay(root, "s1"), Is.False);
-        });
+        Assert.That(FindingsFile.Read(File), Is.Null);
     }
 
     [Test]
