@@ -55,7 +55,7 @@ The test projects, the fixtures and the test helpers are in `docs/test-projects.
 
 ## Shipped files
 
-The projects of the groups are for development: their references enforce the layers. They are not packages. The bundle projects in `src/packages/` compile the same source files into the shipped DLLs:
+The projects of the groups are for development: their references enforce the layers between projects. The layers inside one project, for example the VSA kernel, have no reference check. The projects are not packages. The bundle projects in `src/packages/` compile the same source files into the shipped DLLs:
 
 | Package | DLL | Source projects | Depends on |
 |---|---|---|---|

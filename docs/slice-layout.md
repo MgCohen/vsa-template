@@ -192,7 +192,7 @@ sealed class PayCostHandler(IBus bus) : CommandHandler<PayCostCommand, PayCostRe
 
 - The definition lets each handler use the `Contracts.Commands` of each module, so each handler can send each command.
 - A command has exactly one handler. If two handlers handle one command, the start stops. If a command has no handler, the start logs a warning, and `Publish` gives the error `message.no_handler`.
-- `AddCommandHandlers` (`Umpire.Vsa.Handlers`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
+- `AddCommandHandlers` (`Umpire.Vsa`, `Handlers/Commands/`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
 - A unit test sends a command to its handler with `VsaUnitTest.Send` (see `architecture-rules.md`).
 
 VSA has no direction check for commands. See L-04 in "Open questions".

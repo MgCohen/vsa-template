@@ -493,7 +493,7 @@ public sealed class BlocksTests {
 
     [TestCase("")]
     [TestCase("umpire.UMP010101.max = 140")]
-    [TestCase("[Tools]\numpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"")]
+    [TestCase("[Tools]\numpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition\"")]
     public void An_umpireconfig_file_with_no_top_level_architecture_key_is_no_entry(string text) {
         using var temp = TempScope.Create();
         var root = temp.Path;

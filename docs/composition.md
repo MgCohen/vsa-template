@@ -68,7 +68,7 @@ return await AppBuilder<ShopApp>
 | `Module`, `Module<TSettings>` | Umpire.Kernels | The module class at the top of a module folder: the public `Install` and the protected `Configure`. `Order` 1. A module class with no registrations is one line: `public sealed class PingModule : Module;` |
 | `AppTypes` | Umpire.Kernels | The one type source: the modules and their types |
 
-The VSA pack adds `VsaKernel` (`src/packs/Vsa/Kernel/VsaKernel.cs`), `Plugin` and `Plugin<TSettings>` (the module class of a plugin module, `Order` 0) in Umpire.Vsa.Composition. Each type argument is a class with `new()`, so IL2CPP keeps one shared generic code.
+The VSA pack adds `VsaKernel` (`src/packs/Vsa/Kernel/VsaKernel.cs`), `Plugin` and `Plugin<TSettings>` (the module class of a plugin module, `Order` 0) in Umpire.Vsa (`Composition/`). Each type argument is a class with `new()`, so IL2CPP keeps one shared generic code.
 
 ## The app class
 
@@ -197,7 +197,7 @@ await app.DisposeAsync();
 | Member | Project | Gives |
 |---|---|---|
 | `Send(object)`, `SendAsync(object, ct)` | Umpire.Kernels (`LocalHostApps`) | `IMessageResult`: `Value` (the response), `Error` |
-| `Send(IRequest<T>)`, `SendAsync(IRequest<T>, ct)` | Umpire.Vsa.Composition (`LocalRequests`) | `Result<T>` |
+| `Send(IRequest<T>)`, `SendAsync(IRequest<T>, ct)` | Umpire.Vsa (`Composition/`, `LocalRequests`) | `Result<T>` |
 
 - Each `Send` is an extension method on `LocalHost`. Another host has no `Send`: the compiler refuses the call.
 - The caller keeps the host that it gave to `WithHost`. The app keeps no public host member.
@@ -310,7 +310,7 @@ A request declares `Group`, `Name` and `Effect` as public static properties, by 
 
 | Part | Scan for | Rule |
 |---|---|---|
-| Module root | A reference to `Umpire.Kernels`, or to an assembly with an abstract `Module` base (for example `Plugin` in `Umpire.Vsa.Composition`) | One class that inherits `Module` in each namespace (`ModuleRoot.Create`) |
+| Module root | A reference to `Umpire.Kernels`, or to an assembly with an abstract `Module` base (for example `Plugin` in `Umpire.Vsa`) | One class that inherits `Module` in each namespace (`ModuleRoot.Create`) |
 | Views root | The assemblies of the modules and of the app class (`ConcreteTypesOf(typeof(ViewsRoot))`) | One component that inherits `ViewsRoot` |
 
 The modules are in order of `Module.Order`, then by name: a plugin (`Order` 0) comes before a module (`Order` 1). If the app has a views root, the views run in that process. Two views roots stop the build.
@@ -518,14 +518,14 @@ src/framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>
 src/packs/Vsa/
   Definition/                          Umpire.Vsa.Definition: VsaDefinition, the VSA layers, Feature and Plugin
   Kernel/
-    VsaKernel.cs                       Umpire.Vsa.Composition: VsaKernel
+    VsaKernel.cs                       namespace Umpire.Vsa.Composition: VsaKernel
     Contracts/, Domain/, Infrastructure/   the bases of these layers
     Handlers/Events/                   AddEventHandlers, InProcessEventPublisher
     Handlers/Commands/                 AddCommandHandlers, InProcessCommandSender
     Handlers/Requests/                 RequestHandler, AddRequestHandlers
     Presenters/                        AddPresenters
     Views/                             PresenterWatcher, PresenterComponent<T>
-    Composition/                       Umpire.Vsa.Composition: LocalRequests, Plugin, Plugin<TSettings>
+    Composition/                       namespace Umpire.Vsa.Composition: LocalRequests, Plugin, Plugin<TSettings>
 src/framework/Hosts/
   Web/                                 Umpire.Hosts.Web: WebHost (an AppHost), ViewsRoot, the HTTP API, the request binder
   Console/                             Umpire.Hosts.Console: ConsoleHost (an AppHost), the command-line binder
