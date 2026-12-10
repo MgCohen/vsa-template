@@ -176,7 +176,7 @@ public sealed class TestProjectsCheckBuildTests {
     }
 
     [Test]
-    public void A_build_of_the_test_project_alone_gives_the_finding_of_a_test_type_in_the_next_build_of_the_app_as_an_error() {
+    public void A_build_of_the_test_project_alone_gives_its_fault_in_the_next_build_of_the_app_as_an_error() {
         using var workspace = SealedShopWithALibrary();
         workspace.Dotnet("build", "Shop.slnx", "-m:1", ErrorMode).EnsureSuccess();
         WriteTheFault(workspace);
