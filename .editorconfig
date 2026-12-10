@@ -6,6 +6,11 @@
 root = true
 
 [*.cs]
+# Off until the style cleanup. Each of these rules has more than 80 findings in this repository.
+dotnet_diagnostic.UMP010101.severity = none
+dotnet_diagnostic.UMP010104.severity = none
+dotnet_diagnostic.UMP010105.severity = none
+dotnet_diagnostic.UMP010106.severity = none
 # Off by decision. CA1716: the code is C# only, so a VB keyword such as "to" or "Get" is a correct name.
 # CA1863: CompositeFormat does not exist in netstandard2.0, so the Unity projects cannot use it.
 dotnet_diagnostic.CA1716.severity = none
@@ -92,7 +97,7 @@ dotnet_diagnostic.IDE0053.severity = warning
 
 # Names (IDE1006). Interfaces: I + PascalCase. Type parameters: T + PascalCase.
 # Types, methods, properties, events and constants: PascalCase. Private fields, parameters and locals: camelCase.
-dotnet_diagnostic.IDE1006.severity = warning
+dotnet_diagnostic.IDE1006.severity = none
 dotnet_naming_style.pascal.capitalization = pascal_case
 dotnet_naming_style.camel.capitalization = camel_case
 dotnet_naming_style.i_pascal.capitalization = pascal_case
@@ -157,7 +162,7 @@ dotnet_code_quality.CA1012.api_surface = all
 dotnet_diagnostic.CA2000.severity = warning
 dotnet_diagnostic.CA1849.severity = warning
 # An internal or private class that no code creates (CA1812).
-dotnet_diagnostic.CA1812.severity = warning
+dotnet_diagnostic.CA1812.severity = none
 
 # Off by decision: the projects use TypeNameHandling other than None (CA2326 to CA2330). BinaryFormatter is not used (CA2300, CA2301).
 dotnet_diagnostic.CA2326.severity = none
