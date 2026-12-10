@@ -290,6 +290,7 @@ public static class StateModel {
                 lineages[type.Source] = lineage = new Umpire.Architecture.Lineage(type.Source.Types.Select(t => t.Type));
             }
             var chain = new HashSet<Umpire.Architecture.TypeRef>(lineage.Of(type.Row.Type));
+            chain.ExceptWith(type.Source.Externals.Select(t => t.Ref));
             foreach (var row in type.Source.Types.Where(t => chain.Contains(t.Ref) && known.Add(t.Ref))) {
                 yield return row with { Local = false, Paths = [] };
             }
