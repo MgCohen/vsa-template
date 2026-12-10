@@ -170,7 +170,7 @@ A check that does not come to its end gives `UMP030801`: a warning in the mode `
 
 ## Compile facts and DLL facts
 
-The model gets the type facts of a project from one of two sources. `Rules.Tests/ParityBuildTests` checks that the type check of the compile and the check of the build job give the same findings on one `State/`.
+The model gets the type facts of a project from one of two sources. `Rules.Tests/SeverityBuildTests` checks that the type check of the compile and the check of the build job give the same findings on one `State/`.
 
 | Source | Made by | Used for |
 |---|---|---|
