@@ -93,26 +93,26 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 
 | Layer | Package | Unity |
 |---|---|---|
-| Domain | `Umpire.Vsa.Domain` | Yes |
+| Domain | `Umpire.Vsa` (`Domain/`) | Yes |
 | Contracts (`IMessage`, `Envelope`, `Result`) | `Umpire.Messages.Contracts` | Yes |
 | Handler pipeline | `Umpire.Kernels` (namespace `Umpire.Messages.Handlers`) | Yes |
-| Contracts, commands and events | `Umpire.Vsa.Contracts.Commands`, `Umpire.Vsa.Contracts.Events` | Yes |
-| Handlers, commands and events | `Umpire.Vsa.Handlers`, `Umpire.Vsa.Handlers.Events` | Yes |
-| Infrastructure | `Umpire.Vsa.Infrastructure` | Yes |
+| Contracts, commands and events | `Umpire.Vsa` (`Contracts/`) | Yes |
+| Handlers, commands and events | `Umpire.Vsa` (`Handlers/`) | Yes |
+| Infrastructure | `Umpire.Vsa` (`Infrastructure/`) | Yes |
 | Kernel (`App`, `AppHost`, `Module`) | `Umpire.Kernels` | Yes |
 | The `.umpireconfig` reader | `Umpire.Config` (its own TOML reader, no package dependency) | Yes. `Get<T>` binds the settings with reflection on the public properties |
-| Composition | `Umpire.Vsa.Composition` | Yes, without presenters. `VsaKernel` and `Plugin` are here |
+| Composition | `Umpire.Vsa` (`Composition/`) | Yes, without presenters. `VsaKernel` and `Plugin` are here |
 | Contracts, requests | `Umpire.Messages.Contracts` (core) | Yes. `IRequest` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A request can declare them as static members, and the converter reads them by reflection |
-| Handlers, requests | `Umpire.Vsa.Handlers` | Yes |
-| Presenters | `Umpire.Vsa.Presenters` | Yes |
-| Architecture definition | `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |
+| Handlers, requests | `Umpire.Vsa` (`Handlers/Requests/`) | Yes |
+| Presenters | `Umpire.Vsa` (`Presenters/`) | Yes |
+| Architecture definition | `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa.Definition` | Only for a definition: no runtime type names them. The packages `Umpire.Definition` and `Umpire.Vsa.Definition` hold them |
 | The core: the kernel, the config reader and the messages, in one DLL | `Umpire` (`src/packages/Umpire/`) | Yes. Unity vendors this DLL, not the projects above |
 | The VSA kernel: each VSA layer above except the views, in one DLL | `Umpire.Vsa` (`src/packages/Vsa/Umpire.Vsa.Kernel.csproj`) | Yes. Unity vendors this DLL, not the projects above |
 | Host; Views | ASP.NET Core packages | No: ASP.NET Core |
 
 ## Rules for the netstandard2.0 target
 
-The bundles `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` and `Umpire.Binding` and seventeen framework projects target only `netstandard2.0`: Umpire.Architecture, Umpire.Components.Binding, Umpire.Config, Umpire.Kernels, Umpire.Kernels.Definition, Umpire.Messages.Contracts, Umpire.Vsa, Umpire.Vsa.Composition, Umpire.Vsa.Contracts.Commands, Umpire.Vsa.Contracts.Events, Umpire.Vsa.Contracts.Requests, Umpire.Vsa.Domain, Umpire.Vsa.Handlers, Umpire.Vsa.Handlers.Events, Umpire.Vsa.Infrastructure, Umpire.Vsa.Plugins.JsInterop.Contracts and Umpire.Vsa.Presenters (`tests/Framework.Tests/Unity/PortableProjects.cs`). Each project file states its own target framework. They have one build for Unity, for .NET apps, for the engine and for the compiler: the engine loads the definition of an app, and a record of a `net8.0` build and of a `netstandard2.0` build have different methods (#301). A module defines a request, a command, an event or a presenter one time, and the same code works on all hosts. Only the transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core. The target of each other package is in "Runtime targets" in `docs/requirements.md`.
+The bundles `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` and `Umpire.Binding` and nine framework projects target only `netstandard2.0`: Umpire.Architecture, Umpire.Components.Binding, Umpire.Config, Umpire.Kernels, Umpire.Kernels.Definition, Umpire.Messages.Contracts, Umpire.Vsa, Umpire.Vsa.Definition and Umpire.Vsa.Plugins.JsInterop.Contracts (`tests/Framework.Tests/Unity/PortableProjects.cs`). Each project file states its own target framework. They have one build for Unity, for .NET apps, for the engine and for the compiler: the engine loads the definition of an app, and a record of a `net8.0` build and of a `netstandard2.0` build have different methods (#301). A module defines a request, a command, an event or a presenter one time, and the same code works on all hosts. Only the transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core. The target of each other package is in "Runtime targets" in `docs/requirements.md`.
 
 - In these projects, use only APIs of `netstandard2.0` and the 8.0 `Microsoft.Extensions` packages.
 - Do not use default interface methods, `Index` or `Range`: `netstandard2.0` does not support them.

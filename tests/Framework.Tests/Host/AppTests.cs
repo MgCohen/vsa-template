@@ -171,7 +171,7 @@ public sealed class AppTests {
         var references = RuntimeReferences(runtime.Assembly);
 
         Assert.That(references, Does.Not.Contain("Umpire.Kernels.Definition"));
-        Assert.That(references, Does.Not.Contain("Umpire.Vsa"));
+        Assert.That(references, Does.Not.Contain("Umpire.Vsa.Definition"));
         Assert.That(references, Does.Not.Contain("Umpire.Architecture"));
     }
 

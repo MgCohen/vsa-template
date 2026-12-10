@@ -67,7 +67,7 @@ public sealed class PackSelectionTests {
 
     [Test]
     public Task Assembly_metadata_that_names_the_pack_architecture_runs_its_rules() => Analyzer.Verify("""
-        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa")]
+        [assembly: System.Reflection.AssemblyMetadata("Umpire.Architecture", "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition")]
         """ + Request, Found());
 
     [Test]

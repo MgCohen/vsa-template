@@ -7,9 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../../src/framework/Kernel/Umpire.Kernels.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Composition/Umpire.Vsa.Composition.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Contracts/Requests/Umpire.Vsa.Contracts.Requests.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Contracts/Commands/Umpire.Vsa.Contracts.Commands.csproj" />
-    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Handlers/Umpire.Vsa.Handlers.csproj" />
+    <ProjectReference Include="../../../../src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
   </ItemGroup>
 </Project>

@@ -14,9 +14,7 @@
     "Umpire.Engine.Versions",
     "Umpire.Files",
     "Umpire.Kernels.Definition",
-    "Umpire.Messages.Contracts",
-    "Umpire.Vsa.Contracts.Commands",
-    "Umpire.Vsa.Infrastructure"
+    "Umpire.Messages.Contracts"
   ],
   "types": [
     {
@@ -269,7 +267,7 @@
         "implements System.IEquatable`1@netstandard<Blocks.Slices.FindBlocks.FindBlocksCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Blocks.Domain.Shared.FindBlocksResult>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Blocks.Domain.Shared.FindBlocksResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Blocks.Domain.Shared.FindBlocksResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Blocks.Domain.Shared.FindBlocksResult>",
         "expose:public:'.ctor(String,String,String,Boolean,String)' System.Boolean@netstandard System.String@netstandard",
         "expose:public:'IsUsed' System.Boolean@netstandard",
         "expose:public:'Group' System.Int32@netstandard",
@@ -295,7 +293,7 @@
       "paths": ["App/Features/Blocks/Slices/FindBlocks/FindBlocksHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Blocks.Slices.FindBlocks.FindBlocksCommand,Blocks.Domain.Shared.FindBlocksResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Blocks.Slices.FindBlocks.FindBlocksCommand>",
         "expose:internal:'Find(FindBlocksCommand,String,IReadOnlyDictionary`2<String,ProjectSources>)' Blocks.Domain.Shared.FindBlocksResult Blocks.Slices.FindBlocks.FindBlocksCommand Facts.Domain.Shared.ProjectSources System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -523,7 +521,7 @@
         "implements System.IEquatable`1@netstandard<Build.Slices.BuildApp.BuildAppCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Build.Domain.Shared.BuildAppResult>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Build.Domain.Shared.BuildAppResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Build.Domain.Shared.BuildAppResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Build.Domain.Shared.BuildAppResult>",
         "expose:public:'Group' System.Int32@netstandard",
         "expose:public:'.ctor(String,String)' System.String@netstandard",
         "expose:public:'Bin' System.String@netstandard",
@@ -539,7 +537,7 @@
       "paths": ["App/Features/Build/Slices/BuildApp/BuildAppHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Build.Slices.BuildApp.BuildAppCommand,Build.Domain.Shared.BuildAppResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Build.Slices.BuildApp.BuildAppCommand,Build.Domain.Shared.BuildAppResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Build.Slices.BuildApp.BuildAppCommand>",
         "expose:public:'HandleAsync(IEnvelope`1<BuildAppCommand>)' Build.Domain.Shared.BuildAppResult Build.Slices.BuildApp.BuildAppCommand System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -596,7 +594,7 @@
         "implements System.IEquatable`1@netstandard<CodeCheck.Slices.CheckCode.CheckCodeCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,CodeCheck.Slices.CheckCode.CheckCodeResult>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<CodeCheck.Slices.CheckCode.CheckCodeResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<CodeCheck.Slices.CheckCode.CheckCodeResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<CodeCheck.Slices.CheckCode.CheckCodeResult>",
         "expose:public:'.ctor(CompileProject,CompileStage,CodeFile,CodeType)' Facts.Domain.Shared.Compile.CodeFile Facts.Domain.Shared.Compile.CodeType Facts.Domain.Shared.Compile.CompileProject Facts.Domain.Shared.Compile.CompileStage",
         "expose:public:'File' Facts.Domain.Shared.Compile.CodeFile",
         "expose:public:'Type' Facts.Domain.Shared.Compile.CodeType",
@@ -612,7 +610,7 @@
       "paths": ["App/Features/CodeCheck/Slices/CheckCode/CheckCodeHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<CodeCheck.Slices.CheckCode.CheckCodeCommand,CodeCheck.Slices.CheckCode.CheckCodeResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<CodeCheck.Slices.CheckCode.CheckCodeCommand,CodeCheck.Slices.CheckCode.CheckCodeResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<CodeCheck.Slices.CheckCode.CheckCodeCommand>",
         "expose:public:'HandleAsync(IEnvelope`1<CheckCodeCommand>)' CodeCheck.Slices.CheckCode.CheckCodeCommand CodeCheck.Slices.CheckCode.CheckCodeResult System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -1484,7 +1482,7 @@
       "paths": ["App/Plugins/Facts/FactsPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
+        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
         "use Facts.Infrastructure.BinFacts",
         "use Facts.Infrastructure.BinQuery",
@@ -1909,7 +1907,7 @@
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Touches'"],
       "relations": [
         "base System.Object@netstandard",
-        "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa.Infrastructure",
+        "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
         "expose:public:'.ctor(String,String,Func`2<TId,String>,JsonFiles,JsonLines)' Facts.Infrastructure.Json.JsonFiles Facts.Infrastructure.Json.JsonLines System.Func`2@netstandard System.String@netstandard",
         "expose:public:'Touches' System.Boolean@netstandard",
         "expose:internal:'changes' System.Collections.Generic.Dictionary`2@netstandard",
@@ -1928,7 +1926,7 @@
         "use System.Threading.Tasks.Task@netstandard",
         "use System.Threading.Tasks.Task`1@netstandard",
         "use Umpire.IO.SafeFile@Umpire.Files",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -2000,7 +1998,7 @@
         "use Umpire.Serialization.JsonFormat@Umpire.Kernels",
         "use Umpire.Serialization.SerializerFormats@Umpire.Kernels",
         "use Umpire.Serialization.SerializerJson@Umpire.Kernels",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -2374,7 +2372,7 @@
       "paths": ["App/Features/Jobs/Domain/SarifLog.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain<System.String@netstandard>",
+        "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa<System.String@netstandard>",
         "expose:public:'.ctor(String,IReadOnlyList`1<SarifLog+Run>)' Jobs.Domain.SarifLog+Run System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Runs' Jobs.Domain.SarifLog+Run System.Collections.Generic.IReadOnlyList`1@netstandard",
         "expose:public:'FileId' System.String@netstandard",
@@ -2665,7 +2663,7 @@
       "paths": ["App/Features/Jobs/Slices/BuildJob/BuildJobHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Jobs.Slices.BuildJob.BuildJobRequest,Jobs.Slices.BuildJob.BuildJobReport>",
+        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.BuildJob.BuildJobRequest,Jobs.Slices.BuildJob.BuildJobReport>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.BuildJob.BuildJobRequest>",
         "expose:internal:'Check(BuildJobRequest,FindBlocksCommand,FindBlocksResult,CancellationToken)' Blocks.Domain.Shared.FindBlocksResult Blocks.Slices.FindBlocks.FindBlocksCommand Jobs.Slices.BuildJob.BuildJobRequest System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
@@ -2734,7 +2732,7 @@
       "paths": ["App/Features/Jobs/Slices/BundleJob/BundleJobHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Jobs.Slices.BundleJob.BundleJobRequest,Jobs.Slices.BundleJob.BundleJobReport>",
+        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.BundleJob.BundleJobRequest,Jobs.Slices.BundleJob.BundleJobReport>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.BundleJob.BundleJobRequest>",
         "expose:public:'HandleAsync(IEnvelope`1<BundleJobRequest>)' Jobs.Slices.BundleJob.BundleJobReport Jobs.Slices.BundleJob.BundleJobRequest System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -2785,7 +2783,7 @@
       "paths": ["App/Features/Jobs/Slices/CheckJob/CheckJobHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Jobs.Slices.CheckJob.CheckJobRequest,Jobs.Slices.CheckJob.CheckJobReport>",
+        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.CheckJob.CheckJobRequest,Jobs.Slices.CheckJob.CheckJobReport>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.CheckJob.CheckJobRequest>",
         "expose:internal:'Check(CheckJobRequest,FindBlocksCommand,FindBlocksResult,CancellationToken)' Blocks.Domain.Shared.FindBlocksResult Blocks.Slices.FindBlocks.FindBlocksCommand Jobs.Slices.CheckJob.CheckJobRequest System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
@@ -2857,7 +2855,7 @@
       "paths": ["App/Features/Jobs/Slices/CompileJob/CompileJobHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Jobs.Slices.CompileJob.CompileJobRequest,Jobs.Slices.CompileJob.CompileJobReport>",
+        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Jobs.Slices.CompileJob.CompileJobRequest,Jobs.Slices.CompileJob.CompileJobReport>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.CompileJob.CompileJobRequest>",
         "expose:internal:'CodesOf(CompileJobRequest,CancellationToken)' Jobs.Slices.CompileJob.CompileJobReport Jobs.Slices.CompileJob.CompileJobRequest System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -2983,7 +2981,7 @@
         "implements System.IEquatable`1@netstandard<LoadApp.Slices.LoadApp.LoadAppCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,LoadApp.Domain.Shared.AppInput>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<LoadApp.Domain.Shared.AppInput>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<LoadApp.Domain.Shared.AppInput>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<LoadApp.Domain.Shared.AppInput>",
         "expose:public:'.ctor(BlockTree,BinIndex,String,Boolean)' Blocks.Domain.Shared.BlockTree Facts.Domain.Shared.BinIndex System.Boolean@netstandard System.String@netstandard",
         "expose:public:'Blocks' Blocks.Domain.Shared.BlockTree",
         "expose:public:'Bin' Facts.Domain.Shared.BinIndex",
@@ -3013,7 +3011,7 @@
       "paths": ["App/Features/LoadApp/Slices/LoadApp/LoadAppHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<LoadApp.Slices.LoadApp.LoadAppCommand,LoadApp.Domain.Shared.AppInput>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<LoadApp.Slices.LoadApp.LoadAppCommand,LoadApp.Domain.Shared.AppInput>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<LoadApp.Slices.LoadApp.LoadAppCommand>",
         "expose:internal:'Definition(BlockTree,IReadOnlyList`1<BinDll>,IReadOnlyList`1<DefinitionType>,IDefinitionLoader,Boolean)' Blocks.Domain.Shared.BlockTree Facts.Domain.Shared.BinDll Facts.Domain.Shared.DefinitionType Facts.Infrastructure.IDefinitionLoader System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Definition@Umpire.Architecture Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -3181,7 +3179,7 @@
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Model.Slices.BundleFacts.BundleFactsCommand>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.BundleFacts.BundleFactsResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Model.Slices.BundleFacts.BundleFactsResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Model.Slices.BundleFacts.BundleFactsResult>",
         "expose:public:'.ctor(String,String)' System.String@netstandard",
         "expose:public:'Output' System.String@netstandard",
         "expose:public:'Sources' System.String@netstandard",
@@ -3194,7 +3192,7 @@
       "paths": ["App/Features/Model/Slices/BundleFacts/BundleFactsHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.BundleFacts.BundleFactsCommand,Model.Slices.BundleFacts.BundleFactsResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.BundleFacts.BundleFactsCommand,Model.Slices.BundleFacts.BundleFactsResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.BundleFacts.BundleFactsCommand>",
         "expose:public:'HandleAsync(IEnvelope`1<BundleFactsCommand>)' Model.Slices.BundleFacts.BundleFactsCommand Model.Slices.BundleFacts.BundleFactsResult System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -3226,7 +3224,7 @@
         "implements System.IEquatable`1@netstandard<Model.Slices.CheckBlock.CheckBlockCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Model.Slices.CheckBlock.CheckBlockResult>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.CheckBlock.CheckBlockResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Model.Slices.CheckBlock.CheckBlockResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Model.Slices.CheckBlock.CheckBlockResult>",
         "expose:public:'.ctor(String,String,Nullable`1<ReportMode>,IReadOnlyList`1<String>,IReadOnlyList`1<String>,String,String)' Operations.Domain.Shared.ReportMode System.Collections.Generic.IReadOnlyList`1@netstandard System.Nullable`1@netstandard System.String@netstandard",
         "expose:public:'Mode' Operations.Domain.Shared.ReportMode System.Nullable`1@netstandard",
         "expose:public:'InnerBlocks' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
@@ -3245,7 +3243,7 @@
       "paths": ["App/Features/Model/Slices/CheckBlock/CheckBlockHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.CheckBlock.CheckBlockCommand,Model.Slices.CheckBlock.CheckBlockResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.CheckBlock.CheckBlockCommand,Model.Slices.CheckBlock.CheckBlockResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.CheckBlock.CheckBlockCommand>",
         "expose:internal:'Check(CheckBlockCommand)' Model.Slices.CheckBlock.CheckBlockCommand Model.Slices.CheckBlock.CheckBlockResult",
@@ -3298,7 +3296,7 @@
         "implements System.IEquatable`1@netstandard<Model.Slices.CheckCompilation.CheckCompilationCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Model.Slices.CheckCompilation.CheckCompilationResult>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.CheckCompilation.CheckCompilationResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Model.Slices.CheckCompilation.CheckCompilationResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Model.Slices.CheckCompilation.CheckCompilationResult>",
         "expose:public:'.ctor(CompileProject,CompileStage,CodeType)' Facts.Domain.Shared.Compile.CodeType Facts.Domain.Shared.Compile.CompileProject Facts.Domain.Shared.Compile.CompileStage",
         "expose:public:'Type' Facts.Domain.Shared.Compile.CodeType",
         "expose:public:'Project' Facts.Domain.Shared.Compile.CompileProject",
@@ -3313,7 +3311,7 @@
       "paths": ["App/Features/Model/Slices/CheckCompilation/CheckCompilationHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.CheckCompilation.CheckCompilationCommand,Model.Slices.CheckCompilation.CheckCompilationResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.CheckCompilation.CheckCompilationCommand,Model.Slices.CheckCompilation.CheckCompilationResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.CheckCompilation.CheckCompilationCommand>",
         "expose:public:'.ctor(CompileChecks,IEnumerable`1<ArchCheck>)' Model.Infrastructure.CompileChecks System.Collections.Generic.IEnumerable`1@netstandard Umpire.CheckModel.ArchCheck",
@@ -3359,7 +3357,7 @@
         "implements System.IEquatable`1@netstandard<Model.Slices.ExportModel.ExportModelCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Model.Slices.ExportModel.ExportModelResult>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.ExportModel.ExportModelResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Model.Slices.ExportModel.ExportModelResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Model.Slices.ExportModel.ExportModelResult>",
         "expose:public:'.ctor(AppInput,String,ReportMode)' LoadApp.Domain.Shared.AppInput Operations.Domain.Shared.ReportMode System.String@netstandard",
         "expose:public:'App' LoadApp.Domain.Shared.AppInput",
         "expose:public:'Mode' Operations.Domain.Shared.ReportMode",
@@ -3374,7 +3372,7 @@
       "paths": ["App/Features/Model/Slices/ExportModel/ExportModelHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.ExportModel.ExportModelCommand,Model.Slices.ExportModel.ExportModelResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.ExportModel.ExportModelCommand,Model.Slices.ExportModel.ExportModelResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.ExportModel.ExportModelCommand>",
         "expose:internal:'Export(ExportModelCommand)' Model.Slices.ExportModel.ExportModelCommand Model.Slices.ExportModel.ExportModelResult",
@@ -3426,7 +3424,7 @@
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Model.Slices.ReadSources.ReadSourcesCommand>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Facts.Domain.Shared.SourceIndex>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Facts.Domain.Shared.SourceIndex>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Facts.Domain.Shared.SourceIndex>",
         "expose:public:'.ctor(String)' System.String@netstandard",
         "expose:public:'Folder' System.String@netstandard",
         "use Facts.Domain.Shared.SourceIndex",
@@ -3438,7 +3436,7 @@
       "paths": ["App/Features/Model/Slices/ReadSources/ReadSourcesHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.ReadSources.ReadSourcesCommand,Facts.Domain.Shared.SourceIndex>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.ReadSources.ReadSourcesCommand,Facts.Domain.Shared.SourceIndex>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.ReadSources.ReadSourcesCommand>",
         "expose:public:'Of(StateFiles)' Facts.Domain.Shared.ProjectSources System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard Umpire.CheckModel.StateFiles",
@@ -3488,7 +3486,7 @@
         "implements System.IEquatable`1@netstandard<Model.Slices.SaveFacts.SaveFactsCommand>",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Model.Slices.SaveFacts.SaveFactsResult>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Model.Slices.SaveFacts.SaveFactsResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Model.Slices.SaveFacts.SaveFactsResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Model.Slices.SaveFacts.SaveFactsResult>",
         "expose:public:'.ctor(CompileProject,Boolean)' Facts.Domain.Shared.Compile.CompileProject System.Boolean@netstandard",
         "expose:public:'Project' Facts.Domain.Shared.Compile.CompileProject",
         "expose:public:'HasErrors' System.Boolean@netstandard",
@@ -3502,7 +3500,7 @@
       "paths": ["App/Features/Model/Slices/SaveFacts/SaveFactsHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.SaveFacts.SaveFactsCommand,Model.Slices.SaveFacts.SaveFactsResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Model.Slices.SaveFacts.SaveFactsCommand,Model.Slices.SaveFacts.SaveFactsResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.SaveFacts.SaveFactsCommand>",
         "expose:internal:'FolderOf(CompileProject)' Facts.Domain.Shared.Compile.CompileProject System.String@netstandard",
@@ -3556,7 +3554,7 @@
         "implements Operations.Domain.Shared.IJobOperation",
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa",
         "use Operations.Contracts.Commands.JobOperation`1"
       ]
     },
@@ -3934,7 +3932,7 @@
       "paths": ["App/Plugins/Operations/OperationsPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
+        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Operations.Contracts.Commands.JobOperation`1",
@@ -3944,8 +3942,8 @@
         "use Operations.Infrastructure.RunOptions",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers",
-        "use Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa.Handlers"
+        "use Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa",
+        "use Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa"
       ]
     },
     {
@@ -4754,7 +4752,7 @@
       "paths": ["App/Features/Model/Domain/Definition/Data/DefinitionEntry.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain<System.String@netstandard>",
+        "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa<System.String@netstandard>",
         "expose:public:'.ctor(String,DefinitionData)' System.String@netstandard Umpire.CheckModel.DefinitionData",
         "expose:public:'Data' Umpire.CheckModel.DefinitionData",
         "expose:public:'Of(DefinitionData)' Umpire.CheckModel.DefinitionData Umpire.CheckModel.DefinitionEntry",
@@ -4780,7 +4778,7 @@
         "use System.FormatException@netstandard",
         "use System.Text.Json.Nodes.JsonObject@System.Text.Json",
         "use Umpire.CheckModel.DefinitionData",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -4873,7 +4871,7 @@
         "use Umpire.CheckModel.FactsId",
         "use Umpire.CheckModel.FactsText",
         "use Umpire.IO.SafeFile@Umpire.Files",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -4976,7 +4974,7 @@
         "use Umpire.CheckModel.DefinitionEntry",
         "use Umpire.CheckModel.DefinitionFiles",
         "use Umpire.CheckModel.Export.DefinitionExport",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -5096,7 +5094,7 @@
       "paths": ["App/Plugins/Facts/Domain/Shared/ProjectFacts/FactsDocument.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain<Umpire.CheckModel.FactsId>",
+        "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa<Umpire.CheckModel.FactsId>",
         "expose:public:'.ctor(FactsId,Int32,String,IReadOnlyList`1<String>,IReadOnlyList`1<String>,IReadOnlyList`1<FactsEntry>,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard System.String@netstandard Umpire.CheckModel.FactsEntry Umpire.CheckModel.FactsId",
         "expose:public:'FilesWithNoType' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'NotCompiled' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
@@ -5180,7 +5178,7 @@
         "use Umpire.CheckModel.FactsTags",
         "use Umpire.CheckModel.FactsWriter",
         "use Umpire.CheckModel.RelationText",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -5270,7 +5268,7 @@
         "use Umpire.CheckModel.TypeLocation",
         "use Umpire.CheckModel.TypeParameterFact",
         "use Umpire.CheckModel.UnplacedType",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -6803,7 +6801,7 @@
         "use Umpire.Config.FactsPaths@Umpire.Kernels.Definition",
         "use Umpire.IO.PathText@Umpire.Kernels.Definition",
         "use Umpire.IO.SafeFile@Umpire.Files",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
       ]
     },
     {
@@ -7348,25 +7346,25 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
+      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
       "relations": [
         "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain",
+      "ref": "Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
       "relations": [
         "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@netstandard"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@netstandard"
       ]
@@ -7376,10 +7374,10 @@
       "paths": ["App/EngineApp.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
+        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
         "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa"
       ]
     },
     {
@@ -7405,7 +7403,7 @@
         "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Versions.Domain.Shared.CheckVersionsResult>",
         "implements System.IEquatable`1@netstandard<Versions.Slices.CheckVersions.CheckVersionsCommand>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Versions.Domain.Shared.CheckVersionsResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Versions.Domain.Shared.CheckVersionsResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<Versions.Domain.Shared.CheckVersionsResult>",
         "expose:public:'Group' System.Int32@netstandard",
         "expose:public:'.ctor(String,String)' System.String@netstandard",
         "expose:public:'Bin' System.String@netstandard",
@@ -7419,7 +7417,7 @@
       "paths": ["App/Features/Versions/Slices/CheckVersions/CheckVersionsHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Versions.Slices.CheckVersions.CheckVersionsCommand,Versions.Domain.Shared.CheckVersionsResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Versions.Slices.CheckVersions.CheckVersionsCommand,Versions.Domain.Shared.CheckVersionsResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Versions.Slices.CheckVersions.CheckVersionsCommand>",
         "expose:public:'HandleAsync(IEnvelope`1<CheckVersionsCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Versions.Domain.Shared.CheckVersionsResult Versions.Slices.CheckVersions.CheckVersionsCommand",

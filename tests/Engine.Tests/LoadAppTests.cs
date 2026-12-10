@@ -13,7 +13,7 @@ using UmpireEngine;
 namespace Engine.Tests;
 
 public sealed class LoadAppTests {
-    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa";
+    const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition";
 
     [Test]
     public void The_definition_of_a_pack_entry_has_the_kernel_of_the_pack_architecture() {
@@ -200,7 +200,7 @@ public sealed class LoadAppTests {
             Source = Path.GetFullPath(source),
         };
 
-    static TypeName VsaKernel => new("Umpire.Vsa.Composition.VsaKernel", "Umpire.Vsa.Composition");
+    static TypeName VsaKernel => new("Umpire.Vsa.Composition.VsaKernel", "Umpire.Vsa");
 
     static TypeName OwnKernel => new("A.MyKernel", "A");
 
@@ -259,7 +259,7 @@ public sealed class LoadAppTests {
     }
 
     [TestCase("ShellApp.Host.GameLauncher", "Umpire.Kernels", "ShellApp.dll", "Umpire.Kernels.IAppEntry`1")]
-    [TestCase("UmpireEngine.EngineDefinition", "Umpire.Vsa", "Engine.Definition.dll", "Umpire.Vsa.Definition.VsaDefinition")]
+    [TestCase("UmpireEngine.EngineDefinition", "Umpire.Vsa.Definition", "Engine.Definition.dll", "Umpire.Vsa.Definition.VsaDefinition")]
     public void The_bin_names_the_type_and_the_assembly_that_did_not_load(
         string type, string assembly, string dll, string missing) {
         var bin = TempFolder.Create();

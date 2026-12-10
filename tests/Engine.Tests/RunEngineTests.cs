@@ -130,7 +130,7 @@ public sealed class RunEngineTests {
     public async Task With_no_block_the_engine_uses_the_nearest_check_entry_above_the_project() {
         using var temp = TempScope.Create();
         var root = temp.Path;
-        File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
+        File.WriteAllText(Path.Combine(root, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition\"");
         var project = Directory.CreateDirectory(Path.Combine(root, "App", "Host")).FullName;
 
         var result = await Run(project: project);
@@ -222,7 +222,7 @@ public sealed class RunEngineTests {
     public async Task The_project_checks_flag_stops_the_project_warnings(bool? projectChecks, int warnings) {
         using var temp = TempScope.Create();
         var block = temp.Path;
-        File.WriteAllText(Path.Combine(block, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa\"");
+        File.WriteAllText(Path.Combine(block, ".umpireconfig"), "umpire.architecture = \"Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa.Definition\"");
         File.WriteAllText(Path.Combine(block, "First.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
         File.WriteAllText(Path.Combine(block, "Second.csproj"), "<Project Sdk=\"Microsoft.NET.Sdk\" />");
 

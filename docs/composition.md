@@ -537,19 +537,18 @@ flowchart BT
     Kernel --> Config["Umpire.Config"]
     Web["Umpire.Hosts.Web"] --> Kernel
     Console["Umpire.Hosts.Console"] --> Kernel
-    Composition["Umpire.Vsa.Composition"] --> Kernel
-    Composition --> Layers["Umpire.Vsa layers"]
-    VsaDefinition["Umpire.Vsa"] --> Composition
+    Vsa["Umpire.Vsa"] --> Kernel
+    VsaDefinition["Umpire.Vsa.Definition"] --> Vsa
     VsaDefinition --> KernelDefinition["Umpire.Kernels.Definition"]
     KernelDefinition --> Kernel
     KernelDefinition --> Definition["Umpire.Architecture"]
     VsaDefinition --> Definition
 ```
 
-- The kernel knows no layer. `VsaKernel.Configure` calls each layer registration by a direct call, in a fixed order. To add a kind of registration, write a public `Add<Name>(this IServiceCollection services, AppTypes types)` extension in the project of its layer, and call it in `VsaKernel.Configure`.
+- The kernel knows no layer. `VsaKernel.Configure` calls each layer registration by a direct call, in a fixed order. To add a kind of registration, write a public `Add<Name>(this IServiceCollection services, AppTypes types)` extension in the folder of its layer, and call it in `VsaKernel.Configure`.
 - No host knows VSA. The hosts read only the serializer and `IRequest`.
 - `Umpire.Kernels` does not reference `Microsoft.Extensions.Hosting`. Only `Umpire.Hosts.Web` uses a .NET Generic Host, inside `WebApplication`.
-- `Umpire.Vsa` references `Umpire.Vsa.Composition`, because its definition counts the `Plugin` classes with `HasTypes`, and `VsaDefinition` names `VsaKernel`. `Umpire.Vsa.Composition` does not reference `Umpire.Vsa`.
+- `Umpire.Vsa.Definition` references `Umpire.Vsa`, because its definition counts the `Plugin` classes with `HasTypes`, and `VsaDefinition` names `VsaKernel`. `Umpire.Vsa` does not reference `Umpire.Vsa.Definition`.
 
 ## The container
 
@@ -656,7 +655,7 @@ Modes = { easy = 1, hard = 5 }
 
 ## Portable target
 
-`Umpire.Kernels`, `Umpire.Vsa.Composition`, `Umpire.Architecture`, `Umpire.Kernels.Definition`, `Umpire.Vsa` and all definition layers are portable layers: their project files target `netstandard2.0` only (one build, #301). The transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core, and they build for `net9.0` only: Umpire.Hosts.Web calls `MapStaticAssets` (ASP.NET Core 9), and Umpire.Vsa.Views is in the same bundle, `Umpire.Web`. Each package targets the lowest framework that its code needs: see "Runtime targets" in `docs/requirements.md`. The limits of the `netstandard2.0` hosts (for example Unity) and their tests are in `docs/unity.md`.
+`Umpire.Kernels`, `Umpire.Vsa`, `Umpire.Architecture`, `Umpire.Kernels.Definition` and `Umpire.Vsa.Definition` are portable projects: their project files target `netstandard2.0` only (one build, #301). The transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core, and they build for `net9.0` only: Umpire.Hosts.Web calls `MapStaticAssets` (ASP.NET Core 9), and Umpire.Vsa.Views is in the same bundle, `Umpire.Web`. Each package targets the lowest framework that its code needs: see "Runtime targets" in `docs/requirements.md`. The limits of the `netstandard2.0` hosts (for example Unity) and their tests are in `docs/unity.md`.
 
 A host package (for example vsa-unity) gives its own host, which derives `AppHost` and overrides `Configure`, for example to add an `ILoggerFactory` of its platform. Its launcher runs the chain and keeps the app, then calls `app.Stop()`. `Run()` keeps the `SynchronizationContext` of its caller (the Unity main thread), so `AppStop.Request` from any thread stops the app on that thread:
 

@@ -2,7 +2,7 @@
   "version": 11,
   "id": {"project": "Umpire.Vsa.Views"},
   "projectFile": "Kernel/Views/Umpire.Vsa.Views.csproj",
-  "references": ["System.Collections", "System.Linq", "System.Runtime", "Umpire.Vsa.Presenters"],
+  "references": ["System.Collections", "System.Linq", "System.Runtime", "Umpire.Vsa"],
   "types": [
     {
       "ref": "Microsoft.AspNetCore.Components.ComponentBase@Microsoft.AspNetCore.Components",
@@ -35,7 +35,7 @@
         "expose:public:'OnParametersSet()' System.Void@System.Runtime",
         "memberAttribute:'Presenter' Microsoft.AspNetCore.Components.EditorRequiredAttribute@Microsoft.AspNetCore.Components",
         "memberAttribute:'Presenter' Microsoft.AspNetCore.Components.ParameterAttribute@Microsoft.AspNetCore.Components",
-        "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters"
+        "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa"
       ]
     },
     {
@@ -57,8 +57,8 @@
         "expose:public:'Dispose(Boolean)' System.Boolean@System.Runtime System.Void@System.Runtime",
         "expose:internal:'OnChanged()' System.Void@System.Runtime",
         "expose:internal:'Unwatch()' System.Void@System.Runtime",
-        "expose:public:'Watch(Presenter[])' System.Void@System.Runtime Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters",
-        "expose:internal:'watched' Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters",
+        "expose:public:'Watch(Presenter[])' System.Void@System.Runtime Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
+        "expose:internal:'watched' Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
         "use System.Collections.Generic.ReferenceEqualityComparer@System.Collections",
         "use System.Collections.IEnumerable@System.Runtime",
         "use System.Exception@System.Runtime",

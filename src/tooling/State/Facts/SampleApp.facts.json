@@ -6,8 +6,7 @@
     "Microsoft.AspNetCore.Components.Endpoints",
     "Microsoft.AspNetCore.Components.Web",
     "System.Runtime",
-    "Umpire.Messages.Contracts",
-    "Umpire.Vsa.Contracts.Commands"
+    "Umpire.Messages.Contracts"
   ],
   "types": [
     {
@@ -63,12 +62,12 @@
       "paths": ["Templates/App/Features/SampleModule/Presenters/SampleModulePresenter.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Status'"],
       "relations": [
-        "base Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters",
+        "base Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
         "implements System.IDisposable@System.Runtime",
         "expose:public:'Status' System.String@System.Runtime",
         "expose:public:'LoadAsync()' System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
-        "expose:public:'Load' Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters",
+        "expose:public:'Load' Umpire.Vsa.Presenters.OpState@Umpire.Vsa",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest",
         "use SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse",
         "use System.Threading.Tasks.Task`1@System.Runtime",
@@ -88,7 +87,7 @@
       "paths": ["Templates/App/Features/SampleModule/Slices/GetStatus/GetStatusHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
+        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>",
         "expose:public:'HandleAsync(IEnvelope`1<GetStatusRequest>)' SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -129,7 +128,7 @@
       "paths": ["Templates/App/Features/SampleModule/Slices/SampleAction/SampleActionHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
+        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>",
         "expose:public:'HandleAsync(IEnvelope`1<SampleActionRequest>)' SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -169,7 +168,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand",
         "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult"
       ]
@@ -179,7 +178,7 @@
       "paths": ["Templates/App/Features/SampleModule/Slices/SampleChange/SampleChangeHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
+        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>",
         "expose:public:'HandleAsync(IEnvelope`1<SampleChangeCommand>)' SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -201,10 +200,10 @@
       "paths": ["Templates/App/SampleAppApp.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
+        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
         "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition>",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa.Composition"
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa"
       ]
     },
     {
@@ -215,7 +214,7 @@
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<SampleApp.Plugins.SamplePlugin.Contracts.Commands.SamplePluginStep`1>",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands",
+        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa",
         "use SampleApp.Plugins.SamplePlugin.Contracts.Commands.SamplePluginStep`1"
       ]
     },
@@ -224,7 +223,7 @@
       "paths": ["Templates/App/Plugins/SamplePlugin/SamplePluginPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition"
+        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa"
       ]
     },
     {
@@ -278,7 +277,7 @@
         "use Microsoft.AspNetCore.Components.RenderFragment@Microsoft.AspNetCore.Components",
         "use Microsoft.AspNetCore.Components.Web.PageTitle@Microsoft.AspNetCore.Components.Web",
         "use System.String@System.Runtime",
-        "use Umpire.Vsa.Presenters.OpState@Umpire.Vsa.Presenters"
+        "use Umpire.Vsa.Presenters.OpState@Umpire.Vsa"
       ]
     },
     {
@@ -336,25 +335,25 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa.Composition",
+      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
       "relations": [
         "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers",
+      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers",
+      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa.Presenters",
+      "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]

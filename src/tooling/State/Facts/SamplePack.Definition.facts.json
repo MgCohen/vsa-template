@@ -9,7 +9,7 @@
       "paths": ["Templates/App/Packs/SamplePack/Definition/SamplePackDefinition.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa<SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel>",
+        "base Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition<SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel>",
         "use SampleApp.Packs.SamplePack.Kernel.SamplePackKernel@SamplePack.Kernel"
       ]
     },
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa",
+      "ref": "Umpire.Vsa.Definition.VsaDefinition`1@Umpire.Vsa.Definition",
       "relations": [
         "base Umpire.Kernels.Definition`1@Umpire.Kernels.Definition"
       ]

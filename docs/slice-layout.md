@@ -76,7 +76,7 @@ A VSA app has three roots in its block folder:
 | `Definition` | `Definition/` | Optional: the definition project with the definition class, its records and externals, optional `Tests/` |
 | `Views` | `Views/` | The views of a web app |
 
-The project files and `.umpireconfig` stay at the top of the block folder. A pack has the same `Definition/` root, for example `src/packs/Vsa/Definition/Umpire.Vsa.csproj`.
+The project files and `.umpireconfig` stay at the top of the block folder. A pack has the same `Definition/` root, for example `src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj`.
 
 An app has one root project in the block folder. It compiles each file in its folder tree, so a module, a slice or a plugin needs no project of its own. All other projects are optional, for example a test project or a separate assembly.
 

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Umpire.Vsa.dll: the VSA kernel with its layer bases, VsaKernel, Plugin and the composition. An app with the VSA pack
        references it, directly or through Umpire.Web. The views are in Umpire.Web. It holds no definition code: the package
-       Umpire.Vsa.Definition holds it. The source project of the VSA definition has the name Umpire.Vsa, and a solution
+       Umpire.Vsa.Definition holds it. The source project of the VSA kernel has the name Umpire.Vsa, and a solution
        cannot hold two projects with one name, so this project has the name Umpire.Vsa.Kernel. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
