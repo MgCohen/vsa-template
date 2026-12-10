@@ -159,32 +159,41 @@ public sealed class TestProjectsCheckBuildTests {
     public void A_new_test_type_with_a_rule_fault_gives_its_finding_in_the_next_build() {
         using var workspace = SealedShopWithALibrary();
         string[] solution = ["build", "Shop.slnx", "-m:1"];
-        workspace.Dotnet(solution).EnsureSuccess();
+        var first = workspace.Dotnet(solution).EnsureSuccess();
         var state = StateFiles.Of(workspace);
         WriteTheFault(workspace);
 
         var build = workspace.Dotnet(solution);
+        var stateOfBuild = StateFiles.Of(workspace);
         var next = workspace.Dotnet(solution);
+        var stateOfNext = StateFiles.Of(workspace);
+        workspace.Dotnet(solution);
 
         Assert.Multiple(() => {
+            Assert.That(EngineRuns.In(first), Is.EqualTo(1), first.Output);
             Assert.That(state.Keys, Has.Some.Contains("One.Tests.facts.json").And.Some.Contains("Support.facts.json"));
             Assert.That(EngineRuns.In(build), Is.EqualTo(1), build.Output);
             Assert.That(FaultLines(build), Is.Empty, build.Output);
+            var testFacts = stateOfBuild.Single(
+                file => file.Key.Contains("One.Tests.facts.json", StringComparison.Ordinal));
+            Assert.That(testFacts.Value, Does.Contain("OpenProbe"));
             Assert.That(EngineRuns.In(next), Is.EqualTo(1), next.Output);
             Assert.That(FaultLines(next), Is.Not.Empty, next.Output);
+            Assert.That(StateFiles.Of(workspace), Is.EqualTo(stateOfNext));
         });
     }
 
     [Test]
     public void A_build_of_the_test_project_alone_gives_its_fault_in_the_next_build_of_the_app_as_an_error() {
         using var workspace = SealedShopWithALibrary();
-        workspace.Dotnet("build", "Shop.slnx", "-m:1", ErrorMode).EnsureSuccess();
+        var first = workspace.Dotnet("build", "Shop.slnx", "-m:1", ErrorMode).EnsureSuccess();
         WriteTheFault(workspace);
 
         var tests = workspace.Dotnet("build", TestProjectFile, ErrorMode);
         var app = workspace.Dotnet("build", "Shop.csproj", ErrorMode);
 
         Assert.Multiple(() => {
+            Assert.That(EngineRuns.In(first), Is.EqualTo(1), first.Output);
             Assert.That(tests.Succeeded, Is.True, tests.Output);
             Assert.That(EngineRuns.In(tests), Is.EqualTo(1), tests.Output);
             Assert.That(FaultLines(tests), Is.Empty, tests.Output);
@@ -196,7 +205,7 @@ public sealed class TestProjectsCheckBuildTests {
 
     static void StartsTheEngineOneTimeInEachBuild(Workspace workspace, string stateFolder, string parallel) {
         string[] build = ["build", "Shop.slnx", parallel];
-        workspace.Dotnet(build).EnsureSuccess();
+        var firstBuild = workspace.Dotnet(build).EnsureSuccess();
         var first = StateFiles.Of(workspace, stateFolder);
         var second = workspace.Dotnet(build);
         var stateOfSecond = StateFiles.Of(workspace, stateFolder);
@@ -206,6 +215,7 @@ public sealed class TestProjectsCheckBuildTests {
         var fourth = workspace.Dotnet(build);
 
         Assert.Multiple(() => {
+            Assert.That(EngineRuns.In(firstBuild), Is.EqualTo(1), firstBuild.Output);
             Assert.That(EngineRuns.In(second), Is.EqualTo(1), second.Output);
             Assert.That(stateOfSecond, Is.EqualTo(first));
             Assert.That(EngineRuns.In(third), Is.EqualTo(1), third.Output);

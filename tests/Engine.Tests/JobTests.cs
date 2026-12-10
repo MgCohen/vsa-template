@@ -51,7 +51,7 @@ public sealed class JobTests {
 
     [Test]
     public async Task The_build_job_finds_no_errors_in_Notes() {
-        var report = await RunEngineTests.ReportOfACheckThatRan();
+        var report = await RunEngineTests.ReportOfACheck();
 
         Assert.That(report, Is.InstanceOf<BuildJobReport>());
         Assert.That(report.Findings, Has.None.Matches<Finding>(f => f.Severity == FindingSeverity.Error),
