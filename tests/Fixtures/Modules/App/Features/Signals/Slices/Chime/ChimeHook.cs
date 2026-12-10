@@ -2,7 +2,7 @@ namespace Signals.Slices.Chime;
 
 using Signals.Slices.Ring;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 
 sealed class ChimeHook(RingLog log) : AfterEventHook<Rang> {
     public override Task AfterAsync(IEnvelope<Rang> envelope) {

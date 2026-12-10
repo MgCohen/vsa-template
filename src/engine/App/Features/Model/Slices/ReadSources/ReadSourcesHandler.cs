@@ -5,7 +5,7 @@ using Operations.Infrastructure;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class ReadSourcesHandler(RunOptions options) : CommandHandler<ReadSourcesCommand, SourceIndex> {
     public override Task<Result<SourceIndex>> HandleAsync(IEnvelope<ReadSourcesCommand> envelope) {

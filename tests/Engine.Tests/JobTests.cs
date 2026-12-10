@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 using Jobs.Slices.BuildJob;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Tests.Shared;
 using Umpire.Kernels;

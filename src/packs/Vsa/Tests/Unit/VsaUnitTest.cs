@@ -8,10 +8,9 @@ using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Utility;
 using Umpire.Vsa;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Domain;
-using Umpire.Vsa.Handlers.Commands;
 using Umpire.Vsa.Infrastructure;
 
 public abstract class VsaUnitTest {

@@ -4,7 +4,7 @@ using Notes.Features.Notebook.Slices.CreateNote;
 using Notes.Features.Notebook.Slices.DeleteNote;
 using Notes.Features.Notebook.Slices.ListNotes;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 
 public sealed class NotebookPresenter(IBus bus)

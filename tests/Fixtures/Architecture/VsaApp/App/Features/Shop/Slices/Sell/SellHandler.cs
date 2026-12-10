@@ -1,7 +1,7 @@
 namespace VsaApp.Features.Shop.Slices.Sell;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class SellHandler(IBus bus) : RequestHandler<SellRequest, SellResponse> {
     public override async Task<Result<SellResponse>> HandleAsync(IEnvelope<SellRequest> envelope) {

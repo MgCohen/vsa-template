@@ -1,6 +1,6 @@
 namespace Jobs.Infrastructure;
 
-using Operations.Contracts.Requests;
+using Operations.Requests;
 
 public sealed class JobFindingsFile {
     readonly string? rootOfTheJobFolder;

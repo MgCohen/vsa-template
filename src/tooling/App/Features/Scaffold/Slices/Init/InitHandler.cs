@@ -2,7 +2,7 @@ namespace Umpire.Cli.Features.Scaffold.Slices.Init;
 
 using Umpire.Cli.Features.Scaffold.Domain.Setup;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 
 sealed class InitHandler : ToolHandler<InitRequest, InitResponse> {
     protected override Task<InitResponse> Run(InitRequest request, CancellationToken ct) =>

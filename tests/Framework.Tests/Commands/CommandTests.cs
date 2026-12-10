@@ -12,7 +12,7 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
 using Resources;
 using Resources.Domain.Shared;
-using Umpire.Vsa.Contracts.Commands;
+using Umpire.Vsa.Commands;
 using Umpire.Messages.Contracts;
 
 public sealed class CommandTests {

@@ -3,7 +3,7 @@ namespace Jobs.Infrastructure;
 using System.Reflection;
 using Facts.Infrastructure.Json;
 using Jobs.Domain;
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Umpire.IO;
 using static Jobs.Domain.SarifLog;

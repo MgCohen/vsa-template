@@ -24,7 +24,7 @@ public sealed class LoadAppTests {
         var definition = LoadAppHandler.Definition(new BlockTree(entry, []), [], [], new AppLoader(AppContext.BaseDirectory));
 
         Assert.That(new ResolvedDefinition(definition.Value).Parts.Select(p => p.Path),
-            Does.Contain("Kernel/Domain").And.Contain("Kernel/Handlers/Commands"));
+            Does.Contain("Kernel/Domain").And.Contain("Kernel/Commands"));
     }
 
     [Test]

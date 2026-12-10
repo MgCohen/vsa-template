@@ -14,8 +14,8 @@ public sealed class EmbeddedPdbTests {
     public void The_shipped_assembly_gives_the_source_path_of_each_type_under_the_mapped_root() {
         var sources = Engine.Tests.PdbSources.Sources([VsaBundle]);
 
-        Assert.That(sources["Umpire.Vsa.Contracts.Commands.ICommand`1"].File,
-            Does.StartWith("/_/packs/Vsa/Kernel/Contracts/Commands/"));
+        Assert.That(sources["Umpire.Vsa.Commands.ICommand`1"].File,
+            Does.StartWith("/_/packs/Vsa/Kernel/Commands/"));
     }
 
     [Test]
@@ -46,14 +46,14 @@ public sealed class EmbeddedPdbTests {
             .Where(file => !file.StartsWith("/_/packages/Umpire/build/Polyfills~/", StringComparison.Ordinal)).ToList();
 
         Assert.That(files, Is.Not.Empty.And.All.StartsWith("/_/packs/Vsa/Kernel/")
-            .Or.StartsWith("/_/packs/Vsa/Plugins/JsInterop/Contracts/"));
+            .Or.StartsWith("/_/packs/Vsa/Plugins/JsInterop/Commands/"));
         Assert.That(files, Has.None.StartsWith("/_/packs/Vsa/Kernel/Views/"));
     }
 
     [Test]
     public void A_type_of_the_shipped_assembly_binds_to_the_body_of_its_kernel_block() {
-        var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Contracts.Commands.ICommand`1"];
-        var type = new TypeFacts("Umpire.Vsa.Contracts.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa", source, [], [], [], []);
+        var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Commands.ICommand`1"];
+        var type = new TypeFacts("Umpire.Vsa.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa", source, [], [], [], []);
 
         var bound = new ResolvedDefinition(new VsaDefinition()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
 

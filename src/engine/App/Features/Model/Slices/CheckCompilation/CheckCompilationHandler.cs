@@ -5,7 +5,7 @@ using Model.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class CheckCompilationHandler(CompileChecks compile, IEnumerable<ArchCheck> checks)
     : CommandHandler<CheckCompilationCommand, CheckCompilationResult> {

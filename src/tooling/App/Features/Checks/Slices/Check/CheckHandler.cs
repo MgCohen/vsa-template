@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Features.Checks.Slices.Check;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Infrastructure;
 
 sealed class CheckHandler : ToolHandler<CheckRequest, CheckResponse> {

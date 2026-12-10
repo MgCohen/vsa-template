@@ -7,8 +7,7 @@ using NSubstitute;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Testing.Unit;
 
 public sealed class UnitBaseTests : VsaUnitTest {

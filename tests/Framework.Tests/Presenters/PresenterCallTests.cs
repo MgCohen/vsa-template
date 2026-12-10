@@ -4,8 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 
 public sealed class PresenterCallTests {

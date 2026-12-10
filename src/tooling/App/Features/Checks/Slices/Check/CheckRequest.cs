@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Checks.Slices.Check;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record CheckRequest(string? Configuration, string? Mode)

@@ -2,7 +2,7 @@ namespace Notes.Features.Notebook.Slices.CreateNote;
 
 using Notes.Features.Notebook.Domain;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 using Umpire.Vsa.Infrastructure;
 
 sealed class CreateNoteHandler(IRepository<Note, NoteId> notes, IBus bus)

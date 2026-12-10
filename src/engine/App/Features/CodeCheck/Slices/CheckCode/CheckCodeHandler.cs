@@ -2,7 +2,7 @@ namespace CodeCheck.Slices.CheckCode;
 
 using Facts.Domain.Shared.Compile;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class CheckCodeHandler(CodeRuns runs) : CommandHandler<CheckCodeCommand, CheckCodeResult> {
     public override Task<Result<CheckCodeResult>> HandleAsync(IEnvelope<CheckCodeCommand> envelope) {

@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Checks.Slices.Test;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record TestRequest(string? Configuration)

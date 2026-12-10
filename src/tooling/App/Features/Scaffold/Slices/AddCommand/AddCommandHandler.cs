@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.AddCommand;
 
 using Umpire.Cli.Features.Scaffold.Domain;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 
 sealed class AddCommandHandler : ToolHandler<AddCommandRequest, AddCommandResponse> {
     protected override Task<AddCommandResponse> Run(AddCommandRequest request, CancellationToken ct) =>

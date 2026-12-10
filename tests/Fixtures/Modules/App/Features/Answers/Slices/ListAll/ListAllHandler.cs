@@ -1,7 +1,7 @@
 namespace Answers.Slices.ListAll;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class ListAllHandler : RequestHandler<ListAllRequest, ListAllResponse> {
     public override Task<Result<ListAllResponse>> HandleAsync(IEnvelope<ListAllRequest> envelope) =>

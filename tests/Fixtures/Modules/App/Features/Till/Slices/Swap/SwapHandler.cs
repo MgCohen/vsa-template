@@ -2,7 +2,7 @@ namespace Till.Slices.Swap;
 
 using Till.Domain.Shared;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class SwapHandler<TFrom, TTo> : CommandHandler<SwapCommand<TFrom, TTo>, string>
     where TFrom : struct, IAmount

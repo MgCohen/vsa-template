@@ -5,7 +5,7 @@ using Jobs.Infrastructure;
 using Jobs.Slices.CheckJob;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Umpire.Kernels;
 using Umpire.CheckModel;

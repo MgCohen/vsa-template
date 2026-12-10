@@ -1,6 +1,6 @@
 using Echo.Slices.Echo;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 namespace Echo.Slices.EchoAgain;
 

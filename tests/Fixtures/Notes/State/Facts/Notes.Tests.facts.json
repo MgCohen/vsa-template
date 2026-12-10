@@ -144,7 +144,7 @@
         "use System.Int32@System.Runtime",
         "use System.Linq.Enumerable@System.Linq",
         "use System.String@System.Runtime",
-        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
+        "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "use Umpire.Vsa.Presenters.OpState@Umpire.Vsa",
         "use Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"

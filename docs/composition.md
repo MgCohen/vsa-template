@@ -516,10 +516,10 @@ src/packs/Vsa/
   Definition/                          Umpire.Vsa.Definition: VsaDefinition, the VSA layers, Feature and Plugin
   Kernel/
     VsaKernel.cs                       namespace Umpire.Vsa: VsaKernel
-    Contracts/, Domain/, Infrastructure/   the bases of these layers
-    Handlers/Events/                   AddEventHandlers, InProcessEventPublisher
-    Handlers/Commands/                 AddCommandHandlers, InProcessCommandSender
-    Handlers/Requests/                 RequestHandler, AddRequestHandlers
+    Domain/, Infrastructure/           the bases of these layers
+    Events/                            IntegrationEvent, the event handler bases, AddEventHandlers, InProcessEventPublisher
+    Commands/                          ICommand, CommandHandler, AddCommandHandlers, InProcessCommandSender
+    Requests/                          RequestHandler, AddRequestHandlers
     Presenters/                        AddPresenters
     Views/                             PresenterWatcher, PresenterComponent<T>
 src/framework/Hosts/

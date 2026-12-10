@@ -11,7 +11,7 @@ using Model.Slices.ExportModel;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 using Versions.Slices.CheckVersions;
 
 sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)

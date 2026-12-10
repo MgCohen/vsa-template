@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.AddPlugin;
 
 using Umpire.Cli.Features.Scaffold.Domain;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 
 sealed class AddPluginHandler : ToolHandler<AddPluginRequest, AddPluginResponse> {
     protected override Task<AddPluginResponse> Run(AddPluginRequest request, CancellationToken ct) =>

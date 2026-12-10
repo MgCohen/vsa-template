@@ -18,26 +18,26 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa",
+      "ref": "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Plugins.JsInterop.Handlers.Commands.JsCommandHandler`1",
-      "paths": ["Plugins/JsInterop/Handlers/Commands/JsCommandHandler.cs"],
+      "ref": "Umpire.Vsa.Plugins.JsInterop.Commands.JsCommandHandler`1",
+      "paths": ["Plugins/JsInterop/Commands/JsCommandHandler.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
+        "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
-        "expose:internal:'InvokeAsync(IJSRuntime,JsCommand`1<TResult>,CancellationToken)' Microsoft.JSInterop.IJSRuntime@Microsoft.JSInterop System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
+        "expose:internal:'InvokeAsync(IJSRuntime,JsCommand`1<TResult>,CancellationToken)' Microsoft.JSInterop.IJSRuntime@Microsoft.JSInterop System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts",
         "expose:internal:'IsJsFailure(Exception,CancellationToken)' System.Boolean@System.Runtime System.Exception@System.Runtime System.Threading.CancellationToken@System.Runtime",
         "expose:public:'.ctor(IServiceProvider)' System.IServiceProvider@System.ComponentModel",
         "expose:public:'FailedCode' System.String@System.Runtime",
         "expose:public:'NoRuntimeCode' System.String@System.Runtime",
         "expose:public:'NotReadyCode' System.String@System.Runtime",
-        "expose:public:'HandleAsync(IEnvelope`1<JsCommand`1<TResult>>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Plugins.JsInterop.Contracts.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts",
+        "expose:public:'HandleAsync(IEnvelope`1<JsCommand`1<TResult>>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts",
         "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Microsoft.JSInterop.JSDisconnectedException@Microsoft.JSInterop",
         "use Microsoft.JSInterop.JSException@Microsoft.JSInterop",

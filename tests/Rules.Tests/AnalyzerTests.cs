@@ -38,10 +38,10 @@ static class Analyzer {
         if (generated is not null) {
             test.TestState.Sources.Add(("Items.g.cs", generated));
         }
-        Type[] layers = [typeof(Umpire.Messages.Contracts.IMessage<>), typeof(Umpire.Messages.Contracts.IRequest<>), typeof(Umpire.Vsa.Contracts.Events.IntegrationEvent),
-            typeof(Umpire.Vsa.Handlers.Events.IntegrationEventHandler<>), typeof(Umpire.Messages.Contracts.IResponse), typeof(Umpire.Vsa.Presenters.Presenter), typeof(Umpire.Kernels.Module), typeof(Umpire.Vsa.VsaKernel),
-            typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection), typeof(Umpire.Vsa.Handlers.Commands.CommandHandler<,>),
-            typeof(Umpire.Messages.Contracts.IHandler), typeof(Umpire.Vsa.Contracts.Commands.ICommand<>),
+        Type[] layers = [typeof(Umpire.Messages.Contracts.IMessage<>), typeof(Umpire.Messages.Contracts.IRequest<>), typeof(Umpire.Vsa.Events.IntegrationEvent),
+            typeof(Umpire.Vsa.Events.IntegrationEventHandler<>), typeof(Umpire.Messages.Contracts.IResponse), typeof(Umpire.Vsa.Presenters.Presenter), typeof(Umpire.Kernels.Module), typeof(Umpire.Vsa.VsaKernel),
+            typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection), typeof(Umpire.Vsa.Commands.CommandHandler<,>),
+            typeof(Umpire.Messages.Contracts.IHandler), typeof(Umpire.Vsa.Commands.ICommand<>),
             typeof(Umpire.Vsa.Definition.VsaDefinition), typeof(Umpire.Kernels.PackDefinition), typeof(Umpire.Architecture.Definition)];
         foreach (var type in layers) {
             test.TestState.AdditionalReferences.Add(MetadataReference.CreateFromFile(type.Assembly.Location));

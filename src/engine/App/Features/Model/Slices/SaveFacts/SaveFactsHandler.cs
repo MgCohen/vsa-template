@@ -7,7 +7,7 @@ using Operations.Domain.Shared;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IModelFacts> source)

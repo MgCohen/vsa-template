@@ -5,8 +5,8 @@ extern alias testing;
 using Umpire.Architecture;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
-using Umpire.Vsa.Handlers.Commands;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Requests;
 using testing::Umpire.Architecture;
 
 public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> {
@@ -170,7 +170,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     public sealed record SampleDetail(string Text);
 
-    public sealed record SampleCommand : Umpire.Vsa.Contracts.Commands.ICommand<SampleResponse>;
+    public sealed record SampleCommand : Umpire.Vsa.Commands.ICommand<SampleResponse>;
 
     public sealed class SampleRequestHandler : RequestHandler<SampleRequest, SampleResponse> {
         public override Task<Umpire.Messages.Contracts.Result<SampleResponse>> HandleAsync(
@@ -210,9 +210,9 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
             Task.FromResult(envelope.Message);
     }
 
-    public sealed record SampleRang : Umpire.Vsa.Contracts.Events.IntegrationEvent;
+    public sealed record SampleRang : Umpire.Vsa.Events.IntegrationEvent;
 
-    public sealed class SampleRing : Umpire.Vsa.Handlers.Events.AfterEventHook<SampleRang> {
+    public sealed class SampleRing : Umpire.Vsa.Events.AfterEventHook<SampleRang> {
         public override Task AfterAsync(Umpire.Messages.Contracts.IEnvelope<SampleRang> envelope) => Task.CompletedTask;
     }
 

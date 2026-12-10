@@ -4,7 +4,7 @@ using Build.Domain.Shared;
 using Build.Infrastructure;
 using Operations.Domain.Shared;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class BuildAppHandler : CommandHandler<BuildAppCommand, BuildAppResult> {
     const int ShownLines = 20;

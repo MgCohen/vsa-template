@@ -1,7 +1,7 @@
 namespace Greet.Slices.Greet;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class GreetHandler : RequestHandler<GreetRequest, GreetResponse> {
     public override Task<Result<GreetResponse>> HandleAsync(IEnvelope<GreetRequest> envelope) {

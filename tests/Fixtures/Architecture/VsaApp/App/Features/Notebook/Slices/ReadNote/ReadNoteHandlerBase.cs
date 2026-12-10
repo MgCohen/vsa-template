@@ -1,7 +1,7 @@
 namespace VsaApp.Features.Notebook.Slices.ReadNote;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 abstract class ReadNoteHandlerBase : RequestHandler<ReadNoteRequest, ReadNoteResponse> {
     public override Task<Result<ReadNoteResponse>> HandleAsync(IEnvelope<ReadNoteRequest> envelope) =>

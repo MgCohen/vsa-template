@@ -3,7 +3,7 @@ namespace Cards.Slices.PayCost;
 using Resources.Domain.Shared;
 using Resources.Slices.ChangeResource;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class PayCostHandler(IBus bus)
     : CommandHandler<PayCostCommand, PayCostResult> {

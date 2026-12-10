@@ -2,7 +2,7 @@ namespace Till.Slices.Put;
 
 using Till.Domain.Shared;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class PutHandler<T> : CommandHandler<PutCommand<T>, int> where T : struct, IAmount {
     public override Task<Result<int>> HandleAsync(IEnvelope<PutCommand<T>> envelope) =>
