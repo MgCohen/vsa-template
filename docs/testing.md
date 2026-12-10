@@ -8,12 +8,13 @@ A gate is a run that can stop a push or a merge: if it fails, the change does no
 
 | Gate | Purpose | Time |
 |---|---|---|
-| Inner loop | The change broke no logic | 1.5 min, local |
-| Full set | The packages work in a consumer build | 3 min, local or CI |
-| CI | The commit passes from a clean Linux clone | 9 min |
+| Full set | The change broke no logic, and the packages work in a consumer build | 2 min, local |
+| CI | The commit passes from a clean Linux clone | 9 min, after the merge |
 | Review | The change agrees with the task | 2 to 10 min |
 
 ### Inner loop
+
+The inner loop is not a gate. It is the fast part of the full set, for an answer during the work.
 
 | Part | Content |
 |---|---|
@@ -50,7 +51,7 @@ The first build test packs all packages one time into a feed in the temporary fo
 | Part | Content |
 |---|---|
 | Runs | `ci.yml` on each pull request: the build, the State step and the full set, on Linux with a .NET 8 folder |
-| Needs | A pull request. A push to the same pull request stops the run of the earlier commit |
+| Needs | A pull request, or a push to the trunk. Nobody waits for the run of a pull request: the run of the trunk after the merge is the net |
 | Finds | All that the full set finds, a `State/` file that is not current, a fault of path case, a fault on .NET 8 |
 | Cannot find | A fault that only Windows shows in a build test. A fault of design |
 
@@ -100,7 +101,7 @@ Read the output before you run again.
 - Do not correct a fault of the base commit in the same pull request.
 - Do not change a gate to make it pass.
 - After 3 correction rounds, stop and ask (`docs/workflow.md`).
-- The table above is for a local gate. For CI, the merge needs a green run: run the failed job again one time with `gh run rerun <run> --failed`. If CI stays red from a cause outside the change, the parent decides.
+- CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, its correction is the next task.
 - Warnings and skipped tests do not stop a gate. No gate reads the warning count.
 
 To examine one failure, run one project or one class:

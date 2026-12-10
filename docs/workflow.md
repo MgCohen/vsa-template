@@ -1,27 +1,27 @@
 # Workflow
 
-One task is one pull request into the trunk. The trunk is the branch `integration/stop-1`: it holds the work that is not in `main`. The worker runs one local gate, and CI and one review run at the same time. The purpose of each gate is in `docs/testing.md`.
+One task is one pull request into the trunk. The trunk is the branch `integration/stop-1`: it holds the work that is not in `main`. The worker runs the full set locally, and one review reads the change. Nobody waits for CI: it runs on the trunk after the merge. The purpose of each gate is in `docs/testing.md`.
 
 ## The loop
 
 ```mermaid
 flowchart LR
-    E[Edit] --> L[Inner loop]
+    E[Edit] --> L[Full set, local]
     L --> P[Pull request]
-    P --> C[CI: full set]
     P --> R[One review]
-    C --> M[Merge]
-    R --> M
+    R --> M[Merge]
+    M --> C[CI on the trunk]
 ```
 
 | # | Who | Step |
 |---|---|---|
 | 1 | Worker | Do all edits of the task. Run no tests during the edits |
-| 2 | Worker | Run the local gate of the moment (see "Moments"). Correct each failure, then run it again |
+| 2 | Worker | Run the full set (`docs/testing.md`). Correct each failure, then run it again |
 | 3 | Worker | Push, and open the pull request into the trunk |
-| 4 | Parent | Start one review agent at once. Do not wait for CI |
-| 5 | Worker | Fix the CI failures and the review findings in the same pull request |
-| 6 | Parent | Merge when CI is green and the review has no open finding |
+| 4 | Parent | Start one review agent at once |
+| 5 | Worker | Correct the review findings in the same pull request, in one push. If a file other than a document changed, run the full set again before the push |
+| 6 | Parent | Merge when the review has no open finding and the last full set of the worker is green |
+| 7 | Parent | Read the CI run of the trunk after the merge. If it is red, the next task is its correction |
 
 The worker is the session that does the task. The parent is the session or the person that gave the task.
 
@@ -30,27 +30,20 @@ The worker is the session that does the task. The parent is the session or the p
 | Moment | Gate |
 |---|---|
 | During the edits | None |
-| Before each push | Inner loop |
-| Before a push that changes a build input or a build test file | Full set, locally, one time for each such push |
-| After the push | CI and the review |
-| After a CI failure | None: run the failed class locally |
-
-A build input is a file whose faults only the build tests can find. This command prints the build inputs of a change. Run it at the repository root:
-
-```bash
-git diff --name-only origin/integration/stop-1...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built|Fixtures/Notes)/|^scripts/archive/|^solution\.cs$|\.csproj$'
-```
-
-A build test file is a file that only the full set runs: a class with a build category (`docs/testing.md`, "The categories"), its base class or its helper, for example `tests/Rules.Tests/ShopBuildTests.cs`. A change or a delete of such a file gets the full set. If you are not sure, run the full set.
+| Before each push | Full set, locally. A change of only documents needs no run |
+| After the push | The review |
+| After the merge | CI on the trunk. Nobody waits for it |
+| Before a merge into `main` | Green CI |
 
 ## Rules
 
-- Send the corrections of CI and of the review in one push. Each push starts CI again.
-
-- A second check of a commit that CI tested is not permitted. This applies to each script, each branch level and each session.
+- The full set runs on this machine in about 2 minutes, and CI needs about 9 minutes for the same tests. So the local full set is the gate, and CI is the net: it adds Linux and .NET 8.
+- A red CI run of the trunk stops other merges. Run its failed job again one time (`gh run rerun <run> --failed`). If it stays red, correct it first.
+- The inner loop (`docs/testing.md`) is not a gate. Use it for a fast answer during the work.
+- A second full set of a commit that passed is not permitted. This applies to each script, each branch level and each session.
 - One pull request has one review. The reviewer reads the diff against the task, and gives each finding with a file and a line.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
-- Each pull request holds the `State/` files of its own build. CI fails a pull request if its build changes a `State/` file. Never edit a `State/` file by hand.
+- Each pull request holds the `State/` files of its own build: after the build, `git status` shows no change in a `State/` folder. CI fails a commit if its build changes a `State/` file. Never edit a `State/` file by hand.
 - If a `State/` file has a merge conflict, take either side. Then build again and commit the result.
 
 Run this command one time in each clone. It turns on the merge driver of the facts files:
