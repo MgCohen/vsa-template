@@ -27,11 +27,20 @@ The worker is the session that does the task. The parent is the session or the p
 
 ## Rounds
 
-A round is: all changes, then one full set, then all results. The full set gives failures. The review gives findings.
+A round is one piece of work with a scope that is agreed before it starts. The worker does all changes of the scope, then runs one full set, then collects all results.
+
+| Scope of a round | Example |
+|---|---|
+| A task, or a step of a plan | Step A2a of the plan |
+| The changes that a review asks for | The 6 findings of one review |
+| The failures of a run | The 4 failed tests of the round before |
+| The findings of a rule pass | The findings of one code rule in all files |
+
+The full set gives failures. The review gives findings.
 
 | # | Step |
 |---|---|
-| 1 | Do all changes that you know: the edits of the task, or the corrections of all failures and findings |
+| 1 | Do all changes of the scope |
 | 2 | Run the full set one time. Let it run to its end |
 | 3 | Collect each failure of the run |
 | 4 | If the run is green, stop. If not, correct all failures, and start the next round |
