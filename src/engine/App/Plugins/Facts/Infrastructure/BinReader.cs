@@ -46,7 +46,10 @@ public sealed class BinReader : IDisposable {
             .DistinctBy(Path.GetFileName, StringComparer.OrdinalIgnoreCase);
 
     public static string? SourceFolder(IEnumerable<Source> sources) {
-        var files = sources.Select(s => Path.GetFullPath(s.File)).ToList();
+        var packages = PackageFolder();
+        var files = sources.Select(s => Path.GetFullPath(s.File))
+            .Where(file => !PathText.IsAtOrUnder(file, packages))
+            .ToList();
         if (CommonFolder(files) is not { } all) {
             return null;
         }
@@ -251,8 +254,21 @@ public sealed class BinReader : IDisposable {
         var common = Enumerable.Range(0, folders.Min(f => f.Length))
             .TakeWhile(i => folders.All(f => string.Equals(f[i], folders[0][i], PathText.Comparison)))
             .Count();
-        return common == 0 ? null : string.Join(Path.DirectorySeparatorChar.ToString(), folders[0].Take(common));
+        var folder = string.Join(Path.DirectorySeparatorChar.ToString(), folders[0].Take(common));
+        return common == 0 || IsRoot(folder) ? null : folder;
     }
+
+    static bool IsRoot(string folder) {
+        var withSeparator = folder + Path.DirectorySeparatorChar;
+        return PathText.Equal(
+            Path.TrimEndingDirectorySeparator(withSeparator),
+            Path.TrimEndingDirectorySeparator(Path.GetPathRoot(withSeparator) ?? ""));
+    }
+
+    static string PackageFolder() => Path.GetFullPath(
+        Environment.GetEnvironmentVariable("NUGET_PACKAGES") is { Length: > 0 } packages
+            ? packages
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages"));
 
     static string ProjectFolder(string start) =>
         FolderWalk.FindFolder(start, HasProject) ?? start;
