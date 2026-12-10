@@ -47,24 +47,22 @@ public sealed class CountDefinition(Action<RuleBook>? rules = null, Action<IPart
     public const string BlockFolder = "C:/count-app/App";
     public const string OutsideFolder = "C:/count-app/Other";
 
-    public IReadOnlyList<ContentResult> Names(params TypeFacts[] types) {
+    public IReadOnlyList<ContentResult> Names(params SourceType[] types) {
         var resolved = new ResolvedDefinition(this);
         return resolved.Names(resolved.Place(types, BlockFolder));
     }
 
-    public IReadOnlyList<ContentResult> Traits(params TypeFacts[] types) {
+    public IReadOnlyList<ContentResult> Traits(params SourceType[] types) {
         var resolved = new ResolvedDefinition(this);
         return resolved.Traits(resolved.Place(types, BlockFolder));
     }
 
-    public static TypeFacts Fact(string name, string box, Type? baseType = null, params string[] arguments) =>
-        new($"App.{box}.{name}", name, "App", new Source($"{BlockFolder}/Boxes/{box}/{name}.cs", 1),
-            baseType is null ? [] : [baseType.FullName!], [], [], []) { BaseArguments = arguments };
-
-    public static TypeFacts Outside(string name) =>
-        new($"Other.{name}", name, "App", new Source($"{OutsideFolder}/Boxes/a/{name}.cs", 1), [typeof(ICounted).FullName!], [], [], []);
-
-    public static TypeFacts Using(TypeFacts user, TypeFacts helper) => user with { Mentions = [helper.FullName] };
+    public static SourceType Fact(string name, string box, Type? baseType = null, params string[] arguments) {
+        var type = TestTypes.Of($"App.{box}.{name}", "App", $"{BlockFolder}/Boxes/{box}/{name}.cs");
+        return baseType is null
+            ? type
+            : type.Linked(baseType.IsInterface ? RelationKind.Implements : RelationKind.Base, baseType.FullName!, arguments);
+    }
 
     protected override void Configure(DefinitionConfig config) {
         config.Defaults.Presence = required is { } value ? value ? Presence.Required : Presence.Optional : null;

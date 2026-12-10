@@ -46,7 +46,7 @@ public sealed class UmpireTypeBindingTests {
     public void An_Umpire_type_in_a_kernel_body_binds_to_its_layer() {
         var sender = Bind(Fact(
             "Umpire.Vsa.Commands.ICommand`1", "Umpire.Vsa",
-            "C:/repo/packs/Vsa/Kernel/Commands/ICommand.cs") with { Bases = ["Umpire.Vsa.Commands.ICommand`1"] });
+            "C:/repo/packs/Vsa/Kernel/Commands/ICommand.cs"));
 
         Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Commands", "Kernel", "(root)" }));
     }
@@ -63,13 +63,12 @@ public sealed class UmpireTypeBindingTests {
         var note = Fact("App.Features.Notes.Domain.Note", "App", $"{AppFolder}/App/Features/notes/Domain/Note.cs");
         var ignoresCase = PathText.Comparison == StringComparison.OrdinalIgnoreCase;
 
-        var bound = Resolved.Place([note], AppFolder, [$"{AppFolder}/App/Features/Notes"]).Of(note.FullName);
+        var bound = Resolved.Place([note], AppFolder, [$"{AppFolder}/App/Features/Notes"]).Of(note.Ref.FullName);
 
         Assert.That(bound?.Part.Name, Is.EqualTo(ignoresCase ? null : nameof(Domain)));
     }
 
-    static Binding? Bind(TypeFacts type) => Resolved.Place([type], AppFolder).Of(type.FullName);
+    static Binding? Bind(SourceType type) => Resolved.Place([type], AppFolder).Of(type.Ref.FullName);
 
-    static TypeFacts Fact(string fullName, string assembly, string file) =>
-        new(fullName, fullName[(fullName.LastIndexOf('.') + 1)..], assembly, new Source(file, 1), [], [], [], []);
+    static SourceType Fact(string fullName, string assembly, string file) => TestTypes.Of(fullName, assembly, file);
 }

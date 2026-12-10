@@ -20,7 +20,7 @@ public sealed class PackDefinitionTests {
     public void A_file_outside_the_three_folders_is_unmapped() {
         var bindings = Place(Definition(), Fact("Other/Stray.cs", "Stray"));
 
-        Assert.That(bindings.Unmapped.Select(u => u.Type.Name), Is.EqualTo(new[] { "Stray" }));
+        Assert.That(bindings.Unmapped.Select(u => u.Type.Ref.Name), Is.EqualTo(new[] { "Stray" }));
     }
 
     [Test]
@@ -55,12 +55,11 @@ public sealed class PackDefinitionTests {
 
     static ResolvedDefinition WithKernel() => new(new PackDefinition(new VsaDefinition()));
 
-    static Bindings Place(params TypeFacts[] types) => new ResolvedDefinition(new PackDefinition()).Place(types, PackFolder);
+    static Bindings Place(params SourceType[] types) => new ResolvedDefinition(new PackDefinition()).Place(types, PackFolder);
 
-    static TypeFacts Definition() =>
-        new("Sample.Definition.SampleDefinition", "SampleDefinition", "Sample.Definition",
-            new Source($"{PackFolder}/Definition/SampleDefinition.cs", 1), [typeof(Definition).FullName!], [], [], []);
+    static SourceType Definition() =>
+        TestTypes.Of("Sample.Definition.SampleDefinition", "Sample.Definition", $"{PackFolder}/Definition/SampleDefinition.cs")
+            .Linked(RelationKind.Base, typeof(Definition).FullName!);
 
-    static TypeFacts Fact(string file, string name) =>
-        new($"Sample.{name}", name, "Sample", new Source($"{PackFolder}/{file}", 1), [], [], [], []);
+    static SourceType Fact(string file, string name) => TestTypes.Of($"Sample.{name}", "Sample", $"{PackFolder}/{file}");
 }
