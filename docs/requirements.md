@@ -76,7 +76,7 @@ A part builds for the lowest version of all its hosts. The lowest supported host
 | Analyzers | The C# compiler: .NET SDK, Visual Studio, Unity | `netstandard2.0`, Roslyn 4.10, `System.Collections.Immutable` and `System.Reflection.Metadata` 8.0 | The Unity 6000.6 compiler is Roslyn 4.10 on .NET 8 (`CS9057`, `CS8032`) |
 | Engine | The .NET SDK after the build, the .NET of the Unity Editor | `net8.0` with `RollForward` Major. The build hook uses `LatestMajor`. | The Unity 6000.6 Editor has only .NET 8. The engine loads the app definition, so it runs on the newest runtime. |
 | Test package (`Umpire.Testing`) | The test projects of an app | `net8.0` | NUnit 4 has no `netstandard2.0` build. `AddLogging` (Microsoft.Extensions.Logging) comes from the ASP.NET Core framework reference |
-| Tool (`umpire`, with `Umpire.Files`) | The .NET SDK | `net8.0` with `RollForward` Major | The tool runs on .NET 8. If .NET 8 is not installed, it runs on the newest runtime, for example the runtime of the .NET 10 SDK that `dotnet tool exec` needs |
+| Tool (`umpire`, with `Umpire.Files`) | The .NET SDK | `net8.0` with `RollForward` Major. `Umpire.Files` targets `netstandard2.0` and `net8.0` | The tool runs on .NET 8. If .NET 8 is not installed, it runs on the newest runtime, for example the runtime of the .NET 10 SDK that `dotnet tool exec` needs |
 | Repository tests and internal tools | The .NET SDK | `net10.0`. The analyzer load tests also need a .NET 8 SDK (#289). | Only developers and CI run them |
 | Consumer app, .NET | The .NET SDK | Any current .NET. A module that a Unity app also uses stays on `netstandard2.0` or `netstandard2.1`. | One module, all hosts |
 | Consumer app, Unity | The Unity compiler | Code in `Assets`, C# 9. The DLLs come from the release archive. | No MSBuild and no NuGet restore in Unity |
@@ -99,7 +99,7 @@ These topics have their own place:
 
 | Topic | Place |
 |---|---|
-| Code style (comments, tuples, `global::`, names) | `AGENTS.md`, `.editorconfig` |
+| Code style (comments, tuples, `global::`, names) | "Rules for each change" in `AGENTS.md`, `.editorconfig` |
 | VSA pack opinions (slices, features) | `docs/slice-layout.md`, `docs/architecture-rules.md` |
 | Runtime composition (hosts, containers, modules) | `docs/composition.md` |
 | How the sessions work | The agent notes |

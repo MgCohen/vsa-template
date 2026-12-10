@@ -17,14 +17,14 @@ Block                    core meaning                                   example
  ├─ Definition           the root of the definition class             Definition/
  ├─ Pack                 an architecture with its kernel                src/packs/Vsa (VsaDefinition, VsaKernel)
  ├─ Kernel               installs an architecture; owns the hosts       Core (src/framework/Kernel), the kernel root (src/packs/Vsa/Kernel)
- ├─ Component            code that travels together, no entry point     MessagesComponent (src/framework/Components/Messages), src/engine/Versions/
+ ├─ Component            code that travels together, no entry point     MessagesComponent (src/framework/Components/Messages), src/engine/Versions/, the platform hosts (src/framework/Hosts/)
  │   └─ Module           a component that the host installs             Feature, Plugin
  └─ Slice                an owned block of a feature                    App/Features/<Feature>/Slices/<Slice>
 ```
 
 | Namespace | Records |
 |---|---|
-| `Umpire.Architecture.Blocks` | `Block`, `App`, `Definition`, `Kernel`, `Component` |
+| `Umpire.Architecture.Blocks` (`src/architecture/Concepts/Blocks/`) | `Block`, `App`, `Definition`, `Kernel`, `Component` |
 | `Umpire.Kernels.Blocks` (`src/framework/Kernel/Definition/`) | `Core`, `Module`, `Pack` |
 | `Umpire.Kernels` (`src/framework/Kernel/Definition/`) | `MessagesComponent` |
 | `Umpire.Vsa.Definition` | `Feature`, `Plugin`, `Slice` |

@@ -26,7 +26,7 @@ There is no message type without a response type: a message with nothing to give
 |---|---|
 | One bus for each scope | `IBus` is scoped. A publish runs in the scope of its bus, and each handler, step and hook comes from that scope. Inject `IBus` in a handler, a presenter or a view |
 | The root bus | One singleton of the core (`RootBus`, internal), not the scoped `IBus`. A subscription on it is app-wide. The type scan uses it. It works also when the provider validates scopes (`ValidateScopes`, the default of ASP.NET Core in Development) |
-| Hosts | A host converts its input to an `Operation`, and sends the message by its type (`OperationSends`, `LocalHostApps`). That untyped way in is internal to the hosts |
+| Hosts | A host reads its input with the serializer (`ISerializer`), and sends the message by its type (`LocalHostApps`). That untyped way in is internal to the hosts |
 | Blocking | `Publish` returns a task. Do not block on it (`.Result`, `.Wait()`) on the thread of a client, for example a Blazor circuit or the Unity main thread |
 
 ### Subscriptions

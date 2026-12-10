@@ -16,6 +16,8 @@ flowchart LR
 
 ## Projects
 
+The check model keeps the namespace `Umpire.CheckModel`, so the analyzer uses the same names, and the queries keep `Umpire.Architecture`: they are the exceptions to the namespace rule.
+
 | Part | Folder | Contains |
 |---|---|---|
 | Facts file facts | `src/engine/App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file, `TypeName`, `FileMark`, `BlockPath`, the file records (`FactsDocument`, `FactsId`, `FactsEntry`) and `FactsWriter`, which makes a facts document: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |

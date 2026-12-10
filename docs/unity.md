@@ -97,7 +97,7 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 | Contracts (`IMessage`, `Envelope`, `Result`) | `Umpire.Messages.Contracts` | Yes |
 | Handler pipeline | `Umpire.Kernels` (namespace `Umpire.Messages.Handlers`) | Yes |
 | Contracts, commands and events | `Umpire.Vsa.Contracts.Commands`, `Umpire.Vsa.Contracts.Events` | Yes |
-| Handlers, commands and events | `Umpire.Vsa.Handlers.Commands`, `Umpire.Vsa.Handlers.Events` | Yes |
+| Handlers, commands and events | `Umpire.Vsa.Handlers`, `Umpire.Vsa.Handlers.Events` | Yes |
 | Infrastructure | `Umpire.Vsa.Infrastructure` | Yes |
 | Kernel (`App`, `AppHost`, `Module`) | `Umpire.Kernels` | Yes |
 | The `.umpireconfig` reader | `Umpire.Config` (its own TOML reader, no package dependency) | Yes. `Get<T>` binds the settings with reflection on the public properties |
@@ -111,6 +111,13 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 | Host; Views | ASP.NET Core packages | No: ASP.NET Core |
 
 ## Rules for the netstandard2.0 target
+
+The bundles `Umpire`, `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` and `Umpire.Binding` and seventeen framework projects target only `netstandard2.0`: Umpire.Architecture, Umpire.Components.Binding, Umpire.Config, Umpire.Kernels, Umpire.Kernels.Definition, Umpire.Messages.Contracts, Umpire.Vsa, Umpire.Vsa.Composition, Umpire.Vsa.Contracts.Commands, Umpire.Vsa.Contracts.Events, Umpire.Vsa.Contracts.Requests, Umpire.Vsa.Domain, Umpire.Vsa.Handlers, Umpire.Vsa.Handlers.Events, Umpire.Vsa.Infrastructure, Umpire.Vsa.Plugins.JsInterop.Contracts and Umpire.Vsa.Presenters (`tests/Framework.Tests/Unity/PortableProjects.cs`). Each project file states its own target framework. They have one build for Unity, for .NET apps, for the engine and for the compiler: the engine loads the definition of an app, and a record of a `net8.0` build and of a `netstandard2.0` build have different methods (#301). A module defines a request, a command, an event or a presenter one time, and the same code works on all hosts. Only the transports (Umpire.Hosts.Web, Umpire.Vsa.Views) need ASP.NET Core. The target of each other package is in "Runtime targets" in `docs/requirements.md`.
+
+- In these projects, use only APIs of `netstandard2.0` and the 8.0 `Microsoft.Extensions` packages.
+- Do not use default interface methods, `Index` or `Range`: `netstandard2.0` does not support them.
+- Do not add a `net8.0` target or `#if NET` code to them. Put .NET-only code in a .NET-only DLL, for example SIGTERM in the console and web hosts.
+- The .NET-only DLLs and the engine get the 8.0 `Microsoft.Extensions` packages through `Umpire.dll`, unless they reference a newer version directly.
 
 The portable projects target `netstandard2.0`, and not `netstandard2.1`, because the engine will run in the compiler as an analyzer. An analyzer must target `netstandard2.0`: the .NET Framework compiler of Visual Studio cannot load `netstandard2.1`. Unity loads `netstandard2.0` libraries.
 
@@ -143,6 +150,14 @@ The Umpire DLLs do not reference `Microsoft.Extensions.Configuration`, `Logging`
 | A delay of one frame | A run from the router to the main thread starts on the next frame of `UnitySynchronizationContext` | Accept, or measure in a player |
 | More than one scope | One `LocalHost` gives one joined scope, so the router has no other scope to reach. A Unity app with more clients (for example one scope for each window) joins each scope with `JoinRouter()` | The scope design of vsa-unity |
 | The exit of Play Mode | If the app does not stop, its scope stays joined and its presenters stay alive | The stop of the app at the exit of Play Mode and at a domain reload |
+
+## Other items for vsa-unity
+
+| Item | What can occur | What vsa-unity examines |
+|---|---|---|
+| A handler call with a struct type argument | The pipeline closes each handler call at run time with `MakeGenericType` (`HandlerCalls`). On an IL2CPP player, a call with a struct type argument can fail | A player with an `ICommand<int>` command, before a Unity release |
+| The settings of a module | `UmpireConfigSettings` binds the settings of a module with reflection on the public setters (#388). Under IL2CPP stripping, a removed setter is skipped with no error | A player build with module settings, at the next consumer update |
+| The archive paths | The release archive has the folders `runtime/netstandard2.0/` and `definition/netstandard2.0/` (`docs/consumers.md`) | The paths that vsa-unity reads |
 
 ## Non-goals
 

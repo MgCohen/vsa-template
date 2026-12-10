@@ -43,7 +43,7 @@ The first three groups run in the compiler. The engine runs the others after the
 | App unit tests | `<app>/App/Tests/` | `VsaUnitTest` | `tests/Fixtures/Notes/App/Tests/CreateNotePublisherTests.cs` |
 | Build tests | `tests/Rules.Tests/`, `Consumer.Tests/`, `tests/Cli/`, `Release.Tests/` | None: `LocalFeed`, `Workspace` | `tests/Rules.Tests/FormattingBuildTests.cs` |
 
-The tests of the code rules are in `tests/Rules.Tests/AnalyzerTests.cs`, with the Roslyn analyzer test library. To add a check, see "Add a check" in `AGENTS.md`.
+The tests of the code rules are in `tests/Rules.Tests/AnalyzerTests.cs`, with the Roslyn analyzer test library. To add a check, see "Add a rule" in `docs/architecture-rules.md`.
 
 ## What each trigger starts
 
