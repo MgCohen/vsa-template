@@ -31,7 +31,7 @@ sealed class MergedChains : IConceptChains {
         if (!libraries.TryGetValue(concept.Assembly, out var facts)) {
             libraries[concept.Assembly] = facts = library(concept.Assembly);
         }
-        return facts is not null && facts.Local.Concat(facts.Externals).FirstOrDefault(t => t.Ref.FullName == concept.FullName) is { } type
+        return facts is not null && facts.Local.Where(t => t.Paths.Count > 0).Concat(facts.Externals).FirstOrDefault(t => t.Ref.FullName == concept.FullName) is { } type
             ? [.. new Lineage(facts.Types.Select(t => t.Type)).Of(type.Type).Select(b => b.FullName)]
             : null;
     }

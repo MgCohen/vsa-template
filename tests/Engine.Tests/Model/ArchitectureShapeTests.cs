@@ -106,6 +106,26 @@ public sealed class ArchitectureShapeTests {
     }
 
     [Test]
+    public void A_type_of_an_assembly_with_no_facts_keeps_its_framework_chain() {
+        using var temp = new TempState();
+        temp.Save(Samples.Layers);
+        var lib = new TypeRef("Lib.Failure", "Lib");
+        var argument = new TypeRef("System.ArgumentException", "System.Runtime");
+        var system = new TypeRef("System.SystemException", "System.Runtime");
+        var exception = new TypeRef("System.Exception", "System.Runtime");
+        temp.State.Save(ProjectFacts.Of("Sample", [], [
+            BaseRow(lib, argument),
+            BaseRow(argument, system),
+            BaseRow(system, exception),
+        ]));
+
+        var library = temp.Load().Model.Inputs.Facts.Single(f => f.ProjectFacts.Project == "Lib");
+
+        Assert.That(TypeMerge.Of([library], null).Types.Single(t => t.Name.FullName == lib.FullName).Bases.Select(b => b.FullName),
+            Is.EqualTo(new[] { "Lib.Failure", "System.ArgumentException", "System.SystemException", "System.Exception" }));
+    }
+
+    [Test]
     public void A_definition_project_below_the_block_is_own_also_when_the_job_does_not_name_it() {
         using var temp = new TempState();
         temp.Save(Samples.Layers, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
@@ -143,6 +163,9 @@ public sealed class ArchitectureShapeTests {
     static ProjectFacts Outside(string project, params FactsEntry[] types) => ProjectFacts.Of(project, [], types);
 
     static FactsEntry OutsideWithBase(string name) => OutsideRow(new Relation(RelationKind.Base, Samples.Ref(name), []));
+
+    static FactsEntry BaseRow(TypeRef type, TypeRef parent) =>
+        new(type, false, [], FactsTags.None, [new Relation(RelationKind.Base, parent, [])]);
 
     static FactsEntry OutsideRow(params Relation[] relations) => new(Samples.Ref("Screen"), false, [], FactsTags.None, relations);
 }
