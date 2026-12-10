@@ -51,6 +51,8 @@ App/Plugins/Pipeline/
 
 The kernel (`src/packs/Vsa/Kernel/`) has the same kind folders: `Requests/`, `Events/` and `Commands/`, with the namespaces `Umpire.Vsa.Requests`, `Umpire.Vsa.Events` and `Umpire.Vsa.Commands`. Each kind folder holds the contract base and the handler bases of its kind.
 
+In the definition, the kind folder of a plugin module is the part of its kind, for example `Commands`. Each type in it binds by its base type to a role part: `Commands.Contracts`, `Commands.Handlers` or `Commands.Hooks`. A slice has the same role parts in its folder. In the kernel, each kind folder is one part with no role parts.
+
 The other layers (`Domain/`, `Domain/Shared/`, `Infrastructure/`, `Presenters/`) have the same folders as in a module. A module slice derives from a plugin base, for example `Heal : Step<HealResult>` and `HealHandler : StepHandler<Heal, HealResult>`.
 
 ## Packs of an app
@@ -157,7 +159,7 @@ A command goes from one module to another in the same process. It has one handle
 | Command (`ICommand<T>`) | A handler of a module | One `CommandHandler` | Any type of the slice | In process, `IBus.Publish` |
 | Event (`IntegrationEvent`) | A handler, after a change | Zero or more | `Unit` | `IBus.Publish` |
 
-Each handler takes the envelope of its message and returns `Result<T>`, and each send returns `Result<T>`. A slice can also have validators for its messages: each `Validator<T>` is the part `Slice.Validators`, in the slice folder. A type in a slice that no type uses, for example a subclass that code finds by reflection, follows its base class in the same folder. A Before or After hook is in its own slice: it is the part `Handlers.Commands.Hooks` or `Handlers.Events.Hooks`, and a slice has one kind of handler. See `docs/handler-pipeline.md`.
+Each handler takes the envelope of its message and returns `Result<T>`, and each send returns `Result<T>`. A slice can also have validators for its messages: each `Validator<T>` is the part `Slice.Validators`, in the slice folder. A type in a slice that no type uses, for example a subclass that code finds by reflection, follows its base class in the same folder. A Before or After hook is in its own slice: it is the part `Commands.Hooks` or `Events.Hooks`, and a slice has one kind of handler. See `docs/handler-pipeline.md`.
 
 A request and a command are messages (`IMessage`). An event is not a message. Name the types `<Name>Command`, `<Name>Result` and `<Name>Handler`:
 
@@ -190,7 +192,7 @@ sealed class PayCostHandler(IBus bus) : CommandHandler<PayCostCommand, PayCostRe
 }
 ```
 
-- The definition lets each handler use the `Contracts.Commands` of each module, so each handler can send each command.
+- The definition lets each handler use the `Commands.Contracts` of each module, so each handler can send each command.
 - A command has exactly one handler. If two handlers handle one command, the start stops. If a command has no handler, the start logs a warning, and `Publish` gives the error `message.no_handler`.
 - `AddCommandHandlers` (`Umpire.Vsa`, `Commands/`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
 - A unit test sends a command to its handler with `VsaUnitTest.Send` (see `architecture-rules.md`).

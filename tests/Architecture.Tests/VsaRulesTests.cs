@@ -8,9 +8,9 @@ using Umpire.Vsa.Definition;
 public sealed class VsaRulesTests {
     static readonly ResolvedDefinition Resolved = new(new VsaDefinition());
 
-    [TestCase("Handlers.Requests", "Contracts.Commands", "Allow")]
-    [TestCase("Handlers.Requests", "Contracts.Requests", "Deny")]
-    [TestCase("Handlers.Commands", "Handlers.Commands", "Deny")]
+    [TestCase("Requests.Handlers", "Commands.Contracts", "Allow")]
+    [TestCase("Requests.Handlers", "Requests.Contracts", "Deny")]
+    [TestCase("Commands.Handlers", "Commands.Handlers", "Deny")]
     public void A_slice_uses_only_the_commands_and_events_of_another_slice(string from, string to, string expected) {
         var user = Place("Feature", from);
         var target = Place("Feature", to, slice: "other");
@@ -20,14 +20,23 @@ public sealed class VsaRulesTests {
             Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
-    [TestCase(typeof(Umpire.Vsa.Commands.BeforeCommandHook<>), "Handlers.Commands.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Commands.AfterCommandHook<,>), "Handlers.Commands.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Events.BeforeEventHook<>), "Handlers.Events.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Events.AfterEventHook<>), "Handlers.Events.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Commands.BeforeCommandHook<>), "Commands.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Commands.AfterCommandHook<,>), "Commands.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Events.BeforeEventHook<>), "Events.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Events.AfterEventHook<>), "Events.Hooks")]
     public void A_hook_binds_to_the_handlers_of_its_target_kind(Type hookBase, string part) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(hookBase)).Select(p => p.Name).Distinct();
 
         Assert.That(owners, Is.EqualTo(new[] { part }));
+    }
+
+    [Test]
+    public void A_slice_counts_the_handlers_and_the_hooks_of_each_message_kind_as_its_kinds() {
+        var oneKind = new Compiler(new VsaDefinition()).Counts.Single(count => count.OneKind);
+
+        Assert.That(oneKind.CountedParts!.Select(part => part.Name).Distinct(), Is.EquivalentTo(new[] {
+            "Requests.Handlers", "Events.Handlers", "Events.Hooks", "Commands.Handlers", "Commands.Hooks",
+        }));
     }
 
     [TestCase(typeof(Umpire.Messages.Contracts.IRequest<>))]
@@ -35,14 +44,14 @@ public sealed class VsaRulesTests {
     public void The_request_bases_bind_to_the_message_contracts_of_the_core(Type requestBase) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(requestBase)).Select(p => p.Name).Distinct();
 
-        Assert.That(owners, Is.EqualTo(new[] { "Contracts.Requests" }));
+        Assert.That(owners, Is.EqualTo(new[] { "Requests.Contracts" }));
     }
 
     [TestCase("Infrastructure", "Domain", "Allow")]
     [TestCase("Domain", "Infrastructure", "Deny")]
-    [TestCase("Handlers.Commands", "Contracts.Events", "Deny")]
-    [TestCase("Handlers.Requests", "Domain", "Deny")]
-    [TestCase("Views", "Handlers.Commands", "Deny")]
+    [TestCase("Commands", "Events", "Deny")]
+    [TestCase("Requests", "Domain", "Deny")]
+    [TestCase("Views", "Commands", "Deny")]
     public void A_kernel_layer_uses_only_the_layers_of_its_project_references(string from, string to, string expected) {
         Assert.That(
             MayUse(Place("Kernel", from), Place("Kernel", to)).Permission,
@@ -72,7 +81,7 @@ public sealed class VsaRulesTests {
         Assert.That((decision.Permission, decision.Rule?.Access), Is.EqualTo((Permission.Allow, (Access?)Access.Public)));
     }
 
-    [TestCase("Contracts.Requests", "Handlers.Requests")]
+    [TestCase("Requests.Contracts", "Requests.Handlers")]
     public void A_contract_does_not_use_a_handler_of_its_own_slice(string contract, string handler) {
         Assert.That(MayUse(Place("Feature", contract), Place("Feature", handler)).Permission, Is.EqualTo(Permission.Deny));
     }
@@ -87,7 +96,7 @@ public sealed class VsaRulesTests {
         Assert.That(decision.Permission, Is.EqualTo(Permission.Allow));
     }
 
-    [TestCase("Handlers.Commands.Hooks")]
+    [TestCase("Commands.Hooks")]
     public void A_slice_uses_the_Slices_Shared_folder_of_its_own_feature_only(string user) {
         Assert.Multiple(() => {
             Assert.That(MayUse(Place("Feature", user), Place("Feature", "Slice.Shared")).Permission, Is.EqualTo(Permission.Allow));
@@ -95,7 +104,7 @@ public sealed class VsaRulesTests {
         });
     }
 
-    [TestCase("Feature", "Handlers.Commands", "Allow")]
+    [TestCase("Feature", "Commands.Handlers", "Allow")]
     public void The_app_class_and_the_modules_use_the_packs_of_the_app(string group, string user, string expected) {
         Assert.That(
             MayUse(Place(group, user), Place("Pack", "Pack")).Permission,
@@ -135,8 +144,8 @@ public sealed class VsaRulesTests {
         Assert.That(kind.IsAssignableTo(typeof(Layer)), Is.False);
     }
 
-    [TestCase("/_/packs/Vsa/Kernel/Commands/ICommand.cs", "Handlers.Commands", "Kernel")]
-    [TestCase("/_/packs/Vsa/Kernel/Commands/CommandHandler.cs", "Handlers.Commands", "Kernel")]
+    [TestCase("/_/packs/Vsa/Kernel/Commands/ICommand.cs", "Commands", "Kernel")]
+    [TestCase("/_/packs/Vsa/Kernel/Commands/CommandHandler.cs", "Commands", "Kernel")]
     [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
     [TestCase("/_/framework/Kernel/Hosts/AppHost.cs", "Hosts", "Core")]
@@ -170,7 +179,7 @@ public sealed class VsaRulesTests {
 
         var bindings = Resolved.Place([order, sender], block);
 
-        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Handlers.Commands"));
+        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Commands"));
         Assert.That(Resolved.DecisionFor(bindings.Of(order.FullName)!, bindings.Of(sender.FullName)!).Permission, Is.EqualTo(Permission.Deny));
     }
 

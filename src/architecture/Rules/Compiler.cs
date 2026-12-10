@@ -218,9 +218,10 @@ internal sealed class Compiler {
                 self ? subjects : null, counted == typeof(object) ? null : counted,
                 counted == typeof(object) ? "types" : $"types of {counted.Name}", count.Min, count.Max, count.OneKind, PerPart: true);
         }
-        RefuseNoFamily(counted, text);
+        bool CountsPart(Part part) => count.Depth == Depth.Self ? part.Is(counted) : part.InFamily(counted);
+        RefuseNoCounted(counted, text, CountsPart);
         return new CountStatement(text, subjects, false,
-            [.. Parts.Where(p => count.Depth == Depth.Self ? p.Is(counted) : p.InFamily(counted))], null,
+            [.. Parts.Where(CountsPart)], null,
             $"{Concept.Display(counted)} types", count.Min, count.Max, count.OneKind);
     }
 
@@ -299,8 +300,10 @@ internal sealed class Compiler {
         }
     }
 
-    void RefuseNoFamily(Type concept, string text) {
-        if (!Parts.Any(p => !p.IsExternal && p.InFamily(concept))) {
+    void RefuseNoFamily(Type concept, string text) => RefuseNoCounted(concept, text, part => part.InFamily(concept));
+
+    void RefuseNoCounted(Type concept, string text, Func<Part, bool> counts) {
+        if (!Parts.Any(p => !p.IsExternal && counts(p))) {
             throw new InvalidOperationException(
                 $"Rules: \"{text}\" names {Concept.Display(concept)}, but the definition has no part of that concept in the app.");
         }

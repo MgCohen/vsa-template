@@ -10,32 +10,27 @@ public record Slice : Block {
     public override string Folder => "Slices";
 
     protected override void Define(Part part) {
-        part.Add<Contracts.Requests>().And<Contracts.Events>().And<Contracts.Commands>()
-            .And<Handlers.Requests>().And<Handlers.Events>().And<Handlers.Commands>()
-            .And<Handlers.Events.Hooks>().And<Handlers.Commands.Hooks>()
+        part.Add<Requests.Contracts>().And<Events.Contracts>().And<Commands.Contracts>()
+            .And<Requests.Handlers>().And<Events.Handlers>().And<Commands.Handlers>()
+            .And<Events.Hooks>().And<Commands.Hooks>()
             .And<Validators>()
             .InParentFolder();
-        part.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>();
-        part.Add<Handlers.Commands>().Takes<Contracts.Commands>().InSame<Slice>();
+        part.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>();
+        part.Add<Commands.Handlers>().Takes<Commands.Contracts>().InSame<Slice>();
     }
 
     protected override void Rules(RuleBook rules) {
-        rules.For<Slice>().Has<Handlers>().AtLeast(1);
-        rules.For<Slice>().Has<Handlers>().OfOneKind();
-        rules.For<Contracts.Requests>().Has<Handlers.Requests>(Depth.Self).Exactly(1);
-        rules.For<Contracts.Commands>().Has<Handlers.Commands>(Depth.Self).Exactly(1);
-        rules.For<Validators>().Uses<Handlers>().And<Contracts>().And<KernelParts.Messages>().And<MessagesParts.Contracts>()
+        rules.For<Slice>().Has<Handler>(Depth.Self).AtLeast(1);
+        rules.For<Slice>().Has<Handler>(Depth.Self).OfOneKind();
+        rules.For<Requests.Contracts>().Has<Requests.Handlers>(Depth.Self).Exactly(1);
+        rules.For<Commands.Contracts>().Has<Commands.Handlers>(Depth.Self).Exactly(1);
+        rules.For<Validators>().Uses<Handler>().And<Contract>().And<KernelParts.Messages>().And<MessagesParts.Contracts>()
             .And<Shared>()
             .And<Domain>(Access.Internal).And<Domain.Shared>();
-        rules.For<Validators>().Uses<Contracts.Requests>().And<Contracts.Commands>().And<Contracts.Events>()
-            .InSame<Slice>();
-        UsesLayerParts(rules.For<Validators>()).Under<Kernel>();
-        UsesLayerParts(rules.For<Validators>()).Under<Plugin>();
+        rules.For<Validators>().Uses<Contract>().InSame<Slice>();
+        rules.For<Validators>().Uses<Requests>().And<Events>().And<Commands>().Under<Kernel>();
+        rules.For<Validators>().Uses<Contract>().And<Handler>().Under<Plugin>();
     }
-
-    static Rule UsesLayerParts(From from) =>
-        from.Uses<Contracts.Requests>().And<Contracts.Events>().And<Contracts.Commands>()
-            .And<Handlers.Requests>(Depth.Self).And<Handlers.Events>(Depth.Self).And<Handlers.Commands>(Depth.Self);
 
     public record Shared : Layer {
         public override string Folder => "Slices/Shared";

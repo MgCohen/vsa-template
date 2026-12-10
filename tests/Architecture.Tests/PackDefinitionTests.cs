@@ -35,7 +35,7 @@ public sealed class PackDefinitionTests {
     public void A_type_in_a_kernel_layer_folder_binds_to_that_layer() {
         var bindings = WithKernel().Place([Fact("Kernel/Commands/CommandHandler.cs", "CommandHandler")], PackFolder);
 
-        Assert.That(bindings.All.Single().Part.Name, Is.EqualTo("Handlers.Commands"));
+        Assert.That(bindings.All.Single().Part.Name, Is.EqualTo("Commands"));
     }
 
     [Test]
@@ -49,7 +49,7 @@ public sealed class PackDefinitionTests {
                 .Select(to => $"{from.Path} -> {to.Path}"))
             .ToList();
 
-        Assert.That(layers, Has.Count.EqualTo(10));
+        Assert.That(layers, Has.Count.EqualTo(7));
         Assert.That(denied, Is.Empty);
     }
 

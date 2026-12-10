@@ -131,16 +131,16 @@ A concept has the same three members as a definition: `Configure(PartOptions def
 ```csharp
 public record Slice : Layer {
     protected override void Define(Part part) {
-        part.Add<Contracts.Requests>().And<Handlers.Requests>().And<Validators>().InParentFolder();
+        part.Add<Requests.Contracts>().And<Requests.Handlers>().And<Validators>().InParentFolder();
     }
 
     protected override void Rules(RuleBook rules) {
-        rules.For<Validators>().Uses<Contracts.Requests>().InSame<Slice>();
+        rules.For<Validators>().Uses<Requests.Contracts>().InSame<Slice>();
     }
 }
 ```
 
-The rule in this example compiles as `For<Validators>().Under<Slice>().Uses<Contracts.Requests>().InSame<Slice>()`. A concept rule gives the same decisions as the same rule in the architecture, so `VsaDecisions.txt` does not show where a rule is.
+The rule in this example compiles as `For<Validators>().Under<Slice>().Uses<Requests.Contracts>().InSame<Slice>()`. A concept rule gives the same decisions as the same rule in the architecture, so `VsaDecisions.txt` does not show where a rule is.
 
 A concept sets its values in `Configure(PartOptions defaults)`. `Part.Options` holds the values of the concept, with the values of the call site on top. `ResolvedDefinition.OptionsOf(part)` gives the full values of a part. When no rule applies to a use, the decision takes `DefaultPermission` of the target part.
 
@@ -173,7 +173,7 @@ A derived architecture changes a base architecture in two ways, for example for 
 
 | Case | Form | Example |
 |---|---|---|
-| Change one rule of the base | A rule on the level on top. The last matching rule wins (`ActingRule`) | `rules.For<Presenters>().Denies<Contracts.Events>();` |
+| Change one rule of the base | A rule on the level on top. The last matching rule wins (`ActingRule`) | `rules.For<Presenters>().Denies<Events.Contracts>();` |
 | Add an overlay for one host | A subclass with its own levels, `For<T>()` and `ExtendedBy<T>()` | `root.For<Feature>().ExtendedBy<PlayTestFeature>();` |
 | Replace a concept with a derived one | Not supported. Use `ExtendedBy<T>()` | None |
 
@@ -190,7 +190,7 @@ public sealed class UnityDefinition : VsaDefinition {
     }
 
     protected override void Rules(RuleBook rules) {
-        rules.For<Presenters>().Denies<Contracts.Events>();
+        rules.For<Presenters>().Denies<Events.Contracts>();
     }
 }
 ```
@@ -246,7 +246,7 @@ The check reads `OwnedBy` first, then the `IOwnedBy<T>` interfaces, then the nes
 
 A closed group keeps its instances apart: an allow rule reaches a part in another instance of the group only if the rule crosses the group. The first value that is set wins:
 
-1. The parameter of the rule call: `Uses<Contracts.Commands>(Boundary.Open)` crosses each closed group.
+1. The parameter of the rule call: `Uses<Commands.Contracts>(Boundary.Open)` crosses each closed group.
 2. The parameter of the group: `block.AddGroup<Plugin>(Boundary.Open)`.
 3. The concept body, for example `defaults.Boundary = Boundary.Closed` in `Configure(PartOptions)` of the concept.
 4. `config.Defaults.Boundary` of the architecture. Its default is `Boundary.Open`.
@@ -278,7 +278,7 @@ The definition stops at these shapes:
 
 `Depth.Self` gives the part only. `Depth.WithChildren` gives the part and all its child parts. The first value that is set wins:
 
-1. The parameter of the rule call, for example `Uses<Contracts>(Depth.WithChildren)`.
+1. The parameter of the rule call, for example `Uses<Domain>(Depth.WithChildren)`.
 2. The layer body, for example `defaults.Depth = Depth.Self` in `Configure(PartOptions)` of the layer.
 3. `config.Defaults.Depth` of the architecture. Its default is `Depth.WithChildren`.
 
@@ -294,8 +294,8 @@ A rule has two values:
 `Uses<T>()` allows the use. `Denies<T>()` denies it. An access limits an allowed use:
 
 ```csharp
-rules.For<Contracts.Requests>().Uses<Domain.Shared>();               // use and expose
-rules.For<Handlers.Requests>().Uses<Domain>(Access.Internal);        // use, but do not expose outside the assembly
+rules.For<Requests.Contracts>().Uses<Domain.Shared>();               // use and expose
+rules.For<Requests.Handlers>().Uses<Domain>(Access.Internal);        // use, but do not expose outside the assembly
 ```
 
 A type exposes a part when a type of that part is in its signature: a base type, an interface, or the type of a member (a method return or parameter, a property, a field), with their generic arguments. The access of a member is the narrowest of the member and its type. `Internal` is within `Public`. The check maps each visibility to one of the two values: `public`, `protected internal` and `protected` are `Public`, because code outside the assembly can see them. `internal`, `private protected` and `private` are `Internal`.
@@ -329,18 +329,18 @@ The first access that is set wins:
 
 | Subject | Count | Example |
 |---|---|---|
-| A group | The types of `T` in each instance of the group | `rules.For<Slice>().Has<Handlers>().AtLeast(1)`: each slice has a handler or a hook |
-| A part | For each type of `S`, the types of `T` that take it as a type argument of a base type | `rules.For<Contracts.Requests>().Has<Handlers.Requests>(Depth.Self).Exactly(1)`: each request has one handler |
+| A group | The types of `T` in each instance of the group | `rules.For<Slice>().Has<Handler>(Depth.Self).AtLeast(1)`: each slice has a handler or a hook |
+| A part | For each type of `S`, the types of `T` that take it as a type argument of a base type | `rules.For<Requests.Contracts>().Has<Requests.Handlers>(Depth.Self).Exactly(1)`: each request has one handler |
 
 The rules of a count:
 
-- `T` includes each concept that is nested in `T` (the concept family). For example, `Has<Handlers>()` counts `Handlers.Commands` and `Handlers.Commands.Hooks`. `Has<T>(Depth.Self)` counts only `T`. The `Depth` of the concept does not apply to a count.
+- `T` includes each concept that is nested in `T` (the concept family). For example, `Has<Events>()` counts `Events.Contracts`, `Events.Handlers` and `Events.Hooks`. `Has<T>(Depth.Self)` counts each part whose concept is `T` or derives from `T`: `Has<Handler>(Depth.Self)` counts the handler and hook parts of each message kind. If no part is in the counted set, the definition stops. The `Depth` of the concept does not apply to a count.
 - A helper that follows its user does not count, a nested type does not count, and an abstract class or an interface does not count. Only a concrete type that binds by its own base type counts. A static class counts: it is `abstract sealed` in IL, but it is not a base.
 - A count counts only the types of the app in the block folder. A type of an external DLL does not count.
 - A count with no limit stops the definition: "has no limit. Add AtLeast, AtMost, Exactly or OfOneKind."
 - The finding is at the first type of the instance (by file, then line), or at the type of the subject.
 
-`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`TypeFacts.BaseArguments`), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
+`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`TypeFacts.BaseArguments`), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
 
 ### Required
 
@@ -856,7 +856,7 @@ To change the VSA rules, add the project `Definition/<Name>.Definition.csproj` (
 ```csharp
 public sealed class MyDefinition : VsaDefinition {
     protected override void Rules(RuleBook rules) {
-        rules.For<Presenters>().Denies<Contracts.Events>();
+        rules.For<Presenters>().Denies<Events.Contracts>();
     }
 }
 ```
@@ -889,7 +889,7 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 | `At<T>(folder, neighbors)`, `At(type, folder, neighbors)` | A `Place`: the binding of the type in that folder. The neighbors are the other types of the folder, so a helper can follow its user |
 | `At(folder)` | A `Place` of a type with no base type in that folder |
 | `MayUse(from, to)` | The `Decision`: `Permission` and the rule. If a place is not mapped, it throws |
-| `Place.Part` | The part name, for example `Handlers.Requests`, or `None` |
+| `Place.Part` | The part name, for example `Requests.Handlers`, or `None` |
 | `Place.Path`, `Place.Values` | The path of the part instance and the group values, for example `Feature` = `Notebook` |
 | `Place.IsMapped` | `false` if the engine does not bind the type: a folder that the definition does not have, a folder outside the block, a build output folder, or an inner block folder with no block place |
 

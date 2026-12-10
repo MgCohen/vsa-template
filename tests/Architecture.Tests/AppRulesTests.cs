@@ -6,7 +6,7 @@ using Vsa = Umpire.Vsa.Definition;
 
 public sealed class RulesDefinition : VsaDefinition {
     protected override void Rules(RuleBook rules) {
-        rules.For<Vsa.Presenters>().Denies<Vsa.Contracts.Events>();
+        rules.For<Vsa.Presenters>().Denies<Vsa.Events.Contracts>();
     }
 }
 
@@ -23,13 +23,13 @@ public sealed class AppRulesTests {
     public void The_app_rules_come_after_the_VSA_rules() {
         var last = new ResolvedDefinition(new RulesDefinition()).UseRules[^1];
 
-        Assert.That(last.Text, Is.EqualTo("Presenters denies Contracts.Events"));
+        Assert.That(last.Text, Is.EqualTo("Presenters denies Events.Contracts"));
     }
 
     static Permission PresentersUseEvents(Definition definition) {
         var resolved = new ResolvedDefinition(definition);
         var presenters = FeaturePart(resolved, typeof(Vsa.Presenters));
-        var events = FeaturePart(resolved, typeof(Vsa.Contracts.Events));
+        var events = FeaturePart(resolved, typeof(Vsa.Events.Contracts));
         return resolved.DecisionFor(presenters, NotesSlice, events, NotesSlice).Permission;
     }
 

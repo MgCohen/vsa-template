@@ -303,6 +303,7 @@
       "relations": [
         "base System.Object@netstandard",
         "expose:internal:'PassesFilters(Part,Entry)' System.Boolean@netstandard Umpire.Architecture.Entry Umpire.Architecture.Part",
+        "expose:internal:'RefuseNoCounted(Type,String,Func`2<Part,Boolean>)' System.Boolean@netstandard System.Func`2@netstandard System.String@netstandard System.Type@netstandard System.Void@netstandard Umpire.Architecture.Part",
         "expose:internal:'partOptions' System.Collections.Generic.Dictionary`2@netstandard Umpire.Architecture.Part Umpire.Architecture.PartOptions",
         "expose:internal:'Branch(Entry)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Entry Umpire.Architecture.Part",
         "expose:internal:'Expand(Part,Depth)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Depth Umpire.Architecture.Part",

@@ -74,8 +74,8 @@ The router obeys these rules:
 - The event comes before the response: the handler publishes the event inside the run of the request (`InlineRunner`), so the presenter has the change when `Run` ends. Make `HandleAsync` safe for a change that the presenter already applied, for example replace by ID.
 - Do not block on `Publish` (`.Result`, `.Wait()`) on the thread of the circuit or the main thread.
 - Publish an event after the change is saved, so that a view does not show a change that a rollback removes.
-- A presenter shows the events of its own module only. The definition lets `Presenters` use the `Contracts.Events` of its own module only. No check examines this use rule.
-- The definition lets `Presenters` use `Handlers.Events` of the kernel, for `IIntegrationEventHandler<TEvent>`.
+- A presenter shows the events of its own module only. The definition lets `Presenters` use the `Events.Contracts` of its own module only. No check examines this use rule.
+- The definition lets `Presenters` use the kernel part `Events`, for `IIntegrationEventHandler<TEvent>`.
 - A presenter does not publish events: it publishes requests, and the request handler publishes the event. With one bus, the type rule on the publisher is gone. The rule comes back as a rule on the creation of event types, later.
 - One presenter can show many events: it implements `IIntegrationEventHandler<T>` one time for each event.
 - An open presenter, for example `GaugePresenter<T> where T : struct, IGauge`, is closed for each `[AutoClose]` type that meets its constraints, the same as an open handler (`docs/composition.md`). If its event type does not use each type parameter (here `GaugeRead`), the presenter needs one `[AutoClose]` type that fits, else the start stops with a message (MgCohen/vsa-template#214).

@@ -127,10 +127,10 @@ public sealed class UmpireToolTests {
                     rules.For<Feature>(Depth.Self).Uses<Domain>().And<Domain.Shared>();
                     rules.For<Slice>().Uses<Domain.Shared>();
                     rules.For<Infrastructure>().Uses<Domain>();
-                    rules.For<Handlers>().Uses<Contracts>();
-                    rules.For<Handlers.Requests>().Uses<Contracts.Requests>();
-                    rules.For<Handlers.Events>().Uses<Contracts.Events>();
-                    rules.For<Handlers.Commands>().Uses<Contracts.Commands>();
+                    rules.For<Handler>().Uses<Contract>();
+                    rules.For<Requests.Handlers>().Uses<Requests.Contracts>();
+                    rules.For<Events.Handlers>().Uses<Events.Contracts>();
+                    rules.For<Commands.Handlers>().Uses<Commands.Contracts>();
                 }
             }
             """);
