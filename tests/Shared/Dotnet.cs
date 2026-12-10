@@ -11,8 +11,10 @@ public sealed record DotnetResult(string Command, int ExitCode, string Output) {
 }
 
 public static class Dotnet {
-    public static string GlobalPackages { get; } = Environment.GetEnvironmentVariable("NUGET_PACKAGES")
-        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
+    public static string GlobalPackages { get; } =
+        Environment.GetEnvironmentVariable("NUGET_PACKAGES") is { Length: > 0 } packages
+            ? packages
+            : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".nuget", "packages");
 
     public static DotnetResult Run(string workDir, IReadOnlyDictionary<string, string>? env, params string[] args) {
         var result = ProcessRunner.Run(Info(workDir, env, args));
