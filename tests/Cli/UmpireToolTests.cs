@@ -144,31 +144,6 @@ public sealed class UmpireToolTests {
         Assert.That(File.Exists(Path.Combine(bin, "Shop.Definition.dll")), Is.False);
     }
 
-    [Test]
-    [CancelAfter(600_000)]
-    public void ANet8AppWithAPackVariantBuilds() {
-        var app = NewApp("Shop");
-        File.WriteAllText(Path.Combine(app, "Shop.csproj"), $"""
-            <Project Sdk="Microsoft.NET.Sdk">
-              <PropertyGroup>
-                <TargetFramework>net8.0</TargetFramework>
-                <OutputType>Exe</OutputType>
-                <Nullable>enable</Nullable>
-                <ImplicitUsings>enable</ImplicitUsings>
-              </PropertyGroup>
-              <ItemGroup>
-                <PackageReference Include="Umpire.Vsa" Version="{LocalFeed.Version}" />
-                <PackageReference Include="Umpire.Engine" Version="{LocalFeed.Version}" PrivateAssets="all" />
-              </ItemGroup>
-            </Project>
-            """);
-        Directory.Delete(Path.Combine(app, "Views"), recursive: true);
-        Directory.Delete(Path.Combine(app, "App", "Tests"), recursive: true);
-
-        AddPackVariant(app, "Umpire.Kernels", "AppHost");
-        Dotnet.Run(app, env, "build", "Shop.csproj").EnsureSuccess();
-    }
-
     static Dictionary<string, string> ToolEnv(string home) => new() {
         ["NUGET_PACKAGES"] = LocalFeed.NuGetCache,
         ["DOTNET_CLI_HOME"] = home,

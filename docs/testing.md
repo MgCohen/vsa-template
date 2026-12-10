@@ -19,7 +19,7 @@ A gate is a run that can stop a push or a merge: if it fails, the change does no
 |---|---|
 | Runs | The compiler, the analyzers and each test class with no build category |
 | Needs | The .NET SDK of `global.json`, a build of the solution, Chromium for one class. No network |
-| Finds | A compile error, a rule finding, a wrong result of code, a document with a wrong format |
+| Finds | A compile error, a rule finding, a wrong result of code. No test reads a document of `docs/` |
 | Cannot find | A fault of a package, of an MSBuild file or of a consumer build. A fault that only Linux or .NET 8 shows |
 
 ```bash
@@ -122,6 +122,8 @@ Use the first kind in this list that can show the behavior.
 6. **A package test.** The test reads the packed files of the local feed (`LocalFeed.Path`) with no build. Mark the class `[Category("Package")]`.
 
 A new workspace or a new pack needs a reason. Prefer one workspace for a class: build it one time in `[OneTimeSetUp]`, and give each test a fresh copy of the built folder (`BuiltCopy` in `tests/Rules.Tests/`). Do not make a workspace for each test case.
+
+Each promise of Umpire that a build test proves has one real build for its main case, and at most one more for its main opposite case. The builds for the other switch, config and app variants were removed on purpose on 2026-12-10: issue [#724](https://github.com/MgCohen/vsa-template/issues/724) lists each removed variant and the promise that has no test now.
 
 ## The categories
 

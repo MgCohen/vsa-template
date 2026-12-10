@@ -1,6 +1,6 @@
 # Runs the full test set on each pull request (any base branch), and by hand (workflow_dispatch).
 # A push to main runs no CI: Publish runs the same test step on main before it packs (issue #455).
-# A new push to the same PR stops the run of the old commit. A docs PR runs the tests too: CodeTests reads each *.md file.
+# A new push to the same PR stops the run of the old commit. A docs PR runs the tests too: the workflow has no path filter.
 name: CI
 
 on:
