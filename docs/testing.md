@@ -6,7 +6,7 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 
 | Set | When | Commands | Budget on 4 cores |
 |---|---|---|---|
-| None | During the edits of a plan step | | |
+| None | During the edits of a task | | |
 | Inner loop | One time before each push | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | 1 min for the tests |
 | Full set | CI only, on each pull request (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
 
@@ -21,7 +21,7 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 - CI runs on Linux only. The inner loop on Windows covers the Windows tests that have no build.
 - To find the cause of a CI failure, run the failed test class locally, not the full set.
 
-One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
+One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time, in CI (`workflow_dispatch`), and gives the median.
 
 ## A test that fails
 

@@ -27,7 +27,7 @@ The worker is the session that does the task. The parent is the session or the p
 
 ## Rules
 
-- CI is the only run of the full set. Do not run the full set locally before a push.
+- CI is the only run of the full set before the merge. Do not run the full set locally before a push. After the merge, `publish.yml` runs the full set one time on `main`.
 - A second check of a commit that CI tested is not permitted. This applies to each script, each branch level and each session.
 - One pull request has one review. The reviewer reads the diff against the task, and gives each finding with a file and a line.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
