@@ -58,7 +58,7 @@ For an app, the app class is the check entry: a closed class that implements `IA
 | Core | `AssemblyMetadata` | `Core.Install` (the class `Umpire.Kernels.Core`) | Checked: folders only (`KernelDefinition`) |
 | Kernel root of a pack | None: the `kernel` part of `Define`. `PackDefinition` gets the kernel body of the packed architecture | `VsaKernel.Configure` | Checked with the pack: the kernel body and rules |
 | Component | `AssemblyMetadata`, optional | An `Add<Name>` extension, or none | Checked: folders only (`MessagesDefinition`, `ComponentDefinition`, `ApiDefinition`) |
-| Module | None: the app owns it | A `Module` class at the top of the module folder. Each module kind derives from it, for example `Plugin` | Two module classes stop the host startup |
+| Module | None: the app owns it | A `Module` class at the top of the module folder, for each module kind. A plugin module has no other base class | Two module classes stop the host startup |
 
 The check entry has five forms. The kinds above give the default form. Each form is possible for each independent block.
 
