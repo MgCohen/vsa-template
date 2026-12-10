@@ -2,35 +2,27 @@ namespace Facts.Infrastructure;
 
 using Facts.Domain.Shared;
 using Facts.Domain.Shared.Dll;
-using Umpire.Architecture;
 using Umpire.IO;
 
-sealed class UseList(TypeName owner, Source primary) {
+sealed class UseList(TypeName owner, string primary) {
     const string CompilerName = "<";
 
-    readonly Dictionary<Key, DllUse> found = [];
+    readonly HashSet<DllUse> found = [];
+    readonly List<DllUse> order = [];
 
-    sealed record Key(string File, TypeName Target, DllUseKind Kind, string? Member, string? TargetMember);
+    public IReadOnlyList<DllUse> All => order;
 
-    public IReadOnlyList<DllUse> All => [.. found.Values];
-
-    public void Add(IEnumerable<TypeName> targets, DllUseKind kind, int line, string? member) {
-        var at = line > 0 ? line : primary.Line;
+    public void Add(IEnumerable<TypeName> targets) {
         foreach (var target in targets) {
-            Add(new DllUse(target, kind, primary.File, at, at == primary.Line ? primary.Column : 1) { Member = member });
+            Add(new DllUse(target, primary));
         }
     }
 
-    public void Add(IEnumerable<BodyUse> uses, IReadOnlyList<SourcePoint> points, string? member) {
+    public void Add(IEnumerable<BodyUse> uses, IReadOnlyList<SourcePoint> points) {
         foreach (var use in uses) {
             var point = PointOf(points, use.Offset);
             var isOwn = point is not null && !IgnoredFolders.IsInBuildOutput(point.File);
-            Add(new DllUse(
-                use.Target, use.Kind, isOwn ? point!.File : primary.File, isOwn ? point!.Line : primary.Line,
-                isOwn ? point!.Column : primary.Column) {
-                Member = member,
-                TargetMember = use.TargetMember,
-            });
+            Add(new DllUse(use.Target, isOwn ? point!.File : primary));
         }
     }
 
@@ -38,9 +30,8 @@ sealed class UseList(TypeName owner, Source primary) {
         if (use.Target == owner || use.Target.FullName.Length == 0 || use.Target.FullName.Contains(CompilerName)) {
             return;
         }
-        var key = new Key(use.File, use.Target, use.Kind, use.Member, use.TargetMember);
-        if (!found.ContainsKey(key)) {
-            found.Add(key, use);
+        if (found.Add(use)) {
+            order.Add(use);
         }
     }
 

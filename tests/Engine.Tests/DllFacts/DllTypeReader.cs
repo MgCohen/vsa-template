@@ -4,7 +4,6 @@ using System.Reflection;
 using System.Reflection.Metadata;
 using TypeName = Facts.Domain.Shared.TypeName;
 using System.Reflection.Metadata.Ecma335;
-using Facts.Domain.Shared;
 using Facts.Domain.Shared.Dll;
 using Umpire.Architecture;
 
@@ -28,8 +27,8 @@ sealed class DllTypeReader {
         this.context = context;
         this.source = source;
         name = ReflectionShapes.NameOf(type);
-        uses = new UseList(name, source);
-        members = new DllMemberReader(type, context, source.Line);
+        uses = new UseList(name, source.File);
+        members = new DllMemberReader(type, context);
     }
 
     public DllType Read() {
@@ -47,11 +46,7 @@ sealed class DllTypeReader {
         var read = members.Read().ToList();
         TypeUses(baseShape, interfaces, attributes, read);
         BodyUses();
-        return new DllType(
-            name, type.Namespace ?? "", type.IsNested && type.DeclaringType is { } outer ? ReflectionShapes.NameOf(outer).FullName : null,
-            source, kind, ReflectionAccess.Of(type), Traits(kind), baseShape) {
-            TypeParameters = [.. OwnTypeParameters().Select(DllTypeParameters.Of)],
-            Interfaces = interfaces,
+        return new DllType(name, source.File, kind, ReflectionAccess.Of(type), Traits(kind), baseShape) {
             AllInterfaces = allShapes,
             Bases = [.. Bases(kind, chain, lost, allShapes)],
             BaseArguments = [.. chain.Concat(all ?? []).SelectMany(ReflectionShapes.Arguments)
@@ -136,30 +131,21 @@ sealed class DllTypeReader {
     }
 
     void TypeUses(DllShape? baseShape, List<DllShape> interfaces, List<DllAttributeFact> attributes, List<DllMember> read) {
-        var line = source.Line;
         if (baseShape is not null) {
-            Add(baseShape, DllUseKind.Base, line, null);
+            uses.Add(baseShape.Types);
         }
         foreach (var declared in interfaces) {
-            Add(declared, DllUseKind.Interface, line, null);
+            uses.Add(declared.Types);
         }
-        foreach (var parameter in OwnTypeParameters().Select(DllTypeParameters.Of)) {
-            uses.Add(parameter.Types.SelectMany(t => t.Types), DllUseKind.Constraint, line, null);
+        uses.Add(OwnTypeParameters().SelectMany(DllTypeParameters.LimitTypes));
+        uses.Add(attributes.Select(a => a.Type));
+        foreach (var member in read.Where(m => !m.IsImplicit)) {
+            var shapes = new[] { member.Type }.OfType<DllShape>().Concat(member.Parameters.Select(p => p.Type));
+            uses.Add(shapes.SelectMany(s => s.Types).Concat(members.LimitTypes(member)));
         }
-        uses.Add(attributes.Select(a => a.Type), DllUseKind.Attribute, line, null);
-        foreach (var member in read.Where(m => !m.Traits.IsImplicit)) {
-            var shapes = new[] { member.Type }.OfType<DllShape>().Concat(member.Parameters.Select(p => p.Type))
-                .Concat(member.TypeParameters.SelectMany(p => p.Types));
-            uses.Add(shapes.SelectMany(s => s.Types), DllUseKind.Signature, member.Line, member.Name);
-        }
-    }
-
-    void Add(DllShape shape, DllUseKind kind, int line, string? member) {
-        uses.Add(shape.Types.Take(1), kind, line, member);
-        uses.Add(shape.Types.Skip(1), DllUseKind.TypeArgument, line, member);
     }
 
     void BodyUses() {
-        new DllBodyWalk(context, uses, members.Accessors).Walk(type);
+        new DllBodyWalk(context, uses).Walk(type);
     }
 }

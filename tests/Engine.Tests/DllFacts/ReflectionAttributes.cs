@@ -49,7 +49,6 @@ static class ReflectionAttributes {
         return new DllAttributeFact(
             ReflectionShapes.NameOf(type),
             [.. ReflectionFlags.Safe(() => Bases(type).ToList(), [type]).Select(ReflectionShapes.NameOf)],
-            [.. ReflectionFlags.Safe(() => Arguments(attribute).ToList(), [])],
             member);
     }
 
@@ -61,16 +60,4 @@ static class ReflectionAttributes {
             yield return current;
         }
     }
-
-    static IEnumerable<string> Arguments(CustomAttributeData attribute) =>
-        attribute.ConstructorArguments.Select(Text)
-            .Concat(attribute.NamedArguments.Select(named => $"{named.MemberName} = {Text(named.TypedValue)}"));
-
-    static string Text(CustomAttributeTypedArgument argument) => argument.Value switch {
-        null => "null",
-        string text => $"\"{text}\"",
-        Type type => $"typeof({ReflectionShapes.FullName(type)})",
-        bool flag => flag ? "true" : "false",
-        _ => Convert.ToString(argument.Value, System.Globalization.CultureInfo.InvariantCulture) ?? "",
-    };
 }
