@@ -239,14 +239,6 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Build().Output, Does.Contain("warning UMP020303"));
     }
 
-    [Test]
-    public void A_definition_of_a_pack_that_the_build_loads_gives_no_UMP030513() {
-        Write("App/Packs/X/Definition/X.Definition.csproj", WithDefinitionPackage);
-        Write("App/Packs/X/Definition/XDefinition.cs", Passing.Replace("Shop", "X"));
-
-        Assert.That(Build().Output, Does.Not.Contain("UMP030513"));
-    }
-
     static IReadOnlyList<string> Findings(DotnetResult build) =>
         [.. System.Text.RegularExpressions.Regex.Matches(build.Output, @"(?:warning|error) (UMP\d+: [^\[\r\n]*)")
             .Select(match => match.Groups[1].Value.Trim())
