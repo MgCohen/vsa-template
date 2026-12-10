@@ -188,7 +188,7 @@ protected override void Rules(RuleBook rules) {
 
 ## `umpire add pack`
 
-`umpire add pack <Name>` writes four files in `App/Packs/<Name>/`:
+`umpire add pack <Name>` writes five files in `App/Packs/<Name>/`: the four files of the table and a `.umpireconfig`, because a facts file binds to the block of its nearest `.umpireconfig` (#610 proposes a binding with no `.umpireconfig`).
 
 | File | Content |
 |---|---|

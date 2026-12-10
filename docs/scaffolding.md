@@ -44,7 +44,7 @@ The tool is a VSA app with a console host, in `src/tooling/`. `App/Program.cs` i
 | Part | Type | Job |
 |---|---|---|
 | App class | `UmpireTool : App<VsaKernel>` | The lifecycle. The tests run it on a `LocalHost` |
-| Host | `ToolHost : ConsoleHost` | Converts the command line into the request of one command |
+| Host | `ToolHost : ConsoleHost` (`App/Host/`) | Converts the command line into the request of one command |
 | Commands | `ToolCommands` (`App/Host/`) | The forms of the requests, the selection, and the values of the command line |
 | Plugin | `App/Plugins/Commands/` | `IToolRequest<TSelf>`, `IChildProcessRequest`, `ToolResponse`, `ToolHandler<,>`, `CommandForm`, `CommandOption`, `CommandInput`, `UmpireException`, `Dotnet`, `ChildProcess` |
 | Modules | `App/Features/` | `Tool` (help, version), `Scaffold` (new app, init, add), `Checks` (test, check), `Versions` (doctor, update) |
@@ -90,7 +90,7 @@ To add a command:
 4. A new module goes in `ToolModules.All()` (`App/Host/`).
 5. Add a test in `tests/Cli`. `CommandTests` makes sure that each request has a form with its own words and its own place. `ToolAppTests` makes sure that the host selects the request of each command line.
 
-A command in an app checks the input in this order: the name, then the app folder, then the required options. `AddFiles.Run` makes the template names in one place. An `AddKind` with a `Folder` is a module kind or a pack: `AddKind.EnsureFree` stops on the app name, a base name, its own folder and the folder of each other module kind. An `AddKind` with no `Folder` is a slice kind: it takes `-m <Module>`.
+A command in an app checks the input in this order: the name, then the app folder, then the required options. The add commands share `AddFiles`, with one `AddKind` value for each kind. `AddFiles.Run` makes the template names in one place. An `AddKind` with a `Folder` is a module kind or a pack: `AddKind.EnsureFree` stops on the app name, a base name, its own folder and the folder of each other module kind. An `AddKind` with no `Folder` is a slice kind: it takes `-m <Module>`.
 
 ## Template format A
 
@@ -133,7 +133,7 @@ The path of a template file gives its command. The tool uses the first rule that
 | 6 | One of the setup templates (`SetupTemplates` in `Templates.cs`) | The setup pipeline (`init`, `new app`) | None |
 | 7 | Other | `new app` | `SampleApp` |
 
-`ScaffoldingTests.EachTemplateFileHasOneCommand` lists each template file with its command. If you add a template file, add it to this test.
+`ScaffoldingTests.EachTemplateFileHasOneCommand` lists each template file with its command. If you add a template file, add it to this test. If you change a template, build `Umpire.slnx` and run the tests in `tests/Cli`.
 
 The tool also replaces the kebab form of each name, for routes: `sample-module` becomes `billing`, and `sample-action` becomes `create-invoice`.
 
@@ -141,7 +141,7 @@ The suffix `.template` keeps a file inactive in this repository, for example a `
 
 ## Source mode and package mode
 
-The templates build in this repository in source mode, as the fixtures do: `Templates/Directory.Build.props` imports `src/packages/SourceMode/Umpire.SourceMode.props`. Each template `.csproj` has the consumer form already: the .NET SDK and a `PackageReference` to each Umpire package. The tool changes only the source-mode versions:
+The templates are a block of their own. They build in this repository in source mode, as the fixtures do: `Templates/Directory.Build.props` imports `src/packages/SourceMode/Umpire.SourceMode.props`. Each template `.csproj` has the consumer form already: the .NET SDK and a `PackageReference` to each Umpire package. The tool changes only the source-mode versions:
 
 | Source mode (repository) | Package mode (consumer) |
 |---|---|
@@ -149,7 +149,7 @@ The templates build in this repository in source mode, as the fixtures do: `Temp
 | `Version="$(UmpireNUnitVersion)"`, `Version="$(UmpireNUnitAdapterVersion)"` | The NUnit versions of this repository, which the tool holds as assembly metadata (`ToolVersion.NUnit`, `ToolVersion.NUnitAdapter`) |
 | `<ProjectReference Include="$(UmpireFrameworkSourceDir).../Umpire.X.csproj" />` | `<PackageReference Include="Umpire.X" Version="<tool version>" />`. No template has one now |
 
-In source mode, `Umpire.SourceMode.targets` changes each Umpire `PackageReference` to its source projects, and `Umpire.SourceMode.props` reads the NUnit versions from `Directory.Packages.props`. If a template `.csproj` has a source-mode property that the tool cannot change, the tool stops with an error.
+The source mode of the repository is in `docs/build.md`. In source mode, `Umpire.SourceMode.targets` changes each Umpire `PackageReference` to its source projects, and `Umpire.SourceMode.props` reads the NUnit versions from `Directory.Packages.props`. If a template `.csproj` has a source-mode property that the tool cannot change, the tool stops with an error.
 
 ## Tests of a new app
 
@@ -186,7 +186,7 @@ Rules of a task:
 1. A task only plans. The tool writes all changes after all tasks.
 2. A task adds. It does not remove, reorder or change a value of the app.
 3. A conflict is a by-hand task, with the fix in its message.
-4. The tool writes each file with `TextFile` (`src/tooling/Files/`). A new file is LF with no byte order mark. A changed file keeps its byte order mark and gets its dominant line ending: CRLF if the file has more CRLF lines than LF lines, else LF. The tool writes a changed file with `SafeFile`: it writes a temporary file, then replaces the file.
+4. The tool writes each file with `TextFile` (`src/tooling/Files/`: `TextFile.Write`, `TextFile.WriteAllOrNone`). A new file is LF with no byte order mark. A changed file keeps its byte order mark and gets its dominant line ending: CRLF if the file has more CRLF lines than LF lines, else LF. The tool writes a changed file with `SafeFile`: it writes a temporary file, then replaces the file.
 5. A new XML element gets the indent of the first child element of the file. The tool edits an XML file (a project file, `nuget.config`) with `XDocument` (`XmlFile` in `src/tooling/Files/`) and writes all of the XML again. These format changes occur in all of the file:
    - An empty element `<X/>` is written `<X />`. An element `<X></X>` stays.
    - A `>` in an attribute value becomes `&gt;`.

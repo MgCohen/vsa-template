@@ -4,6 +4,8 @@ Each push to `main` publishes all Umpire packages to GitHub Packages as the next
 
 To make a first app and fix a first rule error, see [getting-started.md](getting-started.md).
 
+Before version 1.0, a preview release needs no approval. Before version 0.1.0, a change that breaks a consumer is permitted. Comment each change of a DLL or of a target framework on #247.
+
 ## Release flow: a merge reaches the consumers
 
 ```mermaid
@@ -19,7 +21,7 @@ flowchart LR
 | Item | Value |
 |---|---|
 | Workflow | `.github/workflows/publish.yml` |
-| Steps | Test, get the version, pack each project under `src/framework/`, push, make the release archive, attach it to the GitHub release |
+| Steps | Test, get the version, pack each packable project under `src/`, push, make the release archive, attach it to the GitHub release |
 | Version on `main` | `<base>-preview.<n>`: `<base>` is `<Version>` in `Directory.Build.props`, `<n>` is the highest preview tag plus one |
 | Version on a tag | The tag name without `v` |
 | Tag on `main` | The workflow pushes `v<base>-preview.<n>` before the packages. A rerun of the same commit uses that tag again |
@@ -151,9 +153,9 @@ An app project is a normal .NET project: `<Project Sdk="Microsoft.NET.Sdk">`, or
 | `Umpire.Testing` | The test bases `VsaUnitTest` and `VsaArchitectureTest` | `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition`, `NUnit` |
 | `Umpire.Engine` | The rule engine in `tools/net8.0/`, and `build/Umpire.Engine.props` with its path (`UmpireEngineFile`, `UmpireEngineDir`) | None |
 
-Each dependency between the Umpire packages has no excluded assets, so the build files and the analyzers flow to each project that gets a package through another package. `Umpire.dll` holds the kernel and no pack. `Umpire.Vsa.dll` holds the VSA kernel with each layer base. The two DLLs hold no definition code.
+Each dependency between the Umpire packages has no excluded assets (`PrivateAssets="none"`, also the dependency of `Umpire` on `Umpire.Engine`), so the build files and the analyzers flow to each project that gets a package through another package. `Umpire.dll` holds the kernel and no pack. `Umpire.Vsa.dll` holds the VSA kernel with each layer base. The two DLLs hold no definition code.
 
-An app project does not compile against the definition packages. The architecture check still needs the definition of the pack, so the root project gives the engine `Umpire.Definition.dll` and `Umpire.Vsa.Definition.dll` in the engine folder of `Umpire.Engine` (`tools/net8.0/`, the same build) with the engine option `--definitions`. The package of the pack names its definition: `build/Umpire.Vsa.props` adds the item `_UmpirePackDefinition`. A publish has no definition. The build job loads the definition of the pack and writes its definition file to `State/Definitions/`. The packages ship no `.definition.json` file. A project with definition code outside a folder `Definition/` references the definition package with `PrivateAssets="all"`, so the package does not flow to the root project. Or it sets the property `UmpireDefinitionProject` to `true`. The code selects the pack: the app class names its kernel (`App<VsaKernel>`). A package only makes a pack available. Another pack is a normal `PackageReference`. A project that references only `Umpire` gets no VSA rule and no VSA definition. The rules of a pack run only in a compilation that selects that pack: an app class of the pack, a `Block<T>` or an `AssemblyMetadata` entry that names its architecture, the `umpire.architecture` key, or, with no entry, a reference to a type in the namespace of the pack. The package `Umpire.Engine` holds the one analyzer, the analyzer entry of the engine, and each DLL that it loads in one folder, so each finding comes one time. To change a rule value or a severity, set the key in the `.umpireconfig` file of the block.
+An app project does not compile against the definition packages. The architecture check still needs the definition of the pack, so each project that has the engine, and that is not a definition project and not a test project, gives the engine `Umpire.Definition.dll` and `Umpire.Vsa.Definition.dll` in the engine folder of `Umpire.Engine` (`tools/net8.0/`, the same build) with the engine option `--definitions`. The package of the pack names its definition: `build/Umpire.Vsa.props` adds the item `_UmpirePackDefinition`. A publish has no definition. The build job loads the definition of the pack and writes its definition file to `State/Definitions/`. The packages ship no `.definition.json` file. A project with definition code outside a folder `Definition/` references the definition package with `PrivateAssets="all"`, so the package does not flow to the root project. Or it sets the property `UmpireDefinitionProject` to `true`. The code selects the pack: the app class names its kernel (`App<VsaKernel>`). A package only makes a pack available. Another pack is a normal `PackageReference`. A project that references only `Umpire` gets no VSA rule and no VSA definition. The rules of a pack run only in a compilation that selects that pack: an app class of the pack, a `Block<T>` or an `AssemblyMetadata` entry that names its architecture, the `umpire.architecture` key, or, with no entry, a reference to a type in the namespace of the pack. The package `Umpire.Engine` holds the one analyzer, the analyzer entry of the engine, and each DLL that it loads in one folder, so each finding comes one time. To change a rule value or a severity, set the key in the `.umpireconfig` file of the block.
 
 The build files of the package `Umpire` (`build/Umpire.props`, and `build/Umpire.After.targets`, which the .NET SDK imports after its own targets through `AfterMicrosoftNETSdkTargets`) do these things:
 
