@@ -23,7 +23,10 @@ public sealed class Lineage {
 
     public IReadOnlyList<TypeRef> Of(ArchType type) {
         if (!cache.TryGetValue(type.Ref, out var lineage)) {
-            var all = new[] { type.Ref }.Concat(Chain(type)).Concat(Targets(type, RelationKind.Implements));
+            var chain = Chain(type).ToList();
+            var interfaces = new[] { type }.Concat(chain.Select(Known).OfType<ArchType>())
+                .SelectMany(known => Targets(known, RelationKind.Implements));
+            var all = new[] { type.Ref }.Concat(chain).Concat(interfaces);
             cache[type.Ref] = lineage = [.. all.Distinct()];
         }
         return lineage;

@@ -48,8 +48,11 @@ sealed class PartOf {
 
     bool Is(SourceType type, Type target) => lineage.Is(type.Type, target.FullName!);
 
+    static string OwnName(TypeRef type) =>
+        type.FullName.Contains('+') ? type.FullName.Substring(type.FullName.LastIndexOf('+') + 1) : type.Name;
+
     void Place(SourceType type, List<Binding> bound, List<UnmappedType> unmapped) {
-        if (CompilerNames.IsGenerated(type.Ref.Name)) {
+        if (CompilerNames.IsGenerated(OwnName(type.Ref))) {
             return;
         }
         var external = resolved.ExternalPart(type.Ref.Assembly, type.Ref.FullName);
