@@ -15,6 +15,10 @@ public abstract class ArchitectureTest<TDefinition> where TDefinition : Definiti
     protected Place At(Type type, string folder, params Type[] neighbors) {
         var placed = new[] { type }.Concat(neighbors).Distinct().ToList();
         var types = placed.Select(t => ArchTypeOf.InOwnFile(t, FileIn(folder, t.Name))).ToList();
+        if (types.GroupBy(t => t.Ref).FirstOrDefault(same => same.Count() > 1) is { } twice) {
+            throw new ArgumentException(
+                $"At gets two types with the name {twice.Key.FullName}. A closed generic type has the name of its open type, so give it one time.");
+        }
         var lineage = new Lineage(types.Select(t => t.Type).Concat(placed.SelectMany(ArchTypeOf.Chain)));
         var bindings = Resolved.Place(types, lineage, BlockFolder, InnerBlocks(folder), []);
         return new Place(folder, bindings.Of(types[0].Ref.FullName)) { Placed = bindings };

@@ -69,6 +69,7 @@ public sealed class RelationTextTests {
     [TestCase("expose:open:'M' Sample.A")]
     [TestCase("use Kit.List`1<Sample.A")]
     [TestCase("use @Kit")]
+    [TestCase("mention Sample.A")]
     public void A_relation_text_that_is_not_valid_fails(string line) =>
         Assert.That(() => RelationText.Read(line, Project), Throws.TypeOf<FormatException>());
 

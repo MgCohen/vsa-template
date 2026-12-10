@@ -131,6 +131,15 @@ public sealed class VsaRulesTests {
     }
 
     [Test]
+    public void A_compiler_type_nested_in_a_type_has_no_part() {
+        var type = TestTypes.Of("App.Stray+<App.IFoo.Run>d__3", "App", "C:/app/Stray.cs");
+
+        var bindings = Resolved.Place([type], "C:/app");
+
+        Assert.That(bindings.All.Concat<object>(bindings.Unmapped), Is.Empty);
+    }
+
+    [Test]
     public void A_hook_override_adds_a_part_to_each_feature() {
         var paths = new ResolvedDefinition(new ExtraFeaturePart()).Parts.Select(p => p.Path);
 

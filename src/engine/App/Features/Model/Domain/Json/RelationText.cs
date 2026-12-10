@@ -16,6 +16,7 @@ public static class RelationText {
 
     static readonly Dictionary<string, RelationKind> kinds =
         Enum.GetValues(typeof(RelationKind)).Cast<RelationKind>()
+            .Where(kind => kind != RelationKind.Mention)
             .ToDictionary(KindText, kind => kind, StringComparer.Ordinal);
 
     public static IReadOnlyList<string> Write(IEnumerable<Relation> relations, string project) {
