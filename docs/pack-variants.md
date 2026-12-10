@@ -162,7 +162,6 @@ using Umpire.Vsa.Definition;
 | `Kernel` is the record `Umpire.Architecture.Blocks.Kernel` and a folder of the pack | 1 |
 | `App` is the record and the namespace `<App>.App` | 1 |
 | `Module` is the record `Umpire.Kernels.Blocks.Module` and the class `Umpire.Kernels.Module` | 3: `using Module = Umpire.Kernels.Blocks.Module;` |
-| `Plugin` is the record and the class `Umpire.Vsa.Composition.Plugin` | 3: `using Plugin = Umpire.Vsa.Definition.Plugin;` |
 | A variant in `Umpire.Vsa.Definition.*` | 2 |
 
 Write each real type with its full name, for example `HasTypes<Umpire.Kernels.Module>()`. Then the file does not import its namespace.

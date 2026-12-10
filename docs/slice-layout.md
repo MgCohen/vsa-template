@@ -36,11 +36,11 @@ App/Features/Cards/
 
 ## Plugin module layout
 
-A plugin module is the base of the same layer in each module, as the VSA pack (`src/packs/Vsa`) is. It has the layout of the framework: one folder for each layer, and no `Slices/`. Its module class inherits `Plugin` or `Plugin<TSettings>`, and the module class of a feature module inherits `Module` or `Module<TSettings>`. `umpire add plugin <Name>` writes a new one.
+A plugin module is the base of the same layer in each module, as the VSA pack (`src/packs/Vsa`) is. It has the layout of the framework: one folder for each layer, and no `Slices/`. Its module class inherits `Module` or `Module<TSettings>`, as the module class of a feature module does. The folder `Plugins/` makes it a plugin module. `umpire add plugin <Name>` writes a new one.
 
 ```
 App/Plugins/Pipeline/
-├─ PipelinePlugin.cs                                  module class: PipelinePlugin : Plugin
+├─ PipelinePlugin.cs                                  module class: PipelinePlugin : Module
 ├─ Contracts/
 │  ├─ Requests/         Message.cs                     abstract record Message, MessageId : IResponse
 │  ├─ Events/           MessageHandled.cs
@@ -115,7 +115,7 @@ Each `Umpire.*` package, for example `Umpire.Console`, gives its version: `Versi
 
 A module in its own assembly (for example the fixture modules in `tests/Fixtures/Modules/`) has its own project in the module folder. It then references the other modules that it uses.
 
-The host finds each class that inherits `Module` or `Plugin` in the loaded assemblies. The name of a module is the last part of the namespace of its module class, for example `Notebook`. One assembly can have many modules.
+The host finds each class that inherits `Module` in the loaded assemblies. The name of a module is the last part of the namespace of its module class, for example `Notebook`. One assembly can have many modules.
 
 `IResponse` is a marker interface. `IRequest<TResponse>`, `RequestHandler` and `VsaUnitTest.Handle` require it on the response, so the compiler rejects a response without it.
 

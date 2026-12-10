@@ -205,7 +205,7 @@ The placement of the `using` directives is a guideline, not an enforced rule (`I
 
 1. Put the `using` directives inside the namespace. This is the default, and the editor suggests it (`csharp_using_directive_placement = inside_namespace`).
 2. Put some `using` directives outside the namespace if the file is inside the namespace of the concept records, for example a pack variant in `Umpire.Vsa.Definition.*`.
-3. Add an alias inside the namespace, for example `using Plugin = Umpire.Vsa.Definition.Plugin;`.
+3. Add an alias inside the namespace, for example `using Module = Umpire.Kernels.Blocks.Module;`.
 
 A definition file writes each real type with its full name, for example `OfType<Umpire.Kernels.Module>()`. Then it does not import the namespace of that type, and no clash occurs.
 
@@ -223,19 +223,7 @@ namespace Shop.Host {
 }
 ```
 
-In a pack variant, the records are in an outer namespace. There, a `using` inside the namespace wins over the records:
-
-```csharp
-namespace Umpire.Vsa.Definition.Ecs {
-    using Umpire.Vsa.Composition;
-    rules.For<Plugin>();       // the class Umpire.Vsa.Composition.Plugin: CS0311
-}
-
-using Umpire.Vsa.Composition;
-namespace Umpire.Vsa.Definition.Ecs {
-    rules.For<Plugin>();       // the record Umpire.Vsa.Definition.Plugin
-}
-```
+In a pack variant, the records are in an outer namespace. There, a type that a `using` inside the namespace imports wins over a record with the same name.
 
 Thus no one placement is correct for each file. `RuleBook.For<T>() where T : Concept` makes each wrong binding a compile error (`CS0104`, `CS0118` or `CS0311`), so no clash compiles silently. `IDE0065` selects files only by path, so it cannot make an exception for a definition file. If a rule is necessary after 0.1.0, write a custom analyzer.
 

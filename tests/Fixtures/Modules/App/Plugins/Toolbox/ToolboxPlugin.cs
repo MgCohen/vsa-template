@@ -1,6 +1,5 @@
 namespace Toolbox;
 
-using Umpire.Vsa.Composition;
 using Umpire.Kernels;
 
-public sealed class ToolboxPlugin : Plugin;
+public sealed class ToolboxPlugin : Module;

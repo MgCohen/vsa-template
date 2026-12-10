@@ -144,7 +144,7 @@ An app project is a normal .NET project: `<Project Sdk="Microsoft.NET.Sdk">`, or
 | Package | Holds | Depends on |
 |---|---|---|
 | `Umpire` | The core of the runtime (the markers, the config reader, the kernel, the messages) and the build files of each Umpire project | `Umpire.Engine` (for its analyzer) |
-| `Umpire.Vsa` | The VSA kernel: each layer base, `VsaKernel`, `Plugin` and the composition. Its build props name the VSA definition for the check | `Umpire` |
+| `Umpire.Vsa` | The VSA kernel: each layer base, `VsaKernel` and the composition. Its build props name the VSA definition for the check | `Umpire` |
 | `Umpire.Web` | The web host and the views | `Umpire.Vsa` |
 | `Umpire.Console` | The console host | `Umpire` |
 | `Umpire.Binding` | The factories and the binder (`IFactory<T>`, `IBinder`, `AddFactory`), for a host that binds objects that the container cannot make | `Umpire` |

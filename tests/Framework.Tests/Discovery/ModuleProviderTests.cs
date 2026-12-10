@@ -28,7 +28,7 @@ public sealed class ModuleProviderTests {
     public void AFixedListGivesItsModulesInOrder() {
         var types = new AppTypes(new FixedModules(new ShelfModule(), new ToolboxPlugin()));
 
-        Assert.That(types.Modules.Select(module => module.Name), Is.EqualTo(new[] { "Toolbox", "Shelf" }));
+        Assert.That(types.Modules.Select(module => module.Name), Is.EqualTo(new[] { "Shelf", "Toolbox" }));
     }
 
     [Test]

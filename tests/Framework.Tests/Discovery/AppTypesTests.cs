@@ -29,17 +29,17 @@ public sealed class AppTypesTests {
     }
 
     [Test]
-    public void PluginsAreBeforeModulesThenInOrdinalOrderOfName() {
+    public void ModulesAndPluginsAreInOrdinalOrderOfName() {
         var modules = AppTypes.InOrder([new ShelfModule(), new BareModule(), new ToolboxPlugin()]);
 
-        Assert.That(modules.Select(module => module.Name), Is.EqualTo(new[] { "Toolbox", "Bare", "Shelf" }));
+        Assert.That(modules.Select(module => module.Name), Is.EqualTo(new[] { "Bare", "Shelf", "Toolbox" }));
     }
 
     [Test]
     public void TheTypesKeepTheModulesInOrder() {
         var types = new AppTypes(new FixedModules(new ShelfModule(), new ToolboxPlugin()));
 
-        Assert.That(types.Modules.Select(module => module.Name), Is.EqualTo(new[] { "Toolbox", "Shelf" }));
+        Assert.That(types.Modules.Select(module => module.Name), Is.EqualTo(new[] { "Shelf", "Toolbox" }));
     }
 
     [Test]

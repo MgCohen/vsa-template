@@ -37,7 +37,6 @@
       "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
       "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
       "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
-      "Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
       "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa",
       "Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa",
       "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
@@ -101,7 +100,7 @@
         "folder": "Packs"
       },
       {
-        "concept": "Definition.Plugin",
+        "concept": "Plugin",
         "id": "App:{Plugin}",
         "tags": ["group", "block", "boundary:open"],
         "folder": "Plugins"
@@ -473,7 +472,7 @@
       },
       {
         "selection": "Validators under:Slice",
-        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands Handlers.Requests depth:self Handlers.Events depth:self Handlers.Commands depth:self under:Definition.Plugin"
+        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands Handlers.Requests depth:self Handlers.Events depth:self Handlers.Commands depth:self under:Plugin"
       },
       {
         "selection": "Kernel",
@@ -521,7 +520,7 @@
       },
       {
         "selection": "Slice.Shared",
-        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands under:Definition.Plugin"
+        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands under:Plugin"
       },
       {
         "selection": "Handlers.Requests Handlers.Events Handlers.Commands Events.Hooks Commands.Hooks",
@@ -540,12 +539,12 @@
         "verb": "use Handlers.Commands"
       },
       {
-        "selection": "Definition.Plugin",
+        "selection": "Plugin",
         "verb": "use permission:deny Feature"
       },
       {
-        "selection": "Domain under:Definition.Plugin",
-        "verb": "use permission:deny Domain depth:self in:Definition.Plugin other"
+        "selection": "Domain under:Plugin",
+        "verb": "use permission:deny Domain depth:self in:Plugin other"
       },
       {
         "selection": "Feature",
@@ -561,11 +560,11 @@
       },
       {
         "selection": "Blocks.Module depth:self",
-        "verb": "use Kernel MessagesComponent Messages UmpireLibraries Definition.Plugin access:internal"
+        "verb": "use Kernel MessagesComponent Messages UmpireLibraries Plugin access:internal"
       },
       {
         "selection": "Blocks.Module depth:self",
-        "verb": "use permission:deny Definition.Plugin depth:self"
+        "verb": "use permission:deny Plugin depth:self"
       },
       {
         "selection": "Feature depth:self",
@@ -582,10 +581,6 @@
       {
         "selection": "Settings",
         "verb": "use Blocks.Module access:internal in:Blocks.Module"
-      },
-      {
-        "selection": "Feature depth:self",
-        "verb": "use permission:deny Composition"
       },
       {
         "selection": "Host",
@@ -624,7 +619,7 @@
         "verb": "use Blocks.Module depth:self"
       },
       {
-        "selection": "Feature Definition.Plugin",
+        "selection": "Feature Plugin",
         "verb": "use Pack"
       },
       {
@@ -689,7 +684,7 @@
       },
       {
         "selection": "Host",
-        "verb": "use Contracts.Requests Domain.Shared under:Definition.Plugin"
+        "verb": "use Contracts.Requests Domain.Shared under:Plugin"
       },
       {
         "selection": "Host",
@@ -706,10 +701,6 @@
       {
         "selection": "Blocks.Module depth:self",
         "verb": "countTypes Object atMost:1"
-      },
-      {
-        "selection": "Definition.Plugin depth:self",
-        "verb": "countTypes Composition.Plugin atLeast:1"
       },
       {
         "selection": "Feature",

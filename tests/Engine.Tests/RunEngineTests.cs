@@ -40,7 +40,7 @@ public sealed class RunEngineTests {
             .Select(module => module.Name);
 
         Assert.That(modules, Is.EqualTo(new[] {
-            "Facts", "Operations", "Blocks", "Build", "CodeCheck", "Jobs", "LoadApp", "Model", "Versions" }));
+            "Blocks", "Build", "CodeCheck", "Facts", "Jobs", "LoadApp", "Model", "Operations", "Versions" }));
     }
 
     [Test]

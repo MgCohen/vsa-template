@@ -18,12 +18,6 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
-      "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
-      ]
-    },
-    {
       "ref": "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
@@ -65,7 +59,7 @@
       "paths": ["Plugins/JsInterop/JsInteropPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa"
+        "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     }
   ]

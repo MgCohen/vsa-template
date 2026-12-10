@@ -1517,7 +1517,7 @@ App/Feature -> Kernel/Handlers/Handlers.Requests [any] Allow Public
 App/Feature -> Kernel/Handlers/Handlers.Events [any] Allow Public
 App/Feature -> Kernel/Handlers/Handlers.Commands [any] Allow Public
 App/Feature -> Kernel/Views [any] Allow Public
-App/Feature -> Kernel/Composition [any] Deny
+App/Feature -> Kernel/Composition [any] Allow Public
 App/Feature -> UmpireLibraries [any] Allow Public
 App/Feature/Module.Settings -> App [any] Deny
 App/Feature/Module.Settings -> App/MessagesComponent [any] Allow Public

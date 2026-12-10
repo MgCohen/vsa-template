@@ -4,9 +4,9 @@ using Facts.Infrastructure;
 using Facts.Infrastructure.Json;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Architecture;
-using Umpire.Vsa.Composition;
+using Umpire.Kernels;
 
-public sealed class FactsPlugin : Plugin {
+public sealed class FactsPlugin : Module {
     protected override void Configure(IServiceCollection services) {
         services.AddSingleton<IFactSource<BinQuery, BinFacts>, BinSource>();
         services.AddSingleton(_ => TagTypes.Scan(JsonFiles.TagAssemblies));

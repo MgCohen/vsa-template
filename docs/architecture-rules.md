@@ -105,8 +105,6 @@ A plugin module has the layers of a module and the folder layout of the framewor
 | The `Domain` of a plugin module uses no `Domain` of another plugin module | Not checked |
 | A module class uses the plugin modules | Not checked |
 | `Infrastructure` uses the `Handlers` and `Contracts` parts (the pipeline step bases), not their child parts | Not checked |
-| The module class of a plugin inherits `Plugin` (`For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().Exactly(1)`) | Not checked |
-| The module class of a feature module does not inherit `Plugin` (`For<Feature>(Depth.Self).Denies<Composition>()`) | Not checked |
 | A feature module has a `HubStep` type (`For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`). Move the step to a plugin module | Not checked |
 | A module has exactly one module class (`For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`) | The host at startup, for two module classes |
 | A plugin layer uses the same layer of another plugin module (the plugin group is open) | Permitted |
@@ -129,13 +127,13 @@ The host finds the module classes from the types, with no build records:
 
 | Fact | Source |
 |---|---|
-| Module class | A public, top-level class that inherits `Module` or `Plugin` |
+| Module class | A public, top-level class that inherits `Module` |
 | Module name | The last part of the namespace of the module class |
-| Plugin module | The module class inherits `Plugin` |
+| Plugin module | The module folder is in `Plugins/` |
 
 One assembly can have many modules. Two module classes in one module namespace stop startup. A nested or internal class that inherits `Module`, for example in a test, does not make a module class.
 
-The host configures the plugin modules first, then the other modules. In each group the order is by name. The host gets the plugin modules through the module classes, so an app with no module does not load its plugin modules.
+The host configures all modules in one ordinal order of name: a plugin module has no place of its own. The host gets the plugin modules through the module classes, so an app with no module does not load its plugin modules.
 
 ## Code check: the analyzer entry and `CodeRule`
 
@@ -297,7 +295,6 @@ The VSA definition has these count and match lines. No check examines them. S1 t
 | S3b | Each request and each response of a feature has exactly one handler | `For<Contracts.Requests>().Has<Handlers.Requests>(Depth.Self).Exactly(1)` | Not checked |
 | S3c, S3d | The same two lines for the commands | `Handlers.Commands`, `Contracts.Commands` | Not checked |
 | M1 | Each module has exactly one module class | `For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`, in the record `Module` | The host at startup, for two module classes |
-| M2 | A plugin module has exactly one `Plugin` class | `For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().Exactly(1)`, in the record `Plugin` | Not checked |
 | M3 | A feature module has no hub step: only the kernel and the plugin modules add hub steps | `For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`, in the record `Feature`. The finding is on the first hub step | Not checked |
 
 An event has zero or more handlers, so it has no line. A hook takes its command, so S3d counts `Handlers.Commands` with `Depth.Self`: the nested `Handlers.Commands.Hooks` part does not count. A command result follows its command, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base commands have no handler. So a plugin request with two handlers, or a plugin command with no handler, gives no finding.

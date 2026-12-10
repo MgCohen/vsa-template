@@ -1482,7 +1482,7 @@
       "paths": ["App/Plugins/Facts/FactsPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
+        "base Umpire.Kernels.Module@Umpire.Kernels",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
         "use Facts.Infrastructure.BinFacts",
         "use Facts.Infrastructure.BinQuery",
@@ -3932,7 +3932,7 @@
       "paths": ["App/Plugins/Operations/OperationsPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
+        "base Umpire.Kernels.Module@Umpire.Kernels",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Operations.Contracts.Commands.JobOperation`1",
@@ -7343,12 +7343,6 @@
       "ref": "Umpire.Serialization.Converter`1@Umpire.Kernels",
       "relations": [
         "base Umpire.Serialization.Converter@Umpire.Kernels"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
-      "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {

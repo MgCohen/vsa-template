@@ -23,12 +23,6 @@
       ]
     },
     {
-      "ref": "Umpire.Kernels.Module@Umpire.Kernels",
-      "relations": [
-        "base System.Object@netstandard"
-      ]
-    },
-    {
       "ref": "Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
       "relations": [
         "base System.Attribute@netstandard"
@@ -54,27 +48,6 @@
         "use Umpire.Kernels.LocalHostApps@Umpire.Kernels",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.Plugin",
-      "paths": ["Kernel/Composition/Plugin.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract"],
-      "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels",
-        "expose:public:'Order' System.Int32@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.Plugin`1",
-      "paths": ["Kernel/Composition/PluginOfTSettings.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract"],
-      "relations": [
-        "base Umpire.Vsa.Composition.Plugin",
-        "expose:internal:'InstallWith(IServiceCollection,ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings@Umpire.Kernels",
-        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
-        "expose:public:'Configure(IServiceCollection,TSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
-        "expose:public:'Validate(TSettings)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard"
       ]
     },
     {

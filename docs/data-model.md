@@ -153,7 +153,7 @@ A tag goes to the word before it: an entry, an `in` filter, or the verb word. Th
 
 | Verb | Text |
 |---|---|
-| `use` | `use <verb tags> <selection>`, for example `use permission:deny Domain depth:self in:Definition.Plugin other` |
+| `use` | `use <verb tags> <selection>`, for example `use permission:deny Domain depth:self in:Plugin other` |
 | `count` | `count <verb tags> <name> <limits>`, for example `count depth:self Handlers.Commands exactly:1` |
 | `countTypes` | `countTypes <verb tags> <name> <limits>` |
 | `match` | `match <verb tags> <name> <filters>` |
