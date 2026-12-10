@@ -53,14 +53,12 @@ App -> Kernel [any] Allow Public
 App -> Kernel/Domain [any] Deny
 App -> Kernel/Infrastructure [any] Deny
 App -> Kernel/Presenters [any] Deny
-App -> Kernel/Contracts [any] Deny
-App -> Kernel/Contracts/Contracts.Requests [any] Deny
-App -> Kernel/Contracts/Contracts.Events [any] Deny
-App -> Kernel/Contracts/Contracts.Commands [any] Deny
-App -> Kernel/Handlers [any] Deny
-App -> Kernel/Handlers/Handlers.Requests [any] Deny
-App -> Kernel/Handlers/Handlers.Events [any] Deny
-App -> Kernel/Handlers/Handlers.Commands [any] Deny
+App -> Kernel/Handlers.Requests [any] Deny
+App -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App -> Kernel/Handlers.Events [any] Deny
+App -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App -> Kernel/Handlers.Commands [any] Deny
+App -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App -> Kernel/Views [any] Deny
 App -> UmpireLibraries [any] Allow Public
 App/MessagesComponent -> App [any] Deny
@@ -118,14 +116,12 @@ App/MessagesComponent -> Kernel [any] Deny
 App/MessagesComponent -> Kernel/Domain [any] Deny
 App/MessagesComponent -> Kernel/Infrastructure [any] Deny
 App/MessagesComponent -> Kernel/Presenters [any] Deny
-App/MessagesComponent -> Kernel/Contracts [any] Deny
-App/MessagesComponent -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/MessagesComponent -> Kernel/Contracts/Contracts.Events [any] Deny
-App/MessagesComponent -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/MessagesComponent -> Kernel/Handlers [any] Deny
-App/MessagesComponent -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/MessagesComponent -> Kernel/Handlers/Handlers.Events [any] Deny
-App/MessagesComponent -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/MessagesComponent -> Kernel/Handlers.Requests [any] Deny
+App/MessagesComponent -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/MessagesComponent -> Kernel/Handlers.Events [any] Deny
+App/MessagesComponent -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/MessagesComponent -> Kernel/Handlers.Commands [any] Deny
+App/MessagesComponent -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/MessagesComponent -> Kernel/Views [any] Deny
 App/MessagesComponent -> UmpireLibraries [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App [any] Deny
@@ -183,14 +179,12 @@ App/MessagesComponent/MessagesParts.Contracts -> Kernel [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Kernel/Domain [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Kernel/Infrastructure [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Kernel/Presenters [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Contracts [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Contracts/Contracts.Events [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers/Handlers.Events [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers.Requests [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers.Events [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers.Commands [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Kernel/Views [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> UmpireLibraries [any] Deny
 App/Host -> App [any] Deny
@@ -248,14 +242,12 @@ App/Host -> Kernel [any] Allow Public
 App/Host -> Kernel/Domain [any] Deny
 App/Host -> Kernel/Infrastructure [any] Deny
 App/Host -> Kernel/Presenters [any] Deny
-App/Host -> Kernel/Contracts [any] Deny
-App/Host -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Host -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Host -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Host -> Kernel/Handlers [any] Deny
-App/Host -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Host -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Host -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Host -> Kernel/Handlers.Requests [any] Deny
+App/Host -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Host -> Kernel/Handlers.Events [any] Deny
+App/Host -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Host -> Kernel/Handlers.Commands [any] Deny
+App/Host -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Host -> Kernel/Views [any] Deny
 App/Host -> UmpireLibraries [any] Allow Public
 App/Pack -> App [any] Deny
@@ -314,14 +306,12 @@ App/Pack -> Kernel [any] Deny
 App/Pack -> Kernel/Domain [any] Deny
 App/Pack -> Kernel/Infrastructure [any] Deny
 App/Pack -> Kernel/Presenters [any] Deny
-App/Pack -> Kernel/Contracts [any] Deny
-App/Pack -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Pack -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Pack -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Pack -> Kernel/Handlers [any] Deny
-App/Pack -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Pack -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Pack -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Pack -> Kernel/Handlers.Requests [any] Deny
+App/Pack -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Pack -> Kernel/Handlers.Events [any] Deny
+App/Pack -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Pack -> Kernel/Handlers.Commands [any] Deny
+App/Pack -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Pack -> Kernel/Views [any] Deny
 App/Pack -> UmpireLibraries [any] Deny
 App/Plugin -> App [any] Deny
@@ -381,14 +371,12 @@ App/Plugin -> Kernel [any] Allow Public
 App/Plugin -> Kernel/Domain [any] Allow Public
 App/Plugin -> Kernel/Infrastructure [any] Allow Public
 App/Plugin -> Kernel/Presenters [any] Allow Public
-App/Plugin -> Kernel/Contracts [any] Allow Public
-App/Plugin -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Plugin -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin -> Kernel/Handlers [any] Allow Public
-App/Plugin -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-App/Plugin -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Plugin -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Plugin -> Kernel/Handlers.Requests [any] Allow Public
+App/Plugin -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Plugin -> Kernel/Handlers.Events [any] Allow Public
+App/Plugin -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin -> Kernel/Handlers.Commands [any] Allow Public
+App/Plugin -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin -> Kernel/Views [any] Allow Public
 App/Plugin -> UmpireLibraries [any] Allow Public
 App/Plugin/Module.Settings -> App [any] Deny
@@ -462,14 +450,12 @@ App/Plugin/Module.Settings -> Kernel [any] Allow Public
 App/Plugin/Module.Settings -> Kernel/Domain [any] Allow Public
 App/Plugin/Module.Settings -> Kernel/Infrastructure [any] Allow Public
 App/Plugin/Module.Settings -> Kernel/Presenters [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Contracts [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Handlers [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Plugin/Module.Settings -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Plugin/Module.Settings -> Kernel/Handlers.Requests [any] Allow Public
+App/Plugin/Module.Settings -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Plugin/Module.Settings -> Kernel/Handlers.Events [any] Allow Public
+App/Plugin/Module.Settings -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Module.Settings -> Kernel/Handlers.Commands [any] Allow Public
+App/Plugin/Module.Settings -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin/Module.Settings -> Kernel/Views [any] Allow Public
 App/Plugin/Module.Settings -> UmpireLibraries [any] Allow Public
 App/Plugin/Domain -> App [any] Deny
@@ -528,14 +514,12 @@ App/Plugin/Domain -> Kernel [any] Deny
 App/Plugin/Domain -> Kernel/Domain [any] Allow Public
 App/Plugin/Domain -> Kernel/Infrastructure [any] Deny
 App/Plugin/Domain -> Kernel/Presenters [any] Deny
-App/Plugin/Domain -> Kernel/Contracts [any] Deny
-App/Plugin/Domain -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Domain -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Plugin/Domain -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Domain -> Kernel/Handlers [any] Deny
-App/Plugin/Domain -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Domain -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Domain -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Domain -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Domain -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Domain -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Domain -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Plugin/Domain -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Domain -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Domain -> Kernel/Views [any] Deny
 App/Plugin/Domain -> UmpireLibraries [any] Deny
 App/Plugin/Domain/Domain.Shared -> App [any] Deny
@@ -594,14 +578,12 @@ App/Plugin/Domain/Domain.Shared -> Kernel [any] Deny
 App/Plugin/Domain/Domain.Shared -> Kernel/Domain [any] Deny
 App/Plugin/Domain/Domain.Shared -> Kernel/Infrastructure [any] Deny
 App/Plugin/Domain/Domain.Shared -> Kernel/Presenters [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Contracts [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Handlers [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Domain/Domain.Shared -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Domain/Domain.Shared -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Domain/Domain.Shared -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Domain/Domain.Shared -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Domain/Domain.Shared -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Plugin/Domain/Domain.Shared -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Domain/Domain.Shared -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Domain/Domain.Shared -> Kernel/Views [any] Deny
 App/Plugin/Domain/Domain.Shared -> UmpireLibraries [any] Deny
 App/Plugin/Infrastructure -> App [any] Deny
@@ -660,14 +642,12 @@ App/Plugin/Infrastructure -> Kernel [any] Deny
 App/Plugin/Infrastructure -> Kernel/Domain [any] Allow Public
 App/Plugin/Infrastructure -> Kernel/Infrastructure [any] Allow Public
 App/Plugin/Infrastructure -> Kernel/Presenters [any] Deny
-App/Plugin/Infrastructure -> Kernel/Contracts [any] Allow Public
-App/Plugin/Infrastructure -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Infrastructure -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Plugin/Infrastructure -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Infrastructure -> Kernel/Handlers [any] Allow Public
-App/Plugin/Infrastructure -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Infrastructure -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Infrastructure -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Infrastructure -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Infrastructure -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Infrastructure -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Infrastructure -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Plugin/Infrastructure -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Infrastructure -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Infrastructure -> Kernel/Views [any] Deny
 App/Plugin/Infrastructure -> UmpireLibraries [any] Deny
 App/Plugin/Presenters -> App [any] Deny
@@ -726,14 +706,12 @@ App/Plugin/Presenters -> Kernel [any] Deny
 App/Plugin/Presenters -> Kernel/Domain [any] Deny
 App/Plugin/Presenters -> Kernel/Infrastructure [any] Deny
 App/Plugin/Presenters -> Kernel/Presenters [any] Allow Public
-App/Plugin/Presenters -> Kernel/Contracts [any] Allow Public
-App/Plugin/Presenters -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Plugin/Presenters -> Kernel/Contracts/Contracts.Events [any] Allow Internal
-App/Plugin/Presenters -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Presenters -> Kernel/Handlers [any] Deny
-App/Plugin/Presenters -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Presenters -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Plugin/Presenters -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Presenters -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Presenters -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Plugin/Presenters -> Kernel/Handlers.Events [any] Allow Public
+App/Plugin/Presenters -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Presenters -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Presenters -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Presenters -> Kernel/Views [any] Deny
 App/Plugin/Presenters -> UmpireLibraries [any] Deny
 App/Plugin/Contracts -> App [any] Deny
@@ -792,14 +770,12 @@ App/Plugin/Contracts -> Kernel [any] Deny
 App/Plugin/Contracts -> Kernel/Domain [any] Deny
 App/Plugin/Contracts -> Kernel/Infrastructure [any] Deny
 App/Plugin/Contracts -> Kernel/Presenters [any] Deny
-App/Plugin/Contracts -> Kernel/Contracts [any] Allow Public
-App/Plugin/Contracts -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Contracts -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Plugin/Contracts -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Contracts -> Kernel/Handlers [any] Deny
-App/Plugin/Contracts -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Contracts -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Contracts -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Contracts -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Contracts -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Contracts -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Contracts -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Plugin/Contracts -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Contracts -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Contracts -> Kernel/Views [any] Deny
 App/Plugin/Contracts -> UmpireLibraries [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> App [any] Deny
@@ -858,14 +834,12 @@ App/Plugin/Contracts/Contracts.Requests -> Kernel [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> Kernel/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> Kernel/Infrastructure [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> Kernel/Presenters [any] Deny
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Contracts [any] Allow Public
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers [any] Deny
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Contracts/Contracts.Requests -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> Kernel/Views [any] Deny
 App/Plugin/Contracts/Contracts.Requests -> UmpireLibraries [any] Deny
 App/Plugin/Contracts/Contracts.Events -> App [any] Deny
@@ -924,14 +898,12 @@ App/Plugin/Contracts/Contracts.Events -> Kernel [any] Deny
 App/Plugin/Contracts/Contracts.Events -> Kernel/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Events -> Kernel/Infrastructure [any] Deny
 App/Plugin/Contracts/Contracts.Events -> Kernel/Presenters [any] Deny
-App/Plugin/Contracts/Contracts.Events -> Kernel/Contracts [any] Allow Public
-App/Plugin/Contracts/Contracts.Events -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Contracts/Contracts.Events -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin/Contracts/Contracts.Events -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers [any] Deny
-App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Contracts/Contracts.Events -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Contracts/Contracts.Events -> Kernel/Views [any] Deny
 App/Plugin/Contracts/Contracts.Events -> UmpireLibraries [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> App [any] Deny
@@ -990,14 +962,12 @@ App/Plugin/Contracts/Contracts.Commands -> Kernel [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> Kernel/Domain [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> Kernel/Infrastructure [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> Kernel/Presenters [any] Deny
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Contracts [any] Allow Public
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers [any] Deny
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Contracts/Contracts.Commands -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin/Contracts/Contracts.Commands -> Kernel/Views [any] Deny
 App/Plugin/Contracts/Contracts.Commands -> UmpireLibraries [any] Deny
 App/Plugin/Handlers -> App [any] Deny
@@ -1056,14 +1026,12 @@ App/Plugin/Handlers -> Kernel [any] Deny
 App/Plugin/Handlers -> Kernel/Domain [any] Deny
 App/Plugin/Handlers -> Kernel/Infrastructure [any] Deny
 App/Plugin/Handlers -> Kernel/Presenters [any] Deny
-App/Plugin/Handlers -> Kernel/Contracts [any] Deny
-App/Plugin/Handlers -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Handlers -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Plugin/Handlers -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Plugin/Handlers -> Kernel/Handlers [any] Allow Public
-App/Plugin/Handlers -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Handlers -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Handlers -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Handlers -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Handlers -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Handlers -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Handlers -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Plugin/Handlers -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Handlers -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Plugin/Handlers -> Kernel/Views [any] Deny
 App/Plugin/Handlers -> UmpireLibraries [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> App [any] Deny
@@ -1122,14 +1090,12 @@ App/Plugin/Handlers/Handlers.Requests -> Kernel [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> Kernel/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Requests -> Kernel/Infrastructure [any] Allow Internal
 App/Plugin/Handlers/Handlers.Requests -> Kernel/Presenters [any] Deny
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Contracts [any] Allow Public
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers [any] Allow Public
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers.Requests [any] Allow Public
+App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Handlers/Handlers.Requests -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin/Handlers/Handlers.Requests -> Kernel/Views [any] Deny
 App/Plugin/Handlers/Handlers.Requests -> UmpireLibraries [any] Deny
 App/Plugin/Handlers/Handlers.Events -> App [any] Deny
@@ -1188,14 +1154,12 @@ App/Plugin/Handlers/Handlers.Events -> Kernel [any] Deny
 App/Plugin/Handlers/Handlers.Events -> Kernel/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events -> Kernel/Infrastructure [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events -> Kernel/Presenters [any] Deny
-App/Plugin/Handlers/Handlers.Events -> Kernel/Contracts [any] Allow Public
-App/Plugin/Handlers/Handlers.Events -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Events -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin/Handlers/Handlers.Events -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers [any] Allow Public
-App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers.Events [any] Allow Public
+App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Handlers/Handlers.Events -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin/Handlers/Handlers.Events -> Kernel/Views [any] Deny
 App/Plugin/Handlers/Handlers.Events -> UmpireLibraries [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> App [any] Deny
@@ -1254,14 +1218,12 @@ App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Infrastructure [any] Allow Internal
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Presenters [any] Deny
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Contracts [any] Allow Public
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers [any] Allow Public
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers.Events [any] Allow Public
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers.Commands [any] Deny
+App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> Kernel/Views [any] Deny
 App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks -> UmpireLibraries [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> App [any] Deny
@@ -1320,14 +1282,12 @@ App/Plugin/Handlers/Handlers.Commands -> Kernel [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> Kernel/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands -> Kernel/Infrastructure [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands -> Kernel/Presenters [any] Deny
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Contracts [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers.Commands [any] Allow Public
+App/Plugin/Handlers/Handlers.Commands -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin/Handlers/Handlers.Commands -> Kernel/Views [any] Deny
 App/Plugin/Handlers/Handlers.Commands -> UmpireLibraries [any] Deny
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> App [any] Deny
@@ -1386,14 +1346,12 @@ App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel [any] De
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Domain [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Infrastructure [any] Allow Internal
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Presenters [any] Deny
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Contracts [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers [any] Allow Public
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers.Events [any] Deny
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers.Commands [any] Allow Public
+App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> Kernel/Views [any] Deny
 App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks -> UmpireLibraries [any] Deny
 App/Feature -> App [any] Deny
@@ -1487,14 +1445,12 @@ App/Feature -> Kernel [any] Allow Public
 App/Feature -> Kernel/Domain [any] Allow Public
 App/Feature -> Kernel/Infrastructure [any] Allow Public
 App/Feature -> Kernel/Presenters [any] Allow Public
-App/Feature -> Kernel/Contracts [any] Allow Public
-App/Feature -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Feature -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature -> Kernel/Handlers [any] Allow Public
-App/Feature -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-App/Feature -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Feature -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Feature -> Kernel/Handlers.Requests [any] Allow Public
+App/Feature -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Feature -> Kernel/Handlers.Events [any] Allow Public
+App/Feature -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature -> Kernel/Handlers.Commands [any] Allow Public
+App/Feature -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature -> Kernel/Views [any] Allow Public
 App/Feature -> UmpireLibraries [any] Allow Public
 App/Feature/Module.Settings -> App [any] Deny
@@ -1589,14 +1545,12 @@ App/Feature/Module.Settings -> Kernel [any] Allow Public
 App/Feature/Module.Settings -> Kernel/Domain [any] Allow Public
 App/Feature/Module.Settings -> Kernel/Infrastructure [any] Allow Public
 App/Feature/Module.Settings -> Kernel/Presenters [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Contracts [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Handlers [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Feature/Module.Settings -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Feature/Module.Settings -> Kernel/Handlers.Requests [any] Allow Public
+App/Feature/Module.Settings -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Feature/Module.Settings -> Kernel/Handlers.Events [any] Allow Public
+App/Feature/Module.Settings -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Module.Settings -> Kernel/Handlers.Commands [any] Allow Public
+App/Feature/Module.Settings -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Module.Settings -> Kernel/Views [any] Allow Public
 App/Feature/Module.Settings -> UmpireLibraries [any] Allow Public
 App/Feature/Domain -> App [any] Deny
@@ -1655,14 +1609,12 @@ App/Feature/Domain -> Kernel [any] Deny
 App/Feature/Domain -> Kernel/Domain [any] Allow Public
 App/Feature/Domain -> Kernel/Infrastructure [any] Deny
 App/Feature/Domain -> Kernel/Presenters [any] Deny
-App/Feature/Domain -> Kernel/Contracts [any] Deny
-App/Feature/Domain -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Domain -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Feature/Domain -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Feature/Domain -> Kernel/Handlers [any] Deny
-App/Feature/Domain -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Domain -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Domain -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Domain -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Domain -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Domain -> Kernel/Handlers.Events [any] Deny
+App/Feature/Domain -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Feature/Domain -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Domain -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Feature/Domain -> Kernel/Views [any] Deny
 App/Feature/Domain -> UmpireLibraries [any] Deny
 App/Feature/Domain/Domain.Shared -> App [any] Deny
@@ -1721,14 +1673,12 @@ App/Feature/Domain/Domain.Shared -> Kernel [any] Deny
 App/Feature/Domain/Domain.Shared -> Kernel/Domain [any] Deny
 App/Feature/Domain/Domain.Shared -> Kernel/Infrastructure [any] Deny
 App/Feature/Domain/Domain.Shared -> Kernel/Presenters [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Contracts [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Handlers [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Domain/Domain.Shared -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Domain/Domain.Shared -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Domain/Domain.Shared -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Domain/Domain.Shared -> Kernel/Handlers.Events [any] Deny
+App/Feature/Domain/Domain.Shared -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Feature/Domain/Domain.Shared -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Domain/Domain.Shared -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Feature/Domain/Domain.Shared -> Kernel/Views [any] Deny
 App/Feature/Domain/Domain.Shared -> UmpireLibraries [any] Deny
 App/Feature/Infrastructure -> App [any] Deny
@@ -1788,14 +1738,12 @@ App/Feature/Infrastructure -> Kernel [any] Deny
 App/Feature/Infrastructure -> Kernel/Domain [any] Allow Public
 App/Feature/Infrastructure -> Kernel/Infrastructure [any] Allow Public
 App/Feature/Infrastructure -> Kernel/Presenters [any] Deny
-App/Feature/Infrastructure -> Kernel/Contracts [any] Allow Public
-App/Feature/Infrastructure -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Infrastructure -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Feature/Infrastructure -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Feature/Infrastructure -> Kernel/Handlers [any] Allow Public
-App/Feature/Infrastructure -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Infrastructure -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Infrastructure -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Infrastructure -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Infrastructure -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Infrastructure -> Kernel/Handlers.Events [any] Deny
+App/Feature/Infrastructure -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Feature/Infrastructure -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Infrastructure -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Feature/Infrastructure -> Kernel/Views [any] Deny
 App/Feature/Infrastructure -> UmpireLibraries [any] Deny
 App/Feature/Presenters -> App [any] Deny
@@ -1861,14 +1809,12 @@ App/Feature/Presenters -> Kernel [any] Deny
 App/Feature/Presenters -> Kernel/Domain [any] Deny
 App/Feature/Presenters -> Kernel/Infrastructure [any] Deny
 App/Feature/Presenters -> Kernel/Presenters [any] Allow Public
-App/Feature/Presenters -> Kernel/Contracts [any] Allow Public
-App/Feature/Presenters -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Feature/Presenters -> Kernel/Contracts/Contracts.Events [any] Allow Internal
-App/Feature/Presenters -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Feature/Presenters -> Kernel/Handlers [any] Deny
-App/Feature/Presenters -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Presenters -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Feature/Presenters -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Presenters -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Presenters -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Feature/Presenters -> Kernel/Handlers.Events [any] Allow Public
+App/Feature/Presenters -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Presenters -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Presenters -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Feature/Presenters -> Kernel/Views [any] Deny
 App/Feature/Presenters -> UmpireLibraries [any] Deny
 App/Feature/Slice.Shared -> App [any] Deny
@@ -1927,14 +1873,12 @@ App/Feature/Slice.Shared -> Kernel [any] Deny
 App/Feature/Slice.Shared -> Kernel/Domain [any] Deny
 App/Feature/Slice.Shared -> Kernel/Infrastructure [any] Deny
 App/Feature/Slice.Shared -> Kernel/Presenters [any] Deny
-App/Feature/Slice.Shared -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice.Shared -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Feature/Slice.Shared -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice.Shared -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice.Shared -> Kernel/Handlers [any] Deny
-App/Feature/Slice.Shared -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice.Shared -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice.Shared -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice.Shared -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice.Shared -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Feature/Slice.Shared -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice.Shared -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice.Shared -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice.Shared -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice.Shared -> Kernel/Views [any] Deny
 App/Feature/Slice.Shared -> UmpireLibraries [any] Deny
 App/Feature/Slice -> App [any] Deny
@@ -1994,14 +1938,12 @@ App/Feature/Slice -> Kernel [any] Deny
 App/Feature/Slice -> Kernel/Domain [any] Deny
 App/Feature/Slice -> Kernel/Infrastructure [any] Deny
 App/Feature/Slice -> Kernel/Presenters [any] Deny
-App/Feature/Slice -> Kernel/Contracts [any] Deny
-App/Feature/Slice -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Slice -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Feature/Slice -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Feature/Slice -> Kernel/Handlers [any] Deny
-App/Feature/Slice -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Slice -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Feature/Slice -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Feature/Slice -> Kernel/Views [any] Deny
 App/Feature/Slice -> UmpireLibraries [any] Deny
 App/Feature/Slice/Contracts.Requests -> App [any] Deny
@@ -2061,14 +2003,12 @@ App/Feature/Slice/Contracts.Requests -> Kernel [any] Deny
 App/Feature/Slice/Contracts.Requests -> Kernel/Domain [any] Deny
 App/Feature/Slice/Contracts.Requests -> Kernel/Infrastructure [any] Deny
 App/Feature/Slice/Contracts.Requests -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Contracts.Requests -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Contracts.Requests -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Feature/Slice/Contracts.Requests -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Feature/Slice/Contracts.Requests -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Feature/Slice/Contracts.Requests -> Kernel/Handlers [any] Deny
-App/Feature/Slice/Contracts.Requests -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice/Contracts.Requests -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice/Contracts.Requests -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice/Contracts.Requests -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice/Contracts.Requests -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Feature/Slice/Contracts.Requests -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice/Contracts.Requests -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Feature/Slice/Contracts.Requests -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice/Contracts.Requests -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Feature/Slice/Contracts.Requests -> Kernel/Views [any] Deny
 App/Feature/Slice/Contracts.Requests -> UmpireLibraries [any] Deny
 App/Feature/Slice/Contracts.Events -> App [any] Deny
@@ -2128,14 +2068,12 @@ App/Feature/Slice/Contracts.Events -> Kernel [any] Deny
 App/Feature/Slice/Contracts.Events -> Kernel/Domain [any] Deny
 App/Feature/Slice/Contracts.Events -> Kernel/Infrastructure [any] Deny
 App/Feature/Slice/Contracts.Events -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Contracts.Events -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Contracts.Events -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Slice/Contracts.Events -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice/Contracts.Events -> Kernel/Contracts/Contracts.Commands [any] Deny
-App/Feature/Slice/Contracts.Events -> Kernel/Handlers [any] Deny
-App/Feature/Slice/Contracts.Events -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice/Contracts.Events -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice/Contracts.Events -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice/Contracts.Events -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice/Contracts.Events -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Slice/Contracts.Events -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice/Contracts.Events -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice/Contracts.Events -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice/Contracts.Events -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 App/Feature/Slice/Contracts.Events -> Kernel/Views [any] Deny
 App/Feature/Slice/Contracts.Events -> UmpireLibraries [any] Deny
 App/Feature/Slice/Contracts.Commands -> App [any] Deny
@@ -2195,14 +2133,12 @@ App/Feature/Slice/Contracts.Commands -> Kernel [any] Deny
 App/Feature/Slice/Contracts.Commands -> Kernel/Domain [any] Deny
 App/Feature/Slice/Contracts.Commands -> Kernel/Infrastructure [any] Deny
 App/Feature/Slice/Contracts.Commands -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Contracts.Commands -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Contracts.Commands -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Slice/Contracts.Commands -> Kernel/Contracts/Contracts.Events [any] Deny
-App/Feature/Slice/Contracts.Commands -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice/Contracts.Commands -> Kernel/Handlers [any] Deny
-App/Feature/Slice/Contracts.Commands -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice/Contracts.Commands -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice/Contracts.Commands -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice/Contracts.Commands -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice/Contracts.Commands -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Slice/Contracts.Commands -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice/Contracts.Commands -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+App/Feature/Slice/Contracts.Commands -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice/Contracts.Commands -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice/Contracts.Commands -> Kernel/Views [any] Deny
 App/Feature/Slice/Contracts.Commands -> UmpireLibraries [any] Deny
 App/Feature/Slice/Handlers.Requests -> App [any] Deny
@@ -2268,14 +2204,12 @@ App/Feature/Slice/Handlers.Requests -> Kernel [any] Deny
 App/Feature/Slice/Handlers.Requests -> Kernel/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Requests -> Kernel/Infrastructure [any] Allow Internal
 App/Feature/Slice/Handlers.Requests -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Handlers.Requests -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Handlers.Requests -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Feature/Slice/Handlers.Requests -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice/Handlers.Requests -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice/Handlers.Requests -> Kernel/Handlers [any] Allow Public
-App/Feature/Slice/Handlers.Requests -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-App/Feature/Slice/Handlers.Requests -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice/Handlers.Requests -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice/Handlers.Requests -> Kernel/Handlers.Requests [any] Allow Public
+App/Feature/Slice/Handlers.Requests -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Feature/Slice/Handlers.Requests -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice/Handlers.Requests -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice/Handlers.Requests -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice/Handlers.Requests -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice/Handlers.Requests -> Kernel/Views [any] Deny
 App/Feature/Slice/Handlers.Requests -> UmpireLibraries [any] Deny
 App/Feature/Slice/Handlers.Events -> App [any] Deny
@@ -2338,14 +2272,12 @@ App/Feature/Slice/Handlers.Events -> Kernel [any] Deny
 App/Feature/Slice/Handlers.Events -> Kernel/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Events -> Kernel/Infrastructure [any] Allow Internal
 App/Feature/Slice/Handlers.Events -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Handlers.Events -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Handlers.Events -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Slice/Handlers.Events -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice/Handlers.Events -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice/Handlers.Events -> Kernel/Handlers [any] Allow Public
-App/Feature/Slice/Handlers.Events -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice/Handlers.Events -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Feature/Slice/Handlers.Events -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice/Handlers.Events -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice/Handlers.Events -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Slice/Handlers.Events -> Kernel/Handlers.Events [any] Allow Public
+App/Feature/Slice/Handlers.Events -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice/Handlers.Events -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice/Handlers.Events -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice/Handlers.Events -> Kernel/Views [any] Deny
 App/Feature/Slice/Handlers.Events -> UmpireLibraries [any] Deny
 App/Feature/Slice/Handlers.Commands -> App [any] Deny
@@ -2408,14 +2340,12 @@ App/Feature/Slice/Handlers.Commands -> Kernel [any] Deny
 App/Feature/Slice/Handlers.Commands -> Kernel/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Commands -> Kernel/Infrastructure [any] Allow Internal
 App/Feature/Slice/Handlers.Commands -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Handlers.Commands -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Handlers.Commands -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Slice/Handlers.Commands -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice/Handlers.Commands -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice/Handlers.Commands -> Kernel/Handlers [any] Allow Public
-App/Feature/Slice/Handlers.Commands -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice/Handlers.Commands -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice/Handlers.Commands -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Feature/Slice/Handlers.Commands -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice/Handlers.Commands -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Slice/Handlers.Commands -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice/Handlers.Commands -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice/Handlers.Commands -> Kernel/Handlers.Commands [any] Allow Public
+App/Feature/Slice/Handlers.Commands -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice/Handlers.Commands -> Kernel/Views [any] Deny
 App/Feature/Slice/Handlers.Commands -> UmpireLibraries [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> App [any] Deny
@@ -2481,14 +2411,12 @@ App/Feature/Slice/Handlers.Events.Hooks -> Kernel [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Infrastructure [any] Allow Internal
 App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers [any] Allow Public
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers/Handlers.Commands [any] Deny
+App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers.Events [any] Allow Public
+App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers.Commands [any] Deny
+App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice/Handlers.Events.Hooks -> Kernel/Views [any] Deny
 App/Feature/Slice/Handlers.Events.Hooks -> UmpireLibraries [any] Deny
 App/Feature/Slice/Handlers.Commands.Hooks -> App [any] Deny
@@ -2554,14 +2482,12 @@ App/Feature/Slice/Handlers.Commands.Hooks -> Kernel [any] Deny
 App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Domain [any] Allow Internal
 App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Infrastructure [any] Allow Internal
 App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Contracts/Contracts.Requests [any] Deny
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers [any] Allow Public
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers/Handlers.Requests [any] Deny
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers/Handlers.Events [any] Deny
-App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers.Requests [any] Deny
+App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers.Events [any] Deny
+App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers.Commands [any] Allow Public
+App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice/Handlers.Commands.Hooks -> Kernel/Views [any] Deny
 App/Feature/Slice/Handlers.Commands.Hooks -> UmpireLibraries [any] Deny
 App/Feature/Slice/Slice.Validators -> App [any] Deny
@@ -2631,14 +2557,12 @@ App/Feature/Slice/Slice.Validators -> Kernel [any] Deny
 App/Feature/Slice/Slice.Validators -> Kernel/Domain [any] Allow Internal
 App/Feature/Slice/Slice.Validators -> Kernel/Infrastructure [any] Deny
 App/Feature/Slice/Slice.Validators -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Slice.Validators -> Kernel/Contracts [any] Allow Public
-App/Feature/Slice/Slice.Validators -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-App/Feature/Slice/Slice.Validators -> Kernel/Contracts/Contracts.Events [any] Allow Public
-App/Feature/Slice/Slice.Validators -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-App/Feature/Slice/Slice.Validators -> Kernel/Handlers [any] Allow Public
-App/Feature/Slice/Slice.Validators -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-App/Feature/Slice/Slice.Validators -> Kernel/Handlers/Handlers.Events [any] Allow Public
-App/Feature/Slice/Slice.Validators -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+App/Feature/Slice/Slice.Validators -> Kernel/Handlers.Requests [any] Allow Public
+App/Feature/Slice/Slice.Validators -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+App/Feature/Slice/Slice.Validators -> Kernel/Handlers.Events [any] Allow Public
+App/Feature/Slice/Slice.Validators -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+App/Feature/Slice/Slice.Validators -> Kernel/Handlers.Commands [any] Allow Public
+App/Feature/Slice/Slice.Validators -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 App/Feature/Slice/Slice.Validators -> Kernel/Views [any] Deny
 App/Feature/Slice/Slice.Validators -> UmpireLibraries [any] Deny
 Definition -> App [any] Deny
@@ -2696,14 +2620,12 @@ Definition -> Kernel [any] Deny
 Definition -> Kernel/Domain [any] Deny
 Definition -> Kernel/Infrastructure [any] Deny
 Definition -> Kernel/Presenters [any] Deny
-Definition -> Kernel/Contracts [any] Deny
-Definition -> Kernel/Contracts/Contracts.Requests [any] Deny
-Definition -> Kernel/Contracts/Contracts.Events [any] Deny
-Definition -> Kernel/Contracts/Contracts.Commands [any] Deny
-Definition -> Kernel/Handlers [any] Deny
-Definition -> Kernel/Handlers/Handlers.Requests [any] Deny
-Definition -> Kernel/Handlers/Handlers.Events [any] Deny
-Definition -> Kernel/Handlers/Handlers.Commands [any] Deny
+Definition -> Kernel/Handlers.Requests [any] Deny
+Definition -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Definition -> Kernel/Handlers.Events [any] Deny
+Definition -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Definition -> Kernel/Handlers.Commands [any] Deny
+Definition -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 Definition -> Kernel/Views [any] Deny
 Definition -> UmpireLibraries [any] Allow Public
 Core -> App [any] Deny
@@ -2761,14 +2683,12 @@ Core -> Kernel [any] Allow Public
 Core -> Kernel/Domain [any] Allow Public
 Core -> Kernel/Infrastructure [any] Allow Public
 Core -> Kernel/Presenters [any] Allow Public
-Core -> Kernel/Contracts [any] Allow Public
-Core -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core -> Kernel/Handlers [any] Allow Public
-Core -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core -> Kernel/Handlers.Requests [any] Allow Public
+Core -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core -> Kernel/Handlers.Events [any] Allow Public
+Core -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core -> Kernel/Handlers.Commands [any] Allow Public
+Core -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core -> Kernel/Views [any] Allow Public
 Core -> UmpireLibraries [any] Deny
 Core/KernelParts.App -> App [any] Deny
@@ -2826,14 +2746,12 @@ Core/KernelParts.App -> Kernel [any] Allow Public
 Core/KernelParts.App -> Kernel/Domain [any] Allow Public
 Core/KernelParts.App -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.App -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.App -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.App -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.App -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.App -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.App -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.App -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.App -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.App -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.App -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.App -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.App -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.App -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.App -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.App -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.App -> Kernel/Views [any] Allow Public
 Core/KernelParts.App -> UmpireLibraries [any] Deny
 Core/KernelParts.Kernels -> App [any] Deny
@@ -2891,14 +2809,12 @@ Core/KernelParts.Kernels -> Kernel [any] Allow Public
 Core/KernelParts.Kernels -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Kernels -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Kernels -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Kernels -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Kernels -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Kernels -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Kernels -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Kernels -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Kernels -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Kernels -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Kernels -> Kernel/Views [any] Allow Public
 Core/KernelParts.Kernels -> UmpireLibraries [any] Deny
 Core/Hosts -> App [any] Deny
@@ -2956,14 +2872,12 @@ Core/Hosts -> Kernel [any] Allow Public
 Core/Hosts -> Kernel/Domain [any] Allow Public
 Core/Hosts -> Kernel/Infrastructure [any] Allow Public
 Core/Hosts -> Kernel/Presenters [any] Allow Public
-Core/Hosts -> Kernel/Contracts [any] Allow Public
-Core/Hosts -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/Hosts -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/Hosts -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/Hosts -> Kernel/Handlers [any] Allow Public
-Core/Hosts -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/Hosts -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/Hosts -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/Hosts -> Kernel/Handlers.Requests [any] Allow Public
+Core/Hosts -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/Hosts -> Kernel/Handlers.Events [any] Allow Public
+Core/Hosts -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/Hosts -> Kernel/Handlers.Commands [any] Allow Public
+Core/Hosts -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/Hosts -> Kernel/Views [any] Allow Public
 Core/Hosts -> UmpireLibraries [any] Deny
 Core/KernelParts.Operations -> App [any] Deny
@@ -3021,14 +2935,12 @@ Core/KernelParts.Operations -> Kernel [any] Allow Public
 Core/KernelParts.Operations -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Operations -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Operations -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Operations -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Operations -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Operations -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Operations -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Operations -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Operations -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Operations -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Operations -> Kernel/Views [any] Allow Public
 Core/KernelParts.Operations -> UmpireLibraries [any] Deny
 Core/KernelParts.Messages -> App [any] Deny
@@ -3086,14 +2998,12 @@ Core/KernelParts.Messages -> Kernel [any] Deny
 Core/KernelParts.Messages -> Kernel/Domain [any] Deny
 Core/KernelParts.Messages -> Kernel/Infrastructure [any] Deny
 Core/KernelParts.Messages -> Kernel/Presenters [any] Deny
-Core/KernelParts.Messages -> Kernel/Contracts [any] Deny
-Core/KernelParts.Messages -> Kernel/Contracts/Contracts.Requests [any] Deny
-Core/KernelParts.Messages -> Kernel/Contracts/Contracts.Events [any] Deny
-Core/KernelParts.Messages -> Kernel/Contracts/Contracts.Commands [any] Deny
-Core/KernelParts.Messages -> Kernel/Handlers [any] Deny
-Core/KernelParts.Messages -> Kernel/Handlers/Handlers.Requests [any] Deny
-Core/KernelParts.Messages -> Kernel/Handlers/Handlers.Events [any] Deny
-Core/KernelParts.Messages -> Kernel/Handlers/Handlers.Commands [any] Deny
+Core/KernelParts.Messages -> Kernel/Handlers.Requests [any] Deny
+Core/KernelParts.Messages -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Core/KernelParts.Messages -> Kernel/Handlers.Events [any] Deny
+Core/KernelParts.Messages -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Core/KernelParts.Messages -> Kernel/Handlers.Commands [any] Deny
+Core/KernelParts.Messages -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 Core/KernelParts.Messages -> Kernel/Views [any] Deny
 Core/KernelParts.Messages -> UmpireLibraries [any] Deny
 Core/KernelParts.Modules -> App [any] Deny
@@ -3151,14 +3061,12 @@ Core/KernelParts.Modules -> Kernel [any] Allow Public
 Core/KernelParts.Modules -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Modules -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Modules -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Modules -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Modules -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Modules -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Modules -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Modules -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Modules -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Modules -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Modules -> Kernel/Views [any] Allow Public
 Core/KernelParts.Modules -> UmpireLibraries [any] Deny
 Core/KernelParts.Scan -> App [any] Deny
@@ -3216,14 +3124,12 @@ Core/KernelParts.Scan -> Kernel [any] Allow Public
 Core/KernelParts.Scan -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Scan -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Scan -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Scan -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Scan -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Scan -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Scan -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Scan -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Scan -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Scan -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Scan -> Kernel/Views [any] Allow Public
 Core/KernelParts.Scan -> UmpireLibraries [any] Deny
 Core/KernelParts.Services -> App [any] Deny
@@ -3281,14 +3187,12 @@ Core/KernelParts.Services -> Kernel [any] Allow Public
 Core/KernelParts.Services -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Services -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Services -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Services -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Services -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Services -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Services -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Services -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Services -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Services -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Services -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Services -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Services -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Services -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Services -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Services -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Services -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Services -> Kernel/Views [any] Allow Public
 Core/KernelParts.Services -> UmpireLibraries [any] Deny
 Core/KernelParts.Utility -> App [any] Deny
@@ -3346,14 +3250,12 @@ Core/KernelParts.Utility -> Kernel [any] Allow Public
 Core/KernelParts.Utility -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Utility -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Utility -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Utility -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Utility -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Utility -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Utility -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Utility -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Utility -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Utility -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Utility -> Kernel/Views [any] Allow Public
 Core/KernelParts.Utility -> UmpireLibraries [any] Deny
 Core/KernelParts.Analyzers -> App [any] Deny
@@ -3411,14 +3313,12 @@ Core/KernelParts.Analyzers -> Kernel [any] Allow Public
 Core/KernelParts.Analyzers -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Analyzers -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Analyzers -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Analyzers -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Analyzers -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Analyzers -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Analyzers -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Analyzers -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Analyzers -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Analyzers -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Analyzers -> Kernel/Views [any] Allow Public
 Core/KernelParts.Analyzers -> UmpireLibraries [any] Deny
 Core/KernelParts.Markers -> App [any] Deny
@@ -3476,14 +3376,12 @@ Core/KernelParts.Markers -> Kernel [any] Allow Public
 Core/KernelParts.Markers -> Kernel/Domain [any] Allow Public
 Core/KernelParts.Markers -> Kernel/Infrastructure [any] Allow Public
 Core/KernelParts.Markers -> Kernel/Presenters [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Contracts [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Handlers [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Core/KernelParts.Markers -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Core/KernelParts.Markers -> Kernel/Handlers.Requests [any] Allow Public
+Core/KernelParts.Markers -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Core/KernelParts.Markers -> Kernel/Handlers.Events [any] Allow Public
+Core/KernelParts.Markers -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Core/KernelParts.Markers -> Kernel/Handlers.Commands [any] Allow Public
+Core/KernelParts.Markers -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Core/KernelParts.Markers -> Kernel/Views [any] Allow Public
 Core/KernelParts.Markers -> UmpireLibraries [any] Deny
 Views -> App [any] Deny
@@ -3541,14 +3439,12 @@ Views -> Kernel [any] Deny
 Views -> Kernel/Domain [any] Deny
 Views -> Kernel/Infrastructure [any] Deny
 Views -> Kernel/Presenters [any] Allow Public
-Views -> Kernel/Contracts [any] Deny
-Views -> Kernel/Contracts/Contracts.Requests [any] Deny
-Views -> Kernel/Contracts/Contracts.Events [any] Deny
-Views -> Kernel/Contracts/Contracts.Commands [any] Deny
-Views -> Kernel/Handlers [any] Deny
-Views -> Kernel/Handlers/Handlers.Requests [any] Deny
-Views -> Kernel/Handlers/Handlers.Events [any] Deny
-Views -> Kernel/Handlers/Handlers.Commands [any] Deny
+Views -> Kernel/Handlers.Requests [any] Deny
+Views -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Views -> Kernel/Handlers.Events [any] Deny
+Views -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Views -> Kernel/Handlers.Commands [any] Deny
+Views -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 Views -> Kernel/Views [any] Allow Public
 Views -> UmpireLibraries [any] Allow Public
 Kernel -> App [any] Deny
@@ -3606,14 +3502,12 @@ Kernel -> Views [any] Deny
 Kernel -> Kernel/Domain [any] Allow Public
 Kernel -> Kernel/Infrastructure [any] Allow Public
 Kernel -> Kernel/Presenters [any] Allow Public
-Kernel -> Kernel/Contracts [any] Allow Public
-Kernel -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Kernel -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Kernel -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Kernel -> Kernel/Handlers [any] Allow Public
-Kernel -> Kernel/Handlers/Handlers.Requests [any] Allow Public
-Kernel -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Kernel -> Kernel/Handlers/Handlers.Commands [any] Allow Public
+Kernel -> Kernel/Handlers.Requests [any] Allow Public
+Kernel -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Kernel -> Kernel/Handlers.Events [any] Allow Public
+Kernel -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Kernel -> Kernel/Handlers.Commands [any] Allow Public
+Kernel -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
 Kernel -> Kernel/Views [any] Allow Public
 Kernel -> UmpireLibraries [any] Deny
 Kernel/Domain -> App [any] Deny
@@ -3671,14 +3565,12 @@ Kernel/Domain -> Views [any] Deny
 Kernel/Domain -> Kernel [any] Allow Public
 Kernel/Domain -> Kernel/Infrastructure [any] Deny
 Kernel/Domain -> Kernel/Presenters [any] Deny
-Kernel/Domain -> Kernel/Contracts [any] Deny
-Kernel/Domain -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Domain -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Domain -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Domain -> Kernel/Handlers [any] Deny
-Kernel/Domain -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Domain -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Domain -> Kernel/Handlers/Handlers.Commands [any] Deny
+Kernel/Domain -> Kernel/Handlers.Requests [any] Deny
+Kernel/Domain -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Kernel/Domain -> Kernel/Handlers.Events [any] Deny
+Kernel/Domain -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Kernel/Domain -> Kernel/Handlers.Commands [any] Deny
+Kernel/Domain -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 Kernel/Domain -> Kernel/Views [any] Deny
 Kernel/Domain -> UmpireLibraries [any] Deny
 Kernel/Infrastructure -> App [any] Deny
@@ -3736,14 +3628,12 @@ Kernel/Infrastructure -> Views [any] Deny
 Kernel/Infrastructure -> Kernel [any] Allow Public
 Kernel/Infrastructure -> Kernel/Domain [any] Allow Public
 Kernel/Infrastructure -> Kernel/Presenters [any] Deny
-Kernel/Infrastructure -> Kernel/Contracts [any] Deny
-Kernel/Infrastructure -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Infrastructure -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Infrastructure -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Infrastructure -> Kernel/Handlers [any] Deny
-Kernel/Infrastructure -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Infrastructure -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Infrastructure -> Kernel/Handlers/Handlers.Commands [any] Deny
+Kernel/Infrastructure -> Kernel/Handlers.Requests [any] Deny
+Kernel/Infrastructure -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Kernel/Infrastructure -> Kernel/Handlers.Events [any] Deny
+Kernel/Infrastructure -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Kernel/Infrastructure -> Kernel/Handlers.Commands [any] Deny
+Kernel/Infrastructure -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 Kernel/Infrastructure -> Kernel/Views [any] Deny
 Kernel/Infrastructure -> UmpireLibraries [any] Deny
 Kernel/Presenters -> App [any] Deny
@@ -3801,536 +3691,392 @@ Kernel/Presenters -> Views [any] Deny
 Kernel/Presenters -> Kernel [any] Allow Public
 Kernel/Presenters -> Kernel/Domain [any] Deny
 Kernel/Presenters -> Kernel/Infrastructure [any] Deny
-Kernel/Presenters -> Kernel/Contracts [any] Deny
-Kernel/Presenters -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Kernel/Presenters -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Kernel/Presenters -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Presenters -> Kernel/Handlers [any] Deny
-Kernel/Presenters -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Presenters -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Kernel/Presenters -> Kernel/Handlers/Handlers.Commands [any] Deny
+Kernel/Presenters -> Kernel/Handlers.Requests [any] Deny
+Kernel/Presenters -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Kernel/Presenters -> Kernel/Handlers.Events [any] Allow Public
+Kernel/Presenters -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Kernel/Presenters -> Kernel/Handlers.Commands [any] Deny
+Kernel/Presenters -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 Kernel/Presenters -> Kernel/Views [any] Deny
 Kernel/Presenters -> UmpireLibraries [any] Deny
-Kernel/Contracts -> App [any] Deny
-Kernel/Contracts -> App/MessagesComponent [any] Deny
-Kernel/Contracts -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-Kernel/Contracts -> App/Host [any] Deny
-Kernel/Contracts -> App/Pack [any] Deny
-Kernel/Contracts -> App/Plugin [any] Deny
-Kernel/Contracts -> App/Plugin/Module.Settings [any] Deny
-Kernel/Contracts -> App/Plugin/Domain [any] Deny
-Kernel/Contracts -> App/Plugin/Domain/Domain.Shared [any] Deny
-Kernel/Contracts -> App/Plugin/Infrastructure [any] Deny
-Kernel/Contracts -> App/Plugin/Presenters [any] Deny
-Kernel/Contracts -> App/Plugin/Contracts [any] Allow Public
-Kernel/Contracts -> App/Plugin/Contracts/Contracts.Requests [any] Deny
-Kernel/Contracts -> App/Plugin/Contracts/Contracts.Events [any] Deny
-Kernel/Contracts -> App/Plugin/Contracts/Contracts.Commands [any] Deny
-Kernel/Contracts -> App/Plugin/Handlers [any] Deny
-Kernel/Contracts -> App/Plugin/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts -> App/Plugin/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts -> App/Plugin/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts -> App/Feature [any] Deny
-Kernel/Contracts -> App/Feature/Module.Settings [any] Deny
-Kernel/Contracts -> App/Feature/Domain [any] Deny
-Kernel/Contracts -> App/Feature/Domain/Domain.Shared [any] Deny
-Kernel/Contracts -> App/Feature/Infrastructure [any] Deny
-Kernel/Contracts -> App/Feature/Presenters [any] Deny
-Kernel/Contracts -> App/Feature/Slice.Shared [any] Deny
-Kernel/Contracts -> App/Feature/Slice [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Contracts.Requests [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Contracts.Events [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Contracts.Commands [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Handlers.Requests [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Handlers.Events [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Handlers.Commands [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Contracts -> Definition [any] Deny
-Kernel/Contracts -> Core [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.App [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Contracts -> Core/Hosts [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Messages [any] Deny
-Kernel/Contracts -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Services [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Contracts -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Contracts -> Views [any] Deny
-Kernel/Contracts -> Kernel [any] Allow Public
-Kernel/Contracts -> Kernel/Domain [any] Deny
-Kernel/Contracts -> Kernel/Infrastructure [any] Deny
-Kernel/Contracts -> Kernel/Presenters [any] Deny
-Kernel/Contracts -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Contracts -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Contracts -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Contracts -> Kernel/Handlers [any] Deny
-Kernel/Contracts -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts -> Kernel/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts -> Kernel/Views [any] Deny
-Kernel/Contracts -> UmpireLibraries [any] Deny
-Kernel/Contracts/Contracts.Requests -> App [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/MessagesComponent [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> App/Host [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Pack [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Module.Settings [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Domain [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Presenters [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Contracts [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Contracts/Contracts.Requests [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Contracts/Contracts.Events [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Contracts/Contracts.Commands [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Module.Settings [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Domain [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Domain/Domain.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> App/Feature/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Presenters [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Contracts.Requests [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Contracts.Events [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Contracts.Commands [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts/Contracts.Requests -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Contracts/Contracts.Requests -> Definition [any] Deny
-Kernel/Contracts/Contracts.Requests -> Core [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.App [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/Hosts [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Messages [any] Deny
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Services [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Views [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel [any] Allow Public
-Kernel/Contracts/Contracts.Requests -> Kernel/Domain [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Presenters [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Contracts [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Handlers [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Requests -> Kernel/Views [any] Deny
-Kernel/Contracts/Contracts.Requests -> UmpireLibraries [any] Deny
-Kernel/Contracts/Contracts.Events -> App [any] Deny
-Kernel/Contracts/Contracts.Events -> App/MessagesComponent [any] Deny
-Kernel/Contracts/Contracts.Events -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-Kernel/Contracts/Contracts.Events -> App/Host [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Pack [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Module.Settings [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Domain [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Events -> App/Plugin/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Presenters [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Contracts [any] Allow Public
-Kernel/Contracts/Contracts.Events -> App/Plugin/Contracts/Contracts.Requests [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
-Kernel/Contracts/Contracts.Events -> App/Plugin/Contracts/Contracts.Commands [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Module.Settings [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Domain [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Domain/Domain.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Events -> App/Feature/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Presenters [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Contracts.Requests [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Contracts.Events [any] Allow Public
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Contracts.Commands [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts/Contracts.Events -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Contracts/Contracts.Events -> Definition [any] Deny
-Kernel/Contracts/Contracts.Events -> Core [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.App [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/Hosts [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Messages [any] Deny
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Services [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Views [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel [any] Allow Public
-Kernel/Contracts/Contracts.Events -> Kernel/Domain [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Presenters [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Contracts [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Handlers [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Events -> Kernel/Views [any] Deny
-Kernel/Contracts/Contracts.Events -> UmpireLibraries [any] Deny
-Kernel/Contracts/Contracts.Commands -> App [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/MessagesComponent [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> App/Host [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Pack [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Module.Settings [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Domain [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Presenters [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Contracts [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Contracts/Contracts.Requests [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Contracts/Contracts.Events [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Module.Settings [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Domain [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Domain/Domain.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> App/Feature/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Presenters [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice.Shared [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Contracts.Requests [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Contracts.Events [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Contracts.Commands [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Contracts/Contracts.Commands -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Contracts/Contracts.Commands -> Definition [any] Deny
-Kernel/Contracts/Contracts.Commands -> Core [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.App [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/Hosts [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Messages [any] Deny
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Services [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Views [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel [any] Allow Public
-Kernel/Contracts/Contracts.Commands -> Kernel/Domain [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Infrastructure [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Presenters [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Contracts [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Handlers [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Handlers/Handlers.Commands [any] Deny
-Kernel/Contracts/Contracts.Commands -> Kernel/Views [any] Deny
-Kernel/Contracts/Contracts.Commands -> UmpireLibraries [any] Deny
-Kernel/Handlers -> App [any] Deny
-Kernel/Handlers -> App/MessagesComponent [any] Deny
-Kernel/Handlers -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
-Kernel/Handlers -> App/Host [any] Deny
-Kernel/Handlers -> App/Pack [any] Deny
-Kernel/Handlers -> App/Plugin [any] Deny
-Kernel/Handlers -> App/Plugin/Module.Settings [any] Deny
-Kernel/Handlers -> App/Plugin/Domain [any] Deny
-Kernel/Handlers -> App/Plugin/Domain/Domain.Shared [any] Deny
-Kernel/Handlers -> App/Plugin/Infrastructure [any] Deny
-Kernel/Handlers -> App/Plugin/Presenters [any] Deny
-Kernel/Handlers -> App/Plugin/Contracts [any] Deny
-Kernel/Handlers -> App/Plugin/Contracts/Contracts.Requests [any] Deny
-Kernel/Handlers -> App/Plugin/Contracts/Contracts.Events [any] Deny
-Kernel/Handlers -> App/Plugin/Contracts/Contracts.Commands [any] Deny
-Kernel/Handlers -> App/Plugin/Handlers [any] Allow Public
-Kernel/Handlers -> App/Plugin/Handlers/Handlers.Requests [any] Deny
-Kernel/Handlers -> App/Plugin/Handlers/Handlers.Events [any] Deny
-Kernel/Handlers -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers -> App/Plugin/Handlers/Handlers.Commands [any] Deny
-Kernel/Handlers -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers -> App/Feature [any] Deny
-Kernel/Handlers -> App/Feature/Module.Settings [any] Deny
-Kernel/Handlers -> App/Feature/Domain [any] Deny
-Kernel/Handlers -> App/Feature/Domain/Domain.Shared [any] Deny
-Kernel/Handlers -> App/Feature/Infrastructure [any] Deny
-Kernel/Handlers -> App/Feature/Presenters [any] Deny
-Kernel/Handlers -> App/Feature/Slice.Shared [any] Deny
-Kernel/Handlers -> App/Feature/Slice [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Contracts.Requests [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Contracts.Events [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Contracts.Commands [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Handlers.Requests [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Handlers.Events [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Handlers.Commands [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Handlers -> Definition [any] Deny
-Kernel/Handlers -> Core [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.App [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Handlers -> Core/Hosts [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Messages [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Services [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Handlers -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Handlers -> Views [any] Deny
-Kernel/Handlers -> Kernel [any] Allow Public
-Kernel/Handlers -> Kernel/Domain [any] Deny
-Kernel/Handlers -> Kernel/Infrastructure [any] Deny
-Kernel/Handlers -> Kernel/Presenters [any] Deny
-Kernel/Handlers -> Kernel/Contracts [any] Deny
-Kernel/Handlers -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Handlers -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Handlers -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Handlers -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Handlers -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Handlers -> Kernel/Handlers/Handlers.Commands [any] Deny
-Kernel/Handlers -> Kernel/Views [any] Deny
-Kernel/Handlers -> UmpireLibraries [any] Deny
-Kernel/Handlers/Handlers.Requests -> App [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/MessagesComponent [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Host [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Pack [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Plugin [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Module.Settings [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Domain [any] Allow Internal
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Infrastructure [any] Allow Internal
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Presenters [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Contracts [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Contracts/Contracts.Requests [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Requests [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Events [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Module.Settings [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Domain [any] Allow Internal
-Kernel/Handlers/Handlers.Requests -> App/Feature/Domain/Domain.Shared [any] Allow Internal
-Kernel/Handlers/Handlers.Requests -> App/Feature/Infrastructure [any] Allow Internal
-Kernel/Handlers/Handlers.Requests -> App/Feature/Presenters [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice.Shared [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Contracts.Requests [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Contracts.Events [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Contracts.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Handlers.Requests [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Handlers.Events [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Handlers.Commands [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers/Handlers.Requests -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Handlers/Handlers.Requests -> Definition [any] Deny
-Kernel/Handlers/Handlers.Requests -> Core [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.App [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/Hosts [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Messages [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Services [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Views [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Kernel/Domain [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Infrastructure [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Presenters [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Contracts [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Kernel/Handlers/Handlers.Requests -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Handlers [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Handlers/Handlers.Commands [any] Deny
-Kernel/Handlers/Handlers.Requests -> Kernel/Views [any] Deny
-Kernel/Handlers/Handlers.Requests -> UmpireLibraries [any] Deny
-Kernel/Handlers/Handlers.Events -> App [any] Deny
-Kernel/Handlers/Handlers.Events -> App/MessagesComponent [any] Deny
-Kernel/Handlers/Handlers.Events -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Host [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Pack [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin/Module.Settings [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin/Domain [any] Allow Internal
-Kernel/Handlers/Handlers.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
-Kernel/Handlers/Handlers.Events -> App/Plugin/Infrastructure [any] Allow Internal
-Kernel/Handlers/Handlers.Events -> App/Plugin/Presenters [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin/Contracts [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Plugin/Contracts/Contracts.Requests [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Requests [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Events [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Module.Settings [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Domain [any] Allow Internal
-Kernel/Handlers/Handlers.Events -> App/Feature/Domain/Domain.Shared [any] Allow Internal
-Kernel/Handlers/Handlers.Events -> App/Feature/Infrastructure [any] Allow Internal
-Kernel/Handlers/Handlers.Events -> App/Feature/Presenters [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice.Shared [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Contracts.Requests [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Contracts.Events [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Contracts.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Handlers.Requests [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Handlers.Events [any] Allow Public
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Handlers.Commands [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers/Handlers.Events -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Handlers/Handlers.Events -> Definition [any] Deny
-Kernel/Handlers/Handlers.Events -> Core [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.App [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/Hosts [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Messages [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Services [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Views [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Kernel/Domain [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Infrastructure [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Presenters [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Contracts [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Kernel/Handlers/Handlers.Events -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Handlers [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Handlers/Handlers.Commands [any] Deny
-Kernel/Handlers/Handlers.Events -> Kernel/Views [any] Deny
-Kernel/Handlers/Handlers.Events -> UmpireLibraries [any] Deny
-Kernel/Handlers/Handlers.Commands -> App [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/MessagesComponent [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Host [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Pack [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Module.Settings [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Domain [any] Allow Internal
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Infrastructure [any] Allow Internal
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Presenters [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Contracts [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Contracts/Contracts.Requests [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Requests [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Events [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Module.Settings [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Domain [any] Allow Internal
-Kernel/Handlers/Handlers.Commands -> App/Feature/Domain/Domain.Shared [any] Allow Internal
-Kernel/Handlers/Handlers.Commands -> App/Feature/Infrastructure [any] Allow Internal
-Kernel/Handlers/Handlers.Commands -> App/Feature/Presenters [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice.Shared [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Contracts.Requests [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Contracts.Events [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Contracts.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Handlers.Requests [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Handlers.Events [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Handlers.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
-Kernel/Handlers/Handlers.Commands -> App/Feature/Slice/Slice.Validators [any] Deny
-Kernel/Handlers/Handlers.Commands -> Definition [any] Deny
-Kernel/Handlers/Handlers.Commands -> Core [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.App [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Kernels [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/Hosts [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Operations [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Messages [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Modules [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Scan [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Services [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Utility [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Analyzers [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Core/KernelParts.Markers [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Views [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Kernel/Domain [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Infrastructure [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Presenters [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Contracts [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Contracts/Contracts.Requests [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Contracts/Contracts.Events [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Contracts/Contracts.Commands [any] Allow Public
-Kernel/Handlers/Handlers.Commands -> Kernel/Handlers [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Handlers/Handlers.Events [any] Deny
-Kernel/Handlers/Handlers.Commands -> Kernel/Views [any] Deny
-Kernel/Handlers/Handlers.Commands -> UmpireLibraries [any] Deny
+Kernel/Handlers.Requests -> App [any] Deny
+Kernel/Handlers.Requests -> App/MessagesComponent [any] Deny
+Kernel/Handlers.Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+Kernel/Handlers.Requests -> App/Host [any] Deny
+Kernel/Handlers.Requests -> App/Pack [any] Deny
+Kernel/Handlers.Requests -> App/Plugin [any] Deny
+Kernel/Handlers.Requests -> App/Plugin/Module.Settings [any] Deny
+Kernel/Handlers.Requests -> App/Plugin/Domain [any] Allow Internal
+Kernel/Handlers.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Requests -> App/Plugin/Infrastructure [any] Allow Internal
+Kernel/Handlers.Requests -> App/Plugin/Presenters [any] Deny
+Kernel/Handlers.Requests -> App/Plugin/Contracts [any] Allow Public
+Kernel/Handlers.Requests -> App/Plugin/Contracts/Contracts.Requests [any] Allow Public
+Kernel/Handlers.Requests -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
+Kernel/Handlers.Requests -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Requests -> App/Plugin/Handlers [any] Allow Public
+Kernel/Handlers.Requests -> App/Plugin/Handlers/Handlers.Requests [any] Allow Public
+Kernel/Handlers.Requests -> App/Plugin/Handlers/Handlers.Events [any] Deny
+Kernel/Handlers.Requests -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
+Kernel/Handlers.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Requests -> App/Feature [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Module.Settings [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Domain [any] Allow Internal
+Kernel/Handlers.Requests -> App/Feature/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Requests -> App/Feature/Infrastructure [any] Allow Internal
+Kernel/Handlers.Requests -> App/Feature/Presenters [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Slice.Shared [any] Allow Public
+Kernel/Handlers.Requests -> App/Feature/Slice [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Slice/Contracts.Requests [any] Allow Public
+Kernel/Handlers.Requests -> App/Feature/Slice/Contracts.Events [any] Allow Public
+Kernel/Handlers.Requests -> App/Feature/Slice/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Requests -> App/Feature/Slice/Handlers.Requests [any] Allow Public
+Kernel/Handlers.Requests -> App/Feature/Slice/Handlers.Events [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Slice/Handlers.Commands [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Requests -> App/Feature/Slice/Slice.Validators [any] Deny
+Kernel/Handlers.Requests -> Definition [any] Deny
+Kernel/Handlers.Requests -> Core [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.App [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Kernels [any] Allow Public
+Kernel/Handlers.Requests -> Core/Hosts [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Operations [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Messages [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Modules [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Scan [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Services [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Utility [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Analyzers [any] Allow Public
+Kernel/Handlers.Requests -> Core/KernelParts.Markers [any] Allow Public
+Kernel/Handlers.Requests -> Views [any] Deny
+Kernel/Handlers.Requests -> Kernel [any] Allow Public
+Kernel/Handlers.Requests -> Kernel/Domain [any] Deny
+Kernel/Handlers.Requests -> Kernel/Infrastructure [any] Deny
+Kernel/Handlers.Requests -> Kernel/Presenters [any] Deny
+Kernel/Handlers.Requests -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Kernel/Handlers.Requests -> Kernel/Handlers.Events [any] Deny
+Kernel/Handlers.Requests -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Kernel/Handlers.Requests -> Kernel/Handlers.Commands [any] Deny
+Kernel/Handlers.Requests -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
+Kernel/Handlers.Requests -> Kernel/Views [any] Deny
+Kernel/Handlers.Requests -> UmpireLibraries [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/MessagesComponent [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Host [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Pack [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Module.Settings [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Domain [any] Allow Internal
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Infrastructure [any] Allow Internal
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Presenters [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Contracts [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Contracts/Contracts.Requests [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Handlers [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Handlers/Handlers.Requests [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Handlers/Handlers.Events [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Module.Settings [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Domain [any] Allow Internal
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Infrastructure [any] Allow Internal
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Presenters [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice.Shared [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Contracts.Requests [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Contracts.Events [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Handlers.Requests [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Handlers.Events [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Handlers.Commands [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> App/Feature/Slice/Slice.Validators [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Definition [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Core [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.App [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Kernels [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/Hosts [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Operations [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Messages [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Modules [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Scan [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Services [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Utility [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Analyzers [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Core/KernelParts.Markers [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Views [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel [any] Allow Public
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Domain [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Infrastructure [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Presenters [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Handlers.Requests [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Handlers.Events [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Handlers.Commands [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> Kernel/Views [any] Deny
+Kernel/Handlers.Requests/Contracts.Requests -> UmpireLibraries [any] Deny
+Kernel/Handlers.Events -> App [any] Deny
+Kernel/Handlers.Events -> App/MessagesComponent [any] Deny
+Kernel/Handlers.Events -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+Kernel/Handlers.Events -> App/Host [any] Deny
+Kernel/Handlers.Events -> App/Pack [any] Deny
+Kernel/Handlers.Events -> App/Plugin [any] Deny
+Kernel/Handlers.Events -> App/Plugin/Module.Settings [any] Deny
+Kernel/Handlers.Events -> App/Plugin/Domain [any] Allow Internal
+Kernel/Handlers.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Events -> App/Plugin/Infrastructure [any] Allow Internal
+Kernel/Handlers.Events -> App/Plugin/Presenters [any] Deny
+Kernel/Handlers.Events -> App/Plugin/Contracts [any] Allow Public
+Kernel/Handlers.Events -> App/Plugin/Contracts/Contracts.Requests [any] Deny
+Kernel/Handlers.Events -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
+Kernel/Handlers.Events -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Events -> App/Plugin/Handlers [any] Allow Public
+Kernel/Handlers.Events -> App/Plugin/Handlers/Handlers.Requests [any] Deny
+Kernel/Handlers.Events -> App/Plugin/Handlers/Handlers.Events [any] Allow Public
+Kernel/Handlers.Events -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
+Kernel/Handlers.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Events -> App/Feature [any] Deny
+Kernel/Handlers.Events -> App/Feature/Module.Settings [any] Deny
+Kernel/Handlers.Events -> App/Feature/Domain [any] Allow Internal
+Kernel/Handlers.Events -> App/Feature/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Events -> App/Feature/Infrastructure [any] Allow Internal
+Kernel/Handlers.Events -> App/Feature/Presenters [any] Deny
+Kernel/Handlers.Events -> App/Feature/Slice.Shared [any] Allow Public
+Kernel/Handlers.Events -> App/Feature/Slice [any] Deny
+Kernel/Handlers.Events -> App/Feature/Slice/Contracts.Requests [any] Deny
+Kernel/Handlers.Events -> App/Feature/Slice/Contracts.Events [any] Allow Public
+Kernel/Handlers.Events -> App/Feature/Slice/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Events -> App/Feature/Slice/Handlers.Requests [any] Deny
+Kernel/Handlers.Events -> App/Feature/Slice/Handlers.Events [any] Allow Public
+Kernel/Handlers.Events -> App/Feature/Slice/Handlers.Commands [any] Deny
+Kernel/Handlers.Events -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Events -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Events -> App/Feature/Slice/Slice.Validators [any] Deny
+Kernel/Handlers.Events -> Definition [any] Deny
+Kernel/Handlers.Events -> Core [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.App [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Kernels [any] Allow Public
+Kernel/Handlers.Events -> Core/Hosts [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Operations [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Messages [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Modules [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Scan [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Services [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Utility [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Analyzers [any] Allow Public
+Kernel/Handlers.Events -> Core/KernelParts.Markers [any] Allow Public
+Kernel/Handlers.Events -> Views [any] Deny
+Kernel/Handlers.Events -> Kernel [any] Allow Public
+Kernel/Handlers.Events -> Kernel/Domain [any] Deny
+Kernel/Handlers.Events -> Kernel/Infrastructure [any] Deny
+Kernel/Handlers.Events -> Kernel/Presenters [any] Deny
+Kernel/Handlers.Events -> Kernel/Handlers.Requests [any] Deny
+Kernel/Handlers.Events -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Kernel/Handlers.Events -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Kernel/Handlers.Events -> Kernel/Handlers.Commands [any] Deny
+Kernel/Handlers.Events -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
+Kernel/Handlers.Events -> Kernel/Views [any] Deny
+Kernel/Handlers.Events -> UmpireLibraries [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/MessagesComponent [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Host [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Pack [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Module.Settings [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Domain [any] Allow Internal
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Infrastructure [any] Allow Internal
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Presenters [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Contracts [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Contracts/Contracts.Requests [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Handlers [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Handlers/Handlers.Requests [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Handlers/Handlers.Events [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Module.Settings [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Domain [any] Allow Internal
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Infrastructure [any] Allow Internal
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Presenters [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice.Shared [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Contracts.Requests [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Contracts.Events [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Handlers.Requests [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Handlers.Events [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Handlers.Commands [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> App/Feature/Slice/Slice.Validators [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Definition [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Core [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.App [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Kernels [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/Hosts [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Operations [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Messages [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Modules [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Scan [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Services [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Utility [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Analyzers [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Core/KernelParts.Markers [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Views [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel [any] Allow Public
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Domain [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Infrastructure [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Presenters [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Handlers.Requests [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Handlers.Events [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Handlers.Commands [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> Kernel/Views [any] Deny
+Kernel/Handlers.Events/Contracts.Events -> UmpireLibraries [any] Deny
+Kernel/Handlers.Commands -> App [any] Deny
+Kernel/Handlers.Commands -> App/MessagesComponent [any] Deny
+Kernel/Handlers.Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+Kernel/Handlers.Commands -> App/Host [any] Deny
+Kernel/Handlers.Commands -> App/Pack [any] Deny
+Kernel/Handlers.Commands -> App/Plugin [any] Deny
+Kernel/Handlers.Commands -> App/Plugin/Module.Settings [any] Deny
+Kernel/Handlers.Commands -> App/Plugin/Domain [any] Allow Internal
+Kernel/Handlers.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Commands -> App/Plugin/Infrastructure [any] Allow Internal
+Kernel/Handlers.Commands -> App/Plugin/Presenters [any] Deny
+Kernel/Handlers.Commands -> App/Plugin/Contracts [any] Allow Public
+Kernel/Handlers.Commands -> App/Plugin/Contracts/Contracts.Requests [any] Deny
+Kernel/Handlers.Commands -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
+Kernel/Handlers.Commands -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Commands -> App/Plugin/Handlers [any] Allow Public
+Kernel/Handlers.Commands -> App/Plugin/Handlers/Handlers.Requests [any] Deny
+Kernel/Handlers.Commands -> App/Plugin/Handlers/Handlers.Events [any] Deny
+Kernel/Handlers.Commands -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Allow Public
+Kernel/Handlers.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Commands -> App/Feature [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Module.Settings [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Domain [any] Allow Internal
+Kernel/Handlers.Commands -> App/Feature/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Commands -> App/Feature/Infrastructure [any] Allow Internal
+Kernel/Handlers.Commands -> App/Feature/Presenters [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Slice.Shared [any] Allow Public
+Kernel/Handlers.Commands -> App/Feature/Slice [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Slice/Contracts.Requests [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Slice/Contracts.Events [any] Allow Public
+Kernel/Handlers.Commands -> App/Feature/Slice/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Commands -> App/Feature/Slice/Handlers.Requests [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Slice/Handlers.Events [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Slice/Handlers.Commands [any] Allow Public
+Kernel/Handlers.Commands -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Commands -> App/Feature/Slice/Slice.Validators [any] Deny
+Kernel/Handlers.Commands -> Definition [any] Deny
+Kernel/Handlers.Commands -> Core [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.App [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Kernels [any] Allow Public
+Kernel/Handlers.Commands -> Core/Hosts [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Operations [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Messages [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Modules [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Scan [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Services [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Utility [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Analyzers [any] Allow Public
+Kernel/Handlers.Commands -> Core/KernelParts.Markers [any] Allow Public
+Kernel/Handlers.Commands -> Views [any] Deny
+Kernel/Handlers.Commands -> Kernel [any] Allow Public
+Kernel/Handlers.Commands -> Kernel/Domain [any] Deny
+Kernel/Handlers.Commands -> Kernel/Infrastructure [any] Deny
+Kernel/Handlers.Commands -> Kernel/Presenters [any] Deny
+Kernel/Handlers.Commands -> Kernel/Handlers.Requests [any] Deny
+Kernel/Handlers.Commands -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Kernel/Handlers.Commands -> Kernel/Handlers.Events [any] Deny
+Kernel/Handlers.Commands -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Kernel/Handlers.Commands -> Kernel/Handlers.Commands/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Commands -> Kernel/Views [any] Deny
+Kernel/Handlers.Commands -> UmpireLibraries [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/MessagesComponent [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Host [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Pack [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Module.Settings [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Domain [any] Allow Internal
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Infrastructure [any] Allow Internal
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Presenters [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Contracts [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Contracts/Contracts.Requests [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Contracts/Contracts.Events [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Contracts/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Handlers [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Handlers/Handlers.Requests [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Handlers/Handlers.Events [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Handlers/Handlers.Events/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Plugin/Handlers/Handlers.Commands/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Module.Settings [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Domain [any] Allow Internal
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Domain/Domain.Shared [any] Allow Internal
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Infrastructure [any] Allow Internal
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Presenters [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice.Shared [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Contracts.Requests [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Contracts.Events [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Contracts.Commands [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Handlers.Requests [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Handlers.Events [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Handlers.Commands [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Handlers.Events.Hooks [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Handlers.Commands.Hooks [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> App/Feature/Slice/Slice.Validators [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Definition [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Core [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.App [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Kernels [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/Hosts [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Operations [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Messages [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Modules [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Scan [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Services [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Utility [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Analyzers [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Core/KernelParts.Markers [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Views [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel [any] Allow Public
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Domain [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Infrastructure [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Presenters [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Handlers.Requests [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Handlers.Requests/Contracts.Requests [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Handlers.Events [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Handlers.Events/Contracts.Events [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Handlers.Commands [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> Kernel/Views [any] Deny
+Kernel/Handlers.Commands/Contracts.Commands -> UmpireLibraries [any] Deny
 Kernel/Views -> App [any] Deny
 Kernel/Views -> App/MessagesComponent [any] Deny
 Kernel/Views -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -4387,12 +4133,10 @@ Kernel/Views -> Kernel [any] Allow Public
 Kernel/Views -> Kernel/Domain [any] Deny
 Kernel/Views -> Kernel/Infrastructure [any] Deny
 Kernel/Views -> Kernel/Presenters [any] Allow Public
-Kernel/Views -> Kernel/Contracts [any] Deny
-Kernel/Views -> Kernel/Contracts/Contracts.Requests [any] Allow Public
-Kernel/Views -> Kernel/Contracts/Contracts.Events [any] Allow Public
-Kernel/Views -> Kernel/Contracts/Contracts.Commands [any] Deny
-Kernel/Views -> Kernel/Handlers [any] Deny
-Kernel/Views -> Kernel/Handlers/Handlers.Requests [any] Deny
-Kernel/Views -> Kernel/Handlers/Handlers.Events [any] Allow Public
-Kernel/Views -> Kernel/Handlers/Handlers.Commands [any] Deny
+Kernel/Views -> Kernel/Handlers.Requests [any] Deny
+Kernel/Views -> Kernel/Handlers.Requests/Contracts.Requests [any] Allow Public
+Kernel/Views -> Kernel/Handlers.Events [any] Allow Public
+Kernel/Views -> Kernel/Handlers.Events/Contracts.Events [any] Allow Public
+Kernel/Views -> Kernel/Handlers.Commands [any] Deny
+Kernel/Views -> Kernel/Handlers.Commands/Contracts.Commands [any] Deny
 Kernel/Views -> UmpireLibraries [any] Allow Public

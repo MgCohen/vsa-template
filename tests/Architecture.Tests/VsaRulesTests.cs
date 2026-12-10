@@ -135,7 +135,7 @@ public sealed class VsaRulesTests {
         Assert.That(kind.IsAssignableTo(typeof(Layer)), Is.False);
     }
 
-    [TestCase("/_/packs/Vsa/Kernel/Commands/ICommand.cs", "Contracts.Commands", "Kernel")]
+    [TestCase("/_/packs/Vsa/Kernel/Commands/ICommand.cs", "Handlers.Commands", "Kernel")]
     [TestCase("/_/packs/Vsa/Kernel/Commands/CommandHandler.cs", "Handlers.Commands", "Kernel")]
     [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
@@ -170,7 +170,7 @@ public sealed class VsaRulesTests {
 
         var bindings = Resolved.Place([order, sender], block);
 
-        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Contracts.Commands"));
+        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Handlers.Commands"));
         Assert.That(Resolved.DecisionFor(bindings.Of(order.FullName)!, bindings.Of(sender.FullName)!).Permission, Is.EqualTo(Permission.Deny));
     }
 
