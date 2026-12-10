@@ -153,7 +153,7 @@ public sealed class UmpireToolTests {
         Dotnet.Run(folder, toolEnv,
             ["tool", "exec", $"Umpire.Cli@{LocalFeed.Version}", "--add-source", LocalFeed.Path, "-y", "--", .. args]);
 
-    void AddPackVariant(string app, string hostNamespace = "Umpire.Hosts.Web", string host = "WebHost") {
+    void AddPackVariant(string app) {
         Tool(app, "add", "pack", "Ecs").EnsureSuccess();
         File.WriteAllText(Path.Combine(app, "App", "ShopApp.cs"), $"""
             namespace Shop.Host;
@@ -163,8 +163,8 @@ public sealed class UmpireToolTests {
 
             public class ShopApp : App<EcsKernel>;
             """);
-        File.WriteAllText(Path.Combine(app, "App", "Program.cs"), $"""
-            return await Umpire.Kernels.AppBuilder<Shop.Host.ShopApp>.WithHost(new {hostNamespace}.{host}(args)).Run();
+        File.WriteAllText(Path.Combine(app, "App", "Program.cs"), """
+            return await Umpire.Kernels.AppBuilder<Shop.Host.ShopApp>.WithHost(new Umpire.Hosts.Web.WebHost(args)).Run();
             """);
     }
 

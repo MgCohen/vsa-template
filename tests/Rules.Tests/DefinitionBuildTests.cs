@@ -48,9 +48,9 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Build().Output, Does.Contain("warning UMP020303"));
     }
 
-    [TestCase("<TargetFramework>net8.0</TargetFramework>", "Exe")]
-    public void A_root_with_another_target_builds_its_definition(string target, string output) {
-        WriteRoot($"{target}<OutputType>{output}</OutputType>");
+    [Test]
+    public void A_net8_root_builds_its_definition() {
+        WriteRoot("<TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType>");
 
         var build = Build();
 
@@ -90,13 +90,13 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Definitions("Tools.Definition.dll"), Is.Not.Empty);
     }
 
-    [TestCase("Definition/ShopDefinition.cs", "warning UMP030308")]
-    public void A_definition_with_no_definition_project_gives_a_finding(string file, string finding) {
+    [Test]
+    public void A_definition_with_no_definition_project_gives_a_finding() {
         DeleteDefinition();
         Write("Shop.csproj", RootWithDefinitionPackage);
-        Write(file, Failing);
+        Write("Definition/ShopDefinition.cs", Failing);
 
-        Assert.That(Build().Output, Does.Contain(finding));
+        Assert.That(Build().Output, Does.Contain("warning UMP030308"));
     }
 
     IReadOnlyList<string> Definitions(string pattern) =>
