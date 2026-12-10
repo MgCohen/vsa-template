@@ -41,6 +41,16 @@ The worker is the session that does the task. The parent is the session or the p
 - A red CI run of the trunk stops other merges. Run its failed job again one time (`gh run rerun <run> --failed`). If it stays red, correct it first.
 - The inner loop (`docs/testing.md`) is not a gate. Use it for a fast answer during the work.
 - A second local full set of a commit that passed is not permitted. This applies to each script, each branch level and each session.
+- A task that needs unmerged work starts from the branch of that pull request. Each other task starts from the trunk. The parent merges such a pull request only after the pull request below it.
+- The last line of each turn of a session is one state line. It tells the parent, and the trace of the task, why the turn ended:
+
+  ```text
+  STATE: done
+  STATE: question for user
+  STATE: question for <session>
+  STATE: wait for <session or run>
+  ```
+
 - One pull request has one review. The reviewer reads the diff against the task, and gives each finding with a file and a line.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
 - Each pull request holds the `State/` files of its own build: after the build, `git status` shows no change in a `State/` folder. CI fails a commit if its build changes a `State/` file. Never edit a `State/` file by hand.
