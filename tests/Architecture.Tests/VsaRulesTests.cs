@@ -165,12 +165,12 @@ public sealed class VsaRulesTests {
     public void A_domain_use_of_a_request_sender_in_the_VSA_runtime_DLL_is_denied() {
         var block = Path.GetFullPath("Demo");
         var sender = new TypeFacts("Umpire.Vsa.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa",
-            new Source("/_/packs/Vsa/Kernel/Commands/ICommand.cs", 1), [], [], [], []);
+            new Source("/_/packs/Vsa/Kernel/Commands/ICommand.cs", 1), ["Umpire.Vsa.Commands.ICommand`1"], [], [], []);
         var order = AppType(block, "Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs") with { Mentions = [sender.FullName] };
 
         var bindings = Resolved.Place([order, sender], block);
 
-        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Handlers.Commands"));
+        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Contracts.Commands"));
         Assert.That(Resolved.DecisionFor(bindings.Of(order.FullName)!, bindings.Of(sender.FullName)!).Permission, Is.EqualTo(Permission.Deny));
     }
 
