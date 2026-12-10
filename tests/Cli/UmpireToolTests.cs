@@ -2,16 +2,18 @@ using Tests.Shared;
 
 namespace Cli.Tests;
 
+[Parallelizable(ParallelScope.Children)]
+[FixtureLifeCycle(LifeCycle.InstancePerTestCase)]
 [Category("Package")]
 public sealed class UmpireToolTests {
     static readonly string[] scaffoldNames = ["Hello", "Shop"];
 
-    string scaffolds = "";
+    static string scaffolds = "";
+    static Dictionary<string, string> env = [];
     string root = "";
-    Dictionary<string, string> env = [];
 
     [OneTimeSetUp]
-    public void MakeScaffolds() {
+    public static void MakeScaffolds() {
         scaffolds = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);
         env = ToolEnv(Path.Combine(scaffolds, "home"));
         foreach (var name in scaffoldNames) {
@@ -21,7 +23,7 @@ public sealed class UmpireToolTests {
     }
 
     [OneTimeTearDown]
-    public void DeleteScaffolds() => TempFolder.Delete(scaffolds);
+    public static void DeleteScaffolds() => TempFolder.Delete(scaffolds);
 
     [SetUp]
     public void SetUp() => root = TempFolder.Stable(TestContext.CurrentContext.Test.FullName);

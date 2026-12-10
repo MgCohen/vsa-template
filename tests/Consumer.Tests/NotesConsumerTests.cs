@@ -4,17 +4,33 @@ using Tests.Shared;
 
 namespace Consumer.Tests;
 
+[Parallelizable(ParallelScope.Children)]
 [Category("Package")]
 public sealed partial class NotesConsumerTests {
     const string Summary = "umpire-engine: ";
+    Workspace workspace = null!;
+    DotnetResult clean = null!;
+    string builtCopy = null!;
+
+    [OneTimeSetUp]
+    public void BuildNotes() {
+        workspace = CopyOfNotes();
+        UsePackages(workspace.Src);
+        clean = workspace.Dotnet("build", "Notes.csproj", "-c", "Release");
+        Assert.That(clean.Succeeded, Is.True, clean.Output);
+        builtCopy = TempFolder.Create();
+        TempFolder.Copy(workspace.Root, builtCopy, _ => false, keepTimes: true);
+    }
+
+    [OneTimeTearDown]
+    public void Delete() {
+        workspace?.Dispose();
+        TempFolder.Delete(builtCopy);
+    }
 
     [Test]
     [CancelAfter(20 * 60 * 1000)]
     public async Task NotesBuildsFromThePackagesRunsAndChecksItsArchitecture(CancellationToken ct) {
-        using var workspace = CopyOfNotes();
-        UsePackages(workspace.Src);
-
-        var clean = workspace.Dotnet("build", "Notes.csproj", "-c", "Release").EnsureSuccess();
         Assert.That(clean.Output, Does.Contain(Summary).And.Contain("0 errors"));
         var runtimeDependencies = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "bin", "Notes", "release", "Notes.deps.json"));
         Assert.That(runtimeDependencies, Does.Contain("\"Umpire/").And.Contain("\"Umpire.Vsa/").And.Contain("\"Umpire.Web/").And.Not.Contain("Umpire.Vsa.Definition").And.Not.Contain("ArchUnitNET").And.Not.Contain("Mono.Cecil"));
@@ -33,7 +49,7 @@ public sealed partial class NotesConsumerTests {
             Assert.That(page, Does.Contain(title));
         }
 
-        var again = Build(workspace).EnsureSuccess();
+        var again = Build(workspace.Src).EnsureSuccess();
         Assert.That(again.Output, Does.Contain(Summary).And.Contain("0 errors"), "A build with no change runs the check again.");
         Assert.That(LoadedUmpireAssemblies(), Is.SubsetOf(new[] { "Umpire.Files", "Umpire.Kernels.Definition" }),
             "The test process loads only the helper libraries of Tests.Shared.");
@@ -42,11 +58,8 @@ public sealed partial class NotesConsumerTests {
     [Test]
     [CancelAfter(20 * 60 * 1000)]
     public void ATypeThatBreaksARuleFailsTheBuildInErrorModeOnly() {
-        using var workspace = CopyOfNotes();
-        UsePackages(workspace.Src);
-        workspace.Dotnet("build", "Notes.csproj", "-c", "Release").EnsureSuccess();
-
-        var shared = Directory.CreateDirectory(Path.Combine(workspace.Src, "App", "Features", "Notebook", "Domain", "Shared")).FullName;
+        var src = Path.Combine(builtCopy, "src");
+        var shared = Directory.CreateDirectory(Path.Combine(src, "App", "Features", "Notebook", "Domain", "Shared")).FullName;
         var probe = Path.Combine(shared, "Probe.cs");
         File.WriteAllText(probe, """
             namespace Notes.Features.Notebook.Domain.Shared;
@@ -57,24 +70,24 @@ public sealed partial class NotesConsumerTests {
             """);
         var finding = $"{probe}(3,21): error UMP020303: Probe is in Domain.Shared";
 
-        var build = Build(workspace, "-p:UmpireCheckMode=Error");
+        var build = Build(src, "-p:UmpireCheckMode=Error");
         Assert.That(build.Succeeded, Is.False, build.Output);
         Assert.That(build.Output, Does.Contain(finding));
         Assert.That(build.Output, Does.Not.Contain("UMP030004"), "A finding is not an engine crash.");
 
-        var warned = Build(workspace).EnsureSuccess();
+        var warned = Build(src).EnsureSuccess();
         Assert.That(warned.Output, Does.Contain($"{probe}(3,21): warning UMP020303: Probe is in Domain.Shared"));
 
-        var skipped = Build(workspace, "-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
+        var skipped = Build(src, "-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
         Assert.That(skipped.Succeeded, Is.True, skipped.Output);
         Assert.That(skipped.Output, Does.Not.Contain("UMP020303"), "UmpireCheck=false runs no check.");
 
         File.Delete(probe);
-        Build(workspace).EnsureSuccess();
+        Build(src).EnsureSuccess();
     }
 
-    static DotnetResult Build(Workspace workspace, params string[] args) =>
-        workspace.Dotnet(["build", "Notes.csproj", "-c", "Release", "--no-restore", .. args]);
+    DotnetResult Build(string src, params string[] args) =>
+        Dotnet.Run(src, workspace.Env, ["build", "Notes.csproj", "-c", "Release", "--no-restore", .. args]);
 
     internal static void UsePackages(string root) {
         foreach (var file in Directory.EnumerateFiles(root, "*.csproj", SearchOption.AllDirectories)) {
