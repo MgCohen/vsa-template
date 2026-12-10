@@ -26,6 +26,9 @@ App/Features/Cards/
    └─ PayCost/          PayCostCommand.cs, PayCostResult.cs, CostPaid.cs, PayCostHandler.cs
 ```
 
+- Organize the code by slice, not by layer. Each slice is one folder, `Slices/<Slice>/`, with its request, response, events, handler and helpers.
+- A slice uses only its own types and `Slices/Shared/`.
+- Keep shared code small. Move code to a shared location only when two or more slices need it.
 - A module has only the layer folders that it needs. Ping has only `Slices/`.
 - All files of one slice have one namespace, for example `Notes.Features.Notebook.Slices.CreateNote`. Each namespace starts with the app name (the name of the root project in the block folder) and follows the folders under `App/`. This is a guideline: no check reads the namespace.
 - An event is in the slice that publishes it. A slice has one kind of handler: a request handler, an event handler or a command handler.

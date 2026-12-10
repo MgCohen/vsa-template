@@ -16,12 +16,14 @@ flowchart LR
 
 ## Projects
 
+The check model keeps the namespace `Umpire.CheckModel`, so the analyzer uses the same names, and the queries keep `Umpire.Architecture`: they are the exceptions to the namespace rule.
+
 | Part | Folder | Contains |
 |---|---|---|
 | Facts file facts | `src/engine/App/Plugins/Facts/Domain/Shared/ProjectFacts/` | The records of a facts file, `TypeName`, `FileMark`, `BlockPath`, the file records (`FactsDocument`, `FactsId`, `FactsEntry`) and `FactsWriter`, which makes a facts document: the published domain of the Facts plugin, because the analyzer entry makes them. Namespace `Umpire.CheckModel` |
 | Model domain | `src/engine/App/Features/Model/Domain/` | The definition data, the check config (`CheckConfig`), the architecture, the report and the model rules (`Rules/`, run by `ModelCheck`). No file I/O: the architecture asks `IFileState` if a file is current or if the block has new source files. Namespace `Umpire.CheckModel` |
 | State files | `src/engine/App/Features/Model/Infrastructure/Files/` | The file I/O of the check model: `StateFiles` (the one reader of `State/`, and the clean step), `StateModel` (the architecture of a block from `State/` and `.umpireconfig`), `FactsTarget` (with `FactsScope`), `FactsCache`, `SourceFiles`, `DiskState` (the `IFileState` of the disk) `StateCheck` (it loads the state and runs `ModelCheck` for each target), `FactsText` (the read and the write of the facts JSON, with System.Text.Json) and `FactsFile` (the reader and the writer of a facts file, through `SafeFile`). `DiskFiles` (Facts `Infrastructure/`) makes the marks and the hashes of the files. Namespace `Umpire.CheckModel` |
-| Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The definition file and the library facts (`LibraryExport`). Namespace `Umpire.CheckModel.Export`. The code that reads the definition API (`DefinitionExport`, `TraitExport`) and the writer of the definition file (`DefinitionFile`, public) are in `Infrastructure/` |
+| Export | `src/engine/App/Features/Model/Domain/Export/` and `src/engine/App/Features/Model/Infrastructure/Export/` | The definition file and the library facts (`LibraryExport`). Namespace `Umpire.CheckModel.Export`. `Infrastructure/Export/` also holds the block settings. The code that reads the definition API (`DefinitionExport`, `TraitExport`) and the writer of the definition file (`DefinitionFile`, public) are in `Infrastructure/` |
 | ExportModel operation | `src/engine/App/Features/Model/Slices/ExportModel/` | Writes the definition files in the build job and the check job |
 | CheckBlock operation | `src/engine/App/Features/Model/Slices/CheckBlock/` | Checks all types from the state, after ExportModel or with `jobs check --model true` |
 | Compile load | `src/engine/App/Features/Model/Infrastructure/` | `ArchitectureLoader` (the architecture of a compile project from `State/`), `CompileLoad` (its result) and `CompileChecks` (one load for each project, and the compile checks of one type) |
