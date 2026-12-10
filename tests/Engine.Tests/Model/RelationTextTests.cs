@@ -73,6 +73,11 @@ public sealed class RelationTextTests {
     public void A_relation_text_that_is_not_valid_fails(string line) =>
         Assert.That(() => RelationText.Read(line, Project), Throws.TypeOf<FormatException>());
 
+    [Test]
+    public void A_relation_of_a_kind_that_the_facts_file_does_not_have_is_not_written() =>
+        Assert.That(() => RelationText.Write([new Relation(RelationKind.Mention, new TypeRef("Sample.A", Project), [])], Project),
+            Throws.ArgumentException.With.Message.Contains("Mention"));
+
     static IEnumerable<string> Texts(IEnumerable<Relation> relations) =>
         relations.Select(r => $"{r.Kind} {r.Target} <{string.Join(",", r.Args)}> {r.Access} {r.Member}");
 }

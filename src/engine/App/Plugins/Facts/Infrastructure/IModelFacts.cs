@@ -7,6 +7,8 @@ public interface IModelFacts {
 
     CurrentProject Current { get; }
 
+    IReadOnlyList<CompiledFile> Files { get; }
+
     string? KernelDefinition { get; }
 
     IReadOnlyList<string> Kernels { get; }

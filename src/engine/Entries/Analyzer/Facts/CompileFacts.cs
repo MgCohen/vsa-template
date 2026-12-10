@@ -12,6 +12,8 @@ public sealed class CompileFacts : IModelFacts {
     readonly SourcePlaces places;
     readonly string? folder;
     readonly Dictionary<TypeName, Lazy<IReadOnlyList<AppReference>>> references = [];
+    readonly IReadOnlyList<CompiledFile> files;
+    readonly IReadOnlyList<UnplacedType> unplaced;
 
     public CompileFacts(Compilation compilation, string block, string? projectFolder = null) {
         this.compilation = compilation;
@@ -24,11 +26,9 @@ public sealed class CompileFacts : IModelFacts {
             references[Symbols.NameOf(type)] = new(() => ReferenceReader.Read(type, places, tree => compilation.GetSemanticModel(tree)));
         }
         var byFile = types.ToLookup(t => t.File, t => t.Facts);
-        Declared = ProjectFacts.Of(Name, [.. Trees().Select(tree => FactsOf(tree, byFile))]) with {
-            References = [.. compilation.ReferencedAssemblyNames.Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal)
-                .Select(name => new ProjectReference(name))],
-            Unplaced = [.. Unplaced(types).OrderBy(u => u.Name, StringComparer.Ordinal)],
-        };
+        files = [.. Trees().Select(tree => FactsOf(tree, byFile))];
+        unplaced = [.. Unplaced(types).OrderBy(u => u.Name, StringComparer.Ordinal)];
+        Declared = Rows(files);
     }
 
     public string Name => compilation.AssemblyName ?? "";
@@ -38,6 +38,8 @@ public sealed class CompileFacts : IModelFacts {
     public ProjectFacts Declared { get; }
 
     public CurrentProject Current => new(Declared, References);
+
+    public IReadOnlyList<CompiledFile> Files => files;
 
     public string? KernelDefinition => KernelDefinitionReader.Read(compilation);
 
@@ -54,12 +56,17 @@ public sealed class CompileFacts : IModelFacts {
 
     public IReadOnlyList<AppReference> References(TypeName type) => references.TryGetValue(type, out var found) ? found.Value : [];
 
-    public ProjectFacts Full() => Declared with {
-        Files = [.. Declared.Files.Select(file => file with {
-            Types = [.. file.Types.Select(type => type with {
-                References = [.. References(type.Name).Where(r => BlockPath.Of(block, r.File) == file.Path).Select(r => r.Fact)],
-            })],
+    public ProjectFacts Full() => Rows(WithReferences());
+
+    internal IReadOnlyList<CompiledFile> WithReferences() => [.. files.Select(file => file with {
+        Types = [.. file.Types.Select(type => type with {
+            References = [.. References(type.Name).Where(r => BlockPath.Of(block, r.File) == file.Path).Select(r => r.Fact)],
         })],
+    })];
+
+    ProjectFacts Rows(IReadOnlyList<CompiledFile> compiled) => FactsRows.Of(Name, compiled, unplaced) with {
+        References = [.. compilation.ReferencedAssemblyNames.Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal)
+            .Select(name => new ProjectReference(name))],
     };
 
     static string? FolderOf(Compilation compilation, string block) {
@@ -93,9 +100,9 @@ public sealed class CompileFacts : IModelFacts {
             && !IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, file)))
         .GroupBy(places.FileOf, StringComparer.OrdinalIgnoreCase).Select(group => group.OrderByDescending(t => IsOwnFile(compilation, t, group.Key)).First());
 
-    FileFacts FactsOf(SyntaxTree tree, ILookup<string, TypeFacts> byFile) {
+    CompiledFile FactsOf(SyntaxTree tree, ILookup<string, TypeFacts> byFile) {
         var file = places.FileOf(tree);
-        return new FileFacts(BlockPath.Of(block, file), places.IsGenerated(tree), [.. byFile[file]]);
+        return new CompiledFile(BlockPath.Of(block, file), places.IsGenerated(tree), [.. byFile[file]]);
     }
 
     IEnumerable<TypeFile> Declarations(INamedTypeSymbol type) {

@@ -35,7 +35,7 @@ public sealed class ArchitectureTests {
     public void The_facts_file_of_the_caller_replaces_the_saved_one() {
         using var temp = new TempState();
         temp.Load(Samples.Layers, Samples.File("Ui/Old.cs", Samples.Type("Old")));
-        var current = ProjectFacts.Of("Sample", [Samples.File("Ui/New.cs", Samples.Type("New"))]);
+        var current = FactsRows.Of("Sample", [Samples.File("Ui/New.cs", Samples.Type("New"))]);
 
         var app = temp.Load(new StateInput(temp.Block) { Current = new CurrentProject(current, _ => []) });
 

@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using Microsoft.CodeAnalysis;
 using StateHelpers;
+using Umpire.Architecture;
 using Umpire.CheckModel;
 
 [Parallelizable(ParallelScope.Self)]
@@ -20,8 +21,9 @@ public sealed class FactsSaveTests {
             Assert.That(saved.Format, Is.EqualTo(ProjectFacts.CurrentFormat));
             Assert.That(saved.ProjectFile, Is.Null);
             Assert.That(saved.Files.Select(f => f.Path), Is.EqualTo(new[] { "Data/Store.cs" }));
-            var screen = saved.Externals!.Single(t => t.Name.FullName == "Sample.Screen");
-            Assert.That(screen.Content.Bases.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen", "System.Object" }));
+            var screen = saved.Externals.Single(t => t.Ref.FullName == "Sample.Screen");
+            var lineage = new Lineage(saved.Types.Select(t => t.Type)).Of(screen.Type);
+            Assert.That(lineage.Select(b => b.FullName), Is.EqualTo(new[] { "Sample.Screen", "System.Object" }));
         });
     }
 
@@ -65,7 +67,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Other/Data.cs", false, [])]));
+        StateText.Save(file, FactsRows.Of("Data", [new CompiledFile("Other/Data.cs", false, [])]));
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.cs"), "");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -84,7 +86,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, ProjectFacts.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        StateText.Save(file, FactsRows.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -102,7 +104,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, ProjectFacts.Of("Data", [new FileFacts("Moved/Data.cs", false, [])]));
+        StateText.Save(file, FactsRows.Of("Data", [new CompiledFile("Moved/Data.cs", false, [])]));
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));

@@ -191,6 +191,26 @@ public sealed class VsaRulesTests {
         Assert.That(Resolved.DecisionFor(bindings.Of(order.Ref.FullName)!, bindings.Of(sender.Ref.FullName)!).Permission, Is.EqualTo(Permission.Deny));
     }
 
+    [TestCase(RelationKind.Mention)]
+    [TestCase(RelationKind.Use)]
+    [TestCase(RelationKind.Expose)]
+    [TestCase(RelationKind.Attribute)]
+    public void A_helper_follows_a_neighbor_that_names_it_in_a_relation_of_any_kind(RelationKind kind) {
+        var block = Path.GetFullPath("Demo");
+        var helper = AppType(block, "Demo.Features.Shop.Slices.Buy.BuyDetail", "App/Features/Shop/Slices/Buy/BuyDetail.cs");
+        var request = AppType(block, "Demo.Features.Shop.Slices.Buy.BuyRequest", "App/Features/Shop/Slices/Buy/BuyRequest.cs")
+            .Linked(RelationKind.Implements, typeof(Umpire.Messages.Contracts.IRequest<>).FullName!)
+            .Linked(kind, helper.Ref.FullName);
+
+        var bindings = Resolved.Place([request, helper], block);
+
+        Assert.Multiple(() => {
+            Assert.That(request.Mentions(helper.Ref), Is.True);
+            Assert.That(bindings.Of(request.Ref.FullName)?.Part.Name, Is.EqualTo("Requests.Contracts"));
+            Assert.That(bindings.Of(helper.Ref.FullName)?.Part.Name, Is.EqualTo("Requests.Contracts"));
+        });
+    }
+
     [Test]
     public void An_app_type_with_an_Umpire_namespace_binds_to_its_folder_and_not_to_the_kernel() {
         var block = Path.GetFullPath("Demo");

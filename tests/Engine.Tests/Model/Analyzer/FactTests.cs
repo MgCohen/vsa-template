@@ -140,9 +140,9 @@ public sealed class FactTests {
     public void The_facts_have_the_mutable_members(string type, string members) {
         using var build = new SampleBuild();
         build.Write("Ui/S.cs", $"namespace Sample;\npublic {type}\n");
-        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).Full();
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).WithReferences();
 
-        Assert.That(string.Join(",", facts.Files.Single().Types.Single().Content.MutableMembers), Is.EqualTo(members));
+        Assert.That(string.Join(",", facts.Single().Types.Single().Content.MutableMembers), Is.EqualTo(members));
     }
 
     [Test]
@@ -168,7 +168,7 @@ public sealed class FactTests {
     static TypeFacts Facts(string name) {
         using var build = new SampleBuild();
         build.Write("Ui/All.cs", Source);
-        var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
-        return facts.Files.Single().Types.Single(t => t.Name.Name == name);
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).WithReferences();
+        return facts.Single().Types.Single(t => t.Name.Name == name);
     }
 }

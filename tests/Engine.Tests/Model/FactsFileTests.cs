@@ -3,6 +3,7 @@ namespace CheckModel.Tests;
 using System.Text;
 using System.Text.RegularExpressions;
 using StateHelpers;
+using Umpire.Architecture;
 using Umpire.CheckModel;
 
 public sealed class FactsFileTests {
@@ -61,14 +62,16 @@ public sealed class FactsFileTests {
 
     [Test]
     public void A_read_gives_the_base_chain_the_interfaces_and_the_type_arguments_back() {
-        var store = FactsText.Read(StateText.Write(Sample())).Files.Single().Types.Single().Content;
+        var read = FactsText.Read(StateText.Write(Sample()));
+        var store = read.Local.Single().Type;
+        var direct = store.Relations.Single(r => r.Kind == RelationKind.Base);
 
         Assert.Multiple(() => {
-            Assert.That(store.Bases, Is.EqualTo(new[] { Store, Base, Root, Object, Handler }));
-            Assert.That(store.BaseArguments, Is.EqualTo(new[] { Note }));
-            Assert.That(store.AllInterfaces.Select(i => i.Types[0]), Is.EqualTo(new[] { Handler }));
-            Assert.That(store.Base!.Types, Is.EqualTo(new[] { Base, Note }));
-            Assert.That(store.IsSealed, Is.True);
+            Assert.That(new Lineage(read.Types.Select(t => t.Type)).Of(store), Is.EqualTo(new[] { Store, Base, Root, Object, Handler }.Select(RefOf)));
+            Assert.That(Lineage.BaseArgs(store).Distinct(), Is.EqualTo(new[] { RefOf(Note) }));
+            Assert.That(store.Relations.Where(r => r.Kind == RelationKind.Implements).Select(r => r.Target), Is.EqualTo(new[] { RefOf(Handler) }));
+            Assert.That(new[] { direct.Target }.Concat(direct.Args), Is.EqualTo(new[] { Base, Note }.Select(RefOf)));
+            Assert.That(store.Tags.Has<TypeTag.Sealed>(), Is.True);
         });
     }
 
@@ -81,17 +84,18 @@ public sealed class FactsFileTests {
 
     [Test]
     public void A_type_with_no_file_is_a_local_entry_with_no_path_and_reads_as_unplaced() {
-        var read = FactsText.Read(StateText.Write(Sample() with { Unplaced = [new UnplacedType("Sample.Hidden")] }));
+        var read = FactsText.Read(StateText.Write(Sample([new UnplacedType("Sample.Hidden")])));
 
-        Assert.That(read.Unplaced.Select(u => u.Name), Is.EqualTo(new[] { "Sample.Hidden" }));
+        Assert.That(read.Unplaced.Select(u => u.Ref.FullName), Is.EqualTo(new[] { "Sample.Hidden" }));
     }
 
     [Test]
     public void A_compiler_made_type_and_its_relations_are_not_in_the_facts_file() {
         var generated = Samples.Type("<RegexGenerator_g>F00__Version_1", Samples.Use("Note", 4));
         var user = Samples.Type("Parser", Samples.Use("<RegexGenerator_g>F00__Version_1", 5));
-        var facts = ProjectFacts.Of("Sample", [Samples.File("Data/Parser.cs", user), Samples.File("Data/Regex.g.cs", generated)])
-            with { Unplaced = [new UnplacedType("Sample.<RegexGenerator_g>F00__Version_1+Runner")] };
+        var facts = FactsRows.Of(
+            "Sample", [Samples.File("Data/Parser.cs", user), Samples.File("Data/Regex.g.cs", generated)],
+            [new UnplacedType("Sample.<RegexGenerator_g>F00__Version_1+Runner")]);
 
         var text = StateText.Write(facts);
 
@@ -101,14 +105,16 @@ public sealed class FactsFileTests {
         });
     }
 
-    static ProjectFacts Sample() {
+    static ProjectFacts Sample(IReadOnlyList<UnplacedType>? unplaced = null) {
         var content = new TypeContent(
             TypeKind.Class, MemberAccess.Public, false, false, true, false, false, false, false, [],
             [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])], [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])],
             [Store, Base, Root, Object, Handler], [Note], [], [], [], new TypeShape("Kit.Base`1<Sample.Note>", [Base, Note]));
         var store = new TypeFacts(Store, new TypeLocation("Sample", 3, 14), content, []);
-        return ProjectFacts.Of("Sample", [Samples.File("Data/Store.cs", store)]);
+        return FactsRows.Of("Sample", [Samples.File("Data/Store.cs", store)], unplaced);
     }
+
+    static TypeRef RefOf(TypeName name) => new(name.FullName, name.Assembly);
 
     static IEnumerable<string> Names(string text) => text.Split('\n')
         .Where(line => line.TrimStart().StartsWith("\"ref\": ", StringComparison.Ordinal))

@@ -132,7 +132,6 @@
         "expose:internal:'Is(SourceType,Type)' System.Boolean@netstandard System.Type@netstandard Umpire.Architecture.SourceType@Umpire.Architecture",
         "expose:internal:'IsTaken(Part,SourceType)' System.Boolean@netstandard Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.SourceType@Umpire.Architecture",
         "expose:internal:'takenBy' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.HashSet`1@netstandard System.String@netstandard System.Type@netstandard",
-        "expose:internal:'MentionsOf(SourceType)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.SourceType@Umpire.Architecture",
         "expose:internal:'ParentFolderChildren(Part)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Part@Umpire.Architecture",
         "expose:internal:'RootsOf(Part,String[])' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.Part@Umpire.Architecture",
         "expose:internal:'.ctor(ResolvedDefinition,IReadOnlyList`1<SourceType>,Lineage,String,IReadOnlyList`1<String>,IReadOnlyList`1<FolderAlias>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.FolderAlias@Umpire.Architecture Umpire.Architecture.Lineage@Umpire.Architecture Umpire.Architecture.ResolvedDefinition Umpire.Architecture.SourceType@Umpire.Architecture",
@@ -169,13 +168,10 @@
         "use System.Linq.Enumerable@netstandard",
         "use System.StringComparer@netstandard",
         "use System.StringComparison@netstandard",
-        "use Umpire.Architecture.ArchType@Umpire.Architecture",
         "use Umpire.Architecture.Blocks.App@Umpire.Architecture",
         "use Umpire.Architecture.Blocks.Block@Umpire.Architecture",
         "use Umpire.Architecture.DefinitionConfig@Umpire.Architecture",
         "use Umpire.Architecture.PartOf+PlacedRoot",
-        "use Umpire.Architecture.Relation@Umpire.Architecture",
-        "use Umpire.Architecture.RelationKind@Umpire.Architecture",
         "use Umpire.IO.PathText",
         "use Umpire.Utility.CompilerNames"
       ]

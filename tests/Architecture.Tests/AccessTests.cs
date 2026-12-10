@@ -29,7 +29,7 @@ public class VisibilityShapes {
     internal static Umpire.CheckModel.TypeFacts Type() {
         var dll = typeof(VisibilityShapes).Assembly.Location;
         var facts = new DllSource().Read(new DllQuery([dll], []));
-        return DllProjectFacts.Of(facts, Path.GetDirectoryName(dll)!).Single().Files.SelectMany(f => f.Types)
+        return DllProjectFacts.Compiled(facts, Path.GetDirectoryName(dll)!).Single().Files.SelectMany(f => f.Types)
             .Single(t => t.Name.FullName == typeof(VisibilityShapes).FullName);
     }
 }

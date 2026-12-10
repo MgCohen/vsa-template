@@ -1,5 +1,7 @@
 namespace Umpire.CheckModel;
 
+using Umpire.Architecture;
+
 sealed class MergedChains : IConceptChains {
     readonly Dictionary<TypeName, MergedType> byType = [];
     readonly Dictionary<string, MergedType> byName = new(StringComparer.Ordinal);
@@ -29,8 +31,8 @@ sealed class MergedChains : IConceptChains {
         if (!libraries.TryGetValue(concept.Assembly, out var facts)) {
             libraries[concept.Assembly] = facts = library(concept.Assembly);
         }
-        return facts is not null && TypesOf(facts).FirstOrDefault(t => t.Name.FullName == concept.FullName) is { } type
-            ? [.. new[] { type.Name.FullName }.Concat(type.Content.Bases.Select(b => b.FullName)).Distinct()]
+        return facts is not null && facts.Local.Where(t => t.Paths.Count > 0).Concat(facts.Externals).FirstOrDefault(t => t.Ref.FullName == concept.FullName) is { } type
+            ? [.. new Lineage(facts.Types.Select(t => t.Type)).Of(type.Type).Select(b => b.FullName)]
             : null;
     }
 
@@ -58,7 +60,4 @@ sealed class MergedChains : IConceptChains {
         }
         return chain;
     }
-
-    static IEnumerable<TypeFacts> TypesOf(ProjectFacts facts) =>
-        facts.Files.SelectMany(f => f.Types).Concat(facts.Externals ?? []);
 }
