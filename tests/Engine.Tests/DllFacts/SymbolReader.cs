@@ -11,7 +11,6 @@ using Umpire.IO;
 using Umpire.Utility;
 
 sealed class SymbolReader : IDisposable {
-    const string MappedRoot = "/repo/";
     static readonly Guid TypeDefinitionDocuments = new("932E74BC-DBA9-4478-8D46-0F32A7BAB3D3");
     static readonly Guid Sha256 = new("8829D00F-11B8-4213-878B-770E8597AC16");
     const string EmbeddedAttribute = "Microsoft.CodeAnalysis.EmbeddedAttribute";
@@ -202,9 +201,6 @@ sealed class SymbolReader : IDisposable {
     string DocumentName(DocumentHandle handle) {
         if (!documentNames.TryGetValue(handle, out var name)) {
             name = pdb.GetString(pdb.GetDocument(handle).Name);
-            if (name.StartsWith(MappedRoot, StringComparison.Ordinal)) {
-                name = Path.GetFullPath(Path.Combine(Repo.Root, name.Substring(MappedRoot.Length)));
-            }
             documentNames[handle] = name;
         }
         return name;

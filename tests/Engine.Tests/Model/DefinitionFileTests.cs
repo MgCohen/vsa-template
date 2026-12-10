@@ -44,7 +44,7 @@ public sealed class DefinitionFileTests {
         using var root = new TempRoot();
         var app = Directory.CreateDirectory(Path.Combine(root.State, "..", "Work", "App")).FullName;
         File.WriteAllText(Path.Combine(app, UmpireConfig.FileName),
-            "[umpire.paths]\nstate = \"../State\"\ndefinitions = \"Defs\"\nstamps = \"Marks\"\n");
+            "[umpire.paths]\nstate = \"../State\"\ndefinitions = \"Defs\"\n");
         var state = StateFiles.Of(app)!;
 
         var file = DefinitionFile.Write(new VsaDefinition(), state.Layout);
@@ -52,7 +52,6 @@ public sealed class DefinitionFileTests {
         Assert.Multiple(() => {
             Assert.That(Path.GetDirectoryName(file), Is.EqualTo(Path.GetFullPath(Path.Combine(app, "..", "State", "Defs"))));
             Assert.That(StateFiles.Of(app)!.Definitions.Select(d => d.File), Is.EqualTo(new[] { file }));
-            Assert.That(StateLayout.For(state.Folder, app).Stamps, Is.EqualTo(Path.GetFullPath(Path.Combine(app, "..", "State", "Marks"))));
         });
     }
 

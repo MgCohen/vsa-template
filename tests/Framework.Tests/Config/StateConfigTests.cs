@@ -81,7 +81,6 @@ public sealed class StateConfigTests {
             Is.EqualTo(Path.Combine(state, "Definitions", "Notes.Definition.NotesDefinition.definition.json")));
         Assert.That(layout.FactsFile("Notes", null, null),
             Is.EqualTo(Path.Combine(state, "Facts", "Notes.facts.json")));
-        Assert.That(layout.Stamps, Is.EqualTo(Path.Combine(state, "Stamps")));
     }
 
     [TestCase(null, null, "Notes.facts.json")]

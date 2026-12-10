@@ -7,8 +7,6 @@ internal sealed class StatePaths : IUmpireOptions {
 
     public string Definitions { get; set; } = StateLayout.DefinitionsFolder;
 
-    public string Stamps { get; set; } = StateLayout.StampsFolder;
-
     public string? Artifacts { get; set; }
 
     public ConfigKey Key => RootConfig.Paths;
