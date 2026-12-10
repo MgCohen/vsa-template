@@ -1859,18 +1859,9 @@ App/Feature/Slice.Shared -> App/Feature/Infrastructure [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Presenters [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice.Shared [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice [any] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Requests.Contracts [same Feature Slice a] Allow Public
-App/Feature/Slice.Shared -> App/Feature/Slice/Requests.Contracts [same Feature Slice b] Allow Public
-App/Feature/Slice.Shared -> App/Feature/Slice/Requests.Contracts [other Feature Slice a] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Requests.Contracts [other Feature Slice b] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Events.Contracts [same Feature Slice a] Allow Public
-App/Feature/Slice.Shared -> App/Feature/Slice/Events.Contracts [same Feature Slice b] Allow Public
-App/Feature/Slice.Shared -> App/Feature/Slice/Events.Contracts [other Feature Slice a] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Events.Contracts [other Feature Slice b] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Contracts [same Feature Slice a] Allow Public
-App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Contracts [same Feature Slice b] Allow Public
-App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Contracts [other Feature Slice a] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Contracts [other Feature Slice b] Deny
+App/Feature/Slice.Shared -> App/Feature/Slice/Requests.Contracts [any] Deny
+App/Feature/Slice.Shared -> App/Feature/Slice/Events.Contracts [any] Deny
+App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Handlers [any] Deny
@@ -3760,7 +3751,7 @@ Kernel/Presenters -> Kernel/Views [any] Deny
 Kernel/Presenters -> UmpireLibraries [any] Deny
 Kernel/Requests -> App [any] Deny
 Kernel/Requests -> App/MessagesComponent [any] Deny
-Kernel/Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
+Kernel/Requests -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
 Kernel/Requests -> App/Host [any] Deny
 Kernel/Requests -> App/Pack [any] Deny
 Kernel/Requests -> App/Plugin [any] Deny
@@ -3821,7 +3812,7 @@ Kernel/Requests -> Kernel/Views [any] Deny
 Kernel/Requests -> UmpireLibraries [any] Deny
 Kernel/Events -> App [any] Deny
 Kernel/Events -> App/MessagesComponent [any] Deny
-Kernel/Events -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
+Kernel/Events -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
 Kernel/Events -> App/Host [any] Deny
 Kernel/Events -> App/Pack [any] Deny
 Kernel/Events -> App/Plugin [any] Deny
@@ -3882,7 +3873,7 @@ Kernel/Events -> Kernel/Views [any] Deny
 Kernel/Events -> UmpireLibraries [any] Deny
 Kernel/Commands -> App [any] Deny
 Kernel/Commands -> App/MessagesComponent [any] Deny
-Kernel/Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
+Kernel/Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
 Kernel/Commands -> App/Host [any] Deny
 Kernel/Commands -> App/Pack [any] Deny
 Kernel/Commands -> App/Plugin [any] Deny

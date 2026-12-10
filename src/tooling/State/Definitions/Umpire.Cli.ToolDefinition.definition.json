@@ -460,6 +460,10 @@
         "verb": "use MessagesParts.Contracts"
       },
       {
+        "selection": "Requests Events Commands under:Kernel",
+        "verb": "use MessagesParts.Contracts"
+      },
+      {
         "selection": "Handler",
         "verb": "use Messages"
       },
@@ -472,12 +476,20 @@
         "verb": "use Requests Events under:Kernel"
       },
       {
-        "selection": "Contract Slice.Shared",
+        "selection": "Contract",
         "verb": "use Contract MessagesParts.Contracts Domain.Shared Slice.Shared"
+      },
+      {
+        "selection": "Slice.Shared",
+        "verb": "use MessagesParts.Contracts Domain.Shared Slice.Shared"
       },
       {
         "selection": "Contract Slice.Shared",
         "verb": "use Requests Events Commands under:Kernel"
+      },
+      {
+        "selection": "Slice.Shared",
+        "verb": "use Contract under:Plugin"
       },
       {
         "selection": "Handler",
