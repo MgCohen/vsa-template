@@ -3,7 +3,7 @@ namespace Composition.Tests;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Binding;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 [NonParallelizable]
 public sealed class AppScopeTests {

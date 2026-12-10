@@ -171,7 +171,7 @@ public sealed class BlocksTests {
             var created = new AppLoader(bin, [], [definitions]).CreateDefinition(found.Type);
 
             Assert.That(found.Folder, Is.EqualTo(Repo.Path("src", "engine")));
-            Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
+            Assert.That(found.Kernel?.FullName, Is.EqualTo("Umpire.Vsa.VsaKernel"));
             Assert.That(created.GetType().FullName, Is.EqualTo(typeof(EngineDefinition).FullName));
         } finally {
             TempFolder.Delete(bin);
@@ -241,7 +241,7 @@ public sealed class BlocksTests {
 
         Assert.That(app.Type, Is.EqualTo(new TypeName(typeof(EngineApp).FullName!, "Umpire.Engine")));
         Assert.That(app.Bases, Does.Contain("Umpire.Kernels.App"));
-        Assert.That(app.Kernels.Select(k => k.FullName), Is.EqualTo(new[] { "Umpire.Vsa.Composition.VsaKernel" }));
+        Assert.That(app.Kernels.Select(k => k.FullName), Is.EqualTo(new[] { "Umpire.Vsa.VsaKernel" }));
         Assert.That(app.KernelBases.Select(k => k.FullName), Does.Contain("Umpire.Kernels.Kernel"));
     }
 
@@ -278,7 +278,7 @@ public sealed class BlocksTests {
         var leaf = AppClass.Leaves(shell.AppClasses).Single();
 
         Assert.That(leaf.Type.FullName, Is.EqualTo("ShellApp.Host.GameLauncher"));
-        Assert.That(leaf.Kernels.Single().FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
+        Assert.That(leaf.Kernels.Single().FullName, Is.EqualTo("Umpire.Vsa.VsaKernel"));
     }
 
     [Test]
@@ -288,7 +288,7 @@ public sealed class BlocksTests {
         var leaf = AppClass.Leaves(open.AppClasses).Single();
 
         Assert.That(leaf.Type.FullName, Is.EqualTo("OpenHost.OpenHostApp`1"));
-        Assert.That(leaf.Kernels.Single().FullName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
+        Assert.That(leaf.Kernels.Single().FullName, Is.EqualTo("Umpire.Vsa.VsaKernel"));
     }
 
     [Test]

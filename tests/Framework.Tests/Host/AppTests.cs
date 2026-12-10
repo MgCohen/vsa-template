@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Architecture;
 using Umpire.Hosts.Web;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 using Umpire.Vsa.Definition;
 
 public sealed class AppTests {

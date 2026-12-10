@@ -101,7 +101,7 @@ The .NET SDK reads these two properties only before its own props: from `Directo
 | Infrastructure | `Umpire.Vsa` (`Infrastructure/`) | Yes |
 | Kernel (`App`, `AppHost`, `Module`) | `Umpire.Kernels` | Yes |
 | The `.umpireconfig` reader | `Umpire.Config` (its own TOML reader, no package dependency) | Yes. `Get<T>` binds the settings with reflection on the public properties |
-| Composition | `Umpire.Vsa` (`Composition/`) | Yes, without presenters. `VsaKernel` is here |
+| Kernel top | `Umpire.Vsa` (`VsaKernel.cs`) | Yes, without presenters. `VsaKernel` is here |
 | Contracts, requests | `Umpire.Messages.Contracts` (core) | Yes. `IRequest` declares no `Group` and no `Name`, because `netstandard2.0` has no static abstract member. A request can declare them as static members, and the converter reads them by reflection |
 | Handlers, requests | `Umpire.Vsa` (`Handlers/Requests/`) | Yes |
 | Presenters | `Umpire.Vsa` (`Presenters/`) | Yes |

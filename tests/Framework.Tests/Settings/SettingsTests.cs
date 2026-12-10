@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Bare;
 using Umpire.Config;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public sealed class SettingsTests {
     [Test]

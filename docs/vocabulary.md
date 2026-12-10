@@ -155,7 +155,7 @@ Each block kind has a concept record on the base `Block`. The record and the run
 | Part | One place in the folder tree of a definition | `Part`, `IPartChain` |
 | Part group | A part with one instance for each child folder. "Group" has no other meaning here | `AddGroup<T>()`, `AddBlockGroup<T>()`, `NamedAfterGroup()` |
 | Part set | A named list of parts that a definition uses more than one time | The part set helpers of `VsaDefinition`: `ForContractParts`, `UsesContractParts`, `ForHandlerParts` |
-| Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Contracts`, `Handlers`, `Presenters`, `Views`, `Infrastructure`, `Composition`. The core concepts `Host` and `Hosts` |
+| Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Contracts`, `Handlers`, `Presenters`, `Views`, `Infrastructure`. The core concepts `Host` and `Hosts` |
 | Module | A module of the app: a feature module or a plugin module. The record `Module` is the concept. The module class is at the top of the module folder, and it binds to the module part | The record `Umpire.Kernels.Blocks.Module`, the class `Umpire.Kernels.Module` |
 | Module kind | A group of modules with one shape. Each module kind record inherits `Module` | `Feature`, `Plugin`, the `EcsFeature` of a pack variant |
 | External | A part with no source: a DLL. Two origins: an Umpire DLL, with its facts and definition files, and a vendor DLL | `External`, `Part.IsExternal` |

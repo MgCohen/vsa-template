@@ -2,7 +2,7 @@ namespace Composition.Tests;
 
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 using Umpire.Vsa.Handlers.Requests;
 
 [NonParallelizable]
@@ -19,16 +19,8 @@ public sealed class LocalHostTests {
     public void StopApp() => app.Stop();
 
     [Test]
-    public void Send_gives_the_message_result_with_the_response() {
-        var result = app.Host.Send((object)new PingRequest("Ann"));
-
-        Assert.That(result.Value, Is.EqualTo(new PingResponse("Hello Ann")));
-        Assert.That(result.Error, Is.Null);
-    }
-
-    [Test]
     public void Send_of_a_request_gives_the_typed_result() {
-        Result<PingResponse> result = app.Host.Send(new PingRequest("Ann"));
+        Result<PingResponse> result = Send(new PingRequest("Ann"));
 
         Assert.That(result.Value.Text, Is.EqualTo("Hello Ann"));
     }
@@ -42,16 +34,15 @@ public sealed class LocalHostTests {
 
     [Test]
     public void An_error_of_the_handler_is_the_error_of_the_result() {
-        var typed = app.Host.Send(new PingRequest(""));
-        var untyped = app.Host.Send((object)new PingRequest(""));
+        var result = Send(new PingRequest(""));
 
-        Assert.That(typed.IsSuccess, Is.False);
-        Assert.That(untyped.Error, Is.Not.Null);
+        Assert.That(result.IsSuccess, Is.False);
+        Assert.That(result.Error?.Code, Is.EqualTo("ping.name"));
     }
 
     [Test]
     public void A_message_with_no_operation_gives_a_clear_error() {
-        var error = Assert.Throws<InvalidOperationException>(() => app.Host.Send(new NotARequest()));
+        var error = Assert.Throws<InvalidOperationException>(() => Send(new NotARequest()));
 
         Assert.That(error!.Message, Does.StartWith(
             $"TestLocalHost does not expose {typeof(NotARequest).FullName}. A host exposes only requests"));
@@ -61,7 +52,7 @@ public sealed class LocalHostTests {
     public void Send_before_Start_gives_a_clear_error() {
         var stopped = new LocalApp<TestLocalHost>(new PingModule());
 
-        var error = Assert.Throws<InvalidOperationException>(() => stopped.Host.Send(new PingRequest("Ann")));
+        var error = Assert.Throws<InvalidOperationException>(() => stopped.Host.SendAsync(new PingRequest("Ann")).GetAwaiter().GetResult());
 
         Assert.That(error!.Message, Is.EqualTo("TestLocalHost does not run. Run the app with this host before Send."));
     }
@@ -75,16 +66,16 @@ public sealed class LocalHostTests {
         app.Stop();
 
         Assert.That(app.State, Is.EqualTo(AppState.Stopped));
-        Assert.Throws<InvalidOperationException>(() => app.Host.Send(new PingRequest("Ann")));
+        Assert.Throws<InvalidOperationException>(() => Send(new PingRequest("Ann")));
 
         app.Start();
 
-        Assert.That(app.Host.Send(new PingRequest("Cy")).Value.Text, Is.EqualTo("Hello Cy"));
+        Assert.That(Send(new PingRequest("Cy")).Value.Text, Is.EqualTo("Hello Cy"));
     }
 
     [Test]
     public void A_request_that_derives_from_a_handled_request_goes_to_that_handler() =>
-        Assert.That(app.Host.Send((object)new LoudPingRequest("Di")).Value, Is.EqualTo(new PingResponse("Hello Di")));
+        Assert.That(Send(new LoudPingRequest("Di")).Value, Is.EqualTo(new PingResponse("Hello Di")));
 
     [Test]
     public async Task Stop_waits_for_a_send_in_progress() {
@@ -103,19 +94,19 @@ public sealed class LocalHostTests {
 
     [Test]
     public void Two_sends_share_one_scope() {
-        var first = app.Host.Send(new ScopeRequest()).Value.Scope;
-        var second = app.Host.Send(new ScopeRequest()).Value.Scope;
+        var first = Send(new ScopeRequest()).Value.Scope;
+        var second = Send(new ScopeRequest()).Value.Scope;
 
         Assert.That(second, Is.SameAs(first));
     }
 
     [Test]
     public void A_new_run_gets_a_new_scope() {
-        var first = app.Host.Send(new ScopeRequest()).Value.Scope;
+        var first = Send(new ScopeRequest()).Value.Scope;
         app.Stop();
         app.Start();
 
-        Assert.That(app.Host.Send(new ScopeRequest()).Value.Scope, Is.Not.SameAs(first));
+        Assert.That(Send(new ScopeRequest()).Value.Scope, Is.Not.SameAs(first));
     }
 
     [Test]
@@ -144,15 +135,19 @@ public sealed class LocalHostTests {
     }
 
     [Test]
-    public void Send_exists_only_on_a_LocalHost() {
-        var hosts = new[] { typeof(LocalHostApps), typeof(LocalRequests) }
-            .SelectMany(type => type.GetMethods())
+    public void A_LocalHost_has_one_typed_send() {
+        var sends = typeof(LocalHost).GetMethods()
             .Where(method => method.Name is "Send" or "SendAsync")
-            .Select(method => method.GetParameters()[0].ParameterType)
             .ToList();
 
-        Assert.That(hosts, Has.Count.EqualTo(4).And.All.EqualTo(typeof(LocalHost)));
+        Assert.That(sends, Has.Count.EqualTo(1));
+        Assert.That(sends[0].GetParameters()[0].ParameterType.GetGenericTypeDefinition(), Is.EqualTo(typeof(IMessage<>)));
+        Assert.That(sends[0].ReturnType.GetGenericArguments()[0].GetGenericTypeDefinition(), Is.EqualTo(typeof(Result<>)));
+        Assert.That(typeof(AppHost).GetMethods().Where(method => method.Name is "Send" or "SendAsync"), Is.Empty);
     }
+
+    Result<TResponse> Send<TResponse>(IMessage<TResponse> message) =>
+        app.Host.SendAsync(message).GetAwaiter().GetResult();
 
     public sealed class PingModule : Module;
 
@@ -179,7 +174,7 @@ public sealed class LocalHostTests {
 
     public sealed record LoudPingRequest(string Name) : PingRequest(Name);
 
-    public sealed record NotARequest;
+    public sealed record NotARequest : IEvent;
 
     public sealed record SlowRequest : IRequest<SlowResponse>;
 

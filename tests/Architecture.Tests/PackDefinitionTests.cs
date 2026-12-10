@@ -49,7 +49,7 @@ public sealed class PackDefinitionTests {
                 .Select(to => $"{from.Path} -> {to.Path}"))
             .ToList();
 
-        Assert.That(layers, Has.Count.EqualTo(13));
+        Assert.That(layers, Has.Count.EqualTo(12));
         Assert.That(denied, Is.Empty);
     }
 

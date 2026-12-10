@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public sealed class ComposeOrderTests {
     [Test]

@@ -3,7 +3,7 @@ namespace Engine.Tests;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 sealed class EngineTestApp(params Module[] modules) : App {
     public override Kernel Kernel { get; } = new VsaKernel();

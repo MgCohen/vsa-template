@@ -200,10 +200,10 @@
       "paths": ["Templates/App/SampleAppApp.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
+        "base Umpire.Kernels.App`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
         "implements Umpire.Kernels.IApp@Umpire.Kernels",
-        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa"
+        "implements Umpire.Kernels.IAppEntry`1@Umpire.Kernels<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
     {

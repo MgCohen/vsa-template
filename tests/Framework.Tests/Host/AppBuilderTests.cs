@@ -3,7 +3,7 @@ namespace Framework.Tests.Host;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public sealed class AppBuilderTests {
     [Test]

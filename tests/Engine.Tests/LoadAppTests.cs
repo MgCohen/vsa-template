@@ -201,7 +201,7 @@ public sealed class LoadAppTests {
             Source = Path.GetFullPath(source),
         };
 
-    static TypeName VsaKernel => new("Umpire.Vsa.Composition.VsaKernel", "Umpire.Vsa");
+    static TypeName VsaKernel => new("Umpire.Vsa.VsaKernel", "Umpire.Vsa");
 
     static TypeName OwnKernel => new("A.MyKernel", "A");
 

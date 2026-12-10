@@ -5,7 +5,7 @@ namespace Composition.Tests;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public class TestApp<THost>(params Module[] modules) where THost : AppHost, ITestHost, new() {
     readonly List<Action<IServiceCollection>> configure = [];

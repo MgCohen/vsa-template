@@ -4,7 +4,7 @@ using Jobs.Slices.CompileJob;
 using Microsoft.CodeAnalysis.CSharp;
 using Umpire.CheckModel;
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 using UmpireEngine;
 
 namespace Engine.Tests;

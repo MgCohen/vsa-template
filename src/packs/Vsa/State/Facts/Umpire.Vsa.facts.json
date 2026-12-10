@@ -35,36 +35,6 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.LocalRequests",
-      "paths": ["Kernel/Composition/LocalRequests.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'SendAsync(LocalHost,IRequest`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:public:'Send(LocalHost,IRequest`1<TResponse>)' Umpire.Kernels.LocalHost@Umpire.Kernels Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:internal:'ResultOf(IMessageResult)' Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard",
-        "use System.Runtime.CompilerServices.TaskAwaiter`1@netstandard",
-        "use Umpire.Kernels.LocalHostApps@Umpire.Kernels",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.VsaKernel",
-      "paths": ["Kernel/VsaKernel.cs"],
-      "tags": ["kind:class", "visibility:public"],
-      "relations": [
-        "base Umpire.Kernels.Kernel@Umpire.Kernels",
-        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
-        "use Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions",
-        "use Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions",
-        "use Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions",
-        "use Umpire.Vsa.Presenters.Presenter",
-        "use Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions"
-      ]
-    },
-    {
       "ref": "Umpire.Vsa.Contracts.Commands.ICommand`1",
       "paths": ["Kernel/Contracts/Commands/ICommand.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
@@ -378,6 +348,20 @@
         "use Umpire.Vsa.Contracts.Events.IntegrationEvent",
         "use Umpire.Vsa.Handlers.Events.EventPipelineBuilderExtensions",
         "use Umpire.Vsa.Presenters.Presenter"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.VsaKernel",
+      "paths": ["Kernel/VsaKernel.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base Umpire.Kernels.Kernel@Umpire.Kernels",
+        "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "use Umpire.Vsa.Handlers.Commands.CommandHandlerServiceCollectionExtensions",
+        "use Umpire.Vsa.Handlers.Events.EventHandlerServiceCollectionExtensions",
+        "use Umpire.Vsa.Handlers.Requests.RequestHandlerServiceCollectionExtensions",
+        "use Umpire.Vsa.Presenters.Presenter",
+        "use Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions"
       ]
     }
   ]

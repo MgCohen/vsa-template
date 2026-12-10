@@ -77,7 +77,6 @@ The deny lines check the part of the used type:
 | `Handlers.Requests`, `Handlers.Events`, `Handlers.Commands` | The contract part of the same kind |
 | `Presenters` | `Contracts.Requests`, `Contracts.Events`, `Handlers.Events` |
 | `Views` | `Presenters` and the parts that `Presenters` uses |
-| `Composition` | `Presenters`, each handler part and each contract part |
 | The top of the kernel (`VsaKernel`) | Each kernel part |
 
 The rules do not limit the uses of `Core`, the uses to and from the top of the kernel, or a new top layer of a pack variant. A part below a VSA layer, or a record that derives from a VSA layer, has the rules of that layer.
@@ -115,10 +114,10 @@ The app part `Host` is the folder `App/Host/` of the app, for custom host code o
 
 | Rule | Check |
 |---|---|
-| `Host` uses `Composition`, the core (`Core`, with `Hosts`) and `UmpireLibraries` | Not checked |
+| `Host` uses the top of the kernel (`Kernel`, `Depth.Self`: `VsaKernel`), the core (`Core`, with `Hosts`) and `UmpireLibraries` | Not checked |
 | `Host` uses the module class of a module (`For<Host>().Uses<Module>(Depth.Self)`), for example a module list in `FixedModules`, and no other part of a module | Not checked |
 | The top of a module folder holds only the module class: exactly one `Umpire.Kernels.Module` class, and at most one type (`For<Module>(Depth.Self).HasTypes<object>().AtMost(1)`). Move a helper into a layer folder | Not checked |
-| The `App` root (`Depth.Self`) uses `Host`, `Definition`, `Composition`, `Core`, `UmpireLibraries` and `Pack` | Not checked |
+| The `App` root (`Depth.Self`) uses `Host`, `Definition`, the top of the kernel (`Depth.Self`), `Core`, `UmpireLibraries` and `Pack` | Not checked |
 | `Views` uses the `Hosts` part of the kernel (`ViewsRoot` is in `Umpire.Hosts.Web`) | Not checked |
 
 The project references do not enforce the layers. The Umpire packages give each project the base of each layer, and the rule engine checks the trait rules after the build (see `architecture-engine.md`).
