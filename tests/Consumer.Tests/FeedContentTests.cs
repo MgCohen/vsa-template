@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
+using System.Text.Json.Nodes;
 using Tests.Shared;
 
 namespace Consumer.Tests;
@@ -92,9 +93,47 @@ public sealed class FeedContentTests {
     public void A_runtime_DLL_holds_no_namespace_of_another_package(string package, string space) =>
         Assert.That(Namespaces(package), Has.None.EqualTo(space).And.None.StartsWith(space + "."));
 
+    [TestCase("Umpire.Web", "lib/net9.0/Umpire.Web.dll")]
+    [TestCase("Umpire.Console", "lib/net8.0/Umpire.Console.dll")]
+    [TestCase("Umpire.Binding", "lib/netstandard2.0/Umpire.Binding.dll")]
+    [TestCase("Umpire.Testing", "lib/net8.0/Umpire.Testing.dll")]
+    [TestCase("Umpire.Cli", "tools/net8.0/any/Umpire.Cli.dll")]
+    public void A_dotnet_package_has_only_the_library_of_its_lowest_framework(string package, string library) {
+        var libraries = Entries(package)
+            .Where(name => name.EndsWith($"/{Path.GetFileName(library)}", StringComparison.Ordinal))
+            .ToList();
+
+        Assert.That(libraries, Is.EqualTo(new[] { library }),
+            "Each package targets the lowest framework that its code needs. See \"Runtime targets\" in docs/requirements.md.");
+    }
+
+    [Test]
+    public void The_tool_runs_on_each_newer_runtime() {
+        var options = JsonNode.Parse(Text("Umpire.Cli", "tools/net8.0/any/Umpire.Cli.runtimeconfig.json"))!["runtimeOptions"]!;
+
+        Assert.That(options["rollForward"]?.GetValue<string>(), Is.EqualTo("Major"));
+    }
+
+    [Test]
+    public void The_engine_package_has_the_rule_engine() =>
+        Assert.That(Entries("Umpire.Engine"), Does.Contain("tools/net8.0/umpire-engine.dll"));
+
+    [Test]
+    public void The_engine_of_the_engine_package_targets_net8_with_roll_forward_Major() {
+        var config = Text("Umpire.Engine", "tools/net8.0/umpire-engine.runtimeconfig.json");
+        Assert.That(config, Does.Contain("\"tfm\": \"net8.0\"").And.Contain("\"rollForward\": \"Major\"")
+            .And.Not.Contain("Microsoft.AspNetCore.App"), config);
+    }
+
     static IReadOnlyList<string> Entries(string package) {
         using var nupkg = ZipFile.OpenRead(Path.Combine(LocalFeed.Path, $"{package}.{LocalFeed.Version}.nupkg"));
         return [.. nupkg.Entries.Select(e => e.FullName)];
+    }
+
+    static string Text(string package, string entry) {
+        using var nupkg = ZipFile.OpenRead(Path.Combine(LocalFeed.Path, $"{package}.{LocalFeed.Version}.nupkg"));
+        using var reader = new StreamReader(nupkg.GetEntry(entry)!.Open());
+        return reader.ReadToEnd();
     }
 
     static IReadOnlyList<string> Dependencies(string package) =>

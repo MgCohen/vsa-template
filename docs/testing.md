@@ -127,7 +127,7 @@ A new workspace or a new pack needs a reason. Prefer one workspace for a class: 
 | Category | Put it on | The inner loop |
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
-| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CommitBuildTests` and `SharedCompilerTests` | Skips it |
+| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CheckTargetTests`, `CommitBuildTests` and `SharedCompilerTests` | Skips it |
 | `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.

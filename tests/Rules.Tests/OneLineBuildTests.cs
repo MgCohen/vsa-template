@@ -8,9 +8,6 @@ public sealed class OneLineBuildTests {
     Workspace workspace = null!;
     DotnetResult first = null!;
 
-    string Engine => Path.Combine(workspace.Env["NUGET_PACKAGES"], "umpire.engine", LocalFeed.Version, "tools", "net8.0",
-        "umpire-engine.dll");
-
     [OneTimeSetUp]
     public void Build() {
         workspace = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "OneLine"));
@@ -35,70 +32,6 @@ public sealed class OneLineBuildTests {
     public void The_compiler_gets_the_umpireconfig_file_as_an_additional_file() {
         var files = Evaluate("OneLine.csproj", "-getItem:AdditionalFiles");
         Assert.That(files.Output, Does.Contain(".umpireconfig"), files.Output);
-    }
-
-    [Test]
-    public void The_engine_package_has_the_rule_engine() =>
-        Assert.That(File.Exists(Engine), Is.True, first.Output);
-
-    [Test]
-    public void The_engine_of_the_engine_package_targets_net8_with_roll_forward_Major() {
-        var config = File.ReadAllText(Path.ChangeExtension(Engine, ".runtimeconfig.json"));
-        Assert.That(config, Does.Contain("\"tfm\": \"net8.0\"").And.Contain("\"rollForward\": \"Major\"")
-            .And.Not.Contain("Microsoft.AspNetCore.App"), config);
-    }
-
-    [TestCase(1, true)]
-    [TestCase(2, false)]
-    public void An_engine_that_exits_with_a_warning_line_is_a_crash_only_with_another_code_than_1(int code, bool isRun) {
-        const string line = "umpire-engine: warning UMP030401: probe";
-        var host = Path.Combine(workspace.Root, OperatingSystem.IsWindows() ? $"warn{code}.cmd" : $"warn{code}.sh");
-        File.WriteAllText(host, OperatingSystem.IsWindows()
-            ? $"@echo {line}\r\n@exit /b {code}\r\n"
-            : $"#!/bin/sh\necho \"{line}\"\nexit {code}\n");
-        if (!OperatingSystem.IsWindows()) {
-            File.SetUnixFileMode(host, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-        }
-
-        var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", $"-p:_UmpireDotnet={host}");
-
-        Assert.That(run.Succeeded, Is.EqualTo(isRun), run.Output);
-        Assert.That(run.Output, Does.Contain("warning UMP030401"));
-        Assert.That(run.Output.Contains("error UMP030004", StringComparison.Ordinal), Is.Not.EqualTo(isRun), run.Output);
-    }
-
-    [Test]
-    public void A_crash_line_with_the_word_error_is_not_a_finding() {
-        const string crash = "System.IO.IOException: error reading: the file 'a,b' is locked";
-        var host = Path.Combine(workspace.Root, OperatingSystem.IsWindows() ? "crash.cmd" : "crash.sh");
-        File.WriteAllText(host, OperatingSystem.IsWindows()
-            ? $"@echo {crash}\r\n@exit /b 1\r\n"
-            : $"#!/bin/sh\necho \"{crash}\"\nexit 1\n");
-        if (!OperatingSystem.IsWindows()) {
-            File.SetUnixFileMode(host, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-        }
-
-        var crashed = workspace.Dotnet("build", "OneLine.csproj", "--no-restore",
-            $"-p:_UmpireDotnet={host}", "-p:UmpireCheckMode=Error");
-
-        Assert.That(crashed.Succeeded, Is.False, crashed.Output);
-        Assert.That(crashed.Output, Does.Contain("error UMP030004"), crashed.Output);
-    }
-
-    [Test]
-    public void A_build_with_UmpireCheck_false_does_not_run_the_check() {
-        var quiet = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-p:UmpireCheck=false");
-        Assert.That(Lines(quiet, "umpire-engine: "), Is.Empty, quiet.Output);
-    }
-
-    [Test]
-    public void The_project_of_umpire_check_fails_when_it_does_not_run_the_check() {
-        var project = Path.Combine(workspace.Src, "OneLine.csproj");
-        var off = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-p:UmpireEngine=false",
-            $"-p:UmpireCheckProject={project}");
-
-        Assert.That(off.Succeeded, Is.False, off.Output);
-        Assert.That(off.Output, Does.Contain("error UMP030003"), off.Output);
     }
 
     [Test]

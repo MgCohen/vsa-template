@@ -59,23 +59,4 @@ public sealed class SeverityBuildTests : ShopBuildTests {
 
         Fails(BuildWithNoRestore("-p:UmpireCheck=false", "--no-incremental", "-p:TreatWarningsAsErrors=true"), "error UMP010201");
     }
-
-    [Test]
-    public void A_missing_or_broken_engine_is_an_error_and_a_warning_only_with_the_Warn_property() {
-        var missing = $"-p:UmpireEngineFile={Path.Combine(Workspace.Root, "none.dll")}";
-        var broken = $"-p:UmpireEngineFile={Path.Combine(Workspace.Src, "Shop.csproj")}";
-
-        Fails(BuildWithNoRestore(missing), "error UMP030003");
-        Fails(BuildWithNoRestore(broken), "error UMP030004");
-        Fails(BuildWithNoRestore("-p:UmpireCheckMode=Loud"), "error UMP030004");
-        Passes(
-            BuildWithNoRestore(missing, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"),
-            "warning UMP030003");
-        Passes(
-            BuildWithNoRestore(broken, "-p:UmpireCheckMode=Warn", "-p:TreatWarningsAsErrors=true"),
-            "warning UMP030004");
-
-        Write(".umpireconfig", "umpire.check.mode = \"Warn\"\n");
-        Fails(BuildWithNoRestore(broken), "error UMP030004");
-    }
 }

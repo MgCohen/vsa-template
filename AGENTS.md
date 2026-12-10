@@ -111,7 +111,7 @@ When to run each set is in `docs/testing.md`. Times are from a 4-core machine wi
 | Full set | CI only, on each pull request | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
 
 - `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. Put the category on each new class of this kind.
-- `[Category("Build")]` marks a test class that runs MSBuild or `dotnet build` on the repository or on a temporary project, with no local feed (`BundleSourceTests`, `CommitBuildTests`, `SharedCompilerTests`). The inner loop skips it too.
+- `[Category("Build")]` marks a test class that runs MSBuild or `dotnet build` on the repository or on a temporary project, with no local feed (`BundleSourceTests`, `CheckTargetTests`, `CommitBuildTests`, `SharedCompilerTests`). The inner loop skips it too.
 - A slow class with no shared state runs at the same time as the other slow classes (`[Parallelizable(ParallelScope.Self)]` or `ParallelScope.Children`). A class that changes a global state stays `[NonParallelizable]`. See `docs/testing.md`.
 - For the time of each test, add `--report-trx --results-directory artifacts/test-results`, then run `dotnet run scripts/testtimes/testtimes.cs -- artifacts/test-results`.
 - With the filter, some projects run no test. `--ignore-exit-code 8` accepts this result.
