@@ -100,7 +100,7 @@ Read the output before you run again.
 - Do not run a full gate a second time before you read the output.
 - Do not correct a fault of the base commit in the same pull request.
 - Do not change a gate to make it pass.
-- After 3 correction rounds, stop and ask (`docs/workflow.md`).
+- After 3 rounds, stop and ask (`docs/workflow.md`).
 - CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, its correction is the next task.
 - Warnings and skipped tests do not stop a gate. No gate reads the warning count.
 
