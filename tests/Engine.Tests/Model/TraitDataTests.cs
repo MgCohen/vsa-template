@@ -2,7 +2,6 @@ namespace CheckModel.Tests;
 
 using Facts.Infrastructure.Json;
 using Umpire.CheckModel;
-using Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
 public sealed class TraitDataTests {
@@ -34,7 +33,7 @@ public sealed class TraitDataTests {
         "{\"allOf\":[{\"allOf\":[\"sealed\",\"kind:class\"]},{\"not\":[{\"allOf\":[\"abstract\",\"kind:class\"]}]}]}")]
     [TestCase("not (enum or delegate)", "{\"not\":[{\"anyOf\":[\"kind:enum\",\"kind:delegate\"]}]}")]
     public void A_trait_is_tag_names_in_the_data_and_keeps_its_text(string text, string data) {
-        IVerb verb = new AreVerb(AreVerb.Are, TraitExport.Of(traits[text]));
+        IVerb verb = new AreVerb(AreVerb.Are, traits[text].Terms);
 
         var written = JsonFiles.Default.Write(verb);
         var read = (AreVerb)JsonFiles.Default.Read<IVerb>(written)!;

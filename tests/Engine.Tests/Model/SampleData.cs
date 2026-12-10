@@ -76,5 +76,5 @@ sealed class SampleData {
         Select(rule.To),
         OptionTags.Set([rule.Permission == Api.Permission.Deny ? rule.Permission : null])));
 
-    DataRule Trait(TraitRule rule) => new(Select(rule.Subjects), new AreVerb(AreVerb.Are, rule.Condition));
+    DataRule Trait(TraitRule rule) => new(Select(rule.Subjects), new AreVerb(AreVerb.Are, rule.Trait));
 }

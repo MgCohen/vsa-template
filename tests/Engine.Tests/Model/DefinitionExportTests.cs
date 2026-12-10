@@ -64,7 +64,7 @@ public sealed class DefinitionExportTests {
             .Where(t => t.IsSubclassOf(typeof(Trait)) && t.GetConstructor(Type.EmptyTypes) is not null)
             .Select(t => (Trait)Activator.CreateInstance(t)!);
 
-        Assert.That(traits.Select(t => TraitExport.Of(t).Text), Is.EqualTo(traits.Select(t => t.ToString())));
+        Assert.That(traits.Select(t => t.Terms.Text), Is.EqualTo(traits.Select(t => t.ToString())));
     }
 
     [Test]
