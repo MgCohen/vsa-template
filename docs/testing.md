@@ -1,35 +1,113 @@
 # Testing
 
-This guide tells you how to choose the kind of a new test, how to keep the test sets fast, and how to find a slow test. The commands, the test projects and the `tests/Shared` helpers are in `AGENTS.md`, section "Tests".
+This guide gives each gate of the repository: what it proves, what it cannot find, and what to do with its result. It also tells you how to choose the kind of a new test. The moment of each gate is in `docs/workflow.md`. The check groups are in `docs/checks.md`.
 
-## The test sets
+## Gates
 
-| Set | When | Commands | Budget on 4 cores |
-|---|---|---|---|
-| None | During the edits of a task | | |
-| Inner loop | One time before each push | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | 1 min for the tests |
-| Full set | CI only, on each pull request (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
+A gate is a run that can stop a push or a merge: if it fails, the change does not go on.
 
-## CI
-
-| Workflow | Runs on | Test step |
+| Gate | Purpose | Time |
 |---|---|---|
-| `ci.yml` | Each pull request, and by hand. A new push stops the run of the old commit. A docs PR runs the tests too, because `CodeTests` reads each `*.md` file | The full set on Linux, with a .NET 8 folder in `UMPIRE_NET8_DOTNET_ROOT` |
-| `publish.yml` | Each push to `main` and each tag `v*` | The same full set, then the pack and the push |
+| Inner loop | The change broke no logic | 1.5 min, local |
+| Full set | The packages work in a consumer build | 3 min, local or CI |
+| CI | The commit passes from a clean Linux clone | 9 min |
+| Review | The change agrees with the task | 2 to 10 min |
 
-- Green CI is a condition for the merge of a pull request: `gh pr checks <pr> --watch`.
-- CI runs on Linux only. The inner loop on Windows covers the Windows tests that have no build.
-- To find the cause of a CI failure, run the failed test class locally, not the full set.
+### Inner loop
 
-One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time, in CI (`workflow_dispatch`), and gives the median.
+| Part | Content |
+|---|---|
+| Runs | The compiler, the analyzers and each test class with no build category |
+| Needs | The .NET SDK of `global.json`, a build of the solution, Chromium for one class. No network |
+| Finds | A compile error, a rule finding, a wrong result of code, a document with a wrong format |
+| Cannot find | A fault of a package, of an MSBuild file or of a consumer build. A fault that only Linux or .NET 8 shows |
 
-## A test that fails
+```bash
+dotnet build Umpire.slnx
+dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8
+```
 
-1. Run the failed test alone one time, with `--filter "FullyQualifiedName~<Test>"`.
-2. If it fails again, it is a real failure. Fix it.
-3. If it passes, the test is flaky: it fails and passes on the same code. Open a GitHub issue for it, or add a comment to its open issue. Then continue.
+With the filter, some test projects run no test. `--ignore-exit-code 8` accepts that result.
 
-The budget is a guideline, not a failing check. If a PR makes a set go over its budget, the PR text says why. If a workaround makes the build or the tests slower (for example a compiler server that is off), open an issue with its cost.
+### Full set
+
+| Part | Content |
+|---|---|
+| Runs | The inner loop and the build tests: each class with the category `Package` or `Build` |
+| Needs | All that the inner loop needs, and network for the restore of each workspace. No edit of a file during the run |
+| Finds | A package with a wrong file, a build target that fails, a finding that does not show in a consumer build |
+| Cannot find | A fault that only Linux or .NET 8 shows, when the run is on Windows |
+
+```bash
+dotnet build Umpire.slnx
+dotnet test --solution Umpire.slnx --no-build
+```
+
+The first build test packs all packages one time into a feed in the temporary folder. The name of the feed is a hash of the source files, so an edit during the run makes each test process pack again.
+
+### CI
+
+| Part | Content |
+|---|---|
+| Runs | `ci.yml` on each pull request: the build, the State step and the full set, on Linux with a .NET 8 folder |
+| Needs | A pull request. A push to the same pull request stops the run of the earlier commit |
+| Finds | All that the full set finds, a `State/` file that is not current, a fault of path case, a fault on .NET 8 |
+| Cannot find | A fault that only Windows shows in a build test. A fault of design |
+
+```bash
+gh pr checks <pr> --watch
+gh run view <run> --log-failed
+```
+
+`publish.yml` runs the same full set on each push to `main`, then it packs and publishes.
+
+### Review
+
+| Part | Content |
+|---|---|
+| Runs | One agent reads the diff against the task, and searches the tree. No build and no test |
+| Needs | The pushed branch and the text of the task |
+| Finds | A document that is false after the change, a test that expects the old behavior, a missing test, a fault of design |
+| Cannot find | A fault that only a run shows |
+
+## Results of a gate
+
+A gate that did not pass found a fault of the change. A gate that failed to run did not do its work, so it says nothing about the change.
+
+| Result | Meaning | Next step |
+|---|---|---|
+| Passed | No finding | Go on |
+| Passed with warnings | No finding that stops | Go on |
+| Not passed | A fault of the change | Correct the change, run the failed part, then the gate |
+| Failed to run | A fault of the gate | Find the cause one time, as below |
+
+Read the output before you run again.
+
+| Signal | Not passed | Failed to run |
+|---|---|---|
+| The output names | A test, or a code and a line | A tool, a process or a setup |
+| The count of failures | Few, with different causes | Many, with one cause |
+| A second run of the failed part | Fails in the same way | Passes, or fails differently |
+| The same run on the base commit | Passes | Fails in the same way |
+
+| Cause of a failed run | Action | The gate counts as |
+|---|---|---|
+| The machine or the process | Correct it, run the gate again | Not run, until green |
+| A flaky test | Open an issue, name it in the pull request | Passed, if the test passes alone |
+| A fault of the base commit | Open an issue, name it in the pull request | Passed, for the other parts |
+
+- Do not run a full gate a second time before you read the output.
+- Do not correct a fault of the base commit in the same pull request.
+- Do not change a gate to make it pass.
+- After 3 correction rounds, stop and ask (`docs/workflow.md`).
+- Warnings and skipped tests do not stop a gate. No gate reads the warning count.
+
+To examine one failure, run one project or one class:
+
+```bash
+dotnet test --project tests/Rules.Tests --no-build
+dotnet test --project tests/Rules.Tests --no-build --filter "FullyQualifiedName~FormattingBuildTests"
+```
 
 ## Choose the kind of a test
 
