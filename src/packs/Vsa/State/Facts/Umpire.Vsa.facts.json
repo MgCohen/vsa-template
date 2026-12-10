@@ -4,6 +4,7 @@
   "projectFile": "Kernel/Umpire.Vsa.csproj",
   "references": [
     "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Text.Encodings.Web",
     "System.Text.Json",
     "Umpire.Messages.Contracts",
     "netstandard"
@@ -239,6 +240,42 @@
       ]
     },
     {
+      "ref": "Umpire.Vsa.Infrastructure.EntityJson",
+      "paths": ["Kernel/Infrastructure/EntityJson.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsEntityId(PropertyInfo)' System.Boolean@netstandard System.Reflection.PropertyInfo@netstandard",
+        "expose:internal:'Instance' System.Reflection.BindingFlags@netstandard",
+        "expose:public:'Read(String)' System.String@netstandard",
+        "expose:public:'Write(T)' System.String@netstandard",
+        "expose:internal:'options' System.Text.Json.JsonSerializerOptions@System.Text.Json",
+        "expose:internal:'WithNonPublicMembers(JsonTypeInfo)' System.Text.Json.Serialization.Metadata.JsonTypeInfo@System.Text.Json System.Void@netstandard",
+        "use System.Action`1@netstandard",
+        "use System.Array@netstandard",
+        "use System.Collections.Generic.ICollection`1@netstandard",
+        "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Exception@netstandard",
+        "use System.FormatException@netstandard",
+        "use System.NotSupportedException@netstandard",
+        "use System.Reflection.ConstructorInfo@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Reflection.MethodBase@netstandard",
+        "use System.Reflection.MethodInfo@netstandard",
+        "use System.Text.Encodings.Web.JavaScriptEncoder@System.Text.Encodings.Web",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use System.Text.Json.JsonNamingPolicy@System.Text.Json",
+        "use System.Text.Json.JsonSerializer@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonConverter@System.Text.Json",
+        "use System.Text.Json.Serialization.JsonStringEnumConverter@System.Text.Json",
+        "use System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver@System.Text.Json",
+        "use System.Text.Json.Serialization.Metadata.JsonPropertyInfo@System.Text.Json",
+        "use System.Text.Json.Serialization.Metadata.JsonTypeInfoKind@System.Text.Json",
+        "use System.Type@netstandard",
+        "use Umpire.Vsa.Domain.Entity`1"
+      ]
+    },
+    {
       "ref": "Umpire.Vsa.Infrastructure.IRepository`2",
       "paths": ["Kernel/Infrastructure/IRepository.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
@@ -333,20 +370,13 @@
       "relations": [
         "base System.Object@netstandard",
         "expose:public:'AddJsonRepository(IServiceCollection,String,Func`2<TId,String>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Func`2@netstandard System.String@netstandard",
-        "expose:internal:'JsonRepositoryOf(ISerializer,String,Func`2<TId,String>)' System.Func`2@netstandard System.String@netstandard Umpire.Serialization.ISerializer@Umpire.Kernels Umpire.Vsa.Infrastructure.JsonFileRepository`2",
-        "expose:internal:'EntityOf(ISerializer,String)' System.String@netstandard Umpire.Serialization.ISerializer@Umpire.Kernels",
         "expose:internal:'Extension' System.String@netstandard",
-        "expose:internal:'ReadJson(ISerializer,String)' System.String@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.ISerializer@Umpire.Kernels",
         "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use System.Collections.Generic.EqualityComparer`1@netstandard",
-        "use System.FormatException@netstandard",
         "use System.IServiceProvider@netstandard",
-        "use System.Text.Json.JsonException@System.Text.Json",
-        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Serialization.SerializerFormats@Umpire.Kernels",
         "use Umpire.Vsa.Domain.Entity`1",
-        "use Umpire.Vsa.Infrastructure.IRepository`2"
+        "use Umpire.Vsa.Infrastructure.EntityJson",
+        "use Umpire.Vsa.Infrastructure.IRepository`2",
+        "use Umpire.Vsa.Infrastructure.JsonFileRepository`2"
       ]
     },
     {

@@ -48,12 +48,12 @@ public sealed class OrdersModule : Module {
 }
 ```
 
-`AddJsonRepository<T, TId>(folder, nameOf)` registers a `JsonFileRepository<T, TId>`: one JSON file for each entity, `<folder>/<nameOf(id)>.json`, with the serializer of the kernel. The repository writes each file with a lock and a temporary file (`SafeFile`, a copy of the file access of `src/tooling/Files/SafeFile.cs`).
+`AddJsonRepository<T, TId>(folder, nameOf)` registers a `JsonFileRepository<T, TId>`: one JSON file for each entity, `<folder>/<nameOf(id)>.json`. The JSON of the repository is its own (`EntityJson`), not the kernel serializer. The repository writes each file with a lock and a temporary file (`SafeFile`, a copy of the file access of `src/tooling/Files/SafeFile.cs`).
 
 - Use one folder for each entity type: `ListAsync` reads each `*.json` file of the folder.
 - A relative folder starts at the current directory of the process. To keep the files next to the app, give a full path, for example `Path.Combine(AppContext.BaseDirectory, "Data/Orders")`.
-- The serializer reads with `System.Text.Json` and fills only public members. Supported shape: a public constructor with a parameter for each property, for example a record or `public Order(OrderId id, string title)`. An entity with a private constructor and private setters (the shape of the Notes `Note`) is written, but it cannot be read.
-- A file that exists and cannot be read into the entity stops the read with an `InvalidDataException` that names the file and the entity type. A read that gives the default `Id` stops in the same way. No read gives a silent `null` for an existing file. The engine makes its state files with the same class: it gives its own JSON reader and writer, with its tag converters (`JsonFiles.In`).
+- The repository writes and reads the properties of the entity, also the non-public setters and `Id`. If the entity has no public constructor, it uses the constructor with no parameters, also a private one. So an entity with a private constructor and private setters (the shape of the Notes `Note`) and a record both work. An `Id` with the default value (for example `0`) is a correct id.
+- A file that exists and cannot be read into the entity stops the read with an `InvalidDataException` that names the file and the entity type. A file with no `id` stops in the same way. No read gives a silent `null` for an existing file. The engine makes its state files with the same class: it gives its own JSON reader and writer, with its tag converters (`JsonFiles.In`).
 
 ## Known limit: the scope
 
@@ -70,4 +70,3 @@ Unit tests use `InMemoryRepository<T, TId>` from `Umpire.Vsa.Testing.Unit`. It i
 ## Open questions
 
 - Should VSA ship a snapshot adapter for `IRepository<T, TId>`?
-- Should the kernel serializer fill non-public members, so that `AddJsonRepository` reads an entity with a private constructor?

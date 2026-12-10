@@ -60,16 +60,69 @@ public sealed class DefaultRepositoryTests {
     }
 
     [Test]
-    public async Task A_json_repository_stops_on_a_file_that_it_cannot_read_into_the_entity() {
+    public async Task A_json_repository_reads_an_entity_with_a_private_constructor_and_private_setters_after_a_save() {
         var folder = NewFolder();
         try {
             using var provider = JsonProvider(folder);
             await Save(provider, Widget.Create(7, "seven"));
             using var scope = provider.CreateScope();
+
+            var found = await scope.ServiceProvider.GetRequiredService<IRepository<Widget, int>>().GetAsync(7, CancellationToken.None);
+
+            Assert.That(found?.Id, Is.EqualTo(7));
+            Assert.That(found?.Label, Is.EqualTo("seven"));
+        } finally {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [Test]
+    public async Task A_json_repository_reads_an_entity_whose_id_is_the_default_value() {
+        var folder = NewFolder();
+        try {
+            using var provider = JsonProvider(folder);
+            await Save(provider, Widget.Create(0, "zero"));
+            using var scope = provider.CreateScope();
+            var repository = scope.ServiceProvider.GetRequiredService<IRepository<Widget, int>>();
+
+            var found = await repository.GetAsync(0, CancellationToken.None);
+            var listed = await repository.ListAsync(_ => true, CancellationToken.None);
+
+            Assert.That(found?.Label, Is.EqualTo("zero"));
+            Assert.That(listed.Select(widget => widget.Id), Is.EqualTo(new[] { 0 }));
+        } finally {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [Test]
+    public void A_json_repository_stops_on_a_file_that_it_cannot_read_into_the_entity() {
+        var folder = NewFolder();
+        try {
+            using var provider = JsonProvider(folder);
+            Directory.CreateDirectory(Path.Combine(folder, "Widgets"));
+            File.WriteAllText(Path.Combine(folder, "Widgets", "widget-7.json"), "{ \"id\": 7, \"label\": ");
+            using var scope = provider.CreateScope();
             var repository = scope.ServiceProvider.GetRequiredService<IRepository<Widget, int>>();
 
             Assert.That(() => repository.GetAsync(7, CancellationToken.None),
                 Throws.TypeOf<InvalidDataException>().With.Message.Contains("widget-7.json").And.Message.Contains("Widget"));
+        } finally {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    [Test]
+    public void A_json_repository_stops_on_a_file_with_no_id() {
+        var folder = NewFolder();
+        try {
+            using var provider = JsonProvider(folder);
+            Directory.CreateDirectory(Path.Combine(folder, "Widgets"));
+            File.WriteAllText(Path.Combine(folder, "Widgets", "widget-7.json"), "{ \"label\": \"seven\" }");
+            using var scope = provider.CreateScope();
+            var repository = scope.ServiceProvider.GetRequiredService<IRepository<Widget, int>>();
+
+            Assert.That(() => repository.GetAsync(7, CancellationToken.None), Throws.TypeOf<InvalidDataException>());
         } finally {
             Directory.Delete(folder, true);
         }
