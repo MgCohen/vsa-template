@@ -58,7 +58,7 @@ public sealed class TestProjectsCheckBuildTests {
         namespace Shop.Host;
 
         using Umpire.Kernels;
-        using Umpire.Vsa.Composition;
+        using Umpire.Vsa;
 
         public sealed class ShopApp : App<VsaKernel>;
         """;

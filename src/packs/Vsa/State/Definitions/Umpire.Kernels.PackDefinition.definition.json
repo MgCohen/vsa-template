@@ -11,7 +11,6 @@
       "Umpire.Kernels.Kernel@Umpire.Kernels",
       "Umpire.Kernels.PackDefinition@Umpire.Kernels.Definition",
       "Umpire.Kernels.PackParts+Tests@Umpire.Kernels.Definition",
-      "Umpire.Vsa.Definition.Composition@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contracts@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contracts+Events@Umpire.Vsa.Definition",
@@ -107,11 +106,6 @@
         "concept": "Views",
         "id": "Kernel:Views",
         "folder": "Views"
-      },
-      {
-        "concept": "Composition",
-        "id": "Kernel:Composition",
-        "folder": "Composition"
       }
     ],
     "rules": [

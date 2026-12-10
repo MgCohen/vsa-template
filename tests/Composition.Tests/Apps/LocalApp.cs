@@ -3,7 +3,7 @@ using Tests.Apps;
 namespace Composition.Tests;
 
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public sealed class LocalApp<THost>(params Module[] modules) where THost : LocalHost, new() {
     volatile RunApp? running;

@@ -121,7 +121,7 @@ public sealed class UmpireToolTests {
 
             public sealed class ShopDefinition : EcsDefinition {
                 protected override void Rules(RuleBook rules) {
-                    rules.For<Host>().Uses<Composition>().And<Kernel>();
+                    rules.For<Host>().Uses<Kernel>();
                     rules.For<Views>().Uses<Presenters>();
                     rules.For<Feature>().And<Plugin>().Uses<Kernel>();
                     rules.For<Feature>(Depth.Self).Uses<Domain>().And<Domain.Shared>();

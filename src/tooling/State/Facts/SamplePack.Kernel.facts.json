@@ -9,7 +9,7 @@
       "paths": ["Templates/App/Packs/SamplePack/Kernel/SamplePackKernel.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa"
+        "base Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
     {
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa",
+      "ref": "Umpire.Vsa.VsaKernel@Umpire.Vsa",
       "relations": [
         "base Umpire.Kernels.Kernel@Umpire.Kernels"
       ]

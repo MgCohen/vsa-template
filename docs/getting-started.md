@@ -62,7 +62,7 @@ To add Umpire to an existing app, run `init` in the folder of its root project: 
 namespace Shop.Host;
 
 using Umpire.Kernels;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 public class ShopApp : App<VsaKernel>;
 ```

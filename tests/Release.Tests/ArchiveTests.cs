@@ -256,7 +256,7 @@ public sealed class ArchiveTests {
             namespace DiceGame.App.Host;
 
             using Umpire.Kernels;
-            using Umpire.Vsa.Composition;
+            using Umpire.Vsa;
 
             public sealed class DiceShell : IAppEntry<VsaKernel> { }
             """);

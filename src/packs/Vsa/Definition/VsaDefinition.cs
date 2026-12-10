@@ -9,7 +9,6 @@ using DefinitionRoot = Umpire.Architecture.Blocks.Definition;
 using MessagesComponent = Umpire.Kernels.MessagesComponent;
 using KernelParts = Umpire.Kernels.KernelParts;
 using MessagesParts = Umpire.Kernels.MessagesParts;
-using VsaKernel = Umpire.Vsa.Composition.VsaKernel;
 
 public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where TKernel : VsaKernel {
     protected override void Configure(DefinitionConfig config) {
@@ -26,7 +25,7 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         contracts.Add<Contracts.Events>();
         contracts.Add<Contracts.Commands>();
         kernel.Add<Handlers>().Add<Handlers.Requests>().And<Handlers.Events>().And<Handlers.Commands>();
-        kernel.Add<Views>().And<Composition>();
+        kernel.Add<Views>();
         root.AddBlock<MessagesComponent>();
         root.Add<Host>();
         root.AddBlockGroup<Pack>("Packs");
@@ -73,12 +72,12 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         rules.For<Module>(Depth.Self).Uses<Module.Settings>(Access.Public).InSame<Module>();
         rules.For<Module.Settings>().Uses<Kernel>().And<MessagesComponent>().And<KernelParts.Messages>().And<UmpireLibraries>();
         rules.For<Module.Settings>().Uses<Module>(Access.Internal).InSame<Module>();
-        rules.For<Host>().Uses<Composition>().And<Core>().And<UmpireLibraries>();
+        rules.For<Host>().Uses<Kernel>(Depth.Self).And<Core>().And<UmpireLibraries>();
         rules.For<Views>().Uses<Presenters>();
         rules.For<Views>().Uses<Hosts>().Under<Kernel>();
         rules.For<Views>().Uses<UmpireLibraries>();
         rules.For<Host>().Uses<Pack>();
-        rules.For<App>(Depth.Self).Uses<Host>().And<DefinitionRoot>().And<Composition>().And<Core>().And<UmpireLibraries>()
+        rules.For<App>(Depth.Self).Uses<Host>().And<DefinitionRoot>().And<Kernel>(Depth.Self).And<Core>().And<UmpireLibraries>()
             .And<Pack>();
         rules.For<DefinitionRoot>().Uses<Core>().And<UmpireLibraries>();
         rules.For<Host>().Uses<DefinitionRoot>();
@@ -94,29 +93,27 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
     }
 
     static void KernelRules(RuleBook rules) {
-        rules.For<Domain>().And<Infrastructure>().And<Presenters>().And<Views>().And<Composition>()
+        rules.For<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
             .And<Contracts>(Depth.WithChildren).And<Handlers>(Depth.WithChildren).Under<Kernel>()
-            .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>().And<Composition>()
+            .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
             .And<Contracts>(Depth.WithChildren).And<Handlers>(Depth.WithChildren).Under<Kernel>();
         rules.For<Infrastructure>().Under<Kernel>().Uses<Domain>().Under<Kernel>();
         rules.For<Contracts.Events>().Under<Kernel>().Uses<Contracts.Events>().Under<Kernel>();
         rules.For<Handlers.Requests>().Under<Kernel>().Uses<Contracts.Requests>().Under<Kernel>();
         rules.For<Handlers.Events>().Under<Kernel>().Uses<Contracts.Events>().Under<Kernel>();
         rules.For<Handlers.Commands>().Under<Kernel>().Uses<Contracts.Commands>().Under<Kernel>();
-        rules.For<Presenters>().And<Views>().And<Composition>().Under<Kernel>()
+        rules.For<Presenters>().And<Views>().Under<Kernel>()
             .Uses<Contracts.Requests>().And<Contracts.Events>().And<Handlers.Events>().Under<Kernel>();
-        rules.For<Views>().And<Composition>().Under<Kernel>().Uses<Presenters>().Under<Kernel>();
-        rules.For<Composition>().Under<Kernel>()
-            .Uses<Contracts.Commands>().And<Handlers.Requests>().And<Handlers.Commands>().Under<Kernel>();
+        rules.For<Views>().Under<Kernel>().Uses<Presenters>().Under<Kernel>();
     }
 
     static void BusRules(RuleBook rules) {
         rules.For<App>(Depth.Self).And<Host>().And<DefinitionRoot>().And<Kernel>(Depth.Self).Denies<KernelParts.Messages>();
-        rules.For<Domain>().And<Views>().And<Composition>().And<Contracts>(Depth.WithChildren).Under<Kernel>()
+        rules.For<Domain>().And<Views>().And<Contracts>(Depth.WithChildren).Under<Kernel>()
             .Denies<KernelParts.Messages>();
         rules.For<KernelParts.Messages>().Denies<Kernel>(Depth.Self);
         rules.For<KernelParts.Messages>()
-            .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>().And<Composition>()
+            .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
             .And<Contracts>(Depth.WithChildren).And<Handlers>(Depth.WithChildren).Under<Kernel>();
     }
 

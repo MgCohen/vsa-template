@@ -55,7 +55,7 @@
       "paths": ["Definition/ToolDefinition.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
+        "base Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
         "expose:public:'Rules(RuleBook)' System.Void@System.Runtime Umpire.Architecture.RuleBook@Umpire.Architecture",
         "use Umpire.Architecture.Chain`1@Umpire.Architecture",
         "use Umpire.Architecture.From@Umpire.Architecture",
@@ -65,12 +65,12 @@
         "use Umpire.Cli.FilesLibraries",
         "use Umpire.Cli.VersionLibraries",
         "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa",
         "use Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Definition.Handlers+Requests@Umpire.Vsa.Definition",
-        "use Umpire.Vsa.Definition.Plugin@Umpire.Vsa.Definition"
+        "use Umpire.Vsa.Definition.Plugin@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
     {

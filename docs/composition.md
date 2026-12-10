@@ -47,7 +47,7 @@ return await AppBuilder<ShopApp>
     .Run();
 ```
 
-`Program.cs` holds the chain of the builder and has no other code. It imports `Umpire.Kernels` (`AppBuilder<TApp>`) and the namespace of the host (`Umpire.Hosts.Web` or `Umpire.Hosts.Console`). The app class file imports `Umpire.Kernels` (`App<TKernel>`) and `Umpire.Vsa.Composition` (`VsaKernel`). The concept record `App` is in `Umpire.Architecture.Blocks`, and the app class file does not import that namespace. So `App` in the app class file is the class `Umpire.Kernels.App`.
+`Program.cs` holds the chain of the builder and has no other code. It imports `Umpire.Kernels` (`AppBuilder<TApp>`) and the namespace of the host (`Umpire.Hosts.Web` or `Umpire.Hosts.Console`). The app class file imports `Umpire.Kernels` (`App<TKernel>`) and `Umpire.Vsa` (`VsaKernel`). The concept record `App` is in `Umpire.Architecture.Blocks`, and the app class file does not import that namespace. So `App` in the app class file is the class `Umpire.Kernels.App`.
 
 ## The kernel types
 
@@ -189,17 +189,15 @@ public class ToolApp : App<VsaKernel>;
 
 var host = new LocalHost();
 var app = AppBuilder<ToolApp>.WithHost(host).Run();
-Result<PingResponse> typed = host.Send(new PingRequest("Ann"));
-IMessageResult untyped = host.Send((object)new PingRequest("Ann"));
+Result<PingResponse> result = await host.SendAsync(new PingRequest("Ann"));
 await app.DisposeAsync();
 ```
 
 | Member | Project | Gives |
 |---|---|---|
-| `Send(object)`, `SendAsync(object, ct)` | Umpire.Kernels (`LocalHostApps`) | `IMessageResult`: `Value` (the response), `Error` |
-| `Send(IRequest<T>)`, `SendAsync(IRequest<T>, ct)` | Umpire.Vsa (`Composition/`, `LocalRequests`) | `Result<T>` |
+| `SendAsync(IMessage<T>, ct)` | Umpire.Kernels (`LocalHost`) | `Result<T>`, the same form as `IBus.Publish` |
 
-- Each `Send` is an extension method on `LocalHost`. Another host has no `Send`: the compiler refuses the call.
+- `SendAsync` is the one send. It is a method of `LocalHost`: another host has no send, and the compiler refuses the call.
 - The caller keeps the host that it gave to `WithHost`. The app keeps no public host member.
 - Two requests with one key do not stop the start: only an input with that key gives the error `request.ambiguous`.
 - `LocalHost.Start` keeps the list of the handled messages (`HandledMessages`) and opens one service scope for the run. It sets the context of that scope (`ScopeContext`) to the `SynchronizationContext` of `Start`, and joins the scope to the router (`docs/presenter-events.md`, "Scopes"). `Send` checks that the message is an `IRequest` with a request handler (a host exposes only requests), and it publishes the message on the bus of that scope. The stop disposes the scope after the last send.
@@ -208,8 +206,7 @@ await app.DisposeAsync();
 - `CompileHost` (the analyzer entry) is an `AppHost`, not a `LocalHost`: the compiler sends from many threads at the same time, so it opens a new scope for each send and does not join the router.
 - A message that is not a handled request gives `InvalidOperationException`: "<host> does not expose <type>. A host exposes only requests". A host does not expose commands.
 - A `Send` before `Run()` or after the stop gives `InvalidOperationException`: "<host> does not run. Run the app with this host before Send."
-- The typed `Send` is more specific than `Send(object)`, so the compiler selects it for a request when the file imports `Umpire.Vsa.Composition`. To read the value of `IMessageResult`, cast `Value` to the response type when `Error` is `null`.
-- The synchronous `Send` waits for the task. The default runner (`InlineRunner`) completes the task on the thread of the caller. If a handler waits for the `SynchronizationContext` of the caller, use `SendAsync`.
+- A caller that must wait can call `SendAsync(...).GetAwaiter().GetResult()`. The default runner (`InlineRunner`) completes the task on the thread of the caller. If a handler waits for the `SynchronizationContext` of the caller, await the task.
 - The app class names no host, so each entry gives its own host to the same app class: `AppBuilder<ToolApp>.WithHost(new LocalHost()).Run()` in a test, `AppBuilder<ToolApp>.WithHost(new ConsoleHost(args)).Run()` in `Program.cs`. The rule engine refuses only an app class with an open kernel argument (`AppClass.KernelsOf`).
 
 ## What the Composer does
@@ -518,14 +515,13 @@ src/framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>
 src/packs/Vsa/
   Definition/                          Umpire.Vsa.Definition: VsaDefinition, the VSA layers, Feature and Plugin
   Kernel/
-    VsaKernel.cs                       namespace Umpire.Vsa.Composition: VsaKernel
+    VsaKernel.cs                       namespace Umpire.Vsa: VsaKernel
     Contracts/, Domain/, Infrastructure/   the bases of these layers
     Handlers/Events/                   AddEventHandlers, InProcessEventPublisher
     Handlers/Commands/                 AddCommandHandlers, InProcessCommandSender
     Handlers/Requests/                 RequestHandler, AddRequestHandlers
     Presenters/                        AddPresenters
     Views/                             PresenterWatcher, PresenterComponent<T>
-    Composition/                       namespace Umpire.Vsa.Composition: LocalRequests
 src/framework/Hosts/
   Web/                                 Umpire.Hosts.Web: WebHost (an AppHost), ViewsRoot, the HTTP API, the request binder
   Console/                             Umpire.Hosts.Console: ConsoleHost (an AppHost), the command-line binder

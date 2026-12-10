@@ -37,10 +37,8 @@
       "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
       "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
       "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
-      "Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa",
       "Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa",
       "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
-      "Umpire.Vsa.Definition.Composition@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contracts@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contracts+Events@Umpire.Vsa.Definition",
@@ -68,7 +66,8 @@
       "Umpire.Vsa.Handlers.Events.AfterEventHook`1@Umpire.Vsa",
       "Umpire.Vsa.Handlers.Events.BeforeEventHook`1@Umpire.Vsa",
       "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1@Umpire.Vsa",
-      "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa"
+      "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa",
+      "Umpire.Vsa.VsaKernel@Umpire.Vsa"
     ],
     "parts": [
       {
@@ -424,11 +423,6 @@
         "folder": "Views"
       },
       {
-        "concept": "Composition",
-        "id": "Kernel:Composition",
-        "folder": "Composition"
-      },
-      {
         "concept": "UmpireLibraries",
         "id": "UmpireLibraries",
         "folder": "UmpireLibraries",
@@ -584,7 +578,7 @@
       },
       {
         "selection": "Host",
-        "verb": "use Composition Core UmpireLibraries"
+        "verb": "use Kernel depth:self Core UmpireLibraries"
       },
       {
         "selection": "Views",
@@ -604,7 +598,7 @@
       },
       {
         "selection": "Blocks.App depth:self",
-        "verb": "use Host Blocks.Definition Composition Core UmpireLibraries Pack"
+        "verb": "use Host Blocks.Definition Kernel depth:self Core UmpireLibraries Pack"
       },
       {
         "selection": "Blocks.Definition",
@@ -623,8 +617,8 @@
         "verb": "use Pack"
       },
       {
-        "selection": "Domain Infrastructure Presenters Views Composition Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Composition Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel"
+        "selection": "Domain Infrastructure Presenters Views Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel",
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel"
       },
       {
         "selection": "Infrastructure under:Kernel",
@@ -647,23 +641,19 @@
         "verb": "use Contracts.Commands under:Kernel"
       },
       {
-        "selection": "Presenters Views Composition under:Kernel",
+        "selection": "Presenters Views under:Kernel",
         "verb": "use Contracts.Requests Contracts.Events Handlers.Events under:Kernel"
       },
       {
-        "selection": "Views Composition under:Kernel",
+        "selection": "Views under:Kernel",
         "verb": "use Presenters under:Kernel"
-      },
-      {
-        "selection": "Composition under:Kernel",
-        "verb": "use Contracts.Commands Handlers.Requests Handlers.Commands under:Kernel"
       },
       {
         "selection": "Blocks.App depth:self Host Blocks.Definition Kernel depth:self",
         "verb": "use permission:deny Messages"
       },
       {
-        "selection": "Domain Views Composition Definition.Contracts depth:with-children under:Kernel",
+        "selection": "Domain Views Definition.Contracts depth:with-children under:Kernel",
         "verb": "use permission:deny Messages"
       },
       {
@@ -672,7 +662,7 @@
       },
       {
         "selection": "Messages",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Composition Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel"
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel"
       },
       {
         "selection": "Handlers.Events",

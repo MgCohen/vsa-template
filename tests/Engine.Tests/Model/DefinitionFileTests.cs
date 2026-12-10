@@ -22,7 +22,7 @@ public sealed class DefinitionFileTests {
             Assert.That(saved.Version, Is.EqualTo(DefinitionData.CurrentVersion));
             Assert.That(saved.NameType.FullName, Is.EqualTo("Umpire.Vsa.Definition.VsaDefinition"));
             Assert.That(saved.Parts, Is.Not.Empty);
-            Assert.That(saved.KernelName, Is.EqualTo("Umpire.Vsa.Composition.VsaKernel"));
+            Assert.That(saved.KernelName, Is.EqualTo("Umpire.Vsa.VsaKernel"));
             Assert.That(text, Does.Not.Contain("\"sources\""));
         });
     }

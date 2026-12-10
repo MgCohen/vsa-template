@@ -1,4 +1,4 @@
-namespace Umpire.Vsa.Composition;
+namespace Umpire.Vsa;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;

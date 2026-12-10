@@ -656,37 +656,24 @@
         "expose:public:'AppScope' System.IServiceProvider@netstandard",
         "expose:public:'Start(IServiceProvider,AppStop)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppStop",
         "expose:internal:'sends' System.Int32@netstandard",
-        "expose:internal:'SendMessageAsync(Object,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:internal:'NotRunning()' System.InvalidOperationException@netstandard",
         "expose:internal:'gate' System.Object@netstandard",
+        "expose:public:'SendAsync(IMessage`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:internal:'noSends' System.Threading.ManualResetEventSlim@netstandard",
         "expose:internal:'End()' System.Void@netstandard",
         "expose:public:'Dispose()' System.Void@netstandard",
         "expose:internal:'handled' Umpire.Messages.Handlers.HandledMessages",
         "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use System.ArgumentNullException@netstandard",
-        "use System.InvalidOperationException@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
         "use System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1@netstandard",
         "use System.String@netstandard",
         "use System.Threading.SynchronizationContext@netstandard",
         "use Umpire.Kernels.HostWork",
-        "use Umpire.Kernels.LocalHostApps",
         "use Umpire.Messages.Contracts.IRequest@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.Bus",
         "use Umpire.Messages.Handlers.ScopeContext",
         "use Umpire.Messages.Handlers.ScopeRouting"
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.LocalHostApps",
-      "paths": ["Kernel/Hosts/LocalHostApps.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'NotRunning(String)' System.InvalidOperationException@netstandard System.String@netstandard",
-        "expose:public:'Send(LocalHost,Object)' System.Object@netstandard Umpire.Kernels.LocalHost Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
-        "expose:public:'SendAsync(LocalHost,Object,CancellationToken)' System.Object@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Kernels.LocalHost Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
-        "use System.Runtime.CompilerServices.TaskAwaiter`1@netstandard"
       ]
     },
     {

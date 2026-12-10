@@ -5,7 +5,7 @@ namespace Framework.Tests.Host;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Composition;
+using Umpire.Vsa;
 
 sealed class WebTestApp : App {
     readonly List<Action<IServiceCollection>> configure = [];

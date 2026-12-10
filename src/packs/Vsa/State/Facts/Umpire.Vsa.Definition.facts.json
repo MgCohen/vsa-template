@@ -55,19 +55,6 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Definition.Composition",
-      "paths": ["Definition/Concepts/Composition.cs"],
-      "tags": ["kind:class", "visibility:public", "record"],
-      "relations": [
-        "base Umpire.Vsa.Definition.Layer",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept@Umpire.Architecture>",
-        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Composition>",
-        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
-        "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Vsa.Definition.Composition"
-      ]
-    },
-    {
       "ref": "Umpire.Vsa.Definition.Contracts",
       "paths": ["Definition/Concepts/Contracts.cs"],
       "tags": ["kind:class", "visibility:public", "record"],
@@ -449,8 +436,8 @@
       "paths": ["Definition/VsaDefinitionOfVsaKernel.cs"],
       "tags": ["kind:class", "visibility:public"],
       "relations": [
-        "base Umpire.Vsa.Definition.VsaDefinition`1<Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa>",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa"
+        "base Umpire.Vsa.Definition.VsaDefinition`1<Umpire.Vsa.VsaKernel@Umpire.Vsa>",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },
     {
@@ -489,8 +476,6 @@
         "use Umpire.Kernels.KernelParts+Messages@Umpire.Kernels.Definition",
         "use Umpire.Kernels.MessagesComponent@Umpire.Kernels.Definition",
         "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
-        "use Umpire.Vsa.Composition.VsaKernel@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Composition",
         "use Umpire.Vsa.Definition.Contracts+Commands",
         "use Umpire.Vsa.Definition.Contracts+Events",
         "use Umpire.Vsa.Definition.Contracts+Requests",
@@ -509,7 +494,8 @@
         "use Umpire.Vsa.Definition.Presenters",
         "use Umpire.Vsa.Definition.Slice+Shared",
         "use Umpire.Vsa.Definition.UmpireLibraries",
-        "use Umpire.Vsa.Definition.Views"
+        "use Umpire.Vsa.Definition.Views",
+        "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     }
   ]
