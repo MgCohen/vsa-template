@@ -6,6 +6,7 @@ using Jobs.Domain;
 using Operations.Requests;
 using Operations.Domain.Shared;
 using Umpire.IO;
+using Umpire.Vsa.Infrastructure;
 using static Jobs.Domain.SarifLog;
 
 // Writes and reads the findings file (findings.sarif). Root: the folder of the run. A path under the root is relative

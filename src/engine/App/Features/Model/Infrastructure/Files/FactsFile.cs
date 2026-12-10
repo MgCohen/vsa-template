@@ -2,6 +2,7 @@ namespace Umpire.CheckModel;
 
 using Facts.Infrastructure.Json;
 using Umpire.Config;
+using Umpire.Vsa.Infrastructure;
 using Umpire.IO;
 
 public static class FactsFile {

@@ -1902,42 +1902,14 @@
       ]
     },
     {
-      "ref": "Facts.Infrastructure.Json.JsonFileRepository`2",
-      "paths": ["App/Plugins/Facts/Infrastructure/Json/JsonFileRepository.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Touches'"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
-        "expose:public:'.ctor(String,String,Func`2<TId,String>,JsonFiles,JsonLines)' Facts.Infrastructure.Json.JsonFiles Facts.Infrastructure.Json.JsonLines System.Func`2@netstandard System.String@netstandard",
-        "expose:public:'Touches' System.Boolean@netstandard",
-        "expose:internal:'changes' System.Collections.Generic.Dictionary`2@netstandard",
-        "expose:public:'Files' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:internal:'Any' System.String@netstandard",
-        "expose:public:'FileOf(TId)' System.String@netstandard",
-        "expose:public:'Folder' System.String@netstandard",
-        "expose:public:'Read(String)' System.String@netstandard",
-        "use System.Collections.Generic.KeyValuePair`2@netstandard",
-        "use System.Collections.Generic.List`1@netstandard",
-        "use System.IO.Directory@netstandard",
-        "use System.IO.Path@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Text.Json.JsonException@System.Text.Json",
-        "use System.Threading.CancellationToken@netstandard",
-        "use System.Threading.Tasks.Task@netstandard",
-        "use System.Threading.Tasks.Task`1@netstandard",
-        "use Umpire.IO.SafeFile@Umpire.Files",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
-      ]
-    },
-    {
       "ref": "Facts.Infrastructure.Json.JsonFiles",
       "paths": ["App/Plugins/Facts/Infrastructure/Json/JsonFiles.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'In(String,String,Func`2<TId,String>,JsonLines)' Facts.Infrastructure.Json.JsonFileRepository`2 Facts.Infrastructure.Json.JsonLines System.Func`2@netstandard System.String@netstandard",
         "expose:internal:'shared' Facts.Infrastructure.Json.JsonFiles System.Lazy`1@netstandard",
         "expose:public:'Default' Facts.Infrastructure.Json.JsonFiles",
+        "expose:public:'In(String,String,Func`2<TId,String>,JsonLines)' Facts.Infrastructure.Json.JsonLines System.Func`2@netstandard System.String@netstandard Umpire.Vsa.Infrastructure.JsonFileRepository`2@Umpire.Vsa",
         "expose:public:'Write(T,JsonLines)' Facts.Infrastructure.Json.JsonLines System.String@netstandard",
         "expose:internal:'IsNullable(ParameterInfo)' System.Boolean@netstandard System.Reflection.ParameterInfo@netstandard",
         "expose:internal:'ContextOf(Type)' System.Byte@netstandard System.Nullable`1@netstandard System.Type@netstandard",
@@ -1950,6 +1922,7 @@
         "expose:internal:'WidestConstructorOf(Type)' System.Reflection.ConstructorInfo@netstandard System.Type@netstandard",
         "expose:internal:'NullableContextName' System.String@netstandard",
         "expose:internal:'NullableName' System.String@netstandard",
+        "expose:internal:'ReadOrNull(String)' System.String@netstandard",
         "expose:internal:'VersionKey' System.String@netstandard",
         "expose:public:'Parse(String)' System.String@netstandard System.Text.Json.Nodes.JsonNode@System.Text.Json",
         "expose:public:'Read(String)' System.String@netstandard",
@@ -2578,12 +2551,12 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:internal:'RepositoryOf(String)' Facts.Infrastructure.Json.JsonFileRepository`2 Jobs.Domain.SarifLog System.String@netstandard",
         "expose:internal:'LocationOf(String,String)' Jobs.Domain.SarifLog+ArtifactLocation System.String@netstandard",
         "expose:internal:'PathOf(String,SarifLog+ArtifactLocation)' Jobs.Domain.SarifLog+ArtifactLocation System.String@netstandard",
         "expose:internal:'FindingOf(String,SarifLog+Result)' Jobs.Domain.SarifLog+Result Operations.Domain.Shared.Finding System.String@netstandard",
         "expose:internal:'ResultOf(String,Finding)' Jobs.Domain.SarifLog+Result Operations.Domain.Shared.Finding System.String@netstandard",
         "expose:internal:'RootOf(SarifLog+Run)' Jobs.Domain.SarifLog+Run System.String@netstandard",
+        "expose:internal:'RepositoryOf(String)' Jobs.Domain.SarifLog System.String@netstandard Umpire.Vsa.Infrastructure.JsonFileRepository`2@Umpire.Vsa",
         "expose:public:'Of(String,IReadOnlyList`1<Finding>)' Jobs.Domain.SarifLog Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Read(String)' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Write(String,String,IReadOnlyList`1<Finding>)' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Void@netstandard",
@@ -4765,7 +4738,7 @@
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'In(JsonFiles,StateLayout)' Facts.Infrastructure.Json.JsonFileRepository`2 Facts.Infrastructure.Json.JsonFiles System.String@netstandard Umpire.CheckModel.DefinitionEntry Umpire.Config.StateLayout@Umpire.Kernels.Definition",
+        "expose:public:'In(JsonFiles,StateLayout)' Facts.Infrastructure.Json.JsonFiles System.String@netstandard Umpire.CheckModel.DefinitionEntry Umpire.Config.StateLayout@Umpire.Kernels.Definition Umpire.Vsa.Infrastructure.JsonFileRepository`2@Umpire.Vsa",
         "expose:public:'Read(JsonFiles,JsonNode)' Facts.Infrastructure.Json.JsonFiles System.Text.Json.Nodes.JsonNode@System.Text.Json Umpire.CheckModel.DefinitionEntry",
         "expose:public:'Read(JsonFiles,String)' Facts.Infrastructure.Json.JsonFiles System.String@netstandard Umpire.CheckModel.DefinitionEntry",
         "expose:public:'Lines' Facts.Infrastructure.Json.JsonLines",
@@ -4854,7 +4827,6 @@
         "base System.Object@netstandard",
         "expose:internal:'Separator' System.Char@netstandard",
         "expose:public:'Write(String,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "use Facts.Infrastructure.Json.JsonFileRepository`2",
         "use System.Array@netstandard",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
         "use System.Collections.Generic.List`1@netstandard",
@@ -4871,7 +4843,8 @@
         "use Umpire.CheckModel.FactsId",
         "use Umpire.CheckModel.FactsText",
         "use Umpire.IO.SafeFile@Umpire.Files",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.JsonFileRepository`2@Umpire.Vsa"
       ]
     },
     {
@@ -4964,7 +4937,6 @@
         "base System.Object@netstandard",
         "expose:public:'Write(Definition,StateLayout)' System.String@netstandard Umpire.Architecture.Definition@Umpire.Architecture Umpire.Config.StateLayout@Umpire.Kernels.Definition",
         "expose:public:'Of(Definition)' Umpire.Architecture.Definition@Umpire.Architecture Umpire.CheckModel.DefinitionData",
-        "use Facts.Infrastructure.Json.JsonFileRepository`2",
         "use Facts.Infrastructure.Json.JsonFiles",
         "use System.Runtime.CompilerServices.TaskAwaiter@netstandard",
         "use System.Threading.CancellationToken@netstandard",
@@ -4974,7 +4946,8 @@
         "use Umpire.CheckModel.DefinitionEntry",
         "use Umpire.CheckModel.DefinitionFiles",
         "use Umpire.CheckModel.Export.DefinitionExport",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.JsonFileRepository`2@Umpire.Vsa"
       ]
     },
     {
@@ -5128,13 +5101,13 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'In(String)' Facts.Infrastructure.Json.JsonFileRepository`2 System.String@netstandard Umpire.CheckModel.FactsDocument Umpire.CheckModel.FactsId",
         "expose:public:'Save(String,FactsId,ProjectFacts)' System.Boolean@netstandard System.String@netstandard Umpire.CheckModel.FactsId Umpire.CheckModel.ProjectFacts",
         "expose:public:'SaveLibrary(String,ProjectFacts)' System.Boolean@netstandard System.String@netstandard Umpire.CheckModel.ProjectFacts",
         "expose:internal:'FolderOf(String)' System.String@netstandard",
         "expose:internal:'PathOf(String,String,String)' System.String@netstandard",
         "expose:internal:'TextOf(String)' System.String@netstandard",
         "expose:public:'Document(String)' System.String@netstandard Umpire.CheckModel.FactsDocument",
+        "expose:public:'In(String)' System.String@netstandard Umpire.CheckModel.FactsDocument Umpire.CheckModel.FactsId Umpire.Vsa.Infrastructure.JsonFileRepository`2@Umpire.Vsa",
         "expose:public:'Read(String)' System.String@netstandard Umpire.CheckModel.ProjectFacts",
         "expose:public:'RelativeTo(ProjectFacts,String)' System.String@netstandard Umpire.CheckModel.ProjectFacts",
         "use Facts.Infrastructure.Json.JsonFiles",
@@ -6773,7 +6746,6 @@
         "expose:internal:'Layout' Umpire.Config.StateLayout@Umpire.Kernels.Definition",
         "expose:internal:'Ignored' Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition",
         "expose:internal:'ignored' Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition",
-        "use Facts.Infrastructure.Json.JsonFileRepository`2",
         "use Facts.Infrastructure.Json.JsonFiles",
         "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
@@ -6801,7 +6773,8 @@
         "use Umpire.Config.FactsPaths@Umpire.Kernels.Definition",
         "use Umpire.IO.PathText@Umpire.Kernels.Definition",
         "use Umpire.IO.SafeFile@Umpire.Files",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.JsonFileRepository`2@Umpire.Vsa"
       ]
     },
     {

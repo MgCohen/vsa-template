@@ -9,6 +9,7 @@ using Umpire.Architecture;
 using Umpire.Kernels;
 using Umpire.Serialization;
 using Umpire.Vsa.Domain;
+using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFiles {
     const string VersionKey = "version";
@@ -62,7 +63,7 @@ public sealed class JsonFiles {
     public JsonFileRepository<T, TId> In<T, TId>(
         string folder, string extension, Func<TId, string> nameOf, JsonLines? lines = null)
         where T : Entity<TId>
-        where TId : notnull => new(folder, extension, nameOf, this, lines);
+        where TId : notnull => new(folder, extension, nameOf, value => Write(value, lines), ReadOrNull<T>);
 
     public string Write<T>(T value) => serializer.ToJson(value);
 
@@ -72,6 +73,14 @@ public sealed class JsonFiles {
     public T? Read<T>(string text) {
         var read = serializer.FromJson<T>(text);
         return read.Error is { } error ? throw new JsonException(error.Message) : read.Value;
+    }
+
+    T? ReadOrNull<T>(string text) where T : class {
+        try {
+            return Read<T>(text);
+        } catch (JsonException) {
+            return null;
+        }
     }
 
     public T Read<T>(JsonNode node) {

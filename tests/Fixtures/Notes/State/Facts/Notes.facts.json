@@ -5,9 +5,7 @@
   "references": [
     "Microsoft.AspNetCore.Components.Endpoints",
     "Microsoft.AspNetCore.Components.Web",
-    "Microsoft.Extensions.DependencyInjection.Abstractions",
     "System.Collections",
-    "System.Collections.Concurrent",
     "System.Linq",
     "System.Runtime",
     "Umpire.Messages.Contracts"
@@ -84,61 +82,11 @@
       ]
     },
     {
-      "ref": "Notes.Features.Notebook.Infrastructure.NoteRepository",
-      "paths": ["App/Features/Notebook/Infrastructure/NoteRepository.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa<Notes.Features.Notebook.Domain.Note,Notes.Features.Notebook.Domain.NoteId>",
-        "expose:internal:'pending' Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange System.Collections.Generic.List`1@System.Collections",
-        "expose:public:'.ctor(NoteStore)' Notes.Features.Notebook.Infrastructure.NoteStore",
-        "use Notes.Features.Notebook.Domain.Note",
-        "use Notes.Features.Notebook.Domain.NoteId",
-        "use System.Collections.Concurrent.ConcurrentDictionary`2@System.Collections.Concurrent",
-        "use System.Collections.Generic.CollectionExtensions@System.Collections",
-        "use System.Func`2@System.Runtime",
-        "use System.Linq.Enumerable@System.Linq",
-        "use System.Threading.CancellationToken@System.Runtime",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use System.Threading.Tasks.Task`1@System.Runtime",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
-      ]
-    },
-    {
-      "ref": "Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange",
-      "paths": ["App/Features/Notebook/Infrastructure/NoteRepository.cs"],
-      "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
-      "relations": [
-        "base System.ValueType@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange>",
-        "expose:public:'.ctor(Note,Boolean)' Notes.Features.Notebook.Domain.Note System.Boolean@System.Runtime",
-        "expose:public:'Entity' Notes.Features.Notebook.Domain.Note",
-        "expose:public:'IsAdd' System.Boolean@System.Runtime",
-        "use Notes.Features.Notebook.Infrastructure.NoteRepository+PendingChange"
-      ]
-    },
-    {
-      "ref": "Notes.Features.Notebook.Infrastructure.NoteStore",
-      "paths": ["App/Features/Notebook/Infrastructure/NoteStore.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Object@System.Runtime",
-        "expose:internal:'Notes' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId System.Collections.Concurrent.ConcurrentDictionary`2@System.Collections.Concurrent"
-      ]
-    },
-    {
       "ref": "Notes.Features.Notebook.NotebookModule",
       "paths": ["App/Features/Notebook/NotebookModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels",
-        "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@System.Runtime",
-        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Notes.Features.Notebook.Domain.Note",
-        "use Notes.Features.Notebook.Domain.NoteId",
-        "use Notes.Features.Notebook.Infrastructure.NoteRepository",
-        "use Notes.Features.Notebook.Infrastructure.NoteStore",
-        "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa"
+        "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {

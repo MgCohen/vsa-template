@@ -1,7 +1,6 @@
 namespace Notes.Tests;
 
 using Notes.Features.Notebook;
-using Notes.Features.Notebook.Infrastructure;
 using Notes.Features.Notebook.Presenters;
 using Notes.Features.Notebook.Slices.CreateNote;
 using Umpire.Architecture;
@@ -32,8 +31,8 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
     [Test]
     public void An_event_does_not_use_the_infrastructure() {
         var noteCreated = At<NoteCreated>(Slice("Notebook", "CreateNote"));
-        var repository = At<NoteRepository>(Feature("Notebook") + "/Infrastructure");
+        var infrastructure = At(Feature("Notebook") + "/Infrastructure");
 
-        Assert.That(MayUse(noteCreated, repository).Permission, Is.EqualTo(Permission.Deny));
+        Assert.That(MayUse(noteCreated, infrastructure).Permission, Is.EqualTo(Permission.Deny));
     }
 }

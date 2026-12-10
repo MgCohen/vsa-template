@@ -3,6 +3,7 @@ namespace Umpire.CheckModel;
 using System.Text.Json.Nodes;
 using Facts.Infrastructure.Json;
 using Umpire.Config;
+using Umpire.Vsa.Infrastructure;
 
 internal static class DefinitionFiles {
     const string DataKey = "data";
