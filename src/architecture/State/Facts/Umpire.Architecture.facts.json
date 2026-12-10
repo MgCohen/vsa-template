@@ -87,14 +87,39 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.AllOf>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:internal:'Miss(IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
         "expose:public:'.ctor(Trait,Trait)' Umpire.Architecture.Trait",
         "expose:public:'Left' Umpire.Architecture.Trait",
         "expose:public:'Right' Umpire.Architecture.Trait",
-        "use Umpire.Architecture.AllOf"
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use System.Collections.Generic.IReadOnlyList`1@netstandard",
+        "use Umpire.Architecture.AllOf",
+        "use Umpire.Architecture.AllOfTerm"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.AllOfTerm",
+      "paths": ["Rules/AllOfTerm.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.TraitTerm",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.AllOfTerm>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TraitTerm>",
+        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
+        "expose:public:'.ctor(IReadOnlyList`1<TraitTerm>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TraitTerm",
+        "expose:public:'Of' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TraitTerm",
+        "expose:internal:'Inside(TraitTerm)' System.String@netstandard Umpire.Architecture.TraitTerm",
+        "expose:public:'Text' System.String@netstandard",
+        "expose:public:'ClassWith()' Umpire.Architecture.AllOfTerm",
+        "expose:public:'OfAClass' Umpire.Architecture.TagTerm",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Object@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Architecture.ITag",
+        "use Umpire.Architecture.TypeTag+Abstract",
+        "use Umpire.Architecture.TypeTag+Kind",
+        "use Umpire.Architecture.TypeTag+Sealed",
+        "use Umpire.Architecture.TypeTag"
       ]
     },
     {
@@ -105,13 +130,30 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.AnyOf>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:internal:'Text' System.String@netstandard",
         "expose:public:'.ctor(Trait,Trait)' Umpire.Architecture.Trait",
         "expose:public:'Left' Umpire.Architecture.Trait",
         "expose:public:'Right' Umpire.Architecture.Trait",
-        "use Umpire.Architecture.AnyOf"
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use System.Collections.Generic.IReadOnlyList`1@netstandard",
+        "use Umpire.Architecture.AnyOf",
+        "use Umpire.Architecture.AnyOfTerm"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.AnyOfTerm",
+      "paths": ["Rules/AnyOfTerm.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.TraitTerm",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.AnyOfTerm>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TraitTerm>",
+        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
+        "expose:public:'.ctor(IReadOnlyList`1<TraitTerm>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TraitTerm",
+        "expose:public:'Of' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TraitTerm",
+        "expose:internal:'Inside(TraitTerm)' System.String@netstandard Umpire.Architecture.TraitTerm",
+        "expose:public:'Text' System.String@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Architecture.AnyOfTerm"
       ]
     },
     {
@@ -895,13 +937,30 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Not>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:internal:'Miss(IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
         "expose:public:'.ctor(Trait)' Umpire.Architecture.Trait",
         "expose:public:'Trait' Umpire.Architecture.Trait",
-        "use Umpire.Architecture.Not"
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.Not",
+        "use Umpire.Architecture.NotTerm"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.NotTerm",
+      "paths": ["Rules/NotTerm.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.TraitTerm",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.NotTerm>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TraitTerm>",
+        "expose:public:'IsImmutable' System.Boolean@netstandard",
+        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
+        "expose:public:'Text' System.String@netstandard",
+        "expose:public:'.ctor(TraitTerm)' Umpire.Architecture.TraitTerm",
+        "expose:public:'Of' Umpire.Architecture.TraitTerm",
+        "use System.Type@netstandard",
+        "use Umpire.Architecture.NotTerm",
+        "use Umpire.Architecture.TagTerm",
+        "use Umpire.Architecture.TypeTag+Mutable"
       ]
     },
     {
@@ -1793,6 +1852,26 @@
       ]
     },
     {
+      "ref": "Umpire.Architecture.TagTerm",
+      "paths": ["Rules/TagTerm.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.TraitTerm",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TagTerm>",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TraitTerm>",
+        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
+        "expose:public:'Text' System.String@netstandard",
+        "expose:public:'.ctor(Type,ITag)' System.Type@netstandard Umpire.Architecture.ITag",
+        "expose:public:'Type' System.Type@netstandard",
+        "expose:public:'Value' Umpire.Architecture.ITag",
+        "expose:public:'Of()' Umpire.Architecture.TagTerm",
+        "expose:public:'Of(TypeTag)' Umpire.Architecture.TagTerm Umpire.Architecture.TypeTag",
+        "use System.Object@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Architecture.TypeTag+Mutable"
+      ]
+    },
+    {
       "ref": "Umpire.Architecture.TagText",
       "paths": ["Tags/TagText.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
@@ -1870,11 +1949,6 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:internal:'Inside()' System.String@netstandard",
-        "expose:internal:'Miss(IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
         "expose:public:'ToString()' System.String@netstandard",
         "expose:public:'Abstract' Umpire.Architecture.Trait",
         "expose:public:'Delegate' Umpire.Architecture.Trait",
@@ -1888,6 +1962,7 @@
         "expose:public:'op_BitwiseAnd(Trait,Trait)' Umpire.Architecture.Trait",
         "expose:public:'op_BitwiseOr(Trait,Trait)' Umpire.Architecture.Trait",
         "expose:public:'op_LogicalNot(Trait)' Umpire.Architecture.Trait",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
         "use Umpire.Architecture.AllOf",
         "use Umpire.Architecture.AnyOf",
         "use Umpire.Architecture.Not",
@@ -1905,13 +1980,13 @@
     {
       "ref": "Umpire.Architecture.TraitRule",
       "paths": ["Rules/TraitRule.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Condition'"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Trait'"],
       "relations": [
         "base System.Object@netstandard",
         "expose:internal:'.ctor(IReadOnlyList`1<Entry>,Trait)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Entry Umpire.Architecture.Trait",
         "expose:internal:'Subjects' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Entry",
         "expose:public:'ToString()' System.String@netstandard",
-        "expose:internal:'Condition' Umpire.Architecture.Trait",
+        "expose:internal:'Trait' Umpire.Architecture.Trait",
         "expose:public:'And()' Umpire.Architecture.TraitRule"
       ]
     },
@@ -1925,8 +2000,34 @@
         "expose:public:'.ctor(String,IReadOnlyList`1<Part>,Trait)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Part Umpire.Architecture.Trait",
         "expose:public:'Subjects' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Part",
         "expose:public:'Rule' System.String@netstandard",
-        "expose:public:'Condition' Umpire.Architecture.Trait",
+        "expose:public:'Trait' Umpire.Architecture.Trait",
         "use Umpire.Architecture.TraitStatement"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.TraitTerm",
+      "paths": ["Rules/TraitTerm.cs"],
+      "tags": ["kind:class", "visibility:public", "abstract", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TraitTerm>",
+        "expose:public:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
+        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
+        "expose:internal:'MutableMembers(IReadOnlyTagSet`1<TypeTag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
+        "expose:internal:'Inside(TraitTerm)' System.String@netstandard Umpire.Architecture.TraitTerm",
+        "expose:public:'Miss(IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
+        "expose:public:'Text' System.String@netstandard",
+        "expose:public:'ToString()' System.String@netstandard",
+        "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Architecture.AllOfTerm",
+        "use Umpire.Architecture.AnyOfTerm",
+        "use Umpire.Architecture.ITag",
+        "use Umpire.Architecture.NotTerm",
+        "use Umpire.Architecture.TagTerm",
+        "use Umpire.Architecture.TypeTag+Mutable"
       ]
     },
     {
@@ -1937,11 +2038,10 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Abstract>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.AllOfTerm",
         "use Umpire.Architecture.Traits.Abstract",
-        "use Umpire.Architecture.TypeTag+Abstract",
-        "use Umpire.Architecture.TypeTag+Kind"
+        "use Umpire.Architecture.TypeTag+Abstract"
       ]
     },
     {
@@ -1952,8 +2052,8 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Delegate>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Delegate",
         "use Umpire.Architecture.TypeTag+Kind"
       ]
@@ -1966,8 +2066,8 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Enum>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Enum",
         "use Umpire.Architecture.TypeTag+Kind"
       ]
@@ -1980,12 +2080,9 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Immutable>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:internal:'MutableMembers(IReadOnlyTagSet`1<TypeTag>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Miss(IReadOnlyTagSet`1<TypeTag>)' System.String@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.NotTerm",
+        "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Immutable",
         "use Umpire.Architecture.TypeTag+Mutable"
       ]
@@ -1998,8 +2095,8 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Interface>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Interface",
         "use Umpire.Architecture.TypeTag+Kind"
       ]
@@ -2012,8 +2109,8 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Record>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Record",
         "use Umpire.Architecture.TypeTag+Record"
       ]
@@ -2026,8 +2123,8 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Sealed>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.AllOfTerm",
         "use Umpire.Architecture.Traits.Sealed",
         "use Umpire.Architecture.TypeTag+Sealed"
       ]
@@ -2040,8 +2137,8 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Static>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Static",
         "use Umpire.Architecture.TypeTag+Static"
       ]
@@ -2054,8 +2151,8 @@
         "base Umpire.Architecture.Trait",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Trait>",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Traits.Struct>",
-        "expose:internal:'Fits(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:internal:'Text' System.String@netstandard",
+        "expose:internal:'Terms' Umpire.Architecture.TraitTerm",
+        "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Struct",
         "use Umpire.Architecture.TypeTag+Kind"
       ]

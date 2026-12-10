@@ -4,14 +4,13 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Umpire.Architecture;
 using Umpire.CheckModel;
-using Trait = Umpire.CheckModel.Trait;
 
-public sealed class TraitConverter(TagTypes tags) : JsonConverter<Trait> {
+public sealed class TraitConverter(TagTypes tags) : JsonConverter<TraitTerm> {
     const string AllOfKey = "allOf";
     const string AnyOfKey = "anyOf";
     const string NotKey = "not";
 
-    public override Trait Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) {
+    public override TraitTerm Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) {
         if (reader.TokenType == JsonTokenType.String) {
             return Leaf(reader.GetString()!);
         }
@@ -24,30 +23,30 @@ public sealed class TraitConverter(TagTypes tags) : JsonConverter<Trait> {
             throw new JsonException($"The trait key {key ?? "(none)"} is not allOf, anyOf or not.");
         }
         reader.Read();
-        var of = JsonSerializer.Deserialize<List<Trait>>(ref reader, options)
+        var of = JsonSerializer.Deserialize<List<TraitTerm>>(ref reader, options)
             ?? throw new JsonException($"The trait key {key} has no list.");
         reader.Read();
         if (reader.TokenType != JsonTokenType.EndObject) {
             throw new JsonException("A trait object has only one key.");
         }
         return key switch {
-            AllOfKey when of.Count > 1 => new AllOfTrait(of),
-            AnyOfKey when of.Count > 1 => new AnyOfTrait(of),
-            NotKey when of.Count == 1 => new NotTrait(of[0]),
+            AllOfKey when of.Count > 1 => new AllOfTerm(of),
+            AnyOfKey when of.Count > 1 => new AnyOfTerm(of),
+            NotKey when of.Count == 1 => new NotTerm(of[0]),
             AllOfKey or AnyOfKey => throw new JsonException($"The trait key {key} needs two or more traits."),
             _ => throw new JsonException($"The trait key {key} needs one trait."),
         };
     }
 
-    public override void Write(Utf8JsonWriter writer, Trait value, JsonSerializerOptions options) {
-        if (value is TagTrait leaf) {
+    public override void Write(Utf8JsonWriter writer, TraitTerm value, JsonSerializerOptions options) {
+        if (value is TagTerm leaf) {
             writer.WriteStringValue(leaf.Value is { } tag ? tags.Name(tag) : tags.NameOf(leaf.Type));
             return;
         }
         var (key, of) = value switch {
-            AllOfTrait all => (AllOfKey, all.Of),
-            AnyOfTrait any => (AnyOfKey, any.Of),
-            NotTrait not => (NotKey, [not.Of]),
+            AllOfTerm all => (AllOfKey, all.Of),
+            AnyOfTerm any => (AnyOfKey, any.Of),
+            NotTerm not => (NotKey, [not.Of]),
             _ => throw new JsonException($"The trait {value.GetType().Name} has no file form."),
         };
         writer.WriteStartObject();
@@ -60,11 +59,11 @@ public sealed class TraitConverter(TagTypes tags) : JsonConverter<Trait> {
         writer.WriteEndObject();
     }
 
-    TagTrait Leaf(string name) {
+    TagTerm Leaf(string name) {
         var type = tags.TypeOf(name);
         if (type is null || !typeof(TypeTag).IsAssignableFrom(type)) {
             throw new JsonException($"The trait {name} is not the name of a type tag.");
         }
-        return new TagTrait(tags.ValueOf(name)?.GetType() ?? type, tags.ValueOf(name));
+        return new TagTerm(tags.ValueOf(name)?.GetType() ?? type, tags.ValueOf(name));
     }
 }

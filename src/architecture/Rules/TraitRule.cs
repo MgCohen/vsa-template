@@ -1,18 +1,18 @@
 namespace Umpire.Architecture;
 
 public sealed class TraitRule {
-    internal TraitRule(IReadOnlyList<Entry> subjects, Trait condition) {
+    internal TraitRule(IReadOnlyList<Entry> subjects, Trait trait) {
         Subjects = subjects;
-        Condition = condition;
+        Trait = trait;
     }
 
     internal IReadOnlyList<Entry> Subjects { get; }
-    internal Trait Condition { get; private set; }
+    internal Trait Trait { get; private set; }
 
     public TraitRule And<T>() where T : Trait, new() {
-        Condition &= new T();
+        Trait &= new T();
         return this;
     }
 
-    public override string ToString() => $"{string.Join(" and ", Subjects)} types are {Condition}";
+    public override string ToString() => $"{string.Join(" and ", Subjects)} types are {Trait}";
 }

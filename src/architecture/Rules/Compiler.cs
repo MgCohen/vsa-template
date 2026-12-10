@@ -237,7 +237,7 @@ internal sealed class Compiler {
     TraitStatement Of(TraitRule rule) {
         var text = rule.ToString();
         Validate(rule.Subjects, text);
-        return new TraitStatement(text, Subjects(rule.Subjects, text), rule.Condition);
+        return new TraitStatement(text, Subjects(rule.Subjects, text), rule.Trait);
     }
 
     PlaceStatement Of(PlaceLimit limit) {

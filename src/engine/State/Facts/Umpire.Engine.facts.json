@@ -2141,13 +2141,13 @@
       "paths": ["App/Plugins/Facts/Infrastructure/Json/TraitConverter.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json<Umpire.CheckModel.Trait>",
+        "base System.Text.Json.Serialization.JsonConverter`1@System.Text.Json<Umpire.Architecture.TraitTerm@Umpire.Architecture>",
         "expose:internal:'AllOfKey' System.String@netstandard",
         "expose:internal:'AnyOfKey' System.String@netstandard",
-        "expose:internal:'Leaf(String)' System.String@netstandard Umpire.CheckModel.TagTrait",
+        "expose:internal:'Leaf(String)' System.String@netstandard Umpire.Architecture.TagTerm@Umpire.Architecture",
         "expose:internal:'NotKey' System.String@netstandard",
-        "expose:public:'Read(Utf8JsonReader&,Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonReader@System.Text.Json System.Type@netstandard Umpire.CheckModel.Trait",
-        "expose:public:'Write(Utf8JsonWriter,Trait,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonWriter@System.Text.Json System.Void@netstandard Umpire.CheckModel.Trait",
+        "expose:public:'Read(Utf8JsonReader&,Type,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonReader@System.Text.Json System.Type@netstandard Umpire.Architecture.TraitTerm@Umpire.Architecture",
+        "expose:public:'Write(Utf8JsonWriter,TraitTerm,JsonSerializerOptions)' System.Text.Json.JsonSerializerOptions@System.Text.Json System.Text.Json.Utf8JsonWriter@System.Text.Json System.Void@netstandard Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "expose:public:'.ctor(TagTypes)' Umpire.Architecture.TagTypes@Umpire.Architecture",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
         "use System.Collections.Generic.IReadOnlyList`1@netstandard",
@@ -2157,11 +2157,11 @@
         "use System.Text.Json.JsonException@System.Text.Json",
         "use System.Text.Json.JsonSerializer@System.Text.Json",
         "use System.Text.Json.JsonTokenType@System.Text.Json",
+        "use Umpire.Architecture.AllOfTerm@Umpire.Architecture",
+        "use Umpire.Architecture.AnyOfTerm@Umpire.Architecture",
         "use Umpire.Architecture.ITag@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag@Umpire.Architecture",
-        "use Umpire.CheckModel.AllOfTrait",
-        "use Umpire.CheckModel.AnyOfTrait",
-        "use Umpire.CheckModel.NotTrait"
+        "use Umpire.Architecture.NotTerm@Umpire.Architecture",
+        "use Umpire.Architecture.TypeTag@Umpire.Architecture"
       ]
     },
     {
@@ -3954,48 +3954,6 @@
       ]
     },
     {
-      "ref": "Umpire.CheckModel.AllOfTrait",
-      "paths": ["App/Features/Model/Domain/Definition/AllOfTrait.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base Umpire.CheckModel.Trait",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.AllOfTrait>",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.Trait>",
-        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:public:'.ctor(IReadOnlyList`1<Trait>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.Trait",
-        "expose:public:'Of' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.Trait",
-        "expose:internal:'Inside(Trait)' System.String@netstandard Umpire.CheckModel.Trait",
-        "expose:public:'Text' System.String@netstandard",
-        "expose:public:'OfAClass' Umpire.CheckModel.TagTrait",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Object@netstandard",
-        "use System.Type@netstandard",
-        "use Umpire.Architecture.ITag@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Abstract@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Kind@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Sealed@Umpire.Architecture",
-        "use Umpire.CheckModel.AllOfTrait"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.AnyOfTrait",
-      "paths": ["App/Features/Model/Domain/Definition/AnyOfTrait.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base Umpire.CheckModel.Trait",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.AnyOfTrait>",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.Trait>",
-        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:public:'.ctor(IReadOnlyList`1<Trait>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.Trait",
-        "expose:public:'Of' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.Trait",
-        "expose:internal:'Inside(Trait)' System.String@netstandard Umpire.CheckModel.Trait",
-        "expose:public:'Text' System.String@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use Umpire.CheckModel.AnyOfTrait"
-      ]
-    },
-    {
       "ref": "Umpire.CheckModel.AppKernels",
       "paths": ["App/Features/Model/Domain/App/AppKernels.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
@@ -4121,9 +4079,9 @@
         "use System.Object@netstandard",
         "use System.StringComparison@netstandard",
         "use Umpire.Architecture.PartOptions@Umpire.Architecture",
+        "use Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "use Umpire.Architecture.TypeRef@Umpire.Architecture",
         "use Umpire.CheckModel.Architecture",
-        "use Umpire.CheckModel.AreCheck+TraitFit",
         "use Umpire.CheckModel.AreVerb",
         "use Umpire.CheckModel.DataRule",
         "use Umpire.CheckModel.DataType",
@@ -4135,28 +4093,7 @@
         "use Umpire.CheckModel.OptionTags",
         "use Umpire.CheckModel.RuleCodes",
         "use Umpire.CheckModel.SourcePosition",
-        "use Umpire.CheckModel.Trait",
         "use Umpire.CheckModel.Trust"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.AreCheck+TraitFit",
-      "paths": ["App/Features/Model/Domain/Rules/AreCheck.cs"],
-      "tags": ["kind:class", "visibility:private", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Has(Trait)' System.Boolean@netstandard Umpire.CheckModel.Trait",
-        "expose:internal:'Mutable' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'Miss(Trait)' System.String@netstandard Umpire.CheckModel.Trait",
-        "expose:public:'.ctor(IReadOnlyTagSet`1<TypeTag>)' Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
-        "use System.InvalidOperationException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture",
-        "use Umpire.CheckModel.AllOfTrait",
-        "use Umpire.CheckModel.AnyOfTrait",
-        "use Umpire.CheckModel.NotTrait",
-        "use Umpire.CheckModel.TagTrait"
       ]
     },
     {
@@ -4169,10 +4106,10 @@
         "implements Umpire.CheckModel.IDataNode",
         "implements Umpire.CheckModel.IVerb",
         "expose:public:'Words' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'.ctor(String,Trait)' System.String@netstandard Umpire.CheckModel.Trait",
+        "expose:public:'.ctor(String,TraitTerm)' System.String@netstandard Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "expose:public:'Are' System.String@netstandard",
         "expose:public:'Type' System.String@netstandard",
-        "expose:public:'Trait' Umpire.CheckModel.Trait",
+        "expose:public:'Trait' Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "use Umpire.CheckModel.AreVerb"
       ]
     },
@@ -4911,6 +4848,7 @@
         "use Umpire.Architecture.Permission@Umpire.Architecture",
         "use Umpire.Architecture.RuleBook@Umpire.Architecture",
         "use Umpire.Architecture.Tag@Umpire.Architecture",
+        "use Umpire.Architecture.Trait@Umpire.Architecture",
         "use Umpire.CheckModel.AreVerb",
         "use Umpire.CheckModel.CountTypesVerb",
         "use Umpire.CheckModel.CountVerb",
@@ -4922,7 +4860,6 @@
         "use Umpire.CheckModel.DataTag+Other",
         "use Umpire.CheckModel.DataTag+RequiredType",
         "use Umpire.CheckModel.DataTag+Reverse",
-        "use Umpire.CheckModel.Export.TraitExport",
         "use Umpire.CheckModel.FolderAlias",
         "use Umpire.CheckModel.InFilter",
         "use Umpire.CheckModel.Limit",
@@ -5000,40 +4937,6 @@
         "use Umpire.CheckModel.ReferenceFact",
         "use Umpire.CheckModel.TypeContent",
         "use Umpire.CheckModel.TypeFacts"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.Export.TraitExport",
-      "paths": ["App/Features/Model/Infrastructure/Export/TraitExport.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Of(Trait)' Umpire.Architecture.Trait@Umpire.Architecture Umpire.CheckModel.Trait",
-        "expose:internal:'OfAClass(TagTrait)' Umpire.CheckModel.AllOfTrait Umpire.CheckModel.TagTrait",
-        "use System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "use System.NotSupportedException@netstandard",
-        "use System.String@netstandard",
-        "use System.Type@netstandard",
-        "use Umpire.Architecture.AllOf@Umpire.Architecture",
-        "use Umpire.Architecture.AnyOf@Umpire.Architecture",
-        "use Umpire.Architecture.Not@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Abstract@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Delegate@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Enum@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Immutable@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Interface@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Record@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Sealed@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Static@Umpire.Architecture",
-        "use Umpire.Architecture.Traits.Struct@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Abstract@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Kind@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Record@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Sealed@Umpire.Architecture",
-        "use Umpire.Architecture.TypeTag+Static@Umpire.Architecture",
-        "use Umpire.CheckModel.AnyOfTrait",
-        "use Umpire.CheckModel.NotTrait"
       ]
     },
     {
@@ -5968,25 +5871,6 @@
       ]
     },
     {
-      "ref": "Umpire.CheckModel.NotTrait",
-      "paths": ["App/Features/Model/Domain/Definition/NotTrait.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base Umpire.CheckModel.Trait",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.NotTrait>",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.Trait>",
-        "expose:public:'IsImmutable' System.Boolean@netstandard",
-        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:public:'Text' System.String@netstandard",
-        "expose:public:'.ctor(Trait)' Umpire.CheckModel.Trait",
-        "expose:public:'Of' Umpire.CheckModel.Trait",
-        "use System.Type@netstandard",
-        "use Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture",
-        "use Umpire.CheckModel.NotTrait",
-        "use Umpire.CheckModel.TagTrait"
-      ]
-    },
-    {
       "ref": "Umpire.CheckModel.OptionTags",
       "paths": ["App/Features/Model/Domain/Definition/Data/OptionTags.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
@@ -6314,7 +6198,7 @@
         "expose:public:'Selection(Selection,DataNames,TagTypes)' System.String@netstandard Umpire.Architecture.TagTypes@Umpire.Architecture Umpire.CheckModel.DataNames Umpire.CheckModel.Selection",
         "expose:public:'SelectionOf(String,DataNames,TagTypes)' System.String@netstandard Umpire.Architecture.TagTypes@Umpire.Architecture Umpire.CheckModel.DataNames Umpire.CheckModel.Selection",
         "expose:public:'Verb(IVerb,DataNames,TagTypes)' System.String@netstandard Umpire.Architecture.TagTypes@Umpire.Architecture Umpire.CheckModel.DataNames Umpire.CheckModel.IVerb",
-        "expose:public:'VerbOf(String,Trait,DataNames,TagTypes)' System.String@netstandard Umpire.Architecture.TagTypes@Umpire.Architecture Umpire.CheckModel.DataNames Umpire.CheckModel.IVerb Umpire.CheckModel.Trait",
+        "expose:public:'VerbOf(String,TraitTerm,DataNames,TagTypes)' System.String@netstandard Umpire.Architecture.TagTypes@Umpire.Architecture Umpire.Architecture.TraitTerm@Umpire.Architecture Umpire.CheckModel.DataNames Umpire.CheckModel.IVerb",
         "use System.Boolean@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.FormatException@netstandard",
@@ -6929,10 +6813,10 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.CheckModel.StoredRule>",
-        "expose:public:'.ctor(String,String,Trait)' System.String@netstandard Umpire.CheckModel.Trait",
+        "expose:public:'.ctor(String,String,TraitTerm)' System.String@netstandard Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "expose:public:'Selection' System.String@netstandard",
         "expose:public:'Verb' System.String@netstandard",
-        "expose:public:'Trait' Umpire.CheckModel.Trait",
+        "expose:public:'Trait' Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "use Umpire.CheckModel.StoredRule"
       ]
     },
@@ -6950,41 +6834,6 @@
         "expose:public:'Ref' System.String@netstandard",
         "expose:public:'Tags' Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "use Umpire.CheckModel.StoredType"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.TagTrait",
-      "paths": ["App/Features/Model/Domain/Definition/TagTrait.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base Umpire.CheckModel.Trait",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.TagTrait>",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.Trait>",
-        "expose:public:'IsIn(IReadOnlyTagSet`1<TypeTag>)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
-        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:public:'Text' System.String@netstandard",
-        "expose:public:'.ctor(Type,ITag)' System.Type@netstandard Umpire.Architecture.ITag@Umpire.Architecture",
-        "expose:public:'Type' System.Type@netstandard",
-        "expose:public:'Value' Umpire.Architecture.ITag@Umpire.Architecture",
-        "expose:public:'Of(TypeTag)' Umpire.Architecture.TypeTag@Umpire.Architecture Umpire.CheckModel.TagTrait",
-        "expose:public:'Of()' Umpire.CheckModel.TagTrait",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Object@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use Umpire.Architecture.TypeTag+Mutable@Umpire.Architecture"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.Trait",
-      "paths": ["App/Features/Model/Domain/Definition/Trait.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.Trait>",
-        "expose:public:'ReadsNestedTypes' System.Boolean@netstandard",
-        "expose:internal:'Inside(Trait)' System.String@netstandard Umpire.CheckModel.Trait",
-        "expose:public:'Text' System.String@netstandard",
-        "expose:public:'ToString()' System.String@netstandard"
       ]
     },
     {

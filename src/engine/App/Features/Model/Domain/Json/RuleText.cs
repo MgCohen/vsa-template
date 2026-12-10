@@ -32,7 +32,7 @@ public static class RuleText {
             : throw new FormatException($"The selection {text} has a verb tag or a limit.");
     }
 
-    public static IVerb VerbOf(string text, Trait? trait, DataNames names, TagTypes tags) {
+    public static IVerb VerbOf(string text, TraitTerm? trait, DataNames names, TagTypes tags) {
         var words = Words(text);
         var word = words.Count > 0 ? words[0] : string.Empty;
         if (trait is not null && word != AreVerb.Are) {

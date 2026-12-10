@@ -82,6 +82,7 @@
         "use Umpire.Architecture.Relation@Umpire.Architecture",
         "use Umpire.Architecture.SourceType@Umpire.Architecture",
         "use Umpire.Architecture.Trait@Umpire.Architecture",
+        "use Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "use Umpire.Architecture.TypeRef@Umpire.Architecture",
         "use Umpire.Architecture.TypeText@Umpire.Architecture"
       ]
