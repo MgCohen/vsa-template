@@ -51,6 +51,13 @@
     <UmpireCheckMode Condition="'$(UmpireCheckMode)' == ''">Error</UmpireCheckMode>
   </PropertyGroup>
 
+  <!-- The rule engine runs on command in this repository: a build runs it after the build of a root project only with
+       -p:UmpireRunEngine=true, or for umpire check (UmpireCheckProject). Each other build gives UMP030005 for each root
+       project. The type check of each compile stays on. -->
+  <PropertyGroup Condition="'$(UmpireEngine)' == '' and '$(UmpireRunEngine)' != 'true' and '$(UmpireCheckProject)' == ''">
+    <UmpireEngine>false</UmpireEngine>
+  </PropertyGroup>
+
   <!-- The Umpire analyzer findings are warnings by default. These codes are errors in this repository. An .editorconfig severity
        cannot do this, because WarningsNotAsErrors of the package Umpire (Umpire.Codes.props) wins over it. -->
   <PropertyGroup>
