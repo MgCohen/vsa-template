@@ -48,6 +48,7 @@ The full set gives failures. The review gives findings.
 - Do not run the full set after each edit, each commit or each push. A commit and a push are free.
 - Commit each group of changes that have one purpose (an area, a step of the task, or findings with one cause). Do not make one commit for each file or one commit for the full round, unless the round is small.
 - Do not run the full set if no file other than a document changed after the last run.
+- The build of the run can write `State/` files. Commit them with the round. That commit needs no new run: the run that wrote the files tested them.
 - A failure counts as passed only in the cases of "Cause of a failed run" in `docs/testing.md`.
 - If 3 runs in a row are red, stop and ask.
 
