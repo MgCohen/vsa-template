@@ -6,11 +6,6 @@
 root = true
 
 [*.cs]
-# Off until the style cleanup. Each of these rules has more than 80 findings in this repository.
-dotnet_diagnostic.UMP010101.severity = none
-dotnet_diagnostic.UMP010104.severity = none
-dotnet_diagnostic.UMP010105.severity = none
-dotnet_diagnostic.UMP010106.severity = none
 # Off by decision. CA1716: the code is C# only, so a VB keyword such as "to" or "Get" is a correct name.
 # CA1863: CompositeFormat does not exist in netstandard2.0, so the Unity projects cannot use it.
 dotnet_diagnostic.CA1716.severity = none
