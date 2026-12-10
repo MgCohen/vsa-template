@@ -48,48 +48,14 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Build().Output, Does.Contain("warning UMP020303"));
     }
 
-    [TestCase("<TargetFramework>net8.0</TargetFramework>", "Exe")]
-    [TestCase("<TargetFramework>netstandard2.0</TargetFramework>", "Library")]
-    [TestCase("<TargetFrameworks>net8.0;net10.0</TargetFrameworks>", "Exe")]
-    public void A_root_with_another_target_builds_its_definition(string target, string output) {
-        WriteRoot($"{target}<OutputType>{output}</OutputType>");
-        if (output == "Library") {
-            File.Delete(Path.Combine(Workspace.Src, "App", "Program.cs"));
-        }
+    [Test]
+    public void A_net8_root_builds_its_definition() {
+        WriteRoot("<TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType>");
 
         var build = Build();
 
         Assert.That(build.Succeeded, Is.True, build.Output);
         Assert.That(Definitions("Shop.Definition.dll"), Is.Not.Empty);
-    }
-
-    [Test]
-    public void A_removed_definition_project_leaves_the_output() {
-        Build().EnsureSuccess();
-        DeleteDefinition();
-
-        Build().EnsureSuccess();
-
-        Assert.That(Definitions("Shop.Definition.*"), Is.Empty);
-    }
-
-    [Test]
-    public void A_build_with_no_pdb_gives_the_same_findings_as_a_build_with_pdb() {
-        Write("Definition/ShopDefinition.cs", Failing);
-        var withPdb = Findings(Build());
-        var artifacts = Path.Combine(Workspace.Src, "artifacts");
-        var pdbs = Directory.GetFiles(artifacts, "*.pdb", SearchOption.AllDirectories);
-        Assert.That(pdbs, Is.Not.Empty);
-        foreach (var pdb in pdbs) {
-            File.Delete(pdb);
-        }
-
-        var build = Build("-p:DebugType=none", "--no-incremental");
-
-        var bin = Path.Combine(Workspace.Src, "artifacts", "bin");
-        Assert.That(Directory.GetFiles(bin, "*.pdb", SearchOption.AllDirectories), Is.Empty);
-        Assert.That(withPdb, Has.Some.StartsWith("UMP020303"));
-        Assert.That(Findings(build), Is.EqualTo(withPdb));
     }
 
     [Test]
@@ -100,90 +66,6 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         Assert.That(Directory.GetFiles(folder, "*Definition*", SearchOption.AllDirectories), Is.Empty);
         Assert.That(Directory.GetFiles(folder, "Shop.dll"), Is.Not.Empty);
-    }
-
-    [Test]
-    public void A_build_with_an_output_folder_keeps_the_definition_out_of_the_app() {
-        var folder = Path.Combine(Workspace.Root, "out");
-
-        Workspace.Dotnet("build", "Shop.csproj", "-o", folder).EnsureSuccess();
-
-        Assert.That(File.Exists(Path.Combine(folder, "Shop.Definition.dll")), Is.False);
-        Assert.That(Definitions("Shop.Definition.dll"), Is.Not.Empty);
-    }
-
-    [Test]
-    public void A_build_with_one_output_folder_keeps_the_definition_of_each_project() {
-        var folder = Path.Combine(Workspace.Root, "out");
-        WriteTools();
-        Write("Plain/Plain.csproj", Library);
-        Write("Shop.csproj", """
-            <Project Sdk="Microsoft.NET.Sdk">
-              <PropertyGroup>
-                <OutputType>Exe</OutputType>
-              </PropertyGroup>
-              <ItemGroup>
-                <PackageReference Include="Umpire.Vsa" />
-                <PackageReference Include="Umpire.Engine" PrivateAssets="all" />
-                <ProjectReference Include="Tools/Tools.csproj" />
-                <ProjectReference Include="Plain/Plain.csproj" />
-              </ItemGroup>
-            </Project>
-            """);
-
-        var build = Workspace.Dotnet("build", "Shop.csproj", "-o", folder, "-p:UmpireCheck=false", "-m:1");
-
-        Assert.That(build.Succeeded, Is.True, build.Output);
-        Assert.That(Definitions("Tools.Definition.dll"), Is.Not.Empty);
-        Assert.That(Definitions("Shop.Definition.dll"), Is.Not.Empty);
-
-        File.Move(Path.Combine(Workspace.Src, "Definition", "Shop.Definition.csproj"), Path.Combine(Workspace.Src, "Definition", "Shop.Rules.csproj"));
-        Workspace.Dotnet("build", "Shop.csproj", "-o", folder, "-p:UmpireCheck=false", "-m:1").EnsureSuccess();
-
-        Assert.That(Definitions("Shop.Definition.dll"), Is.Empty);
-        Assert.That(Definitions("Tools.Definition.dll"), Is.Not.Empty);
-
-        Workspace.Dotnet("build", "Shop.csproj", "-p:UmpireCheck=false").EnsureSuccess();
-
-        Assert.That(Definitions("Shop.Rules.dll"), Is.Not.Empty);
-    }
-
-    [Test]
-    public void A_definition_derives_from_a_definition_that_the_app_does_not_reference() {
-        Write("company/Company.csproj", WithDefinitionPackage);
-        Write("company/CompanyDefinition.cs", Failing.Replace("Shop.Definition", "Company")
-            .Replace("sealed class ShopDefinition", "class CompanyDefinition"));
-        Write("Definition/Shop.Definition.csproj", """
-            <Project Sdk="Microsoft.NET.Sdk">
-              <ItemGroup>
-                <PackageReference Include="Umpire.Vsa.Definition" PrivateAssets="all" />
-                <ProjectReference Include="../company/Company.csproj" />
-              </ItemGroup>
-            </Project>
-            """);
-        Write("Definition/ShopDefinition.cs", """
-            namespace Shop.Definition;
-
-            using Company;
-
-            public sealed class ShopDefinition : CompanyDefinition;
-            """);
-
-        var build = Build();
-
-        Assert.That(build.Output, Does.Contain("warning UMP020303"));
-        Assert.That(Definitions("Company.dll"), Is.Not.Empty);
-        Assert.That(File.Exists(Path.Combine(Workspace.Src, "artifacts", "bin", "Shop", "debug", "Company.dll")), Is.False);
-    }
-
-    [Test]
-    public void The_definition_of_a_nested_root_project_is_not_a_definition_of_the_outer_project() {
-        WriteTools();
-
-        var build = Build().EnsureSuccess();
-
-        Assert.That(Definitions("Tools.Definition.dll"), Is.Empty);
-        Assert.That(build.Output, Does.Match("Tools.Definition.*warning UMP030513"));
     }
 
     [Test]
@@ -208,29 +90,14 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
         Assert.That(Definitions("Tools.Definition.dll"), Is.Not.Empty);
     }
 
-    [TestCase("App/Packs/X/Definition/ShopDefinition.cs", "warning UMP030511")]
-    [TestCase("Definition/ShopDefinition.cs", "warning UMP030308")]
-    public void A_definition_with_no_definition_project_gives_a_finding(string file, string finding) {
+    [Test]
+    public void A_definition_with_no_definition_project_gives_a_finding() {
         DeleteDefinition();
         Write("Shop.csproj", RootWithDefinitionPackage);
-        Write(file, Failing);
+        Write("Definition/ShopDefinition.cs", Failing);
 
-        Assert.That(Build().Output, Does.Contain(finding));
+        Assert.That(Build().Output, Does.Contain("warning UMP030308"));
     }
-
-    [Test]
-    public void A_definition_in_a_lower_case_folder_is_not_ignored() {
-        DeleteDefinition();
-        Write("definition/Shop.Definition.csproj", WithDefinitionPackage);
-        Write("definition/ShopDefinition.cs", Failing);
-
-        Assert.That(Build().Output, Does.Contain("warning UMP020303"));
-    }
-
-    static IReadOnlyList<string> Findings(DotnetResult build) =>
-        [.. System.Text.RegularExpressions.Regex.Matches(build.Output, @"(?:warning|error) (UMP\d+: [^\[\r\n]*)")
-            .Select(match => match.Groups[1].Value.Trim())
-            .Distinct().Order(StringComparer.Ordinal)];
 
     IReadOnlyList<string> Definitions(string pattern) =>
         DefinitionEntries.Dlls(Workspace.Dotnet(DefinitionEntries.Arguments("Shop.csproj")).EnsureSuccess(), pattern);

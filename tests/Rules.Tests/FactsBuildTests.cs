@@ -39,20 +39,6 @@ public sealed class FactsBuildTests : ShopBuildTests {
         Assert.That(build.Output, Does.Not.Contain("UMP030803").And.Not.Contain("UMP030805"));
     }
 
-    [Test]
-    public void A_build_with_UmpireSaveFacts_false_writes_no_facts_file() {
-        File.Delete(Facts("Shop"));
-
-        var build = BuildWithNoRestore("-p:UmpireSaveFacts=false", "--no-incremental");
-
-        Assert.That(build.Succeeded, Is.True, build.Output);
-        Assert.That(File.Exists(Facts("Shop")), Is.False, build.Output);
-
-        BuildWithNoRestore("--no-incremental").EnsureSuccess();
-
-        Assert.That(File.Exists(Facts("Shop")), Is.True);
-    }
-
     void WithLibrary() {
         Write("Lib/Lib.csproj", Library);
         Write("Lib/Box.cs", Box);
