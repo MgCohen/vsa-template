@@ -52,6 +52,23 @@ public sealed class UmpireToolTests {
     }
 
     [Test]
+    public void AddDoesNotWriteOverAFileAndNeedsAnExistingModule() {
+        var app = AppWithBilling();
+
+        var again = Tool(app, "add", "request", "CreateInvoice", "-m", "Billing");
+        Assert.That(again.Succeeded, Is.False);
+        Assert.That(again.Output, Does.Contain("does not write over a file"));
+
+        var command = Tool(app, "add", "command", "ChangeLimit", "-m", "Billing");
+        Assert.That(command.Succeeded, Is.False);
+        Assert.That(command.Output, Does.Contain("does not write over a file"));
+
+        var unknown = Tool(app, "add", "command", "ChangeLimit", "-m", "Shipping");
+        Assert.That(unknown.Succeeded, Is.False);
+        Assert.That(unknown.Output, Does.Contain("The module Shipping does not exist"));
+    }
+
+    [Test]
     public void DoctorFindsAVersionMismatchAndUpdateRepairsIt() {
         var app = NewApp();
         Assert.That(Tool(app, "doctor").EnsureSuccess().Output, Does.Contain($"OK: all use Umpire {LocalFeed.Version}."));

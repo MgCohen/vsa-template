@@ -22,6 +22,11 @@ public sealed class OneLineBuildTests {
     public void Delete() => workspace.Dispose();
 
     [Test]
+    public void The_one_line_projects_build() {
+        Assert.That(first.Succeeded, Is.True, first.Output);
+    }
+
+    [Test]
     public void A_value_in_the_umpireconfig_file_reaches_the_analyzers_in_the_first_build() =>
         Assert.That(Lines(first, "warning UMP010101").Where(line => line.Contains("OneLineApp.cs", StringComparison.Ordinal)),
             Is.Not.Empty, first.Output);
@@ -100,6 +105,20 @@ public sealed class OneLineBuildTests {
     public void The_umpireconfig_file_is_in_the_output_folder() =>
         Assert.That(File.Exists(Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug", ".umpireconfig")),
             Is.True, first.Output);
+
+    [Test]
+    public void A_file_pattern_section_gives_the_TOML_error() {
+        var file = Path.Combine(workspace.Src, ".umpireconfig");
+        var text = File.ReadAllText(file);
+        File.WriteAllText(file, text + "\n[*.cs]\numpire.UMP010102.max = 1\n");
+        try {
+            var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore");
+
+            Assert.That(run.Output, Does.Contain("warning UMP010002"), run.Output);
+        } finally {
+            File.WriteAllText(file, text);
+        }
+    }
 
     [Test]
     public void An_engine_file_of_a_Directory_Build_props_file_wins() {
