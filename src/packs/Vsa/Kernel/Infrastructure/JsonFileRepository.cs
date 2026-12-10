@@ -3,7 +3,8 @@ namespace Umpire.Vsa.Infrastructure;
 using Umpire.Vsa.Domain;
 
 public sealed class JsonFileRepository<T, TId>(
-    string folder, string extension, Func<TId, string> nameOf, Func<T, string> write, Func<string, T?> read)
+    string folder, string extension, Func<TId, string> nameOf, Func<T, string> write, Func<string, T?> read,
+    bool checksFileName = false)
     : IRepository<T, TId>
     where T : Entity<TId>
     where TId : notnull {
@@ -44,10 +45,24 @@ public sealed class JsonFileRepository<T, TId>(
         if (SafeFile.Read(file) is not { } text) {
             return null;
         }
+        T? entity;
         try {
-            return read(text);
+            entity = read(text);
         } catch (FormatException e) {
-            throw new InvalidDataException($"The file {file} cannot be read into {typeof(T).Name}: {e.Message}", e);
+            throw Unreadable(file, e.Message, e);
         }
+        if (entity is not null && checksFileName) {
+            if (entity.Id is null) {
+                throw Unreadable(file, "the entity has no id.", null);
+            }
+            var expected = Path.GetFileName(FileOf(entity.Id));
+            if (!string.Equals(expected, Path.GetFileName(file), StringComparison.Ordinal)) {
+                throw Unreadable(file, $"the file holds the entity of the file {expected}.", null);
+            }
+        }
+        return entity;
     }
+
+    static InvalidDataException Unreadable(string file, string reason, Exception? inner) =>
+        new($"The file {file} cannot be read into {typeof(T).Name}: {reason}", inner);
 }
