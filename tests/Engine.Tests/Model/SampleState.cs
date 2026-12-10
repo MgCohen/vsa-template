@@ -13,13 +13,14 @@ static class SampleState {
         string state, string name, SampleDefinition definition, IReadOnlyList<string>? sources = null) {
         var layout = new StateLayout(state);
         var data = SampleData.Of(definition);
-        var concepts = SampleData.Concepts(data).Select(concept => new TypeFacts(
-            concept, new TypeLocation(concept.Namespace, 1, 1),
-            new TypeContent(TypeKind.Class, MemberAccess.Public, false, false, true, true, false, false, false, [], [], [], [concept], [], [], [], []),
-            [])).ToList();
-        var files = (sources ?? [NoSuchSource]).Select((path, i) => new CompiledFile(path, false, i == 0 ? concepts : [])).ToList();
+        var concepts = SampleData.Concepts(data).ToList();
+        var paths = sources ?? [NoSuchSource];
+        var rows = new FactsRows(DefinitionProject);
+        foreach (var concept in concepts) {
+            rows.Local(concept, Samples.Tags(new Umpire.Architecture.TypeTag.Sealed(), new Umpire.Architecture.TypeTag.Record()), new FileFacts(paths[0], false));
+        }
         var facts = layout.FactsFile(DefinitionProject, null, null);
-        StateText.Save(facts, FactsRows.Of(DefinitionProject, files));
+        StateText.Save(facts, rows.Facts(paths.Select((path, i) => new FileFacts(path, false, i == 0 && concepts.Count > 0))));
         var file = layout.DefinitionFile(name);
         SafeFile.Write(file, data.Write(name), touches: true);
         File.SetLastWriteTimeUtc(file, File.GetLastWriteTimeUtc(facts).AddSeconds(1));

@@ -22,7 +22,7 @@ public sealed class ArchitectureShapeTests {
     [Test]
     public void The_local_entry_of_a_type_wins_over_an_outside_entry_and_takes_no_value_from_it() {
         using var temp = new TempState();
-        var local = FactsRows.Of("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]);
+        var local = Samples.Rows("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]);
         var other = Outside("Other", OutsideWithBase("Base"));
 
         var merged = TypeMerge.Of([LoadedFacts.Of(".", local), LoadedFacts.Of(".", other)], null).Types
@@ -96,7 +96,7 @@ public sealed class ArchitectureShapeTests {
     public void The_chains_read_the_facts_of_the_definition_project_that_an_own_project_references() {
         using var temp = new TempState();
         temp.Save(Samples.Layers);
-        temp.State.Save(FactsRows.Of("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]) with {
+        temp.State.Save(Samples.Rows("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]) with {
             References = [new ProjectReference(SampleState.DefinitionProject)],
         });
 
@@ -139,7 +139,7 @@ public sealed class ArchitectureShapeTests {
         Assert.That(app.Trust.Own.Select(f => f.ProjectFacts.Project).Order(), Is.EqualTo(new[] { "Pack.Definition", "Sample" }));
 
         ProjectFacts Inner(string project, string folder, string type) =>
-            FactsRows.Of(project, [Samples.File(type + ".cs", Samples.Type(type))]) with {
+            Samples.Rows(project, [Samples.File(type + ".cs", Samples.Type(type))]) with {
                 Root = Path.Combine([temp.Block, "Packs", "Pack", .. folder.Split('/')]),
             };
     }
@@ -156,8 +156,8 @@ public sealed class ArchitectureShapeTests {
         Assert.That(app.Model.Inputs.Definition.Rules.Where(r => r.Verb is CountVerb or CountTypesVerb), Is.Empty);
     }
 
-    static TypeFacts WithBase(string name) => Samples.Type("Screen") with {
-        Content = Samples.Type("Screen").Content with { Base = new TypeShape("Sample." + name, [Samples.Name(name)]) },
+    static SampleType WithBase(string name) => Samples.Type("Screen") with {
+        Base = Samples.Name(name),
     };
 
     static ProjectFacts Outside(string project, params FactsEntry[] types) => ProjectFacts.Of(project, [], types);

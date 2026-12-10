@@ -35,9 +35,9 @@ public sealed class ArchitectureTests {
     public void The_facts_file_of_the_caller_replaces_the_saved_one() {
         using var temp = new TempState();
         temp.Load(Samples.Layers, Samples.File("Ui/Old.cs", Samples.Type("Old")));
-        var current = FactsRows.Of("Sample", [Samples.File("Ui/New.cs", Samples.Type("New"))]);
+        var current = Samples.Rows("Sample", [Samples.File("Ui/New.cs", Samples.Type("New"))]);
 
-        var app = temp.Load(new StateInput(temp.Block) { Current = new CurrentProject(current, _ => []) });
+        var app = temp.Load(new StateInput(temp.Block) { Current = current });
 
         Assert.That(app.Model.Types.Where(t => t.Ref.Assembly == "Sample").Select(t => t.Ref.Name), Is.EqualTo(new[] { "New" }));
     }
@@ -46,8 +46,8 @@ public sealed class ArchitectureTests {
     public void A_partial_type_is_one_type_with_the_facts_of_each_file() {
         using var temp = new TempState();
         var app = temp.Load(Samples.Layers,
-            Samples.File("Ui/Screen.cs", Samples.Type("Screen", Samples.Use("First", 5))),
-            Samples.File("Ui/Screen.Part.cs", Samples.Type("Screen", Samples.Use("Second", 6))));
+            Samples.File("Ui/Screen.cs", Samples.Type("Screen", Samples.Use("First"))),
+            Samples.File("Ui/Screen.Part.cs", Samples.Type("Screen", Samples.Use("Second"))));
 
         var instance = app.Model.Types.Select(t => app.Model.Map.Of(t.Ref)).OfType<Instance>().Single();
         var uses = app.Model.Types.Single(t => t.Ref.Name == "Screen").Relations.Where(r => r.Kind == Umpire.Architecture.RelationKind.Use);

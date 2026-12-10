@@ -5,8 +5,6 @@ using Umpire.CheckModel;
 using TypeKind = Microsoft.CodeAnalysis.TypeKind;
 
 static class MutableMembers {
-    const string CompilerName = "<";
-
     public static IEnumerable<string> Of(INamedTypeSymbol type) => type.TypeKind == TypeKind.Enum
         ? []
         : type.GetMembers().Where(IsMutableField).Select(m => m.Name)
@@ -14,12 +12,10 @@ static class MutableMembers {
             .Distinct();
 
     static bool IsMutableField(ISymbol member) => member switch {
-        IFieldSymbol field => field is { IsReadOnly: false, IsConst: false, AssociatedSymbol: null } && !IsCompilerMade(field),
+        IFieldSymbol field => field is { IsReadOnly: false, IsConst: false, AssociatedSymbol: null } && !FactsRows.IsCompilerMade(field.Name),
         IEventSymbol e => e is { IsAbstract: false, AddMethod.IsImplicitlyDeclared: true },
         _ => false,
     };
 
     static bool IsSettable(IPropertySymbol property) => property.SetMethod is { IsInitOnly: false };
-
-    static bool IsCompilerMade(IFieldSymbol field) => field.Name.StartsWith(CompilerName, StringComparison.Ordinal);
 }

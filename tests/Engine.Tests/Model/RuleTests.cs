@@ -139,11 +139,7 @@ public sealed class RuleTests {
         var definition = Samples.Layers with {
             Traits = [new TraitRule([Samples.Entry(Samples.Ui)], new Api.NotTerm(Api.TagTerm.Of<Api.TypeTag.Mutable>()))],
         };
-        var plain = Samples.Type("Screen+Part");
-        var nested = plain with {
-            Location = plain.Location with { DeclaringType = "Sample.Screen" },
-            Content = plain.Content with { MutableMembers = ["first", "Second"] },
-        };
+        var nested = Samples.Type("Screen+Part") with { Mutable = ["first", "Second"] };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen"), nested));
 
         var report = Report.Of(app);

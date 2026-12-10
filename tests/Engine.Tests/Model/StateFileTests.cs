@@ -13,7 +13,7 @@ public sealed class StateFileTests {
         var file = temp.State.FactsFileOf("Sample");
         Directory.CreateDirectory(file);
 
-        Assert.That(() => temp.State.Save(FactsRows.Of("Sample", [Samples.File("Ui/Screen.cs")])),
+        Assert.That(() => temp.State.Save(Samples.Rows("Sample", [Samples.File("Ui/Screen.cs")])),
             Throws.InstanceOf<UnauthorizedAccessException>().Or.InstanceOf<IOException>());
         Assert.That(Directory.GetFiles(Path.GetDirectoryName(file)!), Is.Empty);
     }
@@ -45,20 +45,20 @@ public sealed class StateFileTests {
             File.WriteAllText(Path.Combine(other, ".umpireconfig"), "");
             Directory.CreateDirectory(Path.Combine(job, "Ui"));
             var layout = new Umpire.Config.StateLayout(Path.Combine(job, "State"));
-            StateText.Save(layout.FactsFile("Kept", null, null), FactsRows.Of("Kept", [Samples.File("Ui/Screen.cs")]));
-            StateText.Save(layout.FactsFile("Gone", null, null), FactsRows.Of("Gone", [Samples.File("Gone/Screen.cs")]));
+            StateText.Save(layout.FactsFile("Kept", null, null), Samples.Rows("Kept", [Samples.File("Ui/Screen.cs")]));
+            StateText.Save(layout.FactsFile("Gone", null, null), Samples.Rows("Gone", [Samples.File("Gone/Screen.cs")]));
             StateText.Save(layout.FactsFile("Moved", null, null),
-                FactsRows.Of("Moved", [Samples.File("Ui/Moved.cs")]) with { ProjectFile = "Ui/Moved.csproj" });
-            StateText.Save(layout.FactsFile("Old", null, null), FactsRows.Of("Old", [Samples.File("Ui/Store.cs")]));
+                Samples.Rows("Moved", [Samples.File("Ui/Moved.cs")]) with { ProjectFile = "Ui/Moved.csproj" });
+            StateText.Save(layout.FactsFile("Old", null, null), Samples.Rows("Old", [Samples.File("Ui/Store.cs")]));
             File.SetLastWriteTimeUtc(layout.FactsFile("Old", null, null), DateTime.UtcNow.AddMinutes(-1));
-            StateText.Save(layout.FactsFile("New", null, null), FactsRows.Of("New", [Samples.File("Ui/Store.cs")]));
+            StateText.Save(layout.FactsFile("New", null, null), Samples.Rows("New", [Samples.File("Ui/Store.cs")]));
             File.WriteAllText(Path.Combine(job, "Ui", "Engine.csproj"), "");
             File.WriteAllText(Path.Combine(job, "Ui", "Analyzer.csproj"), "");
             StateText.Save(layout.FactsFile("Engine", null, null),
-                FactsRows.Of("Engine", [Samples.File("Ui/Shared.cs")]) with { ProjectFile = "Ui/Engine.csproj" });
+                Samples.Rows("Engine", [Samples.File("Ui/Shared.cs")]) with { ProjectFile = "Ui/Engine.csproj" });
             File.SetLastWriteTimeUtc(layout.FactsFile("Engine", null, null), DateTime.UtcNow.AddMinutes(-1));
             StateText.Save(layout.FactsFile("Analyzer", null, null),
-                FactsRows.Of("Analyzer", [Samples.File("Ui/Shared.cs")]) with { ProjectFile = "Ui/Analyzer.csproj" });
+                Samples.Rows("Analyzer", [Samples.File("Ui/Shared.cs")]) with { ProjectFile = "Ui/Analyzer.csproj" });
 
             var removed = StateFiles.Of(other, layout.Folder)!.Clean();
 
@@ -71,7 +71,7 @@ public sealed class StateFileTests {
     [Test]
     public void A_facts_file_has_paths_relative_to_the_job_root_and_no_root_field() {
         using var temp = new TempState();
-        var facts = FactsRows.Of("Sample", [Samples.File("Screen.cs", Samples.Type("Screen"))]) with {
+        var facts = Samples.Rows("Sample", [Samples.File("Screen.cs", Samples.Type("Screen"))]) with {
             Root = Path.Combine(temp.Block, "Ui"),
         };
 
@@ -88,7 +88,7 @@ public sealed class StateFileTests {
     public void A_file_outside_the_job_root_gets_a_relative_path_and_not_the_path_of_the_clone() {
         using var temp = new TempState();
         var shared = Path.Combine(Path.GetDirectoryName(temp.Block)!, "Shared~", "IsExternalInit.cs");
-        var facts = FactsRows.Of("Sample", [Samples.File(shared, Samples.Type("IsExternalInit"))]) with { Root = temp.Block };
+        var facts = Samples.Rows("Sample", [Samples.File(shared, Samples.Type("IsExternalInit"))]) with { Root = temp.Block };
 
         temp.State.Save(facts);
         var text = File.ReadAllText(temp.State.FactsFileOf("Sample"));
@@ -99,7 +99,7 @@ public sealed class StateFileTests {
     [Test]
     public void A_facts_file_with_the_same_facts_is_not_written_again() {
         using var temp = new TempState();
-        var first = FactsRows.Of("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]);
+        var first = Samples.Rows("Sample", [Samples.File("Ui/Screen.cs", Samples.Type("Screen"))]);
 
         Assert.Multiple(() => {
             Assert.That(temp.State.Save(first), Is.True);
@@ -112,7 +112,7 @@ public sealed class StateFileTests {
     public void Many_writers_of_one_facts_file_leave_one_valid_file() {
         using var temp = new TempState();
 
-        Parallel.For(0, 8, i => temp.State.Save(FactsRows.Of("Sample", [Samples.File($"Ui/Screen{i}.cs", Samples.Type("Screen"))])));
+        Parallel.For(0, 8, i => temp.State.Save(Samples.Rows("Sample", [Samples.File($"Ui/Screen{i}.cs", Samples.Type("Screen"))])));
 
         var file = temp.State.FactsFileOf("Sample");
         Assert.That(Directory.GetFiles(Path.GetDirectoryName(file)!).Where(f => f.EndsWith(".facts.json", StringComparison.Ordinal)),
@@ -136,8 +136,8 @@ public sealed class StateFileTests {
         var file = Path.Combine(temp.Block, "Library.json");
 
         Assert.Multiple(() => {
-            Assert.That(FactsFile.SaveLibrary(file, FactsRows.Of("Sample", [])), Is.True);
-            Assert.That(FactsFile.SaveLibrary(file, FactsRows.Of("Sample", [])), Is.False);
+            Assert.That(FactsFile.SaveLibrary(file, Samples.Rows("Sample", [])), Is.True);
+            Assert.That(FactsFile.SaveLibrary(file, Samples.Rows("Sample", [])), Is.False);
             Assert.That(FactsFile.Read(file).Project, Is.EqualTo("Sample"));
         });
     }

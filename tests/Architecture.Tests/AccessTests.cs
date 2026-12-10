@@ -25,13 +25,6 @@ public class VisibilityShapes {
     private protected int PrivateProtectedMember() => 0;
 
     int PrivateMember() => 0;
-
-    internal static Umpire.CheckModel.TypeFacts Type() {
-        var dll = typeof(VisibilityShapes).Assembly.Location;
-        var facts = new DllSource().Read(new DllQuery([dll], []));
-        return DllProjectFacts.Compiled(facts, Path.GetDirectoryName(dll)!).Single().Files.SelectMany(f => f.Types)
-            .Single(t => t.Name.FullName == typeof(VisibilityShapes).FullName);
-    }
 }
 
 public sealed class AccessDefinition<TTarget>(Access options, Access? method) : Definition where TTarget : Concept, new() {

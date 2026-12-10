@@ -74,7 +74,6 @@ static class FixtureApps {
     }
 
     static ProjectFacts Library(Facts.Domain.Shared.Dll.DllFacts dll, string blockFolder) {
-        var project = DllProjectFacts.Compiled([dll], blockFolder)[0];
-        return LibraryExport.Of(project.Project, "", project.Files, DiskFiles.Mark(blockFolder, dll.Path));
+        return DllProjectFacts.Library(dll, blockFolder) with { Source = DiskFiles.Mark(blockFolder, dll.Path) };
     }
 }

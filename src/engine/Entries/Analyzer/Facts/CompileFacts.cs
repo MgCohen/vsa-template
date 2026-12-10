@@ -11,35 +11,38 @@ public sealed class CompileFacts : IModelFacts {
     readonly string block;
     readonly SourcePlaces places;
     readonly string? folder;
-    readonly Dictionary<TypeName, Lazy<IReadOnlyList<AppReference>>> references = [];
-    readonly IReadOnlyList<CompiledFile> files;
-    readonly IReadOnlyList<UnplacedType> unplaced;
+    readonly Dictionary<TypeName, Lazy<IReadOnlyList<FileUse>>> uses = [];
+    readonly List<DeclaredType> declared = [];
+    readonly IReadOnlyList<TreeFile> trees;
+    readonly Dictionary<string, TreeFile> byKey;
+    readonly HashSet<string> withType;
+    readonly IReadOnlyList<string> unplaced;
 
     public CompileFacts(Compilation compilation, string block, string? projectFolder = null) {
         this.compilation = compilation;
         this.block = block;
         folder = projectFolder ?? FolderOf(compilation, block);
         places = new SourcePlaces(block, folder, TreePaths.BaseOf(compilation));
-        var types = new List<TypeFile>();
         foreach (var type in Symbols.TypesOf(compilation.Assembly.GlobalNamespace).Where(t => !IsPackageType(t))) {
-            types.AddRange(Declarations(type));
-            references[Symbols.NameOf(type)] = new(() => ReferenceReader.Read(type, places, tree => compilation.GetSemanticModel(tree)));
+            var files = type.Locations.Where(l => l.SourceTree is not null).Select(l => places.FileOf(l.SourceTree!))
+                .Where(f => f.Length > 0).Distinct().OrderBy(f => f, StringComparer.Ordinal).ToList();
+            if (files.Count > 0) {
+                declared.Add(new DeclaredType(new RowReader(type, places), files));
+            }
+            uses[Symbols.NameOf(type)] = new(() => ReferenceReader.Read(type, places, tree => compilation.GetSemanticModel(tree)));
         }
-        var byFile = types.ToLookup(t => t.File, t => t.Facts);
-        files = [.. Trees().Select(tree => FactsOf(tree, byFile))];
-        unplaced = [.. Unplaced(types).OrderBy(u => u.Name, StringComparer.Ordinal)];
-        Declared = Rows(files);
+        trees = [.. Trees().Select(tree => new TreeFile(places.FileOf(tree), BlockPath.Of(block, places.FileOf(tree)), places.IsGenerated(tree)))];
+        byKey = trees.ToDictionary(t => t.Key, StringComparer.Ordinal);
+        withType = new HashSet<string>(declared.SelectMany(d => d.Files), StringComparer.Ordinal);
+        unplaced = [.. Unplaced().OrderBy(u => u, StringComparer.Ordinal)];
+        Current = Rows(false);
     }
 
     public string Name => compilation.AssemblyName ?? "";
 
     public string? Folder => folder;
 
-    public ProjectFacts Declared { get; }
-
-    public CurrentProject Current => new(Declared, References);
-
-    public IReadOnlyList<CompiledFile> Files => files;
+    public ProjectFacts Current { get; }
 
     public string? KernelDefinition => KernelDefinitionReader.Read(compilation);
 
@@ -54,20 +57,50 @@ public sealed class CompileFacts : IModelFacts {
         return file is { } path ? Location.Create(path, default, new LinePositionSpan(line, line)) : Location.None;
     }
 
-    public IReadOnlyList<AppReference> References(TypeName type) => references.TryGetValue(type, out var found) ? found.Value : [];
+    public ProjectFacts Full() => Rows(true);
 
-    public ProjectFacts Full() => Rows(WithReferences());
+    public ProjectFacts Library(string root, Func<string, string> pathOf) {
+        var mapped = trees.ToDictionary(t => t.Key, t => pathOf(BlockPath.In(root, t.Path)).Replace('\\', '/'), StringComparer.Ordinal);
+        var rows = new FactsRows(Name);
+        foreach (var type in Placed()) {
+            var placed = type.Files.Select(key => new PlacedFile(key, new FileFacts(mapped[key], false)));
+            type.Reader.Write(rows, new PlacedType([.. placed], type.First), new RowParts(false, []));
+        }
+        var files = trees.GroupBy(t => mapped[t.Key]).Select(g => new FileFacts(g.Key, false, g.Any(t => withType.Contains(t.Key))));
+        return rows.Facts(files);
+    }
 
-    internal IReadOnlyList<CompiledFile> WithReferences() => [.. files.Select(file => file with {
-        Types = [.. file.Types.Select(type => type with {
-            References = [.. References(type.Name).Where(r => BlockPath.Of(block, r.File) == file.Path).Select(r => r.Fact)],
-        })],
-    })];
+    ProjectFacts Rows(bool withUses) {
+        var rows = new FactsRows(Name);
+        foreach (var type in Placed()) {
+            var files = type.Files.Select(key => new PlacedFile(key, new FileFacts(byKey[key].Path, byKey[key].IsGenerated))).ToList();
+            var found = withUses ? UsesIn(type.Reader.Name, files) : [];
+            type.Reader.Write(rows, new PlacedType(files, type.First), new RowParts(true, found));
+        }
+        foreach (var name in unplaced) {
+            rows.Unplaced(name);
+        }
+        return rows.Facts(trees.Select(t => new FileFacts(t.Path, t.IsGenerated, withType.Contains(t.Key)))) with {
+            References = [.. compilation.ReferencedAssemblyNames.Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal)
+                .Select(name => new ProjectReference(name))],
+        };
+    }
 
-    ProjectFacts Rows(IReadOnlyList<CompiledFile> compiled) => FactsRows.Of(Name, compiled, unplaced) with {
-        References = [.. compilation.ReferencedAssemblyNames.Select(a => a.Name).Distinct().OrderBy(n => n, StringComparer.Ordinal)
-            .Select(name => new ProjectReference(name))],
-    };
+    IReadOnlyList<RowUse> UsesIn(TypeName type, IReadOnlyList<PlacedFile> files) {
+        if (!uses.TryGetValue(type, out var found)) {
+            return [];
+        }
+        var byFile = files.ToDictionary(f => f.Key, f => f.File, StringComparer.Ordinal);
+        return [.. found.Value.Where(u => byFile.ContainsKey(u.File)).Select(u => new RowUse(u.Target, byFile[u.File]))];
+    }
+
+    IEnumerable<PlacedDeclaration> Placed() {
+        var index = trees.Select((tree, i) => new TreeIndex(tree.Key, i)).ToDictionary(t => t.Key, t => t.Index, StringComparer.Ordinal);
+        return declared
+            .Select(d => new PlacedDeclaration(d.Reader, [.. d.Files.Where(index.ContainsKey)], d.Files[0]))
+            .Where(d => d.Files.Count > 0)
+            .OrderBy(d => d.Files.Min(f => index[f]));
+    }
 
     static string? FolderOf(Compilation compilation, string block) {
         var folders = compilation.SyntaxTrees.Select(t => TreePaths.OnDisk(t.FilePath, TreePaths.BaseOf(compilation)))
@@ -89,10 +122,10 @@ public sealed class CompileFacts : IModelFacts {
     bool HasNoFilePart(INamedTypeSymbol type) =>
         type.Locations.Any(l => l.SourceTree is null || places.FileOf(l.SourceTree).Length == 0);
 
-    IEnumerable<UnplacedType> Unplaced(List<TypeFile> types) {
-        var placed = new HashSet<TypeName>(types.Select(t => t.Facts.Name));
+    IEnumerable<string> Unplaced() {
+        var placed = new HashSet<TypeName>(declared.Select(d => d.Reader.Name));
         return Symbols.TypesOf(compilation.Assembly.GlobalNamespace).Where(HasNoFilePart)
-            .Where(t => !placed.Contains(Symbols.NameOf(t))).Select(t => new UnplacedType(Symbols.NameOf(t).FullName));
+            .Where(t => !placed.Contains(Symbols.NameOf(t))).Select(t => Symbols.NameOf(t).FullName);
     }
 
     IEnumerable<SyntaxTree> Trees() => compilation.SyntaxTrees
@@ -100,24 +133,11 @@ public sealed class CompileFacts : IModelFacts {
             && !IgnoredFolders.IsInBuildOutput(BlockPath.Of(block, file)))
         .GroupBy(places.FileOf, StringComparer.OrdinalIgnoreCase).Select(group => group.OrderByDescending(t => IsOwnFile(compilation, t, group.Key)).First());
 
-    CompiledFile FactsOf(SyntaxTree tree, ILookup<string, TypeFacts> byFile) {
-        var file = places.FileOf(tree);
-        return new CompiledFile(BlockPath.Of(block, file), places.IsGenerated(tree), [.. byFile[file]]);
-    }
+    sealed record DeclaredType(RowReader Reader, IReadOnlyList<string> Files);
 
-    IEnumerable<TypeFile> Declarations(INamedTypeSymbol type) {
-        var files = type.Locations.Where(l => l.SourceTree is not null)
-            .GroupBy(l => places.FileOf(l.SourceTree!)).Where(g => g.Key.Length > 0)
-            .OrderBy(g => g.Key, StringComparer.Ordinal).ToList();
-        var content = new ContentReader(type, places);
-        foreach (var file in files) {
-            var position = places.PositionOf(file.First());
-            yield return new TypeFile(file.Key, new TypeFacts(
-                Symbols.NameOf(type),
-                new TypeLocation(
-                    type.ContainingNamespace is { IsGlobalNamespace: false } space ? space.ToDisplayString() : "",
-                    position.Line, position.Column, type.ContainingType is { } outer ? Symbols.NameOf(outer).FullName : null),
-                content.Read(file.Key, file == files[0]), []));
-        }
-    }
+    sealed record PlacedDeclaration(RowReader Reader, IReadOnlyList<string> Files, string First);
+
+    sealed record TreeFile(string Key, string Path, bool IsGenerated);
+
+    sealed record TreeIndex(string Key, int Index);
 }

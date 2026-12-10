@@ -1,6 +1,6 @@
 namespace CheckModel.Tests;
 
-using Umpire.CheckModel;
+using Umpire.Architecture;
 using UmpireEngine;
 
 [Parallelizable(ParallelScope.Self)]
@@ -21,10 +21,11 @@ public sealed class AttributeTests {
     public void The_facts_have_the_attribute(string type) {
         using var build = new SampleBuild();
         build.Write("Ui/S.cs", $"namespace Sample;\npublic class MarkAttribute : System.Attribute;\npublic {type}\n");
-        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).WithReferences();
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).Full();
 
-        var content = facts.Single().Types.Single(t => t.Name.Name.StartsWith('S')).Content;
+        var row = facts.Local.Single(t => t.Ref.FullName.StartsWith("Sample.S", StringComparison.Ordinal));
 
-        Assert.That(content.Attributes.Select(a => a.Type.Name), Has.Member("MarkAttribute"));
+        Assert.That(row.Relations.Where(r => r.Kind is RelationKind.Attribute or RelationKind.MemberAttribute).Select(r => r.Target.FullName),
+            Has.Member("Sample.MarkAttribute"));
     }
 }

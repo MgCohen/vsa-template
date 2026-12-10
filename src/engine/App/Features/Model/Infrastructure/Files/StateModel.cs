@@ -19,7 +19,7 @@ public sealed record StateInput(string Block) {
     public string? Definition { get; init; }
     public IReadOnlyList<ProjectFacts> Libraries { get; init; } = [];
     public string? Target { get; init; }
-    public CurrentProject? Current { get; init; }
+    public ProjectFacts? Current { get; init; }
     public string? Bin { get; init; }
     public IReadOnlyList<string> Definitions { get; init; } = [];
     public string? Selected { get; init; }
@@ -90,7 +90,7 @@ public static class StateModel {
         var architecture = state.Definition(name)
             ?? throw new InvalidOperationException($"{state.Layout.DefinitionFile(name)} does not exist. Build the block again");
         var problems = new List<FactsProblem>(state.Problems);
-        var current = input.Current?.ProjectFacts;
+        var current = input.Current;
         var loadedOwn = new List<LoadedFacts>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (current is not null) {

@@ -84,18 +84,18 @@ public sealed class FactsFileTests {
 
     [Test]
     public void A_type_with_no_file_is_a_local_entry_with_no_path_and_reads_as_unplaced() {
-        var read = FactsText.Read(StateText.Write(Sample([new UnplacedType("Sample.Hidden")])));
+        var read = FactsText.Read(StateText.Write(Sample(["Sample.Hidden"])));
 
         Assert.That(read.Unplaced.Select(u => u.Ref.FullName), Is.EqualTo(new[] { "Sample.Hidden" }));
     }
 
     [Test]
     public void A_compiler_made_type_and_its_relations_are_not_in_the_facts_file() {
-        var generated = Samples.Type("<RegexGenerator_g>F00__Version_1", Samples.Use("Note", 4));
-        var user = Samples.Type("Parser", Samples.Use("<RegexGenerator_g>F00__Version_1", 5));
-        var facts = FactsRows.Of(
+        var generated = Samples.Type("<RegexGenerator_g>F00__Version_1", Samples.Use("Note"));
+        var user = Samples.Type("Parser", Samples.Use("<RegexGenerator_g>F00__Version_1"));
+        var facts = Samples.Rows(
             "Sample", [Samples.File("Data/Parser.cs", user), Samples.File("Data/Regex.g.cs", generated)],
-            [new UnplacedType("Sample.<RegexGenerator_g>F00__Version_1+Runner")]);
+            ["Sample.<RegexGenerator_g>F00__Version_1+Runner"]);
 
         var text = StateText.Write(facts);
 
@@ -105,13 +105,14 @@ public sealed class FactsFileTests {
         });
     }
 
-    static ProjectFacts Sample(IReadOnlyList<UnplacedType>? unplaced = null) {
-        var content = new TypeContent(
-            TypeKind.Class, MemberAccess.Public, false, false, true, false, false, false, false, [],
-            [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])], [new TypeShape("Kit.IHandler`1<Sample.Note>", [Handler, Note])],
-            [Store, Base, Root, Object, Handler], [Note], [], [], [], new TypeShape("Kit.Base`1<Sample.Note>", [Base, Note]));
-        var store = new TypeFacts(Store, new TypeLocation("Sample", 3, 14), content, []);
-        return FactsRows.Of("Sample", [Samples.File("Data/Store.cs", store)], unplaced);
+    static ProjectFacts Sample(IReadOnlyList<string>? unplaced = null) {
+        var rows = new FactsRows("Sample");
+        rows.Local(Store, Samples.Tags(new TypeTag.Sealed()), new FileFacts("Data/Store.cs", false));
+        rows.Bases(Store, [Base, Note], [Store, Base, Root, Object, Handler], [[Handler, Note]], [Note]);
+        foreach (var name in unplaced ?? []) {
+            rows.Unplaced(name);
+        }
+        return rows.Facts([new FileFacts("Data/Store.cs", false)]);
     }
 
     static TypeRef RefOf(TypeName name) => new(name.FullName, name.Assembly);

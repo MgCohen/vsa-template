@@ -5,41 +5,123 @@ using Umpire.Architecture;
 public sealed class FactsRows {
     const string CompilerName = "<";
 
-    readonly IReadOnlyList<CompiledFile> files;
-    readonly IReadOnlyList<UnplacedType> unplaced;
     readonly string project;
+    readonly HashSet<TypeName> declared = [];
+    readonly HashSet<TypeName> based = [];
     readonly Dictionary<TypeName, List<Pending>> relations = [];
     readonly HashSet<TypeName> local = [];
     readonly Dictionary<TypeName, List<string>> paths = [];
     readonly Dictionary<TypeName, IReadOnlyTagSet<TypeTag>> tags = [];
     readonly HashSet<TypeName> named = [];
-    readonly HashSet<TypeName> declared;
+    readonly List<OutsideBase> outsides = [];
 
-    FactsRows(string project, IReadOnlyList<CompiledFile> files, IReadOnlyList<UnplacedType> unplaced) {
+    public FactsRows(string project) {
         this.project = project;
-        this.files = files;
-        this.unplaced = unplaced;
-        declared = [.. files.SelectMany(f => f.Types.Select(t => t.Name))];
     }
 
-    public static ProjectFacts Of(string project, IReadOnlyList<CompiledFile> files, IReadOnlyList<UnplacedType>? unplaced = null) =>
-        new FactsRows(project, files, unplaced ?? []).Make();
+    public static bool IsCompilerMade(TypeName name) => name.FullName.IndexOf(CompilerName, StringComparison.Ordinal) >= 0;
 
-    ProjectFacts Make() {
-        var byName = files.SelectMany(file => file.Types.Where(type => !IsCompilerMade(type.Name)).Select(type => new Placed(file, type)))
-            .GroupBy(p => p.Type.Name);
-        foreach (var type in byName) {
-            Local(type.Key, [.. type]);
+    public static bool IsCompilerMade(string memberName) => memberName.StartsWith(CompilerName, StringComparison.Ordinal);
+
+    public void Local(TypeName name, IReadOnlyTagSet<TypeTag> typeTags, FileFacts file) {
+        declared.Add(name);
+        if (IsCompilerMade(name)) {
+            return;
         }
-        foreach (var name in unplaced.Select(u => new TypeName(u.Name, project)).Where(n => !local.Contains(n) && !IsCompilerMade(n))) {
+        if (local.Add(name)) {
+            named.Add(name);
+            tags[name] = typeTags;
+            paths[name] = [];
+        }
+        if (!file.IsGenerated) {
+            paths[name].Add(file.Path);
+        }
+    }
+
+    public void Unplaced(string fullName) {
+        var name = new TypeName(fullName, project);
+        if (!local.Contains(name) && !IsCompilerMade(name)) {
             local.Add(name);
             named.Add(name);
         }
+    }
+
+    public void Bases(
+        TypeName name, IReadOnlyList<TypeName>? direct, IReadOnlyList<TypeName> bases,
+        IReadOnlyList<IReadOnlyList<TypeName>> interfaces, IReadOnlyList<TypeName> baseArguments) {
+        if (IsCompilerMade(name) || !based.Add(name)) {
+            return;
+        }
+        var implemented = new HashSet<TypeName>(interfaces.Where(i => i.Count > 0).Select(i => i[0]));
+        var chain = bases.Skip(1).Where(b => !implemented.Contains(b) && b != name).ToList();
+        var attached = new HashSet<TypeName>(interfaces.SelectMany(i => Args(i, baseArguments)));
+        if (direct is { Count: > 0 }) {
+            attached.UnionWith(Args(direct, baseArguments));
+            Add(name, RelationKind.Base, direct[0], [.. Args(direct, baseArguments), .. Rest(baseArguments, attached)]);
+        } else if (chain.Count > 0) {
+            Add(name, RelationKind.Base, chain[0], Rest(baseArguments, attached));
+        }
+        for (var i = 0; i + 1 < chain.Count; i++) {
+            Outside(chain[i], chain[i + 1]);
+        }
+        foreach (var shape in interfaces.Where(i => i.Count > 0)) {
+            Add(name, RelationKind.Implements, shape[0], Args(shape, baseArguments));
+        }
+        foreach (var argument in baseArguments) {
+            Add(name, RelationKind.Use, argument, []);
+        }
+    }
+
+    public void Attribute(TypeName owner, IReadOnlyList<TypeName> typeAndBases, string? member) {
+        if (IsCompilerMade(owner)) {
+            return;
+        }
+        Add(owner, member is null ? RelationKind.Attribute : RelationKind.MemberAttribute, typeAndBases[0], [], member: member);
+        for (var i = 1; i + 1 < typeAndBases.Count; i++) {
+            Outside(typeAndBases[i], typeAndBases[i + 1]);
+        }
+        if (typeAndBases.Count > 1) {
+            Outside(typeAndBases[0], typeAndBases[1]);
+        }
+    }
+
+    public void Expose(TypeName owner, bool isPublic, string display, IEnumerable<TypeName> targets) {
+        foreach (var target in targets) {
+            Add(owner, RelationKind.Expose, target, [], isPublic ? Access.Public : Access.Internal, MemberText.Of(display));
+        }
+    }
+
+    public void Use(TypeName owner, TypeName target, FileFacts file) {
+        if (!file.IsGenerated) {
+            Add(owner, RelationKind.Use, target, []);
+        }
+    }
+
+    public ProjectFacts Facts(IEnumerable<FileFacts> files) {
+        foreach (var outside in outsides.Where(o => !declared.Contains(o.Type))) {
+            if (!relations.TryGetValue(outside.Type, out var list) || !list.Any(r => r.Kind == RelationKind.Base)) {
+                Add(outside.Type, RelationKind.Base, outside.Next, []);
+            }
+        }
+        outsides.Clear();
         var order = named.OrderBy(n => n.FullName, StringComparer.Ordinal).ThenBy(n => n.Assembly, StringComparer.Ordinal).ToList();
-        return ProjectFacts.Of(project, files.Select(f => new FileFacts(f.Path, f.IsGenerated, f.Types.Count > 0)), order.Select(Entry));
+        return ProjectFacts.Of(project, files, order.Select(Entry));
     }
 
     static TypeRef RefOf(TypeName name) => new(name.FullName, name.Assembly);
+
+    static bool HasNoRef(TypeName name) => IsCompilerMade(name) || name.Assembly.Length == 0;
+
+    static IReadOnlyList<TypeName> Args(IReadOnlyList<TypeName> shape, IReadOnlyList<TypeName> baseArguments) =>
+        [.. shape.Skip(1).Where(baseArguments.Contains).Distinct()];
+
+    static IReadOnlyList<TypeName> Rest(IReadOnlyList<TypeName> baseArguments, HashSet<TypeName> attached) =>
+        [.. baseArguments.Where(a => !attached.Contains(a)).Distinct()];
+
+    static IReadOnlyList<Relation> Relations(List<Pending> list) {
+        var kept = list.Where(r => r.Kind != RelationKind.Use || !list.Any(o => o.Kind != RelationKind.Use && o.Target == r.Target));
+        return FactsWriter.Sorted(kept.Select(r => new Relation(r.Kind, RefOf(r.Target), [.. r.Args.Select(RefOf)], r.Access, r.Member)));
+    }
 
     FactsEntry Entry(TypeName name) => new(
         RefOf(name),
@@ -48,81 +130,9 @@ public sealed class FactsRows {
         tags.TryGetValue(name, out var found) ? found : FactsTags.None,
         relations.TryGetValue(name, out var list) ? Relations(list) : []);
 
-    static IReadOnlyList<Relation> Relations(List<Pending> list) {
-        var kept = list.Where(r => r.Kind != RelationKind.Use || !list.Any(o => o.Kind != RelationKind.Use && o.Target == r.Target));
-        return FactsWriter.Sorted(kept.Select(r => new Relation(r.Kind, RefOf(r.Target), [.. r.Args.Select(RefOf)], r.Access, r.Member)));
-    }
+    void Outside(TypeName type, TypeName next) => outsides.Add(new OutsideBase(type, next));
 
-    void Local(TypeName name, IReadOnlyList<Placed> placed) {
-        local.Add(name);
-        named.Add(name);
-        var content = placed[0].Type.Content;
-        tags[name] = FactsTags.Of(content);
-        paths[name] = [.. placed.Where(p => !p.File.IsGenerated).Select(p => p.File.Path)];
-        var interfaces = new HashSet<TypeName>(content.AllInterfaces.Where(i => i.Types.Count > 0).Select(i => i.Types[0]));
-        var chain = content.Bases.Skip(1).Where(b => !interfaces.Contains(b) && b != name).ToList();
-        var attached = new HashSet<TypeName>(content.AllInterfaces.SelectMany(i => Args(i, content)));
-        if (content.Base is { Types.Count: > 0 } direct) {
-            attached.UnionWith(Args(direct, content));
-            Add(name, RelationKind.Base, direct.Types[0], [.. Args(direct, content), .. Rest(content, attached)]);
-        } else if (chain.Count > 0) {
-            Add(name, RelationKind.Base, chain[0], Rest(content, attached));
-        }
-        for (var i = 0; i + 1 < chain.Count; i++) {
-            Outside(chain[i], chain[i + 1]);
-        }
-        foreach (var shape in content.AllInterfaces.Where(i => i.Types.Count > 0)) {
-            Add(name, RelationKind.Implements, shape.Types[0], Args(shape, content));
-        }
-        foreach (var attribute in placed.SelectMany(p => p.Type.Content.Attributes)) {
-            Add(name, attribute.Member is null ? RelationKind.Attribute : RelationKind.MemberAttribute, attribute.Type, [], member: attribute.Member);
-            for (var i = 1; i + 1 < attribute.Bases.Count; i++) {
-                Outside(attribute.Bases[i], attribute.Bases[i + 1]);
-            }
-            if (attribute.Bases.Count > 1) {
-                Outside(attribute.Type, attribute.Bases[1]);
-            }
-        }
-        foreach (var member in placed.SelectMany(p => p.Type.Content.Members).Where(m => IsExposed(m, name))) {
-            var access = member.Access is MemberAccess.Public or MemberAccess.Protected or MemberAccess.ProtectedInternal
-                ? Umpire.Architecture.Access.Public
-                : Umpire.Architecture.Access.Internal;
-            foreach (var target in (member.Type?.Types ?? []).Concat(member.Parameters.SelectMany(p => p.Type.Types))) {
-                Add(name, RelationKind.Expose, target, [], access, MemberText.Of(member.Display));
-            }
-        }
-        foreach (var reference in placed.Where(p => !p.File.IsGenerated).SelectMany(p => p.Type.References)) {
-            Add(name, RelationKind.Use, reference.Target, []);
-        }
-        foreach (var argument in content.BaseArguments) {
-            Add(name, RelationKind.Use, argument, []);
-        }
-    }
-
-    static bool IsCompilerMade(TypeName name) => name.FullName.IndexOf(CompilerName, StringComparison.Ordinal) >= 0;
-
-    static bool HasNoRef(TypeName name) => IsCompilerMade(name) || name.Assembly.Length == 0;
-
-    static bool IsExposed(MemberFact member, TypeName owner) =>
-        !member.IsImplicit && !member.Name.StartsWith(CompilerName, StringComparison.Ordinal)
-        && member.Implements.All(i => i.Assembly == owner.Assembly);
-
-    static IReadOnlyList<TypeName> Args(TypeShape shape, TypeContent content) =>
-        [.. shape.Types.Skip(1).Where(content.BaseArguments.Contains).Distinct()];
-
-    static IReadOnlyList<TypeName> Rest(TypeContent content, HashSet<TypeName> attached) =>
-        [.. content.BaseArguments.Where(a => !attached.Contains(a)).Distinct()];
-
-    void Outside(TypeName type, TypeName next) {
-        if (declared.Contains(type)) {
-            return;
-        }
-        if (!relations.TryGetValue(type, out var list) || !list.Any(r => r.Kind == RelationKind.Base)) {
-            Add(type, RelationKind.Base, next, []);
-        }
-    }
-
-    void Add(TypeName from, RelationKind kind, TypeName target, IReadOnlyList<TypeName> args, Umpire.Architecture.Access? access = null, string? member = null) {
+    void Add(TypeName from, RelationKind kind, TypeName target, IReadOnlyList<TypeName> args, Access? access = null, string? member = null) {
         if (HasNoRef(from) || HasNoRef(target) || args.Any(HasNoRef)) {
             return;
         }
@@ -137,7 +147,7 @@ public sealed class FactsRows {
         list.Add(new Pending(kind, target, args, access, member));
     }
 
-    sealed record Placed(CompiledFile File, TypeFacts Type);
+    sealed record OutsideBase(TypeName Type, TypeName Next);
 
-    sealed record Pending(RelationKind Kind, TypeName Target, IReadOnlyList<TypeName> Args, Umpire.Architecture.Access? Access, string? Member);
+    sealed record Pending(RelationKind Kind, TypeName Target, IReadOnlyList<TypeName> Args, Access? Access, string? Member);
 }

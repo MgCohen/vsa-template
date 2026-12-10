@@ -24,7 +24,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
 
     static void SaveLibrary(CompileProject project, IModelFacts facts, ProjectFacts full) {
         if (project.Model.Library is { Length: > 0 } library) {
-            var export = LibraryExport.Of(full.Project, full.Root ?? "", facts.Files, null, path => LibraryPath(path, project.Model.LibraryRoot));
+            var export = facts.Library(full.Root ?? "", path => LibraryPath(path, project.Model.LibraryRoot));
             FactsFile.SaveLibrary(library, export);
         }
     }

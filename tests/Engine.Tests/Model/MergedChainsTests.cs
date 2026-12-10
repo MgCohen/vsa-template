@@ -53,9 +53,9 @@ public sealed class MergedChainsTests {
 
     static ProjectFacts Facts(string assembly, string baseName) {
         var name = Concept with { Assembly = assembly };
-        var type = new TypeFacts(name, new TypeLocation("Sample", 1, 1), new TypeContent(
-            TypeKind.Class, MemberAccess.Public, false, false, false, false, false, false, false, [], [], [], [name, new TypeName(baseName, assembly)],
-            [], [], [], []), []);
-        return FactsRows.Of(assembly, [new CompiledFile(assembly + "/Layer.cs", false, [type])]);
+        var rows = new FactsRows(assembly);
+        rows.Local(name, Samples.Tags(), new FileFacts(assembly + "/Layer.cs", false));
+        rows.Bases(name, null, [name, new TypeName(baseName, assembly)], [], []);
+        return rows.Facts([new FileFacts(assembly + "/Layer.cs", false)]);
     }
 }

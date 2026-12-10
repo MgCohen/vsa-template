@@ -1,7 +1,6 @@
 namespace UmpireEngine;
 
 using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp;
 using Umpire.CheckModel;
 using TypeKind = Microsoft.CodeAnalysis.TypeKind;
 
@@ -17,14 +16,9 @@ static class AttributeReader {
             .SelectMany(m => OfMember(m).Select(a => new OwnedAttribute(a, NameOf(m)))));
     }
 
-    public static AttributeFact Fact(OwnedAttribute attribute) {
+    public static IReadOnlyList<TypeName> TypeAndBases(OwnedAttribute attribute) {
         var type = attribute.Data.AttributeClass!;
-        return new AttributeFact(
-            Symbols.NameOf(type),
-            [.. new[] { type }.Concat(Symbols.BasesOf(type)).Select(Symbols.NameOf)],
-            [.. attribute.Data.ConstructorArguments.Select(v => v.ToCSharpString()),
-                .. attribute.Data.NamedArguments.Select(v => $"{v.Key} = {v.Value.ToCSharpString()}")],
-            attribute.Member);
+        return [.. new[] { type }.Concat(Symbols.BasesOf(type)).Select(Symbols.NameOf)];
     }
 
     static string NameOf(ISymbol member) => member switch {

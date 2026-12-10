@@ -12,8 +12,8 @@ using UmpireEngine;
 [Parallelizable(ParallelScope.Self)]
 public sealed class ModelJobTests {
     const string Name = "Sample.Definition.LayersDefinition";
-    static readonly CompiledFile screen = Samples.File("Ui/Screen.cs", Samples.Type("Screen"));
-    static readonly CompiledFile store = Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen", 12)));
+    static readonly SampleFile screen = Samples.File("Ui/Screen.cs", Samples.Type("Screen"));
+    static readonly SampleFile store = Samples.File("Data/Store.cs", Samples.Type("Store", Samples.Use("Screen")));
 
     [Test]
     public async Task A_clean_app_gives_no_line_and_the_exit_code_0() {
@@ -56,7 +56,7 @@ public sealed class ModelJobTests {
         using var temp = new TempState();
         Save(temp, Samples.Layers, screen, store);
         var file = FactsFileOf(temp.Block);
-        SaveFacts(file, FactsRows.Of("Sample", [screen with { Path = "Gone/" + screen.Path }, store with { Path = "Gone/" + store.Path }]));
+        SaveFacts(file, Samples.Rows("Sample", [screen with { Path = "Gone/" + screen.Path }, store with { Path = "Gone/" + store.Path }]));
 
         var result = await Run(temp.Block);
 
@@ -106,10 +106,10 @@ public sealed class ModelJobTests {
     }
 
     // The State/ files of the block: the definition file and one facts file (block "."), as the build writes them.
-    internal static void Save(TempState temp, SampleDefinition definition, params CompiledFile[] files) =>
+    internal static void Save(TempState temp, SampleDefinition definition, params SampleFile[] files) =>
         Save(temp, definition, Path.Combine(temp.Block, RootConfig.DefaultStatePath), files);
 
-    static void Save(TempState temp, SampleDefinition definition, string state, params CompiledFile[] files) {
+    static void Save(TempState temp, SampleDefinition definition, string state, params SampleFile[] files) {
         var config = Path.Combine(temp.Block, ".umpireconfig");
         if (!File.Exists(config)) {
             File.WriteAllText(config, $"umpire.check.mode = \"Error\"\n{RootConfig.ArchitectureKey} = \"{Name}\"\n");
@@ -119,7 +119,7 @@ public sealed class ModelJobTests {
             Directory.CreateDirectory(Path.Combine(temp.Block, folder));
         }
         SaveFacts(new StateLayout(state).FactsFile("Sample", null, null),
-            FactsRows.Of("Sample", files) with { Root = temp.Block });
+            Samples.Rows("Sample", files) with { Root = temp.Block });
     }
 
     static void SaveDefinition(string block, SampleDefinition definition, string? state = null) {
