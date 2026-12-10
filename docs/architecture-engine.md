@@ -223,19 +223,7 @@ namespace Shop.Host {
 }
 ```
 
-In a pack variant, the records are in an outer namespace. There, a `using` inside the namespace wins over the records:
-
-```csharp
-namespace Umpire.Vsa.Definition.Ecs {
-    using Umpire.Vsa;
-    rules.For<Presenters>();   // CS0118: 'Presenters' is a namespace (Umpire.Vsa.Presenters)
-}
-
-using Umpire.Vsa;
-namespace Umpire.Vsa.Definition.Ecs {
-    rules.For<Presenters>();   // the record Umpire.Vsa.Definition.Presenters
-}
-```
+In a pack variant, the records are in an outer namespace. There, a type that a `using` inside the namespace imports wins over a record with the same name.
 
 Thus no one placement is correct for each file. `RuleBook.For<T>() where T : Concept` makes each wrong binding a compile error (`CS0104`, `CS0118` or `CS0311`), so no clash compiles silently. `IDE0065` selects files only by path, so it cannot make an exception for a definition file. If a rule is necessary after 0.1.0, write a custom analyzer.
 
