@@ -36,14 +36,16 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         rules.For<Infrastructure>().Uses<Requests>().And<Events>().And<Commands>()
             .And<KernelParts.Messages>().And<MessagesParts.Contracts>();
         rules.For<Contract>().Uses<MessagesParts.Contracts>();
+        rules.For<Requests>().And<Events>().And<Commands>().Under<Kernel>().Uses<MessagesParts.Contracts>();
         rules.For<Handler>().Uses<KernelParts.Messages>();
         rules.For<Presenters>().Uses<Contract>().And<MessagesParts.Contracts>()
             .And<Requests.Contracts>(Access.Internal).And<Events.Contracts>(Access.Internal).And<Domain.Shared>(Access.Internal)
             .And<Slice.Shared>(Access.Internal);
         rules.For<Presenters>().Uses<Requests>().And<Events>().Under<Kernel>();
-        rules.For<Contract>().And<Slice.Shared>()
-            .Uses<Contract>().And<MessagesParts.Contracts>().And<Domain.Shared>().And<Slice.Shared>();
+        rules.For<Contract>().Uses<Contract>().And<MessagesParts.Contracts>().And<Domain.Shared>().And<Slice.Shared>();
+        rules.For<Slice.Shared>().Uses<MessagesParts.Contracts>().And<Domain.Shared>().And<Slice.Shared>();
         rules.For<Contract>().And<Slice.Shared>().Uses<Requests>().And<Events>().And<Commands>().Under<Kernel>();
+        rules.For<Slice.Shared>().Uses<Contract>().Under<Plugin>();
         rules.For<Handler>()
             .Uses<Handler>().And<Contract>().And<KernelParts.Messages>().And<MessagesParts.Contracts>()
             .And<Slice.Shared>()
