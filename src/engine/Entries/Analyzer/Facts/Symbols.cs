@@ -1,6 +1,7 @@
 namespace UmpireEngine;
 
 using Microsoft.CodeAnalysis;
+using Umpire.Architecture;
 using Umpire.CheckModel;
 using TypeKind = Microsoft.CodeAnalysis.TypeKind;
 
@@ -41,13 +42,13 @@ static class Symbols {
         }
     }
 
-    public static MemberAccess AccessOf(ISymbol symbol) => symbol.DeclaredAccessibility switch {
-        Accessibility.Public => MemberAccess.Public,
-        Accessibility.Protected => MemberAccess.Protected,
-        Accessibility.ProtectedOrInternal => MemberAccess.ProtectedInternal,
-        Accessibility.Internal => MemberAccess.Internal,
-        Accessibility.ProtectedAndInternal => MemberAccess.PrivateProtected,
-        _ => MemberAccess.Private,
+    public static TypeTag.Visibility VisibilityOf(ISymbol symbol) => symbol.DeclaredAccessibility switch {
+        Accessibility.Public => TypeTag.Visibility.Public,
+        Accessibility.Protected => TypeTag.Visibility.Protected,
+        Accessibility.ProtectedOrInternal => TypeTag.Visibility.ProtectedInternal,
+        Accessibility.Internal => TypeTag.Visibility.Internal,
+        Accessibility.ProtectedAndInternal => TypeTag.Visibility.PrivateProtected,
+        _ => TypeTag.Visibility.Private,
     };
 
     static IEnumerable<INamedTypeSymbol> WithNested(INamedTypeSymbol type) =>

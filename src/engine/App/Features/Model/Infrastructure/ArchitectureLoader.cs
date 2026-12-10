@@ -36,7 +36,7 @@ public static class ArchitectureLoader {
     internal static IReadOnlyList<string>? NotCompiled(IModelFacts facts, string block, IgnoredFolders ignored) {
         try {
             var compiled = new HashSet<string>(
-                facts.Current.ProjectFacts.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
+                facts.Current.Files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
             if (facts.Folder is not { } folder) {
                 return [];
             }

@@ -67,7 +67,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, FactsRows.Of("Data", [new CompiledFile("Other/Data.cs", false, [])]));
+        StateText.Save(file, Samples.Rows("Data", [Samples.File("Other/Data.cs")]));
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.cs"), "");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -86,7 +86,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, FactsRows.Of("Data", []) with { ProjectFile = "Other/Data.csproj" });
+        StateText.Save(file, Samples.Rows("Data", []) with { ProjectFile = "Other/Data.csproj" });
         Directory.CreateDirectory(Path.Combine(build.Block, "Other"));
         File.WriteAllText(Path.Combine(build.Block, "Other", "Data.csproj"), "<Project />");
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
@@ -104,7 +104,7 @@ public sealed class FactsSaveTests {
         using var build = Wrong();
         build.Config("");
         var file = FactsFileOf(build, "Data.facts.json");
-        StateText.Save(file, FactsRows.Of("Data", [new CompiledFile("Moved/Data.cs", false, [])]));
+        StateText.Save(file, Samples.Rows("Data", [Samples.File("Moved/Data.cs")]));
         build.Options["build_property.MSBuildProjectFullPath"] = Path.Combine(build.Block, "Data", "Data.csproj");
 
         var diagnostics = build.Analyze(build.Compile("Data", [build.Compile("Ui", "Ui/Screen.cs")], "Data/Store.cs"));

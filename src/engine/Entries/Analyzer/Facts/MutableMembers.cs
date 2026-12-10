@@ -1,7 +1,6 @@
 namespace UmpireEngine;
 
 using Microsoft.CodeAnalysis;
-using Umpire.CheckModel;
 using TypeKind = Microsoft.CodeAnalysis.TypeKind;
 
 static class MutableMembers {

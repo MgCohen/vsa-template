@@ -44,13 +44,41 @@ static class Samples {
     public static PartDefinition Part(TypeName concept, string folder, params PartDefinition[] children) =>
         new(concept, Deny, [], children, folder);
 
-    public static TypeFacts Type(string name, params ReferenceFact[] references) => new(
-        Name(name), new TypeLocation("Sample", 3, 14),
-        new TypeContent(
-            TypeKind.Class, MemberAccess.Public, false, false, true, false, false, false, false, [], [], [], [Name(name)], [], [], [], []),
-        references);
+    public static SampleType Type(string name, params TypeName[] uses) => new(Name(name), uses);
 
-    public static ReferenceFact Use(string name, int line) => new(Name(name), ReferenceKind.Create, line, 9, "Run()", ".ctor");
+    public static TypeName Use(string name) => Name(name);
 
-    public static CompiledFile File(string path, params TypeFacts[] types) => new(path, false, types);
+    public static SampleFile File(string path, params SampleType[] types) => new(path, false, types);
+
+    public static ProjectFacts Rows(string project, IReadOnlyList<SampleFile> files, IReadOnlyList<string>? unplaced = null) {
+        var rows = new FactsRows(project, files.SelectMany(f => f.Types.Select(t => t.Name)));
+        var placed = files.SelectMany(f => f.Types.Select(t => new PlacedType(f, t)))
+            .Where(p => !FactsRows.IsCompilerMade(p.Type.Name)).GroupBy(p => p.Type.Name);
+        foreach (var type in placed) {
+            var first = type.First().Type;
+            rows.Local(type.Key, Tags(first.Mutable), type.Where(p => !p.File.IsGenerated).Select(p => p.File.Path));
+            rows.Bases(type.Key, first.Base is { } direct ? [direct] : null, [type.Key], [], []);
+            foreach (var use in type.Where(p => !p.File.IsGenerated).SelectMany(p => p.Type.Uses)) {
+                rows.Use(type.Key, use);
+            }
+        }
+        foreach (var name in unplaced ?? []) {
+            rows.Unplaced(name);
+        }
+        return rows.Facts(files.Select(f => new FileFacts(f.Path, f.IsGenerated, f.Types.Count > 0)));
+    }
+
+    public static Api.IReadOnlyTagSet<Api.TypeTag> Tags(params Api.TypeTag[] traits) {
+        var tags = new Api.TagSet<Api.TypeTag>().Add(Api.TypeTag.Kind.Class).Add(Api.TypeTag.Visibility.Public);
+        foreach (var trait in traits) {
+            tags.Add(trait);
+        }
+        return tags.ToReadOnly();
+    }
+
+    static Api.IReadOnlyTagSet<Api.TypeTag> Tags(IReadOnlyList<string> mutable) => mutable.Count > 0
+        ? Tags(new Api.TypeTag.Sealed(), new Api.TypeTag.Mutable([.. mutable]))
+        : Tags(new Api.TypeTag.Sealed());
+
+    sealed record PlacedType(SampleFile File, SampleType Type);
 }

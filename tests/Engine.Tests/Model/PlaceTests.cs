@@ -56,6 +56,6 @@ public sealed class PlaceTests {
 
     static TypeName Name(string name) => new($"{UmpireAssembly}.{name}", UmpireAssembly);
 
-    static TypeFacts Type(string name, params ReferenceFact[] references) =>
-        Samples.Type(name, references) with { Name = Name(name) };
+    static SampleType Type(string name, params TypeName[] uses) =>
+        Samples.Type(name, uses) with { Name = Name(name) };
 }

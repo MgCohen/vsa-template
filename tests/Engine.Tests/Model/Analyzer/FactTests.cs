@@ -1,6 +1,7 @@
 namespace CheckModel.Tests;
 
 using StateHelpers;
+using Umpire.Architecture;
 using Umpire.CheckModel;
 using UmpireEngine;
 
@@ -68,64 +69,58 @@ public sealed class FactTests {
         """;
 
     [Test]
-    public void The_facts_have_the_content_of_a_type() {
-        var circle = Facts("Circle`1");
+    public void The_row_has_the_tags_and_the_bases_of_a_type() {
+        var circle = Row("Circle`1");
 
         Assert.Multiple(() => {
-            Assert.That(circle.Name, Is.EqualTo(new TypeName("Sample.Circle`1", "Sample")));
-            Assert.That(circle.Location, Is.EqualTo(new TypeLocation("Sample", 11, 29)));
-            Assert.That(circle.Content.Bases.Select(b => b.Name),
-                Is.EqualTo(new[] { "Circle`1", "Base", "Object", "IEquatable`1", "IShape" }));
-            Assert.That(circle.Content.BaseArguments.Select(b => b.Name), Is.EqualTo(new[] { "Pen" }));
-            Assert.That(circle.Content.Attributes.Single().Arguments, Is.EqualTo(new[] { "\"old\"", "false" }));
-            Assert.That(circle.Content.TypeParameters.Single().Limits, Is.EqualTo(new[] { "class" }));
-            Assert.That((circle.Content.IsSealed, circle.Content.IsPartial), Is.EqualTo((true, true)));
+            Assert.That(circle.Ref, Is.EqualTo(new TypeRef("Sample.Circle`1", "Sample")));
+            Assert.That(circle.Tags.Has(new TypeTag.Sealed()) && circle.Tags.Has(new TypeTag.Partial()), Is.True);
+            Assert.That(Targets(circle, RelationKind.Base), Is.EqualTo(new[] { "Sample.Base" }));
+            Assert.That(Targets(circle, RelationKind.Implements), Is.EquivalentTo(new[] { "Sample.IShape", "System.IEquatable`1" }));
+            Assert.That(Relation(circle, RelationKind.Implements, "System.IEquatable`1").Args.Select(a => a.FullName),
+                Is.EqualTo(new[] { "Sample.Pen" }));
+            Assert.That(Targets(circle, RelationKind.Attribute), Is.EqualTo(new[] { "System.ObsoleteAttribute" }));
         });
     }
 
     [Test]
-    public void The_facts_have_the_signature_of_each_member() {
-        var members = Facts("Circle`1").Content.Members.ToDictionary(m => m.Name);
+    public void The_row_has_the_types_that_each_member_exposes() {
+        var circle = Row("Circle`1");
 
         Assert.Multiple(() => {
-            Assert.That(members.Keys, Is.EqualTo(new[] { "Sides", "Pens", "Draw", "First" }));
-            Assert.That(members["Sides"].IsConst, Is.True);
-            Assert.That(members["Pens"].Type!.Types.Select(t => t.Name), Is.EqualTo(new[] { "List`1", "Pen" }));
-            Assert.That((members["Pens"].Access, members["Pens"].Set), Is.EqualTo((MemberAccess.Internal, (MemberAccess?)MemberAccess.Private)));
-            Assert.That(members["Draw"].Implements.Single().Name, Is.EqualTo("IShape"));
-            Assert.That(members["First"].Parameters.Select(p => p.Passing), Is.EqualTo(new[] { "ref", null }));
+            Assert.That(Exposed(circle, "Pens"), Is.EquivalentTo(new[] { "System.Collections.Generic.List`1", "Sample.Pen" }));
+            Assert.That(circle.Relations.Where(r => r.Member == "Pens").Select(r => r.Access), Is.All.EqualTo(Access.Internal));
+            Assert.That(Exposed(circle, "Draw(Pen)"), Is.EquivalentTo(new[] { "System.Void", "Sample.Pen" }));
+            Assert.That(Exposed(circle, "Sides"), Is.EqualTo(new[] { "System.Int32" }));
         });
     }
 
-    [TestCase("Circle`1", TypeKind.Class)]
-    [TestCase("IShape", TypeKind.Interface)]
-    [TestCase("Color", TypeKind.Enum)]
-    [TestCase("Painted", TypeKind.Delegate)]
-    [TestCase("Note", TypeKind.Class)]
-    public void The_facts_have_the_kind_of_a_type(string name, TypeKind kind) =>
-        Assert.That(Facts(name).Content.Kind, Is.EqualTo(kind));
+    [TestCase("Circle`1", "Class")]
+    [TestCase("IShape", "Interface")]
+    [TestCase("Color", "Enum")]
+    [TestCase("Painted", "Delegate")]
+    [TestCase("Note", "Class")]
+    [TestCase("Money", "Struct")]
+    public void The_row_has_the_kind_of_a_type(string name, string kind) =>
+        Assert.That(Row(name).Tags.Find<TypeTag.Kind>()?.ToString(), Does.Contain(kind));
 
-    [Test]
-    public void A_nested_type_names_its_outer_type() =>
-        Assert.That(Facts("Inner").Location.DeclaringType, Is.EqualTo("Sample.Base"));
-
-    [TestCase("Pen", ReferenceKind.Inferred)]
-    [TestCase("Circle`1", ReferenceKind.Create)]
-    [TestCase("Circle`1", ReferenceKind.Call)]
-    [TestCase("IShape", ReferenceKind.TypeArgument)]
-    [TestCase("Inner", ReferenceKind.Create)]
-    [TestCase("Money", ReferenceKind.Call)]
-    [TestCase("List`1", ReferenceKind.Call)]
-    [TestCase("Note", ReferenceKind.TypeOf)]
-    [TestCase("Painted", ReferenceKind.NameOf)]
-    [TestCase("Color", ReferenceKind.Member)]
-    [TestCase("IShape", ReferenceKind.Inferred)]
-    public void The_facts_have_the_kind_of_each_use(string target, ReferenceKind kind) =>
-        Assert.That(Facts("Uses").References.Where(r => r.Target.Name == target).Select(r => r.Kind), Has.Member(kind));
+    [TestCase("Sample.Pen")]
+    [TestCase("Sample.Circle`1")]
+    [TestCase("Sample.IShape")]
+    [TestCase("Sample.Base+Inner")]
+    [TestCase("Sample.Money")]
+    [TestCase("System.Collections.Generic.List`1")]
+    [TestCase("Sample.Note")]
+    [TestCase("Sample.Painted")]
+    [TestCase("Sample.Color")]
+    [TestCase("Sample.Bag")]
+    public void The_row_has_a_relation_to_each_type_that_a_body_uses(string target) =>
+        Assert.That(Row("Uses").Relations.Select(r => r.Target.FullName), Has.Member(target));
 
     [Test]
     public void A_base_argument_of_an_array_is_its_element_type() =>
-        Assert.That(Facts("Taker").Content.BaseArguments.Select(a => a.Name), Is.EqualTo(new[] { "Pen" }));
+        Assert.That(Relation(Row("Taker"), RelationKind.Implements, "System.IComparable`1").Args.Select(a => a.FullName),
+            Is.EqualTo(new[] { "Sample.Pen" }));
 
     [TestCase("class S { const int A = 1; static readonly int B = 1; readonly int c; int D { get; init; } int E => 1; }", "")]
     [TestCase("class S { int a; static int b; int C { get; set; } int D { get; private set; } int this[int i] { set { } } }", "a,b,C,D,Item")]
@@ -137,24 +132,18 @@ public sealed class FactTests {
     [TestCase("enum S { A }", "")]
     [TestCase("class S(int p) { int P => p; }", "")]
     [TestCase("class S { int P { get; } = 1; }", "")]
-    public void The_facts_have_the_mutable_members(string type, string members) {
+    public void The_row_has_the_mutable_members(string type, string members) {
         using var build = new SampleBuild();
         build.Write("Ui/S.cs", $"namespace Sample;\npublic {type}\n");
-        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).WithReferences();
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/S.cs"), build.Block).Full();
+        var row = facts.Local.Single(t => t.Ref.FullName == "Sample.S");
 
-        Assert.That(string.Join(",", facts.Single().Types.Single().Content.MutableMembers), Is.EqualTo(members));
+        Assert.That(string.Join(",", row.Tags.Find<TypeTag.Mutable>()?.Members ?? []), Is.EqualTo(members));
     }
 
     [Test]
     public void A_qualifier_of_a_nested_type_is_not_a_use() =>
-        Assert.That(Facts("Uses").References.Select(r => r.Target.Name), Has.No.Member("Base"));
-
-    [Test]
-    public void A_use_has_its_member_and_its_position() {
-        var use = Facts("Uses").References.First(r => r is { Kind: ReferenceKind.TypeOf });
-
-        Assert.That((use.Member, use.Line, use.Column), Is.EqualTo(("Run", 46, 20)));
-    }
+        Assert.That(Row("Uses").Relations.Select(r => r.Target.FullName), Has.No.Member("Sample.Base"));
 
     [Test]
     public void A_facts_file_is_the_same_text_after_a_read() {
@@ -165,10 +154,19 @@ public sealed class FactTests {
         Assert.That(StateText.Write(FactsText.Read(StateText.Write(facts))), Is.EqualTo(StateText.Write(facts)));
     }
 
-    static TypeFacts Facts(string name) {
+    static FactsEntry Row(string name) {
         using var build = new SampleBuild();
         build.Write("Ui/All.cs", Source);
-        var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).WithReferences();
-        return facts.Single().Types.Single(t => t.Name.Name == name);
+        var facts = new CompileFacts(build.Compile("Sample", "Ui/All.cs"), build.Block).Full();
+        return facts.Local.Single(t => t.Ref.FullName == "Sample." + name || t.Ref.FullName.EndsWith("+" + name, StringComparison.Ordinal));
     }
+
+    static IEnumerable<string> Targets(FactsEntry row, RelationKind kind) =>
+        row.Relations.Where(r => r.Kind == kind).Select(r => r.Target.FullName);
+
+    static Relation Relation(FactsEntry row, RelationKind kind, string target) =>
+        row.Relations.Single(r => r.Kind == kind && r.Target.FullName == target);
+
+    static IEnumerable<string> Exposed(FactsEntry row, string member) =>
+        row.Relations.Where(r => r.Kind == RelationKind.Expose && r.Member == member).Select(r => r.Target.FullName);
 }

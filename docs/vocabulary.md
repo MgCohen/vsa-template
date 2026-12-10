@@ -92,7 +92,7 @@ Each creator PR uses these names.
 | Typed config read | `CheckConfig`. The reader of the check mode merges into it | 3.x |
 | Finding record | `Finding`. `CodeFinding` merges into it | 4.x |
 | Findings file | `SarifLog`: our subset of SARIF 2.1.0, with the SARIF names. No Sarif.Sdk, because the analyzer loads the engine | 4.x |
-| Facts library | `FactsFile`, `TypeFacts`, `FactsWriter`. `IFactSource` stays | 6.3 |
+| Facts library | `FactsFile`, `FactsRows`, `FactsWriter`. `IFactSource` stays | 6.3 |
 | Facts reader | Open: PR 6.3 decides. Proposal: `DllReader`, because the reader reads only DLL metadata and the deps file | 6.3 |
 | Block steps | `BlockSteps`: the job steps that all evaluations of one block share | 6.1 |
 | Step order | A property `Order` on each job step | OP.2 |
