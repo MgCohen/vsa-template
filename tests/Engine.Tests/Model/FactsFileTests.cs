@@ -106,8 +106,8 @@ public sealed class FactsFileTests {
     }
 
     static ProjectFacts Sample(IReadOnlyList<string>? unplaced = null) {
-        var rows = new FactsRows("Sample", [Store]);
-        rows.Local(Store, Samples.Tags(new TypeTag.Sealed()), ["Data/Store.cs"]);
+        var rows = new FactsRows("Sample");
+        rows.Local(Store, Samples.Tags(new TypeTag.Sealed()), new FileFacts("Data/Store.cs", false));
         rows.Bases(Store, [Base, Note], [Store, Base, Root, Object, Handler], [[Handler, Note]], [Note]);
         foreach (var name in unplaced ?? []) {
             rows.Unplaced(name);

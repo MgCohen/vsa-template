@@ -51,15 +51,15 @@ static class Samples {
     public static SampleFile File(string path, params SampleType[] types) => new(path, false, types);
 
     public static ProjectFacts Rows(string project, IReadOnlyList<SampleFile> files, IReadOnlyList<string>? unplaced = null) {
-        var rows = new FactsRows(project, files.SelectMany(f => f.Types.Select(t => t.Name)));
-        var placed = files.SelectMany(f => f.Types.Select(t => new PlacedType(f, t)))
-            .Where(p => !FactsRows.IsCompilerMade(p.Type.Name)).GroupBy(p => p.Type.Name);
-        foreach (var type in placed) {
-            var first = type.First().Type;
-            rows.Local(type.Key, Tags(first.Mutable), type.Where(p => !p.File.IsGenerated).Select(p => p.File.Path));
-            rows.Bases(type.Key, first.Base is { } direct ? [direct] : null, [type.Key], [], []);
-            foreach (var use in type.Where(p => !p.File.IsGenerated).SelectMany(p => p.Type.Uses)) {
-                rows.Use(type.Key, use);
+        var rows = new FactsRows(project);
+        foreach (var file in files) {
+            var placed = new FileFacts(file.Path, file.IsGenerated);
+            foreach (var type in file.Types) {
+                rows.Local(type.Name, Tags(type.Mutable), placed);
+                rows.Bases(type.Name, type.Base is { } direct ? [direct] : null, [type.Name], [], []);
+                foreach (var use in type.Uses) {
+                    rows.Use(type.Name, use, placed);
+                }
             }
         }
         foreach (var name in unplaced ?? []) {
@@ -79,6 +79,4 @@ static class Samples {
     static Api.IReadOnlyTagSet<Api.TypeTag> Tags(IReadOnlyList<string> mutable) => mutable.Count > 0
         ? Tags(new Api.TypeTag.Sealed(), new Api.TypeTag.Mutable([.. mutable]))
         : Tags(new Api.TypeTag.Sealed());
-
-    sealed record PlacedType(SampleFile File, SampleType Type);
 }

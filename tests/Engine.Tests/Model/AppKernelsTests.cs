@@ -62,8 +62,8 @@ public sealed class AppKernelsTests {
     static ProjectFacts Facts(
         string project, string path, TypeName name, IReadOnlyList<IReadOnlyList<TypeName>> interfaces, IReadOnlyList<TypeName> bases,
         IReadOnlyList<TypeName> arguments) {
-        var rows = new FactsRows(project, [name]);
-        rows.Local(name, Samples.Tags(), [path]);
+        var rows = new FactsRows(project);
+        rows.Local(name, Samples.Tags(), new FileFacts(path, false));
         rows.Bases(name, null, [name, .. bases, .. interfaces.Select(i => i[0])], interfaces, arguments);
         return rows.Facts([new FileFacts(path, false)]);
     }

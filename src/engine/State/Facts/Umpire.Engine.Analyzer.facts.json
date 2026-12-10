@@ -256,21 +256,19 @@
         "expose:internal:'HasNoFilePart(INamedTypeSymbol)' Microsoft.CodeAnalysis.INamedTypeSymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
         "expose:internal:'IsPackageType(INamedTypeSymbol)' Microsoft.CodeAnalysis.INamedTypeSymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
         "expose:internal:'Trees()' Microsoft.CodeAnalysis.SyntaxTree@Microsoft.CodeAnalysis System.Collections.Generic.IEnumerable`1@netstandard",
-        "expose:internal:'HasType(String)' System.Boolean@netstandard System.String@netstandard",
-        "expose:internal:'IsTree(String)' System.Boolean@netstandard System.String@netstandard",
         "expose:internal:'Rows(Boolean)' System.Boolean@netstandard Umpire.CheckModel.ProjectFacts@Umpire.Engine",
+        "expose:internal:'byKey' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard UmpireEngine.CompileFacts+TreeFile",
         "expose:internal:'uses' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Lazy`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine UmpireEngine.FileUse",
-        "expose:internal:'DeclaredNames()' System.Collections.Generic.IEnumerable`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:internal:'withType' System.Collections.Generic.HashSet`1@netstandard System.String@netstandard",
         "expose:internal:'Placed()' System.Collections.Generic.IEnumerable`1@netstandard UmpireEngine.CompileFacts+PlacedDeclaration",
         "expose:internal:'Unplaced()' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
-        "expose:internal:'UsesIn(TypeName,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:internal:'UsesIn(TypeName,IReadOnlyList`1<PlacedFile>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine UmpireEngine.PlacedFile UmpireEngine.RowUse",
         "expose:internal:'trees' System.Collections.Generic.IReadOnlyList`1@netstandard UmpireEngine.CompileFacts+TreeFile",
         "expose:internal:'unplaced' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:internal:'declared' System.Collections.Generic.List`1@netstandard UmpireEngine.CompileFacts+DeclaredType",
         "expose:internal:'block' System.String@netstandard",
         "expose:internal:'folder' System.String@netstandard",
         "expose:public:'Name' System.String@netstandard",
-        "expose:public:'Declared' Umpire.CheckModel.ProjectFacts@Umpire.Engine",
         "expose:internal:'places' UmpireEngine.SourcePlaces",
         "use Microsoft.CodeAnalysis.AssemblyIdentity@Microsoft.CodeAnalysis",
         "use Microsoft.CodeAnalysis.IAssemblySymbol@Microsoft.CodeAnalysis",
@@ -283,7 +281,6 @@
         "use Microsoft.CodeAnalysis.Text.TextLine@Microsoft.CodeAnalysis",
         "use Microsoft.CodeAnalysis.Text.TextLineCollection@Microsoft.CodeAnalysis",
         "use Microsoft.CodeAnalysis.Text.TextSpan@Microsoft.CodeAnalysis",
-        "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Func`2@netstandard",
         "use System.IO.Path@netstandard",
@@ -733,12 +730,11 @@
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:internal:'IsCompilerMade(IFieldSymbol)' Microsoft.CodeAnalysis.IFieldSymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
         "expose:public:'Of(INamedTypeSymbol)' Microsoft.CodeAnalysis.INamedTypeSymbol@Microsoft.CodeAnalysis System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
         "expose:internal:'IsSettable(IPropertySymbol)' Microsoft.CodeAnalysis.IPropertySymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
         "expose:internal:'IsMutableField(ISymbol)' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
-        "expose:internal:'CompilerName' System.String@netstandard",
         "use Microsoft.CodeAnalysis.IEventSymbol@Microsoft.CodeAnalysis",
+        "use Microsoft.CodeAnalysis.IFieldSymbol@Microsoft.CodeAnalysis",
         "use Microsoft.CodeAnalysis.IMethodSymbol@Microsoft.CodeAnalysis",
         "use Microsoft.CodeAnalysis.INamespaceOrTypeSymbol@Microsoft.CodeAnalysis",
         "use Microsoft.CodeAnalysis.ITypeSymbol@Microsoft.CodeAnalysis",
@@ -746,7 +742,7 @@
         "use System.Collections.Immutable.ImmutableArray`1@System.Collections.Immutable",
         "use System.Linq.Enumerable@netstandard",
         "use System.Linq.ImmutableArrayExtensions@System.Collections.Immutable",
-        "use System.StringComparison@netstandard"
+        "use Umpire.CheckModel.FactsRows@Umpire.Engine"
       ]
     },
     {
@@ -818,6 +814,19 @@
       ]
     },
     {
+      "ref": "UmpireEngine.PlacedFile",
+      "paths": ["Entries/Analyzer/Facts/PlacedType.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<UmpireEngine.PlacedFile>",
+        "expose:public:'.ctor(String,FileFacts)' System.String@netstandard Umpire.CheckModel.FileFacts@Umpire.Engine",
+        "expose:public:'Key' System.String@netstandard",
+        "expose:public:'File' Umpire.CheckModel.FileFacts@Umpire.Engine",
+        "use UmpireEngine.PlacedFile"
+      ]
+    },
+    {
       "ref": "UmpireEngine.PlacedType",
       "paths": ["Entries/Analyzer/Facts/PlacedType.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "record"],
@@ -826,12 +835,10 @@
         "implements System.IEquatable`1@netstandard<UmpireEngine.PlacedType>",
         "expose:public:'Has(String)' System.Boolean@netstandard System.String@netstandard",
         "expose:public:'HasFirst' System.Boolean@netstandard",
-        "expose:public:'.ctor(IReadOnlyList`1<String>,String,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'Files' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'Paths' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'.ctor(IReadOnlyList`1<PlacedFile>,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard UmpireEngine.PlacedFile",
+        "expose:public:'Files' System.Collections.Generic.IReadOnlyList`1@netstandard UmpireEngine.PlacedFile",
         "expose:public:'First' System.String@netstandard",
         "use System.Linq.Enumerable@netstandard",
-        "use System.StringComparer@netstandard",
         "use UmpireEngine.PlacedType"
       ]
     },
@@ -936,9 +943,9 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<UmpireEngine.RowParts>",
-        "expose:public:'.ctor(Boolean,IReadOnlyList`1<TypeName>)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:public:'.ctor(Boolean,IReadOnlyList`1<RowUse>)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard UmpireEngine.RowUse",
         "expose:public:'HasMembers' System.Boolean@netstandard",
-        "expose:public:'Uses' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:public:'Uses' System.Collections.Generic.IReadOnlyList`1@netstandard UmpireEngine.RowUse",
         "use UmpireEngine.RowParts"
       ]
     },
@@ -956,11 +963,12 @@
         "expose:public:'.ctor(INamedTypeSymbol,SourcePlaces)' Microsoft.CodeAnalysis.INamedTypeSymbol@Microsoft.CodeAnalysis UmpireEngine.SourcePlaces",
         "expose:internal:'IsExposed(ISymbol)' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Boolean@netstandard",
         "expose:internal:'IsIn(ISymbol,PlacedType)' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Boolean@netstandard UmpireEngine.PlacedType",
-        "expose:internal:'implements' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Linq.ILookup`2@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:internal:'implements' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis System.Lazy`1@netstandard System.Linq.ILookup`2@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
         "expose:internal:'AddIf(TagSet`1<TypeTag>,Boolean,TypeTag)' System.Boolean@netstandard System.Void@netstandard Umpire.Architecture.TagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:internal:'IsPartial' System.Boolean@netstandard",
         "expose:internal:'Tags(Boolean)' System.Boolean@netstandard Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "expose:internal:'Implemented()' System.Collections.Generic.IEnumerable`1@netstandard UmpireEngine.RowReader+Implementation",
+        "expose:internal:'bases' System.Lazy`1@netstandard UmpireEngine.RowReader+TypeBases",
         "expose:public:'Write(FactsRows,PlacedType,RowParts)' System.Void@netstandard Umpire.CheckModel.FactsRows@Umpire.Engine UmpireEngine.PlacedType UmpireEngine.RowParts",
         "expose:internal:'Kind' Umpire.Architecture.TypeTag+Kind@Umpire.Architecture",
         "expose:internal:'name' Umpire.CheckModel.TypeName@Umpire.Engine",
@@ -996,6 +1004,8 @@
         "use UmpireEngine.MemberReader",
         "use UmpireEngine.MutableMembers",
         "use UmpireEngine.OwnedAttribute",
+        "use UmpireEngine.PlacedFile",
+        "use UmpireEngine.RowUse",
         "use UmpireEngine.Shapes",
         "use UmpireEngine.Symbols"
       ]
@@ -1011,6 +1021,34 @@
         "expose:public:'Member' Microsoft.CodeAnalysis.ISymbol@Microsoft.CodeAnalysis",
         "expose:public:'Interface' Umpire.CheckModel.TypeName@Umpire.Engine",
         "use UmpireEngine.RowReader+Implementation"
+      ]
+    },
+    {
+      "ref": "UmpireEngine.RowReader+TypeBases",
+      "paths": ["Entries/Analyzer/Facts/RowReader.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<UmpireEngine.RowReader+TypeBases>",
+        "expose:public:'.ctor(IReadOnlyList`1<TypeName>,IReadOnlyList`1<TypeName>,IReadOnlyList`1<IReadOnlyList`1<TypeName>>,IReadOnlyList`1<TypeName>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:public:'All' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:public:'Arguments' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:public:'Direct' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:public:'Interfaces' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.TypeName@Umpire.Engine",
+        "use UmpireEngine.RowReader+TypeBases"
+      ]
+    },
+    {
+      "ref": "UmpireEngine.RowUse",
+      "paths": ["Entries/Analyzer/Facts/RowParts.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<UmpireEngine.RowUse>",
+        "expose:public:'.ctor(TypeName,FileFacts)' Umpire.CheckModel.FileFacts@Umpire.Engine Umpire.CheckModel.TypeName@Umpire.Engine",
+        "expose:public:'File' Umpire.CheckModel.FileFacts@Umpire.Engine",
+        "expose:public:'Target' Umpire.CheckModel.TypeName@Umpire.Engine",
+        "use UmpireEngine.RowUse"
       ]
     },
     {

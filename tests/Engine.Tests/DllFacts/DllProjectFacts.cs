@@ -29,11 +29,11 @@ public static class DllProjectFacts {
         var byFile = entries.ToLookup(e => BlockPath.Full(e.File), StringComparer.OrdinalIgnoreCase);
         var files = sources.Concat(byFile.Select(e => e.Key)).Distinct(StringComparer.OrdinalIgnoreCase)
             .Select(file => new DllFile(PathOf(block, file, isLibrary), byFile[file].ToList())).ToList();
-        var rows = new FactsRows(Path.GetFileNameWithoutExtension(dll.Path), files.SelectMany(f => f.Entries).Select(e => Name(e.Type.Name)));
-        var placed = files.SelectMany(f => f.Entries.Select(e => new PlacedEntry(f.Path, e)))
-            .Where(p => !FactsRows.IsCompilerMade(Name(p.Entry.Type.Name))).GroupBy(p => p.Entry.Type.Name.FullName);
-        foreach (var type in placed) {
-            Write(rows, [.. type], isLibrary);
+        var rows = new FactsRows(Path.GetFileNameWithoutExtension(dll.Path));
+        foreach (var file in files) {
+            foreach (var entry in file.Entries) {
+                Write(rows, entry, new FileFacts(file.Path, false), isLibrary);
+            }
         }
         var merged = files.GroupBy(f => f.Path).Select(g => new FileFacts(g.Key, false, g.Any(f => f.Entries.Count > 0)));
         return rows.Facts(merged);
@@ -42,17 +42,17 @@ public static class DllProjectFacts {
     static string PathOf(string block, string file, bool isLibrary) =>
         isLibrary ? BlockPath.In("", BlockPath.Of(block, file)).Replace('\\', '/') : BlockPath.Of(block, file);
 
-    static void Write(FactsRows rows, IReadOnlyList<PlacedEntry> placed, bool isLibrary) {
-        var type = placed[0].Entry.Type;
+    static void Write(FactsRows rows, Entry entry, FileFacts file, bool isLibrary) {
+        var type = entry.Type;
         var name = Name(type.Name);
-        rows.Local(name, Tags(type, isLibrary), placed.Select(p => p.Path));
+        rows.Local(name, Tags(type, isLibrary), file);
         rows.Bases(
             name,
             type.Base is null ? null : [.. type.Base.Types.Select(Name)],
             [.. type.Bases.Select(Name)],
             [.. type.AllInterfaces.Select(i => (IReadOnlyList<TypeName>)[.. i.Types.Select(Name)])],
             [.. type.BaseArguments.Select(Name)]);
-        foreach (var entry in placed.Where(p => p.Entry.IsPrimary)) {
+        if (entry.IsPrimary) {
             foreach (var attribute in type.Attributes) {
                 rows.Attribute(name, [Name(attribute.Type), .. attribute.Bases.Skip(1).Select(Name)], attribute.Member);
             }
@@ -60,8 +60,8 @@ public static class DllProjectFacts {
                 rows.Expose(name, IsPublic(member.Access), Display(member), Targets(member));
             }
         }
-        foreach (var use in isLibrary ? [] : placed.SelectMany(p => p.Entry.Uses)) {
-            rows.Use(name, Name(use.Target));
+        foreach (var use in isLibrary ? [] : entry.Uses) {
+            rows.Use(name, Name(use.Target), file);
         }
     }
 
@@ -129,6 +129,4 @@ public static class DllProjectFacts {
     sealed record Entry(string File, DllType Type, bool IsPrimary, IReadOnlyList<DllUse> Uses);
 
     sealed record DllFile(string Path, IReadOnlyList<Entry> Entries);
-
-    sealed record PlacedEntry(string Path, Entry Entry);
 }

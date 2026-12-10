@@ -48,23 +48,25 @@ public sealed class FactTests {
             public void Add(string text) { }
         }
 
+        public static class Maker {
+            public static Pen Make() => new Pen();
+
+            public static IEnumerable<IShape> Shapes() => [];
+        }
+
         public static class Uses {
             public static void Run() {
-                var pen = Make();
+                var pen = Maker.Make();
                 new Circle<IShape>().Draw(pen);
                 Base.Inner inner = new();
                 _ = typeof(Note);
                 _ = nameof(Painted);
                 _ = Color.Red;
-                foreach (var shape in Shapes()) { }
+                foreach (var shape in Maker.Shapes()) { }
                 Money money = 3;
                 var bag = new Bag { 1 };
-                var arrays = new[] { Make() };
+                var arrays = new[] { Maker.Make() };
             }
-
-            static Pen Make() => new();
-
-            static IEnumerable<IShape> Shapes() => [];
         }
         """;
 
@@ -114,8 +116,18 @@ public sealed class FactTests {
     [TestCase("Sample.Painted")]
     [TestCase("Sample.Color")]
     [TestCase("Sample.Bag")]
-    public void The_row_has_a_relation_to_each_type_that_a_body_uses(string target) =>
-        Assert.That(Row("Uses").Relations.Select(r => r.Target.FullName), Has.Member(target));
+    public void The_row_has_a_use_of_each_type_that_a_body_uses(string target) =>
+        Assert.That(Targets(Row("Uses"), RelationKind.Use), Has.Member(target));
+
+    [Test]
+    public void A_type_that_a_member_exposes_and_a_body_uses_has_no_use() {
+        var maker = Row("Maker");
+
+        Assert.Multiple(() => {
+            Assert.That(Targets(maker, RelationKind.Expose), Has.Member("Sample.Pen"));
+            Assert.That(Targets(maker, RelationKind.Use), Has.No.Member("Sample.Pen"));
+        });
+    }
 
     [Test]
     public void A_base_argument_of_an_array_is_its_element_type() =>

@@ -10,25 +10,29 @@ sealed class RowReader {
     readonly INamedTypeSymbol type;
     readonly SourcePlaces places;
     readonly TypeName name;
-    readonly ILookup<ISymbol, TypeName> implements;
+    readonly Lazy<ILookup<ISymbol, TypeName>> implements;
+    readonly Lazy<TypeBases> bases;
 
     public RowReader(INamedTypeSymbol type, SourcePlaces places) {
         this.type = type;
         this.places = places;
         name = Symbols.NameOf(type);
-        implements = Implemented().ToLookup(i => i.Member, i => i.Interface, SymbolEqualityComparer.Default);
+        implements = new(() => Implemented().ToLookup(i => i.Member, i => i.Interface, SymbolEqualityComparer.Default));
+        bases = new(() => new TypeBases(
+            type.BaseType is { SpecialType: SpecialType.None } baseType ? Shapes.TypesOf(baseType) : null,
+            [.. Bases().Select(Symbols.NameOf).Distinct()],
+            [.. type.AllInterfaces.Select(Shapes.TypesOf)],
+            [.. BaseArguments().Select(Symbols.NameOf).Distinct()]));
     }
 
     public TypeName Name => name;
 
     public void Write(FactsRows rows, PlacedType placed, RowParts parts) {
-        rows.Local(name, Tags(parts.HasMembers), placed.Paths);
-        rows.Bases(
-            name,
-            type.BaseType is { SpecialType: SpecialType.None } baseType ? Shapes.TypesOf(baseType) : null,
-            [.. Bases().Select(Symbols.NameOf).Distinct()],
-            [.. type.AllInterfaces.Select(Shapes.TypesOf)],
-            [.. BaseArguments().Select(Symbols.NameOf).Distinct()]);
+        var tags = Tags(parts.HasMembers);
+        foreach (var file in placed.Files) {
+            rows.Local(name, tags, file.File);
+        }
+        rows.Bases(name, bases.Value.Direct, bases.Value.All, bases.Value.Interfaces, bases.Value.Arguments);
         foreach (var attribute in AttributeReader.Of(type).Where(a => a.Data.AttributeClass is { TypeKind: not TypeKind.Error } && IsIn(a.Data, placed))) {
             rows.Attribute(name, AttributeReader.TypeAndBases(attribute), attribute.Member);
         }
@@ -37,8 +41,8 @@ sealed class RowReader {
                 rows.Expose(name, MemberReader.IsPublic(member), MemberReader.Display(member), MemberReader.Targets(member));
             }
         }
-        foreach (var target in parts.Uses) {
-            rows.Use(name, target);
+        foreach (var use in parts.Uses) {
+            rows.Use(name, use.Target, use.File);
         }
     }
 
@@ -76,7 +80,7 @@ sealed class RowReader {
 
     bool IsExposed(ISymbol member) =>
         !member.IsImplicitlyDeclared && !FactsRows.IsCompilerMade(member.Name)
-        && implements[member].All(i => i.Assembly == name.Assembly);
+        && implements.Value[member].All(i => i.Assembly == name.Assembly);
 
     bool IsIn(AttributeData attribute, PlacedType placed) =>
         attribute.ApplicationSyntaxReference is { } reference ? placed.Has(places.FileOf(reference.SyntaxTree)) : placed.HasFirst;
@@ -112,4 +116,8 @@ sealed class RowReader {
     }
 
     sealed record Implementation(ISymbol Member, TypeName Interface);
+
+    sealed record TypeBases(
+        IReadOnlyList<TypeName>? Direct, IReadOnlyList<TypeName> All, IReadOnlyList<IReadOnlyList<TypeName>> Interfaces,
+        IReadOnlyList<TypeName> Arguments);
 }

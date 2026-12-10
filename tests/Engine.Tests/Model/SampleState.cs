@@ -15,9 +15,9 @@ static class SampleState {
         var data = SampleData.Of(definition);
         var concepts = SampleData.Concepts(data).ToList();
         var paths = sources ?? [NoSuchSource];
-        var rows = new FactsRows(DefinitionProject, concepts);
+        var rows = new FactsRows(DefinitionProject);
         foreach (var concept in concepts) {
-            rows.Local(concept, Samples.Tags(new Umpire.Architecture.TypeTag.Sealed(), new Umpire.Architecture.TypeTag.Record()), [paths[0]]);
+            rows.Local(concept, Samples.Tags(new Umpire.Architecture.TypeTag.Sealed(), new Umpire.Architecture.TypeTag.Record()), new FileFacts(paths[0], false));
         }
         var facts = layout.FactsFile(DefinitionProject, null, null);
         StateText.Save(facts, rows.Facts(paths.Select((path, i) => new FileFacts(path, false, i == 0 && concepts.Count > 0))));

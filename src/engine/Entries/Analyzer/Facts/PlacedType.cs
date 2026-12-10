@@ -1,7 +1,11 @@
 namespace UmpireEngine;
 
-sealed record PlacedType(IReadOnlyList<string> Files, string First, IReadOnlyList<string> Paths) {
+using Umpire.CheckModel;
+
+sealed record PlacedType(IReadOnlyList<PlacedFile> Files, string First) {
     public bool HasFirst => Has(First);
 
-    public bool Has(string file) => Files.Contains(file, StringComparer.Ordinal);
+    public bool Has(string key) => Files.Any(f => f.Key == key);
 }
+
+sealed record PlacedFile(string Key, FileFacts File);
