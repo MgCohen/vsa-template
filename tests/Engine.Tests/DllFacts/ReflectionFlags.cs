@@ -9,7 +9,6 @@ static class ReflectionFlags {
     const string CompilerName = "<";
     const string CompilerGenerated = "System.Runtime.CompilerServices.CompilerGeneratedAttribute";
     const string ReadOnly = "System.Runtime.CompilerServices.IsReadOnlyAttribute";
-    const string Async = "System.Runtime.CompilerServices.AsyncStateMachineAttribute";
     const string InitOnly = "System.Runtime.CompilerServices.IsExternalInit";
 
     public static bool IsCompilerName(string name) => name.StartsWith(CompilerName, StringComparison.Ordinal);
@@ -17,8 +16,6 @@ static class ReflectionFlags {
     public static bool IsCompilerMade(MemberInfo member) => Has(member, CompilerGenerated);
 
     public static bool IsReadOnly(MemberInfo member) => Has(member, ReadOnly);
-
-    public static bool IsAsync(MemberInfo member) => Has(member, Async);
 
     public static bool IsInitOnly(MethodInfo setter) {
         try {

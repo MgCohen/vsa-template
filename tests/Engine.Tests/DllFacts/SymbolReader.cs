@@ -75,7 +75,7 @@ sealed class SymbolReader : IDisposable {
 
     public IReadOnlyList<SourcePoint> PointsOf(MethodDefinitionHandle method) => HasSymbols
         ? [.. SequencePoints(method).Where(p => !p.IsHidden)
-            .Select(p => new SourcePoint(p.Offset, DocumentName(p.Document), p.StartLine, p.StartColumn))]
+            .Select(p => new SourcePoint(p.Offset, DocumentName(p.Document)))]
         : [];
 
     public MethodBodyBlock? BodyOf(MethodDefinitionHandle method) {

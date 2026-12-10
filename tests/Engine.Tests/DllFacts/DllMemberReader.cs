@@ -11,7 +11,7 @@ sealed class DllMemberReader {
     readonly Type type;
     readonly DllContext context;
     readonly ILookup<int, TypeName> implements;
-    readonly Dictionary<DllMember, IReadOnlyList<TypeName>> limits = [];
+    readonly Dictionary<DllMember, IReadOnlyList<TypeName>> limits = new(ReferenceEqualityComparer.Instance);
 
     public DllMemberReader(Type type, DllContext context) {
         this.type = type;

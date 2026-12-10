@@ -5,7 +5,6 @@ using System.Reflection.Metadata;
 using TypeName = Facts.Domain.Shared.TypeName;
 using System.Reflection.Metadata.Ecma335;
 using Facts.Domain.Shared.Dll;
-using Umpire.Architecture;
 
 sealed class DllTypeReader {
     const string ObjectType = "System.Object";
@@ -17,17 +16,17 @@ sealed class DllTypeReader {
 
     readonly Type type;
     readonly DllContext context;
-    readonly Source source;
+    readonly string file;
     readonly TypeName name;
     readonly UseList uses;
     readonly DllMemberReader members;
 
-    public DllTypeReader(Type type, DllContext context, Source source) {
+    public DllTypeReader(Type type, DllContext context, string file) {
         this.type = type;
         this.context = context;
-        this.source = source;
+        this.file = file;
         name = ReflectionShapes.NameOf(type);
-        uses = new UseList(name, source.File);
+        uses = new UseList(name, file);
         members = new DllMemberReader(type, context);
     }
 
@@ -46,7 +45,7 @@ sealed class DllTypeReader {
         var read = members.Read().ToList();
         TypeUses(baseShape, interfaces, attributes, read);
         BodyUses();
-        return new DllType(name, source.File, kind, ReflectionAccess.Of(type), Traits(kind), baseShape) {
+        return new DllType(name, file, kind, ReflectionAccess.Of(type), Traits(kind), baseShape) {
             AllInterfaces = allShapes,
             Bases = [.. Bases(kind, chain, lost, allShapes)],
             BaseArguments = [.. chain.Concat(all ?? []).SelectMany(ReflectionShapes.Arguments)

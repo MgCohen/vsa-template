@@ -5,7 +5,7 @@ using System.Reflection.Emit;
 using System.Reflection.Metadata;
 using TypeName = Facts.Domain.Shared.TypeName;
 
-sealed record IlToken(int Offset, OpCode Code, EntityHandle Handle);
+sealed record IlToken(int Offset, EntityHandle Handle);
 
 static class IlCode {
     const byte TwoBytePrefix = 0xFE;
@@ -27,7 +27,7 @@ static class IlCode {
             }
             if (IsToken(code.OperandType)) {
                 var token = reader.ReadInt32();
-                found.Add(new IlToken(offset, code, System.Reflection.Metadata.Ecma335.MetadataTokens.EntityHandle(token)));
+                found.Add(new IlToken(offset, System.Reflection.Metadata.Ecma335.MetadataTokens.EntityHandle(token)));
                 continue;
             }
             if (!Skip(ref reader, code.OperandType)) {
