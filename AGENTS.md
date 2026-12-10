@@ -107,8 +107,8 @@ When to run each set is in `docs/testing.md`. Times are from a 4-core machine wi
 
 | Set | When | Commands | Time |
 |---|---|---|---|
-| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
-| Full set | One time on the top PR of a stack, before the merge | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
+| Inner loop | One time before each push | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | About 15 s build (warm), 35 to 55 s tests |
+| Full set | CI only, on each pull request | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | About 1 min build (cold), 3.6 min tests (4.3 min if the feed is new) |
 
 - `[Category("Package")]` marks a test class that packs the framework (`LocalFeed`) or builds a `Workspace`. Put the category on each new class of this kind.
 - `[Category("Build")]` marks a test class that runs MSBuild or `dotnet build` on the repository or on a temporary project, with no local feed (`BundleSourceTests`, `CommitBuildTests`, `SharedCompilerTests`). The inner loop skips it too.
@@ -199,7 +199,7 @@ The levels, rules and base classes are in `docs/architecture-rules.md`. Use a li
 
 ## Working agreements
 
-- Follow `docs/workflow.md` for the size of a PR, the stack, the review loop, the State/ files, the merge and when to stop and ask.
+- Follow `docs/workflow.md` for the loop of a task: the local check, the pull request, the review, the State/ files, the merge and when to stop and ask.
 - Follow the conventions of the surrounding code (naming, structure).
 - Do not write comments in C# code (`UMP010106`). Put the information in a name: a type, a member, a variable or a test.
 - Both namespace forms are allowed (block and file-scoped).

@@ -14,5 +14,5 @@
 *.dll binary
 *.exe binary
 
-# Facts files: keep the current side, then build again (docs/workflow.md, "Setup")
+# Facts files: keep the current side, then build again (docs/workflow.md, "Rules")
 *.facts.json merge=facts-either

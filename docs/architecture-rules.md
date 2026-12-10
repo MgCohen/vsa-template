@@ -227,7 +227,7 @@ A rule lists its options in `Options`, each with its default on the class. The l
 
 ## Formatting rules
 
-In this repository, the formatting rules are warnings, so a build does not fail on them (`WarningsNotAsErrors` in the root `Directory.Build.props`).
+In this repository, the formatting rules are warnings, so a build does not fail on them (`WarningsNotAsErrors` in the root `Directory.Build.props`). Six rules are off in this repository until the style cleanup: `IDE1006` and `CA1812` (root `.editorconfig`), and `UMP010101`, `UMP010104`, `UMP010105` and `UMP010106` (`NoWarn` in the root `Directory.Build.props`).
 
 | Rule | Checks | Option |
 |---|---|---|

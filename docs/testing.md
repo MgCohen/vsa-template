@@ -6,39 +6,22 @@ This guide tells you how to choose the kind of a new test, how to keep the test 
 
 | Set | When | Commands | Budget on 4 cores |
 |---|---|---|---|
-| None | During the edits of a plan step | | |
-| Inner loop | Optional, for a change in many projects | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | 1 min for the tests |
-| Full set | Local checks, before the draft PR, and one time on the top PR of a stack, after the rebase onto main (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
-| Done set | Before the done report of a worker | `pwsh scripts/done-gate.ps1` (see "The done gate"). CI runs the tests | 5 min, plus about 3 min if the main cache is new |
+| None | During the edits of a task | | |
+| Inner loop | One time before each push | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build --filter "TestCategory!=Package&TestCategory!=Build" --ignore-exit-code 8` | 1 min for the tests |
+| Full set | CI only, on each pull request (`docs/workflow.md`) | `dotnet build Umpire.slnx`, then `dotnet test --solution Umpire.slnx --no-build` | 5 min for the tests, plus about 1 min if the feed is new |
 
 ## CI
 
 | Workflow | Runs on | Test step |
 |---|---|---|
-| `ci.yml` | Each pull request, also a PR of a stack, and by hand. A new push stops the run of the old commit. A docs PR runs the tests too, because `CodeTests` reads each `*.md` file | The full set on Linux, with a .NET 8 folder in `UMPIRE_NET8_DOTNET_ROOT` |
+| `ci.yml` | Each pull request, and by hand. A new push stops the run of the old commit. A docs PR runs the tests too, because `CodeTests` reads each `*.md` file | The full set on Linux, with a .NET 8 folder in `UMPIRE_NET8_DOTNET_ROOT` |
 | `publish.yml` | Each push to `main` and each tag `v*` | The same full set, then the pack and the push |
 
-- The done report of a PR waits for green CI: `gh pr checks <pr> --watch`.
-- CI runs on Linux only. A PR that changes path or process code also runs the full set locally on Windows.
+- Green CI is a condition for the merge of a pull request: `gh pr checks <pr> --watch`.
+- CI runs on Linux only. The inner loop on Windows covers the Windows tests that have no build.
+- To find the cause of a CI failure, run the failed test class locally, not the full set.
 
-One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time and gives the median.
-
-## The done gate
-
-`scripts/done-gate.ps1` runs the done set. It writes one result line for each part, and its exit code is 1 if a part fails.
-
-| Part | Check |
-|---|---|
-| a build | `dotnet run solution.cs`, then `dotnet build Umpire.slnx --no-incremental` |
-| c warnings | The warning count of each file is not higher than on main |
-| d state | After a second build, `git status` shows no change in a `State/` folder |
-
-Part c compares with a cache of the main warnings:
-
-- The cache file is `artifacts/done-gate/main-<sha>.warnings.json`. `<sha>` is the merge base of `HEAD` and `origin/main`. Git ignores the folder.
-- If no cache file exists for that SHA, the script builds main in a temporary worktree (`artifacts/done-gate/.main-wt`), writes the cache file and removes the worktree. It also deletes the cache files of other SHAs.
-- To build main again, run `pwsh scripts/done-gate.ps1 -RefreshMain`.
-- The build logs are in `artifacts/done-gate/`.
+One run varies (a new feed pack, the CPU load, a cold compiler). So only a PR that claims a change in test time runs the full set more than one time, in CI (`workflow_dispatch`), and gives the median.
 
 ## A test that fails
 
