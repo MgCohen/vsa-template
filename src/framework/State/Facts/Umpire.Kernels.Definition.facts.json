@@ -152,6 +152,7 @@
         "expose:internal:'PathsInBlock(String)' System.Collections.Generic.List`1@netstandard System.String@netstandard",
         "expose:internal:'Place(SourceType,List`1<Binding>,List`1<UnmappedType>)' System.Collections.Generic.List`1@netstandard System.Void@netstandard Umpire.Architecture.Binding@Umpire.Architecture Umpire.Architecture.SourceType@Umpire.Architecture Umpire.Architecture.UnmappedType",
         "expose:internal:'InPlacedBlock(String,SourceType)' System.String@netstandard Umpire.Architecture.Binding@Umpire.Architecture Umpire.Architecture.SourceType@Umpire.Architecture",
+        "expose:internal:'OwnName(TypeRef)' System.String@netstandard Umpire.Architecture.TypeRef@Umpire.Architecture",
         "expose:internal:'blockFolder' System.String@netstandard",
         "expose:internal:'BindTo(PartOf+FolderMatch,SourceType)' Umpire.Architecture.Binding@Umpire.Architecture Umpire.Architecture.PartOf+FolderMatch Umpire.Architecture.SourceType@Umpire.Architecture",
         "expose:internal:'ExternalBinding(SourceType,Part)' Umpire.Architecture.Binding@Umpire.Architecture Umpire.Architecture.Part@Umpire.Architecture Umpire.Architecture.SourceType@Umpire.Architecture",
@@ -175,7 +176,6 @@
         "use Umpire.Architecture.PartOf+PlacedRoot",
         "use Umpire.Architecture.Relation@Umpire.Architecture",
         "use Umpire.Architecture.RelationKind@Umpire.Architecture",
-        "use Umpire.Architecture.TypeRef@Umpire.Architecture",
         "use Umpire.IO.PathText",
         "use Umpire.Utility.CompilerNames"
       ]

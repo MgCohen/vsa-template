@@ -497,7 +497,6 @@
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.CountStatement>",
         "expose:public:'.ctor(String,IReadOnlyList`1<Part>,Boolean,IReadOnlyList`1<Part>,Type,String,Nullable`1<Int32>,Nullable`1<Int32>,Boolean,Boolean)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Int32@netstandard System.Nullable`1@netstandard System.String@netstandard System.Type@netstandard Umpire.Architecture.Part",
-        "expose:public:'Counts(Binding,Lineage)' System.Boolean@netstandard Umpire.Architecture.Binding Umpire.Architecture.Lineage",
         "expose:public:'OneKind' System.Boolean@netstandard",
         "expose:public:'PerPart' System.Boolean@netstandard",
         "expose:public:'WholeApp' System.Boolean@netstandard",
@@ -508,9 +507,7 @@
         "expose:public:'Counted' System.String@netstandard",
         "expose:public:'Rule' System.String@netstandard",
         "expose:public:'CountedType' System.Type@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use Umpire.Architecture.CountStatement",
-        "use Umpire.Architecture.SourceType"
+        "use Umpire.Architecture.CountStatement"
       ]
     },
     {
@@ -847,6 +844,7 @@
         "expose:internal:'Known(TypeRef)' Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
         "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use Umpire.Architecture.Relation"
       ]
