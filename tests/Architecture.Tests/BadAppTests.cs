@@ -1,6 +1,7 @@
 namespace EngineCore.Tests;
 
 using Operations.Domain.Shared;
+using Umpire.Architecture;
 using Umpire.CheckModel;
 using Finding = Operations.Domain.Shared.Finding;
 
@@ -37,16 +38,16 @@ public sealed class BadAppTests {
 
     [Test]
     public void The_type_facts_give_the_traits_and_the_member_attributes() {
-        var billing = FixtureApps.Bad.FactsOf("BadApp.Billing.Commands.Billing").Content;
-        var paid = FixtureApps.Bad.FactsOf("BadApp.Billing.Domain.Paid").Content;
+        var billing = FixtureApps.Bad.FactsOf("BadApp.Billing.Commands.Billing");
+        var paid = FixtureApps.Bad.FactsOf("BadApp.Billing.Domain.Paid");
 
         Assert.Multiple(() => {
-            Assert.That(billing.IsStatic, Is.True);
-            Assert.That(billing.IsSealed, Is.False);
-            Assert.That(paid.Kind, Is.EqualTo(TypeKind.Delegate));
-            Assert.That(paid.IsSealed && paid.Kind == TypeKind.Class, Is.False);
-            Assert.That(billing.IsAbstract, Is.False);
-            Assert.That(billing.Attributes.Select(a => a.Type.FullName), Has.Member("Kit.CommandAttribute"));
+            Assert.That(billing.Tags.Has<TypeTag.Static>(), Is.True);
+            Assert.That(billing.Tags.Has<TypeTag.Sealed>(), Is.False);
+            Assert.That(paid.Tags.Has(TypeTag.Kind.Delegate), Is.True);
+            Assert.That(paid.Tags.Has<TypeTag.Sealed>() && paid.Tags.Has(TypeTag.Kind.Class), Is.False);
+            Assert.That(billing.Tags.Has<TypeTag.Abstract>(), Is.False);
+            Assert.That(billing.Relations.Where(r => r.Kind is RelationKind.Attribute or RelationKind.MemberAttribute).Select(r => r.Target.FullName), Has.Member("Kit.CommandAttribute"));
         });
     }
 

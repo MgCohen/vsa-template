@@ -214,12 +214,9 @@ sealed class PartOf {
             return null;
         }
         var neighbors = bound.Where(b => shared.Contains(b.Part) && b.Path == helper.Path).ToList();
-        var users = neighbors.Where(b => MentionsOf(b.Type).Contains(helper.Type.Ref.FullName)).Select(b => b.Part).Distinct();
+        var users = neighbors.Where(b => b.Type.Mentions(helper.Type.Ref)).Select(b => b.Part).Distinct();
         return users.OrderBy(p => p.Types.Count == 0).ThenBy(shared.IndexOf).FirstOrDefault() ?? BasePart(neighbors, helper);
     }
-
-    static IEnumerable<string> MentionsOf(SourceType type) =>
-        type.Type.Relations.Where(r => r.Kind == RelationKind.Mention).Select(r => r.Target.FullName);
 
     Part? BasePart(IReadOnlyList<Binding> neighbors, Binding helper) => lineage.Of(helper.Type.Type)
         .Skip(1)

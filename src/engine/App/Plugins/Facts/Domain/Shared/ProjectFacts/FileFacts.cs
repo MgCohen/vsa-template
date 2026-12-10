@@ -1,3 +1,3 @@
 namespace Umpire.CheckModel;
 
-public sealed record FileFacts(string Path, bool IsGenerated, IReadOnlyList<TypeFacts> Types);
+public sealed record FileFacts(string Path, bool IsGenerated, bool HasType = true);

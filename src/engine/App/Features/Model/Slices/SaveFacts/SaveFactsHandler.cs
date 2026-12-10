@@ -22,9 +22,9 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
             Kind = FindingKind.Data,
         }];
 
-    static void SaveLibrary(CompileProject project, ProjectFacts full) {
+    static void SaveLibrary(CompileProject project, IModelFacts facts, ProjectFacts full) {
         if (project.Model.Library is { Length: > 0 } library) {
-            var export = LibraryExport.Of(full, null, path => LibraryPath(path, project.Model.LibraryRoot));
+            var export = LibraryExport.Of(full.Project, full.Root ?? "", facts.Files, null, path => LibraryPath(path, project.Model.LibraryRoot));
             FactsFile.SaveLibrary(library, export);
         }
     }
@@ -74,7 +74,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
         }
         try {
             var full = Full(project, loaded.Facts, loaded.Block, loaded.NotCompiled);
-            SaveLibrary(project, full);
+            SaveLibrary(project, loaded.Facts, full);
             return SaveTo(project, load.Target!, full);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException) {
             return NotSaved(project, e.Message);
@@ -92,7 +92,7 @@ sealed class SaveFactsHandler(CompileChecks checks, IFactSource<ModelQuery, IMod
                 return NotSaved(project, "a folder of the project cannot be read.");
             }
             var full = Full(project, facts, folder, notCompiled);
-            SaveLibrary(project, full);
+            SaveLibrary(project, facts, full);
             return target is null ? [] : SaveTo(project, target, full);
         } catch (Exception e) when (ArchitectureLoader.IsLoadError(e)) {
             return NotSaved(project, e.Message);

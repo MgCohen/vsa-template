@@ -80,7 +80,7 @@ public sealed class StateFiles {
         if (!Directory.Exists(folder) || DefinitionOf(block) is not { } definition) {
             return null;
         }
-        var local = new HashSet<string>(definition.ProjectFacts.Files.SelectMany(f => f.Types).Select(t => t.Name.FullName), StringComparer.Ordinal);
+        var local = new HashSet<string>(definition.ProjectFacts.Local.Where(t => t.Paths.Count > 0).Select(t => t.Ref.FullName), StringComparer.Ordinal);
         var named = Definitions.Where(a => local.Contains(a.Data.NameType.FullName)).ToList();
         return Only(named.Count > 0 ? named : [.. Definitions.Where(a => a.Data.Types.Any(t => local.Contains(t.Name)))]);
     }

@@ -48,7 +48,7 @@ static class FixtureApps {
             state.Save(projectFacts);
         }
         var libraries = source.Read(new DllQuery([.. named.Select(d => d.Path)], resolve))
-            .Select(dll => LibraryExport.Of(DllProjectFacts.Of([dll], blockFolder)[0], DiskFiles.Mark(blockFolder, dll.Path))).ToList();
+            .Select(dll => Library(dll, blockFolder)).ToList();
         DefinitionFile.Write(definition, state.Layout);
         var file = UmpireConfig.Find(blockFolder);
         var configured = FolderAliasConfig.Of(file, blockFolder);
@@ -71,5 +71,10 @@ static class FixtureApps {
     public static string Line(Finding finding) {
         var file = PathText.SlashOf(Root, finding.File!);
         return $"{file}({finding.Line}): error {finding.Code}: {finding.Message}";
+    }
+
+    static ProjectFacts Library(Facts.Domain.Shared.Dll.DllFacts dll, string blockFolder) {
+        var project = DllProjectFacts.Compiled([dll], blockFolder)[0];
+        return LibraryExport.Of(project.Project, "", project.Files, DiskFiles.Mark(blockFolder, dll.Path));
     }
 }

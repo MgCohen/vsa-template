@@ -5,22 +5,24 @@ using Umpire.CheckModel;
 using DllName = Facts.Domain.Shared.TypeName;
 
 public static class DllProjectFacts {
-    public static IReadOnlyList<ProjectFacts> Of(IReadOnlyList<DllFacts> dlls, string block) {
+    public static IReadOnlyList<ProjectFacts> Of(IReadOnlyList<DllFacts> dlls, string block) =>
+        [.. Compiled(dlls, block).Select(project => FactsRows.Of(project.Project, project.Files))];
+
+    public static IReadOnlyList<DllProject> Compiled(IReadOnlyList<DllFacts> dlls, string block) {
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        var facts = new List<ProjectFacts>();
+        var projects = new List<DllProject>();
         foreach (var dll in dlls) {
             var types = dll.Types.Where(t => Path.IsPathRooted(t.Source.File) && seen.Add(t.Name.FullName)).ToList();
-            facts.Add(Of(dll, types, block));
+            projects.Add(new DllProject(Path.GetFileNameWithoutExtension(dll.Path), FilesOf(dll, types, block)));
         }
-        return facts;
+        return projects;
     }
 
-    static ProjectFacts Of(DllFacts dll, IReadOnlyList<DllType> types, string block) {
+    static IReadOnlyList<CompiledFile> FilesOf(DllFacts dll, IReadOnlyList<DllType> types, string block) {
         var sources = dll.Files.Where(f => Path.IsPathRooted(f.Path)).Select(f => BlockPath.Full(f.Path));
         var entries = types.SelectMany(Entries).ToLookup(e => BlockPath.Full(e.File), StringComparer.OrdinalIgnoreCase);
         var paths = sources.Concat(entries.Select(e => e.Key)).Distinct(StringComparer.OrdinalIgnoreCase);
-        var files = paths.Select(file => new FileFacts(BlockPath.Of(block, file), false, [.. entries[file].Select(e => e.Facts)]));
-        return ProjectFacts.Of(Path.GetFileNameWithoutExtension(dll.Path), files);
+        return [.. paths.Select(file => new CompiledFile(BlockPath.Of(block, file), false, [.. entries[file].Select(e => e.Facts)]))];
     }
 
     static IEnumerable<Entry> Entries(DllType type) {
@@ -79,4 +81,6 @@ public static class DllProjectFacts {
     static T Parsed<T>(Enum value) where T : struct => (T)Enum.Parse(typeof(T), value.ToString());
 
     sealed record Entry(string File, TypeFacts Facts);
+
+    public sealed record DllProject(string Project, IReadOnlyList<CompiledFile> Files);
 }

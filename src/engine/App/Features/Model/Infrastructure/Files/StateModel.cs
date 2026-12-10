@@ -212,8 +212,8 @@ public static class StateModel {
     static List<LoadedFacts> Libraries(
         StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names, StateInput input) {
         var libraries = new List<LoadedFacts>();
-        var externals = loaded.SelectMany(s => s.ProjectFacts.Externals ?? []).GroupBy(t => t.Name.Assembly, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.GroupBy(t => t.Name).Select(t => t.First()).ToList(), StringComparer.OrdinalIgnoreCase);
+        var externals = loaded.SelectMany(s => s.ProjectFacts.Externals).GroupBy(t => t.Ref.Assembly, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.GroupBy(t => t.Ref).Select(t => t.First()).ToList(), StringComparer.OrdinalIgnoreCase);
         var assemblies = new Queue<string>(loaded.SelectMany(s => s.ProjectFacts.References.Select(r => r.Name)).Concat(externals.Keys)
             .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n, StringComparer.Ordinal));
         while (assemblies.Count > 0) {
@@ -229,8 +229,11 @@ public static class StateModel {
                 continue;
             }
             if (externals.TryGetValue(assembly, out var types)) {
-                var file = new FileFacts(ExternalRoot + assembly + ".cs", false, types);
-                libraries.Add(LoadedFacts.Of(block, ProjectFacts.Of(assembly, [file]) with { Source = DiskFiles.Mark(block, state.Folder) }));
+                var path = ExternalRoot + assembly + ".cs";
+                var placed = types.Select(t => t with { Local = true, Paths = [path] });
+                libraries.Add(LoadedFacts.Of(block, ProjectFacts.Of(assembly, [new FileFacts(path, false)], placed) with {
+                    Source = DiskFiles.Mark(block, state.Folder),
+                }));
             }
         }
         return libraries;

@@ -93,6 +93,9 @@ public static class RelationText {
 
     static string Head(Relation relation) {
         var head = KindText(relation.Kind);
+        if (!kinds.ContainsKey(head)) {
+            throw new ArgumentException($"The relation kind {relation.Kind} is not in the facts file.", nameof(relation));
+        }
         if (relation.Access is { } access) {
             head += ":" + AccessText(access);
         }

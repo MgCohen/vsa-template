@@ -5,7 +5,6 @@ using Umpire.Architecture;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Config;
-using TypeFacts = Umpire.CheckModel.TypeFacts;
 
 static class LibrarySources {
     public static IReadOnlyDictionary<string, ProjectSources> With(
@@ -26,13 +25,15 @@ static class LibrarySources {
 
     static ProjectSources? Read(string file, string root) {
         try {
-            var files = FactsCache.Read(file).Files
+            var facts = FactsCache.Read(file);
+            var byPath = facts.ByPath();
+            var files = facts.Files
                 .Where(f => !f.IsGenerated && f.Path.StartsWith(LibraryExport.MappedRoot, StringComparison.Ordinal))
-                .Select(f => new LibraryFile(OnDisk(root, f.Path), f))
+                .Select(f => new LibraryFile(OnDisk(root, f.Path), [.. byPath[f.Path]]))
                 .ToList();
             return files.Count == 0 ? null : new ProjectSources(
                 [.. files.Select(f => f.Path).Distinct(StringComparer.OrdinalIgnoreCase)],
-                [.. files.SelectMany(f => f.Facts.Types.Select(t => TypeOf(t, f.Path)))
+                [.. files.SelectMany(f => f.Types.Select(t => TypeOf(t, f.Path)))
                     .GroupBy(t => t.FullName, StringComparer.Ordinal).Select(g => g.First())]);
         } catch (Exception e) when (e is IOException or UnauthorizedAccessException or FormatException) {
             return null;
@@ -42,8 +43,7 @@ static class LibrarySources {
     static string OnDisk(string root, string libraryPath) =>
         Path.GetFullPath(Path.Combine(root, libraryPath.Substring(LibraryExport.MappedRoot.Length)));
 
-    static TypeSource TypeOf(TypeFacts type, string file) =>
-        new(type.Name.FullName, new Source(file, Math.Max(type.Location.Line, 1)));
+    static TypeSource TypeOf(FactsEntry type, string file) => new(type.Ref.FullName, new Source(file, 1));
 
-    sealed record LibraryFile(string Path, FileFacts Facts);
+    sealed record LibraryFile(string Path, IReadOnlyList<FactsEntry> Types);
 }

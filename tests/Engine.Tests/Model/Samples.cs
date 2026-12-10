@@ -52,5 +52,5 @@ static class Samples {
 
     public static ReferenceFact Use(string name, int line) => new(Name(name), ReferenceKind.Create, line, 9, "Run()", ".ctor");
 
-    public static FileFacts File(string path, params TypeFacts[] types) => new(path, false, types);
+    public static CompiledFile File(string path, params TypeFacts[] types) => new(path, false, types);
 }

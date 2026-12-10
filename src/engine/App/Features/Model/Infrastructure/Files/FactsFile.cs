@@ -30,6 +30,7 @@ public static class FactsFile {
         return facts with {
             Root = BlockPath.Full(root),
             Files = [.. facts.Files.Select(file => file with { Path = PathOf(from, root, file.Path) }).OrderBy(f => f.Path, StringComparer.Ordinal)],
+            Types = [.. facts.Types.Select(type => type with { Paths = [.. type.Paths.Select(path => PathOf(from, root, path)).OrderBy(p => p, StringComparer.Ordinal)] })],
             NotCompiled = [.. facts.NotCompiled.Select(path => PathOf(from, root, path))],
         };
     }

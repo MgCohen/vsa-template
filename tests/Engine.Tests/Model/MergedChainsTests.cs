@@ -48,6 +48,6 @@ public sealed class MergedChainsTests {
         var type = new TypeFacts(name, new TypeLocation("Sample", 1, 1), new TypeContent(
             TypeKind.Class, MemberAccess.Public, false, false, false, false, false, false, false, [], [], [], [name, new TypeName(baseName, assembly)],
             [], [], [], []), []);
-        return ProjectFacts.Of(assembly, [new FileFacts(assembly + "/Layer.cs", false, [type])]);
+        return FactsRows.Of(assembly, [new CompiledFile(assembly + "/Layer.cs", false, [type])]);
     }
 }

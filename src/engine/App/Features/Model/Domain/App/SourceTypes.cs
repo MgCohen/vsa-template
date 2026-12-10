@@ -8,8 +8,7 @@ public sealed record SourceTypes(IReadOnlyList<SourceType> Local, IReadOnlyList<
         var all = new List<ArchType>();
         var seen = new HashSet<TypeRef>();
         foreach (var loaded in facts) {
-            var document = FactsWriter.Document(loaded.ProjectFacts, new FactsId(loaded.ProjectFacts.Project));
-            foreach (var entry in document.Types ?? []) {
+            foreach (var entry in loaded.ProjectFacts.Types) {
                 all.Add(entry.Type);
                 if (entry.Local && seen.Add(entry.Ref)) {
                     var paths = entry.Paths.Select(p => BlockPath.In(loaded.Root, p)).Order(StringComparer.Ordinal);

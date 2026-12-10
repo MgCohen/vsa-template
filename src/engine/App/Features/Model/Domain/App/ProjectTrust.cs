@@ -21,7 +21,7 @@ sealed class ProjectTrust {
         HasMissingProject = facts.Problems.Any(p => !p.IsLibrary);
         missing = Names(facts.Problems.Select(p => p.Project));
         known = Names(facts.All.Select(s => s.ProjectFacts.Project));
-        unplaced = [.. facts.Saved.SelectMany(s => s.ProjectFacts.Unplaced.Select(n => new TypeName(n.Name, s.ProjectFacts.Project)))];
+        unplaced = [.. facts.Saved.SelectMany(s => s.ProjectFacts.Unplaced.Select(n => new TypeName(n.Ref.FullName, s.ProjectFacts.Project)))];
         old = new(FindOld);
     }
 
