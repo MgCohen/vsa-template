@@ -6,7 +6,7 @@ using System.Text;
 static class FeedInputs {
     static readonly string[] buildOutputFolders = ["artifacts", "bin", "obj", "node_modules"];
 
-    // The check state of a block (State/) changes at each check run, also during the tests, and no package holds it.
+    // The check state of a block (State/) changes at a build, and no package holds it.
     const string StateFolder = "State";
 
     public static string Hash(IReadOnlyList<string> packRoots, string packArguments) {

@@ -558,278 +558,6 @@
       ]
     },
     {
-      "ref": "Changes.ChangesModule",
-      "paths": ["App/Features/Changes/ChangesModule.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
-      ]
-    },
-    {
-      "ref": "Changes.Domain.Shared.BlockStampResult",
-      "paths": ["App/Features/Changes/Domain/Shared/BlockStampResult.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements Operations.Domain.Shared.IOperationResult",
-        "implements System.IEquatable`1@netstandard<Changes.Domain.Shared.BlockStampResult>",
-        "expose:public:'.ctor(IReadOnlyList`1<Finding>,Boolean,StampInputs)' Changes.Domain.Shared.StampInputs Operations.Domain.Shared.Finding System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'Inputs' Changes.Domain.Shared.StampInputs",
-        "expose:public:'Findings' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'Same' System.Boolean@netstandard",
-        "use Changes.Domain.Shared.BlockStampResult"
-      ]
-    },
-    {
-      "ref": "Changes.Domain.Shared.StampInputs",
-      "paths": ["App/Features/Changes/Domain/Shared/StampInputs.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Changes.Domain.Shared.StampInputs>",
-        "expose:public:'Of(StampState,String,String,String,IReadOnlyList`1<StampInput>)' Changes.Domain.Shared.StampInputs System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StampInput Umpire.CheckModel.StampState",
-        "expose:internal:'Named(String,IReadOnlyList`1<StampInput>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StampInput",
-        "expose:public:'.ctor(String,String,String,String,IReadOnlyList`1<StampInput>,IReadOnlyList`1<StampInput>,IReadOnlyList`1<StampInput>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StampInput",
-        "expose:public:'Bin' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StampInput",
-        "expose:public:'Configs' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StampInput",
-        "expose:public:'Facts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StampInput",
-        "expose:internal:'LineFeed' System.String@netstandard",
-        "expose:public:'Definition' System.String@netstandard",
-        "expose:public:'Engine' System.String@netstandard",
-        "expose:public:'Run' System.String@netstandard",
-        "expose:public:'Target' System.String@netstandard",
-        "expose:public:'Value()' System.String@netstandard",
-        "use System.Collections.Generic.List`1@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.StringComparer@netstandard",
-        "use Umpire.IO.FileHash@Umpire.Files"
-      ]
-    },
-    {
-      "ref": "Changes.Domain.Shared.StampResult",
-      "paths": ["App/Features/Changes/Domain/Shared/StampResult.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Changes.Domain.Shared.StampResult>",
-        "expose:public:'.ctor(String,String)' System.String@netstandard",
-        "expose:public:'File' System.String@netstandard",
-        "expose:public:'Value' System.String@netstandard",
-        "use Changes.Domain.Shared.StampResult"
-      ]
-    },
-    {
-      "ref": "Changes.Infrastructure.DllContent",
-      "paths": ["App/Features/Changes/Infrastructure/DllContent.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'Matches(Byte[],Byte[],Int32)' System.Boolean@netstandard System.Byte@netstandard System.Int32@netstandard",
-        "expose:internal:'Clear(Byte[],Int32,Int32)' System.Byte@netstandard System.Int32@netstandard System.Void@netstandard",
-        "expose:internal:'ClearAll(Byte[],Byte[],Int32,Int32)' System.Byte@netstandard System.Int32@netstandard System.Void@netstandard",
-        "expose:internal:'ClearDebugEntries(Byte[],PEHeaders)' System.Byte@netstandard System.Reflection.PortableExecutable.PEHeaders@System.Reflection.Metadata System.Void@netstandard",
-        "expose:public:'WithNoBuildIds(Byte[])' System.Byte@netstandard",
-        "expose:internal:'CoffTimeStamp' System.Int32@netstandard",
-        "expose:internal:'DebugEntryDataPointer' System.Int32@netstandard",
-        "expose:internal:'DebugEntryDataSize' System.Int32@netstandard",
-        "expose:internal:'DebugEntrySize' System.Int32@netstandard",
-        "expose:internal:'DebugEntryTimeStamp' System.Int32@netstandard",
-        "expose:internal:'PeHeaderPointer' System.Int32@netstandard",
-        "expose:public:'Hash(String)' System.String@netstandard",
-        "use System.ArgumentException@netstandard",
-        "use System.Array@netstandard",
-        "use System.BadImageFormatException@netstandard",
-        "use System.BitConverter@netstandard",
-        "use System.Exception@netstandard",
-        "use System.Guid@netstandard",
-        "use System.IO.File@netstandard",
-        "use System.IO.IOException@netstandard",
-        "use System.IO.MemoryStream@netstandard",
-        "use System.InvalidOperationException@netstandard",
-        "use System.Math@netstandard",
-        "use System.Nullable`1@netstandard",
-        "use System.Reflection.Metadata.MetadataReader@System.Reflection.Metadata",
-        "use System.Reflection.Metadata.ModuleDefinition@System.Reflection.Metadata",
-        "use System.Reflection.Metadata.PEReaderExtensions@System.Reflection.Metadata",
-        "use System.Reflection.PortableExecutable.DirectoryEntry@System.Reflection.Metadata",
-        "use System.Reflection.PortableExecutable.PEHeader@System.Reflection.Metadata",
-        "use System.Reflection.PortableExecutable.PEReader@System.Reflection.Metadata",
-        "use System.UnauthorizedAccessException@netstandard",
-        "use Umpire.IO.FileHash@Umpire.Files"
-      ]
-    },
-    {
-      "ref": "Changes.Infrastructure.EngineBuild",
-      "paths": ["App/Features/Changes/Infrastructure/EngineBuild.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'id' System.Lazy`1@netstandard System.String@netstandard",
-        "expose:internal:'Read()' System.String@netstandard",
-        "expose:internal:'UmpireDlls' System.String@netstandard",
-        "expose:public:'Id()' System.String@netstandard",
-        "use Changes.Infrastructure.DllContent",
-        "use System.Collections.Generic.IEnumerable`1@netstandard",
-        "use System.Guid@netstandard",
-        "use System.IO.Directory@netstandard",
-        "use System.IO.Path@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.Assembly@netstandard",
-        "use System.Reflection.Module@netstandard",
-        "use System.StringComparer@netstandard",
-        "use System.Type@netstandard"
-      ]
-    },
-    {
-      "ref": "Changes.Infrastructure.FileContent",
-      "paths": ["App/Features/Changes/Infrastructure/FileContent.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Hash(String)' System.String@netstandard",
-        "use System.Exception@netstandard",
-        "use System.Guid@netstandard",
-        "use System.IO.File@netstandard",
-        "use System.IO.IOException@netstandard",
-        "use System.UnauthorizedAccessException@netstandard",
-        "use Umpire.IO.FileHash@Umpire.Files"
-      ]
-    },
-    {
-      "ref": "Changes.Infrastructure.StampBin",
-      "paths": ["App/Features/Changes/Infrastructure/StampBin.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'IsAssemblyOf(BinDll,String)' Facts.Domain.Shared.BinDll System.Boolean@netstandard System.String@netstandard",
-        "expose:public:'Of(BlockEntry,BinIndex,String,IReadOnlyList`1<String>,IReadOnlyList`1<String>)' Facts.Domain.Shared.BinIndex Facts.Domain.Shared.BlockEntry System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StampInput",
-        "expose:internal:'DefinitionKey(String)' System.String@netstandard",
-        "expose:internal:'DefinitionKeyFolder' System.String@netstandard",
-        "use Changes.Infrastructure.DllContent",
-        "use Changes.Infrastructure.FileContent",
-        "use Facts.Domain.Shared.DefinitionType",
-        "use Facts.Domain.Shared.TypeName",
-        "use Facts.Infrastructure.DefinitionDlls",
-        "use Facts.Infrastructure.DefinitionFolder",
-        "use System.Array@netstandard",
-        "use System.Collections.Generic.IEnumerable`1@netstandard",
-        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.IO.Directory@netstandard",
-        "use System.IO.File@netstandard",
-        "use System.IO.Path@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.StringComparer@netstandard",
-        "use System.StringComparison@netstandard",
-        "use Umpire.Config.StateLayout@Umpire.Kernels.Definition",
-        "use Umpire.Engine.Versions.VersionFile@Umpire.Engine.Versions",
-        "use Umpire.Engine.Versions.VersionSlot@Umpire.Engine.Versions",
-        "use Umpire.Engine.Versions.VersionSlots@Umpire.Engine.Versions",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition"
-      ]
-    },
-    {
-      "ref": "Changes.Infrastructure.StampRun",
-      "paths": ["App/Features/Changes/Infrastructure/StampRun.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Of(String,String,RunOptions)' Operations.Infrastructure.RunOptions System.String@netstandard",
-        "expose:internal:'ListSeparator' System.String@netstandard",
-        "use System.Boolean@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition"
-      ]
-    },
-    {
-      "ref": "Changes.Slices.FindBlockStamp.FindBlockStampCommand",
-      "paths": ["App/Features/Changes/Slices/FindBlockStamp/FindBlockStampCommand.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base Operations.Contracts.Commands.JobOperation`1<Changes.Domain.Shared.BlockStampResult>",
-        "implements Operations.Domain.Shared.IJobOperation",
-        "implements System.IEquatable`1@netstandard<Changes.Slices.FindBlockStamp.FindBlockStampCommand>",
-        "implements System.IEquatable`1@netstandard<Operations.Contracts.Commands.JobOperation`1,Changes.Domain.Shared.BlockStampResult>",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Changes.Domain.Shared.BlockStampResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Changes.Domain.Shared.BlockStampResult>",
-        "expose:public:'.ctor(BlockEntry,BinIndex,String)' Facts.Domain.Shared.BinIndex Facts.Domain.Shared.BlockEntry System.String@netstandard",
-        "expose:public:'Bin' Facts.Domain.Shared.BinIndex",
-        "expose:public:'Block' Facts.Domain.Shared.BlockEntry",
-        "expose:public:'Skipped(String)' Operations.Domain.Shared.Finding System.String@netstandard",
-        "expose:public:'Group' System.Int32@netstandard",
-        "expose:public:'BlockSame' System.String@netstandard",
-        "expose:public:'Run' System.String@netstandard",
-        "use Changes.Domain.Shared.BlockStampResult",
-        "use Changes.Slices.FindBlockStamp.FindBlockStampCommand",
-        "use Operations.Domain.Shared.FindingSeverity",
-        "use Operations.Domain.Shared.OperationCode"
-      ]
-    },
-    {
-      "ref": "Changes.Slices.FindBlockStamp.FindBlockStampHandler",
-      "paths": ["App/Features/Changes/Slices/FindBlockStamp/FindBlockStampHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Changes.Slices.FindBlockStamp.FindBlockStampCommand,Changes.Domain.Shared.BlockStampResult>",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Changes.Slices.FindBlockStamp.FindBlockStampCommand>",
-        "expose:public:'HandleAsync(IEnvelope`1<FindBlockStampCommand>)' Changes.Domain.Shared.BlockStampResult Changes.Slices.FindBlockStamp.FindBlockStampCommand System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(IBus,RunOptions)' Operations.Infrastructure.RunOptions Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
-        "use Changes.Domain.Shared.StampInputs",
-        "use Changes.Infrastructure.EngineBuild",
-        "use Changes.Infrastructure.StampBin",
-        "use Changes.Infrastructure.StampRun",
-        "use Facts.Domain.Shared.BlockEntry",
-        "use Facts.Domain.Shared.TypeName",
-        "use Model.Slices.ReadStamp.ReadStampCommand",
-        "use Operations.Domain.Shared.Finding",
-        "use System.Boolean@netstandard",
-        "use System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "use System.String@netstandard",
-        "use Umpire.CheckModel.StampInput",
-        "use Umpire.CheckModel.StampRecord",
-        "use Umpire.CheckModel.StampState",
-        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
-      ]
-    },
-    {
-      "ref": "Changes.Slices.WriteBlockStamp.WriteBlockStampCommand",
-      "paths": ["App/Features/Changes/Slices/WriteBlockStamp/WriteBlockStampCommand.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Changes.Domain.Shared.StampResult>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Changes.Domain.Shared.StampResult>",
-        "expose:public:'.ctor(BlockEntry,StampInputs)' Changes.Domain.Shared.StampInputs Facts.Domain.Shared.BlockEntry",
-        "expose:public:'Inputs' Changes.Domain.Shared.StampInputs",
-        "expose:public:'Block' Facts.Domain.Shared.BlockEntry",
-        "use Changes.Domain.Shared.StampResult",
-        "use Changes.Slices.WriteBlockStamp.WriteBlockStampCommand"
-      ]
-    },
-    {
-      "ref": "Changes.Slices.WriteBlockStamp.WriteBlockStampHandler",
-      "paths": ["App/Features/Changes/Slices/WriteBlockStamp/WriteBlockStampHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand,Changes.Domain.Shared.StampResult>",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Changes.Slices.WriteBlockStamp.WriteBlockStampCommand>",
-        "expose:public:'HandleAsync(IEnvelope`1<WriteBlockStampCommand>)' Changes.Domain.Shared.StampResult Changes.Slices.WriteBlockStamp.WriteBlockStampCommand System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
-        "use Changes.Domain.Shared.StampInputs",
-        "use Facts.Domain.Shared.BlockEntry",
-        "use Facts.Domain.Shared.TypeName",
-        "use Model.Slices.ReadStamp.ReadStampCommand",
-        "use Model.Slices.SaveStamp.SaveStampCommand",
-        "use System.String@netstandard",
-        "use Umpire.CheckModel.StampRecord",
-        "use Umpire.CheckModel.StampState",
-        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
-      ]
-    },
-    {
       "ref": "CodeCheck.CodeCheckModule",
       "paths": ["App/Features/CodeCheck/CodeCheckModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
@@ -2807,36 +2535,11 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Jobs.Domain.SarifLog+Run>",
-        "expose:public:'.ctor(SarifLog+Tool,IReadOnlyDictionary`2<String,SarifLog+ArtifactLocation>,IReadOnlyList`1<SarifLog+Result>,SarifLog+RunProperties)' Jobs.Domain.SarifLog+ArtifactLocation Jobs.Domain.SarifLog+Result Jobs.Domain.SarifLog+RunProperties Jobs.Domain.SarifLog+Tool System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'.ctor(SarifLog+Tool,IReadOnlyDictionary`2<String,SarifLog+ArtifactLocation>,IReadOnlyList`1<SarifLog+Result>)' Jobs.Domain.SarifLog+ArtifactLocation Jobs.Domain.SarifLog+Result Jobs.Domain.SarifLog+Tool System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'OriginalUriBaseIds' Jobs.Domain.SarifLog+ArtifactLocation System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard",
         "expose:public:'Results' Jobs.Domain.SarifLog+Result System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'Properties' Jobs.Domain.SarifLog+RunProperties",
         "expose:public:'Tool' Jobs.Domain.SarifLog+Tool",
         "use Jobs.Domain.SarifLog+Run"
-      ]
-    },
-    {
-      "ref": "Jobs.Domain.SarifLog+RunProperties",
-      "paths": ["App/Features/Jobs/Domain/SarifLog.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Jobs.Domain.SarifLog+RunProperties>",
-        "expose:public:'.ctor(SarifLog+RunUmpire)' Jobs.Domain.SarifLog+RunUmpire",
-        "expose:public:'Umpire' Jobs.Domain.SarifLog+RunUmpire",
-        "use Jobs.Domain.SarifLog+RunProperties"
-      ]
-    },
-    {
-      "ref": "Jobs.Domain.SarifLog+RunUmpire",
-      "paths": ["App/Features/Jobs/Domain/SarifLog.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Jobs.Domain.SarifLog+RunUmpire>",
-        "expose:public:'.ctor(IReadOnlyDictionary`2<String,String>)' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard",
-        "expose:public:'Blocks' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard",
-        "use Jobs.Domain.SarifLog+RunUmpire"
       ]
     },
     {
@@ -2872,54 +2575,6 @@
       ]
     },
     {
-      "ref": "Jobs.Domain.SavedFindings",
-      "paths": ["App/Features/Jobs/Domain/SavedFindings.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Jobs.Domain.SavedFindings>",
-        "expose:public:'.ctor(IReadOnlyList`1<Finding>,IReadOnlyDictionary`2<String,String>)' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'Findings' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'Blocks' System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.String@netstandard",
-        "use Jobs.Domain.SavedFindings"
-      ]
-    },
-    {
-      "ref": "Jobs.Infrastructure.FindingsCache",
-      "paths": ["App/Features/Jobs/Infrastructure/FindingsCache.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'last' Jobs.Domain.SavedFindings",
-        "expose:public:'Of(OperationLog,String,String,String)' Jobs.Infrastructure.FindingsCache Operations.Infrastructure.OperationLog System.String@netstandard",
-        "expose:internal:'IsOf(Finding,String)' Operations.Domain.Shared.Finding System.Boolean@netstandard System.String@netstandard",
-        "expose:internal:'Restored(Finding)' Operations.Domain.Shared.Finding",
-        "expose:internal:'.ctor(OperationLog,String,String)' Operations.Infrastructure.OperationLog System.String@netstandard",
-        "expose:internal:'log' Operations.Infrastructure.OperationLog",
-        "expose:public:'CanStamp(String,Int32)' System.Boolean@netstandard System.Int32@netstandard System.String@netstandard",
-        "expose:public:'Replay(String,String)' System.Boolean@netstandard System.String@netstandard",
-        "expose:internal:'stamps' System.Collections.Generic.Dictionary`2@netstandard System.String@netstandard",
-        "expose:internal:'Key(String)' System.String@netstandard",
-        "expose:internal:'root' System.String@netstandard",
-        "expose:public:'File' System.String@netstandard",
-        "expose:public:'Run' System.String@netstandard",
-        "expose:public:'Stamped(String,String)' System.String@netstandard System.Void@netstandard",
-        "use Changes.Slices.FindBlockStamp.FindBlockStampCommand",
-        "use Jobs.Infrastructure.FindingsFile",
-        "use Operations.Contracts.Requests.JobReport",
-        "use Operations.Domain.Shared.FindingKind",
-        "use Operations.Domain.Shared.FindingSeverity",
-        "use Operations.Domain.Shared.Lowered",
-        "use Operations.Domain.Shared.LoweredReason",
-        "use System.Collections.Generic.IEnumerable`1@netstandard",
-        "use System.Collections.Generic.IReadOnlyDictionary`2@netstandard",
-        "use System.IO.Directory@netstandard",
-        "use System.IO.Path@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition"
-      ]
-    },
-    {
       "ref": "Jobs.Infrastructure.FindingsFile",
       "paths": ["App/Features/Jobs/Infrastructure/FindingsFile.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
@@ -2931,10 +2586,9 @@
         "expose:internal:'FindingOf(String,SarifLog+Result)' Jobs.Domain.SarifLog+Result Operations.Domain.Shared.Finding System.String@netstandard",
         "expose:internal:'ResultOf(String,Finding)' Jobs.Domain.SarifLog+Result Operations.Domain.Shared.Finding System.String@netstandard",
         "expose:internal:'RootOf(SarifLog+Run)' Jobs.Domain.SarifLog+Run System.String@netstandard",
-        "expose:public:'Of(String,IReadOnlyList`1<Finding>,IReadOnlyDictionary`2<String,String>)' Jobs.Domain.SarifLog Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'ReadSaved(String,String)' Jobs.Domain.SavedFindings System.String@netstandard",
+        "expose:public:'Of(String,IReadOnlyList`1<Finding>)' Jobs.Domain.SarifLog Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Read(String)' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'Write(String,String,IReadOnlyList`1<Finding>,IReadOnlyDictionary`2<String,String>)' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyDictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Void@netstandard",
+        "expose:public:'Write(String,String,IReadOnlyList`1<Finding>)' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Void@netstandard",
         "expose:internal:'LevelOf(FindingSeverity)' Operations.Domain.Shared.FindingSeverity System.String@netstandard",
         "expose:internal:'SeverityOf(String)' Operations.Domain.Shared.FindingSeverity System.String@netstandard",
         "expose:internal:'Extension' System.String@netstandard",
@@ -2957,16 +2611,13 @@
         "use Jobs.Domain.SarifLog+Region",
         "use Jobs.Domain.SarifLog+ResultProperties",
         "use Jobs.Domain.SarifLog+Rule",
-        "use Jobs.Domain.SarifLog+RunProperties",
-        "use Jobs.Domain.SarifLog+RunUmpire",
         "use Jobs.Domain.SarifLog+Tool",
         "use Jobs.Domain.SarifLog+Umpire",
         "use Operations.Domain.Shared.Lowered",
         "use System.Collections.Generic.Dictionary`2@netstandard",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
-        "use System.Collections.Generic.KeyValuePair`2@netstandard",
-        "use System.Collections.Generic.SortedDictionary`2@netstandard",
+        "use System.Collections.Generic.IReadOnlyDictionary`2@netstandard",
         "use System.IO.Directory@netstandard",
         "use System.IO.Path@netstandard",
         "use System.Int32@netstandard",
@@ -2986,6 +2637,22 @@
       ]
     },
     {
+      "ref": "Jobs.Infrastructure.JobFindingsFile",
+      "paths": ["App/Features/Jobs/Infrastructure/JobFindingsFile.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Of(String,String,String)' Jobs.Infrastructure.JobFindingsFile System.String@netstandard",
+        "expose:internal:'.ctor(String,String)' System.String@netstandard",
+        "expose:internal:'rootOfTheJobFolder' System.String@netstandard",
+        "expose:public:'File' System.String@netstandard",
+        "use Jobs.Infrastructure.FindingsFile",
+        "use Operations.Contracts.Requests.JobReport",
+        "use System.IO.Directory@netstandard",
+        "use System.IO.Path@netstandard"
+      ]
+    },
+    {
       "ref": "Jobs.JobsModule",
       "paths": ["App/Features/Jobs/JobsModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
@@ -2996,25 +2663,20 @@
     {
       "ref": "Jobs.Slices.BuildJob.BuildJobHandler",
       "paths": ["App/Features/Jobs/Slices/BuildJob/BuildJobHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'cache'"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Jobs.Slices.BuildJob.BuildJobRequest,Jobs.Slices.BuildJob.BuildJobReport>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.BuildJob.BuildJobRequest>",
         "expose:internal:'Check(BuildJobRequest,FindBlocksCommand,FindBlocksResult,CancellationToken)' Blocks.Domain.Shared.FindBlocksResult Blocks.Slices.FindBlocks.FindBlocksCommand Jobs.Slices.BuildJob.BuildJobRequest System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
         "expose:internal:'Block(BuildJobRequest,FindBlocksCommand,CancellationToken)' Blocks.Slices.FindBlocks.FindBlocksCommand Jobs.Slices.BuildJob.BuildJobRequest System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
-        "expose:internal:'cache' Jobs.Infrastructure.FindingsCache",
         "expose:public:'HandleAsync(IEnvelope`1<BuildJobRequest>)' Jobs.Slices.BuildJob.BuildJobReport Jobs.Slices.BuildJob.BuildJobRequest System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:internal:'Check(BuildJobRequest,CancellationToken)' Jobs.Slices.BuildJob.BuildJobRequest System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
         "expose:internal:'WarnModeNote(ReportMode)' Operations.Domain.Shared.Finding Operations.Domain.Shared.ReportMode System.Collections.Generic.IReadOnlyList`1@netstandard",
         "expose:public:'.ctor(IBus,OperationLog,RunOptions)' Operations.Infrastructure.OperationLog Operations.Infrastructure.RunOptions Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "use Blocks.Domain.Shared.BlockTree",
-        "use Changes.Domain.Shared.BlockStampResult",
-        "use Changes.Domain.Shared.StampInputs",
-        "use Changes.Domain.Shared.StampResult",
-        "use Changes.Slices.FindBlockStamp.FindBlockStampCommand",
-        "use Changes.Slices.WriteBlockStamp.WriteBlockStampCommand",
         "use Facts.Domain.Shared.BlockEntry",
+        "use Jobs.Infrastructure.JobFindingsFile",
         "use LoadApp.Domain.Shared.AppInput",
         "use LoadApp.Slices.LoadApp.LoadAppCommand",
         "use Model.Slices.CheckBlock.CheckBlockCommand",
@@ -3026,7 +2688,6 @@
         "use Operations.Infrastructure.CheckSettings",
         "use Operations.Infrastructure.ReportModes",
         "use Operations.Infrastructure.RunCodes",
-        "use System.Boolean@netstandard",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Exception@netstandard",
@@ -3122,14 +2783,13 @@
     {
       "ref": "Jobs.Slices.CheckJob.CheckJobHandler",
       "paths": ["App/Features/Jobs/Slices/CheckJob/CheckJobHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed", "mutable:members:'cache'"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa.Handlers<Jobs.Slices.CheckJob.CheckJobRequest,Jobs.Slices.CheckJob.CheckJobReport>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Jobs.Slices.CheckJob.CheckJobRequest>",
         "expose:internal:'Check(CheckJobRequest,FindBlocksCommand,FindBlocksResult,CancellationToken)' Blocks.Domain.Shared.FindBlocksResult Blocks.Slices.FindBlocks.FindBlocksCommand Jobs.Slices.CheckJob.CheckJobRequest System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
         "expose:internal:'Block(CheckJobRequest,FindBlocksCommand,CancellationToken)' Blocks.Slices.FindBlocks.FindBlocksCommand Jobs.Slices.CheckJob.CheckJobRequest System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
-        "expose:internal:'cache' Jobs.Infrastructure.FindingsCache",
         "expose:public:'HandleAsync(IEnvelope`1<CheckJobRequest>)' Jobs.Slices.CheckJob.CheckJobReport Jobs.Slices.CheckJob.CheckJobRequest System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:internal:'Check(CheckJobRequest,CancellationToken)' Jobs.Slices.CheckJob.CheckJobRequest System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
         "expose:internal:'WarnModeNote(ReportMode)' Operations.Domain.Shared.Finding Operations.Domain.Shared.ReportMode System.Collections.Generic.IReadOnlyList`1@netstandard",
@@ -3137,12 +2797,8 @@
         "use Blocks.Domain.Shared.BlockTree",
         "use Build.Domain.Shared.BuildAppResult",
         "use Build.Slices.BuildApp.BuildAppCommand",
-        "use Changes.Domain.Shared.BlockStampResult",
-        "use Changes.Domain.Shared.StampInputs",
-        "use Changes.Domain.Shared.StampResult",
-        "use Changes.Slices.FindBlockStamp.FindBlockStampCommand",
-        "use Changes.Slices.WriteBlockStamp.WriteBlockStampCommand",
         "use Facts.Domain.Shared.BlockEntry",
+        "use Jobs.Infrastructure.JobFindingsFile",
         "use LoadApp.Domain.Shared.AppInput",
         "use LoadApp.Slices.LoadApp.LoadAppCommand",
         "use Model.Slices.CheckBlock.CheckBlockCommand",
@@ -3154,7 +2810,6 @@
         "use Operations.Infrastructure.CheckSettings",
         "use Operations.Infrastructure.ReportModes",
         "use Operations.Infrastructure.RunCodes",
-        "use System.Boolean@netstandard",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Exception@netstandard",
@@ -3824,41 +3479,6 @@
       ]
     },
     {
-      "ref": "Model.Slices.ReadStamp.ReadStampCommand",
-      "paths": ["App/Features/Model/Slices/ReadStamp/ReadStampCommand.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Model.Slices.ReadStamp.ReadStampCommand>",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.CheckModel.StampState>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<Umpire.CheckModel.StampState>",
-        "expose:public:'.ctor(String,String,Boolean)' System.Boolean@netstandard System.String@netstandard",
-        "expose:public:'OnlyDefinition' System.Boolean@netstandard",
-        "expose:public:'Block' System.String@netstandard",
-        "expose:public:'Definition' System.String@netstandard",
-        "use Model.Slices.ReadStamp.ReadStampCommand",
-        "use Umpire.CheckModel.StampState"
-      ]
-    },
-    {
-      "ref": "Model.Slices.ReadStamp.ReadStampHandler",
-      "paths": ["App/Features/Model/Slices/ReadStamp/ReadStampHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.ReadStamp.ReadStampCommand,Umpire.CheckModel.StampState>",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.ReadStamp.ReadStampCommand>",
-        "expose:public:'.ctor(RunOptions,JsonFiles)' Facts.Infrastructure.Json.JsonFiles Operations.Infrastructure.RunOptions",
-        "expose:public:'HandleAsync(IEnvelope`1<ReadStampCommand>)' Model.Slices.ReadStamp.ReadStampCommand System.Threading.Tasks.Task`1@netstandard Umpire.CheckModel.StampState Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use Facts.Infrastructure.Json.JsonFileRepository`2",
-        "use System.String@netstandard",
-        "use System.Threading.Tasks.Task@netstandard",
-        "use Umpire.CheckModel.StampFiles",
-        "use Umpire.CheckModel.StampRecord",
-        "use Umpire.CheckModel.StampScope"
-      ]
-    },
-    {
       "ref": "Model.Slices.SaveFacts.SaveFactsCommand",
       "paths": ["App/Features/Model/Slices/SaveFacts/SaveFactsCommand.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
@@ -3925,38 +3545,6 @@
         "expose:public:'.ctor(IReadOnlyList`1<Finding>)' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard",
         "expose:public:'Findings' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard",
         "use Model.Slices.SaveFacts.SaveFactsResult"
-      ]
-    },
-    {
-      "ref": "Model.Slices.SaveStamp.SaveStampCommand",
-      "paths": ["App/Features/Model/Slices/SaveStamp/SaveStampCommand.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Model.Slices.SaveStamp.SaveStampCommand>",
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<System.String@netstandard>",
-        "implements Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa.Contracts.Commands<System.String@netstandard>",
-        "expose:public:'.ctor(String,StampRecord)' System.String@netstandard Umpire.CheckModel.StampRecord",
-        "expose:public:'File' System.String@netstandard",
-        "expose:public:'Stamp' Umpire.CheckModel.StampRecord",
-        "use Model.Slices.SaveStamp.SaveStampCommand"
-      ]
-    },
-    {
-      "ref": "Model.Slices.SaveStamp.SaveStampHandler",
-      "paths": ["App/Features/Model/Slices/SaveStamp/SaveStampHandler.cs"],
-      "tags": ["kind:class", "visibility:internal", "sealed"],
-      "relations": [
-        "base Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa.Handlers<Model.Slices.SaveStamp.SaveStampCommand,System.String@netstandard>",
-        "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Model.Slices.SaveStamp.SaveStampCommand>",
-        "expose:public:'.ctor(JsonFiles)' Facts.Infrastructure.Json.JsonFiles",
-        "expose:public:'HandleAsync(IEnvelope`1<SaveStampCommand>)' Model.Slices.SaveStamp.SaveStampCommand System.String@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use Facts.Infrastructure.Json.JsonFileRepository`2",
-        "use System.IO.Path@netstandard",
-        "use System.Threading.Tasks.Task@netstandard",
-        "use Umpire.CheckModel.StampFiles",
-        "use Umpire.CheckModel.StampRecord"
       ]
     },
     {
@@ -4193,7 +3781,6 @@
         "expose:public:'.ctor(IReadOnlyList`1<String>,IReadOnlyList`1<String>,Boolean,String)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'ProjectChecks' System.Boolean@netstandard",
         "expose:internal:'Folders(String,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'Configs' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Definitions' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'IgnoredFolders' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'References' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
@@ -4219,7 +3806,6 @@
         "expose:internal:'findings' Operations.Domain.Shared.Finding System.Collections.Generic.List`1@netstandard",
         "expose:public:'Add(IEnumerable`1<Finding>)' Operations.Domain.Shared.Finding System.Collections.Generic.IEnumerable`1@netstandard System.Void@netstandard",
         "expose:public:'Findings' Operations.Domain.Shared.Finding System.Collections.Generic.IReadOnlyList`1@netstandard",
-        "expose:public:'OnlyInfoSince(Int32)' System.Boolean@netstandard System.Int32@netstandard",
         "expose:public:'SetBlockSince(Int32,String)' System.Int32@netstandard System.String@netstandard System.Void@netstandard",
         "expose:public:'Skip()' Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Operations.Domain.Shared.FindingKind",
@@ -4227,7 +3813,6 @@
         "use Operations.Domain.Shared.IJobOperation",
         "use Operations.Infrastructure.OperationNames",
         "use Operations.Infrastructure.RunCodes",
-        "use System.Linq.Enumerable@netstandard",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts"
       ]
     },
@@ -4332,19 +3917,16 @@
         "expose:public:'Use(CheckSettings,String)' Operations.Infrastructure.CheckSettings System.String@netstandard System.Void@netstandard",
         "expose:public:'FailFast' System.Boolean@netstandard",
         "expose:public:'ProjectChecks' System.Boolean@netstandard",
-        "expose:public:'Configs' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'Definitions' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'IgnoredFolders' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'References' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:internal:'OwnRootOutsideTheJob(String)' System.String@netstandard Umpire.Config.RootConfig@Umpire.Kernels.Definition",
         "expose:public:'Root' System.String@netstandard",
-        "expose:public:'Stamps' System.String@netstandard",
         "expose:public:'State' System.String@netstandard",
         "expose:public:'StateOf(String)' System.String@netstandard",
         "use System.IO.Path@netstandard",
         "use System.StringComparison@netstandard",
-        "use Umpire.CheckModel.BlockPath",
-        "use Umpire.Config.StateLayout@Umpire.Kernels.Definition"
+        "use Umpire.CheckModel.BlockPath"
       ]
     },
     {
@@ -7118,147 +6700,6 @@
         "expose:public:'.ctor(IReadOnlyList`1<FileMark>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.FileMark",
         "expose:public:'Files' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.FileMark",
         "use Umpire.CheckModel.Sources"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.StampFiles",
-      "paths": ["App/Features/Model/Infrastructure/Files/StampFiles.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:internal:'IsGone(JsonFileRepository`2<StampRecord,String>,String,String)' Facts.Infrastructure.Json.JsonFileRepository`2 System.Boolean@netstandard System.String@netstandard Umpire.CheckModel.StampRecord",
-        "expose:public:'Clean(JsonFileRepository`2<StampRecord,String>,String)' Facts.Infrastructure.Json.JsonFileRepository`2 System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StampRecord",
-        "expose:public:'In(JsonFiles,String)' Facts.Infrastructure.Json.JsonFileRepository`2 Facts.Infrastructure.Json.JsonFiles System.String@netstandard Umpire.CheckModel.StampRecord",
-        "expose:public:'Read(JsonFileRepository`2<StampRecord,String>,String)' Facts.Infrastructure.Json.JsonFileRepository`2 System.String@netstandard Umpire.CheckModel.StampRecord",
-        "expose:public:'Write(JsonFileRepository`2<StampRecord,String>,StampRecord)' Facts.Infrastructure.Json.JsonFileRepository`2 System.String@netstandard Umpire.CheckModel.StampRecord",
-        "expose:internal:'Deleted(String)' System.Boolean@netstandard System.String@netstandard",
-        "expose:internal:'IsNameChar(Char)' System.Boolean@netstandard System.Char@netstandard",
-        "expose:internal:'IsPlain(String)' System.Boolean@netstandard System.String@netstandard",
-        "expose:internal:'NameSeparator' System.Char@netstandard",
-        "expose:internal:'Replacement' System.Char@netstandard",
-        "expose:internal:'Separator' System.Char@netstandard",
-        "expose:internal:'HashLength' System.Int32@netstandard",
-        "expose:internal:'Dotted(String)' System.String@netstandard",
-        "expose:internal:'HashSeparator' System.String@netstandard",
-        "expose:internal:'NotInNames' System.String@netstandard",
-        "expose:internal:'RootName' System.String@netstandard",
-        "expose:internal:'RootPath' System.String@netstandard",
-        "expose:internal:'ShortHash(String)' System.String@netstandard",
-        "expose:public:'Extension' System.String@netstandard",
-        "expose:public:'FileName(String)' System.String@netstandard",
-        "expose:public:'NameOf(String)' System.String@netstandard",
-        "expose:public:'PathOf(String,String)' System.String@netstandard",
-        "use System.Exception@netstandard",
-        "use System.IO.Directory@netstandard",
-        "use System.IO.File@netstandard",
-        "use System.IO.IOException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Runtime.CompilerServices.TaskAwaiter@netstandard",
-        "use System.Runtime.CompilerServices.TaskAwaiter`1@netstandard",
-        "use System.Text.Json.JsonException@System.Text.Json",
-        "use System.Threading.CancellationToken@netstandard",
-        "use System.Threading.Tasks.Task@netstandard",
-        "use System.Threading.Tasks.Task`1@netstandard",
-        "use System.UnauthorizedAccessException@netstandard",
-        "use Umpire.CheckModel.BlockPath",
-        "use Umpire.Config.StateLayout@Umpire.Kernels.Definition",
-        "use Umpire.IO.FileHash@Umpire.Files",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition",
-        "use Umpire.IO.SafeFile@Umpire.Files",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.StampInput",
-      "paths": ["App/Features/Model/Domain/Shared/StampInput.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.StampInput>",
-        "expose:public:'.ctor(String,String)' System.String@netstandard",
-        "expose:public:'Hash' System.String@netstandard",
-        "expose:public:'Name' System.String@netstandard",
-        "use Umpire.CheckModel.StampInput"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.StampRecord",
-      "paths": ["App/Features/Model/Domain/Shared/StampRecord.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base Umpire.Vsa.Domain.Entity`1@Umpire.Vsa.Domain<System.String@netstandard>",
-        "expose:public:'.ctor(String,String)' System.String@netstandard",
-        "expose:public:'Value' System.String@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.StampScope",
-      "paths": ["App/Features/Model/Infrastructure/Files/StampScope.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.StampScope>",
-        "expose:public:'Read(String,JsonFileRepository`2<StampRecord,String>)' Facts.Infrastructure.Json.JsonFileRepository`2 System.String@netstandard Umpire.CheckModel.StampRecord Umpire.CheckModel.StampState",
-        "expose:internal:'Configs()' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StampInput",
-        "expose:internal:'Facts()' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StampInput",
-        "expose:internal:'InnerConfigs()' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'.ctor(String,String,String,StateFiles,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StateFiles",
-        "expose:public:'JobConfigs' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
-        "expose:public:'Of(String,String,String,String,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StampScope",
-        "expose:internal:'Definition(String)' System.String@netstandard",
-        "expose:internal:'Text(String)' System.String@netstandard",
-        "expose:public:'Block' System.String@netstandard",
-        "expose:public:'File' System.String@netstandard",
-        "expose:public:'Folder' System.String@netstandard",
-        "expose:public:'HashOf(String)' System.String@netstandard",
-        "expose:public:'NoState(String)' System.String@netstandard Umpire.CheckModel.StampState",
-        "expose:public:'Path' System.String@netstandard",
-        "expose:public:'ReadDefinition(String)' System.String@netstandard Umpire.CheckModel.StampState",
-        "expose:public:'Root' System.String@netstandard",
-        "expose:public:'State' Umpire.CheckModel.StateFiles",
-        "use System.Collections.Generic.IEnumerable`1@netstandard",
-        "use System.Exception@netstandard",
-        "use System.FormatException@netstandard",
-        "use System.Guid@netstandard",
-        "use System.IO.Directory@netstandard",
-        "use System.IO.IOException@netstandard",
-        "use System.IO.Path@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.StringComparer@netstandard",
-        "use System.StringComparison@netstandard",
-        "use System.UnauthorizedAccessException@netstandard",
-        "use Umpire.CheckModel.BlockPath",
-        "use Umpire.CheckModel.FactsProblem",
-        "use Umpire.CheckModel.SavedDefinition",
-        "use Umpire.CheckModel.SavedFacts",
-        "use Umpire.CheckModel.SourceFiles",
-        "use Umpire.CheckModel.StampFiles",
-        "use Umpire.CheckModel.StateModel",
-        "use Umpire.Config.RootConfig@Umpire.Kernels.Definition",
-        "use Umpire.Config.StateLayout@Umpire.Kernels.Definition",
-        "use Umpire.Config.UmpireConfig@Umpire.Config",
-        "use Umpire.Files.TextFile@Umpire.Files",
-        "use Umpire.IO.FileHash@Umpire.Files",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition",
-        "use Umpire.IO.SafeFile@Umpire.Files"
-      ]
-    },
-    {
-      "ref": "Umpire.CheckModel.StampState",
-      "paths": ["App/Features/Model/Domain/Shared/StampState.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.StampState>",
-        "expose:public:'.ctor(String,String,StampRecord,Boolean,String,IReadOnlyList`1<StampInput>,IReadOnlyList`1<StampInput>)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.StampInput Umpire.CheckModel.StampRecord",
-        "expose:public:'HasState' System.Boolean@netstandard",
-        "expose:public:'Configs' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StampInput",
-        "expose:public:'Facts' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.StampInput",
-        "expose:public:'Definition' System.String@netstandard",
-        "expose:public:'File' System.String@netstandard",
-        "expose:public:'Path' System.String@netstandard",
-        "expose:public:'Saved' Umpire.CheckModel.StampRecord",
-        "use Umpire.CheckModel.StampState"
       ]
     },
     {

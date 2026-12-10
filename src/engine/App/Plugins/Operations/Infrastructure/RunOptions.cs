@@ -14,8 +14,6 @@ public sealed class RunOptions {
 
     public bool ProjectChecks => Settings.ProjectChecks;
 
-    public IReadOnlyList<string> Configs => Settings.Configs;
-
     public IReadOnlyList<string> Definitions => Settings.Definitions;
 
     public string? State { get; set; }
@@ -31,8 +29,6 @@ public sealed class RunOptions {
     // A used block shares the State/ folder of the job, unless it has its own root config outside the job root.
     public string StateOf(string block) =>
         OwnRootOutsideTheJob(block)?.StateFolder ?? State ?? RootConfig.StateFolderOf(block, null) ?? "";
-
-    public string? Stamps => State is null ? null : StateLayout.For(State, Root).Stamps;
 
     RootConfig? OwnRootOutsideTheJob(string block) =>
         State == Settings.State && Root is { } root && RootConfig.Find(block) is { } own

@@ -5,7 +5,7 @@ namespace Rules.Tests;
 
 [Parallelizable(ParallelScope.Self)]
 [Category("Build")]
-public sealed class CommitStampTests {
+public sealed class CommitBuildTests {
     string root = null!;
     string before = null!;
     string after = null!;
@@ -72,17 +72,22 @@ public sealed class CommitStampTests {
         File.Copy(Repo.Path("global.json"), Path.Combine(folder, "global.json"));
     }
 
+    static string Property(string folder, string name, string argument) =>
+        Dotnet.Run(folder, null, "msbuild", "App.csproj", argument, $"-getProperty:{name}").EnsureSuccess()
+            .Output.Trim();
+
     string FullBuildHash() {
         TempFolder.Delete(Path.Combine(App, "artifacts"));
         Dotnet.Run(App, null, "build", "App.csproj").EnsureSuccess();
-        return Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(App, "artifacts", "bin", "App", "debug", "App.dll"))));
+        var dll = Path.Combine(App, "artifacts", "bin", "App", "debug", "App.dll");
+        return Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(dll)));
     }
 
-    static string Property(string folder, string name, string argument) =>
-        Dotnet.Run(folder, null, "msbuild", "App.csproj", argument, $"-getProperty:{name}").EnsureSuccess().Output.Trim();
-
     void RunGit(params string[] args) {
-        string[] settings = ["-c", "user.name=test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", "-c", "core.hooksPath="];
+        string[] settings = [
+            "-c", "user.name=test", "-c", "user.email=test@example.com",
+            "-c", "commit.gpgsign=false", "-c", "core.hooksPath=",
+        ];
         var result = Git.Run(root, [.. settings, .. args]);
         Assert.That(result.ExitCode, Is.Zero, result.Output);
     }

@@ -2,8 +2,6 @@ using System.Security.Cryptography;
 using System.Text;
 using Blocks;
 using Build;
-using Changes;
-using Changes.Slices.FindBlockStamp;
 using CodeCheck;
 using Facts;
 using Facts.Domain.Shared;
@@ -42,7 +40,7 @@ public sealed class RunEngineTests {
             .Select(module => module.Name);
 
         Assert.That(modules, Is.EqualTo(new[] {
-            "Facts", "Operations", "Blocks", "Build", "Changes", "CodeCheck", "Jobs", "LoadApp", "Model", "Versions" }));
+            "Facts", "Operations", "Blocks", "Build", "CodeCheck", "Jobs", "LoadApp", "Model", "Versions" }));
     }
 
     [Test]
@@ -91,7 +89,7 @@ public sealed class RunEngineTests {
 
     [Test]
     public async Task The_engine_finds_no_errors_in_Notes() {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan());
+        var result = ConsoleReport.Of(await ReportOfACheck());
 
         Assert.That(result.ExitCode, Is.Zero, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.Contains(": error "));
@@ -155,21 +153,21 @@ public sealed class RunEngineTests {
     [TestCase("tests", "Fixtures", "Blocks", "App", "Packs", "Alpha")]
     [TestCase("tests", "Fixtures", "PackVariant", "App", "Packs", "Ecs")]
     public async Task A_pack_block_passes_its_own_check(params string[] folder) {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan(Repo.Path(folder)));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path(folder)));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
 
     [Test]
     public async Task The_engine_finds_no_errors_in_a_block_with_inner_blocks() {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan(Repo.Path("tests", "Fixtures", "Blocks")));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path("tests", "Fixtures", "Blocks")));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
 
     [Test]
     public async Task The_engine_finds_no_errors_in_an_app_with_its_own_pack_variant() {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan(Repo.Path("tests", "Fixtures", "PackVariant")));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path("tests", "Fixtures", "PackVariant")));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
@@ -275,7 +273,6 @@ public sealed class RunEngineTests {
     public async Task The_build_job_runs_with_only_the_bin_and_the_block() {
         var bin = AppContext.BaseDirectory;
         using var notes = EngineFixture.ForFolder(Notes);
-        DeleteBlockStamps(Notes);
         string[] args = ["jobs", "build", "--bin", bin, "--block", Notes, "--mode", "Error"];
         var host = new EngineConsoleHost(args);
         try {
@@ -295,36 +292,18 @@ public sealed class RunEngineTests {
         }
     }
 
-    internal static async Task<JobReport> ReportOfACheckThatRan(string? project = null) {
+    internal static async Task<JobReport> ReportOfACheck(string? project = null) {
         var block = project ?? Notes;
         using var fixture = EngineFixture.ForFolder(block);
-        DeleteBlockStamps(block);
-        var report = await Report(project: project);
-        Assert.That(report.Findings.Select(f => f.Code), Has.None.EqualTo(FindBlockStampCommand.BlockSame),
-            "A block skipped its check.");
-        return report;
+        return await Report(project: project);
     }
 
     static Dictionary<string, string?> Values(HostArguments arguments) =>
         arguments.All.ToDictionary(pair => pair.Key, pair => (string?)pair.Value, StringComparer.OrdinalIgnoreCase);
     internal static Module[] EngineModules() => [
-        new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new ChangesModule(), new BlocksModule(),
+        new OperationsPlugin(), new FactsPlugin(), new JobsModule(), new BuildModule(), new BlocksModule(),
         new VersionsModule(), new LoadAppModule(), new ModelModule(), new CodeCheckModule(), new PdbSourcesModule(),
     ];
-
-    internal static string[] BlockStampFiles(string block) {
-        var folder = new RunOptions { State = Umpire.Config.RootConfig.StateFolderOf(block, null) }.Stamps;
-        return folder is not null && Directory.Exists(folder)
-            ? Directory.GetFiles(folder, "*" + Umpire.CheckModel.StampFiles.Extension)
-            : [];
-    }
-
-    // Deletes only the stamp files, never a folder: the stamp folder can be State/Stamps/ or the block folder of an old layout.
-    internal static void DeleteBlockStamps(string block) {
-        foreach (var file in BlockStampFiles(block)) {
-            File.Delete(file);
-        }
-    }
 
     internal static async Task<ConsoleOutput> Run(
         string? block = null, string? bin = null, bool failFast = false, string? project = null,

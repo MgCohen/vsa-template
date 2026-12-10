@@ -131,8 +131,8 @@
   </ItemGroup>
 
   <!-- The architecture check after each build of the root project. MSBuild only calls the build job of the engine
-       (jobs build): the engine reads .umpireconfig (for example umpire.check.mode) and decides what to check. Its Changes
-       operation skips the check when no input changed. -p:UmpireCheck=false stops the call for one build. A finding is a warning (mode Warn). The key
+       (jobs build): the engine reads .umpireconfig (for example umpire.check.mode) and decides what to check.
+       -p:UmpireCheck=false stops the call for one build. A finding is a warning (mode Warn). The key
        umpire.check.mode = "Error" makes it an error. -p:UmpireCheckMode gives the mode for one build, and it wins over the key.
        The hook does not read .umpireconfig: its own codes, UMP030003 and UMP030004, are errors, and -p:UmpireCheckMode=Warn makes
        them warnings, because a check that cannot run reads no key. UmpireBlock gives the block folder (this repository has one global.json for
@@ -154,7 +154,7 @@
   </Target>
 
   <!-- The check state is in State/ (umpire.paths.state of the root .umpireconfig, default State). The analyzer writes the
-       facts file of each project in State/Facts/. The build job writes State/Definitions/ and State/Stamps/. The optional
+       facts file of each project in State/Facts/. The build job writes State/Definitions/. The optional
        property UmpireStateFolder gives another State/ folder (the engine option state). -->
   <Target Name="UmpireCheck" AfterTargets="Build" DependsOnTargets="UmpireDefinitionEntries"
           Condition="'$(UmpireEngine)' == 'true' and '$(UmpireCheck)' != 'false' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
@@ -199,71 +199,6 @@
     </PropertyGroup>
     <Error Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookWarns)' != 'true'" Code="UMP030004" Text="$(_UmpireCrash)" />
     <Warning Condition="'$(_UmpireCrash)' != '' and '$(_UmpireHookWarns)' == 'true'" Code="UMP030004" Text="$(_UmpireCrash)" />
-  </Target>
-
-  <!-- A test project of a block builds after the root project, so the check of the root project read the old facts file of
-       the test project. After its build, the test project runs the check of the root project again, with the same
-       arguments: the engine checks the block again with the new facts of the test project. Thus one build leaves State/
-       stable. MSBuild starts this second run only when a file in Inputs is newer than the marker file: the compiled DLL of
-       the test project, or the output of one of its project references, the transitive references also. The block root is
-       not an input, because its facts are current before the first run. Thus a build that does not compile the test
-       project starts the engine one time. A library that the root project also references is an input: its compile starts
-       the second run, which is not necessary, but safe. The target writes the marker file in the intermediate folder of the
-       test project after the run. Each state of the marker is safe: with no marker, the run starts. A marker that is older
-       than an input starts the run. A run with findings writes the marker, in the mode Warn and in the mode Error: the
-       check of the root project in the next build checks the block again, because a check with findings writes no stamp.
-       A run that cannot start or that stops with a crash (UMP030003 and UMP030004 as errors) writes no marker, so the next
-       build starts the run again. A limit: a project of the block that gives no reference DLL to the test project is not an
-       input, for example a reference with ReferenceOutputAssembly=false. Its compile after the first run starts no second
-       run, and the check of the next build reads its facts. The extra global property gives a new instance of the root
-       project, because MSBuild runs each target one time in one instance. Its value is the name of the test project, so
-       each test project of a block gets its own instance. UmpireCheckAfterTests=false turns it off. -->
-  <PropertyGroup Condition="'$(UmpireTestProject)' == 'true'">
-    <_UmpireCheckAfterTestsMarker>$(IntermediateOutputPath)umpire-check-after-tests.marker</_UmpireCheckAfterTestsMarker>
-  </PropertyGroup>
-  <!-- The marker file is in FileWrites in each build of the test project, also when the second run does not start: else the
-       incremental clean of the build deletes it. dotnet clean deletes it. -->
-  <Target Name="_UmpireCheckAfterTestsFileWrites" BeforeTargets="CoreCompile" Condition="'$(UmpireTestProject)' == 'true'">
-    <ItemGroup>
-      <FileWrites Include="$(_UmpireCheckAfterTestsMarker)" />
-    </ItemGroup>
-  </Target>
-  <!-- MSBuild reads Inputs before it runs the target, so a target before it makes the list. -->
-  <Target Name="_UmpireCheckAfterTestsInputs">
-    <PropertyGroup>
-      <_UmpireBlockRootDir>$([MSBuild]::NormalizeDirectory('$(_UmpireBlockRoot)'))</_UmpireBlockRootDir>
-    </PropertyGroup>
-    <ItemGroup>
-      <_UmpireBlockRootReference Include="@(_MSBuildProjectReferenceExistent)"
-                                 Condition="'%(_MSBuildProjectReferenceExistent.RootDir)%(_MSBuildProjectReferenceExistent.Directory)' == '$(_UmpireBlockRootDir)'" />
-      <_UmpireReferenceOutput Include="@(ReferencePath)" Condition="'%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference'" />
-      <_UmpireReferenceOutput>
-        <UmpireOutput>%(_UmpireReferenceOutput.FullPath)</UmpireOutput>
-      </_UmpireReferenceOutput>
-      <_UmpireReferenceProject Include="@(_UmpireReferenceOutput->'%(MSBuildSourceProjectFile)')" />
-      <_UmpireCheckAfterTestsInput Include="@(IntermediateAssembly->'%(FullPath)')" />
-      <_UmpireCheckAfterTestsInput Include="@(_UmpireReferenceProject->'%(UmpireOutput)')"
-                                   Condition="'%(_UmpireReferenceProject.RootDir)%(_UmpireReferenceProject.Directory)' != '$(_UmpireBlockRootDir)'" />
-    </ItemGroup>
-  </Target>
-  <Target Name="_UmpireCheckAfterTests" AfterTargets="Build" DependsOnTargets="_UmpireCheckAfterTestsInputs"
-          Inputs="@(_UmpireCheckAfterTestsInput)" Outputs="$(_UmpireCheckAfterTestsMarker)"
-          Condition="'$(UmpireTestProject)' == 'true' and '$(UmpireCheck)' != 'false' and '$(UmpireCheckAfterTests)' != 'false' and '$(DesignTimeBuild)' != 'true' and '$(IsCrossTargetingBuild)' != 'true'">
-    <MSBuild Projects="@(_UmpireBlockRootReference)" Targets="UmpireCheck" SkipNonexistentTargets="true" BuildInParallel="false"
-             Properties="%(_UmpireBlockRootReference.SetConfiguration);%(_UmpireBlockRootReference.SetPlatform);%(_UmpireBlockRootReference.SetTargetFramework);_UmpireCheckAfterTests=$(MSBuildProjectName)"
-             RemoveProperties="%(_UmpireBlockRootReference.GlobalPropertiesToRemove)"
-             Condition="'@(_UmpireBlockRootReference)' != ''" />
-    <Touch Files="$(_UmpireCheckAfterTestsMarker)" AlwaysCreate="true" />
-  </Target>
-  <!-- In the instance of the check after the tests, the references of the root project do not get _UmpireCheckAfterTests,
-       so they are the instances that the build already built, and the engine does not check itself again. -->
-  <Target Name="_UmpireCheckAfterTestsReferences" BeforeTargets="AssignProjectConfiguration"
-          Condition="'$(_UmpireCheckAfterTests)' != ''">
-    <ItemGroup>
-      <ProjectReference>
-        <GlobalPropertiesToRemove>%(ProjectReference.GlobalPropertiesToRemove);_UmpireCheckAfterTests</GlobalPropertiesToRemove>
-      </ProjectReference>
-    </ItemGroup>
   </Target>
 
   <!-- umpire check gives its project in UmpireCheckProject. If that project does not run UmpireCheck, the build fails, so

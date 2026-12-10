@@ -19,7 +19,7 @@ flowchart LR
 | `Umpire.Architecture` | `src/architecture/` | The definition API and the plain data of its compiled form. No DLL reader |
 | `Umpire.Vsa` | `src/packs/Vsa/Definition/` | `VsaDefinition` and the VSA layers (`Concepts/`). No DLL reader |
 | `Umpire.Engine.Versions` | `src/engine/Versions/` | The version check (`UMP030401`). The engine app and the `umpire` tool bundle it |
-| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Changes, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL files (no PDB), each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the facts files of the compile. Its root project `src/engine/Engine.csproj` is not a package |
+| Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`). The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL files (no PDB), each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the facts files of the compile. Its root project `src/engine/Engine.csproj` is not a package |
 | Console entry | `src/engine/Entries/Console/` | `net8.0` executable `umpire-engine`: `EngineConsoleHost`, `ConsoleReport`, `HookMismatch` and `DefinitionSource` (`AppLoader`, an `AssemblyLoadContext`). The package `Umpire.Engine` holds it in `tools/net8.0/` |
 | Analyzer entry | `src/engine/Entries/Analyzer/` | `netstandard2.0` Roslyn analyzer `Umpire.Engine.Analyzer`: `EngineAnalyzer`, `CompileHost` (an `AppHost` with a scope for each send), the fact readers of the compile job in `Facts/`. The package `Umpire.Engine` holds it in `analyzers/dotnet/cs/` |
 
@@ -515,9 +515,9 @@ The engine knows no host build system. A host that compiles the app in its own w
 | Key | Flag | Default | Effect |
 |---|---|---|---|
 | `umpire.check.references` | `--references` | None | More folders of DLLs. The engine reads them as it reads `--bin`: a DLL with source files under the block is app code, and each DLL resolves the types of the others |
-| `umpire.check.ignored_folders` | `--ignoredfolders` | None | Folders of the block (relative paths) that hold no app code, for example a package cache. The change check does not read them |
+| `umpire.check.ignored_folders` | `--ignoredfolders` | None | Folders of the block (relative paths) that hold no app code, for example a package cache. The check does not read them |
 | `umpire.check.project_checks` | `--projectchecks` | `true` | `false` stops the project checks (`UMP030305`, `UMP030306`), for example for project files that the host writes |
-| None | `--definitions` | None | The definition DLLs of the app, as folders or DLL files. The build gives the entries of the target `UmpireDefinitionEntries`. The engine reads them in addition to `--bin`, with no `System.*`, `Microsoft.Extensions.*` or `Microsoft.AspNetCore.*` DLL and no DLL that `--bin` has. The build job, the check job and the stamp read them |
+| None | `--definitions` | None | The definition DLLs of the app, as folders or DLL files. The build gives the entries of the target `UmpireDefinitionEntries`. The engine reads them in addition to `--bin`, with no `System.*`, `Microsoft.Extensions.*` or `Microsoft.AspNetCore.*` DLL and no DLL that `--bin` has. The build job and the check job read them |
 
 | Case | Result |
 |---|---|
@@ -559,7 +559,6 @@ umpire-engine jobs check --project <root> --block <block> --bin <output> [--mode
 
 umpire-engine jobs build --project <root> --block <block> --bin <output> [--state <State folder>] [--libraryroot <src folder>] [--mode Error]
 ├─ 3 Blocks
-├─ 2 Changes    for each block: same input hash as State/Stamps/<path>.stamp → the check of the block stops (UMP030202)
 ├─ 4 Versions
 ├─ 5 LoadApp
 ├─ 7 ExportModel writes State/Definitions/<FullTypeName>.definition.json
@@ -583,25 +582,13 @@ A job is one call of the engine: one request, one input and one report. The word
 | Mode `Warn` | The default | Each run with no other source |
 | Check on or off | `-p:UmpireCheck=false`: the hook and the type check of the compile (`build_property.UmpireCheck`) | One build |
 
-In the mode `Warn`, each error is a warning, also the codes of the group `00` and of the groups `02` to `05`. The findings of the Build operation (compiler errors and `UMP030101`) stay errors. A mode value that is not valid and a `.umpireconfig` that is not valid TOML give the default mode. An error line fails the build, and a warning line does not.
+In the mode `Warn`, each error is a warning, also the codes of the group `00` and of the groups `03` to `05`. The findings of the Build operation (compiler errors and `UMP030101`) stay errors. A mode value that is not valid and a `.umpireconfig` that is not valid TOML give the default mode. An error line fails the build, and a warning line does not.
 
 `src/packages/Umpire/build/Umpire.Codes.props` is the one list of the Umpire codes. The package `Umpire` adds it to `WarningsNotAsErrors` and `MSBuildWarningsNotAsErrors`, so `TreatWarningsAsErrors` and `-warnaserror` do not make a warning an error. A code in `WarningsAsErrors` of the project stays an error. This repository uses the mode `Error` (`UmpireCheckMode` in the root `Directory.Build.props`).
 
 The compile job of the analyzer entry gets the text of `.umpireconfig` from the compiler (see "Rule files" in `architecture-rules.md`), so no operation runs before the compile. The Build operation of the check job builds with `-p:UmpireCheck=false`, so a manual run checks one time. If the Build operation fails, the check job skips the other operations. If the engine file does not exist, for example because the restore is not complete, the hook gives `UMP030003`. If the engine crashes, the hook gives `UMP030004`: the exit code is not 0, and it is not 1 with a finding line. The two codes are errors, and warnings with `-p:UmpireCheckMode=Warn`. The hook does not read `.umpireconfig`, so the key `umpire.check.mode` does not change them. Only the executable project in the block root runs the hook. In source mode (this repository), the hook runs the engine of the source build: the engine checks itself with its own `TargetPath`, and each other root project gets a `ProjectReference` to `src/engine/Engine.csproj` with no assembly, so the engine builds first. `tests/Fixtures/` sets `UmpireCheck=false`.
 
-The Changes operation runs for each block, after Blocks. It makes the SHA-256 hash of each input that the check of the block reads:
-
-| Input | Value |
-|---|---|
-| Engine | The entry assembly MVID and the content hash of each `Umpire*.dll` next to the engine |
-| Run | Used block or not, `--skip`, the references (relative to the job root), the ignored folders, the project checks |
-| Target | The check entry of the block (`BlockEntry.Key`, for example `App` or `Definition: <type>`) |
-| Definition data | The hash of the definition file in `State/Definitions/` that the check uses (`StateModel.DefinitionNameOf`) |
-| Facts | The hash of each facts file in `State/Facts/` (all blocks), sorted by file name. |
-| Config | The root and the nearest `.umpireconfig` of the block, each `.umpireconfig` below the block (inner blocks), and the nearest and the root `.umpireconfig` of the job folder. The name is the path relative to the job root |
-| Bin | The content hash of the app DLLs of the block, of each bin DLL with a definition type or with the assembly of the check entry, and of each definition DLL of `--definitions`. The Umpire package versions of the project files and of `*.deps.json` in the bin. The definition folders with source below the block and the own definition folder |
-
-The job root is the folder of the root config of the job folder, else the folder above `State/`. All stamp paths and names use the job root, also for a used block with its own root config in the job root. A used block outside the job root with its own root config reads its facts and writes its definition in its own `State/`, and it gets no stamp: each job checks it (see "Blocks and check entries"). PR 4.4 decides if these stamps come back. CRLF counts as LF. A file that cannot be read gives a new random value, so the block is checked. The mode and the outer `--block` are not inputs. If the saved `path` and `value` are equal to the current ones, the check of the block does not run (`UMP030202`). The check writes the stamp only after a check with no error and no warning, so a skip hides no finding. The write keeps the inputs that the compare read, and reads again only the definition file, because ExportModel can write it. With no State folder, no block is skipped and no stamp is written. Before the compare, the operation deletes each stamp whose folder does not exist.
+The job root is the folder of the root config of the job folder, else the folder above `State/`. A used block outside the job root with its own root config reads its facts and writes its definition in its own `State/` (see "Blocks and check entries"). Each run checks each block: the engine keeps no result of an earlier run.
 
 ### State files
 
@@ -610,15 +597,13 @@ All check state is in one folder `State/` at the root of the app. A build of the
 ```text
 State/
 ├─ Definitions/  <FullTypeName>.definition.json  one file for each architecture
-├─ Facts/        <Assembly>.facts.json           one file for each assembly
-└─ Stamps/       <path>.stamp                    one file for each checked folder
+└─ Facts/        <Assembly>.facts.json           one file for each assembly
 ```
 
 | Folder | Contains | Only writer |
 |---|---|---|
 | `Definitions/` | The definition data (version 9) and its `id` | ExportModel of `jobs build` (`DefinitionFile.Write`) |
 | `Facts/` | The facts of a project (version 8) with its `id`, paths relative to the job root | The analyzer entry, at the end of a compile |
-| `Stamps/` | The stamp of each checked folder: `value` and `id` (the folder path) | The check, after a clean check |
 
 **The State folder.**
 
@@ -632,7 +617,7 @@ State/
 
 The root config is the first `.umpireconfig` upward that sets `umpire.paths.state`. If no file sets the key, the root config is the topmost `.umpireconfig` that the search finds. Nested blocks share one `State/` at the root. The check finds the block of a facts file: the nearest `.umpireconfig` from the project folder up, relative to the folder of the root config (see `data-model.md`).
 
-`umpire.paths.facts`, `umpire.paths.definitions` and `umpire.paths.stamps` give the folder of each file kind, relative to the State folder. The defaults are `Facts`, `Definitions` and `Stamps`. The file names do not change. `StateLayout.For` takes these keys from the root config that owns the State folder.
+`umpire.paths.facts` and `umpire.paths.definitions` give the folder of each file kind, relative to the State folder. The defaults are `Facts` and `Definitions`. The file names do not change. `StateLayout.For` takes these keys from the root config that owns the State folder.
 
 **Ignored folders.** One policy, `IgnoredFolders` (namespace `Umpire.IO`), decides which folders the engine and the analyzer do not read. `RootConfig.IgnoredIn(folder, list)` makes it for a block. A folder is ignored if one of these rules applies:
 
@@ -655,7 +640,7 @@ umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the arch
 
 - **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 9, in `data`, and the full type name in `id` (see "Definition file" in `check-model.md`). `data.kernel` is the index of the `TKernel` type of `Definition<TKernel>` in `types`. The data has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
 - **Facts file name.** The name is `<Assembly>.facts.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.facts.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one facts file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a facts file (see "Analyzer" in `check-model.md`).
-- **Stamp file.** The name comes from the folder path relative to the job root (see the Changes operation above). For a path with only letters, digits, `_`, `-`, spaces and `/`, each `/` becomes `.`, for example `src.engine.stamp`. The job root has `root.stamp`. Each other path (a `.` in a folder name, `..` segments, another drive, or the folder name `root`) also gets `-` and the first 8 hex characters of the SHA-256 hash of the path, for example `...packs.Vsa-<hash>.stamp` for `../packs/Vsa`. A character that a file name cannot have becomes `_`. The file holds one JSON object: `value` (the hex SHA-256 hash of the inputs) and `id` (the path relative to the job root, `/` separators, `.` for the root). The compare uses both fields. `StampFiles.Write` writes it with `JsonFileRepository`: a fixed property order, LF and no BOM. Only the save of a project facts file touches an unchanged file. The other writers keep its time.
+- **File times.** The save of a project facts file and the save of a definition file also set the time of an unchanged file. The other writers keep its time.
 
 **Architecture of a block.**
 
@@ -680,7 +665,7 @@ The clean step is `StateFiles.Clean`. CheckBlock runs it at the start of each ch
 
 **State in git.**
 
-Keep all of `State/` in git, the stamps too. The engine writes no `.gitignore`. This repository also keeps its `State/` folders in git (#463 observes the result).
+Keep all of `State/` in git. The engine writes no `.gitignore`. This repository also keeps its `State/` folders in git (#463 observes the result).
 
 **Other rules.**
 
@@ -737,7 +722,7 @@ LoadApp uses the order of this table. The analyzer uses another order (see "Arch
 
 ### Engine codes
 
-Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation command gives its group with a constant (`public const int Group = 2;`), and `OperationCode.Of(Command.Group, n)` makes its codes. Each operation command also holds its codes, for example `LoadAppCommand.NoAppClass`.
+Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation command gives its group with a constant (`public const int Group = 3;`), and `OperationCode.Of(Command.Group, n)` makes its codes. Each operation command also holds its codes, for example `LoadAppCommand.NoAppClass`.
 
 The table gives the severity in the mode `Error`.
 
@@ -746,7 +731,6 @@ The table gives the severity in the mode `Error`.
 | `UMP030001` | 00 Run | Error | An operation throws an exception. The job continues |
 | `UMP030002` | 00 Run | Info | An operation is skipped, because an earlier operation failed |
 | `UMP030003` | 00 Run | Error | The hook does not find the engine file. Restore the project again. In source mode, build `src/engine/Entries/Console/Engine.Console.csproj`. Also: the project of `umpire check` (`UmpireCheckProject`) does not run the hook |
-| `UMP030202` | 02 Changes | Info | The block did not change since its last clean check, so its check did not run |
 | `UMP030004` | 00 Run | Error | The engine stops with an exit code that is not 0 and does not report its findings, for example after a crash |
 | `UMP030005` | 00 Run | Info | The hook did not run the check of a root project, because `UmpireCheck=false` or `UmpireEngine=false` turns it off |
 | `UMP030006` | 00 Run | Info | The mode of the run is `Warn`, so each finding is a warning |
@@ -805,8 +789,7 @@ A block is a folder tree of code with one check entry. The check entry names the
 - No check examines the block places: an outer part at the folder of an inner block, or a place folder with no check entry. A place of a block with a body and no folder is the DLL form: its types bind by their PDB path (see "Binding").
 - The check also reads the library facts of the DLLs of the host output that the app DLLs reference, so a base type chain is complete. The check of the block does not check the types of these DLLs.
 - After the check of the block, the run checks each used block with its own definition, the same bin and the same operations (FindBlocks, Versions, LoadApp, ExportModel, CheckBlock). A used block is an inner block, or a block with a check entry in a DLL that the block references through a project reference (`deps.json` type `project`, transitive). A DLL of a package is the block of another repository, so the run skips it. With no `deps.json` (Unity), only the inner blocks are used. A used block outside the job root with its own root config keeps its own `State/`, because the compile of its projects writes their facts there. Example: the framework blocks of `src/architecture/`, `src/framework/` and `src/packs/Vsa/`, which the engine and the tool use. A facts file binds to the block of its nearest `.umpireconfig`. Thus a block with a check entry in code needs its own `.umpireconfig`, else the check has no facts of it and gives `UMP030809`. The projects of the job block do not include the DLLs of its inner blocks. The run does not check the projects of a used block (`UMP0303xx`), and it does not look for the blocks that a used block uses: the reference walk is already transitive.
-- Each checked folder has one stamp in `State/Stamps/` (see "State files"). The Changes operation reads it before the check of the block. The check writes it after a check with no error and no warning. The inputs have the content of the definition DLLs and of the app DLLs of the block, but no bin path. So two bins with the same DLLs share the stamp of a block (`UMP030202`). A stamp that cannot be read counts as no stamp. Delete the stamp file in `State/Stamps/` to check the block again. All blocks under one root config share `State/Stamps/`.
-- The model check of a used block reads the facts files of all projects of the block in `State/Facts/`, also of a project that the host does not reference. The stamp still hashes only the DLLs of the block in the bin of the host (#254, item 2).
+- The model check of a used block reads the facts files of all projects of the block in `State/Facts/`, also of a project that the host does not reference.
 - The expected projects of a block are its project files: the `.asmdef` files if the block has one (Unity), else the `.csproj` files. The operation skips the folders of the inner blocks, the `Definition/` folder, the ignored folders of the run and of the block config, and `Library/` and `Packages/`. A `.csproj` file takes the assembly name of the facts file whose `projectFile` names it, else its file name. A project with no facts file and no DLL in the bin is not expected, for example a test project that the host does not build. An expected project with no facts file gives `UMP030802` (decision Q2 of the T5 plan). The check of the job block reads the facts of the projects in its bin; the check of a used block reads the facts of all its expected projects.
 
 ### Projects of a block
@@ -857,7 +840,7 @@ static CompileHost Start() {
 
 The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckCompilation operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
 
-The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the VSA composition (`LocalRequests`), the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin. `BlockStampTests` checks the bin of `Engine.Tests`, which has the analyzer DLL.
+The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the VSA composition (`LocalRequests`), the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin.
 
 `DataCheck` and the setup findings run only in the build job and in the check job. In the compile job, the check model checks the traits of each type of its project (`AreCheck`). At the end of the compile, `CompileChecks.End` gives the data findings `UMP030802` and `UMP030803` of the project and its references. `CompileHost` has a fixed module list and no module settings, and `CompileHost.Modules()` names each module of the engine assembly (`RunEngineTests`).
 

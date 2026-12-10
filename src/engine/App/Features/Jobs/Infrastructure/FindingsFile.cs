@@ -24,43 +24,32 @@ public static class FindingsFile {
             : bin is { Length: > 0 } && Directory.Exists(bin) ? Path.Combine(bin, Name)
             : null;
 
-    // Blocks: the stamp of each checked block, by its full folder path.
-    public static void Write(
-        string path, string root, IReadOnlyList<Finding> findings, IReadOnlyDictionary<string, string>? blocks = null) {
+    public static void Write(string path, string root, IReadOnlyList<Finding> findings) {
         var repository = RepositoryOf(path);
-        repository.Add(Of(root, findings, blocks ?? new Dictionary<string, string>()));
+        repository.Add(Of(root, findings));
         repository.SaveChangesAsync(CancellationToken.None).GetAwaiter().GetResult();
     }
 
     // Null: no file, or a file that is not an Umpire findings file.
-    public static IReadOnlyList<Finding>? Read(string path) => ReadSaved(path, null)?.Findings;
-
-    public static SavedFindings? ReadSaved(string path, string? root) {
+    public static IReadOnlyList<Finding>? Read(string path) {
         if (RepositoryOf(path).Read(path) is not { Runs.Count: > 0 } log) {
             return null;
         }
         var run = log.Runs[0];
-        // A SARIF file of another tool has no base id ROOT or no Umpire fields: it is not a cache.
+        // A SARIF file of another tool has no base id ROOT or no Umpire fields.
         if (!run.OriginalUriBaseIds.ContainsKey(RootId) || run.Results.Any(r => r.Properties?.Umpire is null)) {
             return null;
         }
-        var stored = RootOf(run);
-        var rootOfMovedClone = root;
-        root = rootOfMovedClone is null || Directory.Exists(stored) ? stored : rootOfMovedClone;
-        var blocks = run.Properties?.Umpire.Blocks ?? new Dictionary<string, string>();
-        return new SavedFindings(
-            [.. run.Results.Select(r => FindingOf(root, r))],
-            blocks.ToDictionary(pair => FolderOf(root, pair.Key), pair => pair.Value, PathText.Comparer));
+        var root = RootOf(run);
+        return [.. run.Results.Select(r => FindingOf(root, r))];
     }
 
-    public static SarifLog Of(string root, IReadOnlyList<Finding> findings, IReadOnlyDictionary<string, string> blocks) {
+    public static SarifLog Of(string root, IReadOnlyList<Finding> findings) {
         var rules = findings.GroupBy(f => f.Code, StringComparer.Ordinal).OrderBy(g => g.Key, StringComparer.Ordinal)
             .Select(g => new Rule(g.Key, new Configuration(LevelOf(g.First().Lowered?.From ?? g.First().Severity))));
         var baseIds = new Dictionary<string, ArtifactLocation> { [RootId] = new(new Uri(Folder(root)).AbsoluteUri) };
         return new SarifLog(SarifVersion, [
-            new Run(new Tool(new Driver(ToolName, VersionOf(), [.. rules])), baseIds, [.. findings.Select(f => ResultOf(root, f))],
-                new RunProperties(new RunUmpire(new SortedDictionary<string, string>(
-                    blocks.ToDictionary(pair => LocationOf(root, pair.Key).Uri, pair => pair.Value), StringComparer.Ordinal)))),
+            new Run(new Tool(new Driver(ToolName, VersionOf(), [.. rules])), baseIds, [.. findings.Select(f => ResultOf(root, f))]),
         ]);
     }
 

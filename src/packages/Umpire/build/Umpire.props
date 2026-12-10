@@ -8,7 +8,7 @@
     <AfterMicrosoftNETSdkTargets>$(AfterMicrosoftNETSdkTargets);$(MSBuildThisFileDirectory)Umpire.After.targets</AfterMicrosoftNETSdkTargets>
   </PropertyGroup>
 
-  <!-- The settings that the framework projects of the repository also use: the no-SHA rule of the State/ stamps and the
+  <!-- The settings that the framework projects of the repository also use: the no-SHA rule of a Debug build and the
        global properties of an own build. The root Directory.Build.props of the repository imports the file first. -->
   <Import Project="$(MSBuildThisFileDirectory)Umpire.Shared.props" Condition="'$(_UmpireSharedProps)' != 'true'" />
 

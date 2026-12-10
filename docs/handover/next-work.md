@@ -54,7 +54,7 @@ Uncertain points of the work. The user reviews them at the end of the plan, not 
 - Each job has its own report type (`BuildJobReport`, `CheckJobReport`, `CompileJobReport`), because `UMP020302` needs the response in the slice of its handler. The two job handlers repeat the same check sequence (about 50 lines), because `Slices/Shared/` cannot send the commands of other modules.
 - The plugin from `Steps` is named `Operations`, not `Jobs`: a feature `Jobs` and a plugin `Jobs` give two module classes with one name.
 - `--stage Build` is removed. A call with no job word gives `UMP030401` with the fix. vsa-unity may call the engine with the old form.
-- `IFactSource<TQuery, TFacts>` has two type parameters. Some file reads stay outside Facts (`TargetRuntime`, `DefinitionFolder`, the Changes hashes, `EntryFiles`).
+- `IFactSource<TQuery, TFacts>` has two type parameters. Some file reads stay outside Facts (`TargetRuntime`, `DefinitionFolder`, `EntryFiles`).
 - `jobs check --model true` gives exit code 1 only for an error. It still needs `--project` and `--bin`.
 - `ArchitectureTest` needs the queries. They are in the kernel definition (`src/framework/Kernel/Definition/Queries/`), so the test base gets them from `Umpire.Definition`.
 - `AppLoader` stays in the console entry, because `AssemblyLoadContext` has no `netstandard2.0` API.

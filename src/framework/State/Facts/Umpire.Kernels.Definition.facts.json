@@ -348,9 +348,6 @@
         "expose:public:'FactsTargetOf(String,String)' System.String@netstandard",
         "expose:public:'Folder' System.String@netstandard",
         "expose:public:'For(String,String)' System.String@netstandard Umpire.Config.StateLayout",
-        "expose:public:'StampExtension' System.String@netstandard",
-        "expose:public:'Stamps' System.String@netstandard",
-        "expose:public:'StampsFolder' System.String@netstandard",
         "expose:public:'Paths' Umpire.Config.StatePaths",
         "use System.IO.Path@netstandard",
         "use System.Linq.Enumerable@netstandard",
@@ -364,7 +361,7 @@
         "kind:class",
         "visibility:internal",
         "sealed",
-        "mutable:members:'State':'Facts':'Definitions':'Stamps':'Artifacts'"
+        "mutable:members:'State':'Facts':'Definitions':'Artifacts'"
       ],
       "relations": [
         "base System.Object@netstandard",
@@ -372,7 +369,6 @@
         "expose:public:'Artifacts' System.String@netstandard",
         "expose:public:'Definitions' System.String@netstandard",
         "expose:public:'Facts' System.String@netstandard",
-        "expose:public:'Stamps' System.String@netstandard",
         "expose:public:'State' System.String@netstandard",
         "expose:public:'Of(UmpireConfig)' Umpire.Config.StatePaths Umpire.Config.UmpireConfig@Umpire.Config",
         "use Umpire.Config.ConfigKey@Umpire.Config",

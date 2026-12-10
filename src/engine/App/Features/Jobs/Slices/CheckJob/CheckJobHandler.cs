@@ -3,8 +3,6 @@ namespace Jobs.Slices.CheckJob;
 using Blocks.Domain.Shared;
 using Blocks.Slices.FindBlocks;
 using Build.Slices.BuildApp;
-using Changes.Slices.FindBlockStamp;
-using Changes.Slices.WriteBlockStamp;
 using Jobs.Infrastructure;
 using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
@@ -18,8 +16,6 @@ using Versions.Slices.CheckVersions;
 
 sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
     : RequestHandler<CheckJobRequest, CheckJobReport> {
-    FindingsCache cache = null!;
-
     public override async Task<Result<CheckJobReport>> HandleAsync(IEnvelope<CheckJobRequest> envelope) {
         var given = envelope.Message;
         ReportMode configured;
@@ -36,13 +32,13 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             var command = new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode);
             var model = await bus.Publish(command, envelope.Cancellation);
             var mode = model.IsSuccess ? model.Value.Mode : configured;
-            var onlyExplicitFindingsFile = FindingsCache.Of(log, given.Findings, "", given.Folder);
-            return onlyExplicitFindingsFile.Save(new CheckJobReport(mode, [.. log.Findings]));
+            return JobFindingsFile.Of(given.Findings, given.Bin, given.Folder)
+                .Save(new CheckJobReport(mode, [.. log.Findings]));
         }
         var job = given with { Mode = configured };
         options.FailFast = job.FailFast;
         options.Use(settings, job.State);
-        cache = FindingsCache.Of(log, job.Findings, job.Bin, job.Folder);
+        var findingsFile = JobFindingsFile.Of(job.Findings, job.Bin, job.Folder);
         var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), envelope.Cancellation);
         if (build.IsSuccess && !build.Value.Failed) {
             await Check(job, envelope.Cancellation);
@@ -50,7 +46,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             log.Skip<FindBlocksCommand, FindBlocksResult>();
         }
         log.Add(WarnModeNote(job.Mode!.Value));
-        return cache.Save(new CheckJobReport(job.Mode!.Value, [.. log.Findings]));
+        return findingsFile.Save(new CheckJobReport(job.Mode!.Value, [.. log.Findings]));
     }
 
     static IReadOnlyList<Finding> WarnModeNote(ReportMode mode) => mode == ReportMode.Warn
@@ -72,21 +68,9 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             return [];
         }
         var tree = blocks.Value.Blocks;
-        var run = $"used={find.IsUsed}|skip={job.Skip}|findings={cache.Run}";
-        var stamp = await bus.Publish(new FindBlockStampCommand(tree.Current, blocks.Value.Bin, run), ct);
-        var inputs = stamp.IsSuccess ? stamp.Value.Inputs : null;
-        if (stamp.IsSuccess && stamp.Value.Same && cache.Replay(tree.Current.Folder, inputs!.Value())) {
-            return tree.Used;
-        }
         var before = log.Findings.Count;
         await Check(job, find, blocks.Value, ct);
         log.SetBlockSince(before, tree.Current.Folder);
-        if (inputs is not null && cache.CanStamp(tree.Current.Folder, before)) {
-            var written = await bus.Publish(new WriteBlockStampCommand(tree.Current, inputs), ct);
-            if (written.IsSuccess) {
-                cache.Stamped(tree.Current.Folder, written.Value.Value);
-            }
-        }
         return tree.Used;
     }
 

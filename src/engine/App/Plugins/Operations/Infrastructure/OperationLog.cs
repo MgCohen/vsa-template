@@ -18,8 +18,6 @@ public sealed class OperationLog {
         }
     }
 
-    public bool OnlyInfoSince(int count) => findings.Skip(count).All(f => f.Severity == FindingSeverity.Info);
-
     public Result<TResult> Skip<TOperation, TResult>() where TOperation : IJobOperation {
         var skipped = new Error(
             RunCodes.Skipped, $"{OperationNames.Of(typeof(TOperation))} skipped, because an earlier operation failed.");

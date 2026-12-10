@@ -65,7 +65,7 @@ A new workspace or a new pack needs a reason. Prefer one workspace for a class: 
 | Category | Put it on | The inner loop |
 |---|---|---|
 | `Package` | Each class that packs the framework (`LocalFeed`) or builds a `Workspace` | Skips it |
-| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CommitStampTests` and `SharedCompilerTests` | Skips it |
+| `Build` | Each class that runs MSBuild or `dotnet build` with no local feed: `BundleSourceTests`, `CommitBuildTests` and `SharedCompilerTests` | Skips it |
 | `Browser` | Each class that drives a real browser (`tests/Browser.Tests/`) | Runs it: the smoke test takes about 3 s |
 
 Put the category on the class, not on a single test. A class with no category is a class of the inner loop, so each of its tests must be fast.
@@ -87,10 +87,6 @@ NUnit runs the classes of one test project one after the other, unless a class s
 - in a test that reads the files of a fixture while another test process can change them (for example the parity test and the copy of Notes).
 
 Hold the lock only for the time that the test uses the files.
-
-## KeptStamps
-
-A test that runs the engine in process on a block of the repository writes the `State/Stamps/` files of that block. `KeptStamps.Under(folder)` saves each `State/Stamps/` folder under `folder` and writes it back on `Dispose`. The root `[SetUpFixture]` of Engine.Tests (`KeptStampsFixture`) keeps all stamps of the repository for the whole run. If a new test project runs the engine on a block of the repository, give it the same fixture.
 
 ## Browser tests
 

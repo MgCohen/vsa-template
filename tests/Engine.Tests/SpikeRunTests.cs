@@ -1,6 +1,5 @@
 using Blocks.Slices.FindBlocks;
 using Facts.Infrastructure;
-using Changes.Infrastructure;
 using Tests.Shared;
 
 namespace Engine.Tests;
@@ -14,16 +13,14 @@ public sealed class SpikeRunTests {
     static readonly string[] blocks = [alpha, bravo, charlie];
 
     [Test]
-    public async Task One_run_at_Charlie_with_no_state_folder_reports_each_block_as_not_checked_and_writes_no_stamp() {
-        using var spikeStamps = EngineFixture.Take("Spike");
-        DeleteStamps();
+    public async Task One_run_at_Charlie_with_no_state_folder_reports_each_block_as_not_checked() {
+        using var spikeFixture = EngineFixture.Take("Spike");
 
         var result = await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
 
         var warnings = result.Lines.Where(line => line.Contains(": warning ", StringComparison.Ordinal)).ToList();
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
         Assert.That(warnings, Has.Count.EqualTo(3).And.All.Contains(Umpire.CheckModel.DataCodes.NotChecked));
-        Assert.That(blocks.Select(b => Stamps(b).Length), Is.EqualTo(new[] { 0, 0, 0 }));
     }
 
     [Test]
@@ -37,24 +34,5 @@ public sealed class SpikeRunTests {
         Assert.That(used.Where(blocks.Contains), Is.EquivalentTo(new[] { alpha, bravo }));
     }
 
-    [Test]
-    public async Task A_run_at_Alpha_after_the_run_at_Charlie_with_no_state_folder_skips_no_block() {
-        using var spikeStamps = EngineFixture.Take("Spike");
-        DeleteStamps();
-        await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
-
-        var lower = await RunEngineTests.Run(project: alpha, bin: Bin("Spike.Alpha"));
-
-        Assert.That(lower.Lines, Has.None.Contains("UMP030202"), string.Join(Environment.NewLine, lower.Lines));
-    }
-
     static string Bin(string project) => Path.Combine(spike, "artifacts", "bin", project, Repo.Configuration);
-
-    static string[] Stamps(string block) => RunEngineTests.BlockStampFiles(block);
-
-    static void DeleteStamps() {
-        foreach (var block in blocks) {
-            RunEngineTests.DeleteBlockStamps(block);
-        }
-    }
 }
