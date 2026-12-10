@@ -1,18 +1,20 @@
-# Runs the full test set on each pull request (any base branch), and by hand (workflow_dispatch).
-# A push to main runs no CI: Publish runs the same test step on main before it packs (issue #455).
-# A new push to the same PR stops the run of the old commit. A docs PR runs the tests too: CodeTests reads each *.md file.
+# Runs the full test set on each push to the trunk (integration/stop-1), and by hand (workflow_dispatch).
+# A pull request runs no CI: the worker runs the full set locally before the push, and this run is the net after
+# the merge (docs/workflow.md). A push to main runs no CI: Publish runs the same test step on main before it packs (issue #455).
+# A run of the trunk is never cancelled: each merge keeps its own result.
 name: CI
 
 on:
-  pull_request:
+  push:
+    branches: [integration/stop-1]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   test:

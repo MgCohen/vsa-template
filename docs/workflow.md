@@ -15,13 +15,13 @@ flowchart LR
 
 | # | Who | Step |
 |---|---|---|
-| 1 | Worker | Do all edits of the task. Run no tests during the edits |
-| 2 | Worker | Run the full set (`docs/testing.md`). Correct each failure, then run it again |
+| 1 | Worker | Do all edits of the task. The inner loop is permitted during the edits, and it is not necessary |
+| 2 | Worker | Run the full set (`docs/testing.md`). Correct each failure, then run it again. A change of only documents needs no run |
 | 3 | Worker | Push, and open the pull request into the trunk |
 | 4 | Parent | Start one review agent at once |
-| 5 | Worker | Correct the review findings in the same pull request, in one push. If a file other than a document changed, run the full set again before the push |
-| 6 | Parent | Merge when the review has no open finding and the last full set of the worker is green |
-| 7 | Parent | Read the CI run of the trunk after the merge. If it is red, the next task is its correction |
+| 5 | Worker | Correct the review findings in the same pull request, in one push. If the correction changes a file other than a document, run the full set again before the push |
+| 6 | Parent | Merge when the review has no open finding, the last full set of the worker is green, and the last complete CI run of the trunk is not red |
+| 7 | Parent | Read the CI run of the trunk after the merge. If it is red, see "Rules" |
 
 The worker is the session that does the task. The parent is the session or the person that gave the task.
 
@@ -29,18 +29,18 @@ The worker is the session that does the task. The parent is the session or the p
 
 | Moment | Gate |
 |---|---|
-| During the edits | None |
+| During the edits | None. The inner loop is permitted |
 | Before each push | Full set, locally. A change of only documents needs no run |
 | After the push | The review |
 | After the merge | CI on the trunk. Nobody waits for it |
-| Before a merge into `main` | Green CI |
+| Before a merge into `main` | The CI run of the trunk commit is green |
 
 ## Rules
 
-- The full set runs on this machine in about 2 minutes, and CI needs about 9 minutes for the same tests. So the local full set is the gate, and CI is the net: it adds Linux and .NET 8.
+- The full set runs on this machine in about 2 minutes, and CI needs about 9 minutes for the same tests. So the local full set is the gate for a push. CI is the net: it runs on each push to the trunk, it adds Linux and .NET 8, and it is the gate for the next merge and for `main`. A pull request has no CI run.
 - A red CI run of the trunk stops other merges. Run its failed job again one time (`gh run rerun <run> --failed`). If it stays red, correct it first.
 - The inner loop (`docs/testing.md`) is not a gate. Use it for a fast answer during the work.
-- A second full set of a commit that passed is not permitted. This applies to each script, each branch level and each session.
+- A second local full set of a commit that passed is not permitted. This applies to each script, each branch level and each session.
 - One pull request has one review. The reviewer reads the diff against the task, and gives each finding with a file and a line.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
 - Each pull request holds the `State/` files of its own build: after the build, `git status` shows no change in a `State/` folder. CI fails a commit if its build changes a `State/` file. Never edit a `State/` file by hand.

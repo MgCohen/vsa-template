@@ -1,6 +1,6 @@
 # Testing
 
-This guide gives each gate of the repository: what it proves, what it cannot find, and what to do with its result. It also tells you how to choose the kind of a new test. The moment of each gate is in `docs/workflow.md`. The check groups are in `docs/checks.md`.
+This guide gives each gate of the repository and the inner loop: what it proves, what it cannot find, and what to do with its result. It also tells you how to choose the kind of a new test. The moment of each gate is in `docs/workflow.md`. The check groups are in `docs/checks.md`.
 
 ## Gates
 
@@ -9,7 +9,7 @@ A gate is a run that can stop a push or a merge: if it fails, the change does no
 | Gate | Purpose | Time |
 |---|---|---|
 | Full set | The change broke no logic, and the packages work in a consumer build | 2 min, local |
-| CI | The commit passes from a clean Linux clone | 9 min, after the merge |
+| CI | The trunk commit passes from a clean Linux clone. The gate for the next merge and for `main` | 9 min, after the merge |
 | Review | The change agrees with the task | 2 to 10 min |
 
 ### Inner loop
@@ -50,13 +50,13 @@ The first build test packs all packages one time into a feed in the temporary fo
 
 | Part | Content |
 |---|---|
-| Runs | `ci.yml` on each pull request: the build, the State step and the full set, on Linux with a .NET 8 folder |
-| Needs | A pull request, or a push to the trunk. Nobody waits for the run of a pull request: the run of the trunk after the merge is the net |
+| Runs | `ci.yml` on each push to the trunk: the build, the State step and the full set, on Linux with a .NET 8 folder |
+| Needs | A merge into the trunk. A pull request has no CI run, and nobody waits for the run of the trunk |
 | Finds | All that the full set finds, a `State/` file that is not current, a fault of path case, a fault on .NET 8 |
 | Cannot find | A fault that only Windows shows in a build test. A fault of design |
 
 ```bash
-gh pr checks <pr> --watch
+gh run list --workflow ci.yml --branch integration/stop-1 --limit 1
 gh run view <run> --log-failed
 ```
 

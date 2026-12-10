@@ -21,7 +21,7 @@ The first three groups run in the compiler. The engine runs the others after the
 
 ## Groups that are tests
 
-| Group | Purpose | Gate |
+| Group | Purpose | Fastest set |
 |---|---|---|
 | Unit tests | Logic of the framework and the engine | Inner loop |
 | Definition tests | A type binds to the correct part | Inner loop |
@@ -53,7 +53,7 @@ The tests of the code rules are in `tests/Rules.Tests/AnalyzerTests.cs`, with th
 | Build of a root project | The same, then the engine: model checks and operation findings | `State/Definitions/` |
 | `-p:UmpireCheck=false` | Compiler, .NET analyzers, code rules, the facts writer. No type check and no engine | `State/Facts/` |
 | `umpire check` | A build of the app, then the engine | The same as a build |
-| A test command | The test groups of its gate. The inner loop starts no compiler. The build tests build in temporary folders | Nothing in the repository |
+| A test command | The test groups of its set. A test run with `--no-build` starts no compiler. The build tests build in temporary folders | Nothing in the repository |
 
 A build of `Umpire.slnx` starts the engine 3 times: for `src/engine/Entries/Console/Engine.Console.csproj`, `src/tooling/Umpire.Cli.csproj` and `src/tooling/Templates/SampleApp.csproj`. The fixtures in `tests/Fixtures/` set `UmpireCheck=false`.
 
