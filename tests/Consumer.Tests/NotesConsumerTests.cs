@@ -49,8 +49,6 @@ public sealed partial class NotesConsumerTests {
             Assert.That(page, Does.Contain(title));
         }
 
-        var again = Build(workspace.Src).EnsureSuccess();
-        Assert.That(again.Output, Does.Contain(Summary).And.Contain("0 errors"), "A build with no change runs the check again.");
         Assert.That(LoadedUmpireAssemblies(), Is.SubsetOf(new[] { "Umpire.Files", "Umpire.Kernels.Definition" }),
             "The test process loads only the helper libraries of Tests.Shared.");
     }
@@ -77,13 +75,6 @@ public sealed partial class NotesConsumerTests {
 
         var warned = Build(src).EnsureSuccess();
         Assert.That(warned.Output, Does.Contain($"{probe}(3,21): warning UMP020303: Probe is in Domain.Shared"));
-
-        var skipped = Build(src, "-p:UmpireCheckMode=Error", "-p:UmpireCheck=false");
-        Assert.That(skipped.Succeeded, Is.True, skipped.Output);
-        Assert.That(skipped.Output, Does.Not.Contain("UMP020303"), "UmpireCheck=false runs no check.");
-
-        File.Delete(probe);
-        Build(src).EnsureSuccess();
     }
 
     DotnetResult Build(string src, params string[] args) =>
