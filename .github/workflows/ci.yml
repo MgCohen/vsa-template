@@ -23,6 +23,8 @@ jobs:
     env:
       # The .NET 8 tests (Net8EngineTests, AnalyzerLoadTests, ArchiveTests) need a dotnet folder with only .NET 8.
       UMPIRE_NET8_DOTNET_ROOT: ${{ github.workspace }}/../dotnet8
+      # The NuGet packages and the repository share only the root, as in a cloud session (issue 732).
+      NUGET_PACKAGES: /tmp/nuget/packages
     steps:
       - uses: actions/checkout@v4
 
@@ -34,7 +36,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: |
-            ~/.nuget/packages
+            /tmp/nuget/packages
             ~/.cache/ms-playwright
           key: test-${{ runner.os }}-${{ hashFiles('global.json', 'Directory.Packages.props') }}
           restore-keys: test-${{ runner.os }}-

@@ -316,6 +316,53 @@ public sealed class BlocksTests {
     }
 
     [Test]
+    public void Two_sources_that_share_only_the_root_have_no_source_folder() {
+        var root = Path.GetPathRoot(Path.GetFullPath("."))!;
+        var sources = new[] { Path.Combine(root, "one", "A.cs"), Path.Combine(root, "two", "B.cs") }
+            .Select(file => new Umpire.Architecture.Source(file, 1));
+
+        Assert.That(BinReader.SourceFolder(sources), Is.Null);
+    }
+
+    [Test]
+    public void The_source_folder_of_a_library_skips_the_sources_of_a_package_in_the_global_packages_folder() {
+        var root = Path.GetPathRoot(Path.GetFullPath("."))!;
+        var project = Path.Combine(root, "repo", "src", "Lib");
+        var package = Path.Combine(Dotnet.GlobalPackages, "polyfill", "1.0.0", "contentFiles", "cs", "Polyfill.cs");
+        var sources = new[] { Path.Combine(project, "A.cs"), Path.Combine(project, "Sub", "B.cs"), package }
+            .Select(file => new Umpire.Architecture.Source(file, 1));
+
+        Assert.That(BinReader.SourceFolder(sources), Is.EqualTo(project));
+    }
+
+    [Test]
+    public void A_library_with_only_package_sources_has_no_source_folder() {
+        var package = Path.Combine(Dotnet.GlobalPackages, "polyfill", "1.0.0", "contentFiles", "cs");
+        var sources = new[] { Path.Combine(package, "A.cs"), Path.Combine(package, "Sub", "B.cs") }
+            .Select(file => new Umpire.Architecture.Source(file, 1));
+
+        Assert.That(BinReader.SourceFolder(sources), Is.Null);
+    }
+
+    [Test]
+    public void A_folder_whose_name_starts_with_the_packages_folder_name_is_not_a_package_folder() {
+        var project = Path.Combine(Path.GetFullPath(Dotnet.GlobalPackages) + "2", "Lib");
+        var sources = new[] { Path.Combine(project, "A.cs"), Path.Combine(project, "Sub", "B.cs") }
+            .Select(file => new Umpire.Architecture.Source(file, 1));
+
+        Assert.That(BinReader.SourceFolder(sources), Is.EqualTo(project));
+    }
+
+    [Test]
+    public void A_source_directly_in_the_root_gives_no_source_folder() {
+        var root = Path.GetPathRoot(Path.GetFullPath("."))!;
+        var sources = new[] { Path.Combine(root, "A.cs"), Path.Combine(root, "one", "B.cs") }
+            .Select(file => new Umpire.Architecture.Source(file, 1));
+
+        Assert.That(BinReader.SourceFolder(sources), Is.Null);
+    }
+
+    [Test]
     public void A_skipped_assembly_is_not_a_referenced_dll() {
         var app = Index.AppDlls(Fixture, ["Lib"]);
 
