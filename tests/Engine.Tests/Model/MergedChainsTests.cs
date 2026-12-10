@@ -40,6 +40,14 @@ public sealed class MergedChainsTests {
         });
     }
 
+    [Test]
+    public void A_library_type_with_no_path_gives_no_chain() {
+        var library = ProjectFacts.Of("First", [], [new FactsEntry(new Umpire.Architecture.TypeRef(Concept.FullName, "First"), true, [], FactsTags.None,
+            [new Umpire.Architecture.Relation(Umpire.Architecture.RelationKind.Base, new Umpire.Architecture.TypeRef("Sample.Base", "First"), [])])]);
+
+        Assert.That(new MergedChains([], _ => library, null).BasesOf(Concept), Is.Null);
+    }
+
     static MergedChains Chains(IReadOnlyList<ProjectFacts> facts, IConceptChains? given) =>
         new(TypeMerge.Of(facts.Select(s => LoadedFacts.Of(".", s)), null).Types, _ => null, given);
 
