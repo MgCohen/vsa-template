@@ -716,7 +716,7 @@
       },
       {
         "selection": "Entries",
-        "verb": "use Blocks.Module depth:self Contracts.Requests Kernel depth:self MessagesParts.Contracts"
+        "verb": "use Blocks.Module depth:self Contracts.Requests MessagesParts.Contracts"
       },
       {
         "selection": "Pack",
