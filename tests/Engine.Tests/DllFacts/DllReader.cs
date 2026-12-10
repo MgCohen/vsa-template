@@ -49,7 +49,7 @@ sealed class DllReader : IDisposable {
         var types = new List<DllType>();
         foreach (var type in Types(assembly)) {
             var fullName = ReflectionShapes.FullName(type);
-            if (IsUserType(type, fullName) && sources.TryGetValue(fullName, out var source) && Read(type, dllContext, source) is { } read) {
+            if (IsUserType(type, fullName) && sources.TryGetValue(fullName, out var source) && Read(type, dllContext, source.File) is { } read) {
                 types.Add(read);
             }
         }
@@ -58,9 +58,9 @@ sealed class DllReader : IDisposable {
         return new DllFacts(name, dll, [.. files], types);
     }
 
-    static DllType? Read(Type type, DllContext context, Umpire.Architecture.Source source) {
+    static DllType? Read(Type type, DllContext context, string file) {
         try {
-            return new DllTypeReader(type, context, source).Read();
+            return new DllTypeReader(type, context, file).Read();
         } catch (Exception e) when (IsLoadProblem(e)) {
             return null;
         }

@@ -45,5 +45,4 @@ sealed class CheckedApp {
     public FactsEntry FactsOf(string fullName) => App.Model.Inputs.Facts
         .SelectMany(f => f.ProjectFacts.Local).First(t => t.Paths.Count > 0 && t.Ref.FullName == fullName);
 
-    public DllType Fact(string fullName) => Facts.SelectMany(f => f.Types).First(t => t.Name.FullName == fullName);
 }

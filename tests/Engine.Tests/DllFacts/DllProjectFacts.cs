@@ -21,7 +21,7 @@ public static class DllProjectFacts {
         Rows(dll, TypesOf(dll, new HashSet<string>(StringComparer.Ordinal)), block, true);
 
     static IReadOnlyList<DllType> TypesOf(DllFacts dll, HashSet<string> seen) =>
-        [.. dll.Types.Where(t => Path.IsPathRooted(t.Source.File) && seen.Add(t.Name.FullName))];
+        [.. dll.Types.Where(t => Path.IsPathRooted(t.File) && seen.Add(t.Name.FullName))];
 
     static ProjectFacts Rows(DllFacts dll, IReadOnlyList<DllType> types, string block, bool isLibrary) {
         var sources = dll.Files.Where(f => Path.IsPathRooted(f.Path)).Select(f => BlockPath.Full(f.Path));
@@ -103,21 +103,21 @@ public static class DllProjectFacts {
     static bool IsPublic(DllAccess access) => access is DllAccess.Public or DllAccess.Protected or DllAccess.ProtectedInternal;
 
     static bool IsExposed(DllMember member, TypeName owner) =>
-        !member.Traits.IsImplicit && !FactsRows.IsCompilerMade(member.Name) && member.Implements.All(i => i.Assembly == owner.Assembly);
+        !member.IsImplicit && !FactsRows.IsCompilerMade(member.Name) && member.Implements.All(i => i.Assembly == owner.Assembly);
 
     static string Display(DllMember member) => member.Kind is DllMemberKind.Field or DllMemberKind.Property or DllMemberKind.Event
         ? member.Name
         : $"{(member.Kind == DllMemberKind.Constructor ? Constructor : member.Name)}("
-            + $"{string.Join(",", member.Parameters.Select(p => p.Passing is null ? p.Type.Text : p.Type.Text + "&"))})";
+            + $"{string.Join(",", member.Parameters.Select(p => p.IsByRef ? p.Type.Text + "&" : p.Type.Text))})";
 
     static IEnumerable<TypeName> Targets(DllMember member) =>
         (member.Type?.Types ?? []).Concat(member.Parameters.SelectMany(p => p.Type.Types)).Select(Name);
 
     static IEnumerable<Entry> Entries(DllType type) {
-        var primary = BlockPath.Full(type.Source.File);
+        var primary = BlockPath.Full(type.File);
         var byFile = type.Uses.GroupBy(u => Path.IsPathRooted(u.File) ? BlockPath.Full(u.File) : primary, StringComparer.OrdinalIgnoreCase)
             .ToList();
-        yield return new Entry(type.Source.File, type, true,
+        yield return new Entry(type.File, type, true,
             [.. byFile.Where(g => string.Equals(g.Key, primary, StringComparison.OrdinalIgnoreCase)).SelectMany(g => g)]);
         foreach (var other in byFile.Where(g => !string.Equals(g.Key, primary, StringComparison.OrdinalIgnoreCase))) {
             yield return new Entry(other.Key, type, false, [.. other]);
