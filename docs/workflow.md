@@ -31,15 +31,18 @@ The worker is the session that does the task. The parent is the session or the p
 |---|---|
 | During the edits | None |
 | Before each push | Inner loop |
-| Before a push that changes a build input | Full set, locally, one time for each such push |
+| Before a push that changes a build input or a build test | Full set, locally, one time for each such push |
 | After the push | CI and the review |
 | After a CI failure | None: run the failed class locally |
 
-A build input is a file whose faults only the build tests can find. This command prints the build inputs of a change:
+A build input is a file whose faults only the build tests can find. A build test is a class with the category `Package` or `Build`: the inner loop does not run it. The first command prints the build inputs of a change, and the second command prints its build tests:
 
 ```bash
 git diff --name-only origin/integration/stop-1...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built|Fixtures/Notes)/|^scripts/archive/|^solution\.cs$|\.csproj$'
+git diff --name-only origin/integration/stop-1...HEAD -- tests | xargs grep -lE 'Category\("(Package|Build)"\)' 2>/dev/null
 ```
+
+A deleted build test file does not show in the second command. A change that deletes one also gets the full set.
 
 ## Rules
 
