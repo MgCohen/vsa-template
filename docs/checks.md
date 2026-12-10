@@ -4,7 +4,7 @@ This guide lists each check group of the repository: its purpose, the place of i
 
 ## Groups that check the code in a build
 
-The first three groups run in the compiler. The engine runs the others after the build of a root project.
+The first three groups run in the compiler. The engine runs the others after the build of a root project. One model check, the trait check (`UMP020303`), also runs in the compiler as the type check of the compile.
 
 | Group | Purpose | Codes | Runs in |
 |---|---|---|---|
@@ -13,8 +13,8 @@ The first three groups run in the compiler. The engine runs the others after the
 | Code rules | The form of one file or type | `UMP01` | Compile |
 | Definition rules | Which part can use which part | None: data | Engine |
 | App rules | More rules for one app | None: data | Engine |
-| Model checks | Apply the rule lines to the types | `UMP02`, `UMP0308xx` | Engine |
-| Operation findings | The setup of the check is correct | `UMP03` | Engine |
+| Model checks | Apply the rule lines to the types | `UMP02`, `UMP0308xx` | Engine, and the compile for `UMP020303` |
+| Operation findings | The setup of the check is correct | `UMP03`, not `UMP0308xx` | Engine and the build hook |
 
 - A code rule has one of two scopes. A rule with the base `KernelRule` runs in each compile (`UMP0101xx`). A rule with the base `VsaRule` runs only in a project whose app selects the VSA pack (`UMP0102xx`).
 - A definition rule is a line of data, for example "Domain uses Domain.Shared". A model check is the code that reads these lines.
@@ -49,14 +49,14 @@ The tests of the code rules are in `tests/Rules.Tests/AnalyzerTests.cs`, with th
 
 | Trigger | Starts | Writes |
 |---|---|---|
-| Compile of a project | Compiler, .NET analyzers, code rules, the facts writer | `State/Facts/` |
+| Compile of a project | Compiler, .NET analyzers, code rules, the type check, the facts writer | `State/Facts/` |
 | Build of a root project | The same, then the engine: model checks and operation findings | `State/Definitions/` |
-| `-p:UmpireCheck=false` | The compile groups only. The engine does not start | `State/Facts/` |
+| `-p:UmpireCheck=false` | Compiler, .NET analyzers, code rules, the facts writer. No type check and no engine | `State/Facts/` |
 | `umpire check` | A build of the app, then the engine | The same as a build |
-| A test command | The test groups of its gate. No compiler | Nothing |
+| A test command | The test groups of its gate. The inner loop starts no compiler. The build tests build in temporary folders | Nothing in the repository |
 
-A root project is the one project of an app. A build of `Umpire.slnx` has 3 root projects, so the engine starts 3 times.
+A build of `Umpire.slnx` starts the engine 3 times: for `src/engine/Entries/Console/Engine.Console.csproj`, `src/tooling/Umpire.Cli.csproj` and `src/tooling/Templates/SampleApp.csproj`. The fixtures in `tests/Fixtures/` set `UmpireCheck=false`.
 
 ## Rules that are off
 
-Six style rules are off in this repository: `UMP010101`, `UMP010104`, `UMP010105` and `UMP010106` (`NoWarn` in the root `Directory.Build.props`), and `IDE1006` and `CA1812` (root `.editorconfig`). The target for each rule is an error or off.
+Six style rules are off in this repository until the style cleanup, because each one has more than 80 findings: `UMP010101`, `UMP010104`, `UMP010105` and `UMP010106` (`NoWarn` in the root `Directory.Build.props`), and `IDE1006` and `CA1812` (root `.editorconfig`). The root `.editorconfig` also holds the rules that are off by decision, each with its reason.

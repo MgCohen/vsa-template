@@ -31,14 +31,14 @@ The worker is the session that does the task. The parent is the session or the p
 |---|---|
 | During the edits | None |
 | Before each push | Inner loop |
-| Before a push that changes a build input | Full set, locally, one time |
+| Before a push that changes a build input | Full set, locally, one time for each such push |
 | After the push | CI and the review |
 | After a CI failure | None: run the failed class locally |
 
-A build input is a file that only the build tests read. The inner loop cannot find a fault of these files. This command prints the build inputs of a change:
+A build input is a file whose faults only the build tests can find. This command prints the build inputs of a change:
 
 ```bash
-git diff --name-only origin/integration/stop-1...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built)/'
+git diff --name-only origin/integration/stop-1...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built|Fixtures/Notes)/|^scripts/archive/|^solution\.cs$|\.csproj$'
 ```
 
 ## Rules
@@ -82,5 +82,5 @@ Done: the pull request into the trunk is open, and its text gives the result of 
 ## Non-goals
 
 - No stack of pull requests. Reason: each change of a base starts a rebase and a second check of each pull request above it.
-- No local gate script. Reason: a gate that repeats CI finds nothing more, and its own faults stop work.
+- No local gate script. Reason: a script that is not a gate of `docs/testing.md` adds its own faults, and they stop work.
 - No list of files or lines in a task text. Reason: each error in the list becomes a question or a review finding.

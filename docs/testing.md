@@ -34,7 +34,7 @@ With the filter, some test projects run no test. `--ignore-exit-code 8` accepts 
 | Part | Content |
 |---|---|
 | Runs | The inner loop and the build tests: each class with the category `Package` or `Build` |
-| Needs | All that the inner loop needs, and network for the restore of each workspace. No edit of a file during the run |
+| Needs | All that the inner loop needs, and the global packages folder that the restore of the repository fills. No network. No edit of a file at the repository root or below `src/` during the run |
 | Finds | A package with a wrong file, a build target that fails, a finding that does not show in a consumer build |
 | Cannot find | A fault that only Linux or .NET 8 shows, when the run is on Windows |
 
@@ -43,7 +43,7 @@ dotnet build Umpire.slnx
 dotnet test --solution Umpire.slnx --no-build
 ```
 
-The first build test packs all packages one time into a feed in the temporary folder. The name of the feed is a hash of the source files, so an edit during the run makes each test process pack again.
+The first build test packs all packages one time into a feed in the temporary folder. The name of the feed is a hash of the files at the repository root and below `src/`, so an edit of one of them during the run makes each test process pack again.
 
 ### CI
 
@@ -100,6 +100,7 @@ Read the output before you run again.
 - Do not correct a fault of the base commit in the same pull request.
 - Do not change a gate to make it pass.
 - After 3 correction rounds, stop and ask (`docs/workflow.md`).
+- The table above is for a local gate. For CI, the merge needs a green run: run the failed job again one time with `gh run rerun <run> --failed`. If CI stays red from a cause outside the change, the parent decides.
 - Warnings and skipped tests do not stop a gate. No gate reads the warning count.
 
 To examine one failure, run one project or one class:
