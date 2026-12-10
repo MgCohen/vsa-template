@@ -81,6 +81,7 @@ A task that needs unmerged work starts from the branch of that pull request. Eac
 | The review of the upper pull request | The parent gives the reviewer the diff against the branch below |
 | The branch below changes | Merge it into the upper branch, with no rebase. The next round of the upper branch tests the merge. If the merge brings code and the upper branch has no round to do, run the full set on the upper branch in the same turn |
 | Findings for a lower branch arrive during a round | Complete the round. Then correct all open findings of the lower branches, run each corrected branch one time, and merge up the chain one time |
+| Findings for the upper branch are open when the lower branch merges into it | Merge, correct the findings of the upper branch, and then run the full set one time for both |
 | The merge | From the bottom. The upper branch contains the merged head of the pull request below |
 | The pull request below is closed with no merge | The upper worker stops and asks |
 | A task that needs two open pull requests that are not one chain | Not permitted. Stop and ask |
