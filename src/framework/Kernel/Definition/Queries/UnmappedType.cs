@@ -1,3 +1,3 @@
 namespace Umpire.Architecture;
 
-public sealed record UnmappedType(TypeFacts Type, Source Source);
+public sealed record UnmappedType(SourceType Type);

@@ -51,7 +51,7 @@ internal sealed record NamePattern {
     }
 
     internal bool Fits(Binding binding) {
-        var name = Plain(binding.Type.Name);
+        var name = Plain(binding.Type.Ref.Name);
         if (OfAGroup) {
             return Expected(binding) is not { } expected || name == expected;
         }
@@ -62,7 +62,7 @@ internal sealed record NamePattern {
         if (Expected(binding) is { } expected) {
             return expected;
         }
-        var name = Plain(binding.Type.Name);
+        var name = Plain(binding.Type.Ref.Name);
         var start = name.StartsWith(Start, StringComparison.Ordinal) ? "" : Start;
         var end = name.EndsWith(End, StringComparison.Ordinal) ? "" : End;
         return start + name + end;

@@ -12,14 +12,18 @@ sealed class PartOf {
     readonly string blockFolder;
     readonly IReadOnlyList<string> innerBlocks;
     readonly IgnoredFolders ignored;
+    readonly Lineage lineage;
     readonly Dictionary<Type, HashSet<string>> takenBy = [];
 
     PartOf(
-        ResolvedDefinition resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
-        IReadOnlyList<FolderAlias> folderAliases) {
+        ResolvedDefinition resolved, IReadOnlyList<SourceType> types, Lineage lineage, string blockFolder,
+        IReadOnlyList<string> innerBlocks, IReadOnlyList<FolderAlias> folderAliases) {
         this.resolved = resolved;
+        this.lineage = lineage;
         foreach (var taker in resolved.Parts.Where(p => p.TakenByType is not null).Select(p => p.TakenByType!).Distinct()) {
-            takenBy[taker] = new HashSet<string>(types.Where(t => t.Is(taker)).SelectMany(t => t.BaseArguments), StringComparer.Ordinal);
+            takenBy[taker] = new HashSet<string>(
+                types.Where(t => Is(t, taker)).SelectMany(t => lineage.ChainArgs(t.Type)).Select(a => a.FullName),
+                StringComparer.Ordinal);
         }
         folderParts = [.. resolved.Parts.Where(p => !p.IsExternal && (p.HasFolder || p.IsGroup))];
         blockPlaces = [.. folderParts.Where(p => p.IsBlockPlace)];
@@ -31,62 +35,63 @@ sealed class PartOf {
     }
 
     public static Bindings Bind(
-        ResolvedDefinition resolved, IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
-        IReadOnlyList<FolderAlias> folderAliases) {
-        var partOf = new PartOf(resolved, types, blockFolder, innerBlocks, folderAliases);
+        ResolvedDefinition resolved, IReadOnlyList<SourceType> types, Lineage lineage, string blockFolder,
+        IReadOnlyList<string> innerBlocks, IReadOnlyList<FolderAlias> folderAliases) {
+        var partOf = new PartOf(resolved, types, lineage, blockFolder, innerBlocks, folderAliases);
         var bound = new List<Binding>();
         var unmapped = new List<UnmappedType>();
         foreach (var type in types) {
             partOf.Place(type, bound, unmapped);
         }
-        return new Bindings(FollowUsers(bound), unmapped);
+        return new Bindings(partOf.FollowUsers(bound), unmapped, lineage);
     }
 
-    void Place(TypeFacts type, List<Binding> bound, List<UnmappedType> unmapped) {
-        if (CompilerNames.IsGenerated(type.Name)) {
+    bool Is(SourceType type, Type target) => lineage.Is(type.Type, target.FullName!);
+
+    void Place(SourceType type, List<Binding> bound, List<UnmappedType> unmapped) {
+        if (CompilerNames.IsGenerated(type.Ref.Name)) {
             return;
         }
-        var external = resolved.ExternalPart(type.Assembly, type.FullName);
-        if (type.Source is not { } source) {
+        var external = resolved.ExternalPart(type.Ref.Assembly, type.Ref.FullName);
+        if (type.Files.Count == 0) {
             if (external is not null) {
                 bound.Add(ExternalBinding(type, external));
             }
             return;
         }
-        var file = Path.GetFullPath(source.File);
+        var file = Path.GetFullPath(type.File);
         var relative = PathText.SlashOf(blockFolder, file);
         var paths = PathsInBlock(relative);
         if (paths.Count == 0) {
             if (external is not null) {
-                bound.Add(InPlacedBlock(file, type, source with { File = file }) ?? ExternalBinding(type, external));
+                bound.Add(InPlacedBlock(file, type) ?? ExternalBinding(type, external));
             }
             return;
         }
         if (ignored.Contains(relative)) {
             return;
         }
-        var located = source with { File = file };
         if (InInnerBlock(file)) {
             if (BlockPlace(paths) is { } place) {
-                bound.Add(BindTo(place, type, located));
+                bound.Add(BindTo(place, type));
             }
             return;
         }
         if (TopFile(paths, type) is { } top) {
-            bound.Add(new Binding(type, top, new Dictionary<string, string>(), located));
+            bound.Add(new Binding(type, top, new Dictionary<string, string>()));
             return;
         }
         var match = Folder(paths);
         if (match is null || match.IsUndeclaredGroupFolder) {
-            unmapped.Add(new UnmappedType(type, located));
+            unmapped.Add(new UnmappedType(type));
         } else {
-            bound.Add(BindTo(match, type, located));
+            bound.Add(BindTo(match, type));
         }
     }
 
-    static Binding ExternalBinding(TypeFacts type, Part external) => new(type, external, new Dictionary<string, string>(), null);
+    static Binding ExternalBinding(SourceType type, Part external) => new(type, external, new Dictionary<string, string>());
 
-    Binding? InPlacedBlock(string file, TypeFacts type, Source located) {
+    Binding? InPlacedBlock(string file, SourceType type) {
         var segments = file.Replace('\\', '/').Split('/');
         var found = dllPlaces
             .SelectMany(place => RootsOf(place, segments).Select(rest => new PlacedRoot(place, rest)))
@@ -94,7 +99,7 @@ sealed class PartOf {
         var places = found.Select(f => f.Place).Distinct().ToList();
         if (places.Count > 1) {
             throw new InvalidOperationException(
-                $"{type.FullName} ({file}) is in the folders of {string.Join(" and ", places.Select(p => p.Name))}. "
+                $"{type.Ref.FullName} ({file}) is in the folders of {string.Join(" and ", places.Select(p => p.Name))}. "
                 + "The engine looked in the source paths of a DLL and found two block roots. "
                 + "Give one block record a longer Folder, for example \"Vsa/Kernel\".");
         }
@@ -104,7 +109,7 @@ sealed class PartOf {
         var root = found[0];
         var relative = $"{root.Place.Path}/{root.Rest}";
         var match = Folder([relative], root.Place);
-        return match is null ? null : BindTo(match, type, located) with { FromDll = true };
+        return match is null ? null : BindTo(match, type) with { FromDll = true };
     }
 
     static IEnumerable<string> RootsOf(Part place, string[] segments) {
@@ -124,7 +129,7 @@ sealed class PartOf {
 
     sealed record PlacedRoot(Part Place, string Rest);
 
-    Part? TopFile(IReadOnlyList<string> paths, TypeFacts type) {
+    Part? TopFile(IReadOnlyList<string> paths, SourceType type) {
         if (!paths.Any(path => !path.Contains('/'))) {
             return null;
         }
@@ -163,25 +168,25 @@ sealed class PartOf {
         .ThenBy(m => m.Pattern.Count(segment => segment.StartsWith("{", StringComparison.Ordinal)))
         .FirstOrDefault();
 
-    Binding BindTo(FolderMatch match, TypeFacts type, Source source) {
+    Binding BindTo(FolderMatch match, SourceType type) {
         var part = Select(match.Part, type);
         var values = part.Groups.ToDictionary(i => i.Name, i => match.Folders[i.Path.Split('/').Length - 1]);
-        return new Binding(type, part, values, source);
+        return new Binding(type, part, values);
     }
 
-    Part Select(Part folderPart, TypeFacts type) {
-        var shared = ParentFolderChildren(folderPart).Where(p => p.Types.Any(type.Is) || IsTaken(p, type)).ToList();
+    Part Select(Part folderPart, SourceType type) {
+        var shared = ParentFolderChildren(folderPart).Where(p => p.Types.Any(t => Is(type, t)) || IsTaken(p, type)).ToList();
         if (shared.Count > 1) {
             throw new InvalidOperationException(
-                $"{type.FullName} matches {string.Join(" and ", shared.Select(p => p.Name))}, which share one folder. Give each part a different type.");
+                $"{type.Ref.FullName} matches {string.Join(" and ", shared.Select(p => p.Name))}, which share one folder. Give each part a different type.");
         }
         return shared.Count == 1 ? shared[0] : folderPart;
     }
 
-    bool IsTaken(Part part, TypeFacts type) =>
-        part.TakenByType is { } taker && takenBy.TryGetValue(taker, out var taken) && taken.Contains(type.FullName);
+    bool IsTaken(Part part, SourceType type) =>
+        part.TakenByType is { } taker && takenBy.TryGetValue(taker, out var taken) && taken.Contains(type.Ref.FullName);
 
-    static List<Binding> FollowUsers(List<Binding> bound) {
+    List<Binding> FollowUsers(List<Binding> bound) {
         var changed = true;
         while (changed) {
             changed = FollowOnce(bound);
@@ -189,7 +194,7 @@ sealed class PartOf {
         return bound;
     }
 
-    static bool FollowOnce(List<Binding> bound) {
+    bool FollowOnce(List<Binding> bound) {
         var changed = false;
         for (var i = 0; i < bound.Count; i++) {
             if (UserPart(bound, bound[i]) is { } target) {
@@ -200,19 +205,22 @@ sealed class PartOf {
         return changed;
     }
 
-    static Part? UserPart(IReadOnlyList<Binding> bound, Binding helper) {
+    Part? UserPart(IReadOnlyList<Binding> bound, Binding helper) {
         var shared = ParentFolderChildren(helper.Part).ToList();
         if (shared.Count == 0) {
             return null;
         }
         var neighbors = bound.Where(b => shared.Contains(b.Part) && b.Path == helper.Path).ToList();
-        var users = neighbors.Where(b => b.Type.Mentions.Contains(helper.Type.FullName)).Select(b => b.Part).Distinct();
+        var users = neighbors.Where(b => MentionsOf(b.Type).Contains(helper.Type.Ref.FullName)).Select(b => b.Part).Distinct();
         return users.OrderBy(p => p.Types.Count == 0).ThenBy(shared.IndexOf).FirstOrDefault() ?? BasePart(neighbors, helper);
     }
 
-    static Part? BasePart(IReadOnlyList<Binding> neighbors, Binding helper) => helper.Type.Bases
+    static IEnumerable<string> MentionsOf(SourceType type) =>
+        type.Type.Relations.Where(r => r.Kind == RelationKind.Mention).Select(r => r.Target.FullName);
+
+    Part? BasePart(IReadOnlyList<Binding> neighbors, Binding helper) => lineage.Of(helper.Type.Type)
         .Skip(1)
-        .Select(name => neighbors.FirstOrDefault(b => b.Type.FullName == name))
+        .Select(name => neighbors.FirstOrDefault(b => b.Type.Ref.FullName == name.FullName))
         .FirstOrDefault(b => b is not null)?.Part;
 
     static IEnumerable<Part> ParentFolderChildren(Part part) =>

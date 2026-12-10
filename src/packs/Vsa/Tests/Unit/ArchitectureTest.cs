@@ -13,16 +13,16 @@ public abstract class ArchitectureTest<TDefinition> where TDefinition : Definiti
     protected Place At<T>(string folder, params Type[] neighbors) => At(typeof(T), folder, neighbors);
 
     protected Place At(Type type, string folder, params Type[] neighbors) {
-        var facts = new[] { type }.Concat(neighbors).Distinct()
-            .Select(t => TypeFactsOf.Type(t, SourceIn(folder, t.Name)))
-            .ToList();
-        var bindings = Resolved.Place(facts, BlockFolder, InnerBlocks(folder));
-        return new Place(folder, bindings.Of(facts[0].FullName)) { Placed = bindings };
+        var placed = new[] { type }.Concat(neighbors).Distinct().ToList();
+        var types = placed.Select(t => ArchTypeOf.InOwnFile(t, FileIn(folder, t.Name))).ToList();
+        var lineage = new Lineage(types.Select(t => t.Type).Concat(placed.SelectMany(ArchTypeOf.Chain)));
+        var bindings = Resolved.Place(types, lineage, BlockFolder, InnerBlocks(folder), []);
+        return new Place(folder, bindings.Of(types[0].Ref.FullName)) { Placed = bindings };
     }
 
     protected Place At(string folder) {
-        var facts = TypeFactsOf.Plain("PlainType", SourceIn(folder, "PlainType"));
-        return new Place(folder, Resolved.Place([facts], BlockFolder, InnerBlocks(folder)).All.SingleOrDefault());
+        var type = ArchTypeOf.Plain("PlainType", FileIn(folder, "PlainType"));
+        return new Place(folder, Resolved.Place([type], BlockFolder, InnerBlocks(folder)).All.SingleOrDefault());
     }
 
     protected Decision MayUse(Place from, Place to) {
@@ -39,8 +39,8 @@ public abstract class ArchitectureTest<TDefinition> where TDefinition : Definiti
             .Select(result => result.Message)];
     }
 
-    static Source SourceIn(string folder, string name) =>
-        new(System.IO.Path.Combine(BlockFolder, string.Join("/", Segments(folder)), name + ".cs"), 1);
+    static string FileIn(string folder, string name) =>
+        System.IO.Path.Combine(BlockFolder, string.Join("/", Segments(folder)), name + ".cs");
 
     static string[] Segments(string folder) =>
         folder.Replace('\\', '/').Split(['/'], StringSplitOptions.RemoveEmptyEntries);
