@@ -16,7 +16,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     public void A_command_handler_in_a_slice_binds_to_the_command_handlers() {
         var place = At<SampleCommandHandler>(Slice);
 
-        Assert.That(place.Part, Is.EqualTo("Handlers.Commands"));
+        Assert.That(place.Part, Is.EqualTo("Commands.Handlers"));
         Assert.That(place.Values["Feature"], Is.EqualTo("Notebook"));
         Assert.That(place.Values["Slice"], Is.EqualTo("Archive"));
         Assert.That(place.Path, Is.EqualTo(Slice));
@@ -24,7 +24,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     [Test]
     public void A_hook_in_a_slice_binds_to_the_command_hooks() {
-        Assert.That(At<SampleHook>(Slice).Part, Is.EqualTo("Handlers.Commands.Hooks"));
+        Assert.That(At<SampleHook>(Slice).Part, Is.EqualTo("Commands.Hooks"));
     }
 
     [Test]
@@ -35,7 +35,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void A_hook_without_the_suffix_gives_the_name_to_use() {
         Assert.That(Problems(At<SampleChime>(Slice)), Is.EqualTo(new[] {
-            $"SampleChime is in Handlers.Commands.Hooks ({Slice}), but the name of a Handlers.Commands.Hooks type ends with Hook. "
+            $"SampleChime is in Commands.Hooks ({Slice}), but the name of a Commands.Hooks type ends with Hook. "
             + "Rename it to SampleChimeHook, or move it.",
         }));
     }
@@ -43,7 +43,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void An_event_hook_without_the_suffix_gives_the_name_to_use() {
         Assert.That(Problems(At<SampleRing>(Slice)), Is.EqualTo(new[] {
-            $"SampleRing is in Handlers.Events.Hooks ({Slice}), but the name of a Handlers.Events.Hooks type ends with Hook. "
+            $"SampleRing is in Events.Hooks ({Slice}), but the name of a Events.Hooks type ends with Hook. "
             + "Rename it to SampleRingHook, or move it.",
         }));
     }
@@ -55,7 +55,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     [Test]
     public void A_helper_follows_its_user_when_the_user_is_a_neighbor() {
-        Assert.That(At<SampleDetail>(Slice, typeof(SampleRequest)).Part, Is.EqualTo("Contracts.Requests"));
+        Assert.That(At<SampleDetail>(Slice, typeof(SampleRequest)).Part, Is.EqualTo("Requests.Contracts"));
     }
 
     [Test]
@@ -128,16 +128,16 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void A_validator_uses_a_base_command_of_a_plugin() {
         var validator = At<SampleValidator>(Slice);
-        var baseCommand = At<SampleCommand>("App/Plugins/Journal/Contracts/Commands");
+        var baseCommand = At<SampleCommand>("App/Plugins/Journal/Commands");
 
-        Assert.That(baseCommand.Part, Is.EqualTo("Contracts.Commands"));
+        Assert.That(baseCommand.Part, Is.EqualTo("Commands.Contracts"));
         Assert.That(MayUse(validator, baseCommand).Permission, Is.EqualTo(Permission.Allow));
     }
 
     [Test]
     public void A_validator_uses_a_request_handler_of_a_plugin() {
         var validator = At<SampleValidator>(Slice);
-        var handler = At<SampleRequestHandler>("App/Plugins/Journal/Handlers/Requests");
+        var handler = At<SampleRequestHandler>("App/Plugins/Journal/Requests");
 
         Assert.That(MayUse(validator, handler).Permission, Is.EqualTo(Permission.Allow));
     }
@@ -146,7 +146,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     public void A_subclass_with_no_user_follows_its_base_class() {
         var place = At<SampleCheck>(Slice, typeof(SampleCheckBase), typeof(SampleCheckingHandler));
 
-        Assert.That(place.Part, Is.EqualTo("Handlers.Requests"));
+        Assert.That(place.Part, Is.EqualTo("Requests.Handlers"));
     }
 
     [Test]

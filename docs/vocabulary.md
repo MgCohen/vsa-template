@@ -154,8 +154,7 @@ Each block kind has a concept record on the base `Block`. The record and the run
 | Concept | A kind of part that a definition names. It has data only | `Concept`, `External`, `Block`, `Layer`, `OfTypes` |
 | Part | One place in the folder tree of a definition | `Part`, `IPartChain` |
 | Part group | A part with one instance for each child folder. "Group" has no other meaning here | `AddGroup<T>()`, `AddBlockGroup<T>()`, `NamedAfterGroup()` |
-| Part set | A named list of parts that a definition uses more than one time | The part set helpers of `VsaDefinition`: `ForContractParts`, `UsesContractParts`, `ForHandlerParts` |
-| Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Contracts`, `Handlers`, `Presenters`, `Views`, `Infrastructure`. The core concepts `Host` and `Hosts` |
+| Layer | A VSA concept for one kind of code, with its base in the kernel root of the pack | `Layer`: `Domain`, `Requests`, `Events`, `Commands`, `Presenters`, `Views`, `Infrastructure`. The core concepts `Host` and `Hosts` |
 | Module | A module of the app: a feature module or a plugin module. The record `Module` is the concept. The module class is at the top of the module folder, and it binds to the module part | The record `Umpire.Kernels.Blocks.Module`, the class `Umpire.Kernels.Module` |
 | Module kind | A group of modules with one shape. Each module kind record inherits `Module` | `Feature`, `Plugin`, the `EcsFeature` of a pack variant |
 | External | A part with no source: a DLL. Two origins: an Umpire DLL, with its facts and definition files, and a vendor DLL | `External`, `Part.IsExternal` |
@@ -171,10 +170,11 @@ Each block kind has a concept record on the base `Block`. The record and the run
 |---|---|---|
 | Kind | Always "kind of X": one of a fixed set of shapes of X. Write the noun: block kind, module kind, message kind, rule kind | `Add<Kind>Handlers`, the block kind records, `Feature`, `Plugin` |
 | Message kind | Command, request or event | `ICommand<T>`, `IRequest<T>`, `IntegrationEvent` |
+| Message role | The place of a type in one message kind: contract, handler or hook. A role part binds by its base type | The abstract concepts `Contract`, `Handler`, `Hook`; the parts `Requests.Contracts`, `Commands.Handlers`, `Events.Hooks` |
 | Bus | The one way in for each message: publish and subscribe, one for each scope | `IBus` |
 | Publish | Give a message to the chain of pipelines of its type. A pipeline with one handler gives the value | `IBus.Publish` |
 | Pipeline step | A Before or After stage of one pipeline, for each message of that pipeline | `BeforeStep`, `AfterStep`, `BeforeStep<T>`, `AfterStep<T>` |
-| Hook | A Before or After hook of one message kind. It is in its own slice | `BeforeCommandHook<T>`, `AfterEventHook<T>`; the parts `Handlers.Commands.Hooks`, `Handlers.Events.Hooks` |
+| Hook | A Before or After hook of one message kind. It is in its own slice | `BeforeCommandHook<T>`, `AfterEventHook<T>`; the parts `Commands.Hooks`, `Events.Hooks` |
 
 ## Engine terms
 

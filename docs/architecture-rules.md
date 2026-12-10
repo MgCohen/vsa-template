@@ -45,10 +45,10 @@ Retired analyzer IDs: `UMP010202`, `UMP010203`, `UMP010204`, `UMP010205`, `UMP01
 
 | Rule | Line | Code |
 |---|---|---|
-| A request and a response of a feature is a record (a class or a struct) or an abstract class | `For<Contracts.Requests>().Under<Feature>().Are(Trait.Record \| Trait.Abstract)` | `UMP020303` |
-| An event handler uses no request and no response | `For<Handlers.Events>().Denies<Contracts.Requests>()` | Not checked |
+| A request and a response of a feature is a record (a class or a struct) or an abstract class | `For<Requests.Contracts>().Under<Feature>().Are(Trait.Record \| Trait.Abstract)` | `UMP020303` |
+| An event handler uses no request and no response | `For<Events.Handlers>().Denies<Requests.Contracts>()` | Not checked |
 | A `Domain.Shared` type is immutable | `For<Domain.Shared>().Are<Immutable>()` | `UMP020303` |
-| A presenter implements `IIntegrationEventHandler<TEvent>` of the kernel | `For<Presenters>().Uses<Handlers.Events>().Under<Kernel>()` | Not checked |
+| A presenter implements `IIntegrationEventHandler<TEvent>` of the kernel | `For<Presenters>().Uses<Requests>().And<Events>().Under<Kernel>()` | Not checked |
 
 A presenter also does not use `Pipelines`: no rule lets `Presenters` use `KernelParts.Messages` (the bus of the kernel). `IBus` is in `MessagesParts.Contracts`, so each layer that publishes uses it. The old rule "a presenter does not publish events" was a rule on the type of the publisher. With one bus, it comes back later as a rule on the creation of event types. The marker `IHandler<T>` is in `MessagesParts.Contracts`, so a presenter can implement an event handler interface.
 
@@ -71,11 +71,9 @@ The deny lines check the part of the used type:
 
 | Kernel part | Kernel parts that it uses |
 |---|---|
-| `Domain`, `Contracts.Requests`, `Contracts.Commands` | None |
-| `Contracts.Events` | None |
+| `Domain`, `Requests`, `Events`, `Commands` | None |
 | `Infrastructure` | `Domain` |
-| `Handlers.Requests`, `Handlers.Events`, `Handlers.Commands` | The contract part of the same kind |
-| `Presenters` | `Contracts.Requests`, `Contracts.Events`, `Handlers.Events` |
+| `Presenters` | `Requests`, `Events` |
 | `Views` | `Presenters` and the parts that `Presenters` uses |
 | The top of the kernel (`VsaKernel`) | Each kernel part |
 
@@ -103,7 +101,7 @@ A plugin module has the layers of a module and the folder layout of the framewor
 | A plugin module uses no feature module | Not checked |
 | The `Domain` of a plugin module uses no `Domain` of another plugin module | Not checked |
 | A module class uses the plugin modules | Not checked |
-| `Infrastructure` uses the `Handlers` and `Contracts` parts (the pipeline step bases), not their child parts | Not checked |
+| `Infrastructure` uses the message kind parts `Requests`, `Events` and `Commands` (the pipeline step bases of the kernel and of a plugin module), not their role parts | Not checked |
 | A feature module has a `HubStep` type (`For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`). Move the step to a plugin module | Not checked |
 | A module has exactly one module class (`For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`) | The host at startup, for two module classes |
 | A plugin layer uses the same layer of another plugin module (the plugin group is open) | Permitted |
@@ -288,17 +286,17 @@ The VSA definition has these count and match lines. No check examines them. S1 t
 
 | ID | Rule | Line | Code |
 |---|---|---|---|
-| S1 | A slice has at least one handler or hook | `For<Slice>().Has<Handlers>().AtLeast(1)` | Not checked |
-| S2 | The handlers of one slice are of one kind. A hook is a kind | `For<Slice>().Has<Handlers>().OfOneKind()` | Not checked |
-| S3a | A request handler handles a request of its own slice | `part.Add<Handlers.Requests>().Takes<Contracts.Requests>().InSame<Slice>()` in `Slice.Define` | Not checked |
-| S3b | Each request and each response of a feature has exactly one handler | `For<Contracts.Requests>().Has<Handlers.Requests>(Depth.Self).Exactly(1)` | Not checked |
-| S3c, S3d | The same two lines for the commands | `Handlers.Commands`, `Contracts.Commands` | Not checked |
+| S1 | A slice has at least one handler or hook | `For<Slice>().Has<Handler>(Depth.Self).AtLeast(1)` | Not checked |
+| S2 | The handlers of one slice are of one kind. A hook is a kind | `For<Slice>().Has<Handler>(Depth.Self).OfOneKind()`. It counts 5 kinds: `Requests.Handlers`, `Events.Handlers`, `Events.Hooks`, `Commands.Handlers`, `Commands.Hooks` | Not checked |
+| S3a | A request handler handles a request of its own slice | `part.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>()` in `Slice.Define` | Not checked |
+| S3b | Each request and each response of a feature has exactly one handler | `For<Requests.Contracts>().Has<Requests.Handlers>(Depth.Self).Exactly(1)` | Not checked |
+| S3c, S3d | The same two lines for the commands | `Commands.Handlers`, `Commands.Contracts` | Not checked |
 | M1 | Each module has exactly one module class | `For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`, in the record `Module` | The host at startup, for two module classes |
 | M3 | A feature module has no hub step: only the kernel and the plugin modules add hub steps | `For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`, in the record `Feature`. The finding is on the first hub step | Not checked |
 
-An event has zero or more handlers, so it has no line. A hook takes its command, so S3d counts `Handlers.Commands` with `Depth.Self`: the nested `Handlers.Commands.Hooks` part does not count. A command result follows its command, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base commands have no handler. So a plugin request with two handlers, or a plugin command with no handler, gives no finding.
+An event has zero or more handlers, so it has no line. A hook takes its command, so S3d counts `Commands.Handlers` with `Depth.Self`: the sibling part `Commands.Hooks` has another concept, so it does not count. A command result follows its command, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base commands have no handler. So a plugin request with two handlers, or a plugin command with no handler, gives no finding.
 
-The hooks have their own parts: `Handlers.Commands.Hooks` (`BeforeCommandHook<>`, `AfterCommandHook<,>`) and `Handlers.Events.Hooks` (`BeforeEventHook<>`, `AfterEventHook<>`). Each hook part has `NameEndsWith("Hook")`, so the name of a hook ends with `Hook`. A hook has each use of the handlers of its kind. In a slice, the hook parts are siblings of the handler parts in the slice folder. The plugin folders are one folder for each message kind (`slice-layout.md`). The plugin definition names the folders `Contracts/<Kind>/` and `Handlers/<Kind>/`, so it does not bind a kind folder: a type in `Plugins/<Name>/<Kind>/` binds to the part `Plugin`. In the kernel, each kind folder is the handler part of its kind (`Handlers.Commands`), with the contract part (`Contracts.Commands`) as a child in the same folder. In an app check, a kernel type binds by its base type: `ICommand<T>` binds to `Contracts.Commands`. The pack check of `src/packs/Vsa/` drops the base types of the kernel parts, so there each kernel type binds to the handler part of its folder.
+The hooks have their own parts: `Commands.Hooks` (`BeforeCommandHook<>`, `AfterCommandHook<,>`) and `Events.Hooks` (`BeforeEventHook<>`, `AfterEventHook<>`). Each hook part has `NameEndsWith("Hook")`, so the name of a hook ends with `Hook`. A hook has each use of the handlers of its kind. In a slice, the hook parts are siblings of the handler parts in the slice folder. In a plugin module, the folder `Commands/` is the part `Commands`, and its role parts `Commands.Contracts`, `Commands.Handlers` and `Commands.Hooks` are its children in the same folder (`InParentFolder()`). Each role part binds by its base type. The events and the requests have the same form. In the kernel, each kind folder is one part (`Requests`, `Events`, `Commands`) with no role parts, because the kernel drops the base types of its parts.
 
 A validator (`Validator<T>`) in a slice is the optional part `Slice.Validators`, next to the handler. No part uses it: the pipeline finds it by type. It uses the kernel and plugin handlers and contracts, the contracts of its own slice, `Slice.Shared` of its feature, `Domain` (internal) and `Domain.Shared`. It does not use the infrastructure or the contracts of another slice. It is not a handler, so S1 and S2 do not count it.
 

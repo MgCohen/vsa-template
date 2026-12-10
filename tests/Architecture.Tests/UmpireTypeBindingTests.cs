@@ -48,7 +48,7 @@ public sealed class UmpireTypeBindingTests {
             "Umpire.Vsa.Commands.ICommand`1", "Umpire.Vsa",
             "C:/repo/packs/Vsa/Kernel/Commands/ICommand.cs") with { Bases = ["Umpire.Vsa.Commands.ICommand`1"] });
 
-        Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Contracts.Commands", "Handlers.Commands", "Kernel", "(root)" }));
+        Assert.That(sender?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Commands", "Kernel", "(root)" }));
     }
 
     [Test]

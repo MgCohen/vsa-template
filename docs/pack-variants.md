@@ -181,7 +181,7 @@ protected override void Define(Part root, Part kernel) {
 }
 
 protected override void Rules(RuleBook rules) {
-    rules.For<Runners>().Under<Plugin>().Uses<Handlers.Commands>();
+    rules.For<Runners>().Under<Plugin>().Uses<Commands.Handlers>();
 }
 ```
 

@@ -57,7 +57,7 @@ public sealed class EmbeddedPdbTests {
 
         var bound = new ResolvedDefinition(new VsaDefinition()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
 
-        Assert.That(bound?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Contracts.Commands", "Handlers.Commands", "Kernel", "(root)" }));
+        Assert.That(bound?.Part.SelfAndAncestors().Select(p => p.Name), Is.EqualTo(new[] { "Commands", "Kernel", "(root)" }));
     }
 
     static bool IsDefinitionSource(string file) =>

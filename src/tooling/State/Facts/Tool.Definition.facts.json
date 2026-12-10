@@ -65,11 +65,11 @@
         "use Umpire.Cli.FilesLibraries",
         "use Umpire.Cli.VersionLibraries",
         "use Umpire.Kernels.MessagesParts+Contracts@Umpire.Kernels.Definition",
-        "use Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
-        "use Umpire.Vsa.Definition.Handlers+Requests@Umpire.Vsa.Definition",
         "use Umpire.Vsa.Definition.Plugin@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Requests+Contracts@Umpire.Vsa.Definition",
+        "use Umpire.Vsa.Definition.Requests+Handlers@Umpire.Vsa.Definition",
         "use Umpire.Vsa.VsaKernel@Umpire.Vsa"
       ]
     },

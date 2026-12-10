@@ -22,6 +22,14 @@ public record Item : Concept {
     }
 }
 
+public abstract record Piece : Concept;
+
+public record Shelf : Concept {
+    public record Pieces : Piece {
+        public override IReadOnlyList<Type> OfTypes => [typeof(ICounted)];
+    }
+}
+
 public record Tag : Concept {
     public override IReadOnlyList<Type> OfTypes => [typeof(ITagged)];
 }

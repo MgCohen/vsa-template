@@ -37,22 +37,25 @@
       "Umpire.Vsa.Commands.BeforeCommandHook`1@Umpire.Vsa",
       "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
       "Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
-      "Umpire.Vsa.Definition.Contracts@Umpire.Vsa.Definition depth:self",
-      "Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Contracts+Events@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Commands@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Commands+Contracts@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Commands+Handlers@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Commands+Hooks@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Contract@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Events@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Events+Contracts@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Events+Handlers@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Events+Hooks@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Feature@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Handlers@Umpire.Vsa.Definition depth:self",
-      "Umpire.Vsa.Definition.Handlers+Commands@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Handlers+Commands+Hooks@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Handlers+Events@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Handlers+Events+Hooks@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Handlers+Requests@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Handler@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Plugin@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Presenters@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Requests@Umpire.Vsa.Definition depth:self",
+      "Umpire.Vsa.Definition.Requests+Contracts@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Requests+Handlers@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Slice@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Slice+Shared@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Slice+Validators@Umpire.Vsa.Definition",
@@ -127,60 +130,59 @@
         "folder": "Presenters"
       },
       {
-        "concept": "Definition.Contracts",
-        "id": "App:{Plugin}:Contracts",
-        "folder": "Contracts"
-      },
-      {
-        "concept": "Contracts.Requests",
-        "id": "App:{Plugin}:Contracts:Contracts.Requests",
-        "types": ["IRequest`1", "IResponse"],
+        "concept": "Requests",
+        "id": "App:{Plugin}:Requests",
         "folder": "Requests"
       },
       {
-        "concept": "Contracts.Events",
-        "id": "App:{Plugin}:Contracts:Contracts.Events",
-        "types": ["IntegrationEvent"],
+        "concept": "Requests.Contracts",
+        "id": "App:{Plugin}:Requests:Requests.Contracts",
+        "types": ["IRequest`1", "IResponse"]
+      },
+      {
+        "concept": "Requests.Handlers",
+        "id": "App:{Plugin}:Requests:Requests.Handlers",
+        "types": ["RequestHandler`2"]
+      },
+      {
+        "concept": "Events",
+        "id": "App:{Plugin}:Events",
         "folder": "Events"
       },
       {
-        "concept": "Contracts.Commands",
-        "id": "App:{Plugin}:Contracts:Contracts.Commands",
-        "types": ["ICommand`1"],
-        "folder": "Commands"
+        "concept": "Events.Contracts",
+        "id": "App:{Plugin}:Events:Events.Contracts",
+        "types": ["IntegrationEvent"]
       },
       {
-        "concept": "Handlers",
-        "id": "App:{Plugin}:Handlers",
-        "folder": "Handlers"
-      },
-      {
-        "concept": "Handlers.Requests",
-        "id": "App:{Plugin}:Handlers:Handlers.Requests",
-        "types": ["RequestHandler`2"],
-        "folder": "Requests"
-      },
-      {
-        "concept": "Handlers.Events",
-        "id": "App:{Plugin}:Handlers:Handlers.Events",
-        "types": ["IntegrationEventHandler`1"],
-        "folder": "Events"
+        "concept": "Events.Handlers",
+        "id": "App:{Plugin}:Events:Events.Handlers",
+        "types": ["IntegrationEventHandler`1"]
       },
       {
         "concept": "Events.Hooks",
-        "id": "App:{Plugin}:Handlers:Handlers.Events:Handlers.Events.Hooks",
+        "id": "App:{Plugin}:Events:Events.Hooks",
         "types": ["BeforeEventHook`1", "AfterEventHook`1"],
         "namePattern": {"start": "", "end": "Hook"}
       },
       {
-        "concept": "Handlers.Commands",
-        "id": "App:{Plugin}:Handlers:Handlers.Commands",
-        "types": ["CommandHandler`2"],
+        "concept": "Commands",
+        "id": "App:{Plugin}:Commands",
         "folder": "Commands"
       },
       {
+        "concept": "Commands.Contracts",
+        "id": "App:{Plugin}:Commands:Commands.Contracts",
+        "types": ["ICommand`1"]
+      },
+      {
+        "concept": "Commands.Handlers",
+        "id": "App:{Plugin}:Commands:Commands.Handlers",
+        "types": ["CommandHandler`2"]
+      },
+      {
         "concept": "Commands.Hooks",
-        "id": "App:{Plugin}:Handlers:Handlers.Commands:Handlers.Commands.Hooks",
+        "id": "App:{Plugin}:Commands:Commands.Hooks",
         "types": ["BeforeCommandHook`1", "AfterCommandHook`2"],
         "namePattern": {"start": "", "end": "Hook"}
       },
@@ -227,46 +229,46 @@
         "folder": "Slices"
       },
       {
-        "concept": "Contracts.Requests",
-        "id": "App:{Feature}:{Slice}:Contracts.Requests",
+        "concept": "Requests.Contracts",
+        "id": "App:{Feature}:{Slice}:Requests.Contracts",
         "types": ["IRequest`1", "IResponse"]
       },
       {
-        "concept": "Contracts.Events",
-        "id": "App:{Feature}:{Slice}:Contracts.Events",
+        "concept": "Events.Contracts",
+        "id": "App:{Feature}:{Slice}:Events.Contracts",
         "types": ["IntegrationEvent"]
       },
       {
-        "concept": "Contracts.Commands",
-        "id": "App:{Feature}:{Slice}:Contracts.Commands",
+        "concept": "Commands.Contracts",
+        "id": "App:{Feature}:{Slice}:Commands.Contracts",
         "types": ["ICommand`1"]
       },
       {
-        "concept": "Handlers.Requests",
-        "id": "App:{Feature}:{Slice}:Handlers.Requests",
+        "concept": "Requests.Handlers",
+        "id": "App:{Feature}:{Slice}:Requests.Handlers",
         "types": ["RequestHandler`2"],
-        "matches": ["match Contracts.Requests in:Slice"]
+        "matches": ["match Requests.Contracts in:Slice"]
       },
       {
-        "concept": "Handlers.Events",
-        "id": "App:{Feature}:{Slice}:Handlers.Events",
+        "concept": "Events.Handlers",
+        "id": "App:{Feature}:{Slice}:Events.Handlers",
         "types": ["IntegrationEventHandler`1"]
       },
       {
-        "concept": "Handlers.Commands",
-        "id": "App:{Feature}:{Slice}:Handlers.Commands",
+        "concept": "Commands.Handlers",
+        "id": "App:{Feature}:{Slice}:Commands.Handlers",
         "types": ["CommandHandler`2"],
-        "matches": ["match Contracts.Commands in:Slice"]
+        "matches": ["match Commands.Contracts in:Slice"]
       },
       {
         "concept": "Events.Hooks",
-        "id": "App:{Feature}:{Slice}:Handlers.Events.Hooks",
+        "id": "App:{Feature}:{Slice}:Events.Hooks",
         "types": ["BeforeEventHook`1", "AfterEventHook`1"],
         "namePattern": {"start": "", "end": "Hook"}
       },
       {
         "concept": "Commands.Hooks",
-        "id": "App:{Feature}:{Slice}:Handlers.Commands.Hooks",
+        "id": "App:{Feature}:{Slice}:Commands.Hooks",
         "types": ["BeforeCommandHook`1", "AfterCommandHook`2"],
         "namePattern": {"start": "", "end": "Hook"}
       },
@@ -369,37 +371,19 @@
         "folder": "Presenters"
       },
       {
-        "concept": "Handlers.Requests",
-        "id": "Kernel:Handlers.Requests",
-        "types": ["RequestHandler`2"],
+        "concept": "Requests",
+        "id": "Kernel:Requests",
         "folder": "Requests"
       },
       {
-        "concept": "Contracts.Requests",
-        "id": "Kernel:Handlers.Requests:Contracts.Requests",
-        "types": ["IRequest`1", "IResponse"]
-      },
-      {
-        "concept": "Handlers.Events",
-        "id": "Kernel:Handlers.Events",
-        "types": ["IntegrationEventHandler`1"],
+        "concept": "Events",
+        "id": "Kernel:Events",
         "folder": "Events"
       },
       {
-        "concept": "Contracts.Events",
-        "id": "Kernel:Handlers.Events:Contracts.Events",
-        "types": ["IntegrationEvent"]
-      },
-      {
-        "concept": "Handlers.Commands",
-        "id": "Kernel:Handlers.Commands",
-        "types": ["CommandHandler`2"],
+        "concept": "Commands",
+        "id": "Kernel:Commands",
         "folder": "Commands"
-      },
-      {
-        "concept": "Contracts.Commands",
-        "id": "Kernel:Handlers.Commands:Contracts.Commands",
-        "types": ["ICommand`1"]
       },
       {
         "concept": "Views",
@@ -417,19 +401,19 @@
     "rules": [
       {
         "selection": "Validators under:Slice",
-        "verb": "use Handlers Definition.Contracts Messages MessagesParts.Contracts Slice.Shared Domain access:internal Domain.Shared"
+        "verb": "use Handler Contract Messages MessagesParts.Contracts Slice.Shared Domain access:internal Domain.Shared"
       },
       {
         "selection": "Validators under:Slice",
-        "verb": "use Contracts.Requests Contracts.Commands Contracts.Events in:Slice"
+        "verb": "use Contract in:Slice"
       },
       {
         "selection": "Validators under:Slice",
-        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands Handlers.Requests depth:self Handlers.Events depth:self Handlers.Commands depth:self under:Kernel"
+        "verb": "use Requests Events Commands under:Kernel"
       },
       {
         "selection": "Validators under:Slice",
-        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands Handlers.Requests depth:self Handlers.Events depth:self Handlers.Commands depth:self under:Plugin"
+        "verb": "use Contract Handler under:Plugin"
       },
       {
         "selection": "Kernel",
@@ -445,55 +429,63 @@
       },
       {
         "selection": "Infrastructure",
-        "verb": "use Handlers depth:self Definition.Contracts depth:self Messages MessagesParts.Contracts"
+        "verb": "use Requests Events Commands Messages MessagesParts.Contracts"
       },
       {
-        "selection": "Definition.Contracts",
+        "selection": "Contract",
         "verb": "use MessagesParts.Contracts"
       },
       {
-        "selection": "Handlers",
+        "selection": "Requests Events Commands under:Kernel",
+        "verb": "use MessagesParts.Contracts"
+      },
+      {
+        "selection": "Handler",
         "verb": "use Messages"
       },
       {
         "selection": "Presenters",
-        "verb": "use Definition.Contracts MessagesParts.Contracts Contracts.Requests access:internal Contracts.Events access:internal Domain.Shared access:internal Slice.Shared access:internal"
+        "verb": "use Contract MessagesParts.Contracts Requests.Contracts access:internal Events.Contracts access:internal Domain.Shared access:internal Slice.Shared access:internal"
       },
       {
         "selection": "Presenters",
-        "verb": "use Contracts.Requests under:Kernel"
+        "verb": "use Requests Events under:Kernel"
       },
       {
-        "selection": "Presenters",
-        "verb": "use Handlers.Events under:Kernel"
-      },
-      {
-        "selection": "Contracts.Requests Contracts.Events Contracts.Commands Slice.Shared",
-        "verb": "use Definition.Contracts MessagesParts.Contracts Domain.Shared Slice.Shared"
+        "selection": "Contract",
+        "verb": "use Contract MessagesParts.Contracts Domain.Shared Slice.Shared"
       },
       {
         "selection": "Slice.Shared",
-        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands under:Kernel"
+        "verb": "use MessagesParts.Contracts Domain.Shared Slice.Shared"
+      },
+      {
+        "selection": "Contract Slice.Shared",
+        "verb": "use Requests Events Commands under:Kernel"
       },
       {
         "selection": "Slice.Shared",
-        "verb": "use Contracts.Requests Contracts.Events Contracts.Commands under:Plugin"
+        "verb": "use Contract under:Plugin"
       },
       {
-        "selection": "Handlers.Requests Handlers.Events Handlers.Commands Events.Hooks Commands.Hooks",
-        "verb": "use Handlers Definition.Contracts Messages MessagesParts.Contracts Contracts.Commands Contracts.Events Slice.Shared Domain access:internal Infrastructure access:internal"
+        "selection": "Handler",
+        "verb": "use Handler Contract Messages MessagesParts.Contracts Slice.Shared Domain access:internal Infrastructure access:internal"
       },
       {
-        "selection": "Handlers.Requests",
-        "verb": "use Contracts.Requests"
+        "selection": "Handler",
+        "verb": "use Requests Events Commands under:Kernel"
+      },
+      {
+        "selection": "Requests.Handlers",
+        "verb": "use Requests.Contracts"
       },
       {
         "selection": "Events.Hooks",
-        "verb": "use Handlers.Events"
+        "verb": "use Events.Handlers"
       },
       {
         "selection": "Commands.Hooks",
-        "verb": "use Handlers.Commands"
+        "verb": "use Commands.Handlers"
       },
       {
         "selection": "Plugin",
@@ -512,8 +504,8 @@
         "verb": "use Domain.Shared access:internal in:Feature other"
       },
       {
-        "selection": "Handlers.Requests Handlers.Events Handlers.Commands Events.Hooks Commands.Hooks under:Feature",
-        "verb": "use Contracts.Commands boundary:open Contracts.Events boundary:open"
+        "selection": "Handler under:Feature",
+        "verb": "use Commands.Contracts boundary:open Events.Contracts boundary:open"
       },
       {
         "selection": "Blocks.Module depth:self",
@@ -580,32 +572,16 @@
         "verb": "use Pack"
       },
       {
-        "selection": "Domain Infrastructure Presenters Views Handlers.Requests depth:with-children Handlers.Events depth:with-children Handlers.Commands depth:with-children under:Kernel",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Handlers.Requests depth:with-children Handlers.Events depth:with-children Handlers.Commands depth:with-children under:Kernel"
+        "selection": "Domain Infrastructure Presenters Views Requests Events Commands under:Kernel",
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Requests Events Commands under:Kernel"
       },
       {
         "selection": "Infrastructure under:Kernel",
         "verb": "use Domain under:Kernel"
       },
       {
-        "selection": "Contracts.Events under:Kernel",
-        "verb": "use Contracts.Events under:Kernel"
-      },
-      {
-        "selection": "Handlers.Requests under:Kernel",
-        "verb": "use Contracts.Requests under:Kernel"
-      },
-      {
-        "selection": "Handlers.Events under:Kernel",
-        "verb": "use Contracts.Events under:Kernel"
-      },
-      {
-        "selection": "Handlers.Commands under:Kernel",
-        "verb": "use Contracts.Commands under:Kernel"
-      },
-      {
         "selection": "Presenters Views under:Kernel",
-        "verb": "use Contracts.Requests Contracts.Events Handlers.Events under:Kernel"
+        "verb": "use Requests Events under:Kernel"
       },
       {
         "selection": "Views under:Kernel",
@@ -616,7 +592,7 @@
         "verb": "use permission:deny Messages"
       },
       {
-        "selection": "Domain Views Contracts.Requests Contracts.Events Contracts.Commands under:Kernel",
+        "selection": "Domain Views under:Kernel",
         "verb": "use permission:deny Messages"
       },
       {
@@ -625,11 +601,11 @@
       },
       {
         "selection": "Messages",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Handlers.Requests depth:with-children Handlers.Events depth:with-children Handlers.Commands depth:with-children under:Kernel"
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Requests Events Commands under:Kernel"
       },
       {
-        "selection": "Handlers.Events",
-        "verb": "use permission:deny Contracts.Requests"
+        "selection": "Events.Handlers",
+        "verb": "use permission:deny Requests.Contracts"
       },
       {
         "selection": "Pack",
@@ -649,22 +625,22 @@
       },
       {
         "selection": "Slice",
-        "verb": "count Handlers atLeast:1"
+        "verb": "count depth:self Handler atLeast:1"
       },
       {
         "selection": "Slice",
-        "verb": "count one-kind Handlers"
+        "verb": "count depth:self one-kind Handler"
       },
       {
-        "selection": "Contracts.Requests under:Slice",
-        "verb": "count depth:self Handlers.Requests exactly:1"
+        "selection": "Requests.Contracts under:Slice",
+        "verb": "count depth:self Requests.Handlers exactly:1"
       },
       {
-        "selection": "Contracts.Commands under:Slice",
-        "verb": "count depth:self Handlers.Commands exactly:1"
+        "selection": "Commands.Contracts under:Slice",
+        "verb": "count depth:self Commands.Handlers exactly:1"
       },
       {
-        "selection": "Contracts.Requests under:Feature",
+        "selection": "Requests.Contracts under:Feature",
         "verb": "are",
         "trait": {
           "anyOf": [

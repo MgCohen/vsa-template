@@ -49,8 +49,8 @@ public sealed class VsaAppTests {
     }
 
     [TestCase("GetNoteValidator", "Slice.Validators")]
-    [TestCase("TitleCheck", "Handlers.Requests")]
-    [TestCase("ShortTitleCheck", "Handlers.Requests")]
+    [TestCase("TitleCheck", "Requests.Handlers")]
+    [TestCase("ShortTitleCheck", "Requests.Handlers")]
     public void A_type_in_a_slice_binds_to_its_part(string type, string part) {
         var placement = VsaMap.Value.Named(type).Instance!;
 
