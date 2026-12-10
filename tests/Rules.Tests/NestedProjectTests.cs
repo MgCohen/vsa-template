@@ -2,6 +2,7 @@ using Tests.Shared;
 
 namespace Rules.Tests;
 
+[Category("Build")]
 public sealed class NestedProjectTests {
     [TestCase(10)]
     [TestCase(110)]

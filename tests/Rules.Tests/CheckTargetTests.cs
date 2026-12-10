@@ -71,9 +71,17 @@ public sealed class CheckTargetTests {
     }
 
     [Test]
+    public void A_build_runs_the_target_that_fails_the_project_of_umpire_check() {
+        var targets = File.ReadAllText(Repo.Path("src", "packages", "Umpire", "build", "Umpire.After.targets"));
+
+        Assert.That(targets, Does.Contain("<Target Name=\"_UmpireCheckProjectRuns\" AfterTargets=\"Build\""));
+    }
+
+    [Test]
     public void A_missing_or_broken_engine_is_an_error_and_a_warning_only_with_the_Warn_property() {
         var missing = $"-p:UmpireEngineFile={Path.Combine(root, "none.dll")}";
         var broken = $"-p:UmpireEngineFile={Project}";
+        Assert.That(File.Exists(SourceEngine), Is.True, $"The engine {SourceEngine} does not exist. Build Umpire.slnx first.");
 
         Fails(Check(missing), "error UMP030003");
         Fails(Check(broken), "error UMP030004");
