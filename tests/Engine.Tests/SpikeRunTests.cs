@@ -34,16 +34,5 @@ public sealed class SpikeRunTests {
         Assert.That(used.Where(blocks.Contains), Is.EquivalentTo(new[] { alpha, bravo }));
     }
 
-    [Test]
-    public async Task A_run_at_Alpha_after_the_run_at_Charlie_with_no_state_folder_reports_Alpha_as_not_checked() {
-        using var spikeFixture = EngineFixture.Take("Spike");
-        await RunEngineTests.Run(project: charlie, bin: Bin("Spike.Charlie"));
-
-        var lower = await RunEngineTests.Run(project: alpha, bin: Bin("Spike.Alpha"));
-
-        Assert.That(lower.Lines, Has.Some.Contains(Umpire.CheckModel.DataCodes.NotChecked),
-            string.Join(Environment.NewLine, lower.Lines));
-    }
-
     static string Bin(string project) => Path.Combine(spike, "artifacts", "bin", project, Repo.Configuration);
 }

@@ -30,6 +30,18 @@ public sealed class StatePathsTests {
     }
 
     [Test]
+    public void An_unknown_key_in_the_umpire_paths_table_is_ignored() {
+        var config = UmpireConfig.Parse("[umpire.paths]\nfacts = \"Out\"\nother = \"Marks\"\n");
+
+        var paths = StatePaths.Of(config);
+
+        Assert.Multiple(() => {
+            Assert.That(paths.Facts, Is.EqualTo("Out"));
+            Assert.That(paths.Definitions, Is.EqualTo("Definitions"));
+        });
+    }
+
+    [Test]
     public void The_layout_of_a_state_folder_takes_the_paths_of_its_root_config() {
         var root = TempFolder.Create();
         try {

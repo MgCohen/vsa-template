@@ -17,7 +17,7 @@
   </PropertyGroup>
 
   <!-- No commit SHA in a DLL of a Debug build. With the SHA, each commit changes the informational version of each
-       project, so the first build after a commit compiles each project again (#508, #530). The
+       project, so the first build after a commit compiles each project again. The
        SHA comes from two places: the informational version (in each configuration), and the SourceLink data of the PDB, whose
        ID is in the DLL. A Release build keeps SourceLink. The SDK sets the default Debug only after this file, so the
        condition is != Release. A value that the app sets in its Directory.Build.props wins. An explicit reference to a
