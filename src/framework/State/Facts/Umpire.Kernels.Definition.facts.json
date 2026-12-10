@@ -71,6 +71,7 @@
         "expose:internal:'Checked(Bindings)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Binding@Umpire.Architecture Umpire.Architecture.Bindings",
         "expose:internal:'Outside(Type,List`1<PlaceStatement>,Bindings)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.List`1@netstandard System.Type@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.PlaceStatement@Umpire.Architecture",
         "expose:internal:'Targets(ArchType,RelationKind)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.Architecture.ArchType@Umpire.Architecture Umpire.Architecture.RelationKind@Umpire.Architecture",
+        "expose:internal:'Traits(TraitStatement,TraitTerm,Bindings)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.TraitStatement@Umpire.Architecture Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "expose:public:'Names(Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult",
         "expose:public:'Places(IReadOnlyList`1<PlaceStatement>,Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.PlaceStatement@Umpire.Architecture",
         "expose:public:'Traits(IReadOnlyList`1<TraitStatement>,Bindings)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Bindings Umpire.Architecture.ContentResult Umpire.Architecture.TraitStatement@Umpire.Architecture",
@@ -82,7 +83,6 @@
         "use Umpire.Architecture.Relation@Umpire.Architecture",
         "use Umpire.Architecture.SourceType@Umpire.Architecture",
         "use Umpire.Architecture.Trait@Umpire.Architecture",
-        "use Umpire.Architecture.TraitTerm@Umpire.Architecture",
         "use Umpire.Architecture.TypeRef@Umpire.Architecture",
         "use Umpire.Architecture.TypeText@Umpire.Architecture"
       ]

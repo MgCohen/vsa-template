@@ -43,6 +43,23 @@ public sealed class TraitTableTests {
         Assert.That(fits, Is.EquivalentTo(kinds));
     }
 
+    [TestCase("record or struct", "record", "record struct", "struct")]
+    [TestCase("static or enum", "static class", "enum")]
+    [TestCase("record and struct", "record struct")]
+    [TestCase("not abstract", "class", "static class", "sealed class", "record", "record struct", "struct", "enum", "interface", "delegate", "mutable class")]
+    public void An_operator_joins_the_answers_of_its_traits(string trait, params string[] kinds) {
+        var joined = new Dictionary<string, Trait>(StringComparer.Ordinal) {
+            ["record or struct"] = Trait.Record | Trait.Struct,
+            ["static or enum"] = Trait.Static | Trait.Enum,
+            ["record and struct"] = Trait.Record & Trait.Struct,
+            ["not abstract"] = !Trait.Abstract,
+        };
+
+        var fits = engineTags.Where(kind => joined[trait].Terms.Fits(Tags(kind.Value))).Select(kind => kind.Key);
+
+        Assert.That(fits, Is.EquivalentTo(kinds));
+    }
+
     [Test]
     public void Each_kind_of_type_with_no_mutable_member_is_immutable() {
         var fits = engineTags.Where(kind => Trait.Immutable.Terms.Fits(Tags(kind.Value))).Select(kind => kind.Key);

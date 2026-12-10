@@ -8,11 +8,14 @@ internal static class ContentCheck {
             + $"Rename it to {b.Part.NamePattern!.Fix(b)}, or move it."))];
 
     public static IReadOnlyList<ContentResult> Traits(IReadOnlyList<TraitStatement> statements, Bindings bindings) => [.. statements
-        .SelectMany(statement => Checked(bindings).Where(b => !b.Type.IsNested || statement.Trait.Terms.ReadsNestedTypes)
-            .Where(b => statement.Subjects.Contains(b.Part) && !statement.Trait.Terms.Fits(b.Type.Type.Tags))
-            .Select(b => new ContentResult(statement.Rule, b,
-                $"{b.Type.Ref.Name} is in {b.Where}, but {statement.Trait.Terms.Miss(b.Type.Type.Tags)}, so it breaks the rule "
-                + $"\"{statement.Rule}\". Change the type, or move it to another part.")))];
+        .SelectMany(statement => Traits(statement, statement.Trait.Terms, bindings))];
+
+    static IEnumerable<ContentResult> Traits(TraitStatement statement, TraitTerm terms, Bindings bindings) => Checked(bindings)
+        .Where(b => !b.Type.IsNested || terms.ReadsNestedTypes)
+        .Where(b => statement.Subjects.Contains(b.Part) && !terms.Fits(b.Type.Type.Tags))
+        .Select(b => new ContentResult(statement.Rule, b,
+            $"{b.Type.Ref.Name} is in {b.Where}, but {terms.Miss(b.Type.Type.Tags)}, so it breaks the rule "
+            + $"\"{statement.Rule}\". Change the type, or move it to another part."));
 
     public static IReadOnlyList<ContentResult> Places(IReadOnlyList<PlaceStatement> statements, Bindings bindings) => [.. statements
         .GroupBy(statement => statement.Type)
