@@ -104,9 +104,11 @@ Each bundle compiles the source files of its parts (`src/packages/Directory.Buil
 
 ## Target project map
 
-This section gives the target of the project clean-up: each project, with its folder, its project file, its assembly, its target framework, its references and its package. The sections above give the tree as it is. A step that adds, renames, moves or removes a project uses this map, and it changes the sections above to the result of the step. The column "Step" names the step that makes the row true.
+This section gives the target of the project clean-up: each project, with its folder, its project file, its assembly, its target framework, its references and its package. The sections above give the tree as it is. A step that adds, renames, moves or removes a project uses this map, and it changes the sections above to the result of the step.
 
-In the target, one project is one assembly and one package, and the three have one name. A `ProjectReference` of a project is a dependency of its package. The column "References" gives only the Umpire projects.
+- In the tables "Libraries", "Framework" and "VSA pack", one project is one assembly and one package, and the three have one name.
+- The column "Step" names the steps that make the folder, the project file and the references of the row true. Each package and each assembly name is true from E4a.
+- A `ProjectReference` of a project is a dependency of its package. The column "References" gives only the Umpire projects.
 
 ```mermaid
 flowchart BT
@@ -114,13 +116,16 @@ flowchart BT
     Messages["Umpire.Messages"] --> Types
     Messages --> Config["Umpire.Config"]
     Core["Umpire"] --> Messages
-    Api["Umpire.Definition"] --> Core
+    Api["Umpire.Definition"] --> Types
     Check["Umpire.Check"] --> Api
     KernelDefinition["Umpire.Kernels.Definition"] --> Api
+    KernelDefinition --> Core
     Vsa["Umpire.Vsa"] --> Core
     VsaDefinition["Umpire.Vsa.Definition"] --> Vsa
     VsaDefinition --> KernelDefinition
 ```
+
+The graph shows 10 of the projects, and for each one only the references that no other reference gives. The tables give each project and each direct reference.
 
 ### Libraries
 
@@ -133,9 +138,15 @@ A library has no pack and no kernel. Each one is a block with its own `.umpireco
 | `src/libraries/Config/Umpire.Config.csproj` | `Umpire.Config` | `netstandard2.0` | None | C5 |
 | `src/libraries/Messages/Umpire.Messages.csproj` | `Umpire.Messages` | `netstandard2.0` | `Umpire.Types`, `Umpire.Config` | C5 |
 
-- `Umpire.Types` holds the type operations (C1) and `TypeTag`. `TypeTag : Tag`, so `Umpire.Types` references `Umpire.Tags`. The tags stay in their own library.
-- `Umpire.Tags` is a project from C5. Thus `TypeTag` and the reference to `Umpire.Tags` come to `Umpire.Types` in C5, not in C1.
-- `Umpire.Messages` holds the message contracts and the bus in one DLL.
+| Library | Content | Step |
+|---|---|---|
+| `Umpire.Tags` | The tags (`Tag`, `TagSet`) | C5 |
+| `Umpire.Types` | The type operations and `TypeRef` | C1 |
+| `Umpire.Types` | `TypeTag`, and the reference to `Umpire.Tags` (`TypeTag : Tag`) | C5 |
+| `Umpire.Config` | The reader of `.umpireconfig` | C5 |
+| `Umpire.Messages` | The message contracts and the bus, in one DLL | C5 |
+
+`TypeTag` is in `Umpire.Types` from C5, because `Umpire.Tags` is a project only from C5.
 
 ### Framework
 
@@ -146,15 +157,15 @@ A library has no pack and no kernel. Each one is a block with its own `.umpireco
 | `src/framework/Binding/Umpire.Binding.csproj` | `Umpire.Binding` | `netstandard2.0` | None | E1, E4a |
 | `src/framework/Hosts/Console/Umpire.Console.csproj` | `Umpire.Console` | `net8.0` | `Umpire` | E4a |
 | `src/framework/Hosts/Web/Umpire.Web.csproj` | `Umpire.Web` | `net9.0` | `Umpire` | E3, E4a |
-| `src/architecture/Umpire.Definition.csproj` | `Umpire.Definition` | `netstandard2.0` | `Umpire`, `Umpire.Tags`, `Umpire.Types` | E2b, E4a |
+| `src/architecture/Umpire.Definition.csproj` | `Umpire.Definition` | `netstandard2.0` | `Umpire.Tags`, `Umpire.Types` | E2b, E4a |
 | `src/check/Umpire.Check.csproj` | `Umpire.Check` | `netstandard2.0` | `Umpire.Definition`, `Umpire.Types`, `Umpire.Config` | E2a |
 
-- The kernel block has two sibling projects: the runtime in `Core/` and the definitions in `Definition/`. E1 moves the project file `Umpire.Kernels.csproj` to `Core/`, and E4a gives it the name `Umpire.csproj`.
+- The kernel block has two sibling projects: the runtime in `Core/` and the definitions in `Definition/`.
 - The package `Umpire` holds the build files (`build/`), and it depends on the package `Umpire.Engine`.
 - `Umpire.Web` holds only the web host, with `FrameworkReference Microsoft.AspNetCore.App` and no reference to `Umpire.Vsa`.
-- `Umpire.Definition` is the definition API, with `Definition<TKernel>` and the API definition (`src/architecture/Definition/`). It references the runtime for the kernel type.
-- `Umpire.Check` is the check logic: the compiled form of a definition, the facts of a type, the queries and the path helpers. The API gives it `InternalsVisibleTo`. The engine, the version check and the definition test base use it.
-- E4a gives these project files the name of their package: `Umpire.Kernels.csproj`, `Umpire.Architecture.csproj`, `Umpire.Components.Binding.csproj`, `Umpire.Hosts.Console.csproj`, `Umpire.Hosts.Web.csproj` and `Umpire.Vsa.Testing.Unit.csproj`. No namespace changes with a project name.
+- `Umpire.Definition` is the definition API, with the API definition in `src/architecture/Definition/`. It references no runtime project.
+- `Umpire.Kernels.Definition` holds `Definition<TKernel>`, the definitions of the framework blocks and the records `Core`, `Module` and `Pack`. `Definition<TKernel>` adds the record `Core`, so the two are in one project.
+- `Umpire.Check` is the check logic, in its own DLL: the compiled form of a definition, the facts of a type (`ArchType`, `Relation`), the queries and the path helpers. The API gives it `InternalsVisibleTo`. The engine, the version check and the definition test base use it.
 
 ### VSA pack
 
@@ -165,32 +176,65 @@ A library has no pack and no kernel. Each one is a block with its own `.umpireco
 | `src/packs/Vsa/Blazor/Umpire.Vsa.Blazor.csproj` | `Umpire.Vsa.Blazor` | `net8.0` | `Umpire.Vsa` | E3 |
 | `src/packs/Vsa/Tests/Unit/Umpire.Testing.csproj` | `Umpire.Testing` | `net8.0` | `Umpire.Vsa`, `Umpire.Vsa.Definition`, `Umpire.Check` | E4a |
 
-- The VSA kernel is one project. The definition project has the name `Umpire.Vsa.Definition`, so the kernel project can have the name `Umpire.Vsa`.
-- `Umpire.Vsa.Views.csproj` (`net9.0`, `FrameworkReference Microsoft.AspNetCore.App`) and the two projects of `src/packs/Vsa/Plugins/JsInterop/` stay separate projects until E3. They need a platform, so they do not go into `Umpire.Vsa`.
-- `Umpire.Vsa.Blazor` gets the views and all code of the JsInterop plugin. It references the packages `Microsoft.AspNetCore.Components` and `Microsoft.JSInterop`, with no `FrameworkReference`.
+- The VSA kernel is one project. The definition project has the name `Umpire.Vsa.Definition`, so the kernel project has the name `Umpire.Vsa`.
+- `Umpire.Vsa.Blazor` holds the views and all code of the JsInterop plugin. It references the packages `Microsoft.AspNetCore.Components` and `Microsoft.JSInterop`, with no `FrameworkReference`.
 - `Umpire.Testing` also references `NUnit`, `NSubstitute` and `FrameworkReference Microsoft.AspNetCore.App`.
 
 ### Engine and tool
 
-These projects keep their folders, their project files and their assemblies. Only `Umpire.Cli` and `Umpire.Engine` are packages.
+The projects of `src/engine/` and `src/tooling/` have the same folders, project files and assemblies as on the trunk. Only `Umpire.Cli` and `Umpire.Engine` are packages.
 
 | Project file | Assembly | Target | References | Ships in |
 |---|---|---|---|---|
-| `src/engine/Engine.csproj` | `Umpire.Engine` | `netstandard2.0` | `Umpire.Vsa`, `Umpire.Vsa.Definition`, `Umpire.Check`, `Umpire.Engine.Versions`, `Umpire.Files` | `Umpire.Engine` |
-| `src/engine/Entries/Analyzer/Engine.Analyzer.csproj` | `Umpire.Engine.Analyzer` | `netstandard2.0` | `Umpire.Engine` | `Umpire.Engine` |
+| `src/engine/Engine.csproj` | `Umpire.Engine` | `netstandard2.0` | `Umpire.Vsa`, `Umpire.Vsa.Definition`, `Umpire.Definition`, `Umpire.Check`, `Umpire.Config`, `Umpire.Engine.Versions`, `Umpire.Files` | `Umpire.Engine` |
+| `src/engine/Entries/Analyzer/Engine.Analyzer.csproj` | `Umpire.Engine.Analyzer` | `netstandard2.0` | `Umpire.Engine`, `Umpire.Vsa`, `Umpire.Definition` | `Umpire.Engine` |
 | `src/engine/Entries/Console/Engine.Console.csproj` | `umpire-engine` | `net8.0` | `Umpire.Engine`, `Umpire.Console` | `Umpire.Engine` |
-| `src/engine/Versions/Umpire.Engine.Versions.csproj` | `Umpire.Engine.Versions` | `netstandard2.0` | `Umpire`, `Umpire.Check`, `Umpire.Files` | `Umpire.Engine`, `Umpire.Cli` |
+| `src/engine/Versions/Umpire.Engine.Versions.csproj` | `Umpire.Engine.Versions` | `netstandard2.0` | `Umpire`, `Umpire.Check`, `Umpire.Config`, `Umpire.Files` | `Umpire.Engine`, `Umpire.Cli` |
 | `src/engine/Definition/Engine.Definition.csproj` | `Engine.Definition` | `net8.0` | `Umpire.Vsa.Definition` | No package |
+| `packages/Engine/Umpire.Engine.csproj` | None | `netstandard2.0` | None | `Umpire.Engine` |
 | `src/tooling/Umpire.Cli.csproj` | `Umpire.Cli` | `net8.0` | `Umpire.Vsa`, `Umpire.Console`, `Umpire.Engine.Versions`, `Umpire.Files` | `Umpire.Cli` |
 | `src/tooling/Definition/Tool.Definition.csproj` | `Tool.Definition` | `net10.0` | `Umpire.Vsa.Definition` | No package |
 | `src/tooling/Files/Umpire.Files.csproj` | `Umpire.Files` | `netstandard2.0`, `net8.0` | `Umpire` | `Umpire.Engine`, `Umpire.Cli` |
 
-- `Umpire.Cli` stays a package: the `umpire` tool. The tool bundles `Umpire.Files.dll`, and `Umpire.Files` is not a package.
-- The package `Umpire.Engine` holds the console entry in `tools/net8.0/` and the analyzer entry, with each DLL that it loads, in `analyzers/dotnet/cs/`. A step that adds a DLL that the engine loads adds it to this folder.
+- `Umpire.Cli` is a package: the `umpire` tool. The tool bundles `Umpire.Files.dll`, and `Umpire.Files` is not a package.
+- `packages/Engine/Umpire.Engine.csproj` is the project of the package `Umpire.Engine` (E4b). It has no library. It packs the console entry into `tools/net8.0/`, and the analyzer entry with each DLL that it loads into `analyzers/dotnet/cs/`.
+- The 4 projects of `src/tooling/Templates/` are the content of the templates. They are not in this map.
+
+### Project files of the trunk
+
+| Target project file | File on the trunk | Step |
+|---|---|---|
+| `Kernel/Core/Umpire.csproj` | `Kernel/Umpire.Kernels.csproj` | E1 (folder), E4a (name) |
+| `src/architecture/Umpire.Definition.csproj` | `Umpire.Architecture.csproj` | E4a |
+| `src/framework/Binding/Umpire.Binding.csproj` | `Components/Binding/Umpire.Components.Binding.csproj` | E1 (folder), E4a (name) |
+| `Hosts/Console/Umpire.Console.csproj` | `Umpire.Hosts.Console.csproj` | E4a |
+| `Hosts/Web/Umpire.Web.csproj` | `Umpire.Hosts.Web.csproj` | E4a |
+| `Tests/Unit/Umpire.Testing.csproj` | `Umpire.Vsa.Testing.Unit.csproj` | E4a |
+| `packages/Engine/Umpire.Engine.csproj` | `src/packages/Engine/Umpire.Engine.csproj` | E4b |
+
+No namespace changes with a project name. The assembly of a source project gets the name of its package in E4a (for example `Umpire.Kernels.dll` becomes `Umpire.dll`), so the `InternalsVisibleTo` items and the names of the facts files change in that step.
+
+These projects of the trunk are not in the target:
+
+| Project | Its code is in | Last step |
+|---|---|---|
+| `Umpire.Messages.Contracts.csproj` | `Umpire.Messages` | C5 |
+| `Umpire.Vsa.Views.csproj` (`net9.0`) | `Umpire.Vsa.Blazor` | E3 |
+| `Umpire.Vsa.Plugins.JsInterop.csproj` | `Umpire.Vsa.Blazor` | E3 |
+| `Umpire.Vsa.Plugins.JsInterop.Contracts.csproj` | `Umpire.Vsa.Blazor` | E3 |
+| Each bundle project of `src/packages/` | The project of its package | E4a |
+
+A solution cannot hold two projects with one name. Thus, until E4a, a bundle project has another file name than the source project of its package, and it sets `AssemblyName` and `PackageId`:
+
+| Package | Bundle project file | From |
+|---|---|---|
+| `Umpire.Vsa` | `src/packages/Vsa/Umpire.Vsa.Kernel.csproj` | The trunk |
+| `Umpire.Vsa.Definition` | `src/packages/VsaDefinition/Umpire.Vsa.Definition.Bundle.csproj` | A1 |
+| `Umpire.Vsa.Blazor` | `src/packages/VsaBlazor/Umpire.Vsa.Blazor.Bundle.csproj` | E3 |
 
 ### Package tree
 
-Each package project is in `src/`, in the tables above. The root folder `packages/` holds only the files that are not the source of one project (E4b):
+Each package project is in `src/`, except the project of the package `Umpire.Engine`. The root folder `packages/` holds only the files that are not the source of one project (E4b):
 
 ```
 packages/
@@ -205,7 +249,7 @@ packages/
 └─ SourceMode/               the source mode of this repository
 ```
 
-The bundle map `Umpire.Bundles.props`, the bundle projects and `src/packages/` are not in the target (E4a, E4b).
+The target has no bundle map (`Umpire.Bundles.props`), no bundle project and no folder `src/packages/` (E4a, E4b).
 
 ## Layout rules
 
@@ -321,5 +365,3 @@ See `composition.md` for each step.
 - A source folder (`src/`) for all code, so that the repository root holds only a small number of folders.
 - The place of `src/packs/`: at the top of the code folder, or under another folder.
 - The place of `src/architecture/`: each other group uses it, so a top folder can be wrong for it.
-- The check logic of the target project map: its own DLL `Umpire.Check` in `src/check/`, or a part of `Umpire.Definition`. The map uses the own DLL.
-- The place of `TypeTag` in the target project map: `Umpire.Types` with a reference to `Umpire.Tags`, or `Umpire.Tags`, or the tags in `Umpire.Types`. The map uses the first.
