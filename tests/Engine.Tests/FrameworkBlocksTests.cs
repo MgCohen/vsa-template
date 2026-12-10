@@ -5,6 +5,7 @@ using Tests.Shared;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FrameworkBlocksTests {
     [Test]
     public void The_library_root_turns_the_library_paths_of_a_project_dll_into_files_on_the_disk() {

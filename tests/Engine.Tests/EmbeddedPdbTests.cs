@@ -5,6 +5,7 @@ using Umpire.Vsa.Definition;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class EmbeddedPdbTests {
     static readonly string Bundle = Shipped("Umpire");
     static readonly string VsaBundle = Shipped("Umpire.Vsa.Kernel", "Umpire.Vsa");

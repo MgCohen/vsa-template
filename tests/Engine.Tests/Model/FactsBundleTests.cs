@@ -5,6 +5,7 @@ using Relation = Umpire.Architecture.Relation;
 
 namespace Engine.Tests.Model;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FactsBundleTests {
     static readonly TypeRef bus = new("Core.Bus", "Core.Kernel");
     static readonly TypeRef iBus = new("Core.IBus", "Core.Contracts");

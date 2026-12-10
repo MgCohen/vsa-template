@@ -3,6 +3,7 @@ using Tests.Shared;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class PdbBinSourceTests {
     static readonly string[] assemblies = ["Umpire.Config", "Umpire.Files"];
 

@@ -144,6 +144,7 @@ NUnit runs the classes of one test project one after the other, unless a class s
 - A class whose test cases share no state can run its cases at the same time: `[Parallelizable(ParallelScope.Children)]`.
 - A class that changes a global state (the compiler server, an environment variable, a file of the repository) stays `[NonParallelizable]` (for example `SharedCompilerTests`).
 - Two tests that change or read the same fixture folder take `FixtureLock.Take(fixture)`. The lock works across test processes and across the threads of one process.
+- If a class reads the `State/` files of a fixture or of `src/` with no lock, it stays in series and gets no attribute (for example `StateSourcesTests` and `SourceLibraryTests`). A class with a time limit for a wait also stays in series (for example `StateFileTests`).
 
 ## FixtureLock
 
@@ -216,7 +217,7 @@ The full set has 2,225 tests (4 skipped on CI). CI runs it on Linux with 4 vCPU 
 | Notes.Tests, Ecs.Tests, App.Tests, Browser.Tests | 21 | 13 | 10 s | 15 s |
 | Full set | 2,247 | | 7 min 00 s | 8 min 41 s |
 
-- Engine.Tests sets the CI time: its 66 classes run one after the other.
+- Engine.Tests set the CI time in these runs: its 66 classes ran one after the other.
 - 93 tests use 89% of the test time. Each one builds, packs or runs the engine.
 - The about 2,150 in-process tests take about 60 s in total.
 

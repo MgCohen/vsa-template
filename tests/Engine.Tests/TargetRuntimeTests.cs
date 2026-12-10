@@ -4,6 +4,7 @@ using Facts.Infrastructure;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class TargetRuntimeTests {
     static string Notes => Path.Combine(AppContext.BaseDirectory, "Notes.dll");
 

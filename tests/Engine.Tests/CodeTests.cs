@@ -13,6 +13,7 @@ using Model.Slices.ExportModel;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class CodeTests {
     static readonly Assembly Engine = typeof(CheckBlockCommand).Assembly;
 

@@ -3,6 +3,7 @@ namespace CheckModel.Tests;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class RelationTextTests {
     const string Project = "Sample";
 

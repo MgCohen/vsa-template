@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class AppKernelsTests {
     const string Entry = "Umpire.Kernels.IAppEntry`1";
 

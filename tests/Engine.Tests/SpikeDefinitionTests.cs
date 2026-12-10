@@ -8,6 +8,7 @@ using Umpire.Architecture;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class SpikeDefinitionTests {
     static readonly string[] alphaFolders = ["Definition", "A1", "A2", "A2/Store", "Zulu/Z1", "Zulu/Z2", "Plugins/Echo/B1"];
     static readonly string[] zuluFolders = ["Zulu/Z1", "Zulu/Z2"];

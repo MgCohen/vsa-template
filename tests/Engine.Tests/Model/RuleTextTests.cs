@@ -4,6 +4,7 @@ using Facts.Infrastructure.Json;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class RuleTextTests {
     static readonly TagTypes tags = TagTypes.Scan(JsonFiles.TagAssemblies);
 

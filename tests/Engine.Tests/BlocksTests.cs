@@ -10,6 +10,7 @@ using UmpireEngine;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class BlocksTests {
     const string PackDefinition = "Umpire.Kernels.PackDefinition, Umpire.Kernels.Definition";
     const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa";

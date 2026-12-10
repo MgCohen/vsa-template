@@ -9,6 +9,7 @@ using Umpire.Config;
 using Umpire.Messages.Contracts;
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ModelJobTests {
     const string Name = "Sample.Definition.LayersDefinition";
     static readonly FileFacts screen = Samples.File("Ui/Screen.cs", Samples.Type("Screen"));

@@ -7,6 +7,7 @@ namespace Engine.Tests;
 
 // A Unity-like block: an IDE .csproj at the root, a Definition/ folder with an asmdef and no .csproj, and the facts files of
 // the analyzer in State/Facts/.
+[Parallelizable(ParallelScope.Self)]
 public sealed class StateFactsTests {
     [Test]
     public void A_facts_file_with_its_root_in_the_Definition_folder_covers_the_definition_with_no_project() {

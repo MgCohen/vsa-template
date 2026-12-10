@@ -5,6 +5,7 @@ using Facts.Infrastructure;
 using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FreshDataTests {
     const string Screen = "namespace Sample;\npublic class Screen;\n";
     const string Store = "namespace Sample;\npublic class Store {\n    public object Make() => new Screen();\n}\n";

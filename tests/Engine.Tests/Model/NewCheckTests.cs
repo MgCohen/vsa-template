@@ -14,6 +14,7 @@ using UmpireEngine;
 
 // A new rule check is one ArchCheck class. The report flow gives its findings to each output with no change:
 // the console lines, the findings file and the code list of the analyzer.
+[Parallelizable(ParallelScope.Self)]
 public sealed class NewCheckTests {
     const string ProbeCode = ProbeCheck.ProbeCode;
 

@@ -6,6 +6,7 @@ using Umpire.Architecture;
 
 namespace Engine.Tests.Json;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FindingsFileTests {
     string root = "";
 

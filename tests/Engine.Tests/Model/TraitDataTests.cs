@@ -5,6 +5,7 @@ using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class TraitDataTests {
     static readonly Dictionary<string, Api.Trait> traits = new(StringComparer.Ordinal) {
         ["static"] = Api.Trait.Static,

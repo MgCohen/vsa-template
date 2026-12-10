@@ -4,6 +4,7 @@ using Facts.Infrastructure.Json;
 using Umpire.CheckModel;
 using global::Tests.Shared;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class StateRoundTripTests {
     static readonly string[] blocks = ["src/engine", "src/tooling", "tests/Fixtures/Notes"];
 

@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis.CSharp;
 
 // T8 (P-6) in Unity: a source generator gives each compilation a tree with a path under Library/Bee/artifacts/ and no file on
 // disk. Such a tree is not a source folder: the compilation still saves its facts.
+[Parallelizable(ParallelScope.Self)]
 public sealed class FactsScopeTests {
     const string Generated = "namespace Sample;\npublic sealed class Hint;\n";
 

@@ -7,6 +7,7 @@ using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class SdkCodeTests {
     static IEnumerable<string> DataCodeValues => typeof(DataCodes).GetFields(BindingFlags.Public | BindingFlags.Static)
         .Select(code => (string)code.GetValue(null)!);

@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class BuildHostTests {
     [TestCase("csc", true)]
     [TestCase("VBCSCompiler", true)]

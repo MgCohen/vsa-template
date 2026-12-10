@@ -7,6 +7,7 @@ using Umpire.CheckModel;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ExpectedProjectsTests {
     static readonly IReadOnlyDictionary<string, ProjectSources> NoFacts = new Dictionary<string, ProjectSources>();
 

@@ -5,6 +5,7 @@ using Tests.Shared;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class UsedBlocksTests {
     static readonly string[] webAppBlocks = [
         Repo.Path("src", "framework", "Components", "Config"), Repo.Path("src", "framework", "Components", "Messages"),

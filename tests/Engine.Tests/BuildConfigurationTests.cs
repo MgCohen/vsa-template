@@ -2,6 +2,7 @@ using Build.Infrastructure;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class BuildConfigurationTests {
     [TestCase("C:/app/artifacts/bin/App/debug", "Debug")]
     [TestCase("C:/app/artifacts/bin/App/release", "Release")]

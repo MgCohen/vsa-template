@@ -5,6 +5,7 @@ namespace Engine.Tests;
 using Facts.Infrastructure;
 using Umpire.Config;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class DefinitionFolderTests {
     string block = null!;
 
