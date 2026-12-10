@@ -2575,22 +2575,6 @@
       ]
     },
     {
-      "ref": "Jobs.Infrastructure.FindingsCache",
-      "paths": ["App/Features/Jobs/Infrastructure/FindingsCache.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Of(String,String,String)' Jobs.Infrastructure.FindingsCache System.String@netstandard",
-        "expose:internal:'.ctor(String,String)' System.String@netstandard",
-        "expose:internal:'root' System.String@netstandard",
-        "expose:public:'File' System.String@netstandard",
-        "use Jobs.Infrastructure.FindingsFile",
-        "use Operations.Contracts.Requests.JobReport",
-        "use System.IO.Directory@netstandard",
-        "use System.IO.Path@netstandard"
-      ]
-    },
-    {
       "ref": "Jobs.Infrastructure.FindingsFile",
       "paths": ["App/Features/Jobs/Infrastructure/FindingsFile.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
@@ -2653,6 +2637,22 @@
       ]
     },
     {
+      "ref": "Jobs.Infrastructure.JobFindingsFile",
+      "paths": ["App/Features/Jobs/Infrastructure/JobFindingsFile.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Of(String,String,String)' Jobs.Infrastructure.JobFindingsFile System.String@netstandard",
+        "expose:internal:'.ctor(String,String)' System.String@netstandard",
+        "expose:internal:'rootOfTheJobFolder' System.String@netstandard",
+        "expose:public:'File' System.String@netstandard",
+        "use Jobs.Infrastructure.FindingsFile",
+        "use Operations.Contracts.Requests.JobReport",
+        "use System.IO.Directory@netstandard",
+        "use System.IO.Path@netstandard"
+      ]
+    },
+    {
       "ref": "Jobs.JobsModule",
       "paths": ["App/Features/Jobs/JobsModule.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
@@ -2676,7 +2676,7 @@
         "expose:public:'.ctor(IBus,OperationLog,RunOptions)' Operations.Infrastructure.OperationLog Operations.Infrastructure.RunOptions Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "use Blocks.Domain.Shared.BlockTree",
         "use Facts.Domain.Shared.BlockEntry",
-        "use Jobs.Infrastructure.FindingsCache",
+        "use Jobs.Infrastructure.JobFindingsFile",
         "use LoadApp.Domain.Shared.AppInput",
         "use LoadApp.Slices.LoadApp.LoadAppCommand",
         "use Model.Slices.CheckBlock.CheckBlockCommand",
@@ -2798,7 +2798,7 @@
         "use Build.Domain.Shared.BuildAppResult",
         "use Build.Slices.BuildApp.BuildAppCommand",
         "use Facts.Domain.Shared.BlockEntry",
-        "use Jobs.Infrastructure.FindingsCache",
+        "use Jobs.Infrastructure.JobFindingsFile",
         "use LoadApp.Domain.Shared.AppInput",
         "use LoadApp.Slices.LoadApp.LoadAppCommand",
         "use Model.Slices.CheckBlock.CheckBlockCommand",

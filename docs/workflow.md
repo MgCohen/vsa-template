@@ -76,7 +76,7 @@ Before the merge of a stack:
 
 ## State/ files
 
-- The State/ files of a PR come from `dotnet build Umpire.slnx` on the top PR. A test run before or after the build does not change them.
+- Each PR, also a lower PR of a stack, holds the State/ files of its own build (`dotnet build Umpire.slnx`). CI fails a PR if its build changes a State/ file. A test run before or after the build does not change them.
 - Never edit a State/ file by hand.
 - If a State/ file has a merge conflict, take either side. Then build again and commit the result.
 - A facts file (`*.facts.json`) uses the merge driver `facts-either` (`.gitattributes`): git keeps the current side with no conflict. Then build again and commit the result.

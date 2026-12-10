@@ -640,7 +640,7 @@ umpire.architecture = "MyCompany.Definition.GameDefinition" # optional: the arch
 
 - **Definition file.** `ExportModel` of `jobs build` writes it. Only this step loads the definition DLL. The file holds the definition data, version 9, in `data`, and the full type name in `id` (see "Definition file" in `check-model.md`). `data.kernel` is the index of the `TKernel` type of `Definition<TKernel>` in `types`. The data has no `kernel` field if the architecture has no kernel. The build job writes a file for each architecture that it loads, also for the architectures of a pack (for example `Umpire.Vsa.Definition.VsaDefinition` and the `Umpire.Kernels.*Definition` classes). It writes a file only if the text changed. The packages ship no `.definition.json` file.
 - **Facts file name.** The name is `<Assembly>.facts.json`. Only a project with two or more target frameworks (`TargetFrameworks`) gets the suffix: `<Assembly>.<tfm>.facts.json`. Unity has no target framework, so its names have no suffix. Debug and Release share one facts file: the last build writes over it. Only a compilation that is or references an Umpire assembly, with no source folder in an ignored folder, gets a facts file (see "Analyzer" in `check-model.md`).
-- **File times.** Only the save of a project facts file touches an unchanged file. The other writers keep its time.
+- **File times.** The save of a project facts file and the save of a definition file also set the time of an unchanged file. The other writers keep its time.
 
 **Architecture of a block.**
 
@@ -722,7 +722,7 @@ LoadApp uses the order of this table. The analyzer uses another order (see "Arch
 
 ### Engine codes
 
-Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation command gives its group with a constant (`public const int Group = 2;`), and `OperationCode.Of(Command.Group, n)` makes its codes. Each operation command also holds its codes, for example `LoadAppCommand.NoAppClass`.
+Each engine code is `UMP03`, the group and the case. Group `00` is the job run. Each operation has the next group, in the order of the check job. An operation command gives its group with a constant (`public const int Group = 3;`), and `OperationCode.Of(Command.Group, n)` makes its codes. Each operation command also holds its codes, for example `LoadAppCommand.NoAppClass`.
 
 The table gives the severity in the mode `Error`.
 

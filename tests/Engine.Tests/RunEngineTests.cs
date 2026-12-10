@@ -89,7 +89,7 @@ public sealed class RunEngineTests {
 
     [Test]
     public async Task The_engine_finds_no_errors_in_Notes() {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan());
+        var result = ConsoleReport.Of(await ReportOfACheck());
 
         Assert.That(result.ExitCode, Is.Zero, string.Join(Environment.NewLine, result.Lines));
         Assert.That(result.Lines, Has.None.Contains(": error "));
@@ -153,21 +153,21 @@ public sealed class RunEngineTests {
     [TestCase("tests", "Fixtures", "Blocks", "App", "Packs", "Alpha")]
     [TestCase("tests", "Fixtures", "PackVariant", "App", "Packs", "Ecs")]
     public async Task A_pack_block_passes_its_own_check(params string[] folder) {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan(Repo.Path(folder)));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path(folder)));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
 
     [Test]
     public async Task The_engine_finds_no_errors_in_a_block_with_inner_blocks() {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan(Repo.Path("tests", "Fixtures", "Blocks")));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path("tests", "Fixtures", "Blocks")));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
 
     [Test]
     public async Task The_engine_finds_no_errors_in_an_app_with_its_own_pack_variant() {
-        var result = ConsoleReport.Of(await ReportOfACheckThatRan(Repo.Path("tests", "Fixtures", "PackVariant")));
+        var result = ConsoleReport.Of(await ReportOfACheck(Repo.Path("tests", "Fixtures", "PackVariant")));
 
         Assert.That(result.Lines, Has.None.Contains(": error "), string.Join(Environment.NewLine, result.Lines));
     }
@@ -292,7 +292,7 @@ public sealed class RunEngineTests {
         }
     }
 
-    internal static async Task<JobReport> ReportOfACheckThatRan(string? project = null) {
+    internal static async Task<JobReport> ReportOfACheck(string? project = null) {
         var block = project ?? Notes;
         using var fixture = EngineFixture.ForFolder(block);
         return await Report(project: project);

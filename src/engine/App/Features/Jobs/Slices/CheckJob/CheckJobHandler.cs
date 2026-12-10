@@ -32,13 +32,13 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             var command = new CheckBlockCommand(given.Folder, options.State ?? "", given.Mode);
             var model = await bus.Publish(command, envelope.Cancellation);
             var mode = model.IsSuccess ? model.Value.Mode : configured;
-            return FindingsCache.Of(given.Findings, given.Bin, given.Folder)
+            return JobFindingsFile.Of(given.Findings, given.Bin, given.Folder)
                 .Save(new CheckJobReport(mode, [.. log.Findings]));
         }
         var job = given with { Mode = configured };
         options.FailFast = job.FailFast;
         options.Use(settings, job.State);
-        var cache = FindingsCache.Of(job.Findings, job.Bin, job.Folder);
+        var findingsFile = JobFindingsFile.Of(job.Findings, job.Bin, job.Folder);
         var build = await bus.Publish(new BuildAppCommand(job.Project, job.Bin), envelope.Cancellation);
         if (build.IsSuccess && !build.Value.Failed) {
             await Check(job, envelope.Cancellation);
@@ -46,7 +46,7 @@ sealed class CheckJobHandler(IBus bus, OperationLog log, RunOptions options)
             log.Skip<FindBlocksCommand, FindBlocksResult>();
         }
         log.Add(WarnModeNote(job.Mode!.Value));
-        return cache.Save(new CheckJobReport(job.Mode!.Value, [.. log.Findings]));
+        return findingsFile.Save(new CheckJobReport(job.Mode!.Value, [.. log.Findings]));
     }
 
     static IReadOnlyList<Finding> WarnModeNote(ReportMode mode) => mode == ReportMode.Warn

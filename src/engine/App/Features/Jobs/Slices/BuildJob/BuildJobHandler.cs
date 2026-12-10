@@ -28,10 +28,10 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         }
         options.FailFast = job.FailFast;
         options.Use(settings, job.State);
-        var cache = FindingsCache.Of(job.Findings, job.Bin, job.Folder);
+        var findingsFile = JobFindingsFile.Of(job.Findings, job.Bin, job.Folder);
         await Check(job, envelope.Cancellation);
         log.Add(WarnModeNote(job.Mode!.Value));
-        return cache.Save(new BuildJobReport(job.Mode!.Value, [.. log.Findings]));
+        return findingsFile.Save(new BuildJobReport(job.Mode!.Value, [.. log.Findings]));
     }
 
     static IReadOnlyList<Finding> WarnModeNote(ReportMode mode) => mode == ReportMode.Warn
