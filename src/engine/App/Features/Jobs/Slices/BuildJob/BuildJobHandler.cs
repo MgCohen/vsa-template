@@ -2,8 +2,6 @@ namespace Jobs.Slices.BuildJob;
 
 using Blocks.Domain.Shared;
 using Blocks.Slices.FindBlocks;
-using Changes.Slices.FindBlockStamp;
-using Changes.Slices.WriteBlockStamp;
 using Jobs.Infrastructure;
 using LoadApp.Domain.Shared;
 using LoadApp.Slices.LoadApp;
@@ -17,8 +15,6 @@ using Versions.Slices.CheckVersions;
 
 sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
     : RequestHandler<BuildJobRequest, BuildJobReport> {
-    FindingsCache cache = null!;
-
     public override async Task<Result<BuildJobReport>> HandleAsync(IEnvelope<BuildJobRequest> envelope) {
         var given = envelope.Message;
         BuildJobRequest job;
@@ -32,7 +28,7 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
         }
         options.FailFast = job.FailFast;
         options.Use(settings, job.State);
-        cache = FindingsCache.Of(log, job.Findings, job.Bin, job.Folder);
+        var cache = FindingsCache.Of(job.Findings, job.Bin, job.Folder);
         await Check(job, envelope.Cancellation);
         log.Add(WarnModeNote(job.Mode!.Value));
         return cache.Save(new BuildJobReport(job.Mode!.Value, [.. log.Findings]));
@@ -57,21 +53,9 @@ sealed class BuildJobHandler(IBus bus, OperationLog log, RunOptions options)
             return [];
         }
         var tree = blocks.Value.Blocks;
-        var run = $"used={find.IsUsed}|skip={job.Skip}|findings={cache.Run}";
-        var stamp = await bus.Publish(new FindBlockStampCommand(tree.Current, blocks.Value.Bin, run), ct);
-        var inputs = stamp.IsSuccess ? stamp.Value.Inputs : null;
-        if (stamp.IsSuccess && stamp.Value.Same && cache.Replay(tree.Current.Folder, inputs!.Value())) {
-            return tree.Used;
-        }
         var before = log.Findings.Count;
         await Check(job, find, blocks.Value, ct);
         log.SetBlockSince(before, tree.Current.Folder);
-        if (inputs is not null && cache.CanStamp(tree.Current.Folder, before)) {
-            var written = await bus.Publish(new WriteBlockStampCommand(tree.Current, inputs), ct);
-            if (written.IsSuccess) {
-                cache.Stamped(tree.Current.Folder, written.Value.Value);
-            }
-        }
         return tree.Used;
     }
 

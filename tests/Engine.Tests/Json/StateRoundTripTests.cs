@@ -11,8 +11,6 @@ public sealed class StateRoundTripTests {
 
     public static IEnumerable<TestCaseData> DefinitionFiles() => Texts("State/Definitions", "*.definition.json");
 
-    public static IEnumerable<TestCaseData> StampFiles() => Texts("State/Stamps", "*.stamp");
-
     [TestCaseSource(nameof(FactsFiles))]
     public void A_facts_file_is_the_same_text_after_a_read_and_a_write(string text) {
         var document = FactsText.Document(text);
@@ -31,12 +29,6 @@ public sealed class StateRoundTripTests {
     public void The_repository_has_state_files_of_each_kind() {
         Assert.That(FactsFiles(), Is.Not.Empty);
         Assert.That(DefinitionFiles(), Is.Not.Empty);
-        Assert.That(StampFiles(), Is.Not.Empty);
-    }
-
-    [TestCaseSource(nameof(StampFiles))]
-    public void A_stamp_file_is_the_same_text_after_a_read_and_a_write(string text) {
-        Assert.That(JsonFiles.Default.Write(JsonFiles.Default.Read<StampRecord>(text)), Is.EqualTo(text));
     }
 
     static IEnumerable<TestCaseData> Texts(string folder, string pattern) => Files(folder, pattern)

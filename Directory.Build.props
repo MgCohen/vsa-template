@@ -1,14 +1,8 @@
 <Project>
   <!-- The bundle map (src/packages/Umpire.Bundles.props): each project of the repository reads it. The framework projects share
-       the no-SHA rule of the State/ stamps and the global properties of an own build with the apps (Umpire.Shared.props). -->
+       the no-SHA rule of a Debug build and the global properties of an own build with the apps (Umpire.Shared.props). -->
   <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire.Bundles.props" />
   <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Shared.props" />
-
-  <!-- No build root in a DLL: the same commit builds the same DLLs in each clone or worktree, so the State/ stamps are equal
-       (DT3). Test projects and file-based apps (solution.cs) keep their real paths, because they read [CallerFilePath]. -->
-  <PropertyGroup Condition="'$(FileBasedProgram)' != 'true' and !$(MSBuildProjectName.EndsWith('.Tests'))">
-    <PathMap>$(MSBuildThisFileDirectory)=/repo/</PathMap>
-  </PropertyGroup>
 
   <!-- The runtime projects and the definition projects (src/framework/, src/packs/, src/architecture/) ship in the bundle
        packages of src/packages/ (Umpire.Bundles.props), so they are not packages. -->

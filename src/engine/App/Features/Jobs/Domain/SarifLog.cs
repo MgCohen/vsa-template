@@ -22,13 +22,7 @@ public sealed class SarifLog : Entity<string> {
     public IReadOnlyList<Run> Runs { get; }
 
     public sealed record Run(
-        Tool Tool, IReadOnlyDictionary<string, ArtifactLocation> OriginalUriBaseIds, IReadOnlyList<Result> Results,
-        RunProperties? Properties = null);
-
-    public sealed record RunProperties(RunUmpire Umpire);
-
-    // Blocks: the stamp of each block that the run checked or replayed, by its folder relative to the root.
-    public sealed record RunUmpire(IReadOnlyDictionary<string, string> Blocks);
+        Tool Tool, IReadOnlyDictionary<string, ArtifactLocation> OriginalUriBaseIds, IReadOnlyList<Result> Results);
 
     public sealed record Tool(Driver Driver);
 

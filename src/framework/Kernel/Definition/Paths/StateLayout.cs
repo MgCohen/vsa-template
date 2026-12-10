@@ -3,10 +3,8 @@ namespace Umpire.Config;
 internal sealed class StateLayout {
     public const string DefinitionsFolder = "Definitions";
     public const string FactsFolder = "Facts";
-    public const string StampsFolder = "Stamps";
     public const string DefinitionExtension = ".definition.json";
     public const string FactsExtension = ".facts.json";
-    public const string StampExtension = ".stamp";
     const char FrameworkSeparator = ';';
 
     public StateLayout(string folder, StatePaths? paths = null) {
@@ -21,8 +19,6 @@ internal sealed class StateLayout {
     public string Definitions => Path.GetFullPath(Path.Combine(Folder, Paths.Definitions));
 
     public string Facts => Path.GetFullPath(Path.Combine(Folder, Paths.Facts));
-
-    public string Stamps => Path.GetFullPath(Path.Combine(Folder, Paths.Stamps));
 
     public static StateLayout For(string folder, string? root = null) =>
         new(folder, (RootConfig.OwnerOf(folder) ?? (root is null ? null : RootConfig.Find(root)))?.StatePaths);

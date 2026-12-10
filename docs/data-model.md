@@ -15,23 +15,18 @@ flowchart LR
     F -->|loads| A
     L -->|loads| A
     A -->|gives| R["Model rules"]
-    D -->|inputs| T["Stamps/*.stamp"]
-    F -->|inputs| T
-    L -->|inputs| T
-    G["Configs, DLLs, engine"] -->|inputs| T
 ```
 
 | Stage | File | Writer | Time of write | Readers |
 |---|---|---|---|---|
 | Definition | `Definition/*.cs` of the block | The developer | By hand | ExportModel (`DefinitionSource`) |
-| Definition data | `State/Definitions/<FullTypeName>.definition.json` | ExportModel (`DefinitionFile.Write`) | Each `jobs build` | `StateModel.Load`, `StampScope` |
-| Facts file | `State/Facts/<Assembly>.facts.json` | Analyzer entry (`FactsFile.Save`) | End of each compile | `StateModel.Load`, `StampScope` |
+| Definition data | `State/Definitions/<FullTypeName>.definition.json` | ExportModel (`DefinitionFile.Write`) | Each `jobs build` | `StateModel.Load` |
+| Facts file | `State/Facts/<Assembly>.facts.json` | Analyzer entry (`FactsFile.Save`) | End of each compile | `StateModel.Load` |
 | Library facts | `<Assembly>.facts.json` next to each Umpire DLL; for a bundle, `<Bundle>.facts.json` in the obj folder of the bundle at pack, packed in `lib/<tfm>/` | Compile of an `Umpire.*` project (`UmpireLibrary`); for a bundle, `jobs bundle` (`BundleFactsFiles`) | Each build; for a bundle, each pack | `StateModel.Load` |
 | Facts next to a DLL | `<bin>/<Assembly>.facts.json`, next to each Umpire DLL in source mode. MSBuild copies it with the DLL (`AllowedReferenceRelatedFileExtensions`). The engine also reads it next to a definition DLL of `--definitions` | Analyzer of each `Umpire.*` project under `src/` (`UmpireLibrary`, `Directory.Build.targets`) | Each compile of the project | `StateModel.Load`: the build job through `StateInput.Bin`, the compile through the additional files of the references and of the definition DLL (`_UmpireReferenceFacts`, `Umpire.Facts.targets`) |
 | Architecture | None (memory only) | `StateModel.Load` | Start of each check | Model rules, `CheckCompilation`, `Trust` |
-| Stamp | `State/Stamps/<dotted path>.stamp` | Changes (`WriteBlockStamp`) | After a clean check | Changes (`FindBlockStamp`) |
 
-A facts file name gets a `.<tfm>` suffix only for a project with two or more target frameworks. A library facts file has the shape of a facts file. A stamp name is the block path with `.` in place of `/`, for example `src.engine.stamp`. If the path is not plain, the name also gets `-<hash8>`. The stamp of the job root is `root.stamp`.
+A facts file name gets a `.<tfm>` suffix only for a project with two or more target frameworks. A library facts file has the shape of a facts file.
 
 ## Records
 
@@ -249,31 +244,6 @@ A relation text is `<head> <target>`. The head has the grammar of a tag (`TagTex
 
 An `expose` relation with no type arguments puts all targets of one member on one line, separated by a space, for example `expose:public:'Of(String)' System.Boolean@netstandard System.String@netstandard`. The reader gives one `Relation` for each target, sorted as the writer sorts them.
 
-### Stamp
-
-`StampRecord` holds one SHA-256 value of all inputs of the check and its id: the folder path relative to the job root. Example: `State/Stamps/...framework.Kernel-505af7a5.stamp`.
-
-```json
-{
-  "value": "DCEC9B734DDC1C880F6786040776F9327A56B6F2F53DB142F72EF9FCFC594017",
-  "id": "../framework/Kernel"
-}
-```
-
-The clean step (`StampFiles.Clean`) deletes each stamp whose folder does not exist, and each stamp file that is not a `StampRecord` (an old stamp with no `id`, or bad JSON). It keeps a stamp that it cannot read or delete.
-
-| Input line | Source |
-|---|---|
-| `engine` | The entry module and the hash of each `Umpire*.dll` of the engine |
-| `run` | The job, the references, the ignored folders, the project checks |
-| `target` | The check entry of the block |
-| `definition` | The hash of the definition data file |
-| `facts` | `StampInput` (`name`, `hash`) of each facts file that the check binds (`StateModel.UsedBy`: the facts of the block and of the projects that they reference, also through other references), and of each facts file that cannot be read |
-| `config` | `StampInput` of the root config, the nearest config of the block, the job configs and each config below the block |
-| `bin` | `StampInput` of the definition DLLs, app DLLs, the `*.facts.json` files in the bin, Umpire versions, the definition folders of the block and its own definition folder |
-
-`StampInputs.Value` sorts each list by name, joins the lines with LF and hashes the text. A facts file has no full path of the job root, so its hash is the same in each clone. A DLL hash (`DllContent.Hash`) sets the build ids to zero first: the PE time stamp, the MVID, and the time stamp and the data of each debug entry (for example the PDB id and the PDB checksum). These ids come from the PDB, and the PDB of a Razor app has absolute paths, so the full file is different in each clone. The facts of an unrelated block are not an input, because a test project can build after the check of another block. The check loads the same facts (`StateModel.Load` takes only the facts of `StateModel.UsedBy`), so an unrelated facts file cannot change a finding. A test project of a block runs the check of the root project again after its own build, but only after a compile of the test project or of one of its project references (not the root project).
-
 ### Architecture
 
 The Architecture is memory only. `StateModel.Load` makes it for one block at the start of each check.
@@ -304,7 +274,6 @@ public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyLis
 | A fact of a part | Definition data | A data tag, an option tag or a `DataPart` field |
 | A fact of a rule | Definition data | An option tag, a filter or a verb field |
 | A value that the check derives | Architecture | A member, memory only |
-| An input of the skip decision | Stamp | A line in `StampInputs` |
 
 ## Memory or file
 
@@ -333,7 +302,6 @@ public sealed record Instance(TypeRef Type, Part Part, string Path, IReadOnlyLis
 | Definition data | `data.version` | 10 (`DefinitionData.CurrentVersion`) | Ignores the file and gives the warning `UMP030810`. The next build of its block writes it again |
 | Facts file | `version` | 11 (`ProjectFacts.CurrentFormat`) | Refuses the file (`UMP030802`) |
 | Library facts | `version` | 11 | Refuses the file |
-| Stamp | None | `StampRecord` (`value`, `id`) | Ignores the stamp, and the clean step deletes it. The check runs on the block again |
 
 If a change makes the shape different, increase the version. A reader reads only its own version. A reader also fails on an unknown field.
 
