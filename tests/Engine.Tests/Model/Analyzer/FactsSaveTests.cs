@@ -4,6 +4,7 @@ using Microsoft.CodeAnalysis;
 using StateHelpers;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FactsSaveTests {
     [Test]
     public void A_compile_with_an_umpireconfig_saves_its_facts_file_in_the_state_folder_with_no_msbuild_property() {

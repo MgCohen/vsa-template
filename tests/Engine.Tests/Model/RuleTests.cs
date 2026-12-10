@@ -5,6 +5,7 @@ using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class RuleTests {
     [Test]
     public void The_model_module_runs_the_checks_in_a_fixed_order() =>

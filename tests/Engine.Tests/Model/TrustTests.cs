@@ -5,6 +5,7 @@ using Facts.Infrastructure;
 using Microsoft.CodeAnalysis;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class TrustTests {
     static SampleDefinition Traited => Samples.Layers with {
         Traits = [Samples.Static(Samples.Ui)],

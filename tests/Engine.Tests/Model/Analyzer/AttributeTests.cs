@@ -3,6 +3,7 @@ namespace CheckModel.Tests;
 using Umpire.CheckModel;
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class AttributeTests {
     [TestCase("class S { int P { [Mark] get; } }")]
     [TestCase("class S { int P { get; [Mark] set; } }")]
