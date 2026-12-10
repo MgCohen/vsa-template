@@ -2,7 +2,6 @@ namespace CheckModel.Tests;
 
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
-using Umpire.CheckModel.Export;
 using Api = Umpire.Architecture;
 
 [Parallelizable(ParallelScope.Self)]
@@ -91,7 +90,7 @@ public sealed class RuleTests {
     [Test]
     public void A_type_with_no_trait_of_its_part_is_a_finding() {
         using var temp = new TempState();
-        var isStatic = TagTrait.Of<Umpire.Architecture.TypeTag.Static>();
+        var isStatic = Api.TagTerm.Of<Umpire.Architecture.TypeTag.Static>();
         var definition = Samples.Layers with {
             Traits = [new TraitRule([Samples.Entry(Samples.Ui)], isStatic)],
         };
@@ -122,7 +121,7 @@ public sealed class RuleTests {
     public void An_are_rule_reads_the_type_tags_of_a_sealed_class(string rule, string? miss) {
         using var temp = new TempState();
         var definition = Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TraitExport.Of(TraitOf(rule)))],
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], TraitOf(rule).Terms)],
         };
         var app = temp.Load(definition, Samples.File("Ui/Screen.cs", Samples.Type("Screen")));
 
@@ -138,7 +137,7 @@ public sealed class RuleTests {
     public void The_immutable_trait_reads_a_nested_type_and_names_the_members() {
         using var temp = new TempState();
         var definition = Samples.Layers with {
-            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], new NotTrait(TagTrait.Of<Api.TypeTag.Mutable>()))],
+            Traits = [new TraitRule([Samples.Entry(Samples.Ui)], new Api.NotTerm(Api.TagTerm.Of<Api.TypeTag.Mutable>()))],
         };
         var plain = Samples.Type("Screen+Part");
         var nested = plain with {

@@ -1,5 +1,5 @@
 namespace CheckModel.Tests;
 
-using Umpire.CheckModel;
+using Umpire.Architecture;
 
-sealed record TraitRule(IReadOnlyList<RuleEntry> Subjects, Trait Condition);
+sealed record TraitRule(IReadOnlyList<RuleEntry> Subjects, TraitTerm Trait);

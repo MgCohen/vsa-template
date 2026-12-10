@@ -35,14 +35,13 @@ public sealed class AreCheck : ArchCheck {
             if (rule.Verb is not AreVerb { Trait: var trait } || !Covers(data, rule.Selection, instance.Part)) {
                 continue;
             }
-            var fit = new TraitFit(type.Tags);
-            if (isNested && !trait.ReadsNestedTypes || fit.Has(trait)) {
+            if (isNested && !trait.ReadsNestedTypes || trait.Fits(type.Tags)) {
                 continue;
             }
             var file = instance.Files[0];
             var position = input.Files.Find(file, type.Ref.Name.Split('`')[0]);
             var ruleText = $"{Text(data, rule.Selection)} types are {trait}";
-            var text = $"{type.Ref.Name} is in {instance.Where}, but {fit.Miss(trait)}, so it breaks the rule "
+            var text = $"{type.Ref.Name} is in {instance.Where}, but {trait.Miss(type.Tags)}, so it breaks the rule "
                 + $"\"{ruleText}\". Change the type, or move it to another part.";
             var finding = new Finding(wrongTrait.Id, FindingSeverity.Error, text, file, position?.Line, position?.Column, Subject: type.Ref) {
                 Rule = ruleText,
@@ -72,24 +71,4 @@ public sealed class AreCheck : ArchCheck {
     }
 
     static string FilterWord(IFilter filter) => filter is InFilter pair ? pair.IsOther ? "InOther" : "InSame" : "Under";
-
-    sealed class TraitFit(IReadOnlyTagSet<TypeTag> tags) {
-        IReadOnlyList<string> Mutable => tags.Find<TypeTag.Mutable>()?.Members ?? [];
-
-        public bool Has(Trait trait) => trait switch {
-            TagTrait tag => tag.IsIn(tags),
-            AnyOfTrait any => any.Of.Any(Has),
-            AllOfTrait all => all.Of.All(Has),
-            NotTrait not => !Has(not.Of),
-            _ => throw new InvalidOperationException(
-                $"The trait {trait.GetType().Name} has no check. Add it to AreCheck."),
-        };
-
-        public string Miss(Trait trait) => trait switch {
-            AllOfTrait { OfAClass: null } all => Miss(all.Of.First(t => !Has(t))),
-            NotTrait { IsImmutable: true } => $"it is not immutable ({string.Join(", ", Mutable)} can change)",
-            NotTrait not => $"it is {not.Of.Text}",
-            _ => $"it is not {trait.Text}",
-        };
-    }
 }
