@@ -6,6 +6,7 @@ using Umpire.Architecture;
 using Umpire.CheckModel.Export;
 using Data = Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class DefinitionExportTests {
     static readonly Definition[] definitions = [
         new EveryFormDefinition(), new Umpire.Vsa.Definition.VsaDefinition(),

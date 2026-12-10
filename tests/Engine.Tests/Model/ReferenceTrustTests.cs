@@ -3,6 +3,7 @@ namespace CheckModel.Tests;
 using Operations.Domain.Shared;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ReferenceTrustTests {
     const string Store = "namespace Sample;\npublic class Store : Base;\n";
 

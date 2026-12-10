@@ -5,6 +5,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class StateFileTests {
     [Test]
     public void A_failed_write_leaves_no_temporary_file() {

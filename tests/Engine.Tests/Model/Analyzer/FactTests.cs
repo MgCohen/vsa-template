@@ -4,6 +4,7 @@ using StateHelpers;
 using Umpire.CheckModel;
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FactTests {
     const string Source = """
         namespace Sample;

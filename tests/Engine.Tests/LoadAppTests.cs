@@ -12,6 +12,7 @@ using UmpireEngine;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class LoadAppTests {
     const string VsaDefinition = "Umpire.Vsa.Definition.VsaDefinition, Umpire.Vsa";
 
