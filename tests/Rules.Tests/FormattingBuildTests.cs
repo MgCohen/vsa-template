@@ -124,7 +124,7 @@ public sealed class FormattingBuildTests {
     }
 
     static string Switch(string name, string value) =>
-        $"-p:{name}={value.Replace($"$({name});", "", StringComparison.Ordinal)}";
+        $"-p:{name}={value.Replace($"$({name});", "", StringComparison.Ordinal).Replace(";", "%3B", StringComparison.Ordinal)}";
 
     IEnumerable<string> Lines(string text) =>
         build.Output.Split('\n').Where(line => line.Contains(text, StringComparison.Ordinal));
