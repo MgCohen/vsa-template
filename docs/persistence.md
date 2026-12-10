@@ -48,12 +48,15 @@ public sealed class OrdersModule : Module {
 }
 ```
 
-`AddJsonRepository<T, TId>(folder, nameOf)` registers a `JsonFileRepository<T, TId>`: one JSON file for each entity, `<folder>/<nameOf(id)>.json`. The JSON of the repository is its own (`EntityJson`), not the kernel serializer. The repository writes each file with a lock and a temporary file (`SafeFile`, a copy of the file access of `src/tooling/Files/SafeFile.cs`).
+`AddJsonRepository<T, TId>(folder, nameOf)` registers a `JsonFileRepository<T, TId>`: one JSON file for each entity, `<folder>/<nameOf(id)>.json`. The repository has its own JSON options (`EntityJson`). The repository writes each file with a lock and a temporary file (`SafeFile`, a copy of the file access of `src/tooling/Files/SafeFile.cs`).
 
 - Use one folder for each entity type: `ListAsync` reads each `*.json` file of the folder.
 - A relative folder starts at the current directory of the process. To keep the files next to the app, give a full path, for example `Path.Combine(AppContext.BaseDirectory, "Data/Orders")`.
-- The repository writes and reads the properties of the entity, also the non-public setters and `Id`. If the entity has no public constructor, it uses the constructor with no parameters, also a private one. So an entity with a private constructor and private setters (the shape of the Notes `Note`) and a record both work. An `Id` with the default value (for example `0`) is a correct id.
-- A file that exists and cannot be read into the entity stops the read with an `InvalidDataException` that names the file and the entity type. A file with no `id` stops in the same way. No read gives a silent `null` for an existing file. The engine makes its state files with the same class: it gives its own JSON reader and writer, with its tag converters (`JsonFiles.In`).
+- The repository writes each property that has a getter and a setter or a backing field: a public or private setter, an `init` setter (also `Id`), or a get-only auto-property. A property with no setter and no backing field is a computed value, and the repository does not write it. So an entity with a private constructor and private setters (the shape of the Notes `Note`) and a record both work. An `Id` with the default value (for example `0`) is a correct id.
+- Limit 1: a field that no written property covers (for example `readonly List<Line> lines` behind `public IReadOnlyList<Line> Lines => lines;`) stops the first save or read of that entity type with an `InvalidDataException` that names the field and the type.
+- Limit 2: an entity needs a public constructor or a constructor with no parameters (a private one is sufficient). Else the first save or read stops with an `InvalidDataException` that says what to add.
+- The read checks the id: if `nameOf(entity.Id)` does not give the name of the file, or the id is `null` or not in the file, the read stops. The read does not take a number from a JSON string.
+- A file that exists and cannot be read into the entity stops the read with an `InvalidDataException` that names the file and the entity type. A setter or a constructor that throws stops the read in the same way. No read gives a silent `null` for an existing file. The engine makes its state files with the same class: it gives its own JSON reader and writer, with its tag converters (`JsonFiles.In`).
 
 ## Known limit: the scope
 

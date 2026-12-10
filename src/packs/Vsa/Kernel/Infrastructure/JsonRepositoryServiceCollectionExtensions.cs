@@ -11,5 +11,5 @@ public static class JsonRepositoryServiceCollectionExtensions {
         where T : Entity<TId>
         where TId : notnull =>
         services.AddScoped<IRepository<T, TId>>(_ =>
-            new JsonFileRepository<T, TId>(folder, Extension, nameOf, EntityJson.Write, EntityJson.Read<T>));
+            new JsonFileRepository<T, TId>(folder, Extension, nameOf, EntityJson.Write, EntityJson.Read<T>, checksFileName: true));
 }
