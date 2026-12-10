@@ -26,7 +26,9 @@ public sealed class ComposeOrderTests {
 
         using var provider = services.BuildServiceProvider();
 
-        Assert.That(AppTypes.InOrder([plugin, feature]), Is.EqualTo(new Module[] { feature, plugin }));
+        var report = services.ToList().FindIndex(service => service.ServiceType == typeof(Alpha.Report));
+        var tool = services.ToList().FindIndex(service => service.ServiceType == typeof(Zeta.Tool));
+        Assert.That(report, Is.LessThan(tool));
         Assert.That(provider.GetRequiredService<Alpha.Report>().Tool, Is.SameAs(provider.GetRequiredService<Zeta.Tool>()));
     }
 

@@ -132,7 +132,7 @@ The host finds the module classes from the types, with no build records:
 
 One assembly can have many modules. Two module classes in one module namespace stop startup. A nested or internal class that inherits `Module`, for example in a test, does not make a module class.
 
-The host configures the plugin modules first, then the other modules. In each group the order is by name. The host gets the plugin modules through the module classes, so an app with no module does not load its plugin modules.
+The host configures all modules in one ordinal order of name: a plugin module has no place of its own. The host gets the plugin modules through the module classes, so an app with no module does not load its plugin modules.
 
 ## Code check: the analyzer entry and `CodeRule`
 

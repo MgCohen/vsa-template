@@ -60,7 +60,7 @@ The projects of the groups are for development: their references enforce the lay
 | Package | DLL | Source projects | Depends on |
 |---|---|---|---|
 | `Umpire` | `Umpire.dll` (`netstandard2.0`) | Kernels (with `Markers/`, `Utility/` and the bus in `Messages/`), Config, the message contracts: the core | `Umpire.Engine` (for its analyzer) |
-| `Umpire.Vsa` | `Umpire.Vsa.dll` (`netstandard2.0`) | Umpire.Vsa (`src/packs/Vsa/Kernel/`, with no views): each VSA layer base, `VsaKernel`, `Plugin` and the composition. The JS commands of the JsInterop plugin (`src/packs/Vsa/Plugins/JsInterop/Contracts/`) | `Umpire` |
+| `Umpire.Vsa` | `Umpire.Vsa.dll` (`netstandard2.0`) | Umpire.Vsa (`src/packs/Vsa/Kernel/`, with no views): each VSA layer base, `VsaKernel` and the composition. The JS commands of the JsInterop plugin (`src/packs/Vsa/Plugins/JsInterop/Contracts/`) | `Umpire` |
 | `Umpire.Definition` | `Umpire.Definition.dll` (`netstandard2.0`) | Architecture, Kernels.Definition (with the queries in `Queries/` and the internal path helpers in `Paths/`) | `Umpire` |
 | `Umpire.Vsa.Definition` | `Umpire.Vsa.Definition.dll` (`netstandard2.0`) | Umpire.Vsa.Definition (`src/packs/Vsa/Definition/`) | `Umpire.Definition`, `Umpire.Vsa` |
 | `Umpire.Web` | `Umpire.Web.dll` | Umpire.Hosts.Web, Umpire.Vsa.Views, Umpire.Vsa.Plugins.JsInterop | `Umpire.Vsa` |
