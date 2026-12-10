@@ -212,8 +212,9 @@ public static class StateModel {
     static List<LoadedFacts> Libraries(
         StateFiles state, string block, IReadOnlyList<LoadedFacts> loaded, HashSet<string> names, StateInput input) {
         var libraries = new List<LoadedFacts>();
-        var externals = loaded.SelectMany(s => s.ProjectFacts.Externals).GroupBy(t => t.Ref.Assembly, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.GroupBy(t => t.Ref).Select(t => t.First()).ToList(), StringComparer.OrdinalIgnoreCase);
+        var externals = loaded.SelectMany(s => s.ProjectFacts.Externals.Select(t => new SourcedRow(t, s.ProjectFacts)))
+            .GroupBy(t => t.Row.Ref.Assembly, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.GroupBy(t => t.Row.Ref).Select(t => t.First()).ToList(), StringComparer.OrdinalIgnoreCase);
         var assemblies = new Queue<string>(loaded.SelectMany(s => s.ProjectFacts.References.Select(r => r.Name)).Concat(externals.Keys)
             .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(n => n, StringComparer.Ordinal));
         while (assemblies.Count > 0) {
@@ -230,8 +231,8 @@ public static class StateModel {
             }
             if (externals.TryGetValue(assembly, out var types)) {
                 var path = ExternalRoot + assembly + ".cs";
-                var placed = types.Select(t => t with { Local = true, Paths = [path] });
-                libraries.Add(LoadedFacts.Of(block, ProjectFacts.Of(assembly, [new FileFacts(path, false)], placed) with {
+                var placed = types.Select(t => t.Row with { Local = true, Paths = [path] }).ToList();
+                libraries.Add(LoadedFacts.Of(block, ProjectFacts.Of(assembly, [new FileFacts(path, false)], [.. placed, .. ChainRows(types, placed)]) with {
                     Source = DiskFiles.Mark(block, state.Folder),
                 }));
             }
@@ -280,4 +281,20 @@ public static class StateModel {
         (config.FilePath is { } file ? new[] { file } : [])
             .Concat(SourceFiles.ProjectFiles(block)).Concat(SourceFiles.ConfigFiles(block))
             .Distinct(StringComparer.OrdinalIgnoreCase).Select(file => DiskFiles.Mark(block, file));
+
+    static IEnumerable<FactsEntry> ChainRows(IReadOnlyList<SourcedRow> types, IReadOnlyList<FactsEntry> placed) {
+        var known = new HashSet<Umpire.Architecture.TypeRef>(placed.Select(t => t.Ref));
+        var lineages = new Dictionary<ProjectFacts, Umpire.Architecture.Lineage>();
+        foreach (var type in types) {
+            if (!lineages.TryGetValue(type.Source, out var lineage)) {
+                lineages[type.Source] = lineage = new Umpire.Architecture.Lineage(type.Source.Types.Select(t => t.Type));
+            }
+            var chain = new HashSet<Umpire.Architecture.TypeRef>(lineage.Of(type.Row.Type));
+            foreach (var row in type.Source.Types.Where(t => chain.Contains(t.Ref) && known.Add(t.Ref))) {
+                yield return row with { Local = false, Paths = [] };
+            }
+        }
+    }
+
+    sealed record SourcedRow(FactsEntry Row, ProjectFacts Source);
 }

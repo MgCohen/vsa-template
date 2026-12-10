@@ -3965,6 +3965,7 @@
         "use System.Collections.Generic.List`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.Linq.IGrouping`2@netstandard",
+        "use System.StringComparer@netstandard",
         "use Umpire.Architecture.ArchType@Umpire.Architecture",
         "use Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture",
         "use Umpire.Architecture.Lineage@Umpire.Architecture",
@@ -5761,6 +5762,7 @@
         "expose:internal:'Find(TypeName)' Umpire.CheckModel.MergedType Umpire.CheckModel.TypeName",
         "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Collections.Generic.Queue`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.StringComparer@netstandard",
@@ -6505,6 +6507,7 @@
         "use Polyfills.Polyfill",
         "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Collections.Generic.IEnumerable`1@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Collections.Generic.List`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.Linq.IOrderedEnumerable`1@netstandard",
@@ -6668,6 +6671,7 @@
         "expose:internal:'Libraries(StateFiles,String,IReadOnlyList`1<LoadedFacts>,HashSet`1<String>,StateInput)' System.Collections.Generic.HashSet`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.String@netstandard Umpire.CheckModel.LoadedFacts Umpire.CheckModel.StateFiles Umpire.CheckModel.StateInput",
         "expose:internal:'Others(StateFiles,String,IReadOnlyList`1<LoadedFacts>,HashSet`1<String>,String)' System.Collections.Generic.HashSet`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Collections.Generic.List`1@netstandard System.String@netstandard Umpire.CheckModel.LoadedFacts Umpire.CheckModel.StateFiles",
         "expose:internal:'RestOf(StateFiles,HashSet`1<String>,String)' System.Collections.Generic.HashSet`1@netstandard System.Collections.Generic.List`1@netstandard System.String@netstandard Umpire.CheckModel.LoadedFacts Umpire.CheckModel.StateFiles",
+        "expose:internal:'ChainRows(IReadOnlyList`1<StateModel+SourcedRow>,IReadOnlyList`1<FactsEntry>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.CheckModel.FactsEntry Umpire.CheckModel.StateModel+SourcedRow",
         "expose:internal:'Inputs(UmpireConfig,String)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.CheckModel.FileMark Umpire.Config.UmpireConfig@Umpire.Config",
         "expose:internal:'OfTarget(IEnumerable`1<SavedFacts>,String)' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard Umpire.CheckModel.SavedFacts",
         "expose:internal:'DefinitionSources(StateFiles,String,SavedDefinition)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.CheckModel.FileMark Umpire.CheckModel.SavedDefinition Umpire.CheckModel.StateFiles",
@@ -6713,7 +6717,9 @@
         "use System.Text.RegularExpressions.Match@netstandard",
         "use System.Text.RegularExpressions.RegexOptions@netstandard",
         "use System.UnauthorizedAccessException@netstandard",
+        "use Umpire.Architecture.ArchType@Umpire.Architecture",
         "use Umpire.Architecture.FolderAlias@Umpire.Architecture",
+        "use Umpire.Architecture.Lineage@Umpire.Architecture",
         "use Umpire.Architecture.TypeRef@Umpire.Architecture",
         "use Umpire.CheckModel.AppKernels",
         "use Umpire.CheckModel.Architecture",
@@ -6721,7 +6727,6 @@
         "use Umpire.CheckModel.CurrentProject",
         "use Umpire.CheckModel.DiskState",
         "use Umpire.CheckModel.FactsCache",
-        "use Umpire.CheckModel.FactsEntry",
         "use Umpire.CheckModel.FactsProblem",
         "use Umpire.CheckModel.FactsSet",
         "use Umpire.CheckModel.FileFacts",
@@ -6740,6 +6745,19 @@
         "use Umpire.Config.RootConfig@Umpire.Kernels.Definition",
         "use Umpire.Config.StateLayout@Umpire.Kernels.Definition",
         "use Umpire.IO.PathText@Umpire.Kernels.Definition"
+      ]
+    },
+    {
+      "ref": "Umpire.CheckModel.StateModel+SourcedRow",
+      "paths": ["App/Features/Model/Infrastructure/Files/StateModel.cs"],
+      "tags": ["kind:class", "visibility:private", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.CheckModel.StateModel+SourcedRow>",
+        "expose:public:'.ctor(FactsEntry,ProjectFacts)' Umpire.CheckModel.FactsEntry Umpire.CheckModel.ProjectFacts",
+        "expose:public:'Row' Umpire.CheckModel.FactsEntry",
+        "expose:public:'Source' Umpire.CheckModel.ProjectFacts",
+        "use Umpire.CheckModel.StateModel+SourcedRow"
       ]
     },
     {
