@@ -1,6 +1,6 @@
 # Workflow
 
-One task is one pull request into `main`. The worker does one local check, and CI and one review run at the same time. The test sets are in `docs/testing.md`.
+One task is one pull request into the trunk. The trunk is the branch `integration/stop-1`: it holds the work that is not in `main`. The worker runs one local gate, and CI and one review run at the same time. The purpose of each gate is in `docs/testing.md`.
 
 ## The loop
 
@@ -17,17 +17,34 @@ flowchart LR
 | # | Who | Step |
 |---|---|---|
 | 1 | Worker | Do all edits of the task. Run no tests during the edits |
-| 2 | Worker | Run the inner loop one time (`docs/testing.md`). Fix each failure, then run it again |
-| 3 | Worker | Push, and open the pull request into `main` |
+| 2 | Worker | Run the local gate of the moment (see "Moments"). Correct each failure, then run it again |
+| 3 | Worker | Push, and open the pull request into the trunk |
 | 4 | Parent | Start one review agent at once. Do not wait for CI |
 | 5 | Worker | Fix the CI failures and the review findings in the same pull request |
 | 6 | Parent | Merge when CI is green and the review has no open finding |
 
 The worker is the session that does the task. The parent is the session or the person that gave the task.
 
+## Moments
+
+| Moment | Gate |
+|---|---|
+| During the edits | None |
+| Before each push | Inner loop |
+| Before a push that changes a build input | Full set, locally, one time for each such push |
+| After the push | CI and the review |
+| After a CI failure | None: run the failed class locally |
+
+A build input is a file whose faults only the build tests can find. This command prints the build inputs of a change:
+
+```bash
+git diff --name-only origin/integration/stop-1...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built|Fixtures/Notes)/|^scripts/archive/|^solution\.cs$|\.csproj$'
+```
+
 ## Rules
 
-- CI is the only run of the full set before the merge. Do not run the full set locally before a push. After the merge, `publish.yml` runs the full set one time on `main`.
+- Send the corrections of CI and of the review in one push. Each push starts CI again.
+
 - A second check of a commit that CI tested is not permitted. This applies to each script, each branch level and each session.
 - One pull request has one review. The reviewer reads the diff against the task, and gives each finding with a file and a line.
 - A review finding that is not a fault of the change goes to a GitHub issue, not into the pull request.
@@ -48,6 +65,7 @@ The worker stops and asks the parent in each of these cases:
 2. A blocker is outside the repository.
 3. A change is irreversible or dangerous.
 4. A test must be disabled or ignored.
+5. A gate does not pass after 3 correction rounds.
 
 ## The text of a task
 
@@ -58,11 +76,11 @@ Task: <what must be true after the change>
 Why: <the reason, in one or two sentences>
 Not in scope: <what the worker must not change>
 Rules: AGENTS.md, docs/workflow.md, docs/testing.md
-Done: the pull request into main is open, and its text gives the result of the inner loop
+Done: the pull request into the trunk is open, and its text gives the result of the local gate
 ```
 
 ## Non-goals
 
 - No stack of pull requests. Reason: each change of a base starts a rebase and a second check of each pull request above it.
-- No local gate script. Reason: a gate that repeats CI finds nothing more, and its own faults stop work.
+- No local gate script. Reason: a script that is not a gate of `docs/testing.md` adds its own faults, and they stop work.
 - No list of files or lines in a task text. Reason: each error in the list becomes a question or a review finding.
