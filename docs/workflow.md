@@ -37,7 +37,9 @@ A round is: all changes, then one run, then all results.
 | 4 | Correct all failures that must be corrected. Then start the next round |
 
 - One round has one run. Do not run after each edit, each commit or each push.
-- A commit and a push are free. Make one commit for each correction, so each one is easy to find and to revert. The run comes one time, after the last commit of the round.
+- A commit and a push are free. The run comes one time, after the last commit of the round.
+- Make the commits of a round as in normal work: one commit for each group of changes that have one purpose (an area, a step of the task, or findings with one cause). Each commit is easy to find and to revert.
+- Do not make one commit for each file, and do not make one commit for all changes of the round. The exception is a round that is small: one file, or a few findings.
 - Do not run again if no file other than a document changed after the last run.
 - Stop when a run gives no new failure. A failure that stays on purpose is named in the pull request text.
 - After 3 rounds with new failures, stop and ask.
