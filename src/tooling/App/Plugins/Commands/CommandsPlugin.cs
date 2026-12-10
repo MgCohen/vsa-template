@@ -1,5 +1,5 @@
 namespace Umpire.Cli.Plugins.Commands;
 
-using Umpire.Vsa.Composition;
+using Umpire.Kernels;
 
-public sealed class CommandsPlugin : Plugin;
+public sealed class CommandsPlugin : Module;

@@ -375,7 +375,6 @@
         "expose:internal:'scan' Umpire.Kernels.AppAssemblies",
         "expose:internal:'provider' Umpire.Kernels.IModuleProvider",
         "expose:internal:'moduleScan' Umpire.Kernels.ModuleScan",
-        "use System.Int32@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.Reflection.CustomAttributeExtensions@netstandard",
         "use System.Reflection.MemberInfo@netstandard",
@@ -725,7 +724,6 @@
         "expose:internal:'InstallWith(IServiceCollection,ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings",
         "expose:public:'Configure(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard",
         "expose:public:'Install(IServiceCollection,ModuleSettings)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.ModuleSettings",
-        "expose:public:'Order' System.Int32@netstandard",
         "expose:public:'Name' System.String@netstandard",
         "use Umpire.Kernels.AppTypes"
       ]

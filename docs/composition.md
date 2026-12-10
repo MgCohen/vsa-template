@@ -65,10 +65,10 @@ return await AppBuilder<ShopApp>
 | `AppState` | Umpire.Kernels | `Stopped`, `Running` or `Stopping` |
 | `AppStop` | Umpire.Kernels | A singleton service. `Request(exitCode)` stops the app. The first request gives the exit code |
 | `ISerializer`, `Serialized` | Umpire.Kernels (namespace `Umpire.Serialization`) | The one reader of the inputs of the app. A host gives a `Serialized(Key, Content)`: the key (`{group}/{name}` or `{name}`) and the values. `serializer.FromJson<IRequest>` finds the request type by its key and binds the values |
-| `Module`, `Module<TSettings>` | Umpire.Kernels | The module class at the top of a module folder: the public `Install` and the protected `Configure`. `Order` 1. A module class with no registrations is one line: `public sealed class PingModule : Module;` |
+| `Module`, `Module<TSettings>` | Umpire.Kernels | The module class at the top of a module folder: the public `Install` and the protected `Configure`. A module class with no registrations is one line: `public sealed class PingModule : Module;` |
 | `AppTypes` | Umpire.Kernels | The one type source: the modules and their types |
 
-The VSA pack adds `VsaKernel` (`src/packs/Vsa/Kernel/VsaKernel.cs`), `Plugin` and `Plugin<TSettings>` (the module class of a plugin module, `Order` 0) in Umpire.Vsa (`Composition/`). Each type argument is a class with `new()`, so IL2CPP keeps one shared generic code.
+The VSA pack adds `VsaKernel` (`src/packs/Vsa/Kernel/VsaKernel.cs`) in Umpire.Vsa. The module class of a plugin module inherits `Module` or `Module<TSettings>`, as the module class of a feature module does. Each type argument is a class with `new()`, so IL2CPP keeps one shared generic code.
 
 ## The app class
 
@@ -225,9 +225,9 @@ Composer.Compose(services)                                fixed order
 │  ├─ AddEventHandlers, AddCommandHandlers
 │  ├─ AddPresenters
 ├─ settings = new ModuleSettings(providers)                 the providers of WithSettings
-├─ module.Install(services, settings)                       each module, in Order, then by name
+├─ module.Install(services, settings)                       each module, in ordinal order of name
 │  ├─ Module                                                Configure(services)
-│  └─ Module<TSettings>, Plugin<TSettings>                  get the settings, then Configure(services, settings)
+│  └─ Module<TSettings>                                     get the settings, then Configure(services, settings)
 ├─ CloseOpenDescriptors(services, types)                   closed descriptors for each open one (see "Open generics")
 ├─ each step, in order: the host step (host.Configure), then each WithServices and WithStep
 └─ DefaultLogging                                          if no logger exists: NullLoggerFactory, ILogger<> -> Logger<>
@@ -310,10 +310,10 @@ A request declares `Group`, `Name` and `Effect` as public static properties, by 
 
 | Part | Scan for | Rule |
 |---|---|---|
-| Module root | A reference to `Umpire.Kernels`, or to an assembly with an abstract `Module` base (for example `Plugin` in `Umpire.Vsa`) | One class that inherits `Module` in each namespace (`ModuleRoot.Create`) |
+| Module root | A reference to `Umpire.Kernels`, or to an assembly with an abstract `Module` base | One class that inherits `Module` in each namespace (`ModuleRoot.Create`) |
 | Views root | The assemblies of the modules and of the app class (`ConcreteTypesOf(typeof(ViewsRoot))`) | One component that inherits `ViewsRoot` |
 
-The modules are in order of `Module.Order`, then by name: a plugin (`Order` 0) comes before a module (`Order` 1). If the app has a views root, the views run in that process. Two views roots stop the build.
+The modules are in ordinal order of name. A plugin module and a feature module have no other order. If the app has a views root, the views run in that process. Two views roots stop the build.
 
 ## One discovery path
 
@@ -525,7 +525,7 @@ src/packs/Vsa/
     Handlers/Requests/                 RequestHandler, AddRequestHandlers
     Presenters/                        AddPresenters
     Views/                             PresenterWatcher, PresenterComponent<T>
-    Composition/                       namespace Umpire.Vsa.Composition: LocalRequests, Plugin, Plugin<TSettings>
+    Composition/                       namespace Umpire.Vsa.Composition: LocalRequests
 src/framework/Hosts/
   Web/                                 Umpire.Hosts.Web: WebHost (an AppHost), ViewsRoot, the HTTP API, the request binder
   Console/                             Umpire.Hosts.Console: ConsoleHost (an AppHost), the command-line binder
@@ -548,7 +548,7 @@ flowchart BT
 - The kernel knows no layer. `VsaKernel.Configure` calls each layer registration by a direct call, in a fixed order. To add a kind of registration, write a public `Add<Name>(this IServiceCollection services, AppTypes types)` extension in the folder of its layer, and call it in `VsaKernel.Configure`.
 - No host knows VSA. The hosts read only the serializer and `IRequest`.
 - `Umpire.Kernels` does not reference `Microsoft.Extensions.Hosting`. Only `Umpire.Hosts.Web` uses a .NET Generic Host, inside `WebApplication`.
-- `Umpire.Vsa.Definition` references `Umpire.Vsa`, because its definition counts the `Plugin` classes with `HasTypes`, and `VsaDefinition` names `VsaKernel`. `Umpire.Vsa` does not reference `Umpire.Vsa.Definition`.
+- `Umpire.Vsa.Definition` references `Umpire.Vsa`, because `VsaDefinition` names `VsaKernel`. `Umpire.Vsa` does not reference `Umpire.Vsa.Definition`.
 
 ## The container
 

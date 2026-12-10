@@ -73,7 +73,6 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
         rules.For<Module>(Depth.Self).Uses<Module.Settings>(Access.Public).InSame<Module>();
         rules.For<Module.Settings>().Uses<Kernel>().And<MessagesComponent>().And<KernelParts.Messages>().And<UmpireLibraries>();
         rules.For<Module.Settings>().Uses<Module>(Access.Internal).InSame<Module>();
-        rules.For<Feature>(Depth.Self).Denies<Composition>();
         rules.For<Host>().Uses<Composition>().And<Core>().And<UmpireLibraries>();
         rules.For<Views>().Uses<Presenters>();
         rules.For<Views>().Uses<Hosts>().Under<Kernel>();

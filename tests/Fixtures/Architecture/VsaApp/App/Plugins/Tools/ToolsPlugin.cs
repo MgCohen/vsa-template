@@ -1,5 +1,5 @@
 namespace VsaApp.Plugins.Tools;
 
-using Umpire.Vsa.Composition;
+using Umpire.Kernels;
 
-public sealed class ToolsPlugin : Plugin;
+public sealed class ToolsPlugin : Module;

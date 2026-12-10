@@ -320,11 +320,11 @@ The runtime references no definition code. The type helpers `LoadedTypes` and `C
 | | Definition (data for the engine) | Runtime (logic) |
 |---|---|---|
 | Generic | `Definition`, `Definition<TKernel>`, `Concept`, `External`, `Host`, `Hosts`, the block kind records (`Umpire.Architecture.Blocks`: `Block`, `App`, `Definition`, `Kernel`, `Component`; `Umpire.Kernels.Blocks`: `Core`, `record Module : Component`, `Pack`), `MessagesComponent` | `App`, `AppHost`, `Kernel`, `Core`, `class Module`, `AppTypes` |
-| VSA | `VsaDefinition`, `record Layer : Concept`, the VSA layers, the module kinds `record Feature : Module` and `record Plugin : Module`, `UmpireLibraries` | `VsaKernel`, `class Plugin : Module` |
+| VSA | `VsaDefinition`, `record Layer : Concept`, the VSA layers, the module kinds `record Feature : Module` and `record Plugin : Module`, `UmpireLibraries` | `VsaKernel` |
 
 - The definition names a runtime class only by its `Type`, for example `rules.For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`. Where two types have the same name, write the full name of the runtime class, or use an alias, for example `using VsaKernel = Umpire.Vsa.Composition.VsaKernel;`.
 - A class at the top of a block folder binds to the block part, for example the module class of a feature module binds to `Feature`.
-- A runtime `Module` has `Name`, `Order`, the public `Install(IServiceCollection, ModuleSettings)` and the protected `Configure(IServiceCollection)`. The kernel finds each one, sorts them by `Order`, then by name, and calls `Install`. A `Plugin` has `Order` 0, and a `Module` has `Order` 1.
+- A runtime `Module` has `Name`, the public `Install(IServiceCollection, ModuleSettings)` and the protected `Configure(IServiceCollection)`. The kernel finds each one, sorts them by name (ordinal), and calls `Install`. A plugin module and a feature module have the same base class.
 
 ## How the kernel starts an app
 
@@ -335,7 +335,7 @@ AppBuilder<TApp>.WithHost(host).Run()    Umpire.Kernels: the entry gives a new h
 │  ├─ Composer.Compose(services)          fixed
 │  │  ├─ Core.Install                     the core services
 │  │  ├─ Kernel.Install                   Kernel.Configure (VsaKernel: the VSA layers)
-│  │  ├─ Module.Install                   each module of WithModules, in Order, then by name
+│  │  ├─ Module.Install                   each module of WithModules, in ordinal order of name
 │  │  ├─ the steps                        the host step (AppHost.Configure), then WithServices and WithStep
 │  │  └─ DefaultLogging                   the null logger, if no logger exists
 │  ├─ AppHost.BuildProvider(services)     open

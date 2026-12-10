@@ -1,5 +1,5 @@
 namespace SampleApp.Plugins.SamplePlugin;
 
-using Umpire.Vsa.Composition;
+using Umpire.Kernels;
 
-public sealed class SamplePluginPlugin : Plugin;
+public sealed class SamplePluginPlugin : Module;

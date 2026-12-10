@@ -223,7 +223,7 @@
       "paths": ["Templates/App/Plugins/SamplePlugin/SamplePluginPlugin.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Composition.Plugin@Umpire.Vsa"
+        "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {
@@ -332,12 +332,6 @@
       "ref": "Umpire.Kernels.Module@Umpire.Kernels",
       "relations": [
         "base System.Object@System.Runtime"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Composition.Plugin@Umpire.Vsa",
-      "relations": [
-        "base Umpire.Kernels.Module@Umpire.Kernels"
       ]
     },
     {

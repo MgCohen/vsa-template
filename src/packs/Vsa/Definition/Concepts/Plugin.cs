@@ -6,8 +6,6 @@ using Umpire.Kernels.Blocks;
 public record Plugin : Module {
     public override string Folder => "Plugins";
 
-    protected override void Rules(RuleBook rules) => rules.For<Plugin>(Depth.Self).HasTypes<Umpire.Vsa.Composition.Plugin>().AtLeast(1);
-
     protected override void Define(Part part) {
         part.Add<Domain>().Add<Domain.Shared>();
         part.Add<Infrastructure>().And<Presenters>();
