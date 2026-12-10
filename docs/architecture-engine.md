@@ -459,7 +459,7 @@ The check model reads the source file and the place of each type from the facts 
 | Order | Source | Facts |
 |---|---|---|
 | 1 | `<Assembly>.facts.json` next to the DLL in the bin of the job (`StateInput.Bin`). In source mode, the compile of each `Umpire.*` project under `src/` writes it next to its DLL, and MSBuild copies it with the DLL. The check also reads the facts files of the references of such a file | Library facts, source paths under `/_/` |
-| 2 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path |
+| 2 | The outside entries of the facts files | The full name and the base chain of each outside type, with no source path. The chain also keeps its framework types (`System.*`, `Microsoft.*`) from the rows of the same facts file, for example `System.Exception` for a type that derives from `System.ArgumentException` |
 
 A type with no source path is not placed in a part.
 

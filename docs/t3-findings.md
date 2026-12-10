@@ -146,12 +146,12 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** two relations differ from the agreed shape.
   - `implements` lists all interfaces of a type, also the inherited interfaces.
   - The `args` of the `base` relation also hold the type arguments of the deeper base types.
-- **Cause:** the engine reads the full base chain and all interfaces of a type (`TypeContent.Bases`, `AllInterfaces`, `BaseArguments`). An outside entry has no interface list. So one facts file must give the full chain.
+- **Cause:** the engine reads the full base chain and all interfaces of a type (`Lineage`, from the `base` and `implements` relations of the rows). An outside entry has no interface list. So one facts file must give the full chain.
 - **Disabled:** none. An outside entry in the base chain of a local type gets a `base` relation to the next type of that chain.
 - **Effects on the rules after a read:**
   - A nested type argument is not in `args`. For `Api : Base<List<InternalDto>>`, the exposure check does not see `InternalDto` (false negative).
   - The type arguments of a deeper base go to the direct `base` relation. For `A : B` and `B : Deep<Hidden>`, the exposure check gives A a "base type" exposure of `Hidden` (false positive).
-  - The position of an argument in `TypeShape.Types` can differ from the old position.
+  - The position of an argument in the `args` of a relation can differ from the old position.
 - **Open:** a closed interface of a base type needs the type parameters of the base and the positions of the type arguments. For example, `SampleApp : App<SampleKernel>` gets `IAppEntry<SampleKernel>` from `App<TKernel> : IAppEntry<TKernel>`, and the kernel search (`AppKernels`, F8) reads that closed form. The facts have no type parameters, so the merged types cannot make it from direct interfaces. `implements` keeps all interfaces until the facts have the type parameters of a generic type and the position of each type argument of a relation (a design item).
 - **Fix needs:** type parameters in the facts, then only the direct interfaces in `implements`.
 
@@ -190,6 +190,7 @@ The items below still need a fix. The full text of each item is in its section.
 - **Break:** `paths` holds only the written source files. A type in only generated files has no path, so the check reads it as unplaced. A generated part of a partial type is not a file of the type.
 - **Changed test:** `GeneratedFileTests.A_partial_type_with_a_generated_part_is_in_the_folder_of_its_written_file` expects one file.
 - **Fix needs:** none, if the design stays. The writer does not write the uses of generated files and the compiler-made members.
+- **D1b:** the compile job reads such a type as the facts file check does. A local type with no path gives no kernel, no source type and no concept chain. So its type arguments do not count for `TakenBy<T>()`.
 
 ## F7: freshness of library facts
 
