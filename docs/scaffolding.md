@@ -13,7 +13,7 @@ To make a first app and fix a first rule error, see [getting-started.md](getting
 | `add module <Name>` | Module root, published domain, status request, presenter, page, unit test | None |
 | `add request <Name> -m <Module>` | Request, response, handler | None |
 | `add command <Name> -m <Module>` | Command, result, handler | None |
-| `add plugin <Name>` | Plugin root (inherits `Module`), `Contracts/Commands/` with the base command `<Name>Step<TResult>` | None |
+| `add plugin <Name>` | Plugin root (inherits `Module`), `Commands/` with the base command `<Name>Step<TResult>` | None |
 | `add pack <Name>` | In `App/Packs/<Name>/`: the kernel project `Kernel/` (`<Name>Kernel`) and the definition project `Definition/` (`<Name>Definition`). See `pack-variants.md` | None |
 | `test [-c <configuration>]` | None | None. It runs `dotnet run --project` for each project of the app whose name ends with `.Tests`, so it needs no `test` entry in `global.json` |
 | `check [-c <Debug\|Release>] [--mode <Warn\|Error>]` | None | None. It builds the app, and the check of the build runs the rule engine of the app. See "The check of an app" |
@@ -113,7 +113,7 @@ src/tooling/Templates/
 │  └─ Slices/SampleChange/**                       add command
 ├─ App/Features/.gitkeep                          new app (keeps the empty Features/ folder)
 ├─ App/Packs/SamplePack/**                        add pack (the Kernel and Definition projects)
-├─ App/Plugins/SamplePlugin/**                    add plugin (module class, Contracts/Commands/SamplePluginStep.cs)
+├─ App/Plugins/SamplePlugin/**                    add plugin (module class, Commands/SamplePluginStep.cs)
 ├─ App/Plugins/.gitkeep                           new app (keeps the empty Plugins/ folder)
 ├─ App/Tests/App.Tests.csproj                     new app
 ├─ App/Tests/SampleModuleStatusTests.cs           add module

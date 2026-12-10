@@ -8,7 +8,7 @@ using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 using Finding = Operations.Domain.Shared.Finding;
 
 sealed class ExportModelHandler(RunOptions options)

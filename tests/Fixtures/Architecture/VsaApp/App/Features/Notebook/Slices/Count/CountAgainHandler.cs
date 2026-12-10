@@ -1,7 +1,7 @@
 namespace VsaApp.Features.Notebook.Slices.Count;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class CountAgainHandler : RequestHandler<CountRequest, CountResponse> {
     public override Task<Result<CountResponse>> HandleAsync(IEnvelope<CountRequest> envelope) =>

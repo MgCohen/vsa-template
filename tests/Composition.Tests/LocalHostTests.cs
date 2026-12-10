@@ -3,7 +3,7 @@ namespace Composition.Tests;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Vsa;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 [NonParallelizable]
 public sealed class LocalHostTests {

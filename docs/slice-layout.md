@@ -36,20 +36,20 @@ App/Features/Cards/
 
 ## Plugin module layout
 
-A plugin module is the base of the same layer in each module, as the VSA pack (`src/packs/Vsa`) is. It has the layout of the framework: one folder for each layer, and no `Slices/`. Its module class inherits `Module` or `Module<TSettings>`, as the module class of a feature module does. The folder `Plugins/` makes it a plugin module. `umpire add plugin <Name>` writes a new one.
+A plugin module is the base of the same layer in each module, as the VSA pack (`src/packs/Vsa`) is. It has the layout of the framework: one folder for each message kind (`Requests/`, `Events/`, `Commands/`), one folder for each other layer, and no `Slices/`. Its module class inherits `Module` or `Module<TSettings>`, as the module class of a feature module does. The folder `Plugins/` makes it a plugin module. `umpire add plugin <Name>` writes a new one.
 
 ```
 App/Plugins/Pipeline/
 ├─ PipelinePlugin.cs                                  module class: PipelinePlugin : Module
-├─ Contracts/
-│  ├─ Requests/         Message.cs                     abstract record Message, MessageId : IResponse
-│  ├─ Events/           MessageHandled.cs
-│  └─ Commands/         Step.cs                        abstract record Step<T> : ICommand<T>
-└─ Handlers/
-   ├─ Requests/         MessageHandler.cs              abstract MessageHandler<T> : RequestHandler<T, MessageId>
-   ├─ Events/Audit/     MessageAudit.cs, AuditConfig.cs
-   └─ Commands/Steps/   StepHandler.cs                 abstract StepHandler<TStep, TResult> : CommandHandler<TStep, TResult>
+├─ Requests/           Message.cs                     abstract record Message, MessageId : IResponse
+│                       MessageHandler.cs              abstract MessageHandler<T> : RequestHandler<T, MessageId>
+├─ Events/              MessageHandled.cs
+│  └─ Audit/            MessageAudit.cs, AuditConfig.cs
+└─ Commands/            Step.cs                        abstract record Step<T> : ICommand<T>
+   └─ Steps/            StepHandler.cs                 abstract StepHandler<TStep, TResult> : CommandHandler<TStep, TResult>
 ```
+
+The kernel (`src/packs/Vsa/Kernel/`) has the same kind folders: `Requests/`, `Events/` and `Commands/`, with the namespaces `Umpire.Vsa.Requests`, `Umpire.Vsa.Events` and `Umpire.Vsa.Commands`. Each kind folder holds the contract base and the handler bases of its kind.
 
 The other layers (`Domain/`, `Domain/Shared/`, `Infrastructure/`, `Presenters/`) have the same folders as in a module. A module slice derives from a plugin base, for example `Heal : Step<HealResult>` and `HealHandler : StepHandler<Heal, HealResult>`.
 
@@ -192,7 +192,7 @@ sealed class PayCostHandler(IBus bus) : CommandHandler<PayCostCommand, PayCostRe
 
 - The definition lets each handler use the `Contracts.Commands` of each module, so each handler can send each command.
 - A command has exactly one handler. If two handlers handle one command, the start stops. If a command has no handler, the start logs a warning, and `Publish` gives the error `message.no_handler`.
-- `AddCommandHandlers` (`Umpire.Vsa`, `Handlers/Commands/`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
+- `AddCommandHandlers` (`Umpire.Vsa`, `Commands/`) adds the pipeline of `ICommand<>`, with one handler. The type scan subscribes each command handler of the modules (`docs/handler-pipeline.md`).
 - A unit test sends a command to its handler with `VsaUnitTest.Send` (see `architecture-rules.md`).
 
 VSA has no direction check for commands. See L-04 in "Open questions".

@@ -181,9 +181,9 @@
       "paths": ["Tests/Unit/HoldEventHandlers.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels<Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa>",
+        "base Umpire.Messages.Handlers.BeforeStep`1@Umpire.Kernels<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
         "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
-        "expose:public:'BeforeAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:public:'BeforeAsync(IEnvelope`1<IntegrationEvent>)' System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
         "use System.Threading.Tasks.Task@System.Runtime",
         "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
@@ -232,7 +232,7 @@
         "expose:public:'BeforeAsync(Object,IServiceProvider,CancellationToken)' System.IServiceProvider@System.ComponentModel System.Object@System.Runtime System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "expose:public:'.ctor(RecordedEvents)' Umpire.Vsa.Testing.Unit.RecordedEvents",
         "use System.Threading.Tasks.Task@System.Runtime",
-        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa"
+        "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa"
       ]
     },
     {
@@ -243,9 +243,9 @@
         "base System.Object@System.Runtime",
         "expose:public:'RunHandlers' System.Boolean@System.Runtime",
         "expose:public:'OfType()' System.Collections.Generic.IEnumerable`1@System.Runtime",
-        "expose:public:'Published' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
-        "expose:internal:'published' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
-        "expose:internal:'Add(IntegrationEvent)' System.Void@System.Runtime Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:public:'Published' System.Collections.Generic.IReadOnlyList`1@System.Runtime Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:internal:'published' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+        "expose:internal:'Add(IntegrationEvent)' System.Void@System.Runtime Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "use System.Linq.Enumerable@System.Linq"
       ]
     },
@@ -321,7 +321,7 @@
         "expose:internal:'services' Microsoft.Extensions.DependencyInjection.ServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "expose:public:'Provider' System.IServiceProvider@System.ComponentModel",
         "expose:public:'Handle(IRequest`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:public:'Send(ICommand`1<TResult>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa",
+        "expose:public:'Send(ICommand`1<TResult>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
         "expose:internal:'HandledMessage(Type,Type)' System.Type@System.Runtime",
         "expose:internal:'HandlerOf(Type,Type)' System.Type@System.Runtime",
         "expose:public:'CreateServices()' System.Void@System.Runtime",
@@ -359,9 +359,9 @@
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
         "use Umpire.Utility.ClosedBase@Umpire.Kernels",
         "use Umpire.Utility.LoadedTypes@Umpire.Kernels",
+        "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+        "use Umpire.Vsa.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
-        "use Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa",
-        "use Umpire.Vsa.Handlers.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa",
         "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.HoldEventHandlers",
         "use Umpire.Vsa.Testing.Unit.RecordEvents"

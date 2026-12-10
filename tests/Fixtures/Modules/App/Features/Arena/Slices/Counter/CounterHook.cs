@@ -2,7 +2,7 @@ namespace Arena.Slices.Counter;
 
 using Arena.Slices.Duel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class CounterHook(IBus bus, ArenaLog log) : AfterCommandHook<StrikeCommand, int> {
     public override Task AfterAsync(IEnvelope<StrikeCommand> envelope, Result<int> outcome) {

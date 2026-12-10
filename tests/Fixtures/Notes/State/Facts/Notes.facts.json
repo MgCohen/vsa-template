@@ -164,8 +164,8 @@
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted>",
-        "implements Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
-        "implements Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted>",
+        "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
+        "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted>",
         "expose:public:'Notes' Notes.Features.Notebook.Presenters.NoteItem System.Collections.Generic.IReadOnlyList`1@System.Runtime",
         "expose:internal:'SampleAuthor' System.Guid@System.Runtime",
         "expose:public:'DeleteAsync(Guid)' System.Guid@System.Runtime System.Threading.Tasks.Task@System.Runtime",
@@ -196,7 +196,7 @@
       "paths": ["App/Features/Notebook/Slices/CreateNote/CreateNoteHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest,Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest,Notes.Features.Notebook.Slices.CreateNote.CreateNoteResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest>",
         "expose:public:'.ctor(IRepository`2<Note,NoteId>,IBus)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
@@ -248,9 +248,9 @@
       "paths": ["App/Features/Notebook/Slices/CreateNote/NoteCreated.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
+        "base Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
         "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
         "expose:public:'.ctor(Guid,Guid,String)' System.Guid@System.Runtime System.String@System.Runtime",
@@ -266,7 +266,7 @@
       "paths": ["App/Features/Notebook/Slices/DeleteNote/DeleteNoteHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest,Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest,Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.DeleteNote.DeleteNoteRequest>",
         "expose:public:'.ctor(IRepository`2<Note,NoteId>,IBus)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
@@ -313,9 +313,9 @@
       "paths": ["App/Features/Notebook/Slices/DeleteNote/NoteDeleted.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
-        "base Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
+        "base Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
         "implements System.IEquatable`1@System.Runtime<Notes.Features.Notebook.Slices.DeleteNote.NoteDeleted>",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa>",
+        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa>",
         "implements Umpire.Messages.Contracts.IEvent@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
         "expose:public:'.ctor(Guid)' System.Guid@System.Runtime",
@@ -329,7 +329,7 @@
       "paths": ["App/Features/Notebook/Slices/ListNotes/ListNotesHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest,Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest,Notes.Features.Notebook.Slices.ListNotes.ListNotesResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.ListNotes.ListNotesRequest>",
         "expose:public:'.ctor(IRepository`2<Note,NoteId>)' Notes.Features.Notebook.Domain.Note Notes.Features.Notebook.Domain.NoteId Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
@@ -389,10 +389,10 @@
       "paths": ["App/Features/Notebook/Slices/LogNoteCreated/NoteCreatedHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed", "partial"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
+        "base Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
-        "implements Umpire.Vsa.Handlers.Events.IIntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
+        "implements Umpire.Vsa.Events.IIntegrationEventHandler`1@Umpire.Vsa<Notes.Features.Notebook.Slices.CreateNote.NoteCreated>",
         "expose:public:'.ctor(ILogger`1<NoteCreatedHandler>)' Microsoft.Extensions.Logging.ILogger`1@Microsoft.Extensions.Logging.Abstractions Notes.Features.Notebook.Slices.LogNoteCreated.NoteCreatedHandler",
         "expose:public:'HandleAsync(IEnvelope`1<NoteCreated>)' Notes.Features.Notebook.Slices.CreateNote.NoteCreated System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
         "expose:internal:'LogCreated(Guid,String)' System.Guid@System.Runtime System.String@System.Runtime System.Void@System.Runtime",
@@ -413,7 +413,7 @@
       "paths": ["App/Features/Ping/Slices/Ping/PingHandler.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
-        "base Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Ping.Slices.Ping.PingRequest,Notes.Features.Ping.Slices.Ping.PingResponse>",
+        "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<Notes.Features.Ping.Slices.Ping.PingRequest,Notes.Features.Ping.Slices.Ping.PingResponse>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Notes.Features.Ping.Slices.Ping.PingRequest>",
         "expose:public:'HandleAsync(IEnvelope`1<PingRequest>)' Notes.Features.Ping.Slices.Ping.PingRequest Notes.Features.Ping.Slices.Ping.PingResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
@@ -612,31 +612,31 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
-      "relations": [
-        "base System.Object@System.Runtime"
-      ]
-    },
-    {
       "ref": "Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1@Umpire.Vsa",
+      "ref": "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
-      "ref": "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa",
+      "ref": "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]
     },
     {
       "ref": "Umpire.Vsa.Presenters.Presenter@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
       "relations": [
         "base System.Object@System.Runtime"
       ]

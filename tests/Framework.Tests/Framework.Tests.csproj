@@ -37,7 +37,7 @@
     <PortableProject Include="$(RepoRoot)src/framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Kernel/Umpire.Vsa.csproj" />
-    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />
+    <PortableProject Include="$(RepoRoot)src/packs/Vsa/Plugins/JsInterop/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Umpire/Umpire.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Vsa/Umpire.Vsa.Kernel.csproj" />
     <PortableProject Include="$(RepoRoot)src/packages/Definition/Umpire.Definition.csproj" />

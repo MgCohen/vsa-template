@@ -2,7 +2,7 @@ namespace Umpire.Cli.Host;
 
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;

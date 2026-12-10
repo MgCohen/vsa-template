@@ -5,7 +5,7 @@ using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.CheckModel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 // The check reads only State/: the definition files and the facts. It makes the block settings from .umpireconfig at
 // each run. First it deletes each facts file whose project file does not exist (the clean step).

@@ -34,10 +34,10 @@ PresenterWatcher ──Changed──▶ InvokeAsync(StateHasChanged)
 
 | Part | Project | Job |
 |---|---|---|
-| `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa` (`Handlers/Events/`) | The one handler shape for an event: `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. The event pipeline takes each class that implements it |
+| `IIntegrationEventHandler<TEvent>` | `Umpire.Vsa` (`Events/`) | The one handler shape for an event: `HandleAsync(IEnvelope<TEvent>)`. A presenter implements it one time for each event that it shows. The event pipeline takes each class that implements it |
 | `Presenter` | `Umpire.Vsa` (`Presenters/`) | The base of each presenter. It has `[AutoRegister]`, so each presenter is scoped. Its constructor takes `IBus` |
 | `AddPresenters` | `Umpire.Vsa` (`Presenters/`) | Adds the presenter pipeline: `HandlersOf(typeof(Presenter))` with `AcrossScopes()`. Raises `Changed` after each handled event of a presenter in each pipeline (`AddAfterHandled<Presenter>`). A presenter with a lifetime other than `Scoped` stops the start |
-| `AddEventHandlers(typeof(Presenter))` | `Umpire.Vsa` (`Handlers/Events/`) | Adds the event pipeline with the event hooks. `VsaKernel` gives `Presenter` as the excluded base (`Except`) |
+| `AddEventHandlers(typeof(Presenter))` | `Umpire.Vsa` (`Events/`) | Adds the event pipeline with the event hooks. `VsaKernel` gives `Presenter` as the excluded base (`Except`) |
 | `PresenterWatcher` | `Umpire.Vsa.Views` | The base of a component that shows one or more presenters. `Watch(a, b)` listens to `Changed` of each presenter and renders |
 | `PresenterComponent<T>` | `Umpire.Vsa.Views` | A `PresenterWatcher` for one presenter, given as the `Presenter` parameter |
 

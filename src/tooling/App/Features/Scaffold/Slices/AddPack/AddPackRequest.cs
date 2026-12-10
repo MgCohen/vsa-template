@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.AddPack;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record AddPackRequest(string Name)

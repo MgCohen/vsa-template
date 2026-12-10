@@ -1,7 +1,7 @@
 namespace UmpireEngine;
 
 using Facts.Infrastructure;
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Hosts.Console;

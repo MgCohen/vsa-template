@@ -80,7 +80,7 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa",
+        "use Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
         "use Umpire.Vsa.Definition.Contracts+Commands"
       ]
     },
@@ -95,8 +95,8 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
-        "use Umpire.Vsa.Definition.Contracts+Events"
+        "use Umpire.Vsa.Definition.Contracts+Events",
+        "use Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa"
       ]
     },
     {
@@ -196,8 +196,8 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Vsa.Definition.Handlers+Commands",
-        "use Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa"
+        "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+        "use Umpire.Vsa.Definition.Handlers+Commands"
       ]
     },
     {
@@ -212,9 +212,9 @@
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "expose:public:'NameEndsWith' System.String@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Vsa.Definition.Handlers+Commands+Hooks",
-        "use Umpire.Vsa.Handlers.Commands.AfterCommandHook`2@Umpire.Vsa",
-        "use Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1@Umpire.Vsa"
+        "use Umpire.Vsa.Commands.AfterCommandHook`2@Umpire.Vsa",
+        "use Umpire.Vsa.Commands.BeforeCommandHook`1@Umpire.Vsa",
+        "use Umpire.Vsa.Definition.Handlers+Commands+Hooks"
       ]
     },
     {
@@ -229,7 +229,7 @@
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
         "use Umpire.Vsa.Definition.Handlers+Events",
-        "use Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1@Umpire.Vsa"
+        "use Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa"
       ]
     },
     {
@@ -245,8 +245,8 @@
         "expose:public:'NameEndsWith' System.String@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
         "use Umpire.Vsa.Definition.Handlers+Events+Hooks",
-        "use Umpire.Vsa.Handlers.Events.AfterEventHook`1@Umpire.Vsa",
-        "use Umpire.Vsa.Handlers.Events.BeforeEventHook`1@Umpire.Vsa"
+        "use Umpire.Vsa.Events.AfterEventHook`1@Umpire.Vsa",
+        "use Umpire.Vsa.Events.BeforeEventHook`1@Umpire.Vsa"
       ]
     },
     {
@@ -261,7 +261,7 @@
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
         "use Umpire.Vsa.Definition.Handlers+Requests",
-        "use Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa"
+        "use Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa"
       ]
     },
     {

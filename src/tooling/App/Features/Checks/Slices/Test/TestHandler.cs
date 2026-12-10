@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Features.Checks.Slices.Test;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Infrastructure;
 using Umpire.Engine.Versions;
 

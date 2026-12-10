@@ -1,7 +1,7 @@
 namespace Answers.Slices.Answer;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class AnswerHandler : RequestHandler<AnswerRequest, AnswerResponse> {
     public override Task<Result<AnswerResponse>> HandleAsync(IEnvelope<AnswerRequest> envelope) =>

@@ -21,7 +21,7 @@
                   PackDefinition="Umpire.Vsa.Definition">
       <Parts>
         $(_UmpireBundleSrc)packs/Vsa/Kernel/Umpire.Vsa.csproj;
-        $(_UmpireBundleSrc)packs/Vsa/Plugins/JsInterop/Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj
+        $(_UmpireBundleSrc)packs/Vsa/Plugins/JsInterop/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj
       </Parts>
     </UmpireBundle>
     <UmpireBundle Include="Umpire.Definition" ProjectFile="$(_UmpireBundleDir)Definition/Umpire.Definition.csproj" DependsOn="Umpire">

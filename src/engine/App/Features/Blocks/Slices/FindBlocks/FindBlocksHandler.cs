@@ -9,7 +9,7 @@ using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Config;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class FindBlocksHandler(IBus bus, RunOptions options, IFactSource<BinQuery, BinFacts> bins)
     : CommandHandler<FindBlocksCommand, FindBlocksResult> {

@@ -4,7 +4,7 @@ using Cards.Domain.Shared;
 using Cards.Slices.PayCost;
 using Resources.Domain.Shared;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class PlayCardHandler(IBus bus) : RequestHandler<PlayCardRequest, PlayCardResponse> {
     public override async Task<Result<PlayCardResponse>> HandleAsync(IEnvelope<PlayCardRequest> envelope) {

@@ -6,7 +6,7 @@ using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Architecture;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 namespace LoadApp.Slices.LoadApp;
 

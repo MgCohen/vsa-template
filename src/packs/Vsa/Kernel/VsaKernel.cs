@@ -2,9 +2,9 @@ namespace Umpire.Vsa;
 
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
-using Umpire.Vsa.Handlers.Commands;
-using Umpire.Vsa.Handlers.Events;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Events;
+using Umpire.Vsa.Requests;
 using Umpire.Vsa.Presenters;
 
 public class VsaKernel : Kernel {

@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.AddCommand;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record AddCommandRequest(string Name, string? Module)

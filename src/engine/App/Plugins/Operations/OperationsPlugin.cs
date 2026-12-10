@@ -1,11 +1,11 @@
 namespace Operations;
 
 using Microsoft.Extensions.DependencyInjection;
-using Operations.Contracts.Commands;
+using Operations.Commands;
 using Operations.Infrastructure;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 public sealed class OperationsPlugin : Module {
     protected override void Configure(IServiceCollection services) {

@@ -120,7 +120,7 @@ public sealed class ScaffoldingTests {
             ("App/Packs/SamplePack/Kernel/SamplePack.Kernel.csproj", Pack),
             ("App/Packs/SamplePack/Kernel/SamplePackKernel.cs", Pack),
             ("App/Plugins/.gitkeep", App),
-            ("App/Plugins/SamplePlugin/Contracts/Commands/SamplePluginStep.cs", Plugin),
+            ("App/Plugins/SamplePlugin/Commands/SamplePluginStep.cs", Plugin),
             ("App/Plugins/SamplePlugin/SamplePluginPlugin.cs", Plugin),
             ("App/Program.cs", App),
             ("App/SampleAppApp.cs", App),

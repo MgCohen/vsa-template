@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 using System.Reflection;
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 
 public static class CommandForms {
     public static IReadOnlyList<ToolForm> Of(IEnumerable<Type> types) =>

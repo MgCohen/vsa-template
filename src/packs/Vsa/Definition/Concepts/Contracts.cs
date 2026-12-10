@@ -1,8 +1,8 @@
 namespace Umpire.Vsa.Definition;
 
 using Umpire.Architecture;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Events;
 using Umpire.Messages.Contracts;
 
 public record Contracts : Layer {

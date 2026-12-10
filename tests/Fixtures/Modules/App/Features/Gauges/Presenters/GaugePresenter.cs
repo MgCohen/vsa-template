@@ -3,7 +3,7 @@ namespace Gauges.Presenters;
 using Gauges.Domain.Shared;
 using Gauges.Slices.ReadGauge;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
 
 public sealed class GaugePresenter<T>(IBus bus)

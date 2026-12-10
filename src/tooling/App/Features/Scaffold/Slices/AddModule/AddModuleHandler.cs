@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.AddModule;
 
 using Umpire.Cli.Features.Scaffold.Domain;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 
 sealed class AddModuleHandler : ToolHandler<AddModuleRequest, AddModuleResponse> {
     protected override Task<AddModuleResponse> Run(AddModuleRequest request, CancellationToken ct) =>

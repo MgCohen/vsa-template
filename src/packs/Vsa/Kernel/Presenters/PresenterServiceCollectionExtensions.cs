@@ -3,8 +3,7 @@ namespace Umpire.Vsa.Presenters;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 
 public static class PresenterServiceCollectionExtensions {
     public static IServiceCollection AddPresenters(this IServiceCollection services, AppTypes types) {

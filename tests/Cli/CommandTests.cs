@@ -3,7 +3,7 @@ using Umpire.Cli.Features.Scaffold.Domain;
 using Umpire.Cli.Features.Scaffold.Slices.NewApp;
 using Umpire.Cli.Features.Tool.Slices.Help;
 using Umpire.Cli.Host;
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 namespace Cli.Tests;

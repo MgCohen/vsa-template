@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Signals;
 using Signals.Slices.Ring;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Events;
 
 public sealed class EventHookTests {
     [Test]

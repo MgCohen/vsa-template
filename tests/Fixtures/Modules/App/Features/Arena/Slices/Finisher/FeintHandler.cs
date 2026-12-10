@@ -2,7 +2,7 @@ namespace Arena.Slices.Finisher;
 
 using Arena.Slices.Duel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class FeintHandler(ArenaLog log) : CommandHandler<FeintCommand, int> {
     public override Task<Result<int>> HandleAsync(IEnvelope<FeintCommand> envelope) {

@@ -4,14 +4,15 @@
     <TargetFramework>net9.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Remove="Contracts/**" />
-    <None Remove="Contracts/**" />
+    <Compile Remove="Commands/**" />
+    <None Remove="Commands/**" />
+    <Compile Include="Commands/JsCommandHandler.cs" />
   </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="Contracts/Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />
+    <ProjectReference Include="Commands/Umpire.Vsa.Plugins.JsInterop.Contracts.csproj" />
     <ProjectReference Include="../../Kernel/Umpire.Vsa.csproj" />
   </ItemGroup>
 </Project>

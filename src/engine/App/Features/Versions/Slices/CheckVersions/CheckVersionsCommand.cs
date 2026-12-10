@@ -1,6 +1,6 @@
 namespace Versions.Slices.CheckVersions;
 
-using Operations.Contracts.Commands;
+using Operations.Commands;
 using Versions.Domain.Shared;
 
 public sealed record CheckVersionsCommand(string BlockFolder, string Bin)

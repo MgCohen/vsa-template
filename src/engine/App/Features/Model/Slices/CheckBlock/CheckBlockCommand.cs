@@ -1,6 +1,6 @@
 namespace Model.Slices.CheckBlock;
 
-using Operations.Contracts.Commands;
+using Operations.Commands;
 using Operations.Domain.Shared;
 
 // Projects, InnerBlocks and Definition come from the earlier operations of the build job. With no value (a check

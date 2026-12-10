@@ -15,9 +15,9 @@ bus.Publish(new CopyText("note"))
 
 | Part | Folder | Ships in |
 |---|---|---|
-| `JsCommand<TResult>` and the native commands | `src/packs/Vsa/Plugins/JsInterop/Contracts/Commands/` | `Umpire.Vsa.dll` (`netstandard2.0`) |
+| `JsCommand<TResult>` and the native commands | `src/packs/Vsa/Plugins/JsInterop/Commands/` | `Umpire.Vsa.dll` (`netstandard2.0`) |
 | `JsInteropPlugin` (the module class) | `src/packs/Vsa/Plugins/JsInterop/` | `Umpire.Web.dll` (`net9.0`) |
-| `JsCommandHandler<TResult>` | `src/packs/Vsa/Plugins/JsInterop/Handlers/Commands/` | `Umpire.Web.dll` |
+| `JsCommandHandler<TResult>` | `src/packs/Vsa/Plugins/JsInterop/Commands/` (`JsCommandHandler.cs`) | `Umpire.Web.dll` |
 
 The contracts are portable, so a portable module can name a JS command. The handler needs ASP.NET Core, so it ships with the web host. The module scan finds `JsInteropPlugin` in `Umpire.Web.dll`, so a web app gets the plugin with no registration code.
 

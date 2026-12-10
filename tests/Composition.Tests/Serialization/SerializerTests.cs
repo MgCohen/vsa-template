@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Serialization;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 public sealed class SerializerTests {
     static readonly AppTypes appTypes = new(appAssembly: typeof(SerializerTests).Assembly);

@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Tool.Slices.Help;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record HelpRequest(IReadOnlyList<string> Args)

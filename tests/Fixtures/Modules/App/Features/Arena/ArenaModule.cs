@@ -3,7 +3,7 @@ namespace Arena;
 using Arena.Slices.Duel;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 using Umpire.Kernels;
 
 public sealed class ArenaModule : Module {

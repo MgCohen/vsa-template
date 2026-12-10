@@ -12,10 +12,9 @@ using Cards.Domain.Shared;
 using Cards.Slices.PayCost;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Contracts.Commands;
+using Umpire.Vsa.Commands;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Handlers.Commands;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 
 public sealed class PipelineTests {
     TestBuild host = null!;
@@ -142,7 +141,7 @@ public sealed class PipelineTests {
         var error = Assert.Throws<ArgumentException>(
             () => new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HooksOf(typeof(CommandHandler<,>)));
 
-        Assert.That(error!.Message, Does.StartWith("Umpire.Vsa.Handlers.Commands.CommandHandler`2 is not a hook base."));
+        Assert.That(error!.Message, Does.StartWith("Umpire.Vsa.Commands.CommandHandler`2 is not a hook base."));
     }
 
     [TestCase(typeof(BeforeStep<>))]

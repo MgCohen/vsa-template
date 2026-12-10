@@ -1,7 +1,7 @@
 namespace Echo.Slices.Echo;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class EchoHandler : CommandHandler<EchoCommand, string> {
     public override Task<Result<string>> HandleAsync(IEnvelope<EchoCommand> envelope) =>

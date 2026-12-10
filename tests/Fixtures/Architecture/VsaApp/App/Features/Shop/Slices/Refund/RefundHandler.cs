@@ -1,7 +1,7 @@
 namespace VsaApp.Features.Shop.Slices.Refund;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class RefundHandler : RequestHandler<RefundRequest, RefundResponse> {
     public override Task<Result<RefundResponse>> HandleAsync(IEnvelope<RefundRequest> envelope) =>

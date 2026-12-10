@@ -37,8 +37,10 @@
       "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
       "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
       "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
-      "Umpire.Vsa.Contracts.Commands.ICommand`1@Umpire.Vsa",
-      "Umpire.Vsa.Contracts.Events.IntegrationEvent@Umpire.Vsa",
+      "Umpire.Vsa.Commands.AfterCommandHook`2@Umpire.Vsa",
+      "Umpire.Vsa.Commands.BeforeCommandHook`1@Umpire.Vsa",
+      "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
+      "Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
       "Umpire.Vsa.Definition.Contracts@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contracts+Events@Umpire.Vsa.Definition",
@@ -60,13 +62,11 @@
       "Umpire.Vsa.Definition.Slice+Validators@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Handlers.Commands.AfterCommandHook`2@Umpire.Vsa",
-      "Umpire.Vsa.Handlers.Commands.BeforeCommandHook`1@Umpire.Vsa",
-      "Umpire.Vsa.Handlers.Commands.CommandHandler`2@Umpire.Vsa",
-      "Umpire.Vsa.Handlers.Events.AfterEventHook`1@Umpire.Vsa",
-      "Umpire.Vsa.Handlers.Events.BeforeEventHook`1@Umpire.Vsa",
-      "Umpire.Vsa.Handlers.Events.IntegrationEventHandler`1@Umpire.Vsa",
-      "Umpire.Vsa.Handlers.Requests.RequestHandler`2@Umpire.Vsa",
+      "Umpire.Vsa.Events.AfterEventHook`1@Umpire.Vsa",
+      "Umpire.Vsa.Events.BeforeEventHook`1@Umpire.Vsa",
+      "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
+      "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
+      "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
       "Umpire.Vsa.VsaKernel@Umpire.Vsa"
     ],
     "parts": [
@@ -372,50 +372,37 @@
         "folder": "Presenters"
       },
       {
-        "concept": "Definition.Contracts",
-        "id": "Kernel:Contracts",
-        "folder": "Contracts"
-      },
-      {
-        "concept": "Contracts.Requests",
-        "id": "Kernel:Contracts:Contracts.Requests",
-        "types": ["IRequest`1", "IResponse"],
-        "folder": "Requests"
-      },
-      {
-        "concept": "Contracts.Events",
-        "id": "Kernel:Contracts:Contracts.Events",
-        "types": ["IntegrationEvent"],
-        "folder": "Events"
-      },
-      {
-        "concept": "Contracts.Commands",
-        "id": "Kernel:Contracts:Contracts.Commands",
-        "types": ["ICommand`1"],
-        "folder": "Commands"
-      },
-      {
-        "concept": "Handlers",
-        "id": "Kernel:Handlers",
-        "folder": "Handlers"
-      },
-      {
         "concept": "Handlers.Requests",
-        "id": "Kernel:Handlers:Handlers.Requests",
+        "id": "Kernel:Handlers.Requests",
         "types": ["RequestHandler`2"],
         "folder": "Requests"
       },
       {
+        "concept": "Contracts.Requests",
+        "id": "Kernel:Handlers.Requests:Contracts.Requests",
+        "types": ["IRequest`1", "IResponse"]
+      },
+      {
         "concept": "Handlers.Events",
-        "id": "Kernel:Handlers:Handlers.Events",
+        "id": "Kernel:Handlers.Events",
         "types": ["IntegrationEventHandler`1"],
         "folder": "Events"
       },
       {
+        "concept": "Contracts.Events",
+        "id": "Kernel:Handlers.Events:Contracts.Events",
+        "types": ["IntegrationEvent"]
+      },
+      {
         "concept": "Handlers.Commands",
-        "id": "Kernel:Handlers:Handlers.Commands",
+        "id": "Kernel:Handlers.Commands",
         "types": ["CommandHandler`2"],
         "folder": "Commands"
+      },
+      {
+        "concept": "Contracts.Commands",
+        "id": "Kernel:Handlers.Commands:Contracts.Commands",
+        "types": ["ICommand`1"]
       },
       {
         "concept": "Views",
@@ -617,8 +604,8 @@
         "verb": "use Pack"
       },
       {
-        "selection": "Domain Infrastructure Presenters Views Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel"
+        "selection": "Domain Infrastructure Presenters Views Handlers.Requests depth:with-children Handlers.Events depth:with-children Handlers.Commands depth:with-children under:Kernel",
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Handlers.Requests depth:with-children Handlers.Events depth:with-children Handlers.Commands depth:with-children under:Kernel"
       },
       {
         "selection": "Infrastructure under:Kernel",
@@ -653,7 +640,7 @@
         "verb": "use permission:deny Messages"
       },
       {
-        "selection": "Domain Views Definition.Contracts depth:with-children under:Kernel",
+        "selection": "Domain Views Contracts.Requests Contracts.Events Contracts.Commands under:Kernel",
         "verb": "use permission:deny Messages"
       },
       {
@@ -662,7 +649,7 @@
       },
       {
         "selection": "Messages",
-        "verb": "use permission:deny Domain Infrastructure Presenters Views Definition.Contracts depth:with-children Handlers depth:with-children under:Kernel"
+        "verb": "use permission:deny Domain Infrastructure Presenters Views Handlers.Requests depth:with-children Handlers.Events depth:with-children Handlers.Commands depth:with-children under:Kernel"
       },
       {
         "selection": "Handlers.Events",

@@ -1,7 +1,7 @@
 namespace VsaApp.Features.Shop.Slices.LogSale;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Events;
+using Umpire.Vsa.Events;
 using VsaApp.Features.Shop.Slices.Sell;
 
 sealed class LogSaleHandler : IntegrationEventHandler<Sold> {

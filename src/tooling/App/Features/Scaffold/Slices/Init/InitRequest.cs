@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Scaffold.Slices.Init;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record InitRequest(IReadOnlyList<string> Source, string? Check)

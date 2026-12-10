@@ -3,7 +3,7 @@ namespace Versions.Slices.CheckVersions;
 using Versions.Domain.Shared;
 using Umpire.Engine.Versions;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class CheckVersionsHandler : CommandHandler<CheckVersionsCommand, CheckVersionsResult> {
     public override Task<Result<CheckVersionsResult>> HandleAsync(IEnvelope<CheckVersionsCommand> envelope) =>

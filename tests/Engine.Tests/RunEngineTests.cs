@@ -14,7 +14,7 @@ using LoadApp;
 using Model;
 using Microsoft.Extensions.DependencyInjection;
 using Operations;
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Versions;

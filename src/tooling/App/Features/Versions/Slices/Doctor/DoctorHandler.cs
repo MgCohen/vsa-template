@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Features.Versions.Slices.Doctor;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Engine.Versions;
 
 sealed class DoctorHandler : ToolHandler<DoctorRequest, DoctorResponse> {

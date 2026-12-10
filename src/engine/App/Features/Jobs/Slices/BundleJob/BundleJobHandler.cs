@@ -4,7 +4,7 @@ using Model.Slices.BundleFacts;
 using Operations.Domain.Shared;
 using Operations.Infrastructure;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Requests;
 
 sealed class BundleJobHandler(IBus bus, OperationLog log) : RequestHandler<BundleJobRequest, BundleJobReport> {
     public override async Task<Result<BundleJobReport>> HandleAsync(IEnvelope<BundleJobRequest> envelope) {

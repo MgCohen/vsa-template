@@ -20,10 +20,10 @@ public sealed class VsaRulesTests {
             Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
-    [TestCase(typeof(Umpire.Vsa.Handlers.Commands.BeforeCommandHook<>), "Handlers.Commands.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Handlers.Commands.AfterCommandHook<,>), "Handlers.Commands.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Handlers.Events.BeforeEventHook<>), "Handlers.Events.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Handlers.Events.AfterEventHook<>), "Handlers.Events.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Commands.BeforeCommandHook<>), "Handlers.Commands.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Commands.AfterCommandHook<,>), "Handlers.Commands.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Events.BeforeEventHook<>), "Handlers.Events.Hooks")]
+    [TestCase(typeof(Umpire.Vsa.Events.AfterEventHook<>), "Handlers.Events.Hooks")]
     public void A_hook_binds_to_the_handlers_of_its_target_kind(Type hookBase, string part) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(hookBase)).Select(p => p.Name).Distinct();
 
@@ -135,8 +135,8 @@ public sealed class VsaRulesTests {
         Assert.That(kind.IsAssignableTo(typeof(Layer)), Is.False);
     }
 
-    [TestCase("/_/packs/Vsa/Kernel/Contracts/Commands/ICommand.cs", "Contracts.Commands", "Kernel")]
-    [TestCase("/_/packs/Vsa/Kernel/Handlers/Commands/CommandHandler.cs", "Handlers.Commands", "Kernel")]
+    [TestCase("/_/packs/Vsa/Kernel/Commands/ICommand.cs", "Handlers.Commands", "Kernel")]
+    [TestCase("/_/packs/Vsa/Kernel/Commands/CommandHandler.cs", "Handlers.Commands", "Kernel")]
     [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
     [TestCase("/_/framework/Kernel/Hosts/AppHost.cs", "Hosts", "Core")]
@@ -164,8 +164,8 @@ public sealed class VsaRulesTests {
     [Test]
     public void A_domain_use_of_a_request_sender_in_the_VSA_runtime_DLL_is_denied() {
         var block = Path.GetFullPath("Demo");
-        var sender = new TypeFacts("Umpire.Vsa.Contracts.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa",
-            new Source("/_/packs/Vsa/Kernel/Contracts/Commands/ICommand.cs", 1), [], [], [], []);
+        var sender = new TypeFacts("Umpire.Vsa.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa",
+            new Source("/_/packs/Vsa/Kernel/Commands/ICommand.cs", 1), ["Umpire.Vsa.Commands.ICommand`1"], [], [], []);
         var order = AppType(block, "Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs") with { Mentions = [sender.FullName] };
 
         var bindings = Resolved.Place([order, sender], block);

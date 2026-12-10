@@ -1,7 +1,7 @@
 namespace Umpire.Cli.Features.Tool.Slices.Help;
 
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
-using Umpire.Cli.Plugins.Commands.Handlers.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Kernels;
 
 sealed class HelpHandler(AppTypes types) : ToolHandler<HelpRequest, HelpResponse> {

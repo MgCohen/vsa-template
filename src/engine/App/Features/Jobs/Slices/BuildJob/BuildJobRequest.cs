@@ -1,6 +1,6 @@
 namespace Jobs.Slices.BuildJob;
 
-using Operations.Contracts.Requests;
+using Operations.Requests;
 using Operations.Domain.Shared;
 using Umpire.Messages.Contracts;
 

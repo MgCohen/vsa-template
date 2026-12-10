@@ -1,7 +1,7 @@
 namespace Arena.Slices.Duel;
 
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class ComboHandler(IBus bus, ArenaLog log) : CommandHandler<ComboCommand, int> {
     public override async Task<Result<int>> HandleAsync(IEnvelope<ComboCommand> envelope) {

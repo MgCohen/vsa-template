@@ -5,11 +5,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Commands;
-using Umpire.Vsa.Contracts.Events;
-using Umpire.Vsa.Handlers.Commands;
-using Umpire.Vsa.Handlers.Events;
-using Umpire.Vsa.Handlers.Requests;
+using Umpire.Vsa.Commands;
+using Umpire.Vsa.Events;
+using Umpire.Vsa.Requests;
 
 public sealed class HubStepTests {
     [Test]

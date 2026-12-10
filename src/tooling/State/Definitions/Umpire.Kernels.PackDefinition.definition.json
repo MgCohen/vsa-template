@@ -11,12 +11,10 @@
       "Umpire.Kernels.Kernel@Umpire.Kernels",
       "Umpire.Kernels.PackDefinition@Umpire.Kernels.Definition",
       "Umpire.Kernels.PackParts+Tests@Umpire.Kernels.Definition",
-      "Umpire.Vsa.Definition.Contracts@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Contracts+Commands@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contracts+Events@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contracts+Requests@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Handlers@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Handlers+Commands@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Handlers+Events@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Handlers+Requests@Umpire.Vsa.Definition",
@@ -63,44 +61,31 @@
         "folder": "Presenters"
       },
       {
-        "concept": "Contracts",
-        "id": "Kernel:Contracts",
-        "folder": "Contracts"
+        "concept": "Handlers.Requests",
+        "id": "Kernel:Handlers.Requests",
+        "folder": "Requests"
       },
       {
         "concept": "Contracts.Requests",
-        "id": "Kernel:Contracts:Contracts.Requests",
-        "folder": "Requests"
-      },
-      {
-        "concept": "Contracts.Events",
-        "id": "Kernel:Contracts:Contracts.Events",
-        "folder": "Events"
-      },
-      {
-        "concept": "Contracts.Commands",
-        "id": "Kernel:Contracts:Contracts.Commands",
-        "folder": "Commands"
-      },
-      {
-        "concept": "Handlers",
-        "id": "Kernel:Handlers",
-        "folder": "Handlers"
-      },
-      {
-        "concept": "Handlers.Requests",
-        "id": "Kernel:Handlers:Handlers.Requests",
-        "folder": "Requests"
+        "id": "Kernel:Handlers.Requests:Contracts.Requests"
       },
       {
         "concept": "Handlers.Events",
-        "id": "Kernel:Handlers:Handlers.Events",
+        "id": "Kernel:Handlers.Events",
         "folder": "Events"
       },
       {
+        "concept": "Contracts.Events",
+        "id": "Kernel:Handlers.Events:Contracts.Events"
+      },
+      {
         "concept": "Handlers.Commands",
-        "id": "Kernel:Handlers:Handlers.Commands",
+        "id": "Kernel:Handlers.Commands",
         "folder": "Commands"
+      },
+      {
+        "concept": "Contracts.Commands",
+        "id": "Kernel:Handlers.Commands:Contracts.Commands"
       },
       {
         "concept": "Views",

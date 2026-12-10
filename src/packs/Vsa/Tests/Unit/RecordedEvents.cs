@@ -1,6 +1,6 @@
 namespace Umpire.Vsa.Testing.Unit;
 
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Events;
 
 public sealed class RecordedEvents {
     readonly List<IntegrationEvent> published = [];

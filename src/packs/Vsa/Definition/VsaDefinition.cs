@@ -20,11 +20,9 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
 
     protected override void Define(Part root, Part kernel) {
         kernel.Add<Domain>().And<Infrastructure>().And<Presenters>();
-        var contracts = kernel.Add<Contracts>();
-        contracts.Add<Contracts.Requests>();
-        contracts.Add<Contracts.Events>();
-        contracts.Add<Contracts.Commands>();
-        kernel.Add<Handlers>().Add<Handlers.Requests>().And<Handlers.Events>().And<Handlers.Commands>();
+        kernel.Add<Handlers.Requests>().Add<Contracts.Requests>().InParentFolder();
+        kernel.Add<Handlers.Events>().Add<Contracts.Events>().InParentFolder();
+        kernel.Add<Handlers.Commands>().Add<Contracts.Commands>().InParentFolder();
         kernel.Add<Views>();
         root.AddBlock<MessagesComponent>();
         root.Add<Host>();
@@ -94,9 +92,11 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
 
     static void KernelRules(RuleBook rules) {
         rules.For<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
-            .And<Contracts>(Depth.WithChildren).And<Handlers>(Depth.WithChildren).Under<Kernel>()
+            .And<Handlers.Requests>(Depth.WithChildren).And<Handlers.Events>(Depth.WithChildren)
+            .And<Handlers.Commands>(Depth.WithChildren).Under<Kernel>()
             .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
-            .And<Contracts>(Depth.WithChildren).And<Handlers>(Depth.WithChildren).Under<Kernel>();
+            .And<Handlers.Requests>(Depth.WithChildren).And<Handlers.Events>(Depth.WithChildren)
+            .And<Handlers.Commands>(Depth.WithChildren).Under<Kernel>();
         rules.For<Infrastructure>().Under<Kernel>().Uses<Domain>().Under<Kernel>();
         rules.For<Contracts.Events>().Under<Kernel>().Uses<Contracts.Events>().Under<Kernel>();
         rules.For<Handlers.Requests>().Under<Kernel>().Uses<Contracts.Requests>().Under<Kernel>();
@@ -109,12 +109,13 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
 
     static void BusRules(RuleBook rules) {
         rules.For<App>(Depth.Self).And<Host>().And<DefinitionRoot>().And<Kernel>(Depth.Self).Denies<KernelParts.Messages>();
-        rules.For<Domain>().And<Views>().And<Contracts>(Depth.WithChildren).Under<Kernel>()
+        rules.For<Domain>().And<Views>().And<Contracts.Requests>().And<Contracts.Events>().And<Contracts.Commands>().Under<Kernel>()
             .Denies<KernelParts.Messages>();
         rules.For<KernelParts.Messages>().Denies<Kernel>(Depth.Self);
         rules.For<KernelParts.Messages>()
             .Denies<Domain>().And<Infrastructure>().And<Presenters>().And<Views>()
-            .And<Contracts>(Depth.WithChildren).And<Handlers>(Depth.WithChildren).Under<Kernel>();
+            .And<Handlers.Requests>(Depth.WithChildren).And<Handlers.Events>(Depth.WithChildren)
+            .And<Handlers.Commands>(Depth.WithChildren).Under<Kernel>();
     }
 
     protected static From ForContractParts(RuleBook rules) =>

@@ -1,6 +1,6 @@
 namespace Umpire.Cli.Features.Tool.Slices.Version;
 
-using Umpire.Cli.Plugins.Commands.Contracts.Requests;
+using Umpire.Cli.Plugins.Commands.Requests;
 using Umpire.Cli.Plugins.Commands.Domain.Shared;
 
 sealed record VersionRequest : IToolRequest<VersionRequest, VersionResponse> {

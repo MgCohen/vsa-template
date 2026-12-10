@@ -2,7 +2,7 @@ namespace Arena.Slices.Armor;
 
 using Arena.Slices.Duel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Handlers.Commands;
+using Umpire.Vsa.Commands;
 
 sealed class ArmorHook : BeforeCommandHook<StrikeCommand> {
     public override Task<StrikeCommand> BeforeAsync(IEnvelope<StrikeCommand> envelope) =>

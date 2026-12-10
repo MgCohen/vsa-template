@@ -2,7 +2,7 @@ namespace Umpire.Vsa.Testing.Unit;
 
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Contracts.Events;
+using Umpire.Vsa.Events;
 
 sealed class RecordEvents(RecordedEvents events) : HubStep {
     public override Task<Error?> BeforeAsync(object message, IServiceProvider services, CancellationToken ct) {
