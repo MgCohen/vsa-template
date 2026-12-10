@@ -237,7 +237,7 @@ A relation text is `<head> <target>`. The head has the grammar of a tag (`TagTex
 
 | Part | Contains |
 |---|---|
-| Kind | `base`, `implements`, `expose`, `attribute`, `memberAttribute`, `use` (`RelationKind`, in this order) |
+| Kind | `base`, `implements`, `expose`, `attribute`, `memberAttribute`, `use` (`RelationKind`, in this order). `RelationKind.Mention` is not in a facts file: only the queries read it, and a line `mention X` is a format error |
 | Access | `public` or `internal`, only on `expose` |
 | Member | The member name in quotes, only on `expose` and `memberAttribute`. A method has its parameter types with no namespace, for example `'Replay(Created)'`. An explicit interface member keeps the interface name, for example `` 'IPartChain.OfType(Nullable`1<Boolean>)' `` (`MemberText`) |
 | Target | A type name text, as `ref`. Type arguments follow in `<...>`, separated by `,`, for example ``implements Kit.IHandler`1@Kit<Notes.Note>`` |

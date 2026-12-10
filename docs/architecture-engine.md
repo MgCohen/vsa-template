@@ -16,7 +16,7 @@ flowchart LR
 
 | Project | Path | Contains |
 |---|---|---|
-| `Umpire.Architecture` | `src/architecture/` | The definition API (with `PartFind`) and the plain data of its compiled form (`Compiler` and its statements, `TypeFacts`, `Binding`). No DLL reader. It references no project |
+| `Umpire.Architecture` | `src/architecture/` | The definition API (with `PartFind`), the plain data of its compiled form (`Compiler` and its statements, `Binding`), the facts of a type (`ArchType`, `SourceType`, `Lineage`) and the trait terms (`TraitTerm`). No DLL reader. It references no project |
 | `Umpire.Vsa.Definition` | `src/packs/Vsa/Definition/` | `VsaDefinition<TKernel>`, `VsaDefinition` (its form for `VsaKernel`), and in `Concepts/` the VSA layers, the module kinds `Feature` and `Plugin` and the External `UmpireLibraries`. No DLL reader |
 | `Umpire.Engine.Versions` | `src/engine/Versions/` | `netstandard2.0`. The version check (`UMP030401`). The engine app and the `umpire` tool bundle it |
 | Engine core | `src/engine/` | One `netstandard2.0` library (`Umpire.Engine`) with `EngineApp : App<VsaKernel>`. Its structure is in `docs/engine-app.md`. The jobs (`App/Features/Jobs/`: the compile job, the build job and the check job) and the operations Build, Blocks, Versions, LoadApp, CodeCheck and the operations of the check model. `App/Plugins/Facts` reads the DLL files (no PDB), each reader behind a fact source (`IFactSource<TQuery, TFacts>`): `BinSource` (`BinReader`, `MetadataLoadContext`) one time for each block, and the interface `IDefinitionLoader` for the one definition type. The type facts of a project come from the facts files of the compile. Its root project `src/engine/Engine.csproj` is not a package |
@@ -340,7 +340,7 @@ The rules of a count:
 - A count with no limit stops the definition: "has no limit. Add AtLeast, AtMost, Exactly or OfOneKind."
 - The finding is at the first type of the instance (by file, then line), or at the type of the subject.
 
-`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`TypeFacts.BaseArguments`), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
+`Takes<T>()` reads the type arguments of the base types and interfaces of the type and of each class in its base chain (`Lineage.ChainArgs` in the queries), so a handler that inherits a middle base matches. An abstract subject type is not checked. `Takes<T>()` is a filter of a part in `Define`. For example, `slice.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>()`: a request handler handles a request of its own slice. With no `InSame<G>()`, the match needs only one type argument in `T`. A subject type that is not in an instance of `G` fails, so add the part only under a part of `G`.
 
 ### Required
 
@@ -410,7 +410,7 @@ rules.For<X>().Are((Trait.Sealed & Trait.Record) | Trait.Enum);   // the operato
 - `Abstract` is an abstract class, not an interface or a static class. `Sealed` is a sealed class, not a static class.
 - `Record` is a record class or a record struct.
 - `Immutable` is a type with no member that can change. Such a member is a field that is not `readonly` or `const`, a property with a `set` accessor (`init` is permitted), or a field event. A field that the compiler makes, for example for a primary constructor parameter, is not a member that can change. An enum is immutable. The check does not read the type of a member, so a `List<T>` property with no `set` accessor passes.
-- A trait reads only the facts in `TypeFacts`, so the framework gives the traits. A consumer combines them.
+- A trait reads only the type tags (`TypeTag`), so the framework gives the traits. A consumer combines them. Each trait gives its terms (`TraitTerm`: `TagTerm`, `AllOfTerm`, `AnyOfTerm`, `NotTerm`). `TraitTerm.Fits` and `TraitTerm.Miss` are the one trait test: the queries and the engine (`AreCheck`) use it.
 - With no `Are`, each type is allowed.
 
 ### Type places
@@ -894,7 +894,7 @@ public sealed class NotesArchitectureTests : VsaArchitectureTest {
 | `Place.Path`, `Place.Values` | The path of the part instance and the group values, for example `Feature` = `Notebook` |
 | `Place.IsMapped` | `false` if the engine does not bind the type: a folder that the definition does not have, a folder outside the block, a build output folder, or an inner block folder with no block place |
 
-The base reads the base types and the member types of each type by reflection, and it binds with `ResolvedDefinition.Place` of the engine queries. A helper type follows its user (`FollowsUser`) only if the user is in `neighbors`. `FollowsUser` is also true for a type with no user that follows its base type in the same folder. `ArchitectureTestEngineTests` checks that the base and the engine bind each type of `VsaApp` to the same part, and that the base does not map a type that the engine does not map. Reflection does not see the types that a method body uses, so a helper that only a method body uses does not follow its user.
+The base reads the base types and the member types of each type by reflection, and it binds with `ResolvedDefinition.Place` of the engine queries. A helper type follows its user (`FollowsUser`) only if the user is in `neighbors`. `FollowsUser` is also true for a type with no user that follows its base type in the same folder. `ArchitectureTestEngineTests` checks that the base and the engine bind each type of `VsaApp` to the same part, and that the base does not map a type that the engine does not map. Reflection does not see the types that a method body uses, so a helper that only a method body uses does not follow its user. The base puts each type of `At` in its own file, so it does not read a type as nested. A closed generic type has the name of its open type, so two closed forms of one generic type in one `At` give an `ArgumentException`.
 
 The folder is the path in the block with no folder alias. For an app with the alias `"src/Game" = [""]`, write `App/Features/Notebook`, not `src/Game/App/Features/Notebook`.
 
