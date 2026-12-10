@@ -241,4 +241,4 @@ The running tool is the old version. So run `umpire doctor` after the update, no
 
 ## Empty Domain
 
-A new module has an empty Domain. When you add the first entity, write an `IRepository<T, TId>` for it in `Infrastructure/`, and register it in the module class.
+A new module has an empty Domain. The kernel gives an in-memory `IRepository<T, TId>` for each entity. To keep the entities, register `AddJsonRepository<T, TId>` or your own adapter in the module class (`persistence.md`).

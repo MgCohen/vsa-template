@@ -1,12 +1,9 @@
-namespace Facts.Infrastructure.Json;
+namespace Umpire.Vsa.Infrastructure;
 
-using System.Text.Json;
-using Umpire.IO;
 using Umpire.Vsa.Domain;
-using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFileRepository<T, TId>(
-    string folder, string extension, Func<TId, string> nameOf, JsonFiles files, JsonLines? lines = null)
+    string folder, string extension, Func<TId, string> nameOf, Func<T, string> write, Func<string, T?> read)
     : IRepository<T, TId>
     where T : Entity<TId>
     where TId : notnull {
@@ -32,7 +29,7 @@ public sealed class JsonFileRepository<T, TId>(
     public Task SaveChangesAsync(CancellationToken ct) {
         foreach (var pair in changes) {
             if (pair.Value is { } entity) {
-                SafeFile.Write(FileOf(pair.Key), files.Write(entity, lines), Touches);
+                SafeFile.Write(FileOf(pair.Key), write(entity), Touches);
             } else {
                 SafeFile.Delete(FileOf(pair.Key));
             }
@@ -44,10 +41,13 @@ public sealed class JsonFileRepository<T, TId>(
     public string FileOf(TId id) => Path.Combine(Folder, nameOf(id) + extension);
 
     public T? Read(string file) {
-        try {
-            return SafeFile.Read(file) is { } text ? files.Read<T>(text) : null;
-        } catch (JsonException) {
+        if (SafeFile.Read(file) is not { } text) {
             return null;
+        }
+        try {
+            return read(text);
+        } catch (FormatException e) {
+            throw new InvalidDataException($"The file {file} cannot be read into {typeof(T).Name}: {e.Message}", e);
         }
     }
 }

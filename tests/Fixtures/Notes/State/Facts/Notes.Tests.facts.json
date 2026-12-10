@@ -79,6 +79,7 @@
         "use System.Threading.Tasks.Task`1@System.Runtime",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
         "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
       ]
@@ -110,6 +111,7 @@
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2@Umpire.Vsa.Testing.Unit",
         "use Umpire.Vsa.Testing.Unit.RecordedEvents@Umpire.Vsa.Testing.Unit"
       ]
@@ -166,7 +168,6 @@
         "memberAttribute:'The_presenter_uses_an_event_of_its_module' NUnit.Framework.TestAttribute@nunit.framework",
         "use NUnit.Framework.Assert@nunit.framework",
         "use NUnit.Framework.Is@nunit.framework",
-        "use Notes.Features.Notebook.Infrastructure.NoteRepository@Notes",
         "use Notes.Features.Notebook.NotebookModule@Notes",
         "use Notes.Features.Notebook.Presenters.NotebookPresenter@Notes",
         "use Notes.Features.Notebook.Slices.CreateNote.CreateNoteRequest@Notes",

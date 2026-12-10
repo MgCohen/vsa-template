@@ -13,7 +13,6 @@
     "Umpire.Architecture",
     "Umpire.Kernels.Definition",
     "Umpire.Messages.Contracts",
-    "Umpire.Vsa",
     "Umpire.Vsa.Definition"
   ],
   "types": [
@@ -177,6 +176,12 @@
       ]
     },
     {
+      "ref": "Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
+      "relations": [
+        "base System.Object@System.Runtime"
+      ]
+    },
+    {
       "ref": "Umpire.Vsa.Testing.Unit.HoldEventHandlers",
       "paths": ["Tests/Unit/HoldEventHandlers.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
@@ -194,33 +199,14 @@
       "paths": ["Tests/Unit/InMemoryRepository.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'SaveCount'"],
       "relations": [
-        "base System.Object@System.Runtime",
+        "base Umpire.Vsa.Infrastructure.InMemoryRepository`2@Umpire.Vsa",
         "implements Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
-        "expose:internal:'saved' System.Collections.Generic.Dictionary`2@System.Collections",
-        "expose:public:'Saved' System.Collections.Generic.IReadOnlyCollection`1@System.Runtime",
-        "expose:internal:'pending' System.Collections.Generic.List`1@System.Collections Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange",
         "expose:public:'SaveCount' System.Int32@System.Runtime",
+        "expose:public:'SaveChangesAsync(CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task@System.Runtime",
         "expose:public:'With(T[])' Umpire.Vsa.Testing.Unit.InMemoryRepository`2",
-        "use System.Collections.Generic.CollectionExtensions@System.Collections",
         "use System.Collections.IEnumerable@System.Runtime",
-        "use System.Func`2@System.Runtime",
-        "use System.Linq.Enumerable@System.Linq",
-        "use System.Threading.CancellationToken@System.Runtime",
-        "use System.Threading.Tasks.Task@System.Runtime",
-        "use System.Threading.Tasks.Task`1@System.Runtime",
-        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange",
-      "paths": ["Tests/Unit/InMemoryRepository.cs"],
-      "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
-      "relations": [
-        "base System.ValueType@System.Runtime",
-        "implements System.IEquatable`1@System.Runtime<Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange>",
-        "expose:public:'.ctor(T,Boolean)' System.Boolean@System.Runtime",
-        "expose:public:'IsAdd' System.Boolean@System.Runtime",
-        "use Umpire.Vsa.Testing.Unit.InMemoryRepository`2+PendingChange"
+        "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
+        "use Umpire.Vsa.Infrastructure.InMemoryStore`2@Umpire.Vsa"
       ]
     },
     {

@@ -3,6 +3,7 @@ namespace Engine.Tests;
 using Facts.Infrastructure.Json;
 using global::Tests.Shared;
 using Umpire.Vsa.Domain;
+using Umpire.Vsa.Infrastructure;
 
 public sealed class JsonFileRepositoryTests {
     const string Pattern = ".sample";

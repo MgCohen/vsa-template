@@ -1,6 +1,6 @@
 # Persistence
 
-VSA has one persistence port, `IRepository<T, TId>` (`src/packs/Vsa/Kernel/Infrastructure/IRepository.cs`). VSA has no storage adapter. Each module writes its adapter in `Infrastructure/` and registers it in its module class.
+VSA has one persistence port, `IRepository<T, TId>` (`src/packs/Vsa/Kernel/Infrastructure/IRepository.cs`), and two adapters in the kernel: `InMemoryRepository<T, TId>` (the default) and `JsonFileRepository<T, TId>`. A module that needs another adapter writes it in `Infrastructure/` and registers it in its module class.
 
 ## The domain base
 
@@ -9,7 +9,7 @@ VSA has one persistence port, `IRepository<T, TId>` (`src/packs/Vsa/Kernel/Infra
 | Type | Constraint |
 |---|---|
 | `IRepository<T, TId>` | `where T : Entity<TId>` |
-| `InMemoryRepository<T, TId>` | `where T : Entity<TId>` |
+| `InMemoryRepository<T, TId>`, `InMemoryStore<T, TId>`, `JsonFileRepository<T, TId>` | `where T : Entity<TId>` |
 | `VsaUnitTest.Repository<T, TId>()` | `where T : Entity<TId>` |
 
 The repository needs `Id`, because `GetAsync(id)` and the in-memory store find an entity by its id. So the type of the repository inherits `Entity<TId>`.
@@ -27,18 +27,41 @@ VSA has no `AggregateRoot<TId>`. It was a base for EF Core, and EF Core is not i
 
 `ListAsync` takes a `Func<T, bool>`, so an adapter filters the entities in memory. A query language cannot read a `Func`.
 
-## Register an adapter
+## The default adapter
+
+`VsaKernel` registers `InMemoryRepository<T, TId>` as the open generic default of `IRepository<,>` (scoped). Each repository is a unit of work: it records its changes, and `SaveChangesAsync` writes them to `InMemoryStore<T, TId>`. The store is a singleton with a `ConcurrentDictionary`, so the entities stay between scopes. They do not stay after the app stops.
+
+The test app `tests/Fixtures/Notes` uses the default: its module class registers no repository.
+
+Risk: if an app forgets to register its real repository, it keeps its data only in memory.
+
+## Replace the default for one entity
+
+A module registers a closed `IRepository<T, TId>`. For one resolve, `Microsoft.Extensions.DependencyInjection` takes a closed registration before an open generic, in each order. The open descriptor close of the `Composer` does not change the kernel default.
 
 ```csharp
-public sealed class NotebookModule : Module {
+public sealed class OrdersModule : Module {
     protected override void Configure(IServiceCollection services) {
-        services.AddSingleton<NoteStore>();
-        services.AddScoped<IRepository<Note, NoteId>, NoteRepository>();
+        services.AddJsonRepository<Order, OrderId>("Data/Orders", id => id.Value.ToString());
+        services.AddScoped<IRepository<Customer, CustomerId>, CustomerRepository>();
     }
 }
 ```
 
-The test app `tests/Fixtures/Notes` keeps its notes in memory (`Infrastructure/NoteStore.cs`, `Infrastructure/NoteRepository.cs`). Unit tests use `InMemoryRepository<T, TId>` from `Umpire.Vsa.Testing.Unit`. `VsaUnitTest` registers it for each `IRepository<T, TId>`. `Add` and `Remove` have no effect before `SaveChangesAsync`, as in a real adapter.
+`AddJsonRepository<T, TId>(folder, nameOf)` registers a `JsonFileRepository<T, TId>`: one JSON file for each entity, `<folder>/<nameOf(id)>.json`, with the serializer of the kernel. The repository writes each file with a lock and a temporary file (`SafeFile`, a copy of the file access of `src/tooling/Files/SafeFile.cs`).
+
+- Use one folder for each entity type: `ListAsync` reads each `*.json` file of the folder.
+- A relative folder starts at the current directory of the process. To keep the files next to the app, give a full path, for example `Path.Combine(AppContext.BaseDirectory, "Data/Orders")`.
+- The serializer reads with `System.Text.Json` and fills only public members. Supported shape: a public constructor with a parameter for each property, for example a record or `public Order(OrderId id, string title)`. An entity with a private constructor and private setters (the shape of the Notes `Note`) is written, but it cannot be read.
+- A file that exists and cannot be read into the entity stops the read with an `InvalidDataException` that names the file and the entity type. A read that gives the default `Id` stops in the same way. No read gives a silent `null` for an existing file. The engine makes its state files with the same class: it gives its own JSON reader and writer, with its tag converters (`JsonFiles.In`).
+
+## Known limit: the scope
+
+The default repositories are scoped. `LocalHost` keeps one scope for the full app run, so on a `LocalHost` there is one repository instance for each entity type for the life of the app. Its pending changes are a `List` with no lock. If a handler calls `Add` and then fails, its change stays, and the next `SaveChangesAsync` writes it. The scope of a message is a later topic of the clean-up plan.
+
+## Unit tests
+
+Unit tests use `InMemoryRepository<T, TId>` from `Umpire.Vsa.Testing.Unit`. It is the kernel class with the test extras `With(...)` and `SaveCount`. `VsaUnitTest` registers it for each `IRepository<T, TId>`. `Add` and `Remove` have no effect before `SaveChangesAsync`, as in a real adapter.
 
 ## Non-goals
 
@@ -46,4 +69,5 @@ The test app `tests/Fixtures/Notes` keeps its notes in memory (`Infrastructure/N
 
 ## Open questions
 
-- Should VSA ship a general in-memory adapter or a snapshot adapter for `IRepository<T, TId>`?
+- Should VSA ship a snapshot adapter for `IRepository<T, TId>`?
+- Should the kernel serializer fill non-public members, so that `AddJsonRepository` reads an entity with a private constructor?

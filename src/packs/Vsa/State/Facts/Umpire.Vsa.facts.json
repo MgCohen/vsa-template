@@ -4,6 +4,7 @@
   "projectFile": "Kernel/Umpire.Vsa.csproj",
   "references": [
     "Microsoft.Extensions.DependencyInjection.Abstractions",
+    "System.Text.Json",
     "Umpire.Messages.Contracts",
     "netstandard"
   ],
@@ -251,6 +252,146 @@
       ]
     },
     {
+      "ref": "Umpire.Vsa.Infrastructure.InMemoryRepository`2",
+      "paths": ["Kernel/Infrastructure/InMemoryRepository.cs"],
+      "tags": ["kind:class", "visibility:public"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Vsa.Infrastructure.IRepository`2",
+        "expose:public:'ListAsync(Func`2<T,Boolean>,CancellationToken)' System.Boolean@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'Saved' System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "expose:internal:'pending' System.Collections.Generic.List`1@netstandard Umpire.Vsa.Infrastructure.InMemoryRepository`2+PendingChange",
+        "expose:public:'GetAsync(TId,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'SaveChangesAsync(CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
+        "expose:public:'Add(T)' System.Void@netstandard",
+        "expose:public:'Remove(T)' System.Void@netstandard",
+        "expose:public:'Store(T)' System.Void@netstandard",
+        "expose:public:'.ctor(InMemoryStore`2<T,TId>)' Umpire.Vsa.Infrastructure.InMemoryStore`2",
+        "use System.Collections.Concurrent.ConcurrentDictionary`2@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use Umpire.Vsa.Domain.Entity`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Infrastructure.InMemoryRepository`2+PendingChange",
+      "paths": ["Kernel/Infrastructure/InMemoryRepository.cs"],
+      "tags": ["kind:struct", "visibility:private", "sealed", "record", "read-only"],
+      "relations": [
+        "base System.ValueType@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Vsa.Infrastructure.InMemoryRepository`2+PendingChange>",
+        "expose:public:'.ctor(T,Boolean)' System.Boolean@netstandard",
+        "expose:public:'IsAdd' System.Boolean@netstandard",
+        "use Umpire.Vsa.Infrastructure.InMemoryRepository`2+PendingChange"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Infrastructure.InMemoryStore`2",
+      "paths": ["Kernel/Infrastructure/InMemoryStore.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Entities' System.Collections.Concurrent.ConcurrentDictionary`2@netstandard",
+        "use Umpire.Vsa.Domain.Entity`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Infrastructure.JsonFileRepository`2",
+      "paths": ["Kernel/Infrastructure/JsonFileRepository.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Touches'"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements Umpire.Vsa.Infrastructure.IRepository`2",
+        "expose:public:'ListAsync(Func`2<T,Boolean>,CancellationToken)' System.Boolean@netstandard System.Collections.Generic.List`1@netstandard System.Func`2@netstandard System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'Touches' System.Boolean@netstandard",
+        "expose:internal:'changes' System.Collections.Generic.Dictionary`2@netstandard",
+        "expose:public:'Files' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
+        "expose:public:'.ctor(String,String,Func`2<TId,String>,Func`2<T,String>,Func`2<String,T?>)' System.Func`2@netstandard System.String@netstandard",
+        "expose:internal:'Any' System.String@netstandard",
+        "expose:public:'FileOf(TId)' System.String@netstandard",
+        "expose:public:'Folder' System.String@netstandard",
+        "expose:public:'Read(String)' System.String@netstandard",
+        "expose:public:'GetAsync(TId,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard",
+        "expose:public:'SaveChangesAsync(CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task@netstandard",
+        "expose:public:'Add(T)' System.Void@netstandard",
+        "expose:public:'Remove(T)' System.Void@netstandard",
+        "use System.Collections.Generic.KeyValuePair`2@netstandard",
+        "use System.Exception@netstandard",
+        "use System.FormatException@netstandard",
+        "use System.IO.Directory@netstandard",
+        "use System.IO.InvalidDataException@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Vsa.Domain.Entity`1",
+        "use Umpire.Vsa.Infrastructure.SafeFile"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Infrastructure.JsonRepositoryServiceCollectionExtensions",
+      "paths": ["Kernel/Infrastructure/JsonRepositoryServiceCollectionExtensions.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'AddJsonRepository(IServiceCollection,String,Func`2<TId,String>)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Func`2@netstandard System.String@netstandard",
+        "expose:internal:'JsonRepositoryOf(ISerializer,String,Func`2<TId,String>)' System.Func`2@netstandard System.String@netstandard Umpire.Serialization.ISerializer@Umpire.Kernels Umpire.Vsa.Infrastructure.JsonFileRepository`2",
+        "expose:internal:'EntityOf(ISerializer,String)' System.String@netstandard Umpire.Serialization.ISerializer@Umpire.Kernels",
+        "expose:internal:'Extension' System.String@netstandard",
+        "expose:internal:'ReadJson(ISerializer,String)' System.String@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Serialization.ISerializer@Umpire.Kernels",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use System.Collections.Generic.EqualityComparer`1@netstandard",
+        "use System.FormatException@netstandard",
+        "use System.IServiceProvider@netstandard",
+        "use System.Text.Json.JsonException@System.Text.Json",
+        "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
+        "use Umpire.Serialization.SerializerFormats@Umpire.Kernels",
+        "use Umpire.Vsa.Domain.Entity`1",
+        "use Umpire.Vsa.Infrastructure.IRepository`2"
+      ]
+    },
+    {
+      "ref": "Umpire.Vsa.Infrastructure.SafeFile",
+      "paths": ["Kernel/Infrastructure/SafeFile.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'CanPass(Exception)' System.Boolean@netstandard System.Exception@netstandard",
+        "expose:internal:'IsLink(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'Move(String,String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'Remove(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'Touch(String)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'WriteInPlace(String,String,Encoding)' System.Boolean@netstandard System.String@netstandard System.Text.Encoding@netstandard",
+        "expose:public:'Write(String,String,Boolean)' System.Boolean@netstandard System.String@netstandard",
+        "expose:public:'Write(String,String,Boolean,Encoding)' System.Boolean@netstandard System.String@netstandard System.Text.Encoding@netstandard",
+        "expose:internal:'Retry(Func`1<TResult>)' System.Func`1@netstandard",
+        "expose:internal:'Lock(String)' System.IO.FileStream@netstandard System.String@netstandard",
+        "expose:internal:'Tries' System.Int32@netstandard",
+        "expose:internal:'WaitMilliseconds' System.Int32@netstandard",
+        "expose:internal:'LockExtension' System.String@netstandard",
+        "expose:internal:'TemporaryExtension' System.String@netstandard",
+        "expose:public:'Delete(String)' System.String@netstandard System.Void@netstandard",
+        "expose:public:'Read(String)' System.String@netstandard",
+        "expose:internal:'noBom' System.Text.Encoding@netstandard",
+        "use System.DateTime@netstandard",
+        "use System.Enum@netstandard",
+        "use System.Guid@netstandard",
+        "use System.IO.Directory@netstandard",
+        "use System.IO.DirectoryNotFoundException@netstandard",
+        "use System.IO.File@netstandard",
+        "use System.IO.FileAccess@netstandard",
+        "use System.IO.FileAttributes@netstandard",
+        "use System.IO.FileMode@netstandard",
+        "use System.IO.FileNotFoundException@netstandard",
+        "use System.IO.FileOptions@netstandard",
+        "use System.IO.FileShare@netstandard",
+        "use System.IO.IOException@netstandard",
+        "use System.IO.Path@netstandard",
+        "use System.Text.UTF8Encoding@netstandard",
+        "use System.Threading.Thread@netstandard",
+        "use System.UnauthorizedAccessException@netstandard"
+      ]
+    },
+    {
       "ref": "Umpire.Vsa.Presenters.OpState",
       "paths": ["Kernel/Presenters/OpState.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "mutable:members:'Busy':'Error'"],
@@ -357,8 +498,12 @@
       "relations": [
         "base Umpire.Kernels.Kernel@Umpire.Kernels",
         "expose:public:'Configure(IServiceCollection,AppTypes)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Void@netstandard Umpire.Kernels.AppTypes@Umpire.Kernels",
+        "use Microsoft.Extensions.DependencyInjection.ServiceCollectionServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Umpire.Vsa.Commands.CommandHandlerServiceCollectionExtensions",
         "use Umpire.Vsa.Events.EventHandlerServiceCollectionExtensions",
+        "use Umpire.Vsa.Infrastructure.IRepository`2",
+        "use Umpire.Vsa.Infrastructure.InMemoryRepository`2",
+        "use Umpire.Vsa.Infrastructure.InMemoryStore`2",
         "use Umpire.Vsa.Presenters.Presenter",
         "use Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions",
         "use Umpire.Vsa.Requests.RequestHandlerServiceCollectionExtensions"
