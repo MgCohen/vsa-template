@@ -72,16 +72,16 @@ public sealed class CommitBuildTests {
         File.Copy(Repo.Path("global.json"), Path.Combine(folder, "global.json"));
     }
 
+    static string Property(string folder, string name, string argument) =>
+        Dotnet.Run(folder, null, "msbuild", "App.csproj", argument, $"-getProperty:{name}").EnsureSuccess()
+            .Output.Trim();
+
     string FullBuildHash() {
         TempFolder.Delete(Path.Combine(App, "artifacts"));
         Dotnet.Run(App, null, "build", "App.csproj").EnsureSuccess();
         var dll = Path.Combine(App, "artifacts", "bin", "App", "debug", "App.dll");
         return Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(dll)));
     }
-
-    static string Property(string folder, string name, string argument) =>
-        Dotnet.Run(folder, null, "msbuild", "App.csproj", argument, $"-getProperty:{name}").EnsureSuccess()
-            .Output.Trim();
 
     void RunGit(params string[] args) {
         string[] settings = [

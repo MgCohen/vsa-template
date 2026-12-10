@@ -2644,7 +2644,7 @@
         "base System.Object@netstandard",
         "expose:public:'Of(String,String,String)' Jobs.Infrastructure.JobFindingsFile System.String@netstandard",
         "expose:internal:'.ctor(String,String)' System.String@netstandard",
-        "expose:internal:'root' System.String@netstandard",
+        "expose:internal:'rootOfTheJobFolder' System.String@netstandard",
         "expose:public:'File' System.String@netstandard",
         "use Jobs.Infrastructure.FindingsFile",
         "use Operations.Contracts.Requests.JobReport",
