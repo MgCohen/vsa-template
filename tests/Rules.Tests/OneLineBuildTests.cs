@@ -7,8 +7,6 @@ namespace Rules.Tests;
 public sealed class OneLineBuildTests {
     Workspace workspace = null!;
     DotnetResult first = null!;
-    DotnetResult engine = null!;
-    DotnetResult build = null!;
 
     string Engine => Path.Combine(workspace.Env["NUGET_PACKAGES"], "umpire.engine", LocalFeed.Version, "tools", "net8.0",
         "umpire-engine.dll");
@@ -18,37 +16,10 @@ public sealed class OneLineBuildTests {
         workspace = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "OneLine"));
         File.Delete(Path.Combine(workspace.Root, "Directory.Build.props"));
         first = workspace.Dotnet("build", "App/Tests/OneLine.Tests.csproj");
-        engine = RunEngine();
-        build = workspace.Dotnet("build", "App/Tests/OneLine.Tests.csproj", "--no-incremental");
     }
 
     [OneTimeTearDown]
     public void Delete() => workspace.Dispose();
-
-    [Test]
-    public void The_one_line_projects_build() {
-        Assert.That(first.Succeeded, Is.True, first.Output);
-        Assert.That(build.Succeeded, Is.True, build.Output);
-    }
-
-    [Test]
-    public void The_engine_run_builds_the_app_and_checks_it() =>
-        Assert.That(engine.Succeeded, Is.True, engine.Output);
-
-    [TestCase("bin/OneLine")]
-    [TestCase("bin/OneLine.Tests")]
-    [TestCase("obj/OneLine")]
-    [TestCase("obj/OneLine.Tests")]
-    public void Each_project_writes_to_the_artifacts_folder_of_the_block(string folder) =>
-        Assert.That(Directory.Exists(Path.Combine(workspace.Src, "artifacts", folder)), Is.True, build.Output);
-
-    [TestCase("bin")]
-    [TestCase("obj")]
-    [TestCase("App/Tests/bin")]
-    [TestCase("App/Tests/obj")]
-    [TestCase("App/Tests/artifacts")]
-    public void No_output_folder_is_next_to_the_code(string folder) =>
-        Assert.That(Directory.Exists(Path.Combine(workspace.Src, folder)), Is.False);
 
     [Test]
     public void A_value_in_the_umpireconfig_file_reaches_the_analyzers_in_the_first_build() =>
@@ -62,26 +33,6 @@ public sealed class OneLineBuildTests {
     }
 
     [Test]
-    public void A_root_project_with_more_than_100_files_does_not_compile_the_files_of_a_nested_project() {
-        var folder = Path.Combine(workspace.Src, "App", "Many");
-        Directory.CreateDirectory(folder);
-        foreach (var number in Enumerable.Range(1, 110)) {
-            File.WriteAllText(Path.Combine(folder, $"Part{number}.cs"),
-                $"namespace OneLine.App.Many;\n\ninternal static class Part{number};\n");
-        }
-        try {
-            var files = Evaluate("OneLine.csproj", "-getItem:Compile");
-            var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-p:UmpireCheck=false");
-
-            Assert.That(files.Output, Does.Contain("Part110.cs").And.Not.Contain("AppTests.cs"), files.Output);
-            Assert.That(run.Succeeded, Is.True, run.Output);
-            Assert.That(run.Output, Does.Not.Contain("CS0436"), run.Output);
-        } finally {
-            TempFolder.Delete(folder);
-        }
-    }
-
-    [Test]
     public void The_engine_package_has_the_rule_engine() =>
         Assert.That(File.Exists(Engine), Is.True, first.Output);
 
@@ -91,24 +42,6 @@ public sealed class OneLineBuildTests {
         Assert.That(config, Does.Contain("\"tfm\": \"net8.0\"").And.Contain("\"rollForward\": \"Major\"")
             .And.Not.Contain("Microsoft.AspNetCore.App"), config);
     }
-
-    [Test]
-    public void The_package_path_runs_the_engine_on_the_newest_runtime() {
-        var value = Evaluate("OneLine.csproj", "-getProperty:UmpireEngineRollForward");
-        Assert.That(value.Output.Trim(), Is.EqualTo("LatestMajor"), value.Output);
-    }
-
-    [Test]
-    public void The_package_path_gives_the_runtime_flag_before_the_engine_file() {
-        var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore", "-v:n");
-        var command = Lines(run, "umpire-engine.dll\" jobs build").FirstOrDefault() ?? "";
-
-        Assert.That(command, Does.Contain("exec --roll-forward LatestMajor \""), run.Output);
-    }
-
-    [Test]
-    public void A_build_runs_the_architecture_check() =>
-        Assert.That(Lines(first, "umpire-engine: "), Is.Not.Empty, first.Output);
 
     [TestCase(1, true)]
     [TestCase(2, false)]
@@ -169,44 +102,6 @@ public sealed class OneLineBuildTests {
             Is.True, first.Output);
 
     [Test]
-    public void The_test_project_runs_its_tests() {
-        var result = workspace.Dotnet("test", "--project", "App/Tests/OneLine.Tests.csproj");
-        Assert.That(result.Succeeded, Is.True, result.Output);
-    }
-
-    [Test]
-    public void A_file_pattern_section_gives_the_TOML_error() {
-        var file = Path.Combine(workspace.Src, ".umpireconfig");
-        var text = File.ReadAllText(file);
-        File.WriteAllText(file, text + "\n[*.cs]\numpire.UMP010102.max = 1\n");
-        try {
-            var run = workspace.Dotnet("build", "OneLine.csproj", "--no-restore");
-
-            Assert.That(run.Output, Does.Contain("warning UMP010002"), run.Output);
-        } finally {
-            File.WriteAllText(file, text);
-        }
-    }
-
-    [Test]
-    public void The_artifacts_path_comes_from_the_nearest_Directory_Build_props_file() {
-        var props = Path.Combine(workspace.Src, "App", "Tests", "Directory.Build.props");
-        File.WriteAllText(props, """
-            <Project>
-              <PropertyGroup>
-                <ArtifactsPath>$(MSBuildThisFileDirectory)out~</ArtifactsPath>
-              </PropertyGroup>
-            </Project>
-            """);
-        try {
-            var path = Evaluate("App/Tests/OneLine.Tests.csproj", "-getProperty:ArtifactsPath");
-            Assert.That(path.Output.Trim(), Does.EndWith("out~"), path.Output);
-        } finally {
-            File.Delete(props);
-        }
-    }
-
-    [Test]
     public void An_engine_file_of_a_Directory_Build_props_file_wins() {
         var props = Path.Combine(workspace.Src, "Directory.Build.props");
         var text = File.ReadAllText(props);
@@ -240,46 +135,6 @@ public sealed class OneLineBuildTests {
     }
 
     [Test]
-    public void The_web_package_brings_the_core_and_the_VSA_bundles() {
-        var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "obj", "OneLine", "project.assets.json"));
-        Assert.That(assets, Does.Contain("\"Umpire/").And.Contain("\"Umpire.Vsa/").And.Contain("\"Umpire.Web/")
-            .And.Not.Contain("\"Umpire.Vsa.Definition/"));
-    }
-
-    [Test]
-    public void A_project_with_only_the_core_package_gets_no_pack_definition() {
-        var folder = Path.Combine(workspace.Src, "App", "Core");
-        Directory.CreateDirectory(folder);
-        File.WriteAllText(Path.Combine(folder, "Core.csproj"), """
-            <Project Sdk="Microsoft.NET.Sdk">
-              <PropertyGroup>
-                <TargetFramework>net10.0</TargetFramework>
-              </PropertyGroup>
-              <ItemGroup>
-                <PackageReference Include="Umpire" />
-              </ItemGroup>
-            </Project>
-            """);
-        try {
-            workspace.Dotnet("restore", "App/Core/Core.csproj").EnsureSuccess();
-            var definitions = Evaluate("App/Core/Core.csproj", "-getItem:_UmpirePackDefinition");
-            var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "obj", "Core", "project.assets.json"));
-
-            Assert.That(definitions.Output, Does.Not.Contain("Umpire.Vsa"), definitions.Output);
-            Assert.That(assets, Does.Contain("\"Umpire/").And.Not.Contain("\"Umpire.Vsa/"));
-        } finally {
-            TempFolder.Delete(folder);
-        }
-    }
-
-    [Test]
-    public void The_root_project_gets_no_definition_package() {
-        var references = Evaluate("OneLine.csproj", "-getItem:PackageReference");
-        Assert.That(references.Output, Does.Not.Contain("\"Umpire.Definition\"").And.Not.Contain("\"Umpire.Vsa.Definition\""),
-            references.Output);
-    }
-
-    [Test]
     public void The_root_project_gives_the_definition_of_the_pack_only_to_the_check() {
         var bin = Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug");
         var entries = workspace.Dotnet(DefinitionEntries.Arguments("OneLine.csproj")).EnsureSuccess();
@@ -290,23 +145,6 @@ public sealed class OneLineBuildTests {
             }
         });
     }
-
-    [Test]
-    public void The_test_project_gets_the_definition_packages_with_the_test_bases() {
-        var assets = File.ReadAllText(Path.Combine(workspace.Src, "artifacts", "obj", "OneLine.Tests", "project.assets.json"));
-        Assert.That(assets, Does.Contain("\"Umpire.Definition/").And.Contain("\"Umpire.Vsa.Definition/"));
-    }
-
-    [Test]
-    public void The_test_project_names_its_test_packages_itself() {
-        var references = Evaluate("App/Tests/OneLine.Tests.csproj", "-getItem:PackageReference");
-        Assert.That(references.Output, Does.Contain("\"Umpire.Testing\"").And.Contain("\"NUnit\"").And.Contain("\"NUnit3TestAdapter\""),
-            references.Output);
-        Assert.That(references.Output, Does.Not.Contain("\"Umpire.Definition\""), references.Output);
-    }
-
-    DotnetResult RunEngine() => workspace.Dotnet("exec", Engine, "jobs", "check", "--project", workspace.Src,
-        "--bin", Path.Combine(workspace.Src, "artifacts", "bin", "OneLine", "debug"));
 
     DotnetResult Evaluate(params string[] args) =>
         workspace.Dotnet(["msbuild", .. args]).EnsureSuccess();

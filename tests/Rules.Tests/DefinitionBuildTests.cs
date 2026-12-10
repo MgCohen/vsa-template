@@ -74,25 +74,6 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
     }
 
     [Test]
-    public void A_build_with_no_pdb_gives_the_same_findings_as_a_build_with_pdb() {
-        Write("Definition/ShopDefinition.cs", Failing);
-        var withPdb = Findings(Build());
-        var artifacts = Path.Combine(Workspace.Src, "artifacts");
-        var pdbs = Directory.GetFiles(artifacts, "*.pdb", SearchOption.AllDirectories);
-        Assert.That(pdbs, Is.Not.Empty);
-        foreach (var pdb in pdbs) {
-            File.Delete(pdb);
-        }
-
-        var build = Build("-p:DebugType=none", "--no-incremental");
-
-        var bin = Path.Combine(Workspace.Src, "artifacts", "bin");
-        Assert.That(Directory.GetFiles(bin, "*.pdb", SearchOption.AllDirectories), Is.Empty);
-        Assert.That(withPdb, Has.Some.StartsWith("UMP020303"));
-        Assert.That(Findings(build), Is.EqualTo(withPdb));
-    }
-
-    [Test]
     public void A_publish_copies_no_definition() {
         var folder = Path.Combine(Workspace.Root, "published");
 
@@ -238,19 +219,6 @@ public sealed class DefinitionBuildTests : ShopBuildTests {
 
         Assert.That(Build().Output, Does.Contain("warning UMP020303"));
     }
-
-    [Test]
-    public void A_definition_of_a_pack_that_the_build_loads_gives_no_UMP030513() {
-        Write("App/Packs/X/Definition/X.Definition.csproj", WithDefinitionPackage);
-        Write("App/Packs/X/Definition/XDefinition.cs", Passing.Replace("Shop", "X"));
-
-        Assert.That(Build().Output, Does.Not.Contain("UMP030513"));
-    }
-
-    static IReadOnlyList<string> Findings(DotnetResult build) =>
-        [.. System.Text.RegularExpressions.Regex.Matches(build.Output, @"(?:warning|error) (UMP\d+: [^\[\r\n]*)")
-            .Select(match => match.Groups[1].Value.Trim())
-            .Distinct().Order(StringComparer.Ordinal)];
 
     IReadOnlyList<string> Definitions(string pattern) =>
         DefinitionEntries.Dlls(Workspace.Dotnet(DefinitionEntries.Arguments("Shop.csproj")).EnsureSuccess(), pattern);

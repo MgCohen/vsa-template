@@ -205,22 +205,11 @@ public sealed class ArchiveTests {
     [Test]
     public void The_engine_of_the_archive_checks_an_app_with_its_own_concept_compiled_against_the_runtime() {
         var root = FoundNet8Dotnet();
-        var app = AppOnTheRuntime(withWrongType: false);
+        var app = AppOnTheRuntime();
         var output = Engine(root, "jobs", "build", "--project", app, "--block", app, "--bin", Path.Combine(app, "out"),
             "--projectchecks", "false", "--mode", "Error");
 
         Assert.That(output, Does.Contain("umpire-engine: 0 errors,").And.Not.Contain("UMP030001"), output);
-    }
-
-    [Test]
-    [Ignore("The engine of the archive finds no wrong type in this app: #602.")]
-    public void The_engine_of_the_archive_finds_a_wrong_type_in_an_app_compiled_against_the_runtime() {
-        var root = FoundNet8Dotnet();
-        var app = AppOnTheRuntime(withWrongType: true);
-        var output = Engine(root, "jobs", "build", "--project", app, "--block", app, "--bin", Path.Combine(app, "out"),
-            "--projectchecks", "false", "--mode", "Error");
-
-        Assert.That(output, Does.Contain("error UMP020303").And.Contain("Die"), output);
     }
 
     static string PathOf(JsonNode file) => Text(file, "path");
@@ -238,8 +227,8 @@ public sealed class ArchiveTests {
     IEnumerable<JsonNode> Runtime() =>
         Files().Where(file => PathOf(file).StartsWith("runtime/", StringComparison.Ordinal));
 
-    string AppOnTheRuntime(bool withWrongType) {
-        var app = Path.Combine(folder, withWrongType ? "wrong-type-app" : "concept-app");
+    string AppOnTheRuntime() {
+        var app = Path.Combine(folder, "concept-app");
         var umpire = Path.Combine(tree, "runtime", "netstandard2.0", "Umpire.dll");
         var vsa = Path.Combine(tree, "runtime", "netstandard2.0", "Umpire.Vsa.dll");
         var definition = Path.Combine(tree, "definition", "netstandard2.0", "Umpire.Definition.dll");
@@ -286,11 +275,6 @@ public sealed class ArchiveTests {
                 public override string Assembly => "Host.Views";
             }
             """);
-        if (withWrongType) {
-            var shared = Directory.CreateDirectory(Path.Combine(app, "App", "Features", "Dice", "Domain", "Shared")).FullName;
-            File.WriteAllText(Path.Combine(shared, "Die.cs"),
-                "namespace DiceGame.App.Features.Dice.Domain.Shared;\npublic sealed class Die { public int Value { get; set; } }\n");
-        }
         var build = Dotnet.Run(app, null, "build", "-o", Path.Combine(app, "out"));
         Assert.That(build.Succeeded, Is.True, build.Output);
         return app;

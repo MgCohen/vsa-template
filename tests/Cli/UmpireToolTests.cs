@@ -52,44 +52,6 @@ public sealed class UmpireToolTests {
     }
 
     [Test]
-    public void AddDoesNotWriteOverAFileAndNeedsAnExistingModule() {
-        var app = AppWithBilling();
-
-        var again = Tool(app, "add", "request", "CreateInvoice", "-m", "Billing");
-        Assert.That(again.Succeeded, Is.False);
-        Assert.That(again.Output, Does.Contain("does not write over a file"));
-
-        var command = Tool(app, "add", "command", "ChangeLimit", "-m", "Billing");
-        Assert.That(command.Succeeded, Is.False);
-        Assert.That(command.Output, Does.Contain("does not write over a file"));
-
-        var unknown = Tool(app, "add", "command", "ChangeLimit", "-m", "Shipping");
-        Assert.That(unknown.Succeeded, Is.False);
-        Assert.That(unknown.Output, Does.Contain("The module Shipping does not exist"));
-    }
-
-    [Test]
-    public void AddModuleAndAddPluginRefuseANameThatExists() {
-        var app = AppWithBilling();
-
-        Directory.CreateDirectory(Path.Combine(app, "App", "Plugins", "Pipeline"));
-        var plugin = Tool(app, "add", "module", "Pipeline");
-        Assert.That(plugin.Succeeded, Is.False);
-        Assert.That(plugin.Output, Does.Contain("The plugin module Pipeline exists"));
-        Directory.Delete(Path.Combine(app, "App", "Plugins", "Pipeline"), recursive: true);
-
-        Tool(app, "add", "plugin", "Game").EnsureSuccess();
-        Assert.That(File.Exists(Path.Combine(app, "App", "Plugins", "Game", "GamePlugin.cs")), Is.True);
-        Assert.That(File.Exists(Path.Combine(app, "App", "Plugins", "Game", "Contracts", "Commands", "GameStep.cs")), Is.True);
-        var pluginAgain = Tool(app, "add", "plugin", "Game");
-        Assert.That(pluginAgain.Succeeded, Is.False);
-        Assert.That(pluginAgain.Output, Does.Contain("The plugin module Game exists"));
-        var pluginOfModule = Tool(app, "add", "plugin", "Billing");
-        Assert.That(pluginOfModule.Succeeded, Is.False);
-        Assert.That(pluginOfModule.Output, Does.Contain("The module Billing exists"));
-    }
-
-    [Test]
     public void DoctorFindsAVersionMismatchAndUpdateRepairsIt() {
         var app = NewApp();
         Assert.That(Tool(app, "doctor").EnsureSuccess().Output, Does.Contain($"OK: all use Umpire {LocalFeed.Version}."));

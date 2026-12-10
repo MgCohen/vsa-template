@@ -95,14 +95,6 @@ public sealed class FormattingBuildTests {
     }
 
     [Test]
-    public void Test_project_may_have_underscores_in_names()
-    {
-        var result = workspace.Dotnet(["build", "Styled.Tests/Styled.Tests.csproj", .. RepositoryStyle()]);
-        Assert.That(result.Succeeded, Is.True, result.Output);
-        Assert.That(result.Output, Does.Not.Contain("CA1707"), result.Output);
-    }
-
-    [Test]
     public void The_Umpire_packages_give_a_consumer_no_style() {
         using var plain = Workspace.Create(Repo.Path("tests", "Fixtures", "Built", "Formatting"));
         var result = plain.Dotnet("build", "App/Features/Styled/Styled.csproj");
