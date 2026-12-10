@@ -31,15 +31,17 @@ The worker is the session that does the task. The parent is the session or the p
 |---|---|
 | During the edits | None |
 | Before each push | Inner loop |
-| Before a push that changes a build input | Full set, locally, one time for each such push |
+| Before a push that changes a build input or a build test file | Full set, locally, one time for each such push |
 | After the push | CI and the review |
 | After a CI failure | None: run the failed class locally |
 
-A build input is a file whose faults only the build tests can find. This command prints the build inputs of a change:
+A build input is a file whose faults only the build tests can find. This command prints the build inputs of a change. Run it at the repository root:
 
 ```bash
 git diff --name-only origin/integration/stop-1...HEAD | grep -E '\.(props|targets)$|\.editorconfig$|global\.json$|^src/packages/|^src/tooling/Templates/|^tests/(Shared|Fixtures/Built|Fixtures/Notes)/|^scripts/archive/|^solution\.cs$|\.csproj$'
 ```
+
+A build test file is a file that only the full set runs: a class with a build category (`docs/testing.md`, "The categories"), its base class or its helper, for example `tests/Rules.Tests/ShopBuildTests.cs`. A change or a delete of such a file gets the full set. If you are not sure, run the full set.
 
 ## Rules
 
