@@ -23,6 +23,12 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     [Test]
+    public void Two_closed_forms_of_one_generic_type_give_a_clear_message() {
+        Assert.That(() => At(typeof(List<int>), Slice, typeof(List<string>)),
+            Throws.ArgumentException.With.Message.Contains("two types with the name System.Collections.Generic.List`1"));
+    }
+
+    [Test]
     public void A_hook_in_a_slice_binds_to_the_command_hooks() {
         Assert.That(At<SampleHook>(Slice).Part, Is.EqualTo("Commands.Hooks"));
     }

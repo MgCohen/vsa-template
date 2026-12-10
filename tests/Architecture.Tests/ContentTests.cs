@@ -89,7 +89,7 @@ public sealed class ContentTests {
     public void A_trait_rule_fails_each_type_without_the_trait() {
         var definition = new CountDefinition(rules => rules.For<Item>().Are<Static>());
 
-        var results = definition.Traits(Item("Plain"), Item("Tool") with { IsStatic = true });
+        var results = definition.Traits(Item("Plain"), Item("Tool").Tagged(new TypeTag.Static()));
 
         Assert.That(results.Single().Message, Is.EqualTo(
             "Plain is in Item (Boxes/a), but it is not static, so it breaks the rule \"Item types are static\". "
@@ -100,7 +100,7 @@ public sealed class ContentTests {
     public void A_trait_chain_needs_each_trait() {
         var definition = new CountDefinition(rules => rules.For<Item>().Are<Sealed>().And<Record>());
 
-        var results = definition.Traits(Item("Plain") with { IsSealed = true }, Item("Data") with { IsSealed = true, IsRecord = true });
+        var results = definition.Traits(Item("Plain").Tagged(new TypeTag.Sealed()), Item("Data").Tagged(new TypeTag.Sealed(), new TypeTag.Record()));
 
         Assert.That(results.Single().Message, Does.StartWith("Plain is in Item (Boxes/a), but it is not record, so it breaks"));
     }
@@ -110,7 +110,7 @@ public sealed class ContentTests {
         var definition = new CountDefinition(rules => rules.For<Item>().Are(Trait.Static | Trait.Enum));
 
         Assert.Multiple(() => {
-            Assert.That(definition.Traits(Item("Color") with { IsEnum = true }), Is.Empty);
+            Assert.That(definition.Traits(Item("Color").Tagged(TypeTag.Kind.Enum)), Is.Empty);
             Assert.That(definition.Traits(Item("Plain")).Single().Rule, Is.EqualTo("Item types are static or enum"));
         });
     }
@@ -121,7 +121,7 @@ public sealed class ContentTests {
 
         Assert.Multiple(() => {
             Assert.That(definition.Traits(Item("Plain")), Is.Empty);
-            Assert.That(definition.Traits(Item("Base") with { IsAbstract = true }).Single().Rule, Is.EqualTo("Item types are not abstract"));
+            Assert.That(definition.Traits(Item("Base").Tagged(new TypeTag.Abstract())).Single().Rule, Is.EqualTo("Item types are not abstract"));
         });
     }
 
@@ -129,7 +129,7 @@ public sealed class ContentTests {
     public void A_not_condition_names_the_trait_that_the_type_has() {
         var definition = new CountDefinition(rules => rules.For<Item>().Are(!Trait.Abstract));
 
-        Assert.That(definition.Traits(Item("Base") with { IsAbstract = true }).Single().Message, Is.EqualTo(
+        Assert.That(definition.Traits(Item("Base").Tagged(new TypeTag.Abstract())).Single().Message, Is.EqualTo(
             "Base is in Item (Boxes/a), but it is abstract, so it breaks the rule \"Item types are not abstract\". "
             + "Change the type, or move it to another part."));
     }
@@ -144,7 +144,7 @@ public sealed class ContentTests {
     public void The_immutable_trait_names_each_member_that_can_change() {
         var definition = new CountDefinition(rules => rules.For<Item>().Are<Immutable>());
 
-        var results = definition.Traits(Item("Fixed"), Item("Open") with { MutableMembers = ["Name", "Count"] });
+        var results = definition.Traits(Item("Fixed"), Item("Open").Tagged(new TypeTag.Mutable(["Name", "Count"])));
 
         Assert.That(results.Single().Message, Does.StartWith(
             "Open is in Item (Boxes/a), but it is not immutable (Name, Count can change), so it breaks the rule \"Item types are immutable\"."));
@@ -154,7 +154,7 @@ public sealed class ContentTests {
     [TestCase(false)]
     public void The_immutable_trait_reads_a_nested_type_unless_another_trait_does_not(bool alone) {
         var definition = new CountDefinition(rules => rules.For<Item>().Are(alone ? Trait.Immutable : Trait.Immutable & Trait.Sealed));
-        var nested = Item("Inner") with { IsNested = true, MutableMembers = ["Name"] };
+        var nested = Item("Inner").Nested().Tagged(new TypeTag.Mutable(["Name"]));
 
         Assert.That(definition.Traits(nested), Has.Count.EqualTo(alone ? 1 : 0));
     }
@@ -168,7 +168,7 @@ public sealed class ContentTests {
     public void An_interface_is_not_abstract_for_the_trait() {
         var definition = new CountDefinition(rules => rules.For<Item>().Are<Abstract>());
 
-        Assert.That(definition.Traits(Item("IItem") with { IsAbstract = true, IsInterface = true }), Has.Count.EqualTo(1));
+        Assert.That(definition.Traits(Item("IItem").Tagged(new TypeTag.Abstract(), TypeTag.Kind.Interface)), Has.Count.EqualTo(1));
     }
 
     [Test]
@@ -180,7 +180,7 @@ public sealed class ContentTests {
 
     [Test]
     public void The_name_and_trait_checks_do_not_read_a_nested_type() {
-        var mode = Item("Mode", "Touch") with { IsEnum = true, IsNested = true };
+        var mode = Item("Mode", "Touch").Nested().Tagged(TypeTag.Kind.Enum);
         var definition = new CountDefinition(
             rules => rules.For<Item>().Are<Static>(),
             box => box.Add<Item>().NamedAfterGroup().And<Tag>().InParentFolder());
@@ -194,7 +194,7 @@ public sealed class ContentTests {
     static CountDefinition Named(Func<IPartChain, IPartChain> name) =>
         new(parts: box => name(box.Add<Item>()).And<Tag>().InParentFolder());
 
-    static TypeFacts Item(string name, string box = "a") => Fact(name, box, typeof(ICounted));
+    static SourceType Item(string name, string box = "a") => Fact(name, box, typeof(ICounted));
 
     [AttributeUsage(AttributeTargets.All)]
     public class MarkAttribute : Attribute;

@@ -10,7 +10,4 @@ internal sealed record CountStatement(
     int? Min,
     int? Max,
     bool OneKind,
-    bool PerPart = false) {
-    public bool Counts(Binding binding) =>
-        CountedParts?.Contains(binding.Part) != false && (CountedType is null || binding.Type.Is(CountedType));
-}
+    bool PerPart = false);

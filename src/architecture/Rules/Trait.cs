@@ -15,9 +15,9 @@ public abstract record Trait {
 
     internal virtual bool ReadsNestedTypes => false;
 
-    internal abstract bool Fits(TypeFacts type);
+    internal abstract bool Fits(IReadOnlyTagSet<TypeTag> tags);
 
-    internal virtual string Miss(TypeFacts type) => $"it is not {Text}";
+    internal virtual string Miss(IReadOnlyTagSet<TypeTag> tags) => $"it is not {Text}";
 
     public sealed override string ToString() => Text;
 
@@ -35,7 +35,7 @@ internal sealed record AnyOf(Trait Left, Trait Right) : Trait {
 
     internal override bool ReadsNestedTypes => Left.ReadsNestedTypes && Right.ReadsNestedTypes;
 
-    internal override bool Fits(TypeFacts type) => Left.Fits(type) || Right.Fits(type);
+    internal override bool Fits(IReadOnlyTagSet<TypeTag> tags) => Left.Fits(tags) || Right.Fits(tags);
 }
 
 internal sealed record AllOf(Trait Left, Trait Right) : Trait {
@@ -43,9 +43,9 @@ internal sealed record AllOf(Trait Left, Trait Right) : Trait {
 
     internal override bool ReadsNestedTypes => Left.ReadsNestedTypes && Right.ReadsNestedTypes;
 
-    internal override bool Fits(TypeFacts type) => Left.Fits(type) && Right.Fits(type);
+    internal override bool Fits(IReadOnlyTagSet<TypeTag> tags) => Left.Fits(tags) && Right.Fits(tags);
 
-    internal override string Miss(TypeFacts type) => Left.Fits(type) ? Right.Miss(type) : Left.Miss(type);
+    internal override string Miss(IReadOnlyTagSet<TypeTag> tags) => Left.Fits(tags) ? Right.Miss(tags) : Left.Miss(tags);
 }
 
 internal sealed record Not(Trait Trait) : Trait {
@@ -53,7 +53,7 @@ internal sealed record Not(Trait Trait) : Trait {
 
     internal override bool ReadsNestedTypes => Trait.ReadsNestedTypes;
 
-    internal override bool Fits(TypeFacts type) => !Trait.Fits(type);
+    internal override bool Fits(IReadOnlyTagSet<TypeTag> tags) => !Trait.Fits(tags);
 
-    internal override string Miss(TypeFacts type) => $"it is {Trait.Text}";
+    internal override string Miss(IReadOnlyTagSet<TypeTag> tags) => $"it is {Trait.Text}";
 }

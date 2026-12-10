@@ -41,15 +41,20 @@ public sealed class ResolvedDefinition {
             .FirstOrDefault();
     }
 
-    public Bindings Place(IReadOnlyList<TypeFacts> types, string blockFolder) => Place(types, blockFolder, []);
+    public Bindings Place(IReadOnlyList<SourceType> types, string blockFolder) => Place(types, blockFolder, []);
 
-    public Bindings Place(IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks) =>
-        PartOf.Bind(this, types, blockFolder, innerBlocks, []);
+    public Bindings Place(IReadOnlyList<SourceType> types, string blockFolder, IReadOnlyList<string> innerBlocks) =>
+        Place(types, blockFolder, innerBlocks, []);
 
     public Bindings Place(
-        IReadOnlyList<TypeFacts> types, string blockFolder, IReadOnlyList<string> innerBlocks,
+        IReadOnlyList<SourceType> types, string blockFolder, IReadOnlyList<string> innerBlocks,
         IReadOnlyList<FolderAlias> folderAliases) =>
-        PartOf.Bind(this, types, blockFolder, innerBlocks, folderAliases);
+        Place(types, new Lineage(types.Select(t => t.Type)), blockFolder, innerBlocks, folderAliases);
+
+    public Bindings Place(
+        IReadOnlyList<SourceType> types, Lineage lineage, string blockFolder, IReadOnlyList<string> innerBlocks,
+        IReadOnlyList<FolderAlias> folderAliases) =>
+        PartOf.Bind(this, types, lineage, blockFolder, innerBlocks, folderAliases);
 
     public Decision DecisionFor(Binding from, Binding to) => DecisionFor(from.Part, from.Values, to.Part, to.Values);
 

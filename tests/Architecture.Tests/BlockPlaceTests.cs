@@ -72,10 +72,9 @@ public sealed class BlockPlaceTests {
 
     static ResolvedDefinition Resolved() => new(new PlaceDefinition());
 
-    Bindings Place(TypeFacts[] types, IReadOnlyList<string> inner) => Resolved().Place(types, block, inner);
+    Bindings Place(SourceType[] types, IReadOnlyList<string> inner) => Resolved().Place(types, block, inner);
 
-    TypeFacts Fact(string folder, string name) =>
-        new($"App.{name}", name, "App", new Source(Path.Combine(block, folder, name + ".cs"), 1), [], [], [], []);
+    SourceType Fact(string folder, string name) => TestTypes.Of($"App.{name}", "App", Path.Combine(block, folder, name + ".cs"));
 
     IReadOnlyList<string> Inner(params string[] folders) => [.. folders.Select(f => Path.Combine(block, f))];
 

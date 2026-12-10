@@ -113,7 +113,7 @@ public sealed class VsaRulesTests {
 
     [Test]
     public void A_folder_in_Packs_is_the_place_of_a_pack_block() {
-        var type = new TypeFacts("App.Packs.Ecs.Kernel.EcsSystem", "EcsSystem", "App", new Source("C:/app/App/Packs/Ecs/Kernel/EcsSystem.cs", 1), [], [], [], []);
+        var type = TestTypes.Of("App.Packs.Ecs.Kernel.EcsSystem", "App", "C:/app/App/Packs/Ecs/Kernel/EcsSystem.cs");
 
         var bindings = Resolved.Place([type], "C:/app", ["C:/app/App/Packs/Ecs"]);
 
@@ -123,11 +123,20 @@ public sealed class VsaRulesTests {
 
     [Test]
     public void A_type_at_the_block_root_of_a_VSA_app_has_no_part() {
-        var type = new TypeFacts("App.Stray", "Stray", "App", new Source("C:/app/Stray.cs", 1), [], [], [], []);
+        var type = TestTypes.Of("App.Stray", "App", "C:/app/Stray.cs");
 
         var bindings = Resolved.Place([type], "C:/app");
 
-        Assert.That(bindings.Unmapped.Select(u => u.Type.Name), Is.EqualTo(new[] { "Stray" }));
+        Assert.That(bindings.Unmapped.Select(u => u.Type.Ref.Name), Is.EqualTo(new[] { "Stray" }));
+    }
+
+    [Test]
+    public void A_compiler_type_nested_in_a_type_has_no_part() {
+        var type = TestTypes.Of("App.Stray+<App.IFoo.Run>d__3", "App", "C:/app/Stray.cs");
+
+        var bindings = Resolved.Place([type], "C:/app");
+
+        Assert.That(bindings.All.Concat<object>(bindings.Unmapped), Is.Empty);
     }
 
     [Test]
@@ -152,9 +161,9 @@ public sealed class VsaRulesTests {
     [TestCase("/_/framework/Kernel/App/App.cs", "KernelParts.App", "Core")]
     [TestCase("/_/framework/Kernel/Messages/Pipeline/Pipelines.cs", "KernelParts.Messages", "Core")]
     public void A_type_of_a_DLL_binds_to_the_body_part_of_its_source_path(string file, string part, string block) {
-        var type = new TypeFacts("Umpire.Some.Type", "Type", "Umpire", new Source(file, 1), [], [], [], []);
+        var type = TestTypes.Of("Umpire.Some.Type", "Umpire", file);
 
-        var bound = Resolved.Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
+        var bound = Resolved.Place([type], Path.GetFullPath("Demo")).Of(type.Ref.FullName);
 
         Assert.Multiple(() => {
             Assert.That(bound?.Part.Name, Is.EqualTo(part));
@@ -165,22 +174,21 @@ public sealed class VsaRulesTests {
 
     [Test]
     public void A_type_of_a_DLL_with_no_folder_of_a_placed_block_is_not_bound() {
-        var type = new TypeFacts("Other.Type", "Type", "Other", new Source("/_/src/Other/Type.cs", 1), [], [], [], []);
+        var type = TestTypes.Of("Other.Type", "Other", "/_/src/Other/Type.cs");
 
-        Assert.That(Resolved.Place([type], Path.GetFullPath("Demo")).Of(type.FullName), Is.Null);
+        Assert.That(Resolved.Place([type], Path.GetFullPath("Demo")).Of(type.Ref.FullName), Is.Null);
     }
 
     [Test]
     public void A_domain_use_of_a_request_sender_in_the_VSA_runtime_DLL_is_denied() {
         var block = Path.GetFullPath("Demo");
-        var sender = new TypeFacts("Umpire.Vsa.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa",
-            new Source("/_/packs/Vsa/Kernel/Commands/ICommand.cs", 1), ["Umpire.Vsa.Commands.ICommand`1"], [], [], []);
-        var order = AppType(block, "Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs") with { Mentions = [sender.FullName] };
+        var sender = TestTypes.Of("Umpire.Vsa.Commands.ICommand`1", "Umpire.Vsa", "/_/packs/Vsa/Kernel/Commands/ICommand.cs");
+        var order = AppType(block, "Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs").Mentioning(sender);
 
         var bindings = Resolved.Place([order, sender], block);
 
-        Assert.That(bindings.Of(sender.FullName)?.Part.Name, Is.EqualTo("Commands"));
-        Assert.That(Resolved.DecisionFor(bindings.Of(order.FullName)!, bindings.Of(sender.FullName)!).Permission, Is.EqualTo(Permission.Deny));
+        Assert.That(bindings.Of(sender.Ref.FullName)?.Part.Name, Is.EqualTo("Commands"));
+        Assert.That(Resolved.DecisionFor(bindings.Of(order.Ref.FullName)!, bindings.Of(sender.Ref.FullName)!).Permission, Is.EqualTo(Permission.Deny));
     }
 
     [Test]
@@ -188,7 +196,7 @@ public sealed class VsaRulesTests {
         var block = Path.GetFullPath("Demo");
         var order = AppType(block, "Umpire.Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs");
 
-        var bound = Resolved.Place([order], block).Of(order.FullName);
+        var bound = Resolved.Place([order], block).Of(order.Ref.FullName);
 
         Assert.That(bound?.External, Is.False);
         Assert.That(bound?.Part.Name, Is.EqualTo("Domain"));
@@ -199,15 +207,14 @@ public sealed class VsaRulesTests {
         var block = Path.GetFullPath("Demo");
         var thing = AppType(block, "Demo.Features.X.Kernel.Thing", "App/Features/X/Kernel/Thing.cs");
 
-        var bound = Resolved.Place([thing], block).Of(thing.FullName);
+        var bound = Resolved.Place([thing], block).Of(thing.Ref.FullName);
 
         Assert.That(bound?.External, Is.Not.True);
         Assert.That(bound?.Part.SelfAndAncestors().Select(p => p.Concept?.GetType()) ?? [],
             Has.None.EqualTo(typeof(Umpire.Architecture.Blocks.Kernel)));
     }
 
-    static TypeFacts AppType(string block, string fullName, string file) =>
-        new(fullName, fullName[(fullName.LastIndexOf('.') + 1)..], "Demo", new Source(Path.Combine(block, file), 1), [], [], [], []);
+    static SourceType AppType(string block, string fullName, string file) => TestTypes.Of(fullName, "Demo", Path.Combine(block, file));
 
     static Decision MayUse(PartPlace from, PartPlace to) =>
         Resolved.DecisionFor(from.Part, from.Values, to.Part, to.Values);
