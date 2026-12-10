@@ -42,13 +42,22 @@ A module registers a closed `IRepository<T, TId>`. For one resolve, `Microsoft.E
 ```csharp
 public sealed class OrdersModule : Module {
     protected override void Configure(IServiceCollection services) {
-        services.AddJsonRepository<Order, OrderId>("Data/Orders", id => id.Value);
+        services.AddJsonRepository<Order, OrderId>("Data/Orders", id => id.Value.ToString());
         services.AddScoped<IRepository<Customer, CustomerId>, CustomerRepository>();
     }
 }
 ```
 
-`AddJsonRepository<T, TId>(folder, nameOf)` registers a `JsonFileRepository<T, TId>`: one JSON file for each entity, `<folder>/<nameOf(id)>.json`, with the serializer of the kernel. The repository writes each file with a lock and a temporary file (`SafeFile`, a copy of the file access of `src/tooling/Files/SafeFile.cs`). A file that the serializer cannot read gives `null`. The engine makes its state files with the same class: it gives its own JSON reader and writer, with its tag converters (`JsonFiles.In`).
+`AddJsonRepository<T, TId>(folder, nameOf)` registers a `JsonFileRepository<T, TId>`: one JSON file for each entity, `<folder>/<nameOf(id)>.json`, with the serializer of the kernel. The repository writes each file with a lock and a temporary file (`SafeFile`, a copy of the file access of `src/tooling/Files/SafeFile.cs`).
+
+- Use one folder for each entity type: `ListAsync` reads each `*.json` file of the folder.
+- A relative folder starts at the current directory of the process. To keep the files next to the app, give a full path, for example `Path.Combine(AppContext.BaseDirectory, "Data/Orders")`.
+- The serializer reads with `System.Text.Json` and fills only public members. Supported shape: a public constructor with a parameter for each property, for example a record or `public Order(OrderId id, string title)`. An entity with a private constructor and private setters (the shape of the Notes `Note`) is written, but it cannot be read.
+- A file that exists and cannot be read into the entity stops the read with an `InvalidDataException` that names the file and the entity type. A read that gives the default `Id` stops in the same way. No read gives a silent `null` for an existing file. The engine makes its state files with the same class: it gives its own JSON reader and writer, with its tag converters (`JsonFiles.In`).
+
+## Known limit: the scope
+
+The default repositories are scoped. `LocalHost` keeps one scope for the full app run, so on a `LocalHost` there is one repository instance for each entity type for the life of the app. Its pending changes are a `List` with no lock. If a handler calls `Add` and then fails, its change stays, and the next `SaveChangesAsync` writes it. The scope of a message is a later topic of the clean-up plan.
 
 ## Unit tests
 
@@ -61,3 +70,4 @@ Unit tests use `InMemoryRepository<T, TId>` from `Umpire.Vsa.Testing.Unit`. It i
 ## Open questions
 
 - Should VSA ship a snapshot adapter for `IRepository<T, TId>`?
+- Should the kernel serializer fill non-public members, so that `AddJsonRepository` reads an entity with a private constructor?

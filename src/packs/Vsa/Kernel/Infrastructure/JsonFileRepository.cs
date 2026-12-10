@@ -40,5 +40,14 @@ public sealed class JsonFileRepository<T, TId>(
 
     public string FileOf(TId id) => Path.Combine(Folder, nameOf(id) + extension);
 
-    public T? Read(string file) => SafeFile.Read(file) is { } text ? read(text) : null;
+    public T? Read(string file) {
+        if (SafeFile.Read(file) is not { } text) {
+            return null;
+        }
+        try {
+            return read(text);
+        } catch (FormatException e) {
+            throw new InvalidDataException($"The file {file} cannot be read into {typeof(T).Name}: {e.Message}", e);
+        }
+    }
 }

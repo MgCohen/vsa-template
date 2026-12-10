@@ -23,3 +23,11 @@ public sealed class GadgetModule : Module {
 public sealed class GadgetCounterModule : Module {
     protected override void Configure(IServiceCollection services) => services.AddScoped<GadgetCounter>();
 }
+
+public sealed class Widget : Entity<int> {
+    Widget() { }
+
+    public string Label { get; private set; } = "";
+
+    public static Widget Create(int id, string label) => new() { Id = id, Label = label };
+}
