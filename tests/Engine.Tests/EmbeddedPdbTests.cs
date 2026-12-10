@@ -53,7 +53,7 @@ public sealed class EmbeddedPdbTests {
     [Test]
     public void A_type_of_the_shipped_assembly_binds_to_the_body_of_its_kernel_block() {
         var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Commands.ICommand`1"];
-        var type = new TypeFacts("Umpire.Vsa.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa", source, [], [], [], []);
+        var type = new TypeFacts("Umpire.Vsa.Commands.ICommand`1", "ICommand`1", "Umpire.Vsa", source, ["Umpire.Vsa.Commands.ICommand`1"], [], [], []);
 
         var bound = new ResolvedDefinition(new VsaDefinition()).Place([type], Path.GetFullPath("Demo")).Of(type.FullName);
 

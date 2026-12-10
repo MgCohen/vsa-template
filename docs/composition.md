@@ -673,7 +673,7 @@ var settings = new UmpireConfigSettings(UmpireConfig.In(AppContext.BaseDirectory
 new Composer(new VsaKernel(), types, HostArguments.Read(args), [settings]).Then(new GameObjectsStep()).Compose(collection);
 ```
 
-A bridge to another container (fallback or side by side) gets the provider in the host: `Start(services, stop)` of a custom host. The app class can also read its `protected internal` property `Services`. Other code uses a transport, for example `host.Send(request)` of `LocalHost`.
+A bridge to another container (fallback or side by side) gets the provider in the host: `Start(services, stop)` of a custom host. The app class can also read its `protected internal` property `Services`. Other code uses a transport, for example `host.SendAsync(request)` of `LocalHost`.
 
 ## Non-goals
 
