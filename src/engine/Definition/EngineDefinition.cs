@@ -25,6 +25,6 @@ public sealed class EngineDefinition : VsaDefinition {
         rules.For<Entries>().Uses<App>(Depth.Self).And<Core>().And<UmpireLibraries>()
             .And<EngineLibraries>().And<VersionLibraries>().And<ConfigLibraries>();
         rules.For<Entries>().Uses<Domain.Shared>().And<Infrastructure>().Under<Plugin>();
-        rules.For<Entries>().Uses<Module>(Depth.Self).And<Contracts.Requests>().And<Kernel>(Depth.Self).And<MessagesParts.Contracts>();
+        rules.For<Entries>().Uses<Module>(Depth.Self).And<Contracts.Requests>().And<MessagesParts.Contracts>();
     }
 }

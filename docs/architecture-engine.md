@@ -828,7 +828,7 @@ static CompileHost Start() {
 
 The entry gets the codes of its descriptors from the engine. When the compiler loads the analyzer, the entry sends the compile job with the stage `Load` and the project `CompileProject.None`. The CodeCheck and CheckCompilation operations then give their codes (`FindingCode`), and they check nothing. The entry adds only its own codes: `UMP010003` (a library does not load) and `UMP030001` (an operation did not run). If the engine does not load, the entry has only these two descriptors.
 
-The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the top of the VSA kernel (`Depth.Self`, `VsaKernel`), the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin.
+The analyzer entry passes the VSA rules of the engine definition. As a host, it may use the module classes (`Depth.Self`), the requests and their responses of each module, the message contracts (`Result`, `Error`), and the published domain and the infrastructure of a plugin.
 
 `DataCheck` and the setup findings run only in the build job and in the check job. In the compile job, the check model checks the traits of each type of its project (`AreCheck`). At the end of the compile, `CompileChecks.End` gives the data findings `UMP030802` and `UMP030803` of the project and its references. `CompileHost` has a fixed module list and no module settings, and `CompileHost.Modules()` names each module of the engine assembly (`RunEngineTests`).
 

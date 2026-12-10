@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The VSA kernel: VsaKernel and each layer base (Contracts/, Handlers/, Domain/, Infrastructure/, Presenters/,
-       Composition/). The views (Views/) need ASP.NET Core, so they are a project of their own. The core kernel
+  <!-- The VSA kernel: VsaKernel and each layer base (Contracts/, Handlers/, Domain/, Infrastructure/,
+       Presenters/). The views (Views/) need ASP.NET Core, so they are a project of their own. The core kernel
        Umpire.Kernels holds the message bus (Messages/), and a module project uses the bus types, for example
        Validator<T>, so the reference to Umpire.Kernels is not private. -->
   <PropertyGroup>
