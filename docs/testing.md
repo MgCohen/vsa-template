@@ -68,7 +68,7 @@ gh run view <run> --log-failed
 |---|---|
 | Runs | One agent reads the diff against the task, and searches the tree. No build and no test |
 | Needs | The pushed branch and the text of the task |
-| Finds | A document that is false after the change, a test that expects the old behavior, a missing test, a fault of design |
+| Finds | A behavior change that the pull request text does not name, a test that expects the old behavior, a missing test, a fault of design |
 | Cannot find | A fault that only a run shows |
 
 ## Results of a gate
@@ -100,7 +100,7 @@ Read the output before you run again.
 - Do not run a full gate a second time before you read the output.
 - Do not correct a fault of the base commit in the same pull request.
 - Do not change a gate to make it pass.
-- After 3 rounds, stop and ask (`docs/workflow.md`).
+- For the limit of red runs, see "Rounds" in `docs/workflow.md`.
 - CI runs on the trunk after the merge. For a red run, run the failed job again one time with `gh run rerun <run> --failed`. If it stays red, its correction is the next task.
 - Warnings and skipped tests do not stop a gate. No gate reads the warning count.
 
