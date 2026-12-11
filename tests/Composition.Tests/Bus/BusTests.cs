@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
+using Umpire.Vsa.Commands;
 
 public sealed class BusTests {
     [Test]
@@ -365,7 +366,7 @@ public sealed class BusTests {
 
     public sealed record Tick : IMessage<Unit>;
 
-    public sealed record Question : IMessage<int>;
+    public sealed record Question : ICommand<int>;
 
     public sealed class StepA(BusLog log) : LogStep(log, "A");
 

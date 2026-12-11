@@ -202,7 +202,7 @@ public sealed class BaseHandlerTests {
 
     public record Ball : Round;
 
-    public interface IPainted : IMessage<string>;
+    public interface IPainted : ICommand<string>;
 
     public sealed record PaintedBall : Ball, IPainted;
 

@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
+using Umpire.Vsa.Commands;
 
 public sealed class StepPriorityTests {
     const int LockPriority = -10;
@@ -144,7 +145,7 @@ public sealed class StepPriorityTests {
         public void Dispose() => services.Dispose();
     }
 
-    public sealed record Move(int Value) : IMessage<int>;
+    public sealed record Move(int Value) : ICommand<int>;
 
     public sealed class StepLog {
         readonly List<string> lines = [];
