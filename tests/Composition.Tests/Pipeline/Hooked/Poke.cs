@@ -1,5 +1,6 @@
 namespace Composition.Tests.Pipeline.Hooked;
 
+using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Vsa.Commands;
@@ -36,9 +37,9 @@ public sealed class AfterPokeHook(HookLog log) : AfterHook<Poke, int> {
     }
 }
 
-public sealed class AfterEachCommandHook(HookLog log) : AfterHook<ICommand> {
+public sealed class AfterEachCommandHook(IServiceProvider services) : AfterHook<ICommand> {
     public override Task AfterAsync(IEnvelope<ICommand> envelope, IMessageResult outcome) {
-        log.Lines.Add($"after:command:{envelope.Message.GetType().Name}:{outcome.IsSuccess}");
+        services.GetService<HookLog>()?.Lines.Add($"after:command:{envelope.Message.GetType().Name}:{outcome.IsSuccess}");
         return Task.CompletedTask;
     }
 }
