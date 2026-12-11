@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Vsa" />
+    <InternalsVisibleTo Include="Umpire.Testing" />
     <InternalsVisibleTo Include="Umpire.Web" />
     <InternalsVisibleTo Include="Umpire.Console" />
     <InternalsVisibleTo Include="Umpire.Cli" />

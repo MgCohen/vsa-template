@@ -33,3 +33,14 @@ public sealed class UnitBaseCommandTests : VsaUnitTest {
         await bus.Received(1).Publish(Arg.Is<CostPaid>(paid => paid.Cost == cost), Arg.Any<CancellationToken>());
     }
 }
+
+public sealed class UnitBaseHookTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new Arena.ArenaModule());
+
+    [Test]
+    public async Task Send_runs_only_the_listed_handler_and_no_hook_of_the_scanned_assembly() {
+        var result = await Send(new Arena.Slices.Duel.StrikeCommand(5));
+
+        Assert.That(result.Value, Is.EqualTo(5));
+    }
+}
