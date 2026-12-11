@@ -13,7 +13,6 @@ public sealed class ArenaModule : Module {
             .HandlersOf(typeof(CommandHandler<,>))
             .SingleHandler()
             .EndsRun()
-            .CallsCommandHandlers()
             .HooksOf(typeof(BeforeCommandHook<>), typeof(AfterCommandHook<,>))
             .BeforeStep<TagStep>()
             .AfterStep<AuditStep>());

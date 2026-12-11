@@ -57,7 +57,7 @@ public sealed class PresenterCallTests {
         services.AddScoped<BeepPresenter>();
         services.AddEventHandlers();
         services.AddPresenters(new AppTypes(new FixedModules()));
-        services.AddPipeline(new PipelineBuilder<Beeped>().Handlers(typeof(BeepPresenter)).CallsEventHandlers());
+        services.AddPipeline(new PipelineBuilder<Beeped>().Handlers(typeof(BeepPresenter)));
         return services.BuildServiceProvider();
     }
 

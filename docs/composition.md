@@ -451,7 +451,7 @@ Umpire uses reflection only in the places below. Each other part gets its types 
 | `OpenDescriptors` (Kernel) | `GetConstructors`, `GetParameters` | The constructor walk and the declared message close of `CloseOpenDescriptors` |
 | `MarkedTypes` (Kernel) | `GetCustomAttributesData` | Reads `[AutoRegister]` and `[AutoClose]` by name |
 | `MessageRoute` (Messages.Handlers) | `MakeGenericMethod`, `Activator.CreateInstance` | Makes the envelope of the runtime message type, and creates the closed handler call of each handler |
-| `HandlerCalls` (Messages.Handlers) | `MakeGenericType` | Closes each handler call of the pipeline from the handler type and the message type |
+| `HandleCalls` (Messages.Handlers) | `MakeGenericType` | Closes one handler call for each pair of message and response |
 | `Pipeline` (Messages.Handlers) | `ActivatorUtilities.CreateInstance` | Creates the runner. A runner that it cannot create stops the send, with the pipeline and runner names |
 | `PipelineRun` (Messages.Handlers) | `GetServiceOrCreateInstance` | Creates the steps and hooks from their types |
 | `Views` (Hosts.Web) | `MakeGenericMethod` | Calls `MapRazorComponents<TRoot>` for the views root |

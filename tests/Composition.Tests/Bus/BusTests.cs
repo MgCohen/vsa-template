@@ -58,9 +58,9 @@ public sealed class BusTests {
     [Test]
     public async Task Two_pipelines_of_one_type_split_by_handler_base_each_run_their_own_handler() {
         using var services = Services(
-            new PipelineBuilder<Tick>().CallsTestHandlers().BeforeStep<StepA>()
+            new PipelineBuilder<Tick>().BeforeStep<StepA>()
                 .HandlersOf(typeof(ITestHandler<,>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
-            new PipelineBuilder<Tick>().CallsTestHandlers().BeforeStep<StepB>()
+            new PipelineBuilder<Tick>().BeforeStep<StepB>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)));
 
         var result = await Publish(services, new Tick());
@@ -72,9 +72,9 @@ public sealed class BusTests {
     [Test]
     public async Task A_step_of_each_pipeline_runs_one_time_for_two_pipelines_of_one_type() {
         using var services = Services([
-            new PipelineBuilder<Tick>().CallsTestHandlers()
+            new PipelineBuilder<Tick>()
                 .HandlersOf(typeof(ITestHandler<,>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
-            new PipelineBuilder<Tick>().CallsTestHandlers()
+            new PipelineBuilder<Tick>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)),
         ], s => s.AddPipelineStep<StepC>());
 
@@ -86,9 +86,9 @@ public sealed class BusTests {
     [Test]
     public async Task A_rejection_in_the_first_pipeline_of_a_type_stops_the_second() {
         using var services = Services(
-            new PipelineBuilder<Tick>().CallsTestHandlers().BeforeStep<RejectStep>()
+            new PipelineBuilder<Tick>().BeforeStep<RejectStep>()
                 .HandlersOf(typeof(ITestHandler<,>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
-            new PipelineBuilder<Tick>().CallsTestHandlers()
+            new PipelineBuilder<Tick>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)));
 
         var result = await Publish(services, new Tick());
@@ -100,10 +100,10 @@ public sealed class BusTests {
     [Test]
     public void A_second_pipeline_of_one_type_with_the_same_handler_base_fails() {
         var services = new ServiceCollection()
-            .AddPipeline(new PipelineBuilder<Tick>().CallsTestHandlers().HandlersOf(typeof(ITestHandler<,>)));
+            .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestHandler<,>)));
 
         var error = Assert.Throws<InvalidOperationException>(() => services
-            .AddPipeline(new PipelineBuilder<Tick>().CallsTestHandlers().HandlersOf(typeof(ITestHandler<,>))));
+            .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestHandler<,>))));
 
         Assert.That(error!.Message, Does.Contain("with the same handlers"));
     }
@@ -140,7 +140,7 @@ public sealed class BusTests {
 
     [Test]
     public async Task A_pipeline_with_one_handler_gives_the_value_of_the_handler() {
-        using var services = Services(A(), new PipelineBuilder<Question>().SingleHandler().CallsTestHandlers());
+        using var services = Services(A(), new PipelineBuilder<Question>().SingleHandler());
         using var scope = services.CreateScope();
         var bus = scope.ServiceProvider.GetRequiredService<IBus>();
         bus.Subscribe(new Answer(42));
@@ -261,7 +261,7 @@ public sealed class BusTests {
         collection.AddSingleton(new AppTypes(new FixedModules(), typeof(BusTests).Assembly));
         collection.AddSingleton<BusLog>();
         using var services = collection.BuildServiceProvider();
-        var pipeline = new PipelineBuilder<IA>().CallsTestHandlers().ValidatorsOf(typeof(EndingValidator<>))
+        var pipeline = new PipelineBuilder<IA>().ValidatorsOf(typeof(EndingValidator<>))
             .Handlers(typeof(OfBoth)).Build(services);
 
         var result = await pipeline.SendAsync<Unit>(new Both());
@@ -272,7 +272,7 @@ public sealed class BusTests {
 
     [Test]
     public async Task A_step_that_ends_the_run_of_a_message_with_a_value_gives_an_error() {
-        using var services = Services(new PipelineBuilder<Question>().SingleHandler().CallsTestHandlers().BeforeStep<EndStep>());
+        using var services = Services(new PipelineBuilder<Question>().SingleHandler().BeforeStep<EndStep>());
         using var scope = services.CreateScope();
         var bus = scope.ServiceProvider.GetRequiredService<IBus>();
         bus.Subscribe(new Answer(42));
@@ -321,11 +321,11 @@ public sealed class BusTests {
         Assert.That(start, Throws.InvalidOperationException.With.Message.Contains("Composition.Tests.Bus.Lonely.LonelyRequest has no handler"));
     }
 
-    static PipelineBuilder A() => new PipelineBuilder<IA>().CallsTestHandlers().BeforeStep<StepA>();
+    static PipelineBuilder A() => new PipelineBuilder<IA>().BeforeStep<StepA>();
 
-    static PipelineBuilder B() => new PipelineBuilder<IB>().CallsTestHandlers().BeforeStep<StepB>();
+    static PipelineBuilder B() => new PipelineBuilder<IB>().BeforeStep<StepB>();
 
-    static PipelineBuilder C() => new PipelineBuilder<IC>().CallsTestHandlers().BeforeStep<StepC>();
+    static PipelineBuilder C() => new PipelineBuilder<IC>().BeforeStep<StepC>();
 
     static ServiceProvider Services(params PipelineBuilder[] pipelines) => Services(pipelines, _ => { });
 

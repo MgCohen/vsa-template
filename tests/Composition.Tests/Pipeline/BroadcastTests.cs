@@ -44,7 +44,7 @@ public sealed class BroadcastTests {
         services.AddSingleton(new AppTypes(new FixedModules()));
         services.AddSingleton<PingLog>();
         services.AddEventHandlers();
-        services.AddPipeline(new PipelineBuilder<Pinged>().CallsTestHandlers().Handlers(handlers));
+        services.AddPipeline(new PipelineBuilder<Pinged>().Handlers(handlers));
         return services.BuildServiceProvider();
     }
 

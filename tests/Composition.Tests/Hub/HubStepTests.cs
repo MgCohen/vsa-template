@@ -1,6 +1,5 @@
 namespace Composition.Tests.Hub;
 
-using Composition.Tests.Pipeline;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
@@ -67,8 +66,8 @@ public sealed class HubStepTests {
         var services = new ServiceCollection();
         services.AddSingleton(new AppTypes(new FixedModules()));
         services.AddSingleton<HubLog>();
-        services.AddPipeline(new PipelineBuilder<Scored>().CallsTestHandlers().Handlers(typeof(ScoredHandler)));
-        services.AddPipeline(new PipelineBuilder<IntegrationEvent>().CallsTestHandlers().Handlers(typeof(AuditHandler)));
+        services.AddPipeline(new PipelineBuilder<Scored>().Handlers(typeof(ScoredHandler)));
+        services.AddPipeline(new PipelineBuilder<IntegrationEvent>().Handlers(typeof(AuditHandler)));
         services.AddHubStep<OuterStep>();
         using var provider = services.BuildServiceProvider();
 
@@ -167,7 +166,7 @@ public sealed class HubStepTests {
         services.AddSingleton(new AppTypes(new FixedModules()));
         services.AddSingleton<HubLog>();
         services.AddEventHandlers();
-        services.AddPipeline(new PipelineBuilder<Scored>().CallsTestHandlers().Handlers(typeof(ScoredHandler)));
+        services.AddPipeline(new PipelineBuilder<Scored>().Handlers(typeof(ScoredHandler)));
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
 
