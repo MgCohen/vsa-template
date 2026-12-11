@@ -170,11 +170,11 @@ Each block kind has a concept record on the base `Block`. The record and the run
 |---|---|---|
 | Kind | Always "kind of X": one of a fixed set of shapes of X. Write the noun: block kind, module kind, message kind, rule kind | `Add<Kind>Handlers`, the block kind records, `Feature`, `Plugin` |
 | Message kind | Command, request or event | `ICommand<T>`, `IRequest<T>`, `IntegrationEvent` |
-| Message role | The place of a type in one message kind: contract, handler or hook. A role part binds by its base type | The abstract concepts `Contract`, `Handler`, `Hook`; the parts `Requests.Contracts`, `Commands.Handlers`, `Events.Hooks` |
+| Message role | The place of a type in one message kind: contract, handler or hook. A role part binds by its base type | The abstract concepts `Contract`, `Handler`, `Hook`; the parts `Requests.Contracts`, `Commands.Handlers`, `Hooks` |
 | Bus | The one way in for each message: publish and subscribe, one for each scope | `IBus` |
 | Publish | Give a message to the chain of pipelines of its type. A pipeline with one handler gives the value | `IBus.Publish` |
 | Pipeline step | A Before or After stage of one pipeline, for each message of that pipeline | `BeforeStep`, `AfterStep`, `BeforeStep<T>`, `AfterStep<T>` |
-| Hook | A Before or After hook of one message kind. It is in its own slice | `BeforeCommandHook<T>`, `AfterEventHook<T>`; the parts `Commands.Hooks`, `Events.Hooks` |
+| Hook | A Before or After hook of a message type, for each message kind. It is in its own slice | `BeforeHook<T>`, `AfterHook<T>`; the part `Hooks` |
 
 ## Engine terms
 

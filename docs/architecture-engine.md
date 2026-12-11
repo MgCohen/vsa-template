@@ -334,7 +334,7 @@ The first access that is set wins:
 
 The rules of a count:
 
-- `T` includes each concept that is nested in `T` (the concept family). For example, `Has<Events>()` counts `Events.Contracts`, `Events.Handlers` and `Events.Hooks`. `Has<T>(Depth.Self)` counts each part whose concept is `T` or derives from `T`: `Has<Handler>(Depth.Self)` counts the handler and hook parts of each message kind. If no part is in the counted set, the definition stops. The `Depth` of the concept does not apply to a count.
+- `T` includes each concept that is nested in `T` (the concept family). For example, `Has<Events>()` counts `Events.Contracts` and `Events.Handlers`. `Has<T>(Depth.Self)` counts each part whose concept is `T` or derives from `T`: `Has<Handler>(Depth.Self)` counts the handler part of each message kind and the part `Hooks`. If no part is in the counted set, the definition stops. The `Depth` of the concept does not apply to a count.
 - A helper that follows its user does not count, a nested type does not count, and an abstract class or an interface does not count. Only a concrete type that binds by its own base type counts. A static class counts: it is `abstract sealed` in IL, but it is not a base.
 - A count counts only the types of the app in the block folder. A type of an external DLL does not count.
 - A count with no limit stops the definition: "has no limit. Add AtLeast, AtMost, Exactly or OfOneKind."
