@@ -332,7 +332,7 @@ AppTypes.Registered()
 
 The markers are in `Umpire.Kernels`, folder `Markers/`, namespace `Umpire.Markers`. `MarkedTypes` reads them by full name. They are the only markers of the core, because the scan needs them on each host.
 
-The template bases have `[AutoRegister]`: `CommandHandler<,>`, `RequestHandler<,>`, `IntegrationEventHandler<>`, `Validator<>`, the four hook bases and `Presenter`. A class that derives from one of them needs no marker.
+The template bases have `[AutoRegister]`: `CommandHandler<,>`, `RequestHandler<,>`, `IntegrationEventHandler<>`, `Validator<>`, `BeforeHook<>`, `AfterHook<>` and `Presenter`. A class that derives from one of them needs no marker.
 
 ```csharp
 [AutoClose]
@@ -407,7 +407,7 @@ OpenGenerics.Unify(typeof(Counter<>), typeof(ICounter<int>));             // nul
 
 ### Open handlers
 
-An open handler is an open class of a dispatch service: `IHandler<,>`, `Validator<>` or a hook base of a pipeline. Each pipeline definition gives its message base and these services to the kernel (`IDispatchClose`). The message shape is the first type argument of the dispatch service.
+An open handler is an open class of a dispatch service: `IHandler<,>`, `Validator<>`, `BeforeHook<>` or `AfterHook<>`. Each pipeline definition gives its message base and these services to the kernel (`IDispatchClose`). The message shape is the first type argument of the dispatch service.
 
 | Open handler | Message shape | Result |
 |---|---|---|
@@ -450,8 +450,8 @@ Umpire uses reflection only in the places below. Each other part gets its types 
 | `OpenGenerics`, `ConstraintTypeArguments` (Kernel) | `MakeGenericType`, `GetFields` | Closes an open class: the scan, the descriptor close and the dispatch |
 | `OpenDescriptors` (Kernel) | `GetConstructors`, `GetParameters` | The constructor walk and the declared message close of `CloseOpenDescriptors` |
 | `MarkedTypes` (Kernel) | `GetCustomAttributesData` | Reads `[AutoRegister]` and `[AutoClose]` by name |
-| `MessageRoute` (Messages.Handlers) | `MakeGenericMethod`, `Activator.CreateInstance` | Makes the envelope of the runtime message type, and creates the closed handler call of each handler |
-| `HandleCalls` (Messages.Handlers) | `MakeGenericType` | Closes one handler call for each pair of message and response |
+| `MessageRoute` (Messages.Handlers) | `MakeGenericMethod` | Makes the envelope of the runtime message type |
+| `HandleCalls` (Messages.Handlers) | `MakeGenericType`, `Activator.CreateInstance` | Closes and creates one handler call for each pair of message and response |
 | `Pipeline` (Messages.Handlers) | `ActivatorUtilities.CreateInstance` | Creates the runner. A runner that it cannot create stops the send, with the pipeline and runner names |
 | `PipelineRun` (Messages.Handlers) | `GetServiceOrCreateInstance` | Creates the steps and hooks from their types |
 | `Views` (Hosts.Web) | `MakeGenericMethod` | Calls `MapRazorComponents<TRoot>` for the views root |

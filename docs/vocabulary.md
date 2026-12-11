@@ -241,7 +241,6 @@ Step 8 renames each type in this section. Types that steps 1 to 7 make get their
 |---|---|
 | Core `IRequest<T>` (host entry) | `ICommand<T>` |
 | VSA `ICommand<T>` (module to module) | `IRequest<T>` |
-| `CallsCommandHandlers`, `CallsRequestHandlers` | Swapped with the interfaces |
 | `JobOperation<T>` | `JobStep<T>` |
 | `IResponse` in the VSA pack | `IResponse` in the messages component, forced by `IMessage<TResponse>`. `Unit` implements it |
 | `BuildJobRequest`, `CheckJobRequest` | One `EvaluationJob` with a `Build` option |
