@@ -60,11 +60,11 @@ public sealed class ValidatorBaseTests {
         string Text { get; }
     }
 
-    public sealed record Note(string Text) : ITitled;
+    public sealed record Note(string Text) : ITitled, IMessage<string>;
 
-    public sealed class NoteHandler : ITestHandler<Note> {
-        public Task<IMessageResult> RunAsync(IEnvelope<Note> envelope) =>
-            Task.FromResult<IMessageResult>((Result<string>)envelope.Message.Text);
+    public sealed class NoteHandler : ITestHandler<Note, string> {
+        public Task<Result<string>> HandleAsync(IEnvelope<Note> envelope) =>
+            Task.FromResult<Result<string>>(envelope.Message.Text);
     }
 
     [AutoRegister]

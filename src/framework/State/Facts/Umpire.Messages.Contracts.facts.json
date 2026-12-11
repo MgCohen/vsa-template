@@ -212,6 +212,17 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Contracts.IHandler`2",
+      "paths": ["Components/Messages/Contracts/IHandler.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.IHandler",
+        "implements Umpire.Messages.Contracts.IHandler`1",
+        "expose:public:'HandleAsync(IEnvelope`1<TMessage>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1 Umpire.Messages.Contracts.Result`1",
+        "use Umpire.Messages.Contracts.IMessage`1"
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Contracts.IMessageResult",
       "paths": ["Components/Messages/Contracts/IMessageResult.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],

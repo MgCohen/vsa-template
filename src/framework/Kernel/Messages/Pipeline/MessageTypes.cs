@@ -6,18 +6,20 @@ using Umpire.Utility;
 
 static class MessageTypes {
     internal static bool IsHandler(Type type) =>
-        type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IHandler<>));
+        HandlerContracts(type).Length > 0
+        || (Implements(type, typeof(IHandler<>)) ? throw NotAHandler(type) : false);
 
     internal static IReadOnlyList<Type> OfHandler(Type handler) {
-        Type[] messages = [.. handler.GetInterfaces()
-            .Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IHandler<>))
-            .Select(i => i.GetGenericArguments()[0])];
-        return messages.Length > 0
-            ? messages
-            : throw new InvalidOperationException(
-                $"{handler.FullName} is not a handler. "
-                + "A handler implements IHandler<TMessage>, directly or through a handler base.");
+        Type[] messages = [.. HandlerContracts(handler).Select(i => i.GetGenericArguments()[0])];
+        return messages.Length > 0 ? messages : throw NotAHandler(handler);
     }
+
+    internal static Type ResponseOfHandler(Type handler, Type message) =>
+        HandlerContracts(handler)
+            .Where(i => i.GetGenericArguments()[0] == message)
+            .Select(i => i.GetGenericArguments()[1])
+            .FirstOrDefault()
+        ?? throw new InvalidOperationException($"{handler.FullName} does not implement IHandler<{message.Name}, TResponse>.");
 
     internal static bool Reaches(Type from, Type to) {
         if (from == to) {
@@ -94,6 +96,19 @@ static class MessageTypes {
                 + "or list a closed handler.");
         }
     }
+
+    static Type[] HandlerContracts(Type type) =>
+        [.. type.GetInterfaces().Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IHandler<,>))];
+
+    static bool Implements(Type type, Type openContract) =>
+        type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == openContract);
+
+    static InvalidOperationException NotAHandler(Type type) =>
+        new(Implements(type, typeof(IHandler<>))
+            ? $"{type.FullName} implements IHandler<TMessage> only, so the bus cannot call it. "
+                + "A handler implements IHandler<TMessage, TResponse>, directly or through a handler base."
+            : $"{type.FullName} is not a handler. "
+                + "A handler implements IHandler<TMessage, TResponse>, directly or through a handler base.");
 
     static IEnumerable<Type> Lineage(Type type) {
         for (var current = type; current is not null; current = current.BaseType) {

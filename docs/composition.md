@@ -407,7 +407,7 @@ OpenGenerics.Unify(typeof(Counter<>), typeof(ICounter<int>));             // nul
 
 ### Open handlers
 
-An open handler is an open class of a dispatch service: `IHandler<>`, `Validator<>` or a hook base of a pipeline. Each pipeline definition gives its message base and these services to the kernel (`IDispatchClose`). The message shape is the first type argument of the dispatch service.
+An open handler is an open class of a dispatch service: `IHandler<,>`, `Validator<>` or a hook base of a pipeline. Each pipeline definition gives its message base and these services to the kernel (`IDispatchClose`). The message shape is the first type argument of the dispatch service.
 
 | Open handler | Message shape | Result |
 |---|---|---|

@@ -19,27 +19,32 @@ public sealed class HandlerCallTests {
     }
 
     [Test]
-    public void A_send_to_a_handler_with_no_call_fails_with_the_name_of_the_handler() {
-        using var services = Services();
-        var pipeline = new PipelineBuilder<Ping>().SingleHandler().Handlers(typeof(MarkerOnlyHandler)).Build(services);
+    public void A_listed_handler_that_implements_only_the_marker_stops_the_pipeline_build() {
+        var error = Assert.Throws<InvalidOperationException>(
+            () => new PipelineBuilder<Ping>().Handlers(typeof(MarkerOnlyHandler<Ping>)));
 
-        var error = Assert.ThrowsAsync<InvalidOperationException>(() => pipeline.SendAsync<Unit>(new Ping()));
-
-        Assert.That(error!.Message,
-            Does.StartWith($"The pipeline of Ping has no call for {typeof(MarkerOnlyHandler).FullName}"));
+        Assert.That(error!.Message, Does.StartWith($"{typeof(MarkerOnlyHandler<Ping>).FullName} implements IHandler<TMessage> only"));
+        Assert.That(error.Message, Does.Contain("IHandler<TMessage, TResponse>"));
     }
 
     [Test]
-    public async Task An_event_handler_with_no_call_fails_and_the_next_handler_runs() {
+    public void A_scanned_handler_that_implements_only_the_marker_stops_the_start() {
+        var error = Assert.Throws<InvalidOperationException>(() => MessageTypes.IsHandler(typeof(MarkerOnlyHandler<Ping>)));
+
+        Assert.That(error!.Message, Does.StartWith($"{typeof(MarkerOnlyHandler<Ping>).FullName} implements IHandler<TMessage> only"));
+    }
+
+    [Test]
+    public async Task A_pipeline_with_no_call_line_calls_an_interface_handler_and_a_test_handler() {
         using var services = Services();
         var pipeline = new PipelineBuilder<Rung>()
-            .Calls(typeof(TestHandlerCall<>))
             .Handlers(typeof(InterfaceRungHandler), typeof(TestRungHandler))
             .Build(services);
 
         var result = await pipeline.SendAsync<Unit>(new Rung());
 
-        Assert.That(result.Error?.Message, Does.StartWith("InterfaceRungHandler failed: The pipeline of Rung has no call"));
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(services.GetRequiredService<InterfaceRungHandler>().Handled, Is.EqualTo(1));
         Assert.That(services.GetRequiredService<TestRungHandler>().Handled, Is.EqualTo(1));
     }
 
@@ -103,7 +108,7 @@ public sealed class HandlerCallTests {
 
     public sealed record Rung : IntegrationEvent;
 
-    public sealed class MarkerOnlyHandler : IHandler<Ping>;
+    public sealed class MarkerOnlyHandler<TMessage> : IHandler<TMessage> where TMessage : class;
 
     public sealed class InterfaceRungHandler : IIntegrationEventHandler<Rung> {
         public int Handled { get; private set; }
@@ -123,12 +128,12 @@ public sealed class HandlerCallTests {
         }
     }
 
-    public sealed class TestRungHandler : ITestHandler<Rung> {
+    public sealed class TestRungHandler : ITestHandler<Rung, Unit> {
         public int Handled { get; private set; }
 
-        public Task<IMessageResult> RunAsync(IEnvelope<Rung> envelope) {
+        public Task<Result<Unit>> HandleAsync(IEnvelope<Rung> envelope) {
             Handled++;
-            return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
+            return Task.FromResult<Result<Unit>>(Unit.Value);
         }
     }
 
@@ -146,15 +151,15 @@ public sealed class HandlerCallTests {
             throw new InvalidOperationException("broken");
     }
 
-    public abstract class AbstractCall<TMessage> : HandlerCall<ITestHandler<TMessage>, TMessage>
+    public abstract class AbstractCall<TMessage> : HandlerCall<IHandler<TMessage>, TMessage>
         where TMessage : class;
 
-    public sealed class CallWithParameter<TMessage>(string name) : HandlerCall<ITestHandler<TMessage>, TMessage>
+    public sealed class CallWithParameter<TMessage>(string name) : HandlerCall<IHandler<TMessage>, TMessage>
         where TMessage : class {
         public string Name { get; } = name;
 
         public override Task<IMessageResult> CallAsync(
-            ITestHandler<TMessage> handler, IEnvelope<TMessage> envelope) =>
-            handler.RunAsync(envelope);
+            IHandler<TMessage> handler, IEnvelope<TMessage> envelope) =>
+            Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
     }
 }

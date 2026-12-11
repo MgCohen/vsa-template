@@ -98,8 +98,11 @@
         "base System.Object@netstandard",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
+        "use System.Threading.Tasks.Task`1@netstandard",
+        "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Commands.ICommand`1"
       ]
     },
@@ -163,6 +166,7 @@
         "base Umpire.Messages.Handlers.HandlerCall`2@Umpire.Kernels<Umpire.Vsa.Events.IIntegrationEventHandler`1>",
         "implements Umpire.Messages.Handlers.IHandlerCall@Umpire.Kernels",
         "expose:public:'CallAsync(IIntegrationEventHandler`1<TEvent>,IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts Umpire.Vsa.Events.IIntegrationEventHandler`1",
+        "use Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Events.IntegrationEvent"
@@ -204,7 +208,8 @@
       "relations": [
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
+        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Events.IntegrationEvent"
       ]
     },
@@ -231,11 +236,12 @@
         "base System.Object@netstandard",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts>",
         "implements Umpire.Vsa.Events.IIntegrationEventHandler`1",
         "expose:public:'Done' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use System.Threading.Tasks.Task@netstandard",
+        "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Events.IntegrationEvent"
       ]
     },
@@ -535,10 +541,13 @@
         "base System.Object@netstandard",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
-        "expose:public:'HandleAsync(IEnvelope`1<TRequest>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
+        "use System.Threading.Tasks.Task`1@netstandard",
+        "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
       ]
     },
     {

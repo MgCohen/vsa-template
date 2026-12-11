@@ -31,6 +31,7 @@
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
+        "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts>",
         "expose:internal:'InvokeAsync(IJSRuntime,JsCommand`1<TResult>,CancellationToken)' Microsoft.JSInterop.IJSRuntime@Microsoft.JSInterop System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Vsa.Plugins.JsInterop.Commands.JsCommand`1@Umpire.Vsa.Plugins.JsInterop.Contracts",
         "expose:internal:'IsJsFailure(Exception,CancellationToken)' System.Boolean@System.Runtime System.Exception@System.Runtime System.Threading.CancellationToken@System.Runtime",
         "expose:public:'.ctor(IServiceProvider)' System.IServiceProvider@System.ComponentModel",

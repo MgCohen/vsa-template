@@ -8,7 +8,7 @@ using Umpire.Vsa.Requests;
 public static class TestPipelineBuilderExtensions {
     public static PipelineBuilder CallsTestHandlers(this PipelineBuilder builder) =>
         builder
-            .Calls(typeof(TestHandlerCall<>))
+            .Calls(typeof(TestHandlerCall<,>))
             .CallsCommandHandlers()
             .CallsRequestHandlers()
             .CallsEventHandlers();

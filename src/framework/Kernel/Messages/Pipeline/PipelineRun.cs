@@ -89,7 +89,7 @@ sealed class PipelineRun(
                 + string.Join(" ", closeFailures)
                 + " Change the message, or change the constraints of the open handler."
             : $"{message.FullName} has no handler in the pipeline of {pipeline.Message.Name}. Add one handler for it: "
-                + $"a class that implements IHandler<{message.Name}>, directly or through a handler base.";
+                + $"a class that implements IHandler<{message.Name}, TResponse>, directly or through a handler base.";
     }
 
     async Task<IMessageResult> OneOfManyAsync(RouteHandler handler, Envelope envelope) {

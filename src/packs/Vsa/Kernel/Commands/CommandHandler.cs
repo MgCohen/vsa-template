@@ -5,7 +5,7 @@ using Umpire.Messages.Contracts;
 using Umpire.Vsa.Commands;
 
 [AutoRegister]
-public abstract class CommandHandler<TCommand, TResult> : IHandler<TCommand>
+public abstract class CommandHandler<TCommand, TResult> : IHandler<TCommand, TResult>
     where TCommand : class, ICommand<TResult> {
     public abstract Task<Result<TResult>> HandleAsync(IEnvelope<TCommand> envelope);
 }

@@ -202,7 +202,7 @@ public sealed class BaseHandlerTests {
 
     public record Ball : Round;
 
-    public interface IPainted;
+    public interface IPainted : IMessage<string>;
 
     public sealed record PaintedBall : Ball, IPainted;
 
@@ -221,9 +221,9 @@ public sealed class BaseHandlerTests {
             Task.FromResult<Result<string>>($"round:{envelope.Message.GetType().Name}");
     }
 
-    public sealed class PaintedHandler : ITestHandler<IPainted> {
-        public Task<IMessageResult> RunAsync(IEnvelope<IPainted> envelope) =>
-            Task.FromResult<IMessageResult>((Result<string>)"painted");
+    public sealed class PaintedHandler : ITestHandler<IPainted, string> {
+        public Task<Result<string>> HandleAsync(IEnvelope<IPainted> envelope) =>
+            Task.FromResult<Result<string>>("painted");
     }
 
     public abstract record JsCall;
@@ -303,14 +303,14 @@ public sealed class BaseHandlerTests {
         }
     }
 
-    public interface IStamped;
+    public interface IStamped : IMessage<Unit>;
 
     public sealed record StampedItem : ItemChanged, IStamped;
 
-    public sealed class StampHandler(Calls calls) : ITestHandler<IStamped> {
-        public Task<IMessageResult> RunAsync(IEnvelope<IStamped> envelope) {
+    public sealed class StampHandler(Calls calls) : ITestHandler<IStamped, Unit> {
+        public Task<Result<Unit>> HandleAsync(IEnvelope<IStamped> envelope) {
             calls.Lines.Add("stamp");
-            return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
+            return Task.FromResult<Result<Unit>>(Unit.Value);
         }
     }
 
@@ -323,9 +323,9 @@ public sealed class BaseHandlerTests {
             Task.FromResult<Result<string>>($"list:{typeof(T).Name}");
     }
 
-    public sealed class ExtraHandler<T, TExtra> : ITestHandler<Call<T>> {
-        public Task<IMessageResult> RunAsync(IEnvelope<Call<T>> envelope) =>
-            Task.FromResult<IMessageResult>((Result<string>)typeof(TExtra).Name);
+    public sealed class ExtraHandler<T, TExtra> : ITestHandler<Call<T>, string> {
+        public Task<Result<string>> HandleAsync(IEnvelope<Call<T>> envelope) =>
+            Task.FromResult<Result<string>>(typeof(TExtra).Name);
     }
 
     public interface IWrap<T> : ICommand<string>;
@@ -337,14 +337,14 @@ public sealed class BaseHandlerTests {
             Task.FromResult<Result<string>>(typeof(T).Name);
     }
 
-    public interface IWrapped<T>;
+    public interface IWrapped<T> : IMessage<Unit>;
 
     public sealed record DoubleWrapped : IntegrationEvent, IWrapped<int>, IWrapped<string>;
 
-    public sealed class WrapAudit<T>(Calls calls) : ITestHandler<IWrapped<T>> {
-        public Task<IMessageResult> RunAsync(IEnvelope<IWrapped<T>> envelope) {
+    public sealed class WrapAudit<T>(Calls calls) : ITestHandler<IWrapped<T>, Unit> {
+        public Task<Result<Unit>> HandleAsync(IEnvelope<IWrapped<T>> envelope) {
             calls.Lines.Add($"wrap:{typeof(T).Name}");
-            return Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
+            return Task.FromResult<Result<Unit>>(Unit.Value);
         }
     }
 
