@@ -52,8 +52,7 @@ public class VsaDefinition<TKernel> : Umpire.Kernels.Definition<TKernel> where T
             .And<Domain>(Access.Internal).And<Infrastructure>(Access.Internal);
         rules.For<Handler>().Uses<Requests>().And<Events>().And<Commands>().Under<Kernel>();
         rules.For<Requests.Handlers>().Uses<Requests.Contracts>();
-        rules.For<Events.Hooks>().Uses<Events.Handlers>();
-        rules.For<Commands.Hooks>().Uses<Commands.Handlers>();
+        rules.For<Hooks>().Uses<Handler>();
 
         rules.For<Plugin>().Denies<Feature>();
         rules.For<Domain>().Under<Plugin>().Denies<Domain>(Depth.Self).InOther<Plugin>();

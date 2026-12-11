@@ -29,8 +29,8 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     }
 
     [Test]
-    public void A_hook_in_a_slice_binds_to_the_command_hooks() {
-        Assert.That(At<SampleHook>(Slice).Part, Is.EqualTo("Commands.Hooks"));
+    public void A_hook_in_a_slice_binds_to_the_hooks() {
+        Assert.That(At<SampleHook>(Slice).Part, Is.EqualTo("Hooks"));
     }
 
     [Test]
@@ -41,7 +41,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void A_hook_without_the_suffix_gives_the_name_to_use() {
         Assert.That(Problems(At<SampleChime>(Slice)), Is.EqualTo(new[] {
-            $"SampleChime is in Commands.Hooks ({Slice}), but the name of a Commands.Hooks type ends with Hook. "
+            $"SampleChime is in Hooks ({Slice}), but the name of a Hooks type ends with Hook. "
             + "Rename it to SampleChimeHook, or move it.",
         }));
     }
@@ -49,7 +49,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
     [Test]
     public void An_event_hook_without_the_suffix_gives_the_name_to_use() {
         Assert.That(Problems(At<SampleRing>(Slice)), Is.EqualTo(new[] {
-            $"SampleRing is in Events.Hooks ({Slice}), but the name of a Events.Hooks type ends with Hook. "
+            $"SampleRing is in Hooks ({Slice}), but the name of a Hooks type ends with Hook. "
             + "Rename it to SampleRingHook, or move it.",
         }));
     }
@@ -206,23 +206,24 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
             check.Passes(envelope.Message) ? throw new NotSupportedException() : throw new InvalidOperationException();
     }
 
-    public sealed class SampleHook : BeforeCommandHook<SampleCommand> {
+    public sealed class SampleHook : Umpire.Messages.Handlers.BeforeHook<SampleCommand> {
         public override Task<SampleCommand> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) =>
             Task.FromResult(envelope.Message);
     }
 
-    public sealed class SampleChime : BeforeCommandHook<SampleCommand> {
+    public sealed class SampleChime : Umpire.Messages.Handlers.BeforeHook<SampleCommand> {
         public override Task<SampleCommand> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) =>
             Task.FromResult(envelope.Message);
     }
 
     public sealed record SampleRang : Umpire.Vsa.Events.IntegrationEvent;
 
-    public sealed class SampleRing : Umpire.Vsa.Events.AfterEventHook<SampleRang> {
-        public override Task AfterAsync(Umpire.Messages.Contracts.IEnvelope<SampleRang> envelope) => Task.CompletedTask;
+    public sealed class SampleRing : Umpire.Messages.Handlers.AfterHook<SampleRang> {
+        public override Task AfterAsync(
+            Umpire.Messages.Contracts.IEnvelope<SampleRang> envelope, IMessageResult outcome) => Task.CompletedTask;
     }
 
-    public abstract class SampleBellHook : BeforeCommandHook<SampleCommand>;
+    public abstract class SampleBellHook : Umpire.Messages.Handlers.BeforeHook<SampleCommand>;
 
     public sealed class SampleLoud : SampleBellHook {
         public override Task<SampleCommand> BeforeAsync(Umpire.Messages.Contracts.IEnvelope<SampleCommand> envelope) =>

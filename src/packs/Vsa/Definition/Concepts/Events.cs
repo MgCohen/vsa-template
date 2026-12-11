@@ -1,7 +1,6 @@
 namespace Umpire.Vsa.Definition;
 
 using Umpire.Architecture;
-using Umpire.Messages.Handlers;
 using Umpire.Vsa.Events;
 
 public record Events : Layer {
@@ -15,9 +14,5 @@ public record Events : Layer {
 
     public record Handlers : Handler {
         public override IReadOnlyList<Type> OfTypes => [typeof(IntegrationEventHandler<>)];
-    }
-
-    public record Hooks : Hook {
-        public override IReadOnlyList<Type> OfTypes => [typeof(BeforeHook<>), typeof(AfterHook<>)];
     }
 }

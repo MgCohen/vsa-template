@@ -14,11 +14,10 @@ App -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App -> App/Plugin/Events [any] Deny
 App -> App/Plugin/Events/Events.Contracts [any] Deny
 App -> App/Plugin/Events/Events.Handlers [any] Deny
-App -> App/Plugin/Events/Events.Hooks [any] Deny
 App -> App/Plugin/Commands [any] Deny
 App -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App -> App/Plugin/Hooks [any] Deny
 App -> App/Feature [any] Deny
 App -> App/Feature/Module.Settings [any] Deny
 App -> App/Feature/Domain [any] Deny
@@ -33,8 +32,7 @@ App -> App/Feature/Slice/Commands.Contracts [any] Deny
 App -> App/Feature/Slice/Requests.Handlers [any] Deny
 App -> App/Feature/Slice/Events.Handlers [any] Deny
 App -> App/Feature/Slice/Commands.Handlers [any] Deny
-App -> App/Feature/Slice/Events.Hooks [any] Deny
-App -> App/Feature/Slice/Commands.Hooks [any] Deny
+App -> App/Feature/Slice/Hooks [any] Deny
 App -> App/Feature/Slice/Slice.Validators [any] Deny
 App -> Definition [any] Allow Public
 App -> Core [any] Allow Public
@@ -75,11 +73,10 @@ App/MessagesComponent -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/MessagesComponent -> App/Plugin/Events [any] Deny
 App/MessagesComponent -> App/Plugin/Events/Events.Contracts [any] Deny
 App/MessagesComponent -> App/Plugin/Events/Events.Handlers [any] Deny
-App/MessagesComponent -> App/Plugin/Events/Events.Hooks [any] Deny
 App/MessagesComponent -> App/Plugin/Commands [any] Deny
 App/MessagesComponent -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/MessagesComponent -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/MessagesComponent -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/MessagesComponent -> App/Plugin/Hooks [any] Deny
 App/MessagesComponent -> App/Feature [any] Deny
 App/MessagesComponent -> App/Feature/Module.Settings [any] Deny
 App/MessagesComponent -> App/Feature/Domain [any] Deny
@@ -94,8 +91,7 @@ App/MessagesComponent -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/MessagesComponent -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/MessagesComponent -> App/Feature/Slice/Events.Handlers [any] Deny
 App/MessagesComponent -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/MessagesComponent -> App/Feature/Slice/Events.Hooks [any] Deny
-App/MessagesComponent -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/MessagesComponent -> App/Feature/Slice/Hooks [any] Deny
 App/MessagesComponent -> App/Feature/Slice/Slice.Validators [any] Deny
 App/MessagesComponent -> Definition [any] Deny
 App/MessagesComponent -> Core [any] Deny
@@ -136,11 +132,10 @@ App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Requests/Requests.Ha
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Events [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Events/Events.Contracts [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Events/Events.Handlers [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Events/Events.Hooks [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Commands [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> App/Plugin/Hooks [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Module.Settings [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Domain [any] Deny
@@ -155,8 +150,7 @@ App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Commands.Cont
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Events.Handlers [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Events.Hooks [any] Deny
-App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Hooks [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Definition [any] Deny
 App/MessagesComponent/MessagesParts.Contracts -> Core [any] Deny
@@ -197,11 +191,10 @@ App/Host -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Host -> App/Plugin/Events [any] Deny
 App/Host -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Host -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Host -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Host -> App/Plugin/Commands [any] Deny
 App/Host -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Host -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Host -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Host -> App/Plugin/Hooks [any] Deny
 App/Host -> App/Feature [any] Allow Public
 App/Host -> App/Feature/Module.Settings [any] Deny
 App/Host -> App/Feature/Domain [any] Deny
@@ -216,8 +209,7 @@ App/Host -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Host -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Host -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Host -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Host -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Host -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Host -> App/Feature/Slice/Hooks [any] Deny
 App/Host -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Host -> Definition [any] Allow Public
 App/Host -> Core [any] Allow Public
@@ -259,11 +251,10 @@ App/Pack -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Pack -> App/Plugin/Events [any] Deny
 App/Pack -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Pack -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Pack -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Pack -> App/Plugin/Commands [any] Deny
 App/Pack -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Pack -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Pack -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Pack -> App/Plugin/Hooks [any] Deny
 App/Pack -> App/Feature [any] Deny
 App/Pack -> App/Feature/Module.Settings [any] Deny
 App/Pack -> App/Feature/Domain [any] Deny
@@ -278,8 +269,7 @@ App/Pack -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Pack -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Pack -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Pack -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Pack -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Pack -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Pack -> App/Feature/Slice/Hooks [any] Deny
 App/Pack -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Pack -> Definition [any] Deny
 App/Pack -> Core [any] Deny
@@ -322,11 +312,10 @@ App/Plugin -> App/Plugin/Requests/Requests.Handlers [any] Allow Internal
 App/Plugin -> App/Plugin/Events [any] Allow Internal
 App/Plugin -> App/Plugin/Events/Events.Contracts [any] Allow Internal
 App/Plugin -> App/Plugin/Events/Events.Handlers [any] Allow Internal
-App/Plugin -> App/Plugin/Events/Events.Hooks [any] Allow Internal
 App/Plugin -> App/Plugin/Commands [any] Allow Internal
 App/Plugin -> App/Plugin/Commands/Commands.Contracts [any] Allow Internal
 App/Plugin -> App/Plugin/Commands/Commands.Handlers [any] Allow Internal
-App/Plugin -> App/Plugin/Commands/Commands.Hooks [any] Allow Internal
+App/Plugin -> App/Plugin/Hooks [any] Allow Internal
 App/Plugin -> App/Feature [any] Deny
 App/Plugin -> App/Feature/Module.Settings [any] Deny
 App/Plugin -> App/Feature/Domain [any] Deny
@@ -341,8 +330,7 @@ App/Plugin -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin -> Definition [any] Deny
 App/Plugin -> Core [any] Allow Public
@@ -395,16 +383,14 @@ App/Plugin/Module.Settings -> App/Plugin/Events/Events.Contracts [same Plugin] A
 App/Plugin/Module.Settings -> App/Plugin/Events/Events.Contracts [other Plugin] Deny
 App/Plugin/Module.Settings -> App/Plugin/Events/Events.Handlers [same Plugin] Allow Internal
 App/Plugin/Module.Settings -> App/Plugin/Events/Events.Handlers [other Plugin] Deny
-App/Plugin/Module.Settings -> App/Plugin/Events/Events.Hooks [same Plugin] Allow Internal
-App/Plugin/Module.Settings -> App/Plugin/Events/Events.Hooks [other Plugin] Deny
 App/Plugin/Module.Settings -> App/Plugin/Commands [same Plugin] Allow Internal
 App/Plugin/Module.Settings -> App/Plugin/Commands [other Plugin] Deny
 App/Plugin/Module.Settings -> App/Plugin/Commands/Commands.Contracts [same Plugin] Allow Internal
 App/Plugin/Module.Settings -> App/Plugin/Commands/Commands.Contracts [other Plugin] Deny
 App/Plugin/Module.Settings -> App/Plugin/Commands/Commands.Handlers [same Plugin] Allow Internal
 App/Plugin/Module.Settings -> App/Plugin/Commands/Commands.Handlers [other Plugin] Deny
-App/Plugin/Module.Settings -> App/Plugin/Commands/Commands.Hooks [same Plugin] Allow Internal
-App/Plugin/Module.Settings -> App/Plugin/Commands/Commands.Hooks [other Plugin] Deny
+App/Plugin/Module.Settings -> App/Plugin/Hooks [same Plugin] Allow Internal
+App/Plugin/Module.Settings -> App/Plugin/Hooks [other Plugin] Deny
 App/Plugin/Module.Settings -> App/Feature [any] Deny
 App/Plugin/Module.Settings -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Module.Settings -> App/Feature/Domain [any] Deny
@@ -419,8 +405,7 @@ App/Plugin/Module.Settings -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin/Module.Settings -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Module.Settings -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Module.Settings -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Module.Settings -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Module.Settings -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Module.Settings -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Module.Settings -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Module.Settings -> Definition [any] Deny
 App/Plugin/Module.Settings -> Core [any] Allow Public
@@ -462,11 +447,10 @@ App/Plugin/Domain -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Plugin/Domain -> App/Plugin/Events [any] Deny
 App/Plugin/Domain -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Plugin/Domain -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Domain -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Domain -> App/Plugin/Commands [any] Deny
 App/Plugin/Domain -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Plugin/Domain -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Domain -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Domain -> App/Plugin/Hooks [any] Deny
 App/Plugin/Domain -> App/Feature [any] Deny
 App/Plugin/Domain -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Domain -> App/Feature/Domain [any] Deny
@@ -481,8 +465,7 @@ App/Plugin/Domain -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin/Domain -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Domain -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Domain -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Domain -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Domain -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Domain -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Domain -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Domain -> Definition [any] Deny
 App/Plugin/Domain -> Core [any] Deny
@@ -524,11 +507,10 @@ App/Plugin/Domain/Domain.Shared -> App/Plugin/Requests/Requests.Handlers [any] D
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Events [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Domain/Domain.Shared -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Commands [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Domain/Domain.Shared -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Domain/Domain.Shared -> App/Plugin/Hooks [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Domain [any] Deny
@@ -543,8 +525,7 @@ App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Commands.Contracts [any] De
 App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Domain/Domain.Shared -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Domain/Domain.Shared -> Definition [any] Deny
 App/Plugin/Domain/Domain.Shared -> Core [any] Deny
@@ -586,11 +567,10 @@ App/Plugin/Infrastructure -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Plugin/Infrastructure -> App/Plugin/Events [any] Allow Public
 App/Plugin/Infrastructure -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Plugin/Infrastructure -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Infrastructure -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Infrastructure -> App/Plugin/Commands [any] Allow Public
 App/Plugin/Infrastructure -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Plugin/Infrastructure -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Infrastructure -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Infrastructure -> App/Plugin/Hooks [any] Deny
 App/Plugin/Infrastructure -> App/Feature [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Domain [any] Deny
@@ -605,8 +585,7 @@ App/Plugin/Infrastructure -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Infrastructure -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Infrastructure -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Infrastructure -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Infrastructure -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Infrastructure -> Definition [any] Deny
 App/Plugin/Infrastructure -> Core [any] Deny
@@ -648,11 +627,10 @@ App/Plugin/Presenters -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Plugin/Presenters -> App/Plugin/Events [any] Deny
 App/Plugin/Presenters -> App/Plugin/Events/Events.Contracts [any] Allow Internal
 App/Plugin/Presenters -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Presenters -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Presenters -> App/Plugin/Commands [any] Deny
 App/Plugin/Presenters -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Plugin/Presenters -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Presenters -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Presenters -> App/Plugin/Hooks [any] Deny
 App/Plugin/Presenters -> App/Feature [any] Deny
 App/Plugin/Presenters -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Presenters -> App/Feature/Domain [any] Deny
@@ -667,8 +645,7 @@ App/Plugin/Presenters -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin/Presenters -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Presenters -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Presenters -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Presenters -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Presenters -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Presenters -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Presenters -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Presenters -> Definition [any] Deny
 App/Plugin/Presenters -> Core [any] Deny
@@ -710,11 +687,10 @@ App/Plugin/Requests -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Plugin/Requests -> App/Plugin/Events [any] Deny
 App/Plugin/Requests -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Plugin/Requests -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Requests -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Requests -> App/Plugin/Commands [any] Deny
 App/Plugin/Requests -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Plugin/Requests -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Requests -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Requests -> App/Plugin/Hooks [any] Deny
 App/Plugin/Requests -> App/Feature [any] Deny
 App/Plugin/Requests -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Requests -> App/Feature/Domain [any] Deny
@@ -729,8 +705,7 @@ App/Plugin/Requests -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin/Requests -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Requests -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Requests -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Requests -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Requests -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Requests -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Requests -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Requests -> Definition [any] Deny
 App/Plugin/Requests -> Core [any] Deny
@@ -772,11 +747,10 @@ App/Plugin/Requests/Requests.Contracts -> App/Plugin/Requests/Requests.Handlers 
 App/Plugin/Requests/Requests.Contracts -> App/Plugin/Events [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Plugin/Requests/Requests.Contracts -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Requests/Requests.Contracts -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Plugin/Commands [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Plugin/Requests/Requests.Contracts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Requests/Requests.Contracts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Requests/Requests.Contracts -> App/Plugin/Hooks [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Feature [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Feature/Domain [any] Deny
@@ -791,8 +765,7 @@ App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Commands.Contracts [
 App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Requests/Requests.Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Requests/Requests.Contracts -> Definition [any] Deny
 App/Plugin/Requests/Requests.Contracts -> Core [any] Deny
@@ -834,11 +807,10 @@ App/Plugin/Requests/Requests.Handlers -> App/Plugin/Requests/Requests.Handlers [
 App/Plugin/Requests/Requests.Handlers -> App/Plugin/Events [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Plugin/Requests/Requests.Handlers -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Plugin/Requests/Requests.Handlers -> App/Plugin/Events/Events.Hooks [any] Allow Public
 App/Plugin/Requests/Requests.Handlers -> App/Plugin/Commands [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Plugin/Requests/Requests.Handlers -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Plugin/Requests/Requests.Handlers -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
+App/Plugin/Requests/Requests.Handlers -> App/Plugin/Hooks [any] Allow Public
 App/Plugin/Requests/Requests.Handlers -> App/Feature [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/Feature/Domain [any] Deny
@@ -853,8 +825,7 @@ App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Commands.Contracts [a
 App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Requests/Requests.Handlers -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Requests/Requests.Handlers -> Definition [any] Deny
 App/Plugin/Requests/Requests.Handlers -> Core [any] Deny
@@ -896,11 +867,10 @@ App/Plugin/Events -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Plugin/Events -> App/Plugin/Events [any] Allow Public
 App/Plugin/Events -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Plugin/Events -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Events -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Events -> App/Plugin/Commands [any] Deny
 App/Plugin/Events -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Plugin/Events -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Events -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Events -> App/Plugin/Hooks [any] Deny
 App/Plugin/Events -> App/Feature [any] Deny
 App/Plugin/Events -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Events -> App/Feature/Domain [any] Deny
@@ -915,8 +885,7 @@ App/Plugin/Events -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin/Events -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Events -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Events -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Events -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Events -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Events -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Events -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Events -> Definition [any] Deny
 App/Plugin/Events -> Core [any] Deny
@@ -958,11 +927,10 @@ App/Plugin/Events/Events.Contracts -> App/Plugin/Requests/Requests.Handlers [any
 App/Plugin/Events/Events.Contracts -> App/Plugin/Events [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Plugin/Events/Events.Contracts -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Events/Events.Contracts -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Plugin/Commands [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Plugin/Events/Events.Contracts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Events/Events.Contracts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Events/Events.Contracts -> App/Plugin/Hooks [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Feature [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Feature/Domain [any] Deny
@@ -977,8 +945,7 @@ App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Commands.Contracts [any]
 App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Events/Events.Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Events/Events.Contracts -> Definition [any] Deny
 App/Plugin/Events/Events.Contracts -> Core [any] Deny
@@ -1020,11 +987,10 @@ App/Plugin/Events/Events.Handlers -> App/Plugin/Requests/Requests.Handlers [any]
 App/Plugin/Events/Events.Handlers -> App/Plugin/Events [any] Deny
 App/Plugin/Events/Events.Handlers -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Plugin/Events/Events.Handlers -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Plugin/Events/Events.Handlers -> App/Plugin/Events/Events.Hooks [any] Allow Public
 App/Plugin/Events/Events.Handlers -> App/Plugin/Commands [any] Deny
 App/Plugin/Events/Events.Handlers -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Plugin/Events/Events.Handlers -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Plugin/Events/Events.Handlers -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
+App/Plugin/Events/Events.Handlers -> App/Plugin/Hooks [any] Allow Public
 App/Plugin/Events/Events.Handlers -> App/Feature [any] Deny
 App/Plugin/Events/Events.Handlers -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Events/Events.Handlers -> App/Feature/Domain [any] Deny
@@ -1039,8 +1005,7 @@ App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Commands.Contracts [any] 
 App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Events/Events.Handlers -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Events/Events.Handlers -> Definition [any] Deny
 App/Plugin/Events/Events.Handlers -> Core [any] Deny
@@ -1065,68 +1030,6 @@ App/Plugin/Events/Events.Handlers -> Kernel/Events [any] Allow Public
 App/Plugin/Events/Events.Handlers -> Kernel/Commands [any] Allow Public
 App/Plugin/Events/Events.Handlers -> Kernel/Views [any] Deny
 App/Plugin/Events/Events.Handlers -> UmpireLibraries [any] Deny
-App/Plugin/Events/Events.Hooks -> App [any] Deny
-App/Plugin/Events/Events.Hooks -> App/MessagesComponent [any] Deny
-App/Plugin/Events/Events.Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Host [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Pack [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Plugin/Module.Settings [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Plugin/Domain [any] Allow Internal
-App/Plugin/Events/Events.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
-App/Plugin/Events/Events.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
-App/Plugin/Events/Events.Hooks -> App/Plugin/Presenters [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Plugin/Requests [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Plugin/Requests/Requests.Contracts [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin/Requests/Requests.Handlers [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin/Events [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Plugin/Events/Events.Contracts [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin/Events/Events.Hooks [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin/Commands [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
-App/Plugin/Events/Events.Hooks -> App/Feature [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Module.Settings [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Domain [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Domain/Domain.Shared [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Infrastructure [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Presenters [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice.Shared [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Requests.Contracts [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Events.Contracts [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Commands.Contracts [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Requests.Handlers [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Events.Handlers [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Commands.Hooks [any] Deny
-App/Plugin/Events/Events.Hooks -> App/Feature/Slice/Slice.Validators [any] Deny
-App/Plugin/Events/Events.Hooks -> Definition [any] Deny
-App/Plugin/Events/Events.Hooks -> Core [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.App [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Kernels [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/Hosts [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Operations [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Messages [any] Allow Public
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Modules [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Scan [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Services [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Utility [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Analyzers [any] Deny
-App/Plugin/Events/Events.Hooks -> Core/KernelParts.Markers [any] Deny
-App/Plugin/Events/Events.Hooks -> Views [any] Deny
-App/Plugin/Events/Events.Hooks -> Kernel [any] Deny
-App/Plugin/Events/Events.Hooks -> Kernel/Domain [any] Allow Internal
-App/Plugin/Events/Events.Hooks -> Kernel/Infrastructure [any] Allow Internal
-App/Plugin/Events/Events.Hooks -> Kernel/Presenters [any] Deny
-App/Plugin/Events/Events.Hooks -> Kernel/Requests [any] Allow Public
-App/Plugin/Events/Events.Hooks -> Kernel/Events [any] Allow Public
-App/Plugin/Events/Events.Hooks -> Kernel/Commands [any] Allow Public
-App/Plugin/Events/Events.Hooks -> Kernel/Views [any] Deny
-App/Plugin/Events/Events.Hooks -> UmpireLibraries [any] Deny
 App/Plugin/Commands -> App [any] Deny
 App/Plugin/Commands -> App/MessagesComponent [any] Deny
 App/Plugin/Commands -> App/MessagesComponent/MessagesParts.Contracts [any] Deny
@@ -1144,11 +1047,10 @@ App/Plugin/Commands -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Plugin/Commands -> App/Plugin/Events [any] Deny
 App/Plugin/Commands -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Plugin/Commands -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Commands -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Commands -> App/Plugin/Commands [any] Allow Public
 App/Plugin/Commands -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Plugin/Commands -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Commands -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Commands -> App/Plugin/Hooks [any] Deny
 App/Plugin/Commands -> App/Feature [any] Deny
 App/Plugin/Commands -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Commands -> App/Feature/Domain [any] Deny
@@ -1163,8 +1065,7 @@ App/Plugin/Commands -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Plugin/Commands -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Commands -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Commands -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Commands -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Commands -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Commands -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Commands -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Commands -> Definition [any] Deny
 App/Plugin/Commands -> Core [any] Deny
@@ -1206,11 +1107,10 @@ App/Plugin/Commands/Commands.Contracts -> App/Plugin/Requests/Requests.Handlers 
 App/Plugin/Commands/Commands.Contracts -> App/Plugin/Events [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Plugin/Commands/Commands.Contracts -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Plugin/Commands/Commands.Contracts -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Plugin/Commands [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Plugin/Commands/Commands.Contracts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Plugin/Commands/Commands.Contracts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Plugin/Commands/Commands.Contracts -> App/Plugin/Hooks [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Feature [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Feature/Domain [any] Deny
@@ -1225,8 +1125,7 @@ App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Commands.Contracts [
 App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Commands/Commands.Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Commands/Commands.Contracts -> Definition [any] Deny
 App/Plugin/Commands/Commands.Contracts -> Core [any] Deny
@@ -1268,11 +1167,10 @@ App/Plugin/Commands/Commands.Handlers -> App/Plugin/Requests/Requests.Handlers [
 App/Plugin/Commands/Commands.Handlers -> App/Plugin/Events [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Plugin/Commands/Commands.Handlers -> App/Plugin/Events/Events.Hooks [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> App/Plugin/Commands [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Plugin/Commands/Commands.Handlers -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
+App/Plugin/Commands/Commands.Handlers -> App/Plugin/Hooks [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> App/Feature [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/Feature/Module.Settings [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/Feature/Domain [any] Deny
@@ -1287,8 +1185,7 @@ App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Commands.Contracts [a
 App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Hooks [any] Deny
 App/Plugin/Commands/Commands.Handlers -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Plugin/Commands/Commands.Handlers -> Definition [any] Deny
 App/Plugin/Commands/Commands.Handlers -> Core [any] Deny
@@ -1313,68 +1210,66 @@ App/Plugin/Commands/Commands.Handlers -> Kernel/Events [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> Kernel/Commands [any] Allow Public
 App/Plugin/Commands/Commands.Handlers -> Kernel/Views [any] Deny
 App/Plugin/Commands/Commands.Handlers -> UmpireLibraries [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/MessagesComponent [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Host [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Pack [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Module.Settings [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Domain [any] Allow Internal
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Presenters [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Requests [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Requests/Requests.Contracts [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Requests/Requests.Handlers [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Events [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Events/Events.Contracts [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Events/Events.Hooks [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Commands [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> App/Feature [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Module.Settings [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Domain [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Domain/Domain.Shared [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Infrastructure [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Presenters [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice.Shared [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Requests.Contracts [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Events.Contracts [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Commands.Contracts [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Requests.Handlers [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Events.Handlers [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Commands.Hooks [any] Deny
-App/Plugin/Commands/Commands.Hooks -> App/Feature/Slice/Slice.Validators [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Definition [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.App [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Kernels [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/Hosts [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Operations [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Messages [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Modules [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Scan [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Services [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Utility [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Analyzers [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Core/KernelParts.Markers [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Views [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Kernel [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Kernel/Domain [any] Allow Internal
-App/Plugin/Commands/Commands.Hooks -> Kernel/Infrastructure [any] Allow Internal
-App/Plugin/Commands/Commands.Hooks -> Kernel/Presenters [any] Deny
-App/Plugin/Commands/Commands.Hooks -> Kernel/Requests [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> Kernel/Events [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> Kernel/Commands [any] Allow Public
-App/Plugin/Commands/Commands.Hooks -> Kernel/Views [any] Deny
-App/Plugin/Commands/Commands.Hooks -> UmpireLibraries [any] Deny
+App/Plugin/Hooks -> App [any] Deny
+App/Plugin/Hooks -> App/MessagesComponent [any] Deny
+App/Plugin/Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+App/Plugin/Hooks -> App/Host [any] Deny
+App/Plugin/Hooks -> App/Pack [any] Allow Public
+App/Plugin/Hooks -> App/Plugin [any] Deny
+App/Plugin/Hooks -> App/Plugin/Module.Settings [any] Deny
+App/Plugin/Hooks -> App/Plugin/Domain [any] Allow Internal
+App/Plugin/Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+App/Plugin/Hooks -> App/Plugin/Infrastructure [any] Allow Internal
+App/Plugin/Hooks -> App/Plugin/Presenters [any] Deny
+App/Plugin/Hooks -> App/Plugin/Requests [any] Deny
+App/Plugin/Hooks -> App/Plugin/Requests/Requests.Contracts [any] Allow Public
+App/Plugin/Hooks -> App/Plugin/Requests/Requests.Handlers [any] Allow Public
+App/Plugin/Hooks -> App/Plugin/Events [any] Deny
+App/Plugin/Hooks -> App/Plugin/Events/Events.Contracts [any] Allow Public
+App/Plugin/Hooks -> App/Plugin/Events/Events.Handlers [any] Allow Public
+App/Plugin/Hooks -> App/Plugin/Commands [any] Deny
+App/Plugin/Hooks -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
+App/Plugin/Hooks -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
+App/Plugin/Hooks -> App/Plugin/Hooks [any] Allow Public
+App/Plugin/Hooks -> App/Feature [any] Deny
+App/Plugin/Hooks -> App/Feature/Module.Settings [any] Deny
+App/Plugin/Hooks -> App/Feature/Domain [any] Deny
+App/Plugin/Hooks -> App/Feature/Domain/Domain.Shared [any] Deny
+App/Plugin/Hooks -> App/Feature/Infrastructure [any] Deny
+App/Plugin/Hooks -> App/Feature/Presenters [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice.Shared [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Requests.Contracts [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Events.Contracts [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Commands.Contracts [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Requests.Handlers [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Events.Handlers [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Commands.Handlers [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Hooks [any] Deny
+App/Plugin/Hooks -> App/Feature/Slice/Slice.Validators [any] Deny
+App/Plugin/Hooks -> Definition [any] Deny
+App/Plugin/Hooks -> Core [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.App [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Kernels [any] Deny
+App/Plugin/Hooks -> Core/Hosts [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Operations [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Messages [any] Allow Public
+App/Plugin/Hooks -> Core/KernelParts.Modules [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Scan [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Services [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Utility [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Analyzers [any] Deny
+App/Plugin/Hooks -> Core/KernelParts.Markers [any] Deny
+App/Plugin/Hooks -> Views [any] Deny
+App/Plugin/Hooks -> Kernel [any] Deny
+App/Plugin/Hooks -> Kernel/Domain [any] Allow Internal
+App/Plugin/Hooks -> Kernel/Infrastructure [any] Allow Internal
+App/Plugin/Hooks -> Kernel/Presenters [any] Deny
+App/Plugin/Hooks -> Kernel/Requests [any] Allow Public
+App/Plugin/Hooks -> Kernel/Events [any] Allow Public
+App/Plugin/Hooks -> Kernel/Commands [any] Allow Public
+App/Plugin/Hooks -> Kernel/Views [any] Deny
+App/Plugin/Hooks -> UmpireLibraries [any] Deny
 App/Feature -> App [any] Deny
 App/Feature -> App/MessagesComponent [any] Allow Public
 App/Feature -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -1392,11 +1287,10 @@ App/Feature -> App/Plugin/Requests/Requests.Handlers [any] Allow Internal
 App/Feature -> App/Plugin/Events [any] Allow Internal
 App/Feature -> App/Plugin/Events/Events.Contracts [any] Allow Internal
 App/Feature -> App/Plugin/Events/Events.Handlers [any] Allow Internal
-App/Feature -> App/Plugin/Events/Events.Hooks [any] Allow Internal
 App/Feature -> App/Plugin/Commands [any] Allow Internal
 App/Feature -> App/Plugin/Commands/Commands.Contracts [any] Allow Internal
 App/Feature -> App/Plugin/Commands/Commands.Handlers [any] Allow Internal
-App/Feature -> App/Plugin/Commands/Commands.Hooks [any] Allow Internal
+App/Feature -> App/Plugin/Hooks [any] Allow Internal
 App/Feature -> App/Feature [any] Deny
 App/Feature -> App/Feature/Module.Settings [same Feature] Allow Public
 App/Feature -> App/Feature/Module.Settings [other Feature] Deny
@@ -1437,14 +1331,10 @@ App/Feature -> App/Feature/Slice/Commands.Handlers [same Feature Slice a] Allow 
 App/Feature -> App/Feature/Slice/Commands.Handlers [same Feature Slice b] Allow Internal
 App/Feature -> App/Feature/Slice/Commands.Handlers [other Feature Slice a] Deny
 App/Feature -> App/Feature/Slice/Commands.Handlers [other Feature Slice b] Deny
-App/Feature -> App/Feature/Slice/Events.Hooks [same Feature Slice a] Allow Internal
-App/Feature -> App/Feature/Slice/Events.Hooks [same Feature Slice b] Allow Internal
-App/Feature -> App/Feature/Slice/Events.Hooks [other Feature Slice a] Deny
-App/Feature -> App/Feature/Slice/Events.Hooks [other Feature Slice b] Deny
-App/Feature -> App/Feature/Slice/Commands.Hooks [same Feature Slice a] Allow Internal
-App/Feature -> App/Feature/Slice/Commands.Hooks [same Feature Slice b] Allow Internal
-App/Feature -> App/Feature/Slice/Commands.Hooks [other Feature Slice a] Deny
-App/Feature -> App/Feature/Slice/Commands.Hooks [other Feature Slice b] Deny
+App/Feature -> App/Feature/Slice/Hooks [same Feature Slice a] Allow Internal
+App/Feature -> App/Feature/Slice/Hooks [same Feature Slice b] Allow Internal
+App/Feature -> App/Feature/Slice/Hooks [other Feature Slice a] Deny
+App/Feature -> App/Feature/Slice/Hooks [other Feature Slice b] Deny
 App/Feature -> App/Feature/Slice/Slice.Validators [same Feature Slice a] Allow Internal
 App/Feature -> App/Feature/Slice/Slice.Validators [same Feature Slice b] Allow Internal
 App/Feature -> App/Feature/Slice/Slice.Validators [other Feature Slice a] Deny
@@ -1489,11 +1379,10 @@ App/Feature/Module.Settings -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Feature/Module.Settings -> App/Plugin/Events [any] Deny
 App/Feature/Module.Settings -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Feature/Module.Settings -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Module.Settings -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Module.Settings -> App/Plugin/Commands [any] Deny
 App/Feature/Module.Settings -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Feature/Module.Settings -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Module.Settings -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Module.Settings -> App/Plugin/Hooks [any] Deny
 App/Feature/Module.Settings -> App/Feature [same Feature] Allow Internal
 App/Feature/Module.Settings -> App/Feature [other Feature] Deny
 App/Feature/Module.Settings -> App/Feature/Module.Settings [any] Deny
@@ -1535,14 +1424,10 @@ App/Feature/Module.Settings -> App/Feature/Slice/Commands.Handlers [same Feature
 App/Feature/Module.Settings -> App/Feature/Slice/Commands.Handlers [same Feature Slice b] Allow Internal
 App/Feature/Module.Settings -> App/Feature/Slice/Commands.Handlers [other Feature Slice a] Deny
 App/Feature/Module.Settings -> App/Feature/Slice/Commands.Handlers [other Feature Slice b] Deny
-App/Feature/Module.Settings -> App/Feature/Slice/Events.Hooks [same Feature Slice a] Allow Internal
-App/Feature/Module.Settings -> App/Feature/Slice/Events.Hooks [same Feature Slice b] Allow Internal
-App/Feature/Module.Settings -> App/Feature/Slice/Events.Hooks [other Feature Slice a] Deny
-App/Feature/Module.Settings -> App/Feature/Slice/Events.Hooks [other Feature Slice b] Deny
-App/Feature/Module.Settings -> App/Feature/Slice/Commands.Hooks [same Feature Slice a] Allow Internal
-App/Feature/Module.Settings -> App/Feature/Slice/Commands.Hooks [same Feature Slice b] Allow Internal
-App/Feature/Module.Settings -> App/Feature/Slice/Commands.Hooks [other Feature Slice a] Deny
-App/Feature/Module.Settings -> App/Feature/Slice/Commands.Hooks [other Feature Slice b] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Hooks [same Feature Slice a] Allow Internal
+App/Feature/Module.Settings -> App/Feature/Slice/Hooks [same Feature Slice b] Allow Internal
+App/Feature/Module.Settings -> App/Feature/Slice/Hooks [other Feature Slice a] Deny
+App/Feature/Module.Settings -> App/Feature/Slice/Hooks [other Feature Slice b] Deny
 App/Feature/Module.Settings -> App/Feature/Slice/Slice.Validators [same Feature Slice a] Allow Internal
 App/Feature/Module.Settings -> App/Feature/Slice/Slice.Validators [same Feature Slice b] Allow Internal
 App/Feature/Module.Settings -> App/Feature/Slice/Slice.Validators [other Feature Slice a] Deny
@@ -1587,11 +1472,10 @@ App/Feature/Domain -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Feature/Domain -> App/Plugin/Events [any] Deny
 App/Feature/Domain -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Feature/Domain -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Domain -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Domain -> App/Plugin/Commands [any] Deny
 App/Feature/Domain -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Feature/Domain -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Domain -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Domain -> App/Plugin/Hooks [any] Deny
 App/Feature/Domain -> App/Feature [any] Deny
 App/Feature/Domain -> App/Feature/Module.Settings [any] Deny
 App/Feature/Domain -> App/Feature/Domain [any] Deny
@@ -1606,8 +1490,7 @@ App/Feature/Domain -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Feature/Domain -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Domain -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Domain -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Domain -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Domain -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Domain -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Domain -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Domain -> Definition [any] Deny
 App/Feature/Domain -> Core [any] Deny
@@ -1649,11 +1532,10 @@ App/Feature/Domain/Domain.Shared -> App/Plugin/Requests/Requests.Handlers [any] 
 App/Feature/Domain/Domain.Shared -> App/Plugin/Events [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Domain/Domain.Shared -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Commands [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Domain/Domain.Shared -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Domain/Domain.Shared -> App/Plugin/Hooks [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature/Module.Settings [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature/Domain [any] Deny
@@ -1668,8 +1550,7 @@ App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Commands.Contracts [any] D
 App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Domain/Domain.Shared -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Domain/Domain.Shared -> Definition [any] Deny
 App/Feature/Domain/Domain.Shared -> Core [any] Deny
@@ -1711,11 +1592,10 @@ App/Feature/Infrastructure -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Feature/Infrastructure -> App/Plugin/Events [any] Allow Public
 App/Feature/Infrastructure -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Feature/Infrastructure -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Infrastructure -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Infrastructure -> App/Plugin/Commands [any] Allow Public
 App/Feature/Infrastructure -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Feature/Infrastructure -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Infrastructure -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Infrastructure -> App/Plugin/Hooks [any] Deny
 App/Feature/Infrastructure -> App/Feature [any] Deny
 App/Feature/Infrastructure -> App/Feature/Module.Settings [any] Deny
 App/Feature/Infrastructure -> App/Feature/Domain [same Feature] Allow Public
@@ -1731,8 +1611,7 @@ App/Feature/Infrastructure -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Feature/Infrastructure -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Infrastructure -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Infrastructure -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Infrastructure -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Infrastructure -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Infrastructure -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Infrastructure -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Infrastructure -> Definition [any] Deny
 App/Feature/Infrastructure -> Core [any] Deny
@@ -1774,11 +1653,10 @@ App/Feature/Presenters -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Feature/Presenters -> App/Plugin/Events [any] Deny
 App/Feature/Presenters -> App/Plugin/Events/Events.Contracts [any] Allow Internal
 App/Feature/Presenters -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Presenters -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Presenters -> App/Plugin/Commands [any] Deny
 App/Feature/Presenters -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Presenters -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Presenters -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Presenters -> App/Plugin/Hooks [any] Deny
 App/Feature/Presenters -> App/Feature [any] Deny
 App/Feature/Presenters -> App/Feature/Module.Settings [any] Deny
 App/Feature/Presenters -> App/Feature/Domain [any] Deny
@@ -1803,8 +1681,7 @@ App/Feature/Presenters -> App/Feature/Slice/Commands.Contracts [other Feature Sl
 App/Feature/Presenters -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Presenters -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Presenters -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Presenters -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Presenters -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Presenters -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Presenters -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Presenters -> Definition [any] Deny
 App/Feature/Presenters -> Core [any] Deny
@@ -1846,11 +1723,10 @@ App/Feature/Slice.Shared -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Feature/Slice.Shared -> App/Plugin/Events [any] Deny
 App/Feature/Slice.Shared -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice.Shared -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Slice.Shared -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Slice.Shared -> App/Plugin/Commands [any] Deny
 App/Feature/Slice.Shared -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice.Shared -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Slice.Shared -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Slice.Shared -> App/Plugin/Hooks [any] Deny
 App/Feature/Slice.Shared -> App/Feature [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Domain [any] Deny
@@ -1865,8 +1741,7 @@ App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Slice.Shared -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Slice.Shared -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Slice.Shared -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice.Shared -> Definition [any] Deny
 App/Feature/Slice.Shared -> Core [any] Deny
@@ -1908,11 +1783,10 @@ App/Feature/Slice -> App/Plugin/Requests/Requests.Handlers [any] Deny
 App/Feature/Slice -> App/Plugin/Events [any] Deny
 App/Feature/Slice -> App/Plugin/Events/Events.Contracts [any] Deny
 App/Feature/Slice -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Slice -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Slice -> App/Plugin/Commands [any] Deny
 App/Feature/Slice -> App/Plugin/Commands/Commands.Contracts [any] Deny
 App/Feature/Slice -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Slice -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Slice -> App/Plugin/Hooks [any] Deny
 App/Feature/Slice -> App/Feature [any] Deny
 App/Feature/Slice -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice -> App/Feature/Domain [any] Deny
@@ -1928,8 +1802,7 @@ App/Feature/Slice -> App/Feature/Slice/Commands.Contracts [any] Deny
 App/Feature/Slice -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Slice -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Slice -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Slice -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Slice -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Slice -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Slice -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice -> Definition [any] Deny
 App/Feature/Slice -> Core [any] Deny
@@ -1971,11 +1844,10 @@ App/Feature/Slice/Requests.Contracts -> App/Plugin/Requests/Requests.Handlers [a
 App/Feature/Slice/Requests.Contracts -> App/Plugin/Events [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice/Requests.Contracts -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Slice/Requests.Contracts -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Plugin/Commands [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice/Requests.Contracts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Slice/Requests.Contracts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Slice/Requests.Contracts -> App/Plugin/Hooks [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Feature [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Feature/Domain [any] Deny
@@ -1997,8 +1869,7 @@ App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Commands.Contracts [ot
 App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Slice/Requests.Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice/Requests.Contracts -> Definition [any] Deny
 App/Feature/Slice/Requests.Contracts -> Core [any] Deny
@@ -2040,11 +1911,10 @@ App/Feature/Slice/Events.Contracts -> App/Plugin/Requests/Requests.Handlers [any
 App/Feature/Slice/Events.Contracts -> App/Plugin/Events [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice/Events.Contracts -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Slice/Events.Contracts -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Plugin/Commands [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice/Events.Contracts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Slice/Events.Contracts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Slice/Events.Contracts -> App/Plugin/Hooks [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Feature [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Feature/Domain [any] Deny
@@ -2066,8 +1936,7 @@ App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Commands.Contracts [othe
 App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Slice/Events.Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice/Events.Contracts -> Definition [any] Deny
 App/Feature/Slice/Events.Contracts -> Core [any] Deny
@@ -2109,11 +1978,10 @@ App/Feature/Slice/Commands.Contracts -> App/Plugin/Requests/Requests.Handlers [a
 App/Feature/Slice/Commands.Contracts -> App/Plugin/Events [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice/Commands.Contracts -> App/Plugin/Events/Events.Handlers [any] Deny
-App/Feature/Slice/Commands.Contracts -> App/Plugin/Events/Events.Hooks [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Plugin/Commands [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice/Commands.Contracts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-App/Feature/Slice/Commands.Contracts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+App/Feature/Slice/Commands.Contracts -> App/Plugin/Hooks [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Feature [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Feature/Domain [any] Deny
@@ -2135,8 +2003,7 @@ App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Commands.Contracts [an
 App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Requests.Handlers [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Events.Handlers [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Commands.Hooks [any] Deny
+App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Hooks [any] Deny
 App/Feature/Slice/Commands.Contracts -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice/Commands.Contracts -> Definition [any] Deny
 App/Feature/Slice/Commands.Contracts -> Core [any] Deny
@@ -2178,11 +2045,10 @@ App/Feature/Slice/Requests.Handlers -> App/Plugin/Requests/Requests.Handlers [an
 App/Feature/Slice/Requests.Handlers -> App/Plugin/Events [any] Deny
 App/Feature/Slice/Requests.Handlers -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice/Requests.Handlers -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Feature/Slice/Requests.Handlers -> App/Plugin/Events/Events.Hooks [any] Allow Public
 App/Feature/Slice/Requests.Handlers -> App/Plugin/Commands [any] Deny
 App/Feature/Slice/Requests.Handlers -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice/Requests.Handlers -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Feature/Slice/Requests.Handlers -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
+App/Feature/Slice/Requests.Handlers -> App/Plugin/Hooks [any] Allow Public
 App/Feature/Slice/Requests.Handlers -> App/Feature [any] Deny
 App/Feature/Slice/Requests.Handlers -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Requests.Handlers -> App/Feature/Domain [same Feature] Allow Internal
@@ -2210,14 +2076,10 @@ App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Handlers [same
 App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Handlers [same Feature other Slice] Deny
 App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Handlers [other Feature same Slice] Deny
 App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Events.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Events.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Events.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Events.Hooks [other Feature other Slice] Deny
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Commands.Hooks [other Feature other Slice] Deny
+App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Hooks [same Feature same Slice] Allow Public
+App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Hooks [same Feature other Slice] Deny
+App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Hooks [other Feature same Slice] Deny
+App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Hooks [other Feature other Slice] Deny
 App/Feature/Slice/Requests.Handlers -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice/Requests.Handlers -> Definition [any] Deny
 App/Feature/Slice/Requests.Handlers -> Core [any] Deny
@@ -2259,11 +2121,10 @@ App/Feature/Slice/Events.Handlers -> App/Plugin/Requests/Requests.Handlers [any]
 App/Feature/Slice/Events.Handlers -> App/Plugin/Events [any] Deny
 App/Feature/Slice/Events.Handlers -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice/Events.Handlers -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Feature/Slice/Events.Handlers -> App/Plugin/Events/Events.Hooks [any] Allow Public
 App/Feature/Slice/Events.Handlers -> App/Plugin/Commands [any] Deny
 App/Feature/Slice/Events.Handlers -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice/Events.Handlers -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Feature/Slice/Events.Handlers -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
+App/Feature/Slice/Events.Handlers -> App/Plugin/Hooks [any] Allow Public
 App/Feature/Slice/Events.Handlers -> App/Feature [any] Deny
 App/Feature/Slice/Events.Handlers -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Events.Handlers -> App/Feature/Domain [same Feature] Allow Internal
@@ -2288,14 +2149,10 @@ App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Handlers [same F
 App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Handlers [same Feature other Slice] Deny
 App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Handlers [other Feature same Slice] Deny
 App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Events.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Events.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Events.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Events.Hooks [other Feature other Slice] Deny
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Commands.Hooks [other Feature other Slice] Deny
+App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Hooks [same Feature same Slice] Allow Public
+App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Hooks [same Feature other Slice] Deny
+App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Hooks [other Feature same Slice] Deny
+App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Hooks [other Feature other Slice] Deny
 App/Feature/Slice/Events.Handlers -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice/Events.Handlers -> Definition [any] Deny
 App/Feature/Slice/Events.Handlers -> Core [any] Deny
@@ -2337,11 +2194,10 @@ App/Feature/Slice/Commands.Handlers -> App/Plugin/Requests/Requests.Handlers [an
 App/Feature/Slice/Commands.Handlers -> App/Plugin/Events [any] Deny
 App/Feature/Slice/Commands.Handlers -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Feature/Slice/Commands.Handlers -> App/Plugin/Events/Events.Hooks [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> App/Plugin/Commands [any] Deny
 App/Feature/Slice/Commands.Handlers -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Feature/Slice/Commands.Handlers -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
+App/Feature/Slice/Commands.Handlers -> App/Plugin/Hooks [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> App/Feature [any] Deny
 App/Feature/Slice/Commands.Handlers -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Commands.Handlers -> App/Feature/Domain [same Feature] Allow Internal
@@ -2369,14 +2225,10 @@ App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Events.Handlers [same F
 App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Events.Handlers [other Feature same Slice] Deny
 App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Events.Handlers [other Feature other Slice] Deny
 App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Commands.Handlers [any] Deny
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Events.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Events.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Events.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Events.Hooks [other Feature other Slice] Deny
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Commands.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Commands.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Commands.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Commands.Hooks [other Feature other Slice] Deny
+App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Hooks [same Feature same Slice] Allow Public
+App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Hooks [same Feature other Slice] Deny
+App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Hooks [other Feature same Slice] Deny
+App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Hooks [other Feature other Slice] Deny
 App/Feature/Slice/Commands.Handlers -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice/Commands.Handlers -> Definition [any] Deny
 App/Feature/Slice/Commands.Handlers -> Core [any] Deny
@@ -2401,168 +2253,82 @@ App/Feature/Slice/Commands.Handlers -> Kernel/Events [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> Kernel/Commands [any] Allow Public
 App/Feature/Slice/Commands.Handlers -> Kernel/Views [any] Deny
 App/Feature/Slice/Commands.Handlers -> UmpireLibraries [any] Deny
-App/Feature/Slice/Events.Hooks -> App [any] Deny
-App/Feature/Slice/Events.Hooks -> App/MessagesComponent [any] Deny
-App/Feature/Slice/Events.Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Host [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Pack [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Plugin/Module.Settings [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Plugin/Domain [any] Allow Internal
-App/Feature/Slice/Events.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
-App/Feature/Slice/Events.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
-App/Feature/Slice/Events.Hooks -> App/Plugin/Presenters [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Plugin/Requests [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Plugin/Requests/Requests.Contracts [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin/Requests/Requests.Handlers [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin/Events [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Plugin/Events/Events.Contracts [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin/Events/Events.Hooks [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin/Commands [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Module.Settings [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Domain [same Feature] Allow Internal
-App/Feature/Slice/Events.Hooks -> App/Feature/Domain [other Feature] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
-App/Feature/Slice/Events.Hooks -> App/Feature/Domain/Domain.Shared [other Feature] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Infrastructure [same Feature] Allow Internal
-App/Feature/Slice/Events.Hooks -> App/Feature/Infrastructure [other Feature] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Presenters [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice.Shared [same Feature] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice.Shared [other Feature] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Contracts [same Feature same Slice] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Contracts [same Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Contracts [other Feature same Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Contracts [other Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Events.Contracts [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Contracts [any] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Handlers [same Feature same Slice] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Handlers [same Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Handlers [other Feature same Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Requests.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Events.Handlers [same Feature same Slice] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Events.Handlers [same Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Events.Handlers [other Feature same Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Events.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Handlers [same Feature same Slice] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Handlers [same Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Handlers [other Feature same Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Events.Hooks [any] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Commands.Hooks [other Feature other Slice] Deny
-App/Feature/Slice/Events.Hooks -> App/Feature/Slice/Slice.Validators [any] Deny
-App/Feature/Slice/Events.Hooks -> Definition [any] Deny
-App/Feature/Slice/Events.Hooks -> Core [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.App [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Kernels [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/Hosts [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Operations [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Messages [any] Allow Public
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Modules [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Scan [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Services [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Utility [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Analyzers [any] Deny
-App/Feature/Slice/Events.Hooks -> Core/KernelParts.Markers [any] Deny
-App/Feature/Slice/Events.Hooks -> Views [any] Deny
-App/Feature/Slice/Events.Hooks -> Kernel [any] Deny
-App/Feature/Slice/Events.Hooks -> Kernel/Domain [any] Allow Internal
-App/Feature/Slice/Events.Hooks -> Kernel/Infrastructure [any] Allow Internal
-App/Feature/Slice/Events.Hooks -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Events.Hooks -> Kernel/Requests [any] Allow Public
-App/Feature/Slice/Events.Hooks -> Kernel/Events [any] Allow Public
-App/Feature/Slice/Events.Hooks -> Kernel/Commands [any] Allow Public
-App/Feature/Slice/Events.Hooks -> Kernel/Views [any] Deny
-App/Feature/Slice/Events.Hooks -> UmpireLibraries [any] Deny
-App/Feature/Slice/Commands.Hooks -> App [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/MessagesComponent [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Host [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Pack [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Module.Settings [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Domain [any] Allow Internal
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Infrastructure [any] Allow Internal
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Presenters [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Requests [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Requests/Requests.Contracts [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Requests/Requests.Handlers [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Events [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Events/Events.Contracts [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Events/Events.Hooks [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Commands [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Module.Settings [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Domain [same Feature] Allow Internal
-App/Feature/Slice/Commands.Hooks -> App/Feature/Domain [other Feature] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
-App/Feature/Slice/Commands.Hooks -> App/Feature/Domain/Domain.Shared [other Feature] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Infrastructure [same Feature] Allow Internal
-App/Feature/Slice/Commands.Hooks -> App/Feature/Infrastructure [other Feature] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Presenters [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice.Shared [same Feature] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice.Shared [other Feature] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Contracts [same Feature same Slice] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Contracts [same Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Contracts [other Feature same Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Contracts [other Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Contracts [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Commands.Contracts [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Handlers [same Feature same Slice] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Handlers [same Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Handlers [other Feature same Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Requests.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Handlers [same Feature same Slice] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Handlers [same Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Handlers [other Feature same Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Commands.Handlers [same Feature same Slice] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Commands.Handlers [same Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Commands.Handlers [other Feature same Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Commands.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Events.Hooks [other Feature other Slice] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Commands.Hooks [any] Deny
-App/Feature/Slice/Commands.Hooks -> App/Feature/Slice/Slice.Validators [any] Deny
-App/Feature/Slice/Commands.Hooks -> Definition [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.App [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Kernels [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/Hosts [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Operations [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Messages [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Modules [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Scan [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Services [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Utility [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Analyzers [any] Deny
-App/Feature/Slice/Commands.Hooks -> Core/KernelParts.Markers [any] Deny
-App/Feature/Slice/Commands.Hooks -> Views [any] Deny
-App/Feature/Slice/Commands.Hooks -> Kernel [any] Deny
-App/Feature/Slice/Commands.Hooks -> Kernel/Domain [any] Allow Internal
-App/Feature/Slice/Commands.Hooks -> Kernel/Infrastructure [any] Allow Internal
-App/Feature/Slice/Commands.Hooks -> Kernel/Presenters [any] Deny
-App/Feature/Slice/Commands.Hooks -> Kernel/Requests [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> Kernel/Events [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> Kernel/Commands [any] Allow Public
-App/Feature/Slice/Commands.Hooks -> Kernel/Views [any] Deny
-App/Feature/Slice/Commands.Hooks -> UmpireLibraries [any] Deny
+App/Feature/Slice/Hooks -> App [any] Deny
+App/Feature/Slice/Hooks -> App/MessagesComponent [any] Deny
+App/Feature/Slice/Hooks -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
+App/Feature/Slice/Hooks -> App/Host [any] Deny
+App/Feature/Slice/Hooks -> App/Pack [any] Allow Public
+App/Feature/Slice/Hooks -> App/Plugin [any] Deny
+App/Feature/Slice/Hooks -> App/Plugin/Module.Settings [any] Deny
+App/Feature/Slice/Hooks -> App/Plugin/Domain [any] Allow Internal
+App/Feature/Slice/Hooks -> App/Plugin/Domain/Domain.Shared [any] Allow Internal
+App/Feature/Slice/Hooks -> App/Plugin/Infrastructure [any] Allow Internal
+App/Feature/Slice/Hooks -> App/Plugin/Presenters [any] Deny
+App/Feature/Slice/Hooks -> App/Plugin/Requests [any] Deny
+App/Feature/Slice/Hooks -> App/Plugin/Requests/Requests.Contracts [any] Allow Public
+App/Feature/Slice/Hooks -> App/Plugin/Requests/Requests.Handlers [any] Allow Public
+App/Feature/Slice/Hooks -> App/Plugin/Events [any] Deny
+App/Feature/Slice/Hooks -> App/Plugin/Events/Events.Contracts [any] Allow Public
+App/Feature/Slice/Hooks -> App/Plugin/Events/Events.Handlers [any] Allow Public
+App/Feature/Slice/Hooks -> App/Plugin/Commands [any] Deny
+App/Feature/Slice/Hooks -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
+App/Feature/Slice/Hooks -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
+App/Feature/Slice/Hooks -> App/Plugin/Hooks [any] Allow Public
+App/Feature/Slice/Hooks -> App/Feature [any] Deny
+App/Feature/Slice/Hooks -> App/Feature/Module.Settings [any] Deny
+App/Feature/Slice/Hooks -> App/Feature/Domain [same Feature] Allow Internal
+App/Feature/Slice/Hooks -> App/Feature/Domain [other Feature] Deny
+App/Feature/Slice/Hooks -> App/Feature/Domain/Domain.Shared [same Feature] Allow Internal
+App/Feature/Slice/Hooks -> App/Feature/Domain/Domain.Shared [other Feature] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Infrastructure [same Feature] Allow Internal
+App/Feature/Slice/Hooks -> App/Feature/Infrastructure [other Feature] Deny
+App/Feature/Slice/Hooks -> App/Feature/Presenters [any] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice.Shared [same Feature] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Slice.Shared [other Feature] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice [any] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Contracts [same Feature same Slice] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Contracts [same Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Contracts [other Feature same Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Contracts [other Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Events.Contracts [any] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Slice/Commands.Contracts [any] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Handlers [same Feature same Slice] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Handlers [same Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Handlers [other Feature same Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Requests.Handlers [other Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Events.Handlers [same Feature same Slice] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Slice/Events.Handlers [same Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Events.Handlers [other Feature same Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Events.Handlers [other Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Commands.Handlers [same Feature same Slice] Allow Public
+App/Feature/Slice/Hooks -> App/Feature/Slice/Commands.Handlers [same Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Commands.Handlers [other Feature same Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Commands.Handlers [other Feature other Slice] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Hooks [any] Deny
+App/Feature/Slice/Hooks -> App/Feature/Slice/Slice.Validators [any] Deny
+App/Feature/Slice/Hooks -> Definition [any] Deny
+App/Feature/Slice/Hooks -> Core [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.App [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Kernels [any] Deny
+App/Feature/Slice/Hooks -> Core/Hosts [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Operations [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Messages [any] Allow Public
+App/Feature/Slice/Hooks -> Core/KernelParts.Modules [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Scan [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Services [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Utility [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Analyzers [any] Deny
+App/Feature/Slice/Hooks -> Core/KernelParts.Markers [any] Deny
+App/Feature/Slice/Hooks -> Views [any] Deny
+App/Feature/Slice/Hooks -> Kernel [any] Deny
+App/Feature/Slice/Hooks -> Kernel/Domain [any] Allow Internal
+App/Feature/Slice/Hooks -> Kernel/Infrastructure [any] Allow Internal
+App/Feature/Slice/Hooks -> Kernel/Presenters [any] Deny
+App/Feature/Slice/Hooks -> Kernel/Requests [any] Allow Public
+App/Feature/Slice/Hooks -> Kernel/Events [any] Allow Public
+App/Feature/Slice/Hooks -> Kernel/Commands [any] Allow Public
+App/Feature/Slice/Hooks -> Kernel/Views [any] Deny
+App/Feature/Slice/Hooks -> UmpireLibraries [any] Deny
 App/Feature/Slice/Slice.Validators -> App [any] Deny
 App/Feature/Slice/Slice.Validators -> App/MessagesComponent [any] Deny
 App/Feature/Slice/Slice.Validators -> App/MessagesComponent/MessagesParts.Contracts [any] Allow Public
@@ -2580,11 +2346,10 @@ App/Feature/Slice/Slice.Validators -> App/Plugin/Requests/Requests.Handlers [any
 App/Feature/Slice/Slice.Validators -> App/Plugin/Events [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Plugin/Events/Events.Contracts [any] Allow Public
 App/Feature/Slice/Slice.Validators -> App/Plugin/Events/Events.Handlers [any] Allow Public
-App/Feature/Slice/Slice.Validators -> App/Plugin/Events/Events.Hooks [any] Allow Public
 App/Feature/Slice/Slice.Validators -> App/Plugin/Commands [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 App/Feature/Slice/Slice.Validators -> App/Plugin/Commands/Commands.Handlers [any] Allow Public
-App/Feature/Slice/Slice.Validators -> App/Plugin/Commands/Commands.Hooks [any] Allow Public
+App/Feature/Slice/Slice.Validators -> App/Plugin/Hooks [any] Allow Public
 App/Feature/Slice/Slice.Validators -> App/Feature [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature/Module.Settings [any] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature/Domain [same Feature] Allow Internal
@@ -2619,14 +2384,10 @@ App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Handlers [same 
 App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Handlers [same Feature other Slice] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Handlers [other Feature same Slice] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Handlers [other Feature other Slice] Deny
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Events.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Events.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Events.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Events.Hooks [other Feature other Slice] Deny
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Hooks [same Feature same Slice] Allow Public
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Hooks [same Feature other Slice] Deny
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Hooks [other Feature same Slice] Deny
-App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Commands.Hooks [other Feature other Slice] Deny
+App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Hooks [same Feature same Slice] Allow Public
+App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Hooks [same Feature other Slice] Deny
+App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Hooks [other Feature same Slice] Deny
+App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Hooks [other Feature other Slice] Deny
 App/Feature/Slice/Slice.Validators -> App/Feature/Slice/Slice.Validators [any] Deny
 App/Feature/Slice/Slice.Validators -> Definition [any] Deny
 App/Feature/Slice/Slice.Validators -> Core [any] Deny
@@ -2668,11 +2429,10 @@ Definition -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Definition -> App/Plugin/Events [any] Deny
 Definition -> App/Plugin/Events/Events.Contracts [any] Deny
 Definition -> App/Plugin/Events/Events.Handlers [any] Deny
-Definition -> App/Plugin/Events/Events.Hooks [any] Deny
 Definition -> App/Plugin/Commands [any] Deny
 Definition -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Definition -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Definition -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Definition -> App/Plugin/Hooks [any] Deny
 Definition -> App/Feature [any] Deny
 Definition -> App/Feature/Module.Settings [any] Deny
 Definition -> App/Feature/Domain [any] Deny
@@ -2687,8 +2447,7 @@ Definition -> App/Feature/Slice/Commands.Contracts [any] Deny
 Definition -> App/Feature/Slice/Requests.Handlers [any] Deny
 Definition -> App/Feature/Slice/Events.Handlers [any] Deny
 Definition -> App/Feature/Slice/Commands.Handlers [any] Deny
-Definition -> App/Feature/Slice/Events.Hooks [any] Deny
-Definition -> App/Feature/Slice/Commands.Hooks [any] Deny
+Definition -> App/Feature/Slice/Hooks [any] Deny
 Definition -> App/Feature/Slice/Slice.Validators [any] Deny
 Definition -> Core [any] Allow Public
 Definition -> Core/KernelParts.App [any] Allow Public
@@ -2729,11 +2488,10 @@ Core -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core -> App/Plugin/Events [any] Deny
 Core -> App/Plugin/Events/Events.Contracts [any] Deny
 Core -> App/Plugin/Events/Events.Handlers [any] Deny
-Core -> App/Plugin/Events/Events.Hooks [any] Deny
 Core -> App/Plugin/Commands [any] Deny
 Core -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core -> App/Plugin/Hooks [any] Deny
 Core -> App/Feature [any] Deny
 Core -> App/Feature/Module.Settings [any] Deny
 Core -> App/Feature/Domain [any] Deny
@@ -2748,8 +2506,7 @@ Core -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core -> App/Feature/Slice/Events.Handlers [any] Deny
 Core -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core -> App/Feature/Slice/Events.Hooks [any] Deny
-Core -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core -> App/Feature/Slice/Hooks [any] Deny
 Core -> App/Feature/Slice/Slice.Validators [any] Deny
 Core -> Definition [any] Deny
 Core -> Core/KernelParts.App [any] Allow Public
@@ -2790,11 +2547,10 @@ Core/KernelParts.App -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.App -> App/Plugin/Events [any] Deny
 Core/KernelParts.App -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.App -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.App -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.App -> App/Plugin/Commands [any] Deny
 Core/KernelParts.App -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.App -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.App -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.App -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.App -> App/Feature [any] Deny
 Core/KernelParts.App -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.App -> App/Feature/Domain [any] Deny
@@ -2809,8 +2565,7 @@ Core/KernelParts.App -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.App -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.App -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.App -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.App -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.App -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.App -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.App -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.App -> Definition [any] Deny
 Core/KernelParts.App -> Core [any] Allow Public
@@ -2851,11 +2606,10 @@ Core/KernelParts.Kernels -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Events [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Kernels -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Kernels -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Kernels -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Kernels -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Kernels -> App/Feature [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Domain [any] Deny
@@ -2870,8 +2624,7 @@ Core/KernelParts.Kernels -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Kernels -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Kernels -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Kernels -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Kernels -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Kernels -> Definition [any] Deny
 Core/KernelParts.Kernels -> Core [any] Allow Public
@@ -2912,11 +2665,10 @@ Core/Hosts -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/Hosts -> App/Plugin/Events [any] Deny
 Core/Hosts -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/Hosts -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/Hosts -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/Hosts -> App/Plugin/Commands [any] Deny
 Core/Hosts -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/Hosts -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/Hosts -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/Hosts -> App/Plugin/Hooks [any] Deny
 Core/Hosts -> App/Feature [any] Deny
 Core/Hosts -> App/Feature/Module.Settings [any] Deny
 Core/Hosts -> App/Feature/Domain [any] Deny
@@ -2931,8 +2683,7 @@ Core/Hosts -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/Hosts -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/Hosts -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/Hosts -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/Hosts -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/Hosts -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/Hosts -> App/Feature/Slice/Hooks [any] Deny
 Core/Hosts -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/Hosts -> Definition [any] Deny
 Core/Hosts -> Core [any] Allow Public
@@ -2973,11 +2724,10 @@ Core/KernelParts.Operations -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Events [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Operations -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Operations -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Operations -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Operations -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Operations -> App/Feature [any] Deny
 Core/KernelParts.Operations -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Operations -> App/Feature/Domain [any] Deny
@@ -2992,8 +2742,7 @@ Core/KernelParts.Operations -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Operations -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Operations -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Operations -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Operations -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Operations -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Operations -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Operations -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Operations -> Definition [any] Deny
 Core/KernelParts.Operations -> Core [any] Allow Public
@@ -3034,11 +2783,10 @@ Core/KernelParts.Messages -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Events [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Messages -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Messages -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Messages -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Messages -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Messages -> App/Feature [any] Deny
 Core/KernelParts.Messages -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Messages -> App/Feature/Domain [any] Deny
@@ -3053,8 +2801,7 @@ Core/KernelParts.Messages -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Messages -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Messages -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Messages -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Messages -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Messages -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Messages -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Messages -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Messages -> Definition [any] Deny
 Core/KernelParts.Messages -> Core [any] Deny
@@ -3095,11 +2842,10 @@ Core/KernelParts.Modules -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Events [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Modules -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Modules -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Modules -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Modules -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Modules -> App/Feature [any] Deny
 Core/KernelParts.Modules -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Modules -> App/Feature/Domain [any] Deny
@@ -3114,8 +2860,7 @@ Core/KernelParts.Modules -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Modules -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Modules -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Modules -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Modules -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Modules -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Modules -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Modules -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Modules -> Definition [any] Deny
 Core/KernelParts.Modules -> Core [any] Allow Public
@@ -3156,11 +2901,10 @@ Core/KernelParts.Scan -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Events [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Scan -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Scan -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Scan -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Scan -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Scan -> App/Feature [any] Deny
 Core/KernelParts.Scan -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Scan -> App/Feature/Domain [any] Deny
@@ -3175,8 +2919,7 @@ Core/KernelParts.Scan -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Scan -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Scan -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Scan -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Scan -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Scan -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Scan -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Scan -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Scan -> Definition [any] Deny
 Core/KernelParts.Scan -> Core [any] Allow Public
@@ -3217,11 +2960,10 @@ Core/KernelParts.Services -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Services -> App/Plugin/Events [any] Deny
 Core/KernelParts.Services -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Services -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Services -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Services -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Services -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Services -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Services -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Services -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Services -> App/Feature [any] Deny
 Core/KernelParts.Services -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Services -> App/Feature/Domain [any] Deny
@@ -3236,8 +2978,7 @@ Core/KernelParts.Services -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Services -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Services -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Services -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Services -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Services -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Services -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Services -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Services -> Definition [any] Deny
 Core/KernelParts.Services -> Core [any] Allow Public
@@ -3278,11 +3019,10 @@ Core/KernelParts.Utility -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Events [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Utility -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Utility -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Utility -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Utility -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Utility -> App/Feature [any] Deny
 Core/KernelParts.Utility -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Utility -> App/Feature/Domain [any] Deny
@@ -3297,8 +3037,7 @@ Core/KernelParts.Utility -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Utility -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Utility -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Utility -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Utility -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Utility -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Utility -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Utility -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Utility -> Definition [any] Deny
 Core/KernelParts.Utility -> Core [any] Allow Public
@@ -3339,11 +3078,10 @@ Core/KernelParts.Analyzers -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Events [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Analyzers -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Analyzers -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Analyzers -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Analyzers -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Analyzers -> App/Feature [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Domain [any] Deny
@@ -3358,8 +3096,7 @@ Core/KernelParts.Analyzers -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Analyzers -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Analyzers -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Analyzers -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Analyzers -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Analyzers -> Definition [any] Deny
 Core/KernelParts.Analyzers -> Core [any] Allow Public
@@ -3400,11 +3137,10 @@ Core/KernelParts.Markers -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Events [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Events/Events.Contracts [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Events/Events.Handlers [any] Deny
-Core/KernelParts.Markers -> App/Plugin/Events/Events.Hooks [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Commands [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Core/KernelParts.Markers -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Core/KernelParts.Markers -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Core/KernelParts.Markers -> App/Plugin/Hooks [any] Deny
 Core/KernelParts.Markers -> App/Feature [any] Deny
 Core/KernelParts.Markers -> App/Feature/Module.Settings [any] Deny
 Core/KernelParts.Markers -> App/Feature/Domain [any] Deny
@@ -3419,8 +3155,7 @@ Core/KernelParts.Markers -> App/Feature/Slice/Commands.Contracts [any] Deny
 Core/KernelParts.Markers -> App/Feature/Slice/Requests.Handlers [any] Deny
 Core/KernelParts.Markers -> App/Feature/Slice/Events.Handlers [any] Deny
 Core/KernelParts.Markers -> App/Feature/Slice/Commands.Handlers [any] Deny
-Core/KernelParts.Markers -> App/Feature/Slice/Events.Hooks [any] Deny
-Core/KernelParts.Markers -> App/Feature/Slice/Commands.Hooks [any] Deny
+Core/KernelParts.Markers -> App/Feature/Slice/Hooks [any] Deny
 Core/KernelParts.Markers -> App/Feature/Slice/Slice.Validators [any] Deny
 Core/KernelParts.Markers -> Definition [any] Deny
 Core/KernelParts.Markers -> Core [any] Allow Public
@@ -3461,11 +3196,10 @@ Views -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Views -> App/Plugin/Events [any] Deny
 Views -> App/Plugin/Events/Events.Contracts [any] Deny
 Views -> App/Plugin/Events/Events.Handlers [any] Deny
-Views -> App/Plugin/Events/Events.Hooks [any] Deny
 Views -> App/Plugin/Commands [any] Deny
 Views -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Views -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Views -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Views -> App/Plugin/Hooks [any] Deny
 Views -> App/Feature [any] Deny
 Views -> App/Feature/Module.Settings [any] Deny
 Views -> App/Feature/Domain [any] Deny
@@ -3480,8 +3214,7 @@ Views -> App/Feature/Slice/Commands.Contracts [any] Deny
 Views -> App/Feature/Slice/Requests.Handlers [any] Deny
 Views -> App/Feature/Slice/Events.Handlers [any] Deny
 Views -> App/Feature/Slice/Commands.Handlers [any] Deny
-Views -> App/Feature/Slice/Events.Hooks [any] Deny
-Views -> App/Feature/Slice/Commands.Hooks [any] Deny
+Views -> App/Feature/Slice/Hooks [any] Deny
 Views -> App/Feature/Slice/Slice.Validators [any] Deny
 Views -> Definition [any] Deny
 Views -> Core [any] Deny
@@ -3522,11 +3255,10 @@ Kernel -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel -> App/Plugin/Events [any] Deny
 Kernel -> App/Plugin/Events/Events.Contracts [any] Deny
 Kernel -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel -> App/Plugin/Commands [any] Deny
 Kernel -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Kernel -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel -> App/Plugin/Hooks [any] Deny
 Kernel -> App/Feature [any] Deny
 Kernel -> App/Feature/Module.Settings [any] Deny
 Kernel -> App/Feature/Domain [any] Deny
@@ -3541,8 +3273,7 @@ Kernel -> App/Feature/Slice/Commands.Contracts [any] Deny
 Kernel -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel -> App/Feature/Slice/Hooks [any] Deny
 Kernel -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel -> Definition [any] Deny
 Kernel -> Core [any] Allow Public
@@ -3583,11 +3314,10 @@ Kernel/Domain -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel/Domain -> App/Plugin/Events [any] Deny
 Kernel/Domain -> App/Plugin/Events/Events.Contracts [any] Deny
 Kernel/Domain -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel/Domain -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel/Domain -> App/Plugin/Commands [any] Deny
 Kernel/Domain -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Kernel/Domain -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel/Domain -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel/Domain -> App/Plugin/Hooks [any] Deny
 Kernel/Domain -> App/Feature [any] Deny
 Kernel/Domain -> App/Feature/Module.Settings [any] Deny
 Kernel/Domain -> App/Feature/Domain [any] Allow Public
@@ -3602,8 +3332,7 @@ Kernel/Domain -> App/Feature/Slice/Commands.Contracts [any] Deny
 Kernel/Domain -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel/Domain -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel/Domain -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel/Domain -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel/Domain -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel/Domain -> App/Feature/Slice/Hooks [any] Deny
 Kernel/Domain -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel/Domain -> Definition [any] Deny
 Kernel/Domain -> Core [any] Allow Public
@@ -3644,11 +3373,10 @@ Kernel/Infrastructure -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel/Infrastructure -> App/Plugin/Events [any] Allow Public
 Kernel/Infrastructure -> App/Plugin/Events/Events.Contracts [any] Deny
 Kernel/Infrastructure -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel/Infrastructure -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel/Infrastructure -> App/Plugin/Commands [any] Allow Public
 Kernel/Infrastructure -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Kernel/Infrastructure -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel/Infrastructure -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel/Infrastructure -> App/Plugin/Hooks [any] Deny
 Kernel/Infrastructure -> App/Feature [any] Deny
 Kernel/Infrastructure -> App/Feature/Module.Settings [any] Deny
 Kernel/Infrastructure -> App/Feature/Domain [any] Allow Public
@@ -3663,8 +3391,7 @@ Kernel/Infrastructure -> App/Feature/Slice/Commands.Contracts [any] Deny
 Kernel/Infrastructure -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel/Infrastructure -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel/Infrastructure -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel/Infrastructure -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel/Infrastructure -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel/Infrastructure -> App/Feature/Slice/Hooks [any] Deny
 Kernel/Infrastructure -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel/Infrastructure -> Definition [any] Deny
 Kernel/Infrastructure -> Core [any] Allow Public
@@ -3705,11 +3432,10 @@ Kernel/Presenters -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel/Presenters -> App/Plugin/Events [any] Deny
 Kernel/Presenters -> App/Plugin/Events/Events.Contracts [any] Allow Internal
 Kernel/Presenters -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel/Presenters -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel/Presenters -> App/Plugin/Commands [any] Deny
 Kernel/Presenters -> App/Plugin/Commands/Commands.Contracts [any] Allow Public
 Kernel/Presenters -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel/Presenters -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel/Presenters -> App/Plugin/Hooks [any] Deny
 Kernel/Presenters -> App/Feature [any] Deny
 Kernel/Presenters -> App/Feature/Module.Settings [any] Deny
 Kernel/Presenters -> App/Feature/Domain [any] Deny
@@ -3724,8 +3450,7 @@ Kernel/Presenters -> App/Feature/Slice/Commands.Contracts [any] Allow Public
 Kernel/Presenters -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel/Presenters -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel/Presenters -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel/Presenters -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel/Presenters -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel/Presenters -> App/Feature/Slice/Hooks [any] Deny
 Kernel/Presenters -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel/Presenters -> Definition [any] Deny
 Kernel/Presenters -> Core [any] Allow Public
@@ -3766,11 +3491,10 @@ Kernel/Requests -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel/Requests -> App/Plugin/Events [any] Deny
 Kernel/Requests -> App/Plugin/Events/Events.Contracts [any] Deny
 Kernel/Requests -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel/Requests -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel/Requests -> App/Plugin/Commands [any] Deny
 Kernel/Requests -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Kernel/Requests -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel/Requests -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel/Requests -> App/Plugin/Hooks [any] Deny
 Kernel/Requests -> App/Feature [any] Deny
 Kernel/Requests -> App/Feature/Module.Settings [any] Deny
 Kernel/Requests -> App/Feature/Domain [any] Deny
@@ -3785,8 +3509,7 @@ Kernel/Requests -> App/Feature/Slice/Commands.Contracts [any] Deny
 Kernel/Requests -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel/Requests -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel/Requests -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel/Requests -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel/Requests -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel/Requests -> App/Feature/Slice/Hooks [any] Deny
 Kernel/Requests -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel/Requests -> Definition [any] Deny
 Kernel/Requests -> Core [any] Allow Public
@@ -3827,11 +3550,10 @@ Kernel/Events -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel/Events -> App/Plugin/Events [any] Allow Public
 Kernel/Events -> App/Plugin/Events/Events.Contracts [any] Deny
 Kernel/Events -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel/Events -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel/Events -> App/Plugin/Commands [any] Deny
 Kernel/Events -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Kernel/Events -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel/Events -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel/Events -> App/Plugin/Hooks [any] Deny
 Kernel/Events -> App/Feature [any] Deny
 Kernel/Events -> App/Feature/Module.Settings [any] Deny
 Kernel/Events -> App/Feature/Domain [any] Deny
@@ -3846,8 +3568,7 @@ Kernel/Events -> App/Feature/Slice/Commands.Contracts [any] Deny
 Kernel/Events -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel/Events -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel/Events -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel/Events -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel/Events -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel/Events -> App/Feature/Slice/Hooks [any] Deny
 Kernel/Events -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel/Events -> Definition [any] Deny
 Kernel/Events -> Core [any] Allow Public
@@ -3888,11 +3609,10 @@ Kernel/Commands -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel/Commands -> App/Plugin/Events [any] Deny
 Kernel/Commands -> App/Plugin/Events/Events.Contracts [any] Deny
 Kernel/Commands -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel/Commands -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel/Commands -> App/Plugin/Commands [any] Allow Public
 Kernel/Commands -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Kernel/Commands -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel/Commands -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel/Commands -> App/Plugin/Hooks [any] Deny
 Kernel/Commands -> App/Feature [any] Deny
 Kernel/Commands -> App/Feature/Module.Settings [any] Deny
 Kernel/Commands -> App/Feature/Domain [any] Deny
@@ -3907,8 +3627,7 @@ Kernel/Commands -> App/Feature/Slice/Commands.Contracts [any] Deny
 Kernel/Commands -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel/Commands -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel/Commands -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel/Commands -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel/Commands -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel/Commands -> App/Feature/Slice/Hooks [any] Deny
 Kernel/Commands -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel/Commands -> Definition [any] Deny
 Kernel/Commands -> Core [any] Allow Public
@@ -3949,11 +3668,10 @@ Kernel/Views -> App/Plugin/Requests/Requests.Handlers [any] Deny
 Kernel/Views -> App/Plugin/Events [any] Deny
 Kernel/Views -> App/Plugin/Events/Events.Contracts [any] Deny
 Kernel/Views -> App/Plugin/Events/Events.Handlers [any] Deny
-Kernel/Views -> App/Plugin/Events/Events.Hooks [any] Deny
 Kernel/Views -> App/Plugin/Commands [any] Deny
 Kernel/Views -> App/Plugin/Commands/Commands.Contracts [any] Deny
 Kernel/Views -> App/Plugin/Commands/Commands.Handlers [any] Deny
-Kernel/Views -> App/Plugin/Commands/Commands.Hooks [any] Deny
+Kernel/Views -> App/Plugin/Hooks [any] Deny
 Kernel/Views -> App/Feature [any] Deny
 Kernel/Views -> App/Feature/Module.Settings [any] Deny
 Kernel/Views -> App/Feature/Domain [any] Deny
@@ -3968,8 +3686,7 @@ Kernel/Views -> App/Feature/Slice/Commands.Contracts [any] Deny
 Kernel/Views -> App/Feature/Slice/Requests.Handlers [any] Deny
 Kernel/Views -> App/Feature/Slice/Events.Handlers [any] Deny
 Kernel/Views -> App/Feature/Slice/Commands.Handlers [any] Deny
-Kernel/Views -> App/Feature/Slice/Events.Hooks [any] Deny
-Kernel/Views -> App/Feature/Slice/Commands.Hooks [any] Deny
+Kernel/Views -> App/Feature/Slice/Hooks [any] Deny
 Kernel/Views -> App/Feature/Slice/Slice.Validators [any] Deny
 Kernel/Views -> Definition [any] Deny
 Kernel/Views -> Core [any] Allow Public
