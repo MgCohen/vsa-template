@@ -1794,7 +1794,8 @@
         "use Umpire.Messages.Handlers.CurrentEnvelope",
         "use Umpire.Messages.Handlers.EnvelopeResults",
         "use Umpire.Messages.Handlers.IAfterCall",
-        "use Umpire.Messages.Handlers.IValidation"
+        "use Umpire.Messages.Handlers.IValidation",
+        "use Umpire.Messages.Handlers.RanHook"
       ]
     },
     {
@@ -1934,6 +1935,18 @@
         "expose:internal:'claimed' System.Int32@netstandard",
         "expose:internal:'Cancel()' System.Void@netstandard",
         "use System.Threading.Interlocked@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Handlers.RanHook",
+      "paths": ["Kernel/Messages/Pipeline/RanHook.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Messages.Handlers.RanHook>",
+        "expose:public:'.ctor(Type)' System.Type@netstandard",
+        "expose:public:'Hook' System.Type@netstandard",
+        "use Umpire.Messages.Handlers.RanHook"
       ]
     },
     {

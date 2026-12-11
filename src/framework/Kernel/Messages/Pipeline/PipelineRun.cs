@@ -52,7 +52,7 @@ sealed class PipelineRun(
         envelope.Accept(await HandleAsync(envelope));
     }
 
-    Type[] NotRan(IReadOnlyList<Type> hooks) => [.. hooks.Where(ran.Add)];
+    Type[] NotRan(IReadOnlyList<Type> hooks) => [.. hooks.Where(hook => ran.Add(new RanHook(hook)))];
 
     static async Task<bool> BeforeAsync(IEnumerable<IBeforeCall> calls, Envelope envelope) {
         foreach (var call in calls) {
