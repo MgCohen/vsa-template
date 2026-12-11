@@ -91,7 +91,7 @@ public sealed class PipelineTests {
 
     [Test]
     public async Task A_fault_that_the_runner_catches_gives_a_failed_result() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>)).Runner<CatchRunner>()
+        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>)).Runner<CatchRunner>()
             .Build(scope.ServiceProvider);
 
         var result = await pipeline.SendAsync<int>(new FailCommand());
@@ -103,7 +103,7 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_synchronous_run_completes_at_once() {
-        var inline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>)).Build(scope.ServiceProvider);
+        var inline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>)).Build(scope.ServiceProvider);
 
         var sent = inline.SendAsync<int>(new StrikeCommand(3));
 
@@ -114,7 +114,7 @@ public sealed class PipelineTests {
     [Test]
     public async Task A_custom_pipeline_with_no_handler_for_the_message_falls_back() {
         using var app = new TestApp(new ArenaModule())
-            .With(services => services.AddPipeline(new PipelineBuilder<StrikeCommand>().SingleHandler().EndsRun().CallsTestHandlers().HandlersOf(typeof(FinisherHandler<>))))
+            .With(services => services.AddPipeline(new PipelineBuilder<StrikeCommand>().SingleHandler().EndsRun().HandlersOf(typeof(FinisherHandler<>))))
             .Build();
         await using var appScope = app.Services.CreateAsyncScope();
 
@@ -127,7 +127,7 @@ public sealed class PipelineTests {
 
     [Test]
     public async Task A_pipeline_runs_the_hooks_of_its_message_type_with_no_hook_base() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))
+        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);
 
         var result = await pipeline.SendAsync<int>(new StrikeCommand(5));
@@ -138,7 +138,7 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_step_is_added_one_time() {
-        var builder = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().BeforeStep<TagStep>().AfterStep<AuditStep>();
+        var builder = new PipelineBuilder<ArenaMove>().SingleHandler().BeforeStep<TagStep>().AfterStep<AuditStep>();
 
         var before = Assert.Throws<InvalidOperationException>(() => builder.BeforeStep<TagStep>());
         var after = Assert.Throws<InvalidOperationException>(() => builder.AfterStep<AuditStep>());
@@ -190,7 +190,7 @@ public sealed class PipelineTests {
     public void A_second_pipeline_for_the_same_message_type_fails() {
         var error = Assert.Throws<InvalidOperationException>(() => new TestApp(new ArenaModule())
             .With(services => services.AddPipeline(
-                new PipelineBuilder(typeof(ICommand<>)).CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))))
+                new PipelineBuilder(typeof(ICommand<>)).HandlersOf(typeof(CommandHandler<,>))))
             .Build());
 
         Assert.That(error!.Message, Does.Contain("A message type has one pipeline"));
@@ -198,7 +198,7 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_pipeline_rejects_a_message_that_is_not_of_its_base() {
-        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))
+        var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);
 
         var error = Assert.ThrowsAsync<ArgumentException>(() => pipeline.SendAsync<int>(new AnswerRequest(null)));
@@ -208,17 +208,17 @@ public sealed class PipelineTests {
 
     [Test]
     public void A_message_base_has_one_pipeline() {
-        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).SingleHandler().CallsTestHandlers());
+        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).SingleHandler());
 
         var error = Assert.Throws<InvalidOperationException>(
-            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).CallsTestHandlers().HandlersOf(typeof(CommandHandler<,>))));
+            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).HandlersOf(typeof(CommandHandler<,>))));
 
         Assert.That(error!.Message, Does.StartWith("Two pipelines are registered for Arena.Slices.Duel.ArenaCommand`1 with the same handlers."));
     }
 
     static TestBuild FinisherApp() => new TestApp(new ArenaModule())
         .With(services => services.AddPipeline(
-            new PipelineBuilder<FinisherMove>().SingleHandler().CallsTestHandlers().HandlersOf(typeof(FinisherHandler<>))))
+            new PipelineBuilder<FinisherMove>().SingleHandler().HandlersOf(typeof(FinisherHandler<>))))
         .Build();
 
     sealed class CatchRunner : IRunner {

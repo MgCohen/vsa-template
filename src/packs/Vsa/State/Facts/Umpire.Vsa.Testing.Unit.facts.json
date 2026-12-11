@@ -366,7 +366,6 @@
         "use Umpire.Utility.ClosedBase@Umpire.Kernels",
         "use Umpire.Utility.LoadedTypes@Umpire.Kernels",
         "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
-        "use Umpire.Vsa.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
         "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
         "use Umpire.Vsa.Testing.Unit.HoldEventHandlers",

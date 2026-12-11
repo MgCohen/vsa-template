@@ -37,7 +37,7 @@ public sealed class Pipelines {
         List<AfterHandledCall> after = [.. afterHandled];
         pipelines = [.. all.Select(d => new Pipeline(d, root, after))];
         fallback = new Pipeline(
-            PipelineDefinition.Default([.. all.SelectMany(d => d.Calls).Distinct()]).With(added), root, after);
+            PipelineDefinition.Default().With(added), root, after);
         var types = root.GetService<AppTypes>();
         List<Type> listed = [.. all.SelectMany(d => d.Handlers)];
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);

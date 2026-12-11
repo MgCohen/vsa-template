@@ -3885,8 +3885,7 @@
         "use Operations.Infrastructure.RecordOperation",
         "use Operations.Infrastructure.RunOptions",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
-        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Vsa.Commands.CommandPipelineBuilderExtensions@Umpire.Vsa"
+        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels"
       ]
     },
     {

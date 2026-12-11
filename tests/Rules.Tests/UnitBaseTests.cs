@@ -79,5 +79,5 @@ public sealed record Pinged : IntegrationEvent;
 
 public sealed class PingModule : Module {
     protected override void Configure(IServiceCollection services) =>
-        services.AddPipeline(new PipelineBuilder<Pinged>().CallsEventHandlers());
+        services.AddPipeline(new PipelineBuilder<Pinged>());
 }

@@ -5,7 +5,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Operations.Commands;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Commands;
 
 public sealed class OperationHookTests {
     [Test]
@@ -14,7 +13,7 @@ public sealed class OperationHookTests {
             .AddSingleton<HookCalls>()
             .AddSingleton(new AppTypes(new FixedModules(new OperationHooksModule())))
             .BuildServiceProvider();
-        var pipeline = new PipelineBuilder(typeof(JobOperation<>)).SingleHandler().EndsRun().CallsCommandHandlers()
+        var pipeline = new PipelineBuilder(typeof(JobOperation<>)).SingleHandler().EndsRun()
             .Build(services);
 
         var result = await pipeline.SendAsync<int>(new ProbeOperation());

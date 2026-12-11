@@ -14,7 +14,6 @@ public sealed class OperationsPlugin : Module {
         services.AddPipeline(new PipelineBuilder(typeof(JobOperation<>))
             .SingleHandler()
             .EndsRun()
-            .CallsCommandHandlers()
             .Runner<OperationRunner>()
             .AfterStep<RecordOperation>());
     }

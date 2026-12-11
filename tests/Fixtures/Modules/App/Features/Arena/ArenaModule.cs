@@ -12,7 +12,6 @@ public sealed class ArenaModule : Module {
         services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>))
             .SingleHandler()
             .EndsRun()
-            .CallsCommandHandlers()
             .BeforeStep<TagStep>()
             .AfterStep<AuditStep>());
     }

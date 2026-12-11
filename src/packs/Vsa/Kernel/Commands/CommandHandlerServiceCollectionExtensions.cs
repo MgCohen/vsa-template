@@ -8,6 +8,5 @@ public static class CommandHandlerServiceCollectionExtensions {
     public static IServiceCollection AddCommandHandlers(this IServiceCollection services) =>
         services.AddPipeline(new PipelineBuilder(typeof(ICommand<>))
             .SingleHandler()
-            .EndsRun()
-            .CallsCommandHandlers());
+            .EndsRun());
 }
