@@ -18,7 +18,7 @@ sealed class PipelineRun(
             fault.Add(e);
         }
         envelope.Stage = EnvelopeStage.AfterHooks;
-        await EachAfterAsync(route.AfterHooks, envelope, fault);
+        await EachAfterAsync(NotRan(route.AfterHooks), envelope, fault);
         envelope.Stage = EnvelopeStage.AfterSteps;
         await EachAfterAsync(route.AfterSteps, envelope, fault);
         envelope.Stage = EnvelopeStage.Done;
@@ -45,12 +45,14 @@ sealed class PipelineRun(
             return;
         }
         envelope.Stage = EnvelopeStage.BeforeHooks;
-        if (!await BeforeAsync(Instances<IBeforeCall>(route.BeforeHooks, envelope), envelope)) {
+        if (!await BeforeAsync(Instances<IBeforeCall>(NotRan(route.BeforeHooks), envelope), envelope)) {
             return;
         }
         envelope.Stage = EnvelopeStage.Handle;
         envelope.Accept(await HandleAsync(envelope));
     }
+
+    Type[] NotRan(IReadOnlyList<Type> hooks) => [.. hooks.Where(ran.Add)];
 
     static async Task<bool> BeforeAsync(IEnumerable<IBeforeCall> calls, Envelope envelope) {
         foreach (var call in calls) {

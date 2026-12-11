@@ -15,6 +15,7 @@ public class PipelineBuilder {
     bool singleHandler;
     bool endsRun;
     bool acrossScopes;
+    bool noHooks;
 
     public PipelineBuilder(Type message) {
         this.message = message ?? throw new ArgumentNullException(nameof(message));
@@ -32,6 +33,11 @@ public class PipelineBuilder {
 
     public PipelineBuilder AcrossScopes() {
         acrossScopes = true;
+        return this;
+    }
+
+    internal PipelineBuilder NoHooks() {
+        noHooks = true;
         return this;
     }
 
@@ -103,7 +109,7 @@ public class PipelineBuilder {
         Pipeline.Standalone(Definition(), services ?? throw new ArgumentNullException(nameof(services)));
 
     internal PipelineDefinition Definition() =>
-        new(message, [.. handlerBases], [.. handlers], [typeof(BeforeHook<>), typeof(AfterHook<>)],
+        new(message, [.. handlerBases], [.. handlers], noHooks ? [] : [typeof(BeforeHook<>), typeof(AfterHook<>)],
             validatorBases.Count > 0 ? [.. validatorBases] : [typeof(Validator<>)], runner,
             [.. beforeSteps], [.. afterSteps], [.. afterHandled]) {
             SingleHandler = singleHandler,

@@ -28,3 +28,12 @@ public sealed class AfterAskHook(HookLog log) : AfterHook<Ask, Answer> {
         return Task.CompletedTask;
     }
 }
+
+public sealed record Unanswered : IRequest<Answer>;
+
+public sealed class AfterUnansweredHook(HookLog log) : AfterHook<Unanswered, Answer> {
+    public override Task AfterAsync(IEnvelope<Unanswered> envelope, Result<Answer> outcome) {
+        log.Lines.Add($"after:Unanswered:{outcome.Error?.Code}");
+        return Task.CompletedTask;
+    }
+}

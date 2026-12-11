@@ -17,6 +17,7 @@ static class EnvelopeResults {
         EnvelopeState.Rejected => ((Result<T>)envelope.Error!).On(envelope),
         EnvelopeState.Faulted => ((Result<T>)new Error(FaultCode, envelope.Exception!.Message)).On(envelope),
         EnvelopeState.Accepted when envelope.Result is Result<T> result => result.On(envelope),
+        EnvelopeState.Accepted when envelope.Result is { IsSuccess: false, Error: { } error } => ((Result<T>)error).On(envelope),
         EnvelopeState.Accepted => throw new InvalidOperationException(
             $"The handler of {envelope.Message.GetType().Name} returned "
             + $"{envelope.Result?.GetType().Name ?? "null"}, and the sender expects Result<{typeof(T).Name}>."),

@@ -39,4 +39,28 @@ public sealed class HookTests {
         Assert.That(app.Services.GetRequiredService<HookLog>().Lines,
             Is.EqualTo(new[] { "handle:Prod", "after:command:Prod:True" }));
     }
+
+    [Test]
+    public async Task A_typed_after_hook_of_a_request_with_no_handler_gets_the_error() {
+        using var app = new TestApp(new HookedModule()).Build();
+        await using var scope = app.Services.CreateAsyncScope();
+
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Unanswered(), default);
+
+        Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
+        Assert.That(app.Services.GetRequiredService<HookLog>().Lines, Is.EqualTo(new[] { "after:Unanswered:message.no_handler" }));
+    }
+
+    [Test]
+    public async Task A_hook_of_each_message_runs_in_a_kind_pipeline_and_not_in_the_default_pipeline() {
+        using var app = new TestApp(new HookedModule()).Build();
+        await using var scope = app.Services.CreateAsyncScope();
+        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
+
+        await bus.Publish(new Poke(1), default);
+        await bus.Publish(new Bare(), default);
+
+        Assert.That(app.Services.GetRequiredService<HookLog>().Lines, Does.Contain("handle:Bare"));
+        Assert.That(app.Services.GetRequiredService<MessageHookLog>().Lines, Is.EqualTo(new[] { "Poke" }));
+    }
 }

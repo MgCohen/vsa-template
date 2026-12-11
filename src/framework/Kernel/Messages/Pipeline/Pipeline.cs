@@ -87,7 +87,7 @@ public sealed class Pipeline {
 
     IEnumerable<Type> Scanned() =>
         Definition.HandlerBases.Count > 0 ? Definition.HandlerBases.SelectMany(HandlersOf)
-        : types is null ? []
+        : types is null || Definition.Handlers.Count > 0 ? []
         : MessageScan.Handlers(types);
 
     IEnumerable<Type> HandlersOf(Type handlerBase) =>
