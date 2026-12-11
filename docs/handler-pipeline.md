@@ -31,7 +31,7 @@ There is no message type without a response type: a message with nothing to give
 
 ### Subscriptions
 
-The type scan subscribes each handler class of the app at start: each concrete class that implements `IHandler<T>`, directly or through a handler base. That is the same as `Subscribe` on the root bus, done for you. Resolve `IBus` only in a scope: with `ValidateScopes`, `IBus` from the root provider fails.
+The type scan subscribes each handler class of the app at start: each concrete class that implements `IHandler<TMessage, TResponse>`, directly or through a handler base. That is the same as `Subscribe` on the root bus, done for you. Resolve `IBus` only in a scope: with `ValidateScopes`, `IBus` from the root provider fails.
 
 | Call | Effect |
 |---|---|
@@ -269,31 +269,25 @@ sealed class RangHandler(RingLog log) : IntegrationEventHandler<Rang> {
 
 ### How the pipeline calls a handler
 
-`IHandler<TMessage>` (Umpire.Messages.Contracts) is a marker with no members. The pipeline finds the handlers by it. The pipeline calls each handler with a handler call. No handler type has a method for the pipeline, and no handler interface has a default method.
-
-| Handler kind | Call | Short form |
-|---|---|---|
-| `CommandHandler<,>` | `CommandHandlerCall<,>` | `.CallsCommandHandlers()` |
-| `RequestHandler<,>` | `RequestHandlerCall<,>` | `.CallsRequestHandlers()` |
-| `IIntegrationEventHandler<>` | `EventHandlerCall<>` | `.CallsEventHandlers()` |
+Each handler implements `IHandler<TMessage, TResponse>` (Umpire.Messages.Contracts), directly or through a handler base. The pipeline finds the handlers by it, and calls its `HandleAsync`.
 
 ```csharp
-public sealed class CommandHandlerCall<TCommand, TResult> : HandlerCall<CommandHandler<TCommand, TResult>, TCommand>
-    where TCommand : class, ICommand<TResult> {
-    public override async Task<IMessageResult> CallAsync(
-        CommandHandler<TCommand, TResult> handler, IEnvelope<TCommand> envelope) =>
-        await handler.HandleAsync(envelope);
+public interface IHandler<in TMessage, TResponse> : IHandler<TMessage> where TMessage : class, IMessage<TResponse> {
+    Task<Result<TResponse>> HandleAsync(IEnvelope<TMessage> envelope);
 }
 ```
 
-- A handler call is a concrete open generic type with a public constructor with no parameters. Its base is `HandlerCall<THandler, TMessage>`, and each of its type parameters is in that base.
-- For each handler of a route, the pipeline closes each call from the handler type and the message type, one time (`OpenGenerics.Solve`). `CommandHandlerCall<,>` gets `TResult` from the `CommandHandler<,>` base of the handler. The first call that closes wins.
-- A call that does not close for a handler is not used, for example `EventHandlerCall<>` for a command handler.
-- The default pipeline of each kind adds its call. A module pipeline names its call, as it names its hook bases and its validator bases: `.CallsCommandHandlers()`, or `.Calls(typeof(MyCall<>))` for its own kind of handler.
-- If no call fits a handler, the call of that handler fails in the run, with an error that names the handler. In an event run, the next handlers run.
+| Handler kind | Contract |
+|---|---|
+| `CommandHandler<TCommand, TResult>` | `IHandler<TCommand, TResult>` |
+| `RequestHandler<TRequest, TResponse>` | `IHandler<TRequest, TResponse>` |
+| `IIntegrationEventHandler<TEvent>` | `IHandler<TEvent, Unit>` |
+
+- For each handler of a route, the pipeline closes one internal call over the message type of the handler and its response type, one time. The message type is the type argument of the handler contract, not the run-time type of the message.
+- A pipeline needs no call line for a handler kind. `.Calls(...)` and the `.Calls*Handlers()` lines have no effect.
+- `IHandler<TMessage>` is a marker with no members. A class that implements only the marker is not a handler: the type scan, `.Handlers(...)` and `Subscribe` stop with an error that names the class and `IHandler<TMessage, TResponse>`.
 - `.AfterHandled<THandler>(action)` runs the action on each handler instance of type `THandler` after its call returns a result, also an error result. A throw skips the action. The same action two times runs one time. `services.AddAfterHandled<THandler>(action)` adds it to each pipeline: the presenters raise `Changed` with it.
 - `.HandlersOf(base)` is the filter of the pipeline: it takes only the handlers that derive from the base or implement the interface, for example `.HandlersOf(typeof(IIntegrationEventHandler<>))`.
-- The default pipeline has the calls of each pipeline of the app.
 
 The call casts the handler to the closed handler type of its message type. Thus one class can handle many message types, for example a presenter:
 
@@ -389,7 +383,7 @@ A module pipeline on a narrower type runs before the default of its kind, for ex
 
 | Project | Types |
 |---|---|
-| Umpire.Messages.Contracts | `IMessage<T>`, `IEvent`, `IBus`, `IHandler<T>`, `IEnvelope`, `IEnvelope<T>`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
+| Umpire.Messages.Contracts | `IMessage<T>`, `IEvent`, `IBus`, `IHandler<T>`, `IHandler<TMessage, TResponse>`, `IEnvelope`, `IEnvelope<T>`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
 | Umpire.Kernels (`src/framework/Kernel/Messages/`, namespace Umpire.Messages.Handlers) | `PipelineBuilder`, `PipelineBuilder<T>`, `Pipeline`, `Pipelines` (the hub), `ScopeContext`, `MessageChecks`, `HandlerCall<THandler, TMessage>`, `IRunner`, `InlineRunner`, `Validator<T>`, `IValidation`, `BeforeStep`, `AfterStep` and their typed forms, `IBeforeCall`, `IAfterCall`, `AddPipeline`, `AddPipelineStep`, `AddAfterHandled`, `AddHubStep`, `AddBus` |
 | Umpire.Vsa (`Commands/`, `Requests/`, `Events/`) | The handler bases, the handler calls and their short forms, the hook bases, and the default pipeline of each kind |
 

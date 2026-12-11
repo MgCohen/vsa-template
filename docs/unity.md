@@ -154,7 +154,7 @@ The Umpire DLLs do not reference `Microsoft.Extensions.Configuration`, `Logging`
 
 | Item | What can occur | What vsa-unity examines |
 |---|---|---|
-| A handler call with a struct type argument | The pipeline closes each handler call at run time with `MakeGenericType` (`HandlerCalls`). On an IL2CPP player, a call with a struct type argument can fail | A player with an `ICommand<int>` command, before a Unity release |
+| A handler call with a struct type argument | The pipeline closes one handler call for each pair of message and response at run time with `MakeGenericType` (`HandleCalls`). Each event closes it over `Unit`, a struct, and an `ICommand<int>` command closes it over `int`. On an IL2CPP player, a call with a struct type argument can fail. Accepted for now | A player with an event and an `ICommand<int>` command, before a Unity release |
 | The settings of a module | `UmpireConfigSettings` binds the settings of a module with reflection on the public setters (#388). Under IL2CPP stripping, a removed setter is skipped with no error | A player build with module settings, at the next consumer update |
 | The archive paths | The release archive has the folders `runtime/netstandard2.0/` and `definition/netstandard2.0/` (`docs/consumers.md`) | The paths that vsa-unity reads |
 

@@ -4,7 +4,7 @@ using Umpire.Markers;
 using Umpire.Messages.Contracts;
 
 [AutoRegister]
-public abstract class RequestHandler<TRequest, TResponse> : IHandler<TRequest>
+public abstract class RequestHandler<TRequest, TResponse> : IHandler<TRequest, TResponse>
     where TRequest : class, IRequest<TResponse>
     where TResponse : IResponse {
     public abstract Task<Result<TResponse>> HandleAsync(IEnvelope<TRequest> envelope);

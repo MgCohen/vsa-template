@@ -14,7 +14,7 @@ public sealed class Pipeline {
     readonly AppTypes? types;
     readonly IReadOnlyList<AfterHandledCall> afterHandled;
     readonly ConcurrentDictionary<Type, MessageRoute> routes = new();
-    readonly ConcurrentDictionary<HandlerKey, IHandlerCall?> calls = new();
+    readonly ConcurrentDictionary<HandlerKey, IHandleCall> calls = new();
     HandlerSource? own;
 
     internal Pipeline(PipelineDefinition definition, IServiceProvider services, IReadOnlyList<AfterHandledCall> globalAfterHandled) {
@@ -64,7 +64,7 @@ public sealed class Pipeline {
     }
 
     internal async Task<IMessageResult> CallAsync(RouteHandler handler, object instance, Envelope envelope) {
-        var call = calls.GetOrAdd(new HandlerKey(handler.Handler, handler.Message), _ => CallFor(handler)) ?? throw NoCall(handler);
+        var call = calls.GetOrAdd(new HandlerKey(handler.Handler, handler.Message), _ => HandleCalls.For(handler));
         var result = await call.CallAsync(instance, envelope);
         foreach (var after in afterHandled.Where(after => after.Handler.IsInstanceOfType(instance))) {
             after.Call(instance);
@@ -82,18 +82,6 @@ public sealed class Pipeline {
                 + "or give the runner a public constructor.", e);
         }
     }
-
-    IHandlerCall? CallFor(RouteHandler handler) =>
-        Definition.Calls
-            .SelectMany(open => HandlerCalls.Close(open, handler.Handler, handler.Message))
-            .Select(closed => (IHandlerCall?)Activator.CreateInstance(closed))
-            .FirstOrDefault();
-
-    InvalidOperationException NoCall(RouteHandler handler) =>
-        new($"The pipeline of {Definition.Message.Name} has no call for {handler.Handler.FullName}, "
-            + $"the handler of {handler.Message.Name}. "
-            + "Add the call of its handler kind to the pipeline, for example CallsCommandHandlers(), "
-            + "or Calls(typeof(...)) with a HandlerCall<THandler, TMessage> that fits the handler.");
 
     HandlerSource OwnHandlers() => new(Definition.HandlerBases.SelectMany(HandlersOf).Concat(Definition.Handlers));
 

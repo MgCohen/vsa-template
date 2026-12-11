@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
+using Umpire.Vsa.Commands;
 
 public sealed class StepPriorityTests {
     const int LockPriority = -10;
@@ -144,7 +145,7 @@ public sealed class StepPriorityTests {
         public void Dispose() => services.Dispose();
     }
 
-    public sealed record Move(int Value);
+    public sealed record Move(int Value) : ICommand<int>;
 
     public sealed class StepLog {
         readonly List<string> lines = [];
@@ -194,11 +195,11 @@ public sealed class StepPriorityTests {
         }
     }
 
-    public sealed class MoveHandler(StepLog log, SlowGate slow) : ITestHandler<Move> {
+    public sealed class MoveHandler(StepLog log, SlowGate slow) : ITestHandler<Move, int> {
         public const int Throws = 13;
         public const int Waits = 7;
 
-        public async Task<IMessageResult> RunAsync(IEnvelope<Move> envelope) {
+        public async Task<Result<int>> HandleAsync(IEnvelope<Move> envelope) {
             log.Add("handle");
             if (envelope.Message.Value == Throws) {
                 throw new InvalidOperationException("broken handler");

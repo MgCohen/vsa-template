@@ -20,7 +20,7 @@ sealed record PipelineDefinition(
     public bool DefaultValidators { get; init; }
     public IReadOnlyList<Type> ExceptBases { get; init; } = [];
 
-    public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<>), .. ValidatorBases, .. HookBases];
+    public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<,>), .. ValidatorBases, .. HookBases];
 
     internal static IReadOnlyList<PipelineDefinition> SharedStagesOnFirst(
         IEnumerable<PipelineDefinition> definitions, IEnumerable<AddedStep> added) {
