@@ -119,7 +119,7 @@ Publish ◀── Result<T> (the value or the Error, with its envelope)
 | After hooks | Each After hook of the modules, if the pipeline names its base | By full type name. Each outcome, also a fault |
 | After steps | `.AfterStep<T>(priority)` in the builder | Highest priority first, then the order of the builder. Each outcome, also a fault |
 
-Validation has the priority 0 (`Pipeline.ValidationPriority`). The default priority of a step is 0, so a step runs after validation unless its priority is lower. The validators run by full type name. A validator, a hook or a typed step for a message type also applies to each type that derives from it. `AfterCommandHook<ArenaCommand<int>, int>` sees each move, and `AfterCommandHook<StrikeCommand, int>` sees only strikes.
+Validation has the priority 0 (`Pipeline.ValidationPriority`). The default priority of a step is 0, so a step runs after validation unless its priority is lower. The validators run by full type name. A validator, a hook or a typed step for a message type also applies to each type that derives from it. `AfterHook<ArenaCommand<int>, int>` sees each move, and `AfterHook<StrikeCommand, int>` sees only strikes.
 
 ## Each after call runs
 
@@ -203,7 +203,7 @@ services.AddHubStep<MaintenanceStep>();
 
 ## Steps and hooks
 
-A step belongs to one pipeline: the builder names it. `services.AddPipelineStep<TStep>(priority)` adds one step to each pipeline of the app, the default pipeline too; a typed step (`BeforeStep<T>`) still runs only for messages of `T`. The step runs one time in each pipeline of the chain. The unit test base records each event with a hub step (one time for each publish), and it uses `AddPipelineStep` to stop the event handlers (`docs/architecture-rules.md`). A hook belongs to a module: the pipeline finds it by its base. The name of a hook ends with `Hook`, so that a reader knows that it runs before or after the handlers of each command or event of its type.
+A step belongs to one pipeline: the builder names it. `services.AddPipelineStep<TStep>(priority)` adds one step to each pipeline of the app, the default pipeline too; a typed step (`BeforeStep<T>`) still runs only for messages of `T`. The step runs one time in each pipeline of the chain. The unit test base records each event with a hub step (one time for each publish), and it uses `AddPipelineStep` to stop the event handlers (`docs/architecture-rules.md`). A hook belongs to a module: the pipeline finds it by its message type, as it finds a validator. A hook works for each message kind: a request, a command and an event. The name of a hook ends with `Hook`, so that a reader knows that it runs before or after the handlers of each message of its type.
 
 A before step, a validator or a Before hook can reject the message (`envelope.Reject(error)`) or end the run of its pipeline with no handler (`envelope.EndRun()`). After `EndRun`, the envelope is accepted with `Unit`, and its branch of the chain ends. A message with a value (for example a request) that ends in a pipeline with one handler gives the error `message.no_value`: to stop it, use `Reject(error)`.
 
@@ -211,22 +211,22 @@ A before step, a validator or a Before hook can reject the message (`envelope.Re
 |---|---|---|
 | `BeforeStep`, `AfterStep` | Umpire.Messages.Handlers | Each message of the pipeline, as `Envelope`. The step casts |
 | `BeforeStep<T>`, `AfterStep<T>` | Umpire.Messages.Handlers | Each `T` of the pipeline, as `IEnvelope<T>` |
-| `BeforeCommandHook<TCommand>` | Umpire.Vsa (`Commands/`) | The command. It returns the command, or rejects it |
-| `AfterCommandHook<TCommand, TResult>` | Umpire.Vsa (`Commands/`) | The command and its outcome, `Result<TResult>` |
-| `BeforeEventHook<TEvent>` | Umpire.Vsa (`Events/`) | The event. It returns the event, or rejects it |
-| `AfterEventHook<TEvent>` | Umpire.Vsa (`Events/`) | The event. No outcome |
+| `BeforeHook<TMessage>` | Umpire.Messages.Handlers | The message. It returns the message, or rejects it |
+| `AfterHook<TMessage>` | Umpire.Messages.Handlers | The message and its outcome, `IMessageResult` |
+| `AfterHook<TMessage, TResponse>` | Umpire.Messages.Handlers | The message and its outcome, `Result<TResponse>` |
 
 ```csharp
-sealed class ArmorHook : BeforeCommandHook<StrikeCommand> {
+sealed class ArmorHook : BeforeHook<StrikeCommand> {
     public override Task<StrikeCommand> BeforeAsync(IEnvelope<StrikeCommand> envelope) =>
         Task.FromResult(envelope.Message with { Damage = Math.Max(0, envelope.Message.Damage - 1) });
 }
 ```
 
 - Put each hook in its own slice, in a module of the app. Its name ends with `Hook`.
-- A hook binds to the handlers part of its target kind: `Commands.Handlers` or `Events.Handlers`.
-- The constraint of each hook base takes only a command or an event, so no hook runs for a request.
-- Module code uses only the four hook bases. `IBeforeCall` and `IAfterCall` are public for the hook bases. No pipeline runs a class of a module that implements them for a request.
+- A hook binds to the one part `Hooks` of the definition, for each message kind.
+- A hook runs for each message that fits its type argument. `AfterHook<ICommand>` runs for each command, and `AfterHook<StrikeCommand>` only for strikes.
+- If two pipelines have one message type, only the first pipeline runs the hooks, as it runs the default validators.
+- Module code uses only the hook bases. `IBeforeCall` and `IAfterCall` are public for the hook bases.
 - Two hooks have no order between them, except the type name. If the order is important, write one hook that does both parts.
 
 ## Envelope and result
@@ -330,17 +330,15 @@ The runner of each pipeline decides when its run starts. A publish inside a hand
 
 ## Define a pipeline
 
-A pipeline names types: the message base, the handlers, the handler calls, the hook bases, the validator bases, the runner and the steps. The one exception is the `AfterHandled` action, which is a delegate.
+A pipeline names types: the message base, the handlers, the handler calls, the validator bases, the runner and the steps. It names no hook base. The one exception is the `AfterHandled` action, which is a delegate.
 
 ```csharp
 public sealed class ArenaModule : Module {
     protected override void Configure(IServiceCollection services) {
         services.AddSingleton<ArenaLog>();
         services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>))
-            .HandlersOf(typeof(CommandHandler<,>))
             .SingleHandler()
             .EndsRun()
-            .HooksOf(typeof(BeforeCommandHook<>), typeof(AfterCommandHook<,>))
             .BeforeStep<TagStep>()
             .AfterStep<AuditStep>());
     }
@@ -355,9 +353,8 @@ public sealed class ArenaModule : Module {
 | `.EndsRun()` | The run does not go on to the wider pipelines. Default: it goes on |
 | `.Except(typeof(TBase))` | The pipeline does not take a handler that derives from `TBase`. Default: it takes each handler of its handler bases |
 | `.AcrossScopes()` | After the run in the scope of the publish, the router runs this pipeline in each other joined scope, on the context of that scope, with no wait (`docs/presenter-events.md`, "Scopes"). Default: off. Only the VSA presenter pipeline sets it. An event needs no mark: it goes to the other scopes if a pipeline with the setting has a handler for it |
-| `.Handlers<TBase>()`, `.HandlersOf(typeof(TBase<,>))` | The filter: only the handlers that derive from the base or implement the interface |
+| `.Handlers<TBase>()`, `.HandlersOf(typeof(TBase<,>))` | The filter: only the handlers that derive from the base or implement the interface. With no filter, the pipeline takes each handler of its message type |
 | `.Handlers(typeof(A), typeof(B))` | Subscribes these handlers app-wide. On a pipeline that `Build` makes, only these handlers run |
-| `.HooksOf(typeof(A<>), typeof(B<,>))` | Each hook of the modules that derives from these bases. A step base is not a hook base. With no `HooksOf`, no hook runs |
 | `.AfterHandled<THandler>(action)` | An action on each `THandler` instance after its call returns a result. Add each action one time |
 | `.Runner<TRunner>()` | The runner. Default: `InlineRunner` |
 | `.ValidatorsOf(typeof(A<>))` | The validator bases of this pipeline. Default: `Validator<>` |
@@ -367,13 +364,13 @@ public sealed class ArenaModule : Module {
 
 Each kind adds its default pipeline with `AddPipeline`, as a module does:
 
-| Pipeline | Type | Settings | Filter | Hook bases |
+| Pipeline | Type | Settings | Filter | Hooks |
 |---|---|---|---|---|
 | Default (core) | `IMessage<>` | Zero or more, ends the run | None | None |
-| Requests (VSA) | `IRequest<>` | `.SingleHandler().EndsRun()` | `RequestHandler<,>` | None |
-| Commands (VSA) | `ICommand<>` | `.SingleHandler().EndsRun()` | `CommandHandler<,>` | `BeforeCommandHook<>`, `AfterCommandHook<,>` |
-| Events (VSA) | `IntegrationEvent` | Zero or more, goes on | `IIntegrationEventHandler<>`, except `Presenter` | `BeforeEventHook<>`, `AfterEventHook<>` |
-| Presenters (VSA) | `IntegrationEvent` | Zero or more, goes on, `.AcrossScopes()`. Runs after the events pipeline, if it went on | `Presenter` | None |
+| Requests (VSA) | `IRequest<>` | `.SingleHandler().EndsRun()` | None | Yes |
+| Commands (VSA) | `ICommand<>` | `.SingleHandler().EndsRun()` | None | Yes |
+| Events (VSA) | `IntegrationEvent` | Zero or more, goes on | `IIntegrationEventHandler<>`, except `Presenter` | Yes |
+| Presenters (VSA) | `IntegrationEvent` | Zero or more, goes on, `.AcrossScopes()`. Runs after the events pipeline, if it went on | `Presenter` | None: the events pipeline is first |
 
 A module pipeline on a narrower type runs before the default of its kind, for example `ArenaCommand<>` before `ICommand<>`. Give it `.EndsRun()` if the wider pipeline must not run after it.
 
@@ -387,6 +384,6 @@ A module pipeline on a narrower type runs before the default of its kind, for ex
 
 The bus is in the kernel, in `src/framework/Kernel/Messages/`, with the folders `Bus/`, `Pipeline/`, `Hub/`, `Runners/`, `Stages/` and `Envelopes/`. The namespace of each file is `Umpire.Messages.Handlers`. In a definition, the bus is the part `KernelParts.Messages` of the record `Core`.
 
-The core registers the bus (`AddBus`): `Pipelines` (one for the app: the pipelines, the subscriptions and the chain of each message type), the scoped `IBus` and the scoped `ScopeContext`. Each pipeline reads `AppTypes` from the services: it finds the validators of its validator bases and the hooks of its hook bases, and the hub finds the handlers. A pipeline built from services with no `AppTypes` takes only listed handlers, and `HandlersOf` fails. All these projects target `netstandard2.0`, for Unity and for the compiler.
+The core registers the bus (`AddBus`): `Pipelines` (one for the app: the pipelines, the subscriptions and the chain of each message type), the scoped `IBus` and the scoped `ScopeContext`. Each pipeline reads `AppTypes` from the services: it finds the validators of its validator bases and the hooks of its message type, and the hub finds the handlers. A pipeline built from services with no `AppTypes` takes only listed handlers, and `HandlersOf` fails. All these projects target `netstandard2.0`, for Unity and for the compiler.
 
 Later: a publish that reaches the subscriptions of other scopes (layer 2), results of many handlers with a value, the override of the default pipeline, pipelines made of components (MgCohen/vsa-template#432), and the architecture checks of a handler with no publish and a publish with no handler.

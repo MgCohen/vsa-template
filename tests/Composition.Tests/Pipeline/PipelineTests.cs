@@ -108,7 +108,7 @@ public sealed class PipelineTests {
         var sent = inline.SendAsync<int>(new StrikeCommand(3));
 
         Assert.That(sent.IsCompleted, Is.True);
-        Assert.That(sent.Result.Value, Is.EqualTo(3));
+        Assert.That(sent.Result.Value, Is.EqualTo(2));
     }
 
     [Test]
@@ -126,32 +126,14 @@ public sealed class PipelineTests {
     }
 
     [Test]
-    public async Task A_pipeline_with_no_hook_base_runs_no_hook() {
+    public async Task A_pipeline_runs_the_hooks_of_its_message_type_with_no_hook_base() {
         var pipeline = new PipelineBuilder<ArenaMove>().SingleHandler().HandlersOf(typeof(CommandHandler<,>))
             .Build(scope.ServiceProvider);
 
         var result = await pipeline.SendAsync<int>(new StrikeCommand(5));
 
-        Assert.That(result.Value, Is.EqualTo(5));
-        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:5:none" }));
-    }
-
-    [Test]
-    public void A_hook_base_is_a_type_that_implements_a_call_interface() {
-        var error = Assert.Throws<ArgumentException>(
-            () => new PipelineBuilder<ArenaMove>().SingleHandler().HooksOf(typeof(CommandHandler<,>)));
-
-        Assert.That(error!.Message, Does.StartWith("Umpire.Vsa.Commands.CommandHandler`2 is not a hook base."));
-    }
-
-    [TestCase(typeof(BeforeStep<>))]
-    [TestCase(typeof(AfterStep<>))]
-    [TestCase(typeof(BeforeStep))]
-    [TestCase(typeof(TagStep))]
-    public void A_step_base_is_not_a_hook_base(Type stepBase) {
-        var error = Assert.Throws<ArgumentException>(() => new PipelineBuilder<ArenaMove>().SingleHandler().HooksOf(stepBase));
-
-        Assert.That(error!.Message, Does.Contain("is not a hook base"));
+        Assert.That(result.Value, Is.EqualTo(4));
+        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:4:none", "after:StrikeCommand:Accepted:0:none" }));
     }
 
     [Test]
@@ -163,18 +145,6 @@ public sealed class PipelineTests {
 
         Assert.That(before!.Message, Does.StartWith("Arena.Slices.Duel.TagStep is already a before step"));
         Assert.That(after!.Message, Does.StartWith("Arena.Slices.Duel.AuditStep is already an after step"));
-    }
-
-    [TestCase(typeof(AfterEventHook<>))]
-    [TestCase(typeof(BeforeEventHook<>))]
-    public void No_hook_base_takes_a_request(Type hookBase) {
-        Assert.Throws<ArgumentException>(() => hookBase.MakeGenericType(typeof(AnswerRequest)));
-    }
-
-    [Test]
-    public void The_After_command_hook_takes_no_request() {
-        Assert.Throws<ArgumentException>(
-            () => typeof(AfterCommandHook<,>).MakeGenericType(typeof(AnswerRequest), typeof(AnswerResponse)));
     }
 
     [Test]
@@ -199,7 +169,7 @@ public sealed class PipelineTests {
             .Publish(new UppercutCommand(), default);
 
         Assert.That(result.Value, Is.EqualTo(9));
-        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut" }));
+        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut", "after:UppercutCommand:Accepted:0:none" }));
     }
 
     [Test]

@@ -83,7 +83,12 @@ public sealed class Pipeline {
         }
     }
 
-    HandlerSource OwnHandlers() => new(Definition.HandlerBases.SelectMany(HandlersOf).Concat(Definition.Handlers));
+    HandlerSource OwnHandlers() => new(Scanned().Where(Definition.Takes).Concat(Definition.Handlers).Distinct());
+
+    IEnumerable<Type> Scanned() =>
+        Definition.HandlerBases.Count > 0 ? Definition.HandlerBases.SelectMany(HandlersOf)
+        : types is null || Definition.Handlers.Count > 0 ? []
+        : MessageScan.Handlers(types);
 
     IEnumerable<Type> HandlersOf(Type handlerBase) =>
         types is null

@@ -2,9 +2,9 @@ namespace Arena.Slices.Counter;
 
 using Arena.Slices.Duel;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
+using Umpire.Messages.Handlers;
 
-sealed class CounterHook(IBus bus, ArenaLog log) : AfterCommandHook<StrikeCommand, int> {
+sealed class CounterHook(IBus bus, ArenaLog log) : AfterHook<StrikeCommand, int> {
     public override Task AfterAsync(IEnvelope<StrikeCommand> envelope, Result<int> outcome) {
         if (outcome.IsSuccess && outcome.Value >= 10) {
             log.Add("counter");

@@ -23,5 +23,6 @@
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Battle/Battle.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Cards/Cards.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Resources/Resources.csproj" />
+    <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Arena/Arena.csproj" />
   </ItemGroup>
 </Project>

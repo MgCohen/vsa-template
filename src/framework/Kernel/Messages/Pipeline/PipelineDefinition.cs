@@ -50,5 +50,5 @@ sealed record PipelineDefinition(
         };
     }
 
-    PipelineDefinition Follower() => DefaultValidators ? this with { ValidatorBases = [] } : this;
+    PipelineDefinition Follower() => this with { HookBases = [], ValidatorBases = DefaultValidators ? [] : ValidatorBases };
 }

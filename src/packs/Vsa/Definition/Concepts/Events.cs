@@ -15,8 +15,4 @@ public record Events : Layer {
     public record Handlers : Handler {
         public override IReadOnlyList<Type> OfTypes => [typeof(IntegrationEventHandler<>)];
     }
-
-    public record Hooks : Hook {
-        public override IReadOnlyList<Type> OfTypes => [typeof(BeforeEventHook<>), typeof(AfterEventHook<>)];
-    }
 }

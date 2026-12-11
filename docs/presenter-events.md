@@ -68,7 +68,7 @@ The router obeys these rules:
 - A presenter constructor takes only services that each scope has. The type scan subscribes each presenter app-wide, so a scope with no client (an `/api` call, a console run) also makes the presenters of the events that it publishes, and drops them at its end. That cost is accepted for now (MgCohen/vsa-template#436).
 - A presenter constructor does not publish.
 - The module handlers of an event run first, in the event pipeline. The presenters run after them, in the presenter pipeline. The handlers in one pipeline have no order.
-- A rejection or an `EndRun` in the event pipeline (a validator, a before step or a `BeforeEventHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
+- A rejection or an `EndRun` in the event pipeline (a validator, a before step or a `BeforeHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
 - `Changed` is raised after each handler that completes, also with an error result. It is not raised after a handler that throws, so a view does not render a state that a throw left half changed.
 - If a presenter handler throws or returns an error, the next handler runs, and the error is the result of the publish.
 - The event comes before the response: the handler publishes the event inside the run of the request (`InlineRunner`), so the presenter has the change when `Run` ends. Make `HandleAsync` safe for a change that the presenter already applied, for example replace by ID.

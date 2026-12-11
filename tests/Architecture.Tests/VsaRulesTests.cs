@@ -20,22 +20,20 @@ public sealed class VsaRulesTests {
             Is.EqualTo(OptionValue.Of<Permission>(expected)));
     }
 
-    [TestCase(typeof(Umpire.Vsa.Commands.BeforeCommandHook<>), "Commands.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Commands.AfterCommandHook<,>), "Commands.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Events.BeforeEventHook<>), "Events.Hooks")]
-    [TestCase(typeof(Umpire.Vsa.Events.AfterEventHook<>), "Events.Hooks")]
-    public void A_hook_binds_to_the_handlers_of_its_target_kind(Type hookBase, string part) {
+    [TestCase(typeof(Umpire.Messages.Handlers.BeforeHook<>), "Hooks")]
+    [TestCase(typeof(Umpire.Messages.Handlers.AfterHook<>), "Hooks")]
+    public void A_hook_of_each_message_kind_binds_to_the_one_hook_part(Type hookBase, string part) {
         var owners = Resolved.Parts.Where(p => p.Types.Contains(hookBase)).Select(p => p.Name).Distinct();
 
         Assert.That(owners, Is.EqualTo(new[] { part }));
     }
 
     [Test]
-    public void A_slice_counts_the_handlers_and_the_hooks_of_each_message_kind_as_its_kinds() {
+    public void A_slice_counts_the_handlers_of_each_message_kind_and_the_hooks_as_its_kinds() {
         var oneKind = new Compiler(new VsaDefinition()).Counts.Single(count => count.OneKind);
 
         Assert.That(oneKind.CountedParts!.Select(part => part.Name).Distinct(), Is.EquivalentTo(new[] {
-            "Requests.Handlers", "Events.Handlers", "Events.Hooks", "Commands.Handlers", "Commands.Hooks",
+            "Requests.Handlers", "Events.Handlers", "Commands.Handlers", "Hooks",
         }));
     }
 
@@ -96,7 +94,7 @@ public sealed class VsaRulesTests {
         Assert.That(decision.Permission, Is.EqualTo(Permission.Allow));
     }
 
-    [TestCase("Commands.Hooks")]
+    [TestCase("Hooks")]
     public void A_slice_uses_the_Slices_Shared_folder_of_its_own_feature_only(string user) {
         Assert.Multiple(() => {
             Assert.That(MayUse(Place("Feature", user), Place("Feature", "Slice.Shared")).Permission, Is.EqualTo(Permission.Allow));

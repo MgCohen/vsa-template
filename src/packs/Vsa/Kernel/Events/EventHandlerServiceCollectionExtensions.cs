@@ -7,8 +7,7 @@ using Umpire.Messages.Handlers;
 public static class EventHandlerServiceCollectionExtensions {
     public static IServiceCollection AddEventHandlers(this IServiceCollection services, params Type[] exceptBases) {
         var pipeline = new PipelineBuilder<IntegrationEvent>()
-            .HandlersOf(typeof(IIntegrationEventHandler<>))
-            .HooksOf(typeof(BeforeEventHook<>), typeof(AfterEventHook<>));
+            .HandlersOf(typeof(IIntegrationEventHandler<>));
         foreach (var exceptBase in exceptBases ?? throw new ArgumentNullException(nameof(exceptBases))) {
             pipeline.Except(exceptBase);
         }

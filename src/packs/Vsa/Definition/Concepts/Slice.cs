@@ -12,7 +12,7 @@ public record Slice : Block {
     protected override void Define(Part part) {
         part.Add<Requests.Contracts>().And<Events.Contracts>().And<Commands.Contracts>()
             .And<Requests.Handlers>().And<Events.Handlers>().And<Commands.Handlers>()
-            .And<Events.Hooks>().And<Commands.Hooks>()
+            .And<Hooks>()
             .And<Validators>()
             .InParentFolder();
         part.Add<Requests.Handlers>().Takes<Requests.Contracts>().InSame<Slice>();

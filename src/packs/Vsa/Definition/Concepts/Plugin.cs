@@ -10,7 +10,8 @@ public record Plugin : Module {
         part.Add<Domain>().Add<Domain.Shared>();
         part.Add<Infrastructure>().And<Presenters>();
         part.Add<Requests>().Add<Requests.Contracts>().And<Requests.Handlers>().InParentFolder();
-        part.Add<Events>().Add<Events.Contracts>().And<Events.Handlers>().And<Events.Hooks>().InParentFolder();
-        part.Add<Commands>().Add<Commands.Contracts>().And<Commands.Handlers>().And<Commands.Hooks>().InParentFolder();
+        part.Add<Events>().Add<Events.Contracts>().And<Events.Handlers>().InParentFolder();
+        part.Add<Commands>().Add<Commands.Contracts>().And<Commands.Handlers>().InParentFolder();
+        part.Add<Hooks>();
     }
 }

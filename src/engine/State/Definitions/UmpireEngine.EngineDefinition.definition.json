@@ -31,25 +31,24 @@
       "Umpire.Kernels.Module@Umpire.Kernels",
       "Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
       "Umpire.Messages.Contracts.IResponse@Umpire.Messages.Contracts",
+      "Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
+      "Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
       "Umpire.Messages.Handlers.HubStep@Umpire.Kernels",
       "Umpire.Messages.Handlers.Validator`1@Umpire.Kernels",
-      "Umpire.Vsa.Commands.AfterCommandHook`2@Umpire.Vsa",
-      "Umpire.Vsa.Commands.BeforeCommandHook`1@Umpire.Vsa",
       "Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
       "Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
       "Umpire.Vsa.Definition.Commands@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Commands+Contracts@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Commands+Handlers@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Commands+Hooks@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Contract@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Domain@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Domain+Shared@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Events@Umpire.Vsa.Definition depth:self",
       "Umpire.Vsa.Definition.Events+Contracts@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Events+Handlers@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Definition.Events+Hooks@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Feature@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Handler@Umpire.Vsa.Definition",
+      "Umpire.Vsa.Definition.Hooks@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Infrastructure@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Plugin@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Presenters@Umpire.Vsa.Definition",
@@ -61,8 +60,6 @@
       "Umpire.Vsa.Definition.Slice+Validators@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.UmpireLibraries@Umpire.Vsa.Definition",
       "Umpire.Vsa.Definition.Views@Umpire.Vsa.Definition",
-      "Umpire.Vsa.Events.AfterEventHook`1@Umpire.Vsa",
-      "Umpire.Vsa.Events.BeforeEventHook`1@Umpire.Vsa",
       "Umpire.Vsa.Events.IntegrationEvent@Umpire.Vsa",
       "Umpire.Vsa.Events.IntegrationEventHandler`1@Umpire.Vsa",
       "Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa",
@@ -164,12 +161,6 @@
         "types": ["IntegrationEventHandler`1"]
       },
       {
-        "concept": "Events.Hooks",
-        "id": "App:{Plugin}:Events:Events.Hooks",
-        "types": ["BeforeEventHook`1", "AfterEventHook`1"],
-        "namePattern": {"start": "", "end": "Hook"}
-      },
-      {
         "concept": "Commands",
         "id": "App:{Plugin}:Commands",
         "folder": "Commands"
@@ -185,9 +176,10 @@
         "types": ["CommandHandler`2"]
       },
       {
-        "concept": "Commands.Hooks",
-        "id": "App:{Plugin}:Commands:Commands.Hooks",
-        "types": ["BeforeCommandHook`1", "AfterCommandHook`2"],
+        "concept": "Hooks",
+        "id": "App:{Plugin}:Hooks",
+        "types": ["BeforeHook`1", "AfterHook`1"],
+        "folder": "Hooks",
         "namePattern": {"start": "", "end": "Hook"}
       },
       {
@@ -265,15 +257,9 @@
         "matches": ["match Commands.Contracts in:Slice"]
       },
       {
-        "concept": "Events.Hooks",
-        "id": "App:{Feature}:{Slice}:Events.Hooks",
-        "types": ["BeforeEventHook`1", "AfterEventHook`1"],
-        "namePattern": {"start": "", "end": "Hook"}
-      },
-      {
-        "concept": "Commands.Hooks",
-        "id": "App:{Feature}:{Slice}:Commands.Hooks",
-        "types": ["BeforeCommandHook`1", "AfterCommandHook`2"],
+        "concept": "Hooks",
+        "id": "App:{Feature}:{Slice}:Hooks",
+        "types": ["BeforeHook`1", "AfterHook`1"],
         "namePattern": {"start": "", "end": "Hook"}
       },
       {
@@ -510,12 +496,8 @@
         "verb": "use Requests.Contracts"
       },
       {
-        "selection": "Events.Hooks",
-        "verb": "use Events.Handlers"
-      },
-      {
-        "selection": "Commands.Hooks",
-        "verb": "use Commands.Handlers"
+        "selection": "Hooks",
+        "verb": "use Handler"
       },
       {
         "selection": "Plugin",

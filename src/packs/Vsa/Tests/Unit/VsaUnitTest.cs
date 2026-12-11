@@ -70,6 +70,7 @@ public abstract class VsaUnitTest {
         var pipeline = new PipelineBuilder(typeof(ICommand<>))
             .Handlers(HandlerOf(typeof(CommandHandler<,>), command.GetType()))
             .SingleHandler()
+            .NoHooks()
             .Build(scope.ServiceProvider);
         return await pipeline.SendAsync<TResult>(command, ct).ConfigureAwait(false);
     }
