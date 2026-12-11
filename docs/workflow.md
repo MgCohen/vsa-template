@@ -72,6 +72,12 @@ Run this command one time in each clone. It turns on the merge driver of the fac
 ```bash
 git config merge.facts-either.driver true
 ```
+## Tasks beside each other
+
+Two tasks that start from the trunk can change the same file. The pull request that merges second has the conflict.
+
+- When the trunk moves and a pull request no longer merges, its worker merges the trunk into the branch, with no rebase. That merge is the scope of one round: correct the conflict, run the full set one time, push.
+- The worker corrects only its own side of a conflict. If the two changes cannot both be true, stop and ask.
 
 ## Tasks in a chain
 
