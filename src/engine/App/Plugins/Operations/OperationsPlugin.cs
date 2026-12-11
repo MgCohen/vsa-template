@@ -12,7 +12,6 @@ public sealed class OperationsPlugin : Module {
         services.AddScoped<OperationLog>();
         services.AddScoped<RunOptions>();
         services.AddPipeline(new PipelineBuilder(typeof(JobOperation<>))
-            .HandlersOf(typeof(CommandHandler<,>))
             .SingleHandler()
             .EndsRun()
             .CallsCommandHandlers()

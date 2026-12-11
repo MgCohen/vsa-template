@@ -116,8 +116,8 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Vsa.Commands.AfterCommandHook`2@Umpire.Vsa",
-        "use Umpire.Vsa.Commands.BeforeCommandHook`1@Umpire.Vsa",
+        "use Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
         "use Umpire.Vsa.Definition.Commands+Hooks",
         "use Umpire.Vsa.Definition.Handler",
         "use Umpire.Vsa.Definition.Layer"
@@ -224,11 +224,11 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
+        "use Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
+        "use Umpire.Messages.Handlers.BeforeHook`1@Umpire.Kernels",
         "use Umpire.Vsa.Definition.Events+Hooks",
         "use Umpire.Vsa.Definition.Handler",
-        "use Umpire.Vsa.Definition.Layer",
-        "use Umpire.Vsa.Events.AfterEventHook`1@Umpire.Vsa",
-        "use Umpire.Vsa.Events.BeforeEventHook`1@Umpire.Vsa"
+        "use Umpire.Vsa.Definition.Layer"
       ]
     },
     {

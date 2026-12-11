@@ -2,9 +2,9 @@ namespace Signals.Slices.Silence;
 
 using Signals.Slices.Ring;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Events;
+using Umpire.Messages.Handlers;
 
-sealed class SilenceHook : BeforeEventHook<Rang> {
+sealed class SilenceHook : BeforeHook<Rang> {
     public const string Code = "signals.silent";
 
     public override Task<Rang> BeforeAsync(IEnvelope<Rang> envelope) {

@@ -1,0 +1,22 @@
+namespace Umpire.Messages.Handlers;
+
+using Umpire.Markers;
+using Umpire.Messages.Contracts;
+
+[AutoRegister]
+public abstract class AfterHook<TMessage> : IAfterCall where TMessage : class {
+    public abstract Task AfterAsync(IEnvelope<TMessage> envelope, IMessageResult outcome);
+
+    private protected virtual IMessageResult OutcomeOf(Envelope envelope) => EnvelopeResults.Untyped(envelope);
+
+    Task IAfterCall.CallAsync(Envelope envelope) => AfterAsync((IEnvelope<TMessage>)envelope, OutcomeOf(envelope));
+}
+
+public abstract class AfterHook<TMessage, TResponse> : AfterHook<TMessage> where TMessage : class, IMessage<TResponse> {
+    public abstract Task AfterAsync(IEnvelope<TMessage> envelope, Result<TResponse> outcome);
+
+    public sealed override Task AfterAsync(IEnvelope<TMessage> envelope, IMessageResult outcome) =>
+        AfterAsync(envelope, (Result<TResponse>)outcome);
+
+    private protected sealed override IMessageResult OutcomeOf(Envelope envelope) => EnvelopeResults.Of<TResponse>(envelope);
+}

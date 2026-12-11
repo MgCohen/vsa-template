@@ -7,7 +7,6 @@ public class PipelineBuilder {
     readonly List<Type> handlerBases = [];
     readonly List<Type> handlers = [];
     readonly List<Type> exceptBases = [];
-    readonly List<Type> hookBases = [];
     readonly List<Type> validatorBases = [];
     readonly List<PipelineStep> beforeSteps = [];
     readonly List<PipelineStep> afterSteps = [];
@@ -54,20 +53,6 @@ public class PipelineBuilder {
         foreach (var handler in handlers ?? throw new ArgumentNullException(nameof(handlers))) {
             MessageTypes.OfHandler(handler);
             this.handlers.Add(handler);
-        }
-        return this;
-    }
-
-    public PipelineBuilder HooksOf(params Type[] hookBases) {
-        foreach (var hookBase in hookBases ?? throw new ArgumentNullException(nameof(hookBases))) {
-            if (!IsHookBase(hookBase)) {
-                throw new ArgumentException(
-                    $"{hookBase?.FullName ?? "null"} is not a hook base. "
-                    + "A hook base implements IBeforeCall or IAfterCall, and it is not a step base. "
-                    + "Add a step with BeforeStep<TStep>() or AfterStep<TStep>().",
-                    nameof(hookBases));
-            }
-            this.hookBases.Add(hookBase);
         }
         return this;
     }
@@ -135,7 +120,7 @@ public class PipelineBuilder {
         Pipeline.Standalone(Definition(), services ?? throw new ArgumentNullException(nameof(services)));
 
     internal PipelineDefinition Definition() =>
-        new(message, [.. handlerBases], [.. handlers], [.. hookBases],
+        new(message, [.. handlerBases], [.. handlers], [typeof(BeforeHook<>), typeof(AfterHook<>)],
             validatorBases.Count > 0 ? [.. validatorBases] : [typeof(Validator<>)], runner,
             [.. beforeSteps], [.. afterSteps], [.. calls], [.. afterHandled]) {
             SingleHandler = singleHandler,
@@ -149,14 +134,6 @@ public class PipelineBuilder {
         type is { IsGenericTypeDefinition: true }
         && type.GetGenericArguments().Length == 1
         && typeof(IValidation).IsAssignableFrom(type);
-
-    static bool IsHookBase(Type? type) =>
-        type is not null
-        && (typeof(IBeforeCall).IsAssignableFrom(type) || typeof(IAfterCall).IsAssignableFrom(type))
-        && !IsStep(type);
-
-    static bool IsStep(Type type) =>
-        typeof(BeforeStep).IsAssignableFrom(type) || typeof(AfterStep).IsAssignableFrom(type);
 
     void AddOnce(List<PipelineStep> steps, PipelineStep step, string stage) {
         if (steps.Exists(added => added.Step == step.Step)) {

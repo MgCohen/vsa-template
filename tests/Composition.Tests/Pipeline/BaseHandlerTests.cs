@@ -114,7 +114,6 @@ public sealed class BaseHandlerTests {
             .BuildServiceProvider();
         var pipeline = new PipelineBuilder<Check>().SingleHandler().CallsTestHandlers()
             .Handlers(typeof(CheckHandler))
-            .HooksOf(typeof(AfterCommandHook<,>))
             .Build(typed);
 
         var result = await pipeline.SendAsync<string>(new SubCheck());
@@ -367,7 +366,7 @@ public sealed class BaseHandlerTests {
         }
     }
 
-    public sealed class CheckHook<T>(Calls calls) : AfterCommandHook<T, string> where T : Check {
+    public sealed class CheckHook<T>(Calls calls) : AfterHook<T, string> where T : Check {
         public override Task AfterAsync(IEnvelope<T> envelope, Result<string> outcome) {
             calls.Lines.Add($"hook:{typeof(T).Name}");
             return Task.CompletedTask;

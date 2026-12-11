@@ -37,32 +37,6 @@
       ]
     },
     {
-      "ref": "Umpire.Vsa.Commands.AfterCommandHook`2",
-      "paths": ["Kernel/Commands/AfterCommandHook.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
-        "expose:public:'AfterAsync(IEnvelope`1<TCommand>,Result`1<TResult>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
-        "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Handlers.EnvelopeResults@Umpire.Kernels",
-        "use Umpire.Vsa.Commands.ICommand`1"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Commands.BeforeCommandHook`1",
-      "paths": ["Kernel/Commands/BeforeCommandHook.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
-        "expose:public:'BeforeAsync(IEnvelope`1<TCommand>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
-        "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts"
-      ]
-    },
-    {
       "ref": "Umpire.Vsa.Commands.CommandHandlerCall`2",
       "paths": ["Kernel/Commands/CommandHandlerCall.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
@@ -83,9 +57,6 @@
         "expose:public:'AddCommandHandlers(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Vsa.Commands.AfterCommandHook`2",
-        "use Umpire.Vsa.Commands.BeforeCommandHook`1",
-        "use Umpire.Vsa.Commands.CommandHandler`2",
         "use Umpire.Vsa.Commands.CommandPipelineBuilderExtensions",
         "use Umpire.Vsa.Commands.ICommand`1"
       ]
@@ -117,11 +88,17 @@
       ]
     },
     {
+      "ref": "Umpire.Vsa.Commands.ICommand",
+      "paths": ["Kernel/Commands/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
       "ref": "Umpire.Vsa.Commands.ICommand`1",
       "paths": ["Kernel/Commands/ICommand.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts"
+        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
+        "implements Umpire.Vsa.Commands.ICommand"
       ]
     },
     {
@@ -130,32 +107,6 @@
       "tags": ["kind:class", "visibility:public", "abstract"],
       "relations": [
         "base System.Object@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Events.AfterEventHook`1",
-      "paths": ["Kernel/Events/AfterEventHook.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
-        "expose:public:'AfterAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
-        "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
-        "use Umpire.Vsa.Events.IntegrationEvent"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Events.BeforeEventHook`1",
-      "paths": ["Kernel/Events/BeforeEventHook.cs"],
-      "tags": ["kind:class", "visibility:public", "abstract"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements Umpire.Messages.Handlers.IBeforeCall@Umpire.Kernels",
-        "expose:public:'BeforeAsync(IEnvelope`1<TEvent>)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
-        "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
-        "use Umpire.Vsa.Events.IntegrationEvent"
       ]
     },
     {
@@ -184,8 +135,6 @@
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineBuilder`1@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Vsa.Events.AfterEventHook`1",
-        "use Umpire.Vsa.Events.BeforeEventHook`1",
         "use Umpire.Vsa.Events.EventPipelineBuilderExtensions",
         "use Umpire.Vsa.Events.IIntegrationEventHandler`1",
         "use Umpire.Vsa.Events.IntegrationEvent"
@@ -529,7 +478,6 @@
         "use Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Vsa.Requests.RequestHandler`2",
         "use Umpire.Vsa.Requests.RequestPipelineBuilderExtensions"
       ]
     },

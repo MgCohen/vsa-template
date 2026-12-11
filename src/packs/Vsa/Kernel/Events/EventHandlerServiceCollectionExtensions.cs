@@ -8,8 +8,7 @@ public static class EventHandlerServiceCollectionExtensions {
     public static IServiceCollection AddEventHandlers(this IServiceCollection services, params Type[] exceptBases) {
         var pipeline = new PipelineBuilder<IntegrationEvent>()
             .HandlersOf(typeof(IIntegrationEventHandler<>))
-            .CallsEventHandlers()
-            .HooksOf(typeof(BeforeEventHook<>), typeof(AfterEventHook<>));
+            .CallsEventHandlers();
         foreach (var exceptBase in exceptBases ?? throw new ArgumentNullException(nameof(exceptBases))) {
             pipeline.Except(exceptBase);
         }
