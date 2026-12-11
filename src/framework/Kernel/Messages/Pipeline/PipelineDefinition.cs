@@ -12,7 +12,6 @@ sealed record PipelineDefinition(
     Type Runner,
     IReadOnlyList<PipelineStep> BeforeSteps,
     IReadOnlyList<PipelineStep> AfterSteps,
-    IReadOnlyList<Type> Calls,
     IReadOnlyList<AfterHandledCall> AfterHandled) : IDispatchClose {
     public bool SingleHandler { get; init; }
     public bool EndsRun { get; init; }
@@ -29,8 +28,8 @@ sealed record PipelineDefinition(
         return [.. definitions.Select(d => first.Add(d.Message) ? d.With(steps) : d.Follower())];
     }
 
-    internal static PipelineDefinition Default(IReadOnlyList<Type> calls) =>
-        new(typeof(IMessage<>), [], [], [], [], typeof(InlineRunner), [], [], calls, []) {
+    internal static PipelineDefinition Default() =>
+        new(typeof(IMessage<>), [], [], [], [], typeof(InlineRunner), [], [], []) {
             EndsRun = true,
         };
 

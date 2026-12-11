@@ -10,6 +10,5 @@ public static class CommandHandlerServiceCollectionExtensions {
             .HandlersOf(typeof(CommandHandler<,>))
             .SingleHandler()
             .EndsRun()
-            .CallsCommandHandlers()
             .HooksOf(typeof(BeforeCommandHook<>), typeof(AfterCommandHook<,>)));
 }

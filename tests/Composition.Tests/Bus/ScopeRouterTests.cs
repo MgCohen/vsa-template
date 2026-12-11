@@ -140,7 +140,7 @@ public sealed class ScopeRouterTests {
     }
 
     static ServiceProvider Services(bool acrossScopes) {
-        var pipeline = new PipelineBuilder<Tick>().CallsTestHandlers().Handlers(typeof(TickHandler));
+        var pipeline = new PipelineBuilder<Tick>().Handlers(typeof(TickHandler));
         if (acrossScopes) {
             pipeline.AcrossScopes();
         }

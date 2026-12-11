@@ -15,7 +15,6 @@ public sealed class OperationsPlugin : Module {
             .HandlersOf(typeof(CommandHandler<,>))
             .SingleHandler()
             .EndsRun()
-            .CallsCommandHandlers()
             .Runner<OperationRunner>()
             .AfterStep<RecordOperation>());
     }

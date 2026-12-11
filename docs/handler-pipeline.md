@@ -284,7 +284,7 @@ public interface IHandler<in TMessage, TResponse> : IHandler<TMessage> where TMe
 | `IIntegrationEventHandler<TEvent>` | `IHandler<TEvent, Unit>` |
 
 - For each handler of a route, the pipeline closes one internal call over the message type of the handler and its response type, one time. The message type is the type argument of the handler contract, not the run-time type of the message.
-- A pipeline needs no call line for a handler kind. `.Calls(...)` and the `.Calls*Handlers()` lines have no effect.
+- A pipeline needs no call line for a handler kind.
 - `IHandler<TMessage>` is a marker with no members. A class that implements only the marker is not a handler: the type scan, `.Handlers(...)` and `Subscribe` stop with an error that names the class and `IHandler<TMessage, TResponse>`.
 - `.AfterHandled<THandler>(action)` runs the action on each handler instance of type `THandler` after its call returns a result, also an error result. A throw skips the action. The same action two times runs one time. `services.AddAfterHandled<THandler>(action)` adds it to each pipeline: the presenters raise `Changed` with it.
 - `.HandlersOf(base)` is the filter of the pipeline: it takes only the handlers that derive from the base or implement the interface, for example `.HandlersOf(typeof(IIntegrationEventHandler<>))`.
@@ -340,7 +340,6 @@ public sealed class ArenaModule : Module {
             .HandlersOf(typeof(CommandHandler<,>))
             .SingleHandler()
             .EndsRun()
-            .CallsCommandHandlers()
             .HooksOf(typeof(BeforeCommandHook<>), typeof(AfterCommandHook<,>))
             .BeforeStep<TagStep>()
             .AfterStep<AuditStep>());
@@ -359,7 +358,6 @@ public sealed class ArenaModule : Module {
 | `.Handlers<TBase>()`, `.HandlersOf(typeof(TBase<,>))` | The filter: only the handlers that derive from the base or implement the interface |
 | `.Handlers(typeof(A), typeof(B))` | Subscribes these handlers app-wide. On a pipeline that `Build` makes, only these handlers run |
 | `.HooksOf(typeof(A<>), typeof(B<,>))` | Each hook of the modules that derives from these bases. A step base is not a hook base. With no `HooksOf`, no hook runs |
-| `.Calls(typeof(A<>))` | The handler calls of this pipeline. Each kind has a short form, for example `.CallsCommandHandlers()` |
 | `.AfterHandled<THandler>(action)` | An action on each `THandler` instance after its call returns a result. Add each action one time |
 | `.Runner<TRunner>()` | The runner. Default: `InlineRunner` |
 | `.ValidatorsOf(typeof(A<>))` | The validator bases of this pipeline. Default: `Validator<>` |
@@ -384,7 +382,7 @@ A module pipeline on a narrower type runs before the default of its kind, for ex
 | Project | Types |
 |---|---|
 | Umpire.Messages.Contracts | `IMessage<T>`, `IEvent`, `IBus`, `IHandler<T>`, `IHandler<TMessage, TResponse>`, `IEnvelope`, `IEnvelope<T>`, `Envelope`, `EnvelopeState`, `EnvelopeStage`, `Result<T>`, `Error`, `Unit`, `IMessageResult` |
-| Umpire.Kernels (`src/framework/Kernel/Messages/`, namespace Umpire.Messages.Handlers) | `PipelineBuilder`, `PipelineBuilder<T>`, `Pipeline`, `Pipelines` (the hub), `ScopeContext`, `MessageChecks`, `HandlerCall<THandler, TMessage>`, `IRunner`, `InlineRunner`, `Validator<T>`, `IValidation`, `BeforeStep`, `AfterStep` and their typed forms, `IBeforeCall`, `IAfterCall`, `AddPipeline`, `AddPipelineStep`, `AddAfterHandled`, `AddHubStep`, `AddBus` |
+| Umpire.Kernels (`src/framework/Kernel/Messages/`, namespace Umpire.Messages.Handlers) | `PipelineBuilder`, `PipelineBuilder<T>`, `Pipeline`, `Pipelines` (the hub), `ScopeContext`, `MessageChecks`, `IRunner`, `InlineRunner`, `Validator<T>`, `IValidation`, `BeforeStep`, `AfterStep` and their typed forms, `IBeforeCall`, `IAfterCall`, `AddPipeline`, `AddPipelineStep`, `AddAfterHandled`, `AddHubStep`, `AddBus` |
 | Umpire.Vsa (`Commands/`, `Requests/`, `Events/`) | The handler bases, the handler calls and their short forms, the hook bases, and the default pipeline of each kind |
 
 The bus is in the kernel, in `src/framework/Kernel/Messages/`, with the folders `Bus/`, `Pipeline/`, `Hub/`, `Runners/`, `Stages/` and `Envelopes/`. The namespace of each file is `Umpire.Messages.Handlers`. In a definition, the bus is the part `KernelParts.Messages` of the record `Core`.

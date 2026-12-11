@@ -6,18 +6,7 @@ using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Vsa.Events;
 
-public sealed class HandlerCallTests {
-    [TestCase(typeof(string))]
-    [TestCase(typeof(EventHandlerCall<Rung>))]
-    [TestCase(typeof(HandlerCall<,>))]
-    [TestCase(typeof(AbstractCall<>))]
-    [TestCase(typeof(CallWithParameter<>))]
-    public void Calls_rejects_a_type_that_is_not_a_handler_call(Type notACall) {
-        var error = Assert.Throws<ArgumentException>(() => new PipelineBuilder<Rung>().Calls(notACall));
-
-        Assert.That(error!.Message, Does.StartWith($"{notACall.FullName} is not a handler call."));
-    }
-
+public sealed class HandlerContractTests {
     [Test]
     public void A_listed_handler_that_implements_only_the_marker_stops_the_pipeline_build() {
         var error = Assert.Throws<InvalidOperationException>(
@@ -81,7 +70,6 @@ public sealed class HandlerCallTests {
     public async Task CallsEventHandlers_calls_an_interface_handler_and_a_class_handler_of_an_event() {
         using var services = Services();
         var pipeline = new PipelineBuilder<Rung>()
-            .CallsEventHandlers()
             .Handlers(typeof(InterfaceRungHandler), typeof(BaseRungHandler))
             .Build(services);
 
@@ -96,7 +84,6 @@ public sealed class HandlerCallTests {
     public async Task AfterHandled_runs_after_an_error_result_and_not_after_a_throw() {
         using var services = Services();
         var pipeline = new PipelineBuilder<Rung>()
-            .CallsEventHandlers()
             .Handlers(typeof(ErrorRungHandler), typeof(ThrowingRungHandler))
             .AfterHandled<WatchedRungHandler>(handler => handler.AfterHandled++)
             .Build(services);
@@ -112,8 +99,6 @@ public sealed class HandlerCallTests {
         using var services = Services();
         Action<WatchedRungHandler> count = handler => handler.AfterHandled++;
         var pipeline = new PipelineBuilder<Rung>()
-            .CallsEventHandlers()
-            .CallsEventHandlers()
             .Handlers(typeof(ErrorRungHandler))
             .AfterHandled(count)
             .AfterHandled(count)
@@ -178,17 +163,5 @@ public sealed class HandlerCallTests {
     public sealed class ThrowingRungHandler : WatchedRungHandler {
         public override Task<Result<Unit>> HandleAsync(IEnvelope<Rung> envelope) =>
             throw new InvalidOperationException("broken");
-    }
-
-    public abstract class AbstractCall<TMessage> : HandlerCall<IHandler<TMessage>, TMessage>
-        where TMessage : class;
-
-    public sealed class CallWithParameter<TMessage>(string name) : HandlerCall<IHandler<TMessage>, TMessage>
-        where TMessage : class {
-        public string Name { get; } = name;
-
-        public override Task<IMessageResult> CallAsync(
-            IHandler<TMessage> handler, IEnvelope<TMessage> envelope) =>
-            Task.FromResult<IMessageResult>((Result<Unit>)Unit.Value);
     }
 }

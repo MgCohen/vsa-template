@@ -9,6 +9,5 @@ public static class RequestHandlerServiceCollectionExtensions {
         services.AddPipeline(new PipelineBuilder(typeof(IRequest<>))
             .HandlersOf(typeof(RequestHandler<,>))
             .SingleHandler()
-            .EndsRun()
-            .CallsRequestHandlers());
+            .EndsRun());
 }
