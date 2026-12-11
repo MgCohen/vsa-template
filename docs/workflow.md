@@ -77,6 +77,7 @@ git config merge.facts-either.driver true
 Two tasks that start from the trunk can change the same file. The pull request that merges second has the conflict.
 
 - When the trunk moves and a pull request no longer merges, its worker merges the trunk into the branch, with no rebase. That merge is the scope of one round: correct the conflict, run the full set one time, push.
+- If the review of that pull request is not complete, do not merge the trunk yet. Wait for the findings, then do the merge and the corrections in one round, with one full set.
 - The worker corrects only its own side of a conflict. If the two changes cannot both be true, stop and ask.
 
 ## Tasks in a chain
