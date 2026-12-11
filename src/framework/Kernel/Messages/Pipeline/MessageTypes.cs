@@ -9,6 +9,12 @@ static class MessageTypes {
         HandlerContracts(type).Length > 0
         || (Implements(type, typeof(IHandler<>)) ? throw NotAHandler(type) : false);
 
+    internal static void StopIfMarkerOnly(Type type) {
+        if (HandlerContracts(type).Length == 0 && Implements(type, typeof(IHandler<>))) {
+            throw NotAHandler(type);
+        }
+    }
+
     internal static IReadOnlyList<Type> OfHandler(Type handler) {
         Type[] messages = [.. HandlerContracts(handler).Select(i => i.GetGenericArguments()[0])];
         return messages.Length > 0 ? messages : throw NotAHandler(handler);

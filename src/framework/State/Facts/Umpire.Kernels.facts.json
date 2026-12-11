@@ -1545,6 +1545,7 @@
         "expose:internal:'OfStep(Type,Type)' System.Type@netstandard",
         "expose:internal:'ResponseOf(Type)' System.Type@netstandard",
         "expose:internal:'ResponseOfHandler(Type,Type)' System.Type@netstandard",
+        "expose:internal:'StopIfMarkerOnly(Type)' System.Type@netstandard System.Void@netstandard",
         "use System.Array@netstandard",
         "use System.Collections.IEnumerable@netstandard",
         "use System.Int32@netstandard",

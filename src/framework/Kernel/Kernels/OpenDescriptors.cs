@@ -174,6 +174,7 @@ sealed class OpenDescriptors {
     }
 
     void StopIfAnOpenClassHasNoClosedType() {
+        types.OpenRegistered().ToList().ForEach(MessageTypes.StopIfMarkerOnly);
         var closedDefinitions = new HashSet<Type>(services
             .Where(d => !d.IsKeyedService && d.ServiceType.IsConstructedGenericType)
             .Select(d => d.ServiceType.GetGenericTypeDefinition()));

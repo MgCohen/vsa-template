@@ -28,8 +28,37 @@ public sealed class HandlerCallTests {
     }
 
     [Test]
-    public void A_scanned_handler_that_implements_only_the_marker_stops_the_start() {
-        var error = Assert.Throws<InvalidOperationException>(() => MessageTypes.IsHandler(typeof(MarkerOnlyHandler<Ping>)));
+    public void A_scanned_closed_class_that_implements_only_the_marker_stops_the_start_of_the_bus() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(), MarkerOnlyAssembly.WithClosedHandlerOf(typeof(Ping))))
+            .AddPipeline(new PipelineBuilder<Rung>())
+            .BuildServiceProvider();
+
+        var error = Assert.Throws<InvalidOperationException>(() => services.GetRequiredService<Pipelines>());
+
+        Assert.That(error!.Message, Does.StartWith($"{MarkerOnlyAssembly.ClosedName} implements IHandler<TMessage> only"));
+        Assert.That(error.Message, Does.Contain("IHandler<TMessage, TResponse>"));
+    }
+
+    [Test]
+    public void An_open_auto_register_class_that_implements_only_the_marker_stops_the_close_of_the_open_classes() {
+        var types = new AppTypes(new FixedModules(), MarkerOnlyAssembly.WithOpenAutoRegisteredHandler());
+
+        var error = Assert.Throws<InvalidOperationException>(() => OpenDescriptors.Close(new ServiceCollection(), types, []));
+
+        Assert.That(error!.Message, Does.StartWith($"{MarkerOnlyAssembly.OpenName} implements IHandler<TMessage> only"));
+    }
+
+    [Test]
+    public void A_subscribe_of_a_handler_that_implements_only_the_marker_fails() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules()))
+            .AddPipeline(new PipelineBuilder<Rung>())
+            .BuildServiceProvider();
+        using var scope = services.CreateScope();
+        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
+
+        var error = Assert.Throws<InvalidOperationException>(() => bus.Subscribe(new MarkerOnlyHandler<Ping>()));
 
         Assert.That(error!.Message, Does.StartWith($"{typeof(MarkerOnlyHandler<Ping>).FullName} implements IHandler<TMessage> only"));
     }
