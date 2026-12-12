@@ -197,16 +197,21 @@ public sealed class PipelineTests {
     }
 
     [Test]
-    public async Task A_second_command_pipeline_that_takes_each_command_handler_starts_and_runs_them() {
-        using var app = new TestApp(new ArenaModule())
+    public async Task A_second_command_pipeline_that_takes_each_command_handler_runs_a_command_of_no_nearer_pipeline() {
+        using var app = new TestApp(new ArenaModule(), new ResourcesModule())
             .With(services => services.AddPipeline(
-                new PipelineBuilder(typeof(ICommand<>)).SingleHandler().HandlersOf(typeof(CommandHandler<,>))))
+                new PipelineBuilder(typeof(ICommand<>)).HandlersOf(typeof(CommandHandler<,>)).BeforeStep<CommandTagStep>()))
             .Build();
         await using var appScope = app.Services.CreateAsyncScope();
+        var bus = appScope.ServiceProvider.GetRequiredService<IBus>();
 
-        var result = await appScope.ServiceProvider.GetRequiredService<IBus>().Publish(new FeintCommand(), default);
+        var change = await bus.Publish(new Resources.Slices.ChangeResource.ChangeResourceCommand(ResourceKeys.Mana, 2), default);
+        var feint = await bus.Publish(new FeintCommand(), default);
 
-        Assert.That(result.Value, Is.EqualTo(1));
+        Assert.That(change.Value?.Changed, Is.True);
+        Assert.That(feint.Value, Is.EqualTo(1));
+        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Has.Exactly(1).EqualTo("command:ChangeResourceCommand"));
+        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Has.None.EqualTo("command:FeintCommand"));
     }
 
     [Test]

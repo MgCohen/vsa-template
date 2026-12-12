@@ -16,6 +16,7 @@ public class PipelineBuilder {
     bool endsRun;
     bool acrossScopes;
     int priority;
+    TriggerScope? triggerScope;
 
     public PipelineBuilder(Type message) {
         this.message = message ?? throw new ArgumentNullException(nameof(message));
@@ -33,6 +34,11 @@ public class PipelineBuilder {
 
     public PipelineBuilder AcrossScopes() {
         acrossScopes = true;
+        return this;
+    }
+
+    public PipelineBuilder Scope(TriggerScope triggerScope) {
+        this.triggerScope = triggerScope;
         return this;
     }
 
@@ -137,8 +143,8 @@ public class PipelineBuilder {
             SingleHandler = singleHandler,
             EndsRun = endsRun,
             AcrossScopes = acrossScopes,
-            DefaultValidators = validatorBases.Count == 0,
             Priority = priority,
+            TriggerScope = triggerScope,
         };
     }
 

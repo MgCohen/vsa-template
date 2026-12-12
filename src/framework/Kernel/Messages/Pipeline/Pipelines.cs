@@ -29,7 +29,7 @@ public sealed class Pipelines {
         this.root = root;
         this.hubSteps = new HubSteps(hubSteps);
         List<AddedStep> added = [.. addedSteps];
-        List<PipelineDefinition> all = [.. PipelineDefinition.SharedStagesOnFirst(definitions, added)];
+        List<PipelineDefinition> all = [.. definitions.Select(d => d.With(added))];
         List<AfterHandledCall> after = [.. afterHandled];
         pipelines = [.. all.Select(d => new Pipeline(d, root, after))];
         fallback = new Pipeline(
@@ -165,23 +165,63 @@ public sealed class Pipelines {
             run.Fail(envelope.Error!);
             return run;
         }
-        var ran = new HashSet<object>();
-        foreach (var local in plan.Runs) {
-            await local.Pipeline.RunAsync(envelope, local.Handlers, ran);
-            if (local.Pipeline.Definition.AcrossScopes) {
-                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers), bus);
+        CurrentEnvelope.Value = envelope;
+        var fault = new FirstFault(envelope);
+        IReadOnlyList<IAfterCall> afterHooks = [];
+        try {
+            var each = RunBehaviours.Of(EachPublish(plan.Runs, envelope), envelope, made => afterHooks = made);
+            envelope.Stage = EnvelopeStage.Validate;
+            if (PipelineRun.Passes(each.Validators, envelope)) {
+                envelope.Stage = EnvelopeStage.BeforeHooks;
+                if (await PipelineRun.BeforeAsync(each.BeforeHooks, envelope)) {
+                    await RunEachAsync(plan.Runs, run, bus);
+                }
             }
-            if (local.HasResponder) {
+        } catch (Exception e) {
+            fault.Add(e);
+        }
+        envelope.EndLocalRuns();
+        if (envelope.Error is { } stopped) {
+            run.Fail(stopped);
+        }
+        if (afterHooks.Count > 0) {
+            Settle(run);
+            envelope.Stage = EnvelopeStage.AfterHooks;
+            await PipelineRun.EachAfterAsync(afterHooks, envelope, fault);
+        }
+        fault.ThrowIfAny();
+        return run;
+    }
+
+    async Task RunEachAsync(IReadOnlyList<LocalRun> runs, PublishRun run, Bus bus) {
+        var envelope = run.Envelope;
+        foreach (var local in runs) {
+            await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, false, local == runs[0]);
+            if (local.Pipeline.Definition.AcrossScopes) {
+                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers, local.Responder), bus);
+            }
+            if (local.Responder is not null) {
                 run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun);
             }
             if (envelope.Error is { } error) {
                 run.Fail(error);
             }
             if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted || envelope.EndedRun) {
-                break;
+                return;
             }
         }
-        return run;
+    }
+
+    static ScopeLists EachPublish(IReadOnlyList<LocalRun> runs, Envelope envelope) =>
+        runs.Aggregate(ScopeLists.None, (each, local) => each.And(local.Pipeline.ScopedOf(envelope).At(TriggerScope.EachPublish)));
+
+    static void Settle(PublishRun run) {
+        var envelope = run.Envelope;
+        if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted) {
+            return;
+        }
+        var type = envelope.Message.GetType();
+        envelope.Accept(run.Response ?? (run.FirstError is { } error ? EnvelopeResults.Failed(type, error) : EnvelopeResults.Done(type)));
     }
 
     static Result Untyped(PublishRun run) {
@@ -209,6 +249,9 @@ public sealed class Pipelines {
         }
         if (run.FirstError is { } failed) {
             return ((Result<TResponse>)failed).On(envelope);
+        }
+        if (typeof(TResponse) == typeof(Unit)) {
+            return ((Result<TResponse>)(object)(Result<Unit>)Unit.Value).On(envelope);
         }
         return new Error(NoValueCode,
             $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder, "

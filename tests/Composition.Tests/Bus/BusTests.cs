@@ -71,11 +71,11 @@ public sealed class BusTests {
     }
 
     [Test]
-    public async Task A_step_of_each_pipeline_runs_one_time_for_two_pipelines_of_one_type() {
+    public async Task An_added_step_runs_one_time_in_the_first_reached_pipeline() {
         using var services = Services([
             new PipelineBuilder<Tick>()
                 .HandlersOf(typeof(ITestReaction<>)).Except(typeof(ViewOfTick)).Handlers(typeof(OfTick)),
-            new PipelineBuilder<Tick>()
+            new PipelineBuilder<IMessage>()
                 .HandlersOf(typeof(ViewOfTick)).Handlers(typeof(ViewOfTick)),
         ], s => s.AddPipelineStep<StepC>());
 

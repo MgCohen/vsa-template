@@ -19,7 +19,7 @@ public sealed class HookTests {
     }
 
     [Test]
-    public async Task The_hooks_of_a_command_run_one_time_around_its_handler() {
+    public async Task The_hooks_of_a_command_run_around_its_handler_the_nearest_type_first() {
         using var app = new TestApp(new HookedModule()).Build();
         await using var scope = app.Services.CreateAsyncScope();
 
@@ -27,7 +27,7 @@ public sealed class HookTests {
 
         Assert.That(result.Value, Is.EqualTo(2));
         Assert.That(app.Services.GetRequiredService<HookLog>().Lines,
-            Is.EqualTo(new[] { "before:Poke", "handle:2", "after:command:Poke:True", "after:Poke:2" }));
+            Is.EqualTo(new[] { "before:Poke", "handle:2", "after:Poke:2", "after:command:Poke:True" }));
     }
 
     [Test]
@@ -95,7 +95,7 @@ public sealed class HookTests {
     }
 
     [Test]
-    public async Task A_handler_of_a_wider_pipeline_gets_the_message_with_the_change_of_a_before_hook() {
+    public async Task A_hook_runs_in_each_reached_pipeline_and_a_wider_pipeline_gets_the_changed_message() {
         using var app = HopApp();
         await using var scope = app.Services.CreateAsyncScope();
 
@@ -103,11 +103,11 @@ public sealed class HookTests {
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(app.Services.GetRequiredService<HookLog>().Lines,
-            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "move:2" }));
+            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "before:Hopped", "move:3", "after:Hopped:True" }));
     }
 
     [Test]
-    public async Task An_error_of_a_reaction_in_a_wider_pipeline_is_the_result_of_the_publish() {
+    public async Task An_after_hook_gets_the_outcome_of_its_local_run_and_the_error_of_a_wider_pipeline_is_the_result() {
         using var app = HopApp();
         await using var scope = app.Services.CreateAsyncScope();
 
@@ -115,7 +115,7 @@ public sealed class HookTests {
 
         Assert.That(result.Error?.Code, Is.EqualTo(MovedHandler.TripCode));
         Assert.That(app.Services.GetRequiredService<HookLog>().Lines,
-            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "move:2" }));
+            Is.EqualTo(new[] { "before:Hopped", "hop:2", "after:Hopped:True", "before:Hopped", "move:3", "after:Hopped:False" }));
     }
 
     static TestBuild HopApp() => new TestApp(new HookedModule())
