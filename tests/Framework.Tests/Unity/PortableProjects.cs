@@ -11,6 +11,7 @@ public static class PortableProjects {
         "Umpire.Kernels",
         "Umpire.Kernels.Definition",
         "Umpire.Messages.Contracts",
+        "Umpire.Types",
         "Umpire.Vsa",
         "Umpire.Vsa.Definition",
         "Umpire.Vsa.Definition.Bundle",

@@ -13,6 +13,7 @@
     "Umpire.Architecture",
     "Umpire.Kernels.Definition",
     "Umpire.Messages.Contracts",
+    "Umpire.Types",
     "Umpire.Vsa.Definition"
   ],
   "types": [
@@ -57,8 +58,8 @@
         "expose:internal:'Signature(MethodInfo)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Reflection.MethodInfo@System.Runtime System.Type@System.Runtime",
         "expose:internal:'Targets(Type,IEnumerable`1<Type>)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime",
         "expose:public:'Chain(Type)' System.Collections.Generic.IEnumerable`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.ArchType@Umpire.Architecture",
-        "expose:internal:'ArgumentsOf(Type)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Architecture",
-        "expose:internal:'Link(RelationKind,Type,IReadOnlyList`1<TypeRef>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Architecture Umpire.Architecture.RelationKind@Umpire.Architecture Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'ArgumentsOf(Type)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:internal:'Link(RelationKind,Type,IReadOnlyList`1<TypeRef>)' System.Collections.Generic.IReadOnlyList`1@System.Runtime System.Type@System.Runtime Umpire.Architecture.Relation@Umpire.Architecture Umpire.Architecture.RelationKind@Umpire.Architecture Umpire.Architecture.TypeRef@Umpire.Types",
         "expose:internal:'Declared' System.Reflection.BindingFlags@System.Runtime",
         "expose:internal:'NameOf(Type)' System.String@System.Runtime System.Type@System.Runtime",
         "expose:internal:'PlainAssembly' System.String@System.Runtime",
@@ -66,7 +67,7 @@
         "expose:public:'Plain(String,String)' System.String@System.Runtime Umpire.Architecture.SourceType@Umpire.Architecture",
         "expose:internal:'KindOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeTag+Kind@Umpire.Architecture",
         "expose:internal:'Open(Type)' System.Type@System.Runtime",
-        "expose:internal:'RefOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Architecture",
+        "expose:internal:'RefOf(Type)' System.Type@System.Runtime Umpire.Architecture.TypeRef@Umpire.Types",
         "expose:internal:'Tags(Type)' System.Type@System.Runtime Umpire.Architecture.IReadOnlyTagSet`1@Umpire.Architecture Umpire.Architecture.TypeTag@Umpire.Architecture",
         "use System.Collections.Generic.List`1@System.Collections",
         "use System.Linq.Enumerable@System.Linq",
@@ -130,7 +131,7 @@
         "use Umpire.Architecture.Lineage@Umpire.Architecture",
         "use Umpire.Architecture.Part@Umpire.Architecture",
         "use Umpire.Architecture.SourceType@Umpire.Architecture",
-        "use Umpire.Architecture.TypeRef@Umpire.Architecture"
+        "use Umpire.Architecture.TypeRef@Umpire.Types"
       ]
     },
     {
@@ -363,8 +364,8 @@
         "use Umpire.Messages.Handlers.Pipeline@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Utility.ClosedBase@Umpire.Kernels",
-        "use Umpire.Utility.LoadedTypes@Umpire.Kernels",
+        "use Umpire.Utility.ClosedBase@Umpire.Types",
+        "use Umpire.Utility.LoadedTypes@Umpire.Types",
         "use Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa",
         "use Umpire.Vsa.Domain.Entity`1@Umpire.Vsa",
         "use Umpire.Vsa.Infrastructure.IRepository`2@Umpire.Vsa",
