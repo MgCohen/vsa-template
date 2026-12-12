@@ -4,6 +4,7 @@ using System.Text.Json.Nodes;
 using Umpire.CheckModel;
 using Umpire.CheckModel.Export;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class DefinitionTextTests {
     [Test]
     public void Definition_data_is_the_same_text_after_a_read() {

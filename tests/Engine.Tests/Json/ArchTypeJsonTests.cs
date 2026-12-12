@@ -4,6 +4,7 @@ using System.Text.Json;
 using Facts.Infrastructure.Json;
 using Umpire.Architecture;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ArchTypeJsonTests {
     static readonly TypeRef screen = new("Sample.Ui.Screen", "Sample");
     static readonly TypeRef store = new("Sample.Data.Store+Entry", "Sample");

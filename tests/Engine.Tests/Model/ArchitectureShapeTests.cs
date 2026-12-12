@@ -3,6 +3,7 @@ namespace CheckModel.Tests;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ArchitectureShapeTests {
     [Test]
     public void A_placed_type_has_one_instance_with_the_files_that_placed_it() {

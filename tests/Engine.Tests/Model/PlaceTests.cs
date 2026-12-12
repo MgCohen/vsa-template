@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class PlaceTests {
     const string UmpireAssembly = "Umpire.Sample";
 

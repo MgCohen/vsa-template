@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class StrictJsonTests {
     const string Id = "\"id\":{\"project\":\"Sample\"}";
     const string Body = "\"version\":11,\"notCompiled\":[],\"filesWithNoType\":[],\"types\":[]";

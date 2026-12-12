@@ -2,6 +2,7 @@ namespace Engine.Tests;
 
 using Umpire.IO;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class PolyfillTests {
     [Test]
     public void The_sha256_text_is_the_text_of_the_runtime() {

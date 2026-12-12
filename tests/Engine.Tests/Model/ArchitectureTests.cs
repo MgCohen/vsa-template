@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ArchitectureTests {
     [Test]
     public void A_type_gets_its_part_from_its_folder() {

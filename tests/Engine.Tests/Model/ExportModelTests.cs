@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Model.Slices.ExportModel;
 using Operations.Domain.Shared;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ExportModelTests {
     [Test]
     public async Task The_export_operation_writes_the_architecture_file_and_gives_its_name() {

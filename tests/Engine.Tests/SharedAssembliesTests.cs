@@ -2,6 +2,7 @@ namespace Engine.Tests;
 
 using Facts.Infrastructure;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class SharedAssembliesTests {
     [TestCase("Umpire.Architecture")]
     [TestCase("Umpire.Kernels")]

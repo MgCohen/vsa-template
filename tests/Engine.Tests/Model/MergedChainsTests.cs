@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class MergedChainsTests {
     static readonly TypeName Concept = new("Sample.Layer", "First");
 

@@ -5,6 +5,7 @@ using Umpire.CheckModel;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FindingTests {
     const string RuleCode = "UMP020303";
 

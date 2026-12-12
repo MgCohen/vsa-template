@@ -6,6 +6,7 @@ using StateHelpers;
 using Umpire.Architecture;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class FactsFileTests {
     static readonly TypeName Base = new("Kit.Base`1", "Kit");
     static readonly TypeName Root = new("Kit.Root", "Kit");

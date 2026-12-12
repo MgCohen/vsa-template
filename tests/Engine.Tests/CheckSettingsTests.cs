@@ -3,6 +3,7 @@ using Tests.Shared;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class CheckSettingsTests {
     const string Config = """
         [umpire.check]

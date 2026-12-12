@@ -4,6 +4,7 @@ using Umpire.Engine.Versions;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class AppFolderTests {
     string root = "";
 

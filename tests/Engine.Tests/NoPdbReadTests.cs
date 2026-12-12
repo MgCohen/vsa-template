@@ -2,6 +2,7 @@ using Tests.Shared;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class NoPdbReadTests {
     static readonly string[] pdbWords = ["pdb", "DebugDirectory", "CodeView", "ReadSymbols"];
     static readonly string[] skippedFolders = ["artifacts", "obj", "bin"];

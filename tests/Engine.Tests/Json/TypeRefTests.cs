@@ -8,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Architecture;
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class TypeRefTests {
     static readonly JsonSerializerOptions options = new() {
         Converters = { new TypeRefConverter() },

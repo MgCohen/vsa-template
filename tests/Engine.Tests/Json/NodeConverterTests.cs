@@ -4,6 +4,7 @@ using System.Text.Json;
 using Facts.Infrastructure.Json;
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class NodeConverterTests {
     [Test]
     public void A_node_with_no_data_is_a_word_and_a_node_with_data_is_an_object() {

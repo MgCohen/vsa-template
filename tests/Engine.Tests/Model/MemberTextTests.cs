@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class MemberTextTests {
     [TestCase("Name", "Name")]
     [TestCase("Of(System.String)", "Of(String)")]

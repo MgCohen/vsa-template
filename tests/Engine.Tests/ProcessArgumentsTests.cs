@@ -2,6 +2,7 @@ namespace Engine.Tests;
 
 using Umpire.IO;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class ProcessArgumentsTests {
     [TestCase(new[] { "build", "a b", "-p:X=1" }, "build \"a b\" -p:X=1")]
     [TestCase(new[] { "" }, "\"\"")]

@@ -5,6 +5,7 @@ using global::Tests.Shared;
 using Umpire.Vsa.Domain;
 using Umpire.Vsa.Infrastructure;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class JsonFileRepositoryTests {
     const string Pattern = ".sample";
 

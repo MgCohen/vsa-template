@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Umpire.CheckModel;
 using UmpireEngine;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class GeneratedFileTests {
     [TestCase("Generator/Assembly/Hint.g.cs")]
     [TestCase("obj/Debug/generated/Assembly/Generator/Hint.g.cs")]

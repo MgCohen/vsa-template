@@ -3,6 +3,7 @@ using Operations.Domain.Shared;
 
 namespace Engine.Tests;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class BuildFindingsTests {
     [Test]
     public void A_located_line_gives_the_file_the_line_the_column_and_the_code() {

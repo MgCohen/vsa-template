@@ -8,6 +8,7 @@ using Umpire.CheckModel.Export;
 using Umpire.Config;
 using Umpire.Vsa.Definition;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class DefinitionFileTests {
     [Test]
     public void The_file_has_the_full_type_name_the_parts_and_the_kernel_and_no_sources() {

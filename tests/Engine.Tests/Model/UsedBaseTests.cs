@@ -2,6 +2,7 @@ namespace CheckModel.Tests;
 
 using Umpire.CheckModel;
 
+[Parallelizable(ParallelScope.Self)]
 public sealed class UsedBaseTests {
     static readonly TypeName shared = Samples.Concept("Shared");
 
