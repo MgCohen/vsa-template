@@ -17,6 +17,8 @@ public class PipelineBuilder {
     bool acrossScopes;
     int priority;
     TriggerScope? triggerScope;
+    ThrowStop? throwStop;
+    bool fromOriginal;
 
     public PipelineBuilder(Type message) {
         this.message = message ?? throw new ArgumentNullException(nameof(message));
@@ -39,6 +41,16 @@ public class PipelineBuilder {
 
     public PipelineBuilder Scope(TriggerScope triggerScope) {
         this.triggerScope = triggerScope;
+        return this;
+    }
+
+    public PipelineBuilder StopOnThrow(ThrowStop throwStop) {
+        this.throwStop = throwStop;
+        return this;
+    }
+
+    public PipelineBuilder FromOriginal() {
+        fromOriginal = true;
         return this;
     }
 
@@ -145,6 +157,8 @@ public class PipelineBuilder {
             AcrossScopes = acrossScopes,
             Priority = priority,
             TriggerScope = triggerScope,
+            ThrowStop = throwStop,
+            FromOriginal = fromOriginal,
         };
     }
 

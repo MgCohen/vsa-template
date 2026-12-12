@@ -22,18 +22,20 @@ public sealed class Pipelines {
     readonly ConcurrentDictionary<HandlerKey, IReadOnlyList<Pipeline>> owners = new();
     readonly ConcurrentDictionary<Type, Func<object, Bus, CancellationToken, Task<IMessageResult>>> untypedRuns = new();
     readonly HandlerSource appTypes;
+    readonly BusSettings settings;
+    readonly ConcurrentDictionary<Type, ScopeLists> eachPublish = new();
 
     internal Pipelines(
         IServiceProvider root, IEnumerable<PipelineDefinition> definitions, IEnumerable<HubStepEntry> hubSteps,
-        IEnumerable<AfterHandledCall> afterHandled, IEnumerable<AddedStep> addedSteps) {
+        IEnumerable<AfterHandledCall> afterHandled, IEnumerable<AddedStep> addedSteps, BusSettings settings) {
         this.root = root;
         this.hubSteps = new HubSteps(hubSteps);
+        this.settings = settings;
         List<AddedStep> added = [.. addedSteps];
-        List<PipelineDefinition> all = [.. definitions.Select(d => d.With(added))];
+        List<PipelineDefinition> all = [.. definitions.Select(d => WithBusDefaults(d, added))];
         List<AfterHandledCall> after = [.. afterHandled];
         pipelines = [.. all.Select(d => new Pipeline(d, root, after))];
-        fallback = new Pipeline(
-            PipelineDefinition.Default().With(added), root, after);
+        fallback = new Pipeline(WithBusDefaults(settings.Fallback(), added), root, after);
         var types = root.GetService<AppTypes>();
         List<Type> listed = [.. all.SelectMany(d => d.Handlers)];
         listed.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
@@ -43,6 +45,9 @@ public sealed class Pipelines {
     }
 
     internal ScopeRouter Router { get; }
+
+    PipelineDefinition WithBusDefaults(PipelineDefinition definition, List<AddedStep> added) =>
+        definition.With(added) with { ThrowStop = definition.ThrowStop ?? settings.ThrowStop };
 
     internal Task<Result<TResponse>> PublishAsync<TResponse>(IMessage<TResponse> message, Bus bus, CancellationToken ct) {
         if (message is null) {
@@ -96,11 +101,17 @@ public sealed class Pipelines {
         foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
             foreach (var message in MessageTypes.OfHandler(handler)) {
                 try {
-                    OwnersOf(new RouteHandler(message, handler));
+                    var owner = OwnersOf(new RouteHandler(message, handler))[0];
+                    if (settings.WithoutDefaultPipeline && owner == fallback) {
+                        errors.Add(OrphanBehaviours.HandlerText(handler, message));
+                    }
                 } catch (InvalidOperationException tie) {
                     errors.Add(tie.Message);
                 }
             }
+        }
+        if (settings.WithoutDefaultPipeline) {
+            errors.AddRange(new OrphanBehaviours(types, pipelines, known).Hooks());
         }
         foreach (var message in known) {
             try {
@@ -169,7 +180,7 @@ public sealed class Pipelines {
         var fault = new FirstFault(envelope);
         IReadOnlyList<IAfterCall> afterHooks = [];
         try {
-            var each = RunBehaviours.Of(EachPublish(plan.Runs, envelope), envelope, made => afterHooks = made);
+            var each = RunBehaviours.Of(EachPublishOf(plan.Runs, envelope), envelope, made => afterHooks = made);
             envelope.Stage = EnvelopeStage.Validate;
             if (PipelineRun.Passes(each.Validators, envelope)) {
                 envelope.Stage = EnvelopeStage.BeforeHooks;
@@ -198,10 +209,11 @@ public sealed class Pipelines {
         foreach (var local in runs) {
             await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, false, local == runs[0]);
             if (local.Pipeline.Definition.AcrossScopes) {
-                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers, local.Responder), bus);
+                var message = local.Pipeline.Definition.FromOriginal ? envelope.OriginalMessage : envelope.Message;
+                Router.Route(new ScopeRun(local.Pipeline, message, local.Handlers, local.Responder), bus);
             }
             if (local.Responder is not null) {
-                run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun);
+                run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun, envelope.OutcomeOfResponder);
             }
             if (envelope.Error is { } error) {
                 run.Fail(error);
@@ -212,8 +224,15 @@ public sealed class Pipelines {
         }
     }
 
-    static ScopeLists EachPublish(IReadOnlyList<LocalRun> runs, Envelope envelope) =>
-        runs.Aggregate(ScopeLists.None, (each, local) => each.And(local.Pipeline.ScopedOf(envelope).At(TriggerScope.EachPublish)));
+    ScopeLists EachPublishOf(IReadOnlyList<LocalRun> runs, Envelope envelope) {
+        var type = envelope.Message.GetType();
+        if (eachPublish.TryGetValue(type, out var found)) {
+            return found;
+        }
+        List<ScopedRoute> routes = [.. runs.Select(local => local.Pipeline.ScopedOf(envelope))];
+        var made = routes.Aggregate(ScopeLists.None, (each, route) => each.And(route.At(TriggerScope.EachPublish)));
+        return routes.TrueForAll(route => route.Complete) ? eachPublish.GetOrAdd(type, made) : made;
+    }
 
     static void Settle(PublishRun run) {
         var envelope = run.Envelope;
@@ -221,6 +240,10 @@ public sealed class Pipelines {
             return;
         }
         var type = envelope.Message.GetType();
+        if (run.Response is { } response && run.OfResponder) {
+            envelope.AcceptResponse(response);
+            return;
+        }
         envelope.Accept(run.Response ?? (run.FirstError is { } error ? EnvelopeResults.Failed(type, error) : EnvelopeResults.Done(type)));
     }
 

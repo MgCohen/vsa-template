@@ -6,6 +6,10 @@ sealed class PipelineRun(
     Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, bool alone, bool first) {
     internal const string NoHandlerCode = "message.no_handler";
 
+    readonly ThrowStop throwStop = pipeline.Definition.ThrowStop ?? ThrowStop.Handler;
+    bool threwInLocalRun;
+    bool responded;
+
     internal async Task ExecuteAsync(Envelope envelope) {
         CurrentEnvelope.Value = envelope;
         envelope.State = EnvelopeState.Running;
@@ -13,9 +17,7 @@ sealed class PipelineRun(
         IReadOnlyList<IAfterCall> wideAfterHooks = [];
         try {
             var scoped = pipeline.ScopedOf(envelope);
-            var wideLists = alone
-                ? scoped.At(TriggerScope.EachPipeline).And(scoped.At(TriggerScope.EachPublish))
-                : scoped.At(TriggerScope.EachPipeline);
+            var wideLists = alone ? scoped.AloneWide : scoped.At(TriggerScope.EachPipeline);
             var wide = RunBehaviours.Of(wideLists, envelope, made => wideAfterHooks = made);
             var narrow = RunBehaviours.Of(scoped.At(TriggerScope.EachHandler), envelope, _ => { });
             await UntilHandledAsync(envelope, wide, narrow, fault);
@@ -48,7 +50,7 @@ sealed class PipelineRun(
             return;
         }
         if (await HandleAsync(envelope, narrow, fault) is { } outcome) {
-            envelope.Accept(outcome);
+            Accept(envelope, outcome, responded);
         }
     }
 
@@ -85,13 +87,26 @@ sealed class PipelineRun(
             if (handled is null) {
                 return null;
             }
+            if (threwInLocalRun) {
+                responded = handler.Route == responder;
+                return responded ? handled : EnvelopeResults.Failed(type, handled.Error!);
+            }
             if (handler.Route == responder) {
                 response = handled;
             } else if (!handled.IsSuccess && result.IsSuccess) {
                 result = EnvelopeResults.Failed(type, handled.Error!);
             }
         }
+        responded = response is not null;
         return response ?? result;
+    }
+
+    static void Accept(Envelope envelope, IMessageResult outcome, bool ofResponder) {
+        if (ofResponder) {
+            envelope.AcceptResponse(outcome);
+        } else {
+            envelope.Accept(outcome);
+        }
     }
 
     IEnumerable<PlacedHandler> ByPriority(Envelope envelope) =>
@@ -106,11 +121,11 @@ sealed class PipelineRun(
                 envelope.Stage = EnvelopeStage.BeforeHooks;
                 if (await BeforeAsync(narrow.BeforeHooks, envelope)) {
                     envelope.Stage = EnvelopeStage.Handle;
-                    handled = handler.Route == responder
+                    handled = ThrowsToCaller(handler)
                         ? await pipeline.CallAsync(handler.Route, handler.Resolved, envelope)
                         : await OneOfManyAsync(handler, envelope);
                     if (narrow.AfterHooks.Count > 0) {
-                        envelope.Accept(handled);
+                        Accept(envelope, handled, handler.Route == responder);
                     }
                 }
             }
@@ -130,10 +145,14 @@ sealed class PipelineRun(
         } catch (Exception e)
             when (e is not OperationCanceledException || !envelope.Cancellation.IsCancellationRequested) {
             envelope.AddHandlerException(e);
+            threwInLocalRun = throwStop == ThrowStop.LocalRun;
             return EnvelopeResults.Failed(
                 envelope.Message.GetType(), new Error(EnvelopeResults.FaultCode, $"{handler.Route.Handler.Name} failed: {e.Message}"));
         }
     }
+
+    bool ThrowsToCaller(PlacedHandler handler) =>
+        throwStop == ThrowStop.Publish || (throwStop == ThrowStop.Handler && handler.Route == responder);
 
     internal static async Task EachAfterAsync(IEnumerable<IAfterCall> calls, Envelope envelope, FirstFault fault) {
         foreach (var call in calls) {

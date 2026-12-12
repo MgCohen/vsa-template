@@ -373,6 +373,11 @@ public sealed class OpenClosingTests {
         Assert.That(closed, Is.Null);
     }
 
+    [Test]
+    public void An_open_handler_in_an_app_with_no_registered_pipeline_closes_for_the_default_pipeline() {
+        Assert.DoesNotThrow(() => Composed(new RelayModule()));
+    }
+
     static Type Registered(string name) =>
         new AppTypes(new FixedModules(new MetersModule())).Registered()
             .First(t => t.Name == name).GetGenericTypeDefinition();

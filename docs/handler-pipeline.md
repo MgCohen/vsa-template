@@ -244,6 +244,8 @@ A chain of two pipelines with different message types (for example a module pipe
 - A before hook runs only in the most specific pipeline. Each pipeline of the chain makes its envelope from the published message, so a handler of the wider pipeline gets the message without the change of the hook.
 - An after hook runs after the most specific pipeline, and before the handlers of the wider pipeline. It gets the outcome of the most specific pipeline only, also when a handler of the wider pipeline fails.
 
+The bus reads `Scope` and `Priority` of a validator or a hook one time for each pipeline and message type, from the first instance, and keeps the values. So each behaviour gives a constant value for both: a value that changes with the message or with a service is not read again.
+
 ## Envelope and result
 
 The envelope is what is sent. The pipeline makes it, and each stage of the run gets it. The result is what comes back. The handler makes it, and the pipeline adds the envelope.
@@ -376,6 +378,24 @@ public sealed class ArenaModule : Module {
 | `.BeforeStep<T>(priority)`, `.AfterStep<T>(priority)` | A step of this pipeline. `T` derives from `BeforeStep` or `AfterStep`. Default priority 0. Add each step one time |
 | `.Build(services)` | A new `Pipeline` with its own runner, out of the bus. `pipeline.SendAsync<TResult>(message)` runs a message of `TMessage` on it, and a message of another type fails. Use `.SingleHandler()` for a message with a value |
 | `services.AddPipeline(builder)` | The pipeline of the bus for its type |
+| `.StopOnThrow(ThrowStop)` | What a throw of a handler stops in this pipeline. Default: the setting of the bus |
+| `.FromOriginal()` | The run gets the message as the caller published it, not the message that a before hook of an earlier pipeline replaced. Default: the current message |
+
+### Bus settings
+
+| Member | Use |
+|---|---|
+| `services.StopOnThrow(ThrowStop)` | The default throw setting of each pipeline. Default: `ThrowStop.Handler` |
+| `services.AddDefaultPipeline(new PipelineBuilder<IMessage>()...)` | Replaces the default pipeline of the bus. Its type is `IMessage` |
+| `services.WithoutDefaultPipeline()` | The bus has no default pipeline. A handler, a validator or a hook that no pipeline accepts stops the start, and the error text gives each fix |
+
+| `ThrowStop` | A throw of a reaction | A throw of the responder |
+|---|---|---|
+| `Handler` | An error in the result. The next handler runs | Goes to the caller |
+| `LocalRun` | Stops the run of this pipeline. The next pipelines run. The publish gives the error, unless a responder in another pipeline gives the value | Stops the run of this pipeline. The publish gives the error |
+| `Publish` | Stops the publish and goes to the caller | The same |
+
+A throw of an after hook faults the run in each setting.
 
 Each kind adds its default pipeline with `AddPipeline`, as a module does:
 

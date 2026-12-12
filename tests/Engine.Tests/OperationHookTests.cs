@@ -1,5 +1,6 @@
 namespace Engine.Tests;
 
+using Engine.Tests.LocalRunBus;
 using Engine.Tests.OperationHooks;
 using Microsoft.Extensions.DependencyInjection;
 using Operations.Commands;
@@ -57,6 +58,17 @@ public sealed class OperationHookTests {
 
         var findings = scope.ServiceProvider.GetRequiredService<OperationLog>().Findings;
         Assert.That(findings.Select(f => f.Message), Is.EqualTo(new[] { "FaultOperation could not run: The probe fails." }));
+    }
+
+    [Test]
+    public async Task With_fail_fast_and_a_bus_that_stops_the_local_run_a_job_operation_that_throws_still_throws() {
+        using var build = new EngineTestApp([
+            .. RunEngineTests.EngineModules(), new OperationHooksModule(new HookCalls()), new LocalRunBusModule()]).Build();
+        await using var scope = build.Services.CreateAsyncScope();
+        scope.ServiceProvider.GetRequiredService<RunOptions>().FailFast = true;
+
+        Assert.ThrowsAsync<InvalidOperationException>(
+            () => scope.ServiceProvider.GetRequiredService<IBus>().Publish(new FaultOperation(), default));
     }
 
     [Test]

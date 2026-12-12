@@ -56,10 +56,18 @@ public abstract class Envelope : IEnvelope {
     bool HasResponse => Message.GetType().GetInterfaces()
         .Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IMessage<>));
 
+    internal bool OutcomeOfResponder { get; private set; }
+
     internal void Accept(IMessageResult result) {
         Result = result;
         Error = result.Error;
         State = EnvelopeState.Accepted;
+        OutcomeOfResponder = false;
+    }
+
+    internal void AcceptResponse(IMessageResult result) {
+        Accept(result);
+        OutcomeOfResponder = true;
     }
 
     internal void Restart() {
@@ -68,6 +76,7 @@ public abstract class Envelope : IEnvelope {
         Result = null;
         Error = null;
         Exception = null;
+        OutcomeOfResponder = false;
         localRunStart = handlerExceptions.Count;
     }
 
@@ -83,6 +92,10 @@ public abstract class Envelope : IEnvelope {
     public abstract Envelope InScope(IServiceProvider services);
 
     internal abstract void Replace(object message);
+
+    internal abstract void RestoreOriginal();
+
+    internal abstract object OriginalMessage { get; }
 }
 
 public sealed class Envelope<TMessage> : Envelope, IEnvelope<TMessage> where TMessage : class {
@@ -100,6 +113,10 @@ public sealed class Envelope<TMessage> : Envelope, IEnvelope<TMessage> where TMe
     public override Envelope InScope(IServiceProvider services) =>
         new Envelope<TMessage>(
             Message, Parent, services ?? throw new ArgumentNullException(nameof(services)), Cancellation);
+
+    internal override void RestoreOriginal() => Message = Original;
+
+    internal override object OriginalMessage => Original;
 
     internal override void Replace(object message) =>
         Message = message as TMessage ?? throw new InvalidOperationException(

@@ -53,7 +53,7 @@ public sealed class HookTests {
     }
 
     [Test]
-    public async Task A_hook_of_each_message_runs_in_a_kind_pipeline_and_not_in_the_default_pipeline() {
+    public async Task A_hook_of_each_message_runs_in_a_kind_pipeline_and_in_the_default_pipeline() {
         using var app = new TestApp(new HookedModule()).Build();
         await using var scope = app.Services.CreateAsyncScope();
         var bus = scope.ServiceProvider.GetRequiredService<IBus>();
@@ -62,7 +62,7 @@ public sealed class HookTests {
         await bus.Publish(new Bare(), default);
 
         Assert.That(app.Services.GetRequiredService<HookLog>().Lines, Does.Contain("handle:Bare"));
-        Assert.That(app.Services.GetRequiredService<MessageHookLog>().Lines, Is.EqualTo(new[] { "Poke" }));
+        Assert.That(app.Services.GetRequiredService<MessageHookLog>().Lines, Is.EqualTo(new[] { "Poke", "Bare" }));
     }
 
     [Test]

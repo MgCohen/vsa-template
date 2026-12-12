@@ -18,12 +18,15 @@ sealed record PipelineDefinition(
     public bool AcrossScopes { get; init; }
     public int Priority { get; init; }
     public TriggerScope? TriggerScope { get; init; }
+    public ThrowStop? ThrowStop { get; init; }
+    public bool FromOriginal { get; init; }
+    public bool Removed { get; init; }
     public IReadOnlyList<Type> AddedSteps { get; init; } = [];
 
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<,>), typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
     internal static PipelineDefinition Default() =>
-        new(typeof(IMessage), [], [], [], [], typeof(InlineRunner), [], [], []) {
+        new(typeof(IMessage), [], [], [typeof(BeforeHook<>), typeof(AfterHook<>)], [typeof(Validator<>)], typeof(InlineRunner), [], [], []) {
             EndsRun = true,
         };
 
@@ -42,7 +45,7 @@ sealed record PipelineDefinition(
 
     internal bool Takes(Type handler) => Accepts(typeof(IHandler), handler) != Acceptance.Refuse;
 
-    internal bool Routes(Type message) => PipelineFilter.Of(Filters, typeof(IMessage), message) != Acceptance.Refuse;
+    internal bool Routes(Type message) => !Removed && PipelineFilter.Of(Filters, typeof(IMessage), message) != Acceptance.Refuse;
 
     internal bool SameTargetAs(PipelineDefinition other) =>
         other.Message == Message
