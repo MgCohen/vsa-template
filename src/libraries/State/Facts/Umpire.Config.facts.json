@@ -1,7 +1,7 @@
 {
   "version": 11,
   "id": {"project": "Umpire.Config"},
-  "projectFile": "Components/Config/Umpire.Config.csproj",
+  "projectFile": "Config/Umpire.Config.csproj",
   "types": [
     {
       "ref": "System.Exception@netstandard",
@@ -31,7 +31,7 @@
     },
     {
       "ref": "Umpire.Config.ConfigFloat",
-      "paths": ["Components/Config/ConfigFloat.cs"],
+      "paths": ["Config/ConfigFloat.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -45,7 +45,7 @@
     },
     {
       "ref": "Umpire.Config.ConfigFormatException",
-      "paths": ["Components/Config/ConfigFormatException.cs"],
+      "paths": ["Config/ConfigFormatException.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.FormatException@netstandard",
@@ -59,7 +59,7 @@
     },
     {
       "ref": "Umpire.Config.ConfigKey",
-      "paths": ["Components/Config/ConfigKey.cs"],
+      "paths": ["Config/ConfigKey.cs"],
       "tags": ["kind:class", "visibility:public", "sealed", "record"],
       "relations": [
         "base System.Object@netstandard",
@@ -71,7 +71,7 @@
     },
     {
       "ref": "Umpire.Config.ConfigKeys",
-      "paths": ["Components/Config/ConfigKeys.cs"],
+      "paths": ["Config/ConfigKeys.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -80,7 +80,7 @@
     },
     {
       "ref": "Umpire.Config.ConfigTable",
-      "paths": ["Components/Config/ConfigTable.cs"],
+      "paths": ["Config/ConfigTable.cs"],
       "tags": [
         "kind:class",
         "visibility:internal",
@@ -103,7 +103,7 @@
     },
     {
       "ref": "Umpire.Config.IUmpireOptions",
-      "paths": ["Components/Config/IUmpireOptions.cs"],
+      "paths": ["Config/IUmpireOptions.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "expose:public:'Key' Umpire.Config.ConfigKey"
@@ -111,7 +111,7 @@
     },
     {
       "ref": "Umpire.Config.TomlCursor",
-      "paths": ["Components/Config/TomlCursor.cs"],
+      "paths": ["Config/TomlCursor.cs"],
       "tags": [
         "kind:class",
         "visibility:internal",
@@ -147,7 +147,7 @@
     },
     {
       "ref": "Umpire.Config.TomlReader",
-      "paths": ["Components/Config/TomlReader.cs"],
+      "paths": ["Config/TomlReader.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -169,7 +169,7 @@
     },
     {
       "ref": "Umpire.Config.TomlValues",
-      "paths": ["Components/Config/TomlValues.cs"],
+      "paths": ["Config/TomlValues.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -210,7 +210,7 @@
     },
     {
       "ref": "Umpire.Config.UmpireConfig",
-      "paths": ["Components/Config/UmpireConfig.cs"],
+      "paths": ["Config/UmpireConfig.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -254,7 +254,7 @@
     },
     {
       "ref": "Umpire.Config.UmpireConfig+Read",
-      "paths": ["Components/Config/UmpireConfig.cs"],
+      "paths": ["Config/UmpireConfig.cs"],
       "tags": ["kind:class", "visibility:private", "sealed", "record"],
       "relations": [
         "base System.Object@netstandard",
