@@ -1,6 +1,6 @@
 namespace Umpire.Messages.Handlers;
 
-sealed record ScopedType(Type Type, int Priority);
+sealed record ScopedType(Type Type, int Priority, Type Message);
 
 sealed record ScopeLists(
     IReadOnlyList<ScopedType> Validators, IReadOnlyList<ScopedType> BeforeHooks, IReadOnlyList<ScopedType> AfterHooks) {
@@ -9,6 +9,10 @@ sealed record ScopeLists(
     internal ScopeLists And(ScopeLists other) =>
         new(Union(Validators, other.Validators), Union(BeforeHooks, other.BeforeHooks), Union(AfterHooks, other.AfterHooks));
 
-    static List<ScopedType> Union(IReadOnlyList<ScopedType> first, IReadOnlyList<ScopedType> second) =>
-        [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type))).OrderByDescending(s => s.Priority)];
+    static List<ScopedType> Union(IReadOnlyList<ScopedType> first, IReadOnlyList<ScopedType> second) {
+        List<ScopedType> all = [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type)))];
+        return [.. all
+            .OrderByDescending(s => s.Priority)
+            .ThenByDescending(s => all.Count(other => MessageTypes.IsNarrower(s.Message, other.Message)))];
+    }
 }

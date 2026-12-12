@@ -1,15 +1,9 @@
-namespace Composition.Tests.Bus.Thunder;
+namespace Framework.Tests.Thunder;
 
-using Microsoft.Extensions.DependencyInjection;
-using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 using Umpire.Vsa.Events;
 using Umpire.Vsa.Presenters;
-
-public sealed class ThunderModule : Module {
-    protected override void Configure(IServiceCollection services) => services.AddSingleton<ThunderLog>();
-}
 
 public sealed class ThunderLog {
     public List<string> Lines { get; } = [];

@@ -90,6 +90,9 @@ public sealed class Pipeline {
     internal async Task RunAsync(
         Envelope envelope, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, bool alone, bool first) {
         envelope.Restart();
+        if (Definition.FromOriginal) {
+            envelope.RestoreOriginal();
+        }
         var run = new PipelineRun(this, RouteOf(envelope.Message.GetType()), handlers, responder, alone, first);
         await runner.RunAsync(envelope, run.ExecuteAsync);
     }
@@ -101,7 +104,7 @@ public sealed class Pipeline {
         if (scoped.TryGetValue(message, out var found)) {
             return found;
         }
-        var made = ScopedRoute.Of(RouteOf(message), Definition.TriggerScope, envelope);
+        var made = ScopedRoute.Of(RouteOf(message), Definition, envelope);
         return made.Complete ? scoped.GetOrAdd(message, made) : made;
     }
 

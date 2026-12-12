@@ -1,6 +1,7 @@
 namespace Umpire.Messages.Handlers;
 
 using Umpire.Messages.Contracts;
+using Umpire.Utility;
 
 sealed class ScopedRoute {
     readonly Dictionary<TriggerScope, ScopeLists> lists;
@@ -14,11 +15,14 @@ sealed class ScopedRoute {
 
     internal ScopeLists At(TriggerScope scope) => lists[scope];
 
-    internal static ScopedRoute Of(MessageRoute route, TriggerScope? pipelineScope, Envelope envelope) {
+    internal static ScopedRoute Of(MessageRoute route, PipelineDefinition definition, Envelope envelope) {
         var complete = true;
         Dictionary<Type, Probe> probes = [];
+        List<Type> bases = [.. definition.ValidatorBases, .. definition.HookBases];
         foreach (var type in route.Validators.Concat(route.BeforeHooks).Concat(route.AfterHooks).Distinct()) {
-            probes[type] = ProbeOf(type, envelope, pipelineScope, ref complete);
+            probes[type] = ProbeOf(type, envelope, definition.TriggerScope, ref complete) with {
+                Message = MessageOf(type, bases) ?? route.Message,
+            };
         }
         Dictionary<TriggerScope, ScopeLists> lists = [];
         foreach (TriggerScope scope in Enum.GetValues(typeof(TriggerScope))) {
@@ -30,17 +34,23 @@ sealed class ScopedRoute {
     static Probe ProbeOf(Type type, Envelope envelope, TriggerScope? pipelineScope, ref bool complete) {
         try {
             var behaviour = RunBehaviours.Resolve<IBehaviour>(type, envelope);
-            return new(behaviour.Scope ?? pipelineScope ?? TriggerScope.EachHandler, behaviour.Priority);
+            return new(behaviour.Scope ?? pipelineScope ?? TriggerScope.EachHandler, behaviour.Priority, typeof(object));
         } catch (InvalidOperationException) {
             complete = false;
-            return new(pipelineScope ?? TriggerScope.EachHandler, 0);
+            return new(pipelineScope ?? TriggerScope.EachHandler, 0, typeof(object));
         }
     }
 
     static List<ScopedType> At(IReadOnlyList<Type> types, Dictionary<Type, Probe> probes, TriggerScope scope) =>
         [.. types.Where(t => probes[t].Scope == scope)
-            .Select(t => new ScopedType(t, probes[t].Priority))
+            .Select(t => new ScopedType(t, probes[t].Priority, probes[t].Message))
             .OrderByDescending(s => s.Priority)];
 
-    sealed record Probe(TriggerScope Scope, int Priority);
+    static Type? MessageOf(Type behaviour, IReadOnlyList<Type> bases) =>
+        bases.Select(b => ClosedBase.Of(behaviour, b) ?? ClosedBase.InterfaceOf(behaviour, b))
+            .OfType<Type>()
+            .Select(closed => closed.GetGenericArguments()[0])
+            .FirstOrDefault();
+
+    sealed record Probe(TriggerScope Scope, int Priority, Type Message);
 }
