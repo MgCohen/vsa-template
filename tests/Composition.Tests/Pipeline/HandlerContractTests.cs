@@ -39,20 +39,6 @@ public sealed class HandlerContractTests {
     }
 
     [Test]
-    public void A_subscribe_of_a_handler_that_implements_only_the_marker_fails() {
-        using var services = new ServiceCollection()
-            .AddSingleton(new AppTypes(new FixedModules()))
-            .AddPipeline(new PipelineBuilder<Rung>())
-            .BuildServiceProvider();
-        using var scope = services.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-
-        var error = Assert.Throws<InvalidOperationException>(() => bus.Subscribe(new MarkerOnlyHandler<Ping>()));
-
-        Assert.That(error!.Message, Does.StartWith($"{typeof(MarkerOnlyHandler<Ping>).FullName} implements IHandler<TMessage> only"));
-    }
-
-    [Test]
     public async Task A_pipeline_with_no_call_line_calls_an_interface_handler_and_a_test_handler() {
         using var services = Services();
         var pipeline = new PipelineBuilder<Rung>()

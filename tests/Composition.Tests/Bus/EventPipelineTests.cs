@@ -10,17 +10,15 @@ public sealed class EventPipelineTests {
     [Test]
     public async Task A_handler_of_the_event_interface_runs_in_the_event_pipeline() {
         var services = new ServiceCollection();
-        services.AddSingleton(new AppTypes(new FixedModules()));
+        services.AddSingleton(new AppTypes(new FixedModules(), typeof(EventPipelineTests).Assembly));
         services.AddSingleton<EventLog>();
         services.AddEventHandlers();
         services.AddPipelineStep<SeenStep>();
         services.AddPipelineStep<DoneStep>();
         using var provider = services.BuildServiceProvider();
         using var scope = provider.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-        bus.Subscribe(new Listener(provider.GetRequiredService<EventLog>()));
 
-        await bus.Publish(new Heard());
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Heard());
 
         Assert.That(provider.GetRequiredService<EventLog>().Lines, Is.EqualTo(new[] { "seen", "handler", "done" }));
     }
@@ -45,7 +43,7 @@ public sealed class EventPipelineTests {
         }
     }
 
-    sealed class Listener(EventLog log) : IIntegrationEventHandler<Heard> {
+    public sealed class Listener(EventLog log) : IIntegrationEventHandler<Heard> {
         public Task<Result<Unit>> HandleAsync(IEnvelope<Heard> envelope) {
             log.Lines.Add("handler");
             return Task.FromResult<Result<Unit>>(Unit.Value);
