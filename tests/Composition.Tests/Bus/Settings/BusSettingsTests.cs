@@ -1,5 +1,6 @@
 namespace Composition.Tests.Bus.Settings;
 
+using Composition.Fixtures.DerivedValidator;
 using Composition.Fixtures.Orphan;
 using Composition.Tests.Bus.Scoped;
 using Microsoft.Extensions.DependencyInjection;
@@ -41,8 +42,11 @@ public sealed class BusSettingsTests {
     }
 
     [Test]
-    public void A_bus_that_stops_the_publish_on_a_throw_gives_the_throw_to_the_caller() {
-        using var services = Services(s => s.StopOnThrow(ThrowStop.Publish).AddPipeline(new PipelineBuilder<Gong>()));
+    public void A_bus_that_stops_the_publish_on_a_throw_gives_the_throw_to_the_caller_and_the_next_pipeline_does_not_run() {
+        using var services = Services(s => s
+            .StopOnThrow(ThrowStop.Publish)
+            .AddPipeline(new PipelineBuilder<Gong>())
+            .AddPipeline(new PipelineBuilder<IGong>()));
 
         var error = Assert.ThrowsAsync<InvalidOperationException>(() => Bus(services).Publish(new Gong()));
 
@@ -100,6 +104,70 @@ public sealed class BusSettingsTests {
             + $"and call services.AddPipelineStep<CoinAudit>().{newLine}"
             + "- To keep the default pipeline: remove services.WithoutDefaultPipeline()."));
         Assert.That(error.Message, Does.Contain($"{typeof(CoinCounter).FullName} is a handler of CoinSpent, and no pipeline takes it"));
+        Assert.That(error.Message, Does.Contain($"{typeof(CoinCheck).FullName} is a validator of ICoinChange, and no pipeline accepts it"));
+    }
+
+    [Test]
+    public void Without_a_default_pipeline_a_validator_of_a_derived_validator_base_starts() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(new DerivedValidatorModule())))
+            .AddPipeline(new PipelineBuilder<IPassing>().ValidatorsOf(typeof(GateValidator<>)))
+            .WithoutDefaultPipeline()
+            .BuildServiceProvider();
+
+        Assert.DoesNotThrow(() => MessageStart.Check(services));
+    }
+
+    [Test]
+    public async Task Without_a_default_pipeline_a_publish_of_a_message_with_only_orphan_handlers_names_the_missing_pipeline() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(new OrphanModule())))
+            .AddPipeline(new PipelineBuilder<IShelf>())
+            .WithoutDefaultPipeline()
+            .BuildServiceProvider();
+
+        var result = await services.CreateScope().ServiceProvider.GetRequiredService<IBus>().Publish(new CoinSpent());
+
+        Assert.That(result.Error?.Message, Is.EqualTo(
+            $"{typeof(CoinSpent).FullName} has the handlers CoinCounter, but no pipeline takes them, "
+            + "and the bus has no default pipeline. "
+            + "Add new PipelineBuilder<CoinSpent>(), or remove services.WithoutDefaultPipeline()."));
+    }
+
+    [Test]
+    public async Task A_pipeline_from_the_original_also_gets_the_original_in_another_joined_scope() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(new SettingsModule())))
+            .AddSingleton<ScopeRouterTests.Arrived>()
+            .AddScoped<ScopeRouterTests.ScopeName>()
+            .AddPipeline(new PipelineBuilder<Echo>().AcrossScopes().FromOriginal())
+            .BuildServiceProvider();
+        using var a = Joined(services, "a");
+        using var b = Joined(services, "b");
+
+        await a.ServiceProvider.GetRequiredService<IBus>().Publish(new Echo(1));
+
+        Assert.That(services.GetRequiredService<ScopeRouterTests.Arrived>().Take(2, TimeSpan.FromSeconds(5)),
+            Is.EquivalentTo(new[] { "a:2", "b:2" }));
+    }
+
+    [Test]
+    public async Task A_pipeline_from_the_original_also_gives_the_original_to_each_later_pipeline() {
+        using var services = Services(s => s
+            .AddPipeline(new PipelineBuilder<Note>().Where<IHandler, NoteFirst>())
+            .AddPipeline(new PipelineBuilder<INote>().Where<IHandler, NoteWide>().Where<IBeforeCall, INoMark>().FromOriginal())
+            .AddPipeline(new PipelineBuilder<INoteBase>().Where<IHandler, NoteBase>().Where<IBeforeCall, INoMark>()));
+
+        await Bus(services).Publish(new Note(1));
+
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "first:2", "wide:1", "base:1" }));
+    }
+
+    static IServiceScope Joined(IServiceProvider services, string name) {
+        var scope = services.CreateScope();
+        scope.ServiceProvider.GetRequiredService<ScopeRouterTests.ScopeName>().Value = name;
+        scope.ServiceProvider.JoinRouter();
+        return scope;
     }
 
     static ServiceProvider Services(Action<IServiceCollection> configure) {

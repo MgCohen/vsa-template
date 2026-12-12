@@ -9,9 +9,12 @@ sealed class ScopedRoute {
     ScopedRoute(Dictionary<TriggerScope, ScopeLists> lists, bool complete) {
         this.lists = lists;
         Complete = complete;
+        AloneWide = lists[TriggerScope.EachPipeline].Then(lists[TriggerScope.EachPublish]);
     }
 
     internal bool Complete { get; }
+
+    internal ScopeLists AloneWide { get; }
 
     internal ScopeLists At(TriggerScope scope) => lists[scope];
 

@@ -30,7 +30,9 @@ sealed class PublishPlan {
         }
         var hasResponse = MessageTypes.ResponseOf(message) is not null;
         if (placed.Count == 0 || (hasResponse && !placed.Exists(p => p.Handler == responder))) {
-            return new([], NoHandlerText(message, found, closeFailures), null);
+            return new([], fallback.Definition.Removed && found.Count > 0
+                ? NoPipelineText(message, found)
+                : NoHandlerText(message, found, closeFailures), null);
         }
         List<Pipeline> reached = [.. placed.Select(p => p.Pipeline).Distinct()];
         var runs = reached
@@ -63,6 +65,13 @@ sealed class PublishPlan {
         }
         var nearest = HandlerSource.Nearest(responders, message)[0];
         return [.. found.Where(h => !MessageTypes.IsResponderOf(h) || h == nearest)];
+    }
+
+    static string NoPipelineText(Type message, IReadOnlyList<RouteHandler> found) {
+        var name = TypeText.Of(message);
+        return $"{message.FullName} has the handlers {string.Join(", ", found.Select(h => h.Handler.Name).Distinct())}, "
+            + "but no pipeline takes them, and the bus has no default pipeline. "
+            + $"Add new PipelineBuilder<{name}>(), or remove services.WithoutDefaultPipeline().";
     }
 
     internal static string NoHandlerText(Type message, IReadOnlyList<RouteHandler> found, IReadOnlyList<string> closeFailures) {

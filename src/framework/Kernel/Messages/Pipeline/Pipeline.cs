@@ -66,7 +66,8 @@ public sealed class Pipeline {
 
     internal static Pipeline Standalone(PipelineDefinition definition, IServiceProvider services) {
         definition.Handlers.Where(h => h.IsGenericTypeDefinition).ToList().ForEach(MessageTypes.CheckOpenHandler);
-        return new(definition, services, []);
+        var busDefault = services.GetService<BusSettings>()?.ThrowStop ?? ThrowStop.Handler;
+        return new(definition with { ThrowStop = definition.ThrowStop ?? busDefault }, services, []);
     }
 
     internal async Task<Envelope> RunAsync(

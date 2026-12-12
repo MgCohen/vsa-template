@@ -17,9 +17,7 @@ sealed class PipelineRun(
         IReadOnlyList<IAfterCall> wideAfterHooks = [];
         try {
             var scoped = pipeline.ScopedOf(envelope);
-            var wideLists = alone
-                ? scoped.At(TriggerScope.EachPipeline).And(scoped.At(TriggerScope.EachPublish))
-                : scoped.At(TriggerScope.EachPipeline);
+            var wideLists = alone ? scoped.AloneWide : scoped.At(TriggerScope.EachPipeline);
             var wide = RunBehaviours.Of(wideLists, envelope, made => wideAfterHooks = made);
             var narrow = RunBehaviours.Of(scoped.At(TriggerScope.EachHandler), envelope, _ => { });
             await UntilHandledAsync(envelope, wide, narrow, fault);

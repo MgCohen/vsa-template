@@ -2,14 +2,15 @@ namespace Umpire.Messages.Handlers;
 
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
+using Umpire.Utility;
 
 sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines, IReadOnlyList<Type> known) {
     const string KeepDefault = "- To keep the default pipeline: remove services.WithoutDefaultPipeline().";
 
+    static readonly Type[] DefaultBases = [typeof(Validator<>), typeof(BeforeHook<>), typeof(AfterHook<>)];
+
     internal IEnumerable<string> Hooks() =>
-        [.. Kinds().SelectMany(kind => types.Implementations(kind.Base)
-            .Where(found => MessageScan.InModule(types, found.Implementation) && !IsAccepted(kind, found))
-            .Select(found => HookText(kind, found)))];
+        [.. Found().Where(found => !IsAccepted(found)).Select(HookText)];
 
     internal static string HandlerText(Type handler, Type message) {
         var name = TypeText.Of(message);
@@ -20,40 +21,49 @@ sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines,
             + KeepDefault;
     }
 
-    static IEnumerable<BehaviourKind> Kinds() => [
-        new(typeof(Validator<>), typeof(IValidation), "a validator", null),
-        new(typeof(BeforeHook<>), typeof(IBeforeCall), "a before hook", "BeforeStep"),
-        new(typeof(AfterHook<>), typeof(IAfterCall), "an after hook", "AfterStep"),
-    ];
+    IEnumerable<ServiceImplementation> Found() =>
+        DefaultBases.Concat(pipelines.SelectMany(p => BasesOf(p.Definition))).Distinct()
+            .SelectMany(types.Implementations)
+            .Where(found => MessageScan.InModule(types, found.Implementation))
+            .GroupBy(found => found.Implementation)
+            .Select(group => group.First());
 
-    bool IsAccepted(BehaviourKind kind, ServiceImplementation found) {
-        var message = found.Service.GetGenericArguments()[0];
-        return pipelines.Any(p => Uses(p.Definition, kind.Base)
-            && p.Definition.Accepts(kind.Kind, found.Implementation) != Acceptance.Refuse
-            && Meets(message, p.Message));
-    }
+    static IEnumerable<Type> BasesOf(PipelineDefinition definition) => definition.ValidatorBases.Concat(definition.HookBases);
 
-    static bool Uses(PipelineDefinition definition, Type kindBase) =>
-        definition.HookBases.Contains(kindBase) || definition.ValidatorBases.Contains(kindBase);
+    bool IsAccepted(ServiceImplementation found) =>
+        pipelines.Any(p => BasesOf(p.Definition).Any(b => Closed(found.Implementation, b) is { } closed
+            && p.Definition.Accepts(KindOf(found.Implementation), found.Implementation) != Acceptance.Refuse
+            && Meets(closed.GetGenericArguments()[0], p.Message)));
+
+    static Type? Closed(Type implementation, Type behaviourBase) =>
+        ClosedBase.Of(implementation, behaviourBase) ?? ClosedBase.InterfaceOf(implementation, behaviourBase);
+
+    static Type KindOf(Type implementation) =>
+        typeof(IValidation).IsAssignableFrom(implementation) ? typeof(IValidation)
+        : typeof(IBeforeCall).IsAssignableFrom(implementation) ? typeof(IBeforeCall)
+        : typeof(IAfterCall);
 
     bool Meets(Type message, Type pipelineMessage) =>
         MessageTypes.Reaches(message, pipelineMessage)
         || MessageTypes.Reaches(pipelineMessage, message)
         || known.Any(m => MessageTypes.Reaches(m, message) && MessageTypes.Reaches(m, pipelineMessage));
 
-    static string HookText(BehaviourKind kind, ServiceImplementation found) {
+    static string HookText(ServiceImplementation found) {
+        var kind = KindOf(found.Implementation);
         var name = TypeText.Of(found.Service.GetGenericArguments()[0]);
-        var text = $"{found.Implementation.FullName} is {kind.Text} of {name}, and no pipeline accepts it, "
+        var text = $"{found.Implementation.FullName} is {KindText(kind)} of {name}, and no pipeline accepts it, "
             + "and the bus has no default pipeline, so it never runs." + Environment.NewLine
             + "Do one of these:" + Environment.NewLine
             + $"- To give {name} its own pipeline: add new PipelineBuilder<{name}>(), "
             + "and handle the message with a handler." + Environment.NewLine;
-        if (kind.Step is { } step) {
+        if (kind != typeof(IValidation)) {
+            var step = kind == typeof(IBeforeCall) ? "BeforeStep" : "AfterStep";
             text += $"- To run it for each message that is a {name}: derive it from {step}<{name}>, "
                 + $"and call services.AddPipelineStep<{found.Implementation.Name}>()." + Environment.NewLine;
         }
         return text + KeepDefault;
     }
 
-    sealed record BehaviourKind(Type Base, Type Kind, string Text, string? Step);
+    static string KindText(Type kind) =>
+        kind == typeof(IValidation) ? "a validator" : kind == typeof(IBeforeCall) ? "a before hook" : "an after hook";
 }

@@ -94,6 +94,8 @@ public abstract class Envelope : IEnvelope {
     internal abstract void Replace(object message);
 
     internal abstract void RestoreOriginal();
+
+    internal abstract object OriginalMessage { get; }
 }
 
 public sealed class Envelope<TMessage> : Envelope, IEnvelope<TMessage> where TMessage : class {
@@ -113,6 +115,8 @@ public sealed class Envelope<TMessage> : Envelope, IEnvelope<TMessage> where TMe
             Message, Parent, services ?? throw new ArgumentNullException(nameof(services)), Cancellation);
 
     internal override void RestoreOriginal() => Message = Original;
+
+    internal override object OriginalMessage => Original;
 
     internal override void Replace(object message) =>
         Message = message as TMessage ?? throw new InvalidOperationException(

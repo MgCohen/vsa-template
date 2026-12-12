@@ -43,6 +43,26 @@ public sealed class HumResponder(ScopeLines lines) : ITestHandler<Hum, Unit> {
     }
 }
 
+public sealed class HumOk(ScopeLines lines) : LoggedReaction<Hum>(lines, "ok");
+
+public sealed class HumPipe(ScopeLines lines) : AfterHook<Hum, Unit> {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task AfterAsync(IEnvelope<Hum> envelope, Result<Unit> outcome) {
+        lines.Lines.Add($"pipe:{(outcome.IsSuccess ? "Success" : outcome.Error!.Code)}");
+        return Task.CompletedTask;
+    }
+}
+
+public sealed class HumPublish(ScopeLines lines) : AfterHook<Hum, Unit> {
+    public override TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public override Task AfterAsync(IEnvelope<Hum> envelope, Result<Unit> outcome) {
+        lines.Lines.Add($"publish:{(outcome.IsSuccess ? "Success" : outcome.Error!.Code)}");
+        return Task.CompletedTask;
+    }
+}
+
 public sealed class HumTyped(ScopeLines lines) : AfterHook<Hum, Unit> {
     public override Task AfterAsync(IEnvelope<Hum> envelope, Result<Unit> outcome) {
         lines.Lines.Add($"typed:{(outcome.IsSuccess ? "Success" : outcome.Error!.Code)}");

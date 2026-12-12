@@ -18,13 +18,14 @@ public sealed class ScopeOrderTests {
     }
 
     [Test]
-    public async Task A_typed_after_hook_of_a_unit_command_skips_a_reaction_and_gets_the_responder_outcome() {
+    public async Task Typed_after_hooks_of_a_unit_command_skip_the_reactions_and_get_the_responder_outcome_in_each_scope() {
         using var services = Services(new PipelineBuilder(typeof(ICommand<>)));
 
         var result = await Bus(services).Publish(new Hum());
 
         Assert.That(result.IsSuccess, Is.True);
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "fail", "responder", "typed:Success" }));
+        Assert.That(LinesOf(services), Is.EqualTo(new[] {
+            "fail", "responder", "typed:Success", "ok", "pipe:Success", "publish:Success" }));
     }
 
     static ServiceProvider Services(params PipelineBuilder[] pipelines) {

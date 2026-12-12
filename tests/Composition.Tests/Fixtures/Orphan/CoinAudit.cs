@@ -15,6 +15,10 @@ public sealed class CoinAudit : AfterHook<ICoinChange> {
     public override Task AfterAsync(IEnvelope<ICoinChange> envelope, IMessageResult outcome) => Task.CompletedTask;
 }
 
+public sealed class CoinCheck : Validator<ICoinChange> {
+    public override Error? Validate(IEnvelope<ICoinChange> envelope) => null;
+}
+
 public sealed class CoinCounter : ITestReaction<CoinSpent> {
     public Task<Result> HandleAsync(IEnvelope<CoinSpent> envelope) => Task.FromResult(Result.Success);
 }

@@ -9,6 +9,12 @@ sealed record ScopeLists(
     internal ScopeLists And(ScopeLists other) =>
         new(Union(Validators, other.Validators), Union(BeforeHooks, other.BeforeHooks), Union(AfterHooks, other.AfterHooks));
 
+    internal ScopeLists Then(ScopeLists other) =>
+        new(Append(Validators, other.Validators), Append(BeforeHooks, other.BeforeHooks), Append(AfterHooks, other.AfterHooks));
+
+    static List<ScopedType> Append(IReadOnlyList<ScopedType> first, IReadOnlyList<ScopedType> second) =>
+        [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type)))];
+
     static List<ScopedType> Union(IReadOnlyList<ScopedType> first, IReadOnlyList<ScopedType> second) {
         List<ScopedType> all = [.. first.Concat(second.Where(s => !first.Any(f => f.Type == s.Type)))];
         return [.. all

@@ -31,7 +31,9 @@ public sealed class ClangResponder(ScopeLines lines) : Composition.Tests.Pipelin
     }
 }
 
-public interface INote : IMessage;
+public interface INoteBase : IMessage;
+
+public interface INote : INoteBase;
 
 public interface INoMark;
 
@@ -52,6 +54,13 @@ public sealed class NoteFirst(ScopeLines lines) : Composition.Tests.Pipeline.ITe
 public sealed class NoteWide(ScopeLines lines) : Composition.Tests.Pipeline.ITestReaction<INote> {
     public Task<Result> HandleAsync(IEnvelope<INote> envelope) {
         lines.Lines.Add($"wide:{((Note)envelope.Message).Pitch}");
+        return Task.FromResult(Result.Success);
+    }
+}
+
+public sealed class NoteBase(ScopeLines lines) : Composition.Tests.Pipeline.ITestReaction<INoteBase> {
+    public Task<Result> HandleAsync(IEnvelope<INoteBase> envelope) {
+        lines.Lines.Add($"base:{((Note)envelope.Message).Pitch}");
         return Task.FromResult(Result.Success);
     }
 }

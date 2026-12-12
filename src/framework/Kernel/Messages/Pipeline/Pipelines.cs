@@ -23,6 +23,7 @@ public sealed class Pipelines {
     readonly ConcurrentDictionary<Type, Func<object, Bus, CancellationToken, Task<IMessageResult>>> untypedRuns = new();
     readonly HandlerSource appTypes;
     readonly BusSettings settings;
+    readonly ConcurrentDictionary<Type, ScopeLists> eachPublish = new();
 
     internal Pipelines(
         IServiceProvider root, IEnumerable<PipelineDefinition> definitions, IEnumerable<HubStepEntry> hubSteps,
@@ -179,7 +180,7 @@ public sealed class Pipelines {
         var fault = new FirstFault(envelope);
         IReadOnlyList<IAfterCall> afterHooks = [];
         try {
-            var each = RunBehaviours.Of(EachPublish(plan.Runs, envelope), envelope, made => afterHooks = made);
+            var each = RunBehaviours.Of(EachPublishOf(plan.Runs, envelope), envelope, made => afterHooks = made);
             envelope.Stage = EnvelopeStage.Validate;
             if (PipelineRun.Passes(each.Validators, envelope)) {
                 envelope.Stage = EnvelopeStage.BeforeHooks;
@@ -208,7 +209,8 @@ public sealed class Pipelines {
         foreach (var local in runs) {
             await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, false, local == runs[0]);
             if (local.Pipeline.Definition.AcrossScopes) {
-                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers, local.Responder), bus);
+                var message = local.Pipeline.Definition.FromOriginal ? envelope.OriginalMessage : envelope.Message;
+                Router.Route(new ScopeRun(local.Pipeline, message, local.Handlers, local.Responder), bus);
             }
             if (local.Responder is not null) {
                 run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun, envelope.OutcomeOfResponder);
@@ -222,8 +224,15 @@ public sealed class Pipelines {
         }
     }
 
-    static ScopeLists EachPublish(IReadOnlyList<LocalRun> runs, Envelope envelope) =>
-        runs.Aggregate(ScopeLists.None, (each, local) => each.And(local.Pipeline.ScopedOf(envelope).At(TriggerScope.EachPublish)));
+    ScopeLists EachPublishOf(IReadOnlyList<LocalRun> runs, Envelope envelope) {
+        var type = envelope.Message.GetType();
+        if (eachPublish.TryGetValue(type, out var found)) {
+            return found;
+        }
+        List<ScopedRoute> routes = [.. runs.Select(local => local.Pipeline.ScopedOf(envelope))];
+        var made = routes.Aggregate(ScopeLists.None, (each, route) => each.And(route.At(TriggerScope.EachPublish)));
+        return routes.TrueForAll(route => route.Complete) ? eachPublish.GetOrAdd(type, made) : made;
+    }
 
     static void Settle(PublishRun run) {
         var envelope = run.Envelope;

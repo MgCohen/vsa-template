@@ -392,7 +392,7 @@ public sealed class ArenaModule : Module {
 | `ThrowStop` | A throw of a reaction | A throw of the responder |
 |---|---|---|
 | `Handler` | An error in the result. The next handler runs | Goes to the caller |
-| `LocalRun` | Stops the run of this pipeline. The next pipelines run. The publish gives an error | The same |
+| `LocalRun` | Stops the run of this pipeline. The next pipelines run. The publish gives the error, unless a responder in another pipeline gives the value | Stops the run of this pipeline. The publish gives the error |
 | `Publish` | Stops the publish and goes to the caller | The same |
 
 A throw of an after hook faults the run in each setting.
