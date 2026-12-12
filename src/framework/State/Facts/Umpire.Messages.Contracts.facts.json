@@ -154,6 +154,20 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Contracts.ICommand",
+      "paths": ["Components/Messages/Contracts/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.ICommand`1",
+      "paths": ["Components/Messages/Contracts/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.ICommand",
+        "implements Umpire.Messages.Contracts.IMessage`1"
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Contracts.IEnvelope",
       "paths": ["Components/Messages/Contracts/IEnvelope.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],

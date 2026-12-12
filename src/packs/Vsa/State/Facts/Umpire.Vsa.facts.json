@@ -38,9 +38,9 @@
       "relations": [
         "base System.Object@netstandard",
         "expose:public:'AddCommandHandlers(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
+        "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
-        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Vsa.Commands.ICommand`1"
+        "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels"
       ]
     },
     {
@@ -54,23 +54,9 @@
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
         "use System.Threading.Tasks.Task`1@netstandard",
+        "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use Umpire.Vsa.Commands.ICommand`1"
-      ]
-    },
-    {
-      "ref": "Umpire.Vsa.Commands.ICommand",
-      "paths": ["Kernel/Commands/ICommand.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"]
-    },
-    {
-      "ref": "Umpire.Vsa.Commands.ICommand`1",
-      "paths": ["Kernel/Commands/ICommand.cs"],
-      "tags": ["kind:interface", "visibility:public", "abstract"],
-      "relations": [
-        "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "implements Umpire.Vsa.Commands.ICommand"
+        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts"
       ]
     },
     {
