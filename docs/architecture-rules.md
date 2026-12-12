@@ -102,7 +102,6 @@ A plugin module has the layers of a module and the folder layout of the framewor
 | The `Domain` of a plugin module uses no `Domain` of another plugin module | Not checked |
 | A module class uses the plugin modules | Not checked |
 | `Infrastructure` uses the message kind parts `Requests`, `Events` and `Commands` (the pipeline step bases of the kernel and of a plugin module), not their role parts | Not checked |
-| A feature module has a `HubStep` type (`For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`). Move the step to a plugin module | Not checked |
 | A module has exactly one module class (`For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`) | The host at startup, for two module classes |
 | A plugin layer uses the same layer of another plugin module (the plugin group is open) | Permitted |
 
@@ -292,7 +291,6 @@ The VSA definition has these count and match lines. No check examines them. S1 t
 | S3b | Each request and each response of a feature has exactly one handler | `For<Requests.Contracts>().Has<Requests.Handlers>(Depth.Self).Exactly(1)` | Not checked |
 | S3c, S3d | The same two lines for the commands | `Commands.Handlers`, `Commands.Contracts` | Not checked |
 | M1 | Each module has exactly one module class | `For<Module>(Depth.Self).HasTypes<Umpire.Kernels.Module>().Exactly(1)`, in the record `Module` | The host at startup, for two module classes |
-| M3 | A feature module has no hub step: only the kernel and the plugin modules add hub steps | `For<Feature>().HasTypes<Umpire.Messages.Handlers.HubStep>().AtMost(0)`, in the record `Feature`. The finding is on the first hub step | Not checked |
 
 An event has zero or more handlers, so it has no line. S3d counts `Commands.Handlers` with `Depth.Self`, so a hook does not count. A command result follows its command, so it does not count. S3a-d are slice rules (implicit `Under<Slice>()`), so they do not check a plugin module: a plugin has no slice, and its base commands have no handler. So a plugin request with two handlers, or a plugin command with no handler, gives no finding.
 
