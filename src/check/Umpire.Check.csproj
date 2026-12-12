@@ -2,14 +2,13 @@
   <!-- The check logic: the compiled form of a definition (Rules/), the facts of a type (Types/), the answers of the rules on
        plain data (Queries/) and the check-time path helpers (Paths/). The types keep their namespaces. The package
        Umpire.Definition ships it with the definition API. The engine, the version check and the definition test base use it,
-       so they see the internals. It references the kernel only for the TOML read of the options (UmpireConfigReads.Get). -->
+       so they see the internals. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../architecture/Umpire.Architecture.csproj" />
     <ProjectReference Include="../libraries/Config/Umpire.Config.csproj" />
-    <ProjectReference Include="../framework/Kernel/Umpire.Kernels.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Engine" />

@@ -11,5 +11,13 @@ internal sealed class StatePaths : IUmpireOptions {
 
     public ConfigKey Key => RootConfig.Paths;
 
-    public static StatePaths Of(UmpireConfig config) => config.Get<StatePaths>();
+    public static StatePaths Of(UmpireConfig config) {
+        var table = config.Options<StatePaths>();
+        return new() {
+            State = table.Text("state"),
+            Facts = table.Text("facts", StateLayout.FactsFolder),
+            Definitions = table.Text("definitions", StateLayout.DefinitionsFolder),
+            Artifacts = table.Text("artifacts"),
+        };
+    }
 }

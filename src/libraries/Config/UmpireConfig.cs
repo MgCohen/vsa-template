@@ -58,6 +58,11 @@ public sealed class UmpireConfig {
 
     internal ConfigTable? Table(string name) => Node(name) as ConfigTable;
 
+    public OptionsTable Options<T>() where T : IUmpireOptions, new() {
+        var name = new T().Key.Table;
+        return new OptionsTable(Table(name), name, FilePath, typeof(T).Name);
+    }
+
     static UmpireConfig Parse(string toml, string? file) => new(TomlReader.Read(toml, file ?? ""), file);
 
     static UmpireConfig? Load(string file) {

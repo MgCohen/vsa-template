@@ -15,7 +15,15 @@ internal sealed record CheckOptions : IUmpireOptions {
 
     public IReadOnlyList<string> IgnoredFolderList => [.. UmpireConfig.List(IgnoredFolders).Select(PathText.Normal)];
 
-    public static CheckOptions In(string block) => UmpireConfig.In(block).Get<CheckOptions>();
+    public static CheckOptions In(string block) => Of(UmpireConfig.In(block));
 
-    public static CheckOptions Of(UmpireConfig config) => config.Get<CheckOptions>();
+    public static CheckOptions Of(UmpireConfig config) {
+        var table = config.Options<CheckOptions>();
+        return new() {
+            Mode = table.Text("mode"),
+            References = table.Text("references"),
+            IgnoredFolders = table.Text("ignored_folders"),
+            ProjectChecks = table.Flag("project_checks", true),
+        };
+    }
 }
