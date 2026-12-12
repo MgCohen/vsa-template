@@ -61,10 +61,47 @@ public static class PipelineServiceCollectionExtensions {
         return services;
     }
 
+    public static IServiceCollection StopOnThrow(this IServiceCollection services, ThrowStop throwStop) {
+        SettingsOf(services).ThrowStop = throwStop;
+        return services.AddBus();
+    }
+
+    public static IServiceCollection AddDefaultPipeline(this IServiceCollection services, PipelineBuilder builder) {
+        var definition = (builder ?? throw new ArgumentNullException(nameof(builder))).Definition();
+        if (definition.Message != typeof(IMessage)) {
+            throw new ArgumentException(
+                $"The default pipeline takes each message, so its type is IMessage, not {definition.Message.FullName}. "
+                + "Use new PipelineBuilder<IMessage>().",
+                nameof(builder));
+        }
+        var settings = SettingsOf(services);
+        settings.DefaultPipeline = definition;
+        settings.WithoutDefaultPipeline = false;
+        return services.AddBus();
+    }
+
+    public static IServiceCollection WithoutDefaultPipeline(this IServiceCollection services) {
+        var settings = SettingsOf(services);
+        settings.DefaultPipeline = null;
+        settings.WithoutDefaultPipeline = true;
+        return services.AddBus();
+    }
+
+    static BusSettings SettingsOf(IServiceCollection services) {
+        if (services.Select(d => d.ImplementationInstance).OfType<BusSettings>().FirstOrDefault() is { } found) {
+            return found;
+        }
+        var settings = new BusSettings();
+        services.AddSingleton(settings);
+        return settings;
+    }
+
     public static IServiceCollection AddBus(this IServiceCollection services) {
+        SettingsOf(services);
         services.TryAddSingleton(provider => new Pipelines(
             provider, provider.GetServices<PipelineDefinition>(), provider.GetServices<HubStepEntry>(),
-            provider.GetServices<AfterHandledCall>(), provider.GetServices<AddedStep>()));
+            provider.GetServices<AfterHandledCall>(), provider.GetServices<AddedStep>(),
+            provider.GetRequiredService<BusSettings>()));
         services.TryAddScoped<ScopeContext>();
         services.TryAddScoped<Bus>();
         services.TryAddScoped<IBus>(provider => provider.GetRequiredService<Bus>());

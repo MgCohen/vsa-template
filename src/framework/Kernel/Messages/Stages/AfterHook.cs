@@ -28,5 +28,5 @@ public abstract class AfterHook<TMessage, TResponse> : AfterHook<TMessage> where
     private protected sealed override IMessageResult OutcomeOf(Envelope envelope) => EnvelopeResults.Of<TResponse>(envelope);
 
     private protected sealed override bool HasNoOutcome(Envelope envelope) =>
-        envelope.State == EnvelopeState.Accepted && envelope.Result is not Result<TResponse>;
+        envelope.State == EnvelopeState.Accepted && !envelope.OutcomeOfResponder;
 }

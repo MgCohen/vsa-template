@@ -1,7 +1,7 @@
 {
   "version": 11,
   "id": {"project": "Umpire.Components.Binding"},
-  "projectFile": "Components/Binding/Umpire.Components.Binding.csproj",
+  "projectFile": "Binding/Umpire.Components.Binding.csproj",
   "references": ["Microsoft.Extensions.DependencyInjection.Abstractions", "netstandard"],
   "types": [
     {
@@ -14,7 +14,7 @@
     },
     {
       "ref": "Umpire.Binding.BindPlan",
-      "paths": ["Components/Binding/BindPlan.cs"],
+      "paths": ["Binding/BindPlan.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -37,7 +37,7 @@
     },
     {
       "ref": "Umpire.Binding.Binder",
-      "paths": ["Components/Binding/Binder.cs"],
+      "paths": ["Binding/Binder.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -56,7 +56,7 @@
     },
     {
       "ref": "Umpire.Binding.BindingServiceCollectionExtensions",
-      "paths": ["Components/Binding/BindingServiceCollectionExtensions.cs"],
+      "paths": ["Binding/BindingServiceCollectionExtensions.cs"],
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
@@ -89,7 +89,7 @@
     },
     {
       "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`1",
-      "paths": ["Components/Binding/BindingServiceCollectionExtensions.cs"],
+      "paths": ["Binding/BindingServiceCollectionExtensions.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -99,7 +99,7 @@
     },
     {
       "ref": "Umpire.Binding.BindingServiceCollectionExtensions+DelegateFactory`2",
-      "paths": ["Components/Binding/BindingServiceCollectionExtensions.cs"],
+      "paths": ["Binding/BindingServiceCollectionExtensions.cs"],
       "tags": ["kind:class", "visibility:private", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -109,7 +109,7 @@
     },
     {
       "ref": "Umpire.Binding.FactoryRegistry",
-      "paths": ["Components/Binding/FactoryRegistry.cs"],
+      "paths": ["Binding/FactoryRegistry.cs"],
       "tags": ["kind:class", "visibility:internal", "sealed"],
       "relations": [
         "base System.Object@netstandard",
@@ -123,7 +123,7 @@
     },
     {
       "ref": "Umpire.Binding.IBindable`1",
-      "paths": ["Components/Binding/IBindable.cs"],
+      "paths": ["Binding/IBindable.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "expose:public:'Bind(T)' System.Void@netstandard"
@@ -131,7 +131,7 @@
     },
     {
       "ref": "Umpire.Binding.IBinder",
-      "paths": ["Components/Binding/IBinder.cs"],
+      "paths": ["Binding/IBinder.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
         "expose:public:'Bind(Object)' System.Object@netstandard System.Void@netstandard",
@@ -140,12 +140,12 @@
     },
     {
       "ref": "Umpire.Binding.IFactory`1",
-      "paths": ["Components/Binding/IFactory.cs"],
+      "paths": ["Binding/IFactory.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"]
     },
     {
       "ref": "Umpire.Binding.IFactory`2",
-      "paths": ["Components/Binding/IFactory.cs"],
+      "paths": ["Binding/IFactory.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"]
     }
   ]

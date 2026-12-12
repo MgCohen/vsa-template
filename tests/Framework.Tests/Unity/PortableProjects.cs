@@ -5,6 +5,7 @@ public static class PortableProjects {
         "Umpire",
         "Umpire.Architecture",
         "Umpire.Binding",
+        "Umpire.Check",
         "Umpire.Components.Binding",
         "Umpire.Config",
         "Umpire.Definition",

@@ -11,9 +11,12 @@ sealed class PublishRun(Envelope envelope) {
 
     internal Error? FirstError { get; private set; }
 
-    internal void Responded(IMessageResult? response, bool ended) {
+    internal bool OfResponder { get; private set; }
+
+    internal void Responded(IMessageResult? response, bool ended, bool ofResponder) {
         Response = response;
         ResponderEnded = ended;
+        OfResponder = ofResponder;
     }
 
     internal void Fail(Error error) => FirstError ??= error;

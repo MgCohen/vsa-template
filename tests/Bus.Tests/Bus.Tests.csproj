@@ -2,5 +2,6 @@
   <!-- The tests of the message bus: one class for each rule group of the design, each with its own types in its own namespace. -->
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Umpire.Kernels.csproj" />
+    <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/OpenProbes/OpenProbes.csproj" />
   </ItemGroup>
 </Project>
