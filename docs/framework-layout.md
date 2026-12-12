@@ -71,7 +71,7 @@ The projects of the groups are for development: their references enforce the lay
 | `Umpire.Vsa.Definition` | `Umpire.Vsa.Definition.dll` (`netstandard2.0`) | Umpire.Vsa.Definition (`src/packs/Vsa/Definition/`) | `Umpire.Definition`, `Umpire.Vsa` |
 | `Umpire.Web` | `Umpire.Web.dll` | Umpire.Hosts.Web, Umpire.Vsa.Views, Umpire.Vsa.Plugins.JsInterop | `Umpire.Vsa` |
 | `Umpire.Console` | `Umpire.Console.dll` | Umpire.Hosts.Console | `Umpire` |
-| `Umpire.Binding` | `Umpire.Binding.dll` (`netstandard2.0`) | Umpire.Components.Binding (`src/framework/Components/Binding/`) | `Umpire` |
+| `Umpire.Binding` | `Umpire.Binding.dll` (`netstandard2.0`) | Umpire.Components.Binding (`src/framework/Binding/`) | `Umpire` |
 | `Umpire.Testing` | `Umpire.Testing.dll` | Umpire.Vsa.Testing.Unit | `Umpire.Vsa`, `Umpire.Definition`, `Umpire.Vsa.Definition` |
 
 ### Packages of each DLL
@@ -213,7 +213,7 @@ The projects of `src/engine/` and `src/tooling/` have the same folders, project 
 |---|---|---|
 | `Kernel/Core/Umpire.csproj` | `Kernel/Umpire.Kernels.csproj` | E1 (folder), E4a (name) |
 | `src/architecture/Umpire.Definition.csproj` | `Umpire.Architecture.csproj` | E4a |
-| `src/framework/Binding/Umpire.Binding.csproj` | `Components/Binding/Umpire.Components.Binding.csproj` | E1 (folder), E4a (name) |
+| `src/framework/Binding/Umpire.Binding.csproj` | `Binding/Umpire.Components.Binding.csproj` | E1 (folder), E4a (name) |
 | `Hosts/Console/Umpire.Console.csproj` | `Umpire.Hosts.Console.csproj` | E4a |
 | `Hosts/Web/Umpire.Web.csproj` | `Umpire.Hosts.Web.csproj` | E4a |
 | `Tests/Unit/Umpire.Testing.csproj` | `Umpire.Vsa.Testing.Unit.csproj` | E4a |
