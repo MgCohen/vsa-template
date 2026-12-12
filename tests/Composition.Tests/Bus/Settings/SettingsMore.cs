@@ -60,3 +60,19 @@ public sealed class ViolNearPublish(ScopeLines lines) : AfterHook<Viol> {
         return Task.CompletedTask;
     }
 }
+
+public sealed record Peal : ICommand<int>;
+
+public sealed class PealResponder(ScopeLines lines) : Composition.Tests.Pipeline.ITestHandler<Peal, int> {
+    public Task<Result<int>> HandleAsync(IEnvelope<Peal> envelope) {
+        lines.Lines.Add("responder");
+        throw new InvalidOperationException("peal");
+    }
+}
+
+public sealed class PealTyped(ScopeLines lines) : AfterHook<Peal, int> {
+    public override Task AfterAsync(IEnvelope<Peal> envelope, Result<int> outcome) {
+        lines.Lines.Add($"typed:{outcome.Error?.Code}");
+        return Task.CompletedTask;
+    }
+}

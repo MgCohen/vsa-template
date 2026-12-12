@@ -1122,10 +1122,14 @@
       ],
       "relations": [
         "base System.Object@netstandard",
+        "implements Umpire.Kernels.IDispatchClose",
         "expose:internal:'WithoutDefaultPipeline' System.Boolean@netstandard",
+        "expose:public:'ClosedServices' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Message' System.Type@netstandard",
         "expose:internal:'DefaultPipeline' Umpire.Messages.Handlers.PipelineDefinition",
         "expose:internal:'Fallback()' Umpire.Messages.Handlers.PipelineDefinition",
-        "expose:internal:'ThrowStop' Umpire.Messages.Handlers.ThrowStop"
+        "expose:internal:'ThrowStop' Umpire.Messages.Handlers.ThrowStop",
+        "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -1536,6 +1540,7 @@
         "expose:internal:'BasesOf(PipelineDefinition)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard Umpire.Messages.Handlers.PipelineDefinition",
         "expose:internal:'Found()' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
         "expose:internal:'Hooks()' System.Collections.Generic.IEnumerable`1@netstandard System.String@netstandard",
+        "expose:internal:'KindsOf(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
         "expose:public:'.ctor(AppTypes,IReadOnlyList`1<Pipeline>,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard Umpire.Kernels.AppTypes Umpire.Messages.Handlers.Pipeline",
         "expose:internal:'HandlerText(Type,Type)' System.String@netstandard System.Type@netstandard",
         "expose:internal:'HookText(ServiceImplementation)' System.String@netstandard Umpire.Kernels.ServiceImplementation@Umpire.Types",
@@ -1772,7 +1777,10 @@
         "use Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Handlers.InlineRunner"
+        "use Umpire.Messages.Handlers.AfterHook`1",
+        "use Umpire.Messages.Handlers.BeforeHook`1",
+        "use Umpire.Messages.Handlers.InlineRunner",
+        "use Umpire.Messages.Handlers.Validator`1"
       ]
     },
     {

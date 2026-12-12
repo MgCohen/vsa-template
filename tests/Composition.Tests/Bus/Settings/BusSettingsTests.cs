@@ -1,6 +1,8 @@
 namespace Composition.Tests.Bus.Settings;
 
+using Composition.Fixtures.DefaultOnly;
 using Composition.Fixtures.DerivedValidator;
+using Composition.Fixtures.DualHook;
 using Composition.Fixtures.Orphan;
 using Composition.Tests.Bus.Scoped;
 using Microsoft.Extensions.DependencyInjection;
@@ -77,6 +79,20 @@ public sealed class BusSettingsTests {
     }
 
     [Test]
+    public async Task A_message_that_only_the_default_pipeline_takes_runs_its_validator_and_its_hooks() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(new DefaultOnlyModule())))
+            .AddSingleton<DefaultOnlyLog>()
+            .AddBus()
+            .BuildServiceProvider();
+
+        await services.CreateScope().ServiceProvider.GetRequiredService<IBus>().Publish(new Hooked());
+
+        Assert.That(services.GetRequiredService<DefaultOnlyLog>().Lines, Is.EqualTo(new[] {
+            "HookedCheck", "HookedBeforeHook", "HookedReaction", "HookedAfterHook" }));
+    }
+
+    [Test]
     public void A_default_pipeline_of_a_type_other_than_imessage_is_refused() {
         var error = Assert.Throws<ArgumentException>(() => new ServiceCollection().AddDefaultPipeline(new PipelineBuilder<IShelf>()));
 
@@ -119,6 +135,17 @@ public sealed class BusSettingsTests {
     }
 
     [Test]
+    public void Without_a_default_pipeline_a_hook_that_a_pipeline_refuses_as_a_before_hook_and_accepts_as_an_after_hook_starts() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(new DualHookModule())))
+            .AddPipeline(new PipelineBuilder<IDual>().Where<IBeforeCall, IDualMark>())
+            .WithoutDefaultPipeline()
+            .BuildServiceProvider();
+
+        Assert.DoesNotThrow(() => MessageStart.Check(services));
+    }
+
+    [Test]
     public async Task Without_a_default_pipeline_a_publish_of_a_message_with_only_orphan_handlers_names_the_missing_pipeline() {
         using var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules(new OrphanModule())))
@@ -132,6 +159,28 @@ public sealed class BusSettingsTests {
             $"{typeof(CoinSpent).FullName} has the handlers CoinCounter, but no pipeline takes them, "
             + "and the bus has no default pipeline. "
             + "Add new PipelineBuilder<CoinSpent>(), or remove services.WithoutDefaultPipeline()."));
+    }
+
+    [Test]
+    public async Task Without_a_default_pipeline_a_command_with_only_reactions_gives_the_no_responder_text() {
+        using var services = OrphanServices(s => s);
+
+        var result = await services.CreateScope().ServiceProvider.GetRequiredService<IBus>().Publish(new CoinTax());
+
+        Assert.That(result.Error?.Message, Does.StartWith(
+            $"{typeof(CoinTax).FullName} returns Int32, and it has no responder, so its reactions do not run."));
+    }
+
+    [Test]
+    public async Task Without_a_default_pipeline_the_no_pipeline_text_names_only_the_orphan_responder() {
+        using var services = OrphanServices(s => s.AddPipeline(new PipelineBuilder<CoinLoan>().Where<IHandler, CoinLoanSeen>()));
+
+        var result = await services.CreateScope().ServiceProvider.GetRequiredService<IBus>().Publish(new CoinLoan());
+
+        Assert.That(result.Error?.Message, Is.EqualTo(
+            $"{typeof(CoinLoan).FullName} has the handlers CoinLoanResponder, but no pipeline takes them, "
+            + "and the bus has no default pipeline. "
+            + "Add new PipelineBuilder<CoinLoan>(), or remove services.WithoutDefaultPipeline()."));
     }
 
     [Test]
@@ -181,4 +230,11 @@ public sealed class BusSettingsTests {
     static IBus Bus(ServiceProvider services) => services.CreateScope().ServiceProvider.GetRequiredService<IBus>();
 
     static List<string> LinesOf(ServiceProvider services) => services.GetRequiredService<ScopeLines>().Lines;
+
+    static ServiceProvider OrphanServices(Func<IServiceCollection, IServiceCollection> more) =>
+        more(new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(new OrphanModule())))
+            .AddPipeline(new PipelineBuilder<IShelf>())
+            .WithoutDefaultPipeline())
+            .BuildServiceProvider();
 }

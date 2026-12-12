@@ -26,7 +26,7 @@ sealed record PipelineDefinition(
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<,>), typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
     internal static PipelineDefinition Default() =>
-        new(typeof(IMessage), [], [], [], [], typeof(InlineRunner), [], [], []) {
+        new(typeof(IMessage), [], [], [typeof(BeforeHook<>), typeof(AfterHook<>)], [typeof(Validator<>)], typeof(InlineRunner), [], [], []) {
             EndsRun = true,
         };
 

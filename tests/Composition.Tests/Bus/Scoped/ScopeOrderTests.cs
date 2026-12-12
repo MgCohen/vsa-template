@@ -28,6 +28,16 @@ public sealed class ScopeOrderTests {
             "fail", "responder", "typed:Success", "ok", "pipe:Success", "publish:Success" }));
     }
 
+    [Test]
+    public async Task A_pipeline_run_alone_puts_an_each_publish_hook_of_a_higher_priority_before_an_each_pipeline_hook() {
+        using var services = Services();
+        var pipeline = new PipelineBuilder<Bow>().Build(services);
+
+        await pipeline.SendAsync(new Bow());
+
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "publish:5", "pipe:0", "ok" }));
+    }
+
     static ServiceProvider Services(params PipelineBuilder[] pipelines) {
         var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules(new ScopedModule())))

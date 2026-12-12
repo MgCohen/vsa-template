@@ -18,6 +18,16 @@ public sealed class ThrowStopTests {
     }
 
     [Test]
+    public async Task A_typed_after_hook_gets_the_fault_of_a_responder_throw_in_a_pipeline_that_stops_its_local_run() {
+        using var services = Services(s => s.AddPipeline(new PipelineBuilder(typeof(ICommand<>)).StopOnThrow(ThrowStop.LocalRun)));
+
+        var result = await Bus(services).Publish(new Peal());
+
+        Assert.That(result.Error?.Code, Is.EqualTo("Fault"));
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "responder", "typed:Fault" }));
+    }
+
+    [Test]
     public async Task A_pipeline_that_stops_only_the_handler_overrides_a_bus_that_stops_the_publish() {
         using var services = Services(s => s.StopOnThrow(ThrowStop.Publish).AddPipeline(new PipelineBuilder<Gong>().StopOnThrow(ThrowStop.Handler)));
 

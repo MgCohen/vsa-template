@@ -32,11 +32,14 @@ sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines,
 
     bool IsAccepted(ServiceImplementation found) =>
         pipelines.Any(p => BasesOf(p.Definition).Any(b => Closed(found.Implementation, b) is { } closed
-            && p.Definition.Accepts(KindOf(found.Implementation), found.Implementation) != Acceptance.Refuse
+            && KindsOf(found.Implementation).Any(kind => p.Definition.Accepts(kind, found.Implementation) != Acceptance.Refuse)
             && Meets(closed.GetGenericArguments()[0], p.Message)));
 
     static Type? Closed(Type implementation, Type behaviourBase) =>
         ClosedBase.Of(implementation, behaviourBase) ?? ClosedBase.InterfaceOf(implementation, behaviourBase);
+
+    static IEnumerable<Type> KindsOf(Type implementation) =>
+        new[] { typeof(IValidation), typeof(IBeforeCall), typeof(IAfterCall) }.Where(kind => kind.IsAssignableFrom(implementation));
 
     static Type KindOf(Type implementation) =>
         typeof(IValidation).IsAssignableFrom(implementation) ? typeof(IValidation)
