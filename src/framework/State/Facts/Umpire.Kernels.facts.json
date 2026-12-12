@@ -90,7 +90,7 @@
         "kind:class",
         "visibility:public",
         "abstract",
-        "mutable:members:'host':'services':'log':'state':'started':'starting':'startThread':'stopThread':'appThread':'stopRequested':'exitCode':'stopError'"
+        "mutable:members:'host':'services':'log':'state':'started':'startThread':'stopThread':'appThread':'stopRequested':'exitCode':'stopError'"
       ],
       "relations": [
         "base System.Object@netstandard",
@@ -99,11 +99,12 @@
         "expose:internal:'LogStopError(Exception,Boolean)' System.Boolean@netstandard System.Exception@netstandard System.Void@netstandard",
         "expose:internal:'OnAppThread()' System.Boolean@netstandard",
         "expose:internal:'RunStopSteps(AppHost,Boolean)' System.Boolean@netstandard System.Exception@netstandard Umpire.Kernels.AppHost",
+        "expose:internal:'Starting()' System.Boolean@netstandard",
         "expose:internal:'StopNow(Boolean)' System.Boolean@netstandard System.Void@netstandard",
         "expose:internal:'StopPosted(Boolean)' System.Boolean@netstandard System.Void@netstandard",
         "expose:internal:'started' System.Boolean@netstandard",
-        "expose:internal:'starting' System.Boolean@netstandard",
         "expose:internal:'stopRequested' System.Boolean@netstandard",
+        "expose:internal:'Complete(Exception,Int32)' System.Exception@netstandard System.Int32@netstandard System.Void@netstandard",
         "expose:internal:'EndFailedStart(Exception)' System.Exception@netstandard System.Void@netstandard",
         "expose:internal:'stopError' System.Exception@netstandard",
         "expose:internal:'Launch(AppHost,IServiceProvider)' System.IServiceProvider@netstandard System.Void@netstandard Umpire.Kernels.AppHost",
@@ -126,6 +127,7 @@
         "expose:internal:'threadPoolWhenNoAppThread' System.Threading.SynchronizationContext@netstandard",
         "expose:public:'DisposeAsync()' System.Threading.Tasks.ValueTask@System.Threading.Tasks.Extensions",
         "expose:internal:'Dispatch()' System.Void@netstandard",
+        "expose:internal:'EndRun()' System.Void@netstandard",
         "expose:public:'OnStart()' System.Void@netstandard",
         "expose:public:'OnStop()' System.Void@netstandard",
         "expose:internal:'host' Umpire.Kernels.AppHost",
@@ -870,23 +872,6 @@
         "base System.Object@netstandard",
         "implements Umpire.Kernels.IModuleProvider",
         "expose:public:'Modules(ModuleScan)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Kernels.Module Umpire.Kernels.ModuleScan"
-      ]
-    },
-    {
-      "ref": "Umpire.Kernels.ServiceCollectionExtensions",
-      "paths": ["Kernel/Services/ServiceCollectionExtensions.cs"],
-      "tags": ["kind:class", "visibility:public", "static"],
-      "relations": [
-        "base System.Object@netstandard",
-        "expose:public:'Replace(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Microsoft.Extensions.DependencyInjection.Extensions.ServiceCollectionDescriptorExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use Microsoft.Extensions.DependencyInjection.ServiceDescriptor@Microsoft.Extensions.DependencyInjection.Abstractions",
-        "use System.Collections.Generic.ICollection`1@netstandard",
-        "use System.InvalidOperationException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Reflection.MemberInfo@netstandard",
-        "use System.String@netstandard",
-        "use System.Type@netstandard"
       ]
     },
     {
