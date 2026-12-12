@@ -1,6 +1,6 @@
 # Architecture engine
 
-The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedDefinition(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries (`src/framework/Kernel/Definition/Queries/`, in `Umpire.Definition`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedDefinition.DecisionFor`). No check examines the counts, the matches and the block places. The engine app (`src/engine/`) writes the definition as data, reads the facts files of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
+The rule engine checks each type of the app against one architecture definition. The definition gives the parts of the app and the rules between them. `new ResolvedDefinition(definition)` compiles the definition one time: the block, the options of each part and the use rules. If the definition has an error, the constructor throws. The queries (`src/check/Queries/`, in `Umpire.Definition`) give the answers on plain facts: the part of each type (`PartOf`) and the decision for each use (`ResolvedDefinition.DecisionFor`). No check examines the counts, the matches and the block places. The engine app (`src/engine/`) writes the definition as data, reads the facts files of the compile, and writes each problem as a `Finding`, after each build of the host. The check model (`docs/check-model.md`) does the checks.
 
 ```mermaid
 flowchart LR
@@ -410,7 +410,7 @@ rules.For<X>().Are((Trait.Sealed & Trait.Record) | Trait.Enum);   // the operato
 - `Abstract` is an abstract class, not an interface or a static class. `Sealed` is a sealed class, not a static class.
 - `Record` is a record class or a record struct.
 - `Immutable` is a type with no member that can change. Such a member is a field that is not `readonly` or `const`, a property with a `set` accessor (`init` is permitted), or a field event. A field that the compiler makes, for example for a primary constructor parameter, is not a member that can change. An enum is immutable. The check does not read the type of a member, so a `List<T>` property with no `set` accessor passes.
-- A trait reads only the type tags (`TypeTag`), so the framework gives the traits. A consumer combines them. Each trait gives its terms (`TraitTerm`: `TagTerm`, `AllOfTerm`, `AnyOfTerm`, `NotTerm`). `TraitTerm.Fits` and `TraitTerm.Miss` are the one trait test: the queries and the engine (`AreCheck`) use it.
+- A trait reads only the type tags (`TypeTag`), so the framework gives the traits. A consumer combines them. Each trait gives its terms (`TraitTerm`: `TagTerm`, `AllOfTerm`, `AnyOfTerm`, `NotTerm`). The extension methods `Fits` and `Miss` of `TraitTerm` (`TraitTermChecks` in `src/check/Rules/`) are the one trait test: the queries and the engine (`AreCheck`) use it.
 - With no `Are`, each type is allowed.
 
 ### Type places
