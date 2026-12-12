@@ -5,7 +5,7 @@ using Umpire.Messages.Contracts;
 
 sealed record PipelineDefinition(
     Type Message,
-    IReadOnlyList<Type> HandlerBases,
+    IReadOnlyList<PipelineFilter> Filters,
     IReadOnlyList<Type> Handlers,
     IReadOnlyList<Type> HookBases,
     IReadOnlyList<Type> ValidatorBases,
@@ -17,7 +17,7 @@ sealed record PipelineDefinition(
     public bool EndsRun { get; init; }
     public bool AcrossScopes { get; init; }
     public bool DefaultValidators { get; init; }
-    public IReadOnlyList<Type> ExceptBases { get; init; } = [];
+    public int Priority { get; init; }
 
     public IReadOnlyList<Type> ClosedServices => [typeof(IHandler<,>), typeof(IHandler<>), .. ValidatorBases, .. HookBases];
 
@@ -33,14 +33,27 @@ sealed record PipelineDefinition(
             EndsRun = true,
         };
 
-    internal bool Takes(Type handler) =>
-        (HandlerBases.Count == 0 || HandlerBases.Any(b => MessageTypes.DerivesFrom(handler, b)))
-        && !ExceptBases.Any(b => MessageTypes.DerivesFrom(handler, b));
+    internal IReadOnlyList<Type> HandlerBases =>
+        [.. Filters.Where(f => !f.Refuses && f.AppliesTo(typeof(IHandler))).Select(f => f.Base).OfType<Type>()];
 
-    internal bool Overlaps(PipelineDefinition other) =>
+    internal Acceptance Accepts(Type kind, Type behaviour) =>
+        kind == typeof(IHandler) && IsListed(behaviour)
+            ? Acceptance.Match
+            : PipelineFilter.Of(Filters, kind, behaviour);
+
+    internal string FilterText => Filters.Count == 0 ? "no filter" : string.Join(", ", Filters.Select(f => f.Text));
+
+    bool IsListed(Type handler) =>
+        Handlers.Contains(handler) || (handler.IsGenericType && Handlers.Contains(handler.GetGenericTypeDefinition()));
+
+    internal bool Takes(Type handler) => Accepts(typeof(IHandler), handler) != Acceptance.Refuse;
+
+    internal bool Routes(Type message) => PipelineFilter.Of(Filters, typeof(IMessage), message) != Acceptance.Refuse;
+
+    internal bool SameTargetAs(PipelineDefinition other) =>
         other.Message == Message
-        && (HandlerBases.Count == 0 || other.HandlerBases.Count == 0
-            || HandlerBases.Intersect(other.HandlerBases).Any());
+        && !Filters.Any(f => f.Test is not null) && !other.Filters.Any(f => f.Test is not null)
+        && Bases(Filters).SetEquals(Bases(other.Filters));
 
     internal PipelineDefinition With(IEnumerable<AddedStep> added) {
         List<AddedStep> all = [.. added];
@@ -49,6 +62,8 @@ sealed record PipelineDefinition(
             AfterSteps = [.. AfterSteps, .. all.Where(a => !a.Before && !AfterSteps.Any(s => s.Step == a.Step.Step)).Select(a => a.Step)],
         };
     }
+
+    static HashSet<PipelineFilter> Bases(IEnumerable<PipelineFilter> filters) => [.. filters];
 
     PipelineDefinition Follower() => this with { HookBases = [], ValidatorBases = DefaultValidators ? [] : ValidatorBases };
 }

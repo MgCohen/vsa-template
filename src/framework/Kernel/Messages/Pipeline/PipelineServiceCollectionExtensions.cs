@@ -16,11 +16,12 @@ public static class PipelineServiceCollectionExtensions {
                 + "A pipeline type implements IMessage, or it is an open generic message type, for example IRequest<>.",
                 nameof(builder));
         }
-        if (services.Any(d => d.ImplementationInstance is PipelineDefinition other && other.Overlaps(definition))) {
+        if (services.Any(d => d.ImplementationInstance is PipelineDefinition other && other.SameTargetAs(definition))) {
             throw new InvalidOperationException(
-                $"Two pipelines are registered for {definition.Message.FullName} with the same handlers. "
-                + "A message type has one pipeline for each handler base. "
-                + "Give the second pipeline a narrower message type, or other handler bases.");
+                $"Two pipelines are registered for {definition.Message.FullName} with the same filters, "
+                + "so each behaviour of one matches the other in the same way. "
+                + "Give the second pipeline a narrower message type, or other filters with Where or Filter. "
+                + "AcrossScopes() is not a filter.");
         }
         services.AddSingleton(definition);
         services.AddBus();

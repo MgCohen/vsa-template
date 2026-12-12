@@ -98,7 +98,7 @@ public sealed class Pipeline {
     IEnumerable<Type> HandlersOf(Type handlerBase) =>
         types is null
             ? throw new InvalidOperationException(
-                $"HandlersOf({handlerBase.Name}) needs the module types, and these services have none. "
+                $"Where<IHandler>({handlerBase.Name}) needs the module types, and these services have none. "
                 + "Build the pipeline from the services of an Umpire app, "
                 + "or list the handlers with Handlers(typeof(...)).")
             : MessageScan.Handlers(types).Where(h => MessageTypes.DerivesFrom(h, handlerBase));
@@ -138,15 +138,20 @@ public sealed class Pipeline {
                 : null)
             .OfType<ServiceImplementation>();
 
+    IEnumerable<ServiceImplementation> Accepted(IEnumerable<ServiceImplementation> hooks, Type kind) =>
+        hooks.Where(h => kind.IsAssignableFrom(h.Implementation) && Definition.Accepts(kind, h.Implementation) != Acceptance.Refuse);
+
     MessageRoute Route(Type message) {
         var hooks = Definition.HookBases.SelectMany(b => FoundFor(b, message)).ToList();
+        var validators = Definition.ValidatorBases.SelectMany(b => FoundFor(b, message))
+            .Where(v => Definition.Accepts(typeof(IValidation), v.Implementation) != Acceptance.Refuse);
         var beforeSteps = Steps(Definition.BeforeSteps, typeof(BeforeStep<>), message);
         return new MessageRoute(message) {
             BeforeValidationSteps = LowestFirst(beforeSteps.Where(step => step.Priority < ValidationPriority)),
-            Validators = ByName(Definition.ValidatorBases.SelectMany(b => FoundFor(b, message)), message),
+            Validators = ByName(validators, message),
             BeforeSteps = LowestFirst(beforeSteps.Where(step => step.Priority >= ValidationPriority)),
-            BeforeHooks = ByName(hooks.Where(h => typeof(IBeforeCall).IsAssignableFrom(h.Implementation)), message),
-            AfterHooks = ByName(hooks.Where(h => typeof(IAfterCall).IsAssignableFrom(h.Implementation)), message),
+            BeforeHooks = ByName(Accepted(hooks, typeof(IBeforeCall)), message),
+            AfterHooks = ByName(Accepted(hooks, typeof(IAfterCall)), message),
             AfterSteps = HighestFirst(Steps(Definition.AfterSteps, typeof(AfterStep<>), message)),
         };
     }

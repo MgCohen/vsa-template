@@ -13,10 +13,12 @@ sealed class Chain {
     internal bool HasSingle => Order.Any(p => p.Single);
 
     internal static Chain Of(Type message, IReadOnlyList<Pipeline> pipelines, Pipeline fallback) {
-        var on = pipelines.Where(p => MessageTypes.Reaches(message, p.Message)).ToList();
+        List<Pipeline> created = [.. pipelines];
+        var on = pipelines.Where(p => MessageTypes.Reaches(message, p.Message) && p.Definition.Routes(message)).ToList();
         List<Pipeline> order = [.. on
-            .OrderByDescending(p => on.Count(o => MessageTypes.IsNarrower(p.Message, o.Message)))
-            .ThenBy(p => p.Message.FullName, StringComparer.Ordinal), fallback];
+            .OrderByDescending(p => p.Definition.Priority)
+            .ThenByDescending(p => on.Count(o => MessageTypes.IsNarrower(p.Message, o.Message)))
+            .ThenBy(created.IndexOf), fallback];
         var before = order.Select(p => p == fallback ? Roots(order, fallback)
             : EarlierOfSameType(order, p) is { } earlier ? [earlier] : Below(order, p, fallback)).ToList();
         return new Chain(order, before);
@@ -31,7 +33,8 @@ sealed class Chain {
     static int[] Below(List<Pipeline> order, Pipeline above, Pipeline fallback) =>
         [.. order
             .Select((p, index) => new IndexedPipeline(p, index))
-            .Where(e => e.Pipeline != fallback && MessageTypes.IsNarrower(e.Pipeline.Message, above.Message)
+            .Where(e => e.Pipeline != fallback && e.Index < order.IndexOf(above)
+                && MessageTypes.IsNarrower(e.Pipeline.Message, above.Message)
                 && !order.Exists(r => r != fallback
                     && MessageTypes.IsNarrower(e.Pipeline.Message, r.Message) && MessageTypes.IsNarrower(r.Message, above.Message)))
             .Select(e => e.Index)];

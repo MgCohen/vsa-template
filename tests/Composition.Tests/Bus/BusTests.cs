@@ -97,14 +97,14 @@ public sealed class BusTests {
     }
 
     [Test]
-    public void A_second_pipeline_of_one_type_with_the_same_handler_base_fails() {
+    public void A_second_pipeline_of_one_type_with_the_same_filter_fails() {
         var services = new ServiceCollection()
             .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestHandler<,>)));
 
         var error = Assert.Throws<InvalidOperationException>(() => services
             .AddPipeline(new PipelineBuilder<Tick>().HandlersOf(typeof(ITestHandler<,>))));
 
-        Assert.That(error!.Message, Does.Contain("with the same handlers"));
+        Assert.That(error!.Message, Does.Contain("with the same filters"));
     }
 
     [Test]
@@ -112,7 +112,10 @@ public sealed class BusTests {
         var start = () => new TestApp(new Doubled.DoubledModule()).Build();
 
         Assert.That(start, Throws.InvalidOperationException.With.Message.Contains(
-            "Composition.Tests.Bus.Doubled.DoubledHandler is a handler of two pipelines of DoubledEvent"));
+            "Composition.Tests.Bus.Doubled.DoubledHandler matches 2 pipelines: ")
+            .And.Message.Contains("of DoubledEvent (Where<IHandler>(ITestHandler<,>)); ")
+            .And.Message.Contains("of DoubledEvent (Where<IHandler>(DoubledHandler)). So it has no one pipeline for DoubledEvent. "
+                + "Make all but one of these pipelines refuse it with Where or Filter."));
     }
 
     [Test]
