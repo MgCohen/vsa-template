@@ -44,9 +44,25 @@ namespace Bus.Tests.Registration.G5Own {
 
     public sealed record Owned : IMessage;
 
+    public sealed record Lone : IMessage;
+
     public sealed class OwnedReaction(Lines lines) : Reaction<Owned> {
         public override Task<Result> HandleAsync(IEnvelope<Owned> envelope) {
             lines.Add(nameof(OwnedReaction));
+            return Task.FromResult(Result.Success);
+        }
+    }
+
+    public sealed class DefaultOwnedReaction(Lines lines) : Reaction<Owned> {
+        public override Task<Result> HandleAsync(IEnvelope<Owned> envelope) {
+            lines.Add(nameof(DefaultOwnedReaction));
+            return Task.FromResult(Result.Success);
+        }
+    }
+
+    public sealed class LoneReaction(Lines lines) : Reaction<Lone> {
+        public override Task<Result> HandleAsync(IEnvelope<Lone> envelope) {
+            lines.Add(nameof(LoneReaction));
             return Task.FromResult(Result.Success);
         }
     }
@@ -63,6 +79,19 @@ namespace Bus.Tests.Registration.G5Without {
     public sealed class PipedReaction(Lines lines) : Reaction<Piped> {
         public override Task<Result> HandleAsync(IEnvelope<Piped> envelope) {
             lines.Add(nameof(PipedReaction));
+            return Task.FromResult(Result.Success);
+        }
+    }
+}
+
+namespace Bus.Tests.G5Unseen {
+    using Umpire.Messages.Contracts;
+
+    public sealed record Unpiped : IMessage;
+
+    public sealed class UnpipedReaction(Lines lines) : Reaction<Unpiped> {
+        public override Task<Result> HandleAsync(IEnvelope<Unpiped> envelope) {
+            lines.Add(nameof(UnpipedReaction));
             return Task.FromResult(Result.Success);
         }
     }

@@ -4,6 +4,7 @@ namespace Bus.Tests.Registration {
     using Bus.Tests.Registration.G5Without;
     using Bus.Tests.Registration.G6Handler;
     using Bus.Tests.Registration.G6Hook;
+    using Bus.Tests.G5Unseen;
     using Microsoft.Extensions.DependencyInjection;
     using Umpire.Messages.Contracts;
     using Umpire.Messages.Handlers;
@@ -20,14 +21,16 @@ namespace Bus.Tests.Registration {
         }
 
         [Test]
-        public async Task G5_a_default_pipeline_of_the_consumer_replaces_the_default_pipeline() {
+        public async Task G5_F1_a_default_pipeline_of_the_consumer_replaces_the_default_and_runs_only_when_no_other_pipeline_is_reached() {
             await using var bus = TestBus.Start(
                 [new G5OwnModule()],
-                services => services.AddDefaultPipeline(new PipelineBuilder<IMessage>().Runner<OwnDefaultRunner>()));
+                services => services.AddDefaultPipeline(new PipelineBuilder<IMessage>().Runner<OwnDefaultRunner>()),
+                new PipelineBuilder<Owned>().Filter<IHandler>(type => type == typeof(OwnedReaction)));
 
             await bus.Publish(new Owned());
+            await bus.Publish(new Lone());
 
-            Assert.That(bus.Lines, Is.EqualTo(new[] { "OwnDefaultRunner", "OwnedReaction" }));
+            Assert.That(bus.Lines, Is.EqualTo(new[] { "OwnedReaction", "OwnDefaultRunner", "LoneReaction" }));
         }
 
         [Test]
@@ -49,6 +52,20 @@ namespace Bus.Tests.Registration {
 
             Assert.That(result.IsSuccess, Is.True);
             Assert.That(bus.Lines, Is.EqualTo(new[] { "PipedReaction" }));
+        }
+
+        [Test]
+        public async Task G5_without_the_default_pipeline_a_publish_of_a_type_that_the_start_did_not_see_names_the_missing_pipeline() {
+            await using var bus = TestBus.Start(
+                [new G5WithoutModule()], services => services.WithoutDefaultPipeline(), new PipelineBuilder<Piped>());
+
+            var result = await bus.Publish(new Unpiped());
+
+            Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
+            Assert.That(result.Error?.Message, Is.EqualTo(
+                "Bus.Tests.G5Unseen.Unpiped has the handlers UnpipedReaction, but no pipeline takes them, "
+                + "and the bus has no default pipeline. Add new PipelineBuilder<Unpiped>(), or remove services.WithoutDefaultPipeline()."));
+            Assert.That(bus.Lines, Is.Empty);
         }
 
         [Test]

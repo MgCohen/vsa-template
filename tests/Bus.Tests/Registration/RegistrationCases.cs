@@ -136,6 +136,28 @@ namespace Bus.Tests.Registration.G3Tie {
     }
 }
 
+namespace Bus.Tests.Registration.G3ClassWins {
+    using Umpire.Kernels;
+    using Umpire.Messages.Contracts;
+
+    public sealed class G3ClassWinsModule : Module;
+
+    public record First : IMessage;
+
+    public record Second : First;
+
+    public interface IShortcut : IMessage;
+
+    public sealed record Third : Second, IShortcut;
+
+    public sealed class ThirdReaction(Lines lines) : Reaction<Third> {
+        public override Task<Result> HandleAsync(IEnvelope<Third> envelope) {
+            lines.Add(nameof(ThirdReaction));
+            return Task.FromResult(Result.Success);
+        }
+    }
+}
+
 namespace Bus.Tests.Registration.G3Distance {
     using Umpire.Kernels;
     using Umpire.Messages.Contracts;
