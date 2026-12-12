@@ -22,6 +22,13 @@ public sealed class BehaviourDefaultsTests {
         new ProbeEventHandler(),
     ];
 
+    static readonly IBehaviour[] HandlersWithOwnPriority = [
+        new FirstCommandHandler(),
+        new FirstRequestHandler(),
+        new FirstEventHandler(),
+        new FirstPresenter(),
+    ];
+
     [TestCaseSource(nameof(StageBases))]
     public void A_validator_or_a_hook_base_sets_no_scope_and_the_priority_0(IBehaviour behaviour) {
         Assert.That(behaviour.Scope, Is.Null);
@@ -32,6 +39,12 @@ public sealed class BehaviourDefaultsTests {
     public void A_handler_base_runs_each_publish_with_the_priority_0(IBehaviour behaviour) {
         Assert.That(behaviour.Scope, Is.EqualTo(TriggerScope.EachPublish));
         Assert.That(behaviour.Priority, Is.Zero);
+    }
+
+    [TestCaseSource(nameof(HandlersWithOwnPriority))]
+    public void A_handler_of_each_base_gives_its_own_priority(IBehaviour behaviour) {
+        Assert.That(behaviour.Priority, Is.EqualTo(5));
+        Assert.That(behaviour.Scope, Is.EqualTo(TriggerScope.EachPublish));
     }
 
     [Test]
@@ -63,6 +76,10 @@ public sealed class BehaviourDefaultsTests {
     public sealed record ProbeRequest : IRequest<ProbeResponse>;
 
     public sealed record ProbeResponse : IResponse;
+
+    public sealed record FirstCommand : ICommand<int>;
+
+    public sealed record FirstRequest : IRequest<ProbeResponse>;
 
     public sealed record Probed : IntegrationEvent;
 
@@ -101,5 +118,30 @@ public sealed class BehaviourDefaultsTests {
 
     public sealed class ProbePresenter() : Presenter(null!), IIntegrationEventHandler<Probed> {
         public Task<Result> HandleAsync(IEnvelope<Probed> envelope) => Task.FromResult(Result.Success);
+    }
+
+    public sealed class FirstCommandHandler : CommandHandler<FirstCommand, int> {
+        public override int Priority => 5;
+
+        public override Task<Result<int>> HandleAsync(IEnvelope<FirstCommand> envelope) => Task.FromResult<Result<int>>(0);
+    }
+
+    public sealed class FirstRequestHandler : RequestHandler<FirstRequest, ProbeResponse> {
+        public override int Priority => 5;
+
+        public override Task<Result<ProbeResponse>> HandleAsync(IEnvelope<FirstRequest> envelope) =>
+            Task.FromResult<Result<ProbeResponse>>(new ProbeResponse());
+    }
+
+    public sealed class FirstEventHandler : IntegrationEventHandler<Probed> {
+        public override int Priority => 5;
+
+        public override Task<Result<Unit>> HandleAsync(IEnvelope<Probed> envelope) => Done;
+    }
+
+    public sealed class FirstPresenter() : Presenter(null!), IIntegrationEventHandler<Probed> {
+        public override int Priority => 5;
+
+        public Task<Result<Unit>> HandleAsync(IEnvelope<Probed> envelope) => Task.FromResult<Result<Unit>>(Unit.Value);
     }
 }

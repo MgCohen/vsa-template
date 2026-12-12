@@ -9,7 +9,7 @@ public abstract class RequestHandler<TRequest, TResponse> : IHandler<TRequest, T
     where TResponse : IResponse {
     public TriggerScope? Scope => TriggerScope.EachPublish;
 
-    public int Priority => 0;
+    public virtual int Priority => 0;
 
     public abstract Task<Result<TResponse>> HandleAsync(IEnvelope<TRequest> envelope);
 }
