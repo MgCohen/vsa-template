@@ -71,7 +71,8 @@ public sealed class TriggerScopeTests {
         var result = await bus.Publish(new Tick());
 
         Assert.That(result.IsSuccess, Is.True);
-        Assert.That(bus.Lines, Is.EqualTo(new[] { "p5", "near", "wide", "r3", "r0" }));
+        Assert.That(bus.Lines, Is.EqualTo(new[] {
+            "p5", "near", "wide", "r3", "after:near", "after:wide", "r0", "after:near", "after:wide" }));
     }
 
     [Test]
@@ -88,12 +89,12 @@ public sealed class TriggerScopeTests {
     [Test]
     public async Task T7_an_after_hook_of_each_pipeline_gets_its_local_outcome_and_of_each_publish_the_result_of_the_publish() {
         await using var bus = TestBus.Start(new TriggerModule(),
-            new PipelineBuilder<IAsk>(),
+            new PipelineBuilder<IAsk>().SetPriority(1),
             new PipelineBuilder<Ask>().Where<IHandler, IAudit>());
 
         var result = await bus.Publish(new Ask());
 
         Assert.That(result.Value, Is.EqualTo(4));
-        Assert.That(bus.Lines, Is.EqualTo(new[] { "pipeline:audit.down", "pipeline:4", "publish:4" }));
+        Assert.That(bus.Lines, Is.EqualTo(new[] { "pipeline:4", "pipeline:audit.down", "publish:4" }));
     }
 }

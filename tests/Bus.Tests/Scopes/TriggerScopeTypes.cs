@@ -187,6 +187,14 @@ public sealed class TickFirst(Lines lines) : BeforeHook<ITick> {
     public override Task<ITick> BeforeAsync(IEnvelope<ITick> envelope) => Log.Same(lines, "p5", envelope);
 }
 
+public sealed class TickAfterAll(Lines lines) : AfterHook<ITick> {
+    public override Task AfterAsync(IEnvelope<ITick> envelope, IMessageResult outcome) => Log.Done(lines, "after:wide");
+}
+
+public sealed class TickZNear(Lines lines) : AfterHook<Tick> {
+    public override Task AfterAsync(IEnvelope<Tick> envelope, IMessageResult outcome) => Log.Done(lines, "after:near");
+}
+
 public sealed class TickLow(Lines lines) : Reaction<Tick> {
     public override Task<Result> HandleAsync(IEnvelope<Tick> envelope) => Log.Line(lines, "r0");
 }
