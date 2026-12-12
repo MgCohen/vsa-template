@@ -7,8 +7,8 @@
     "Microsoft.Extensions.DependencyInjection.Abstractions",
     "System.Collections.Immutable",
     "Umpire.Architecture",
+    "Umpire.Check",
     "Umpire.Engine",
-    "Umpire.Kernels.Definition",
     "Umpire.Messages.Contracts"
   ],
   "types": [
@@ -292,9 +292,9 @@
         "use Umpire.CheckModel.FactsRows@Umpire.Engine",
         "use Umpire.CheckModel.FileFacts@Umpire.Engine",
         "use Umpire.CheckModel.ProjectReference@Umpire.Engine",
-        "use Umpire.IO.FolderWalk@Umpire.Kernels.Definition",
-        "use Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition",
+        "use Umpire.IO.FolderWalk@Umpire.Check",
+        "use Umpire.IO.IgnoredFolders@Umpire.Check",
+        "use Umpire.IO.PathText@Umpire.Check",
         "use UmpireEngine.CompileFacts+TreeIndex",
         "use UmpireEngine.KernelDefinitionReader",
         "use UmpireEngine.PlacedType",
@@ -487,9 +487,9 @@
         "use System.StringComparison@netstandard",
         "use System.Threading.Interlocked@netstandard",
         "use System.UnauthorizedAccessException@netstandard",
-        "use Umpire.Config.RootConfig@Umpire.Kernels.Definition",
-        "use Umpire.Config.StateLayout@Umpire.Kernels.Definition",
-        "use Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition",
+        "use Umpire.Config.RootConfig@Umpire.Check",
+        "use Umpire.Config.StateLayout@Umpire.Check",
+        "use Umpire.IO.IgnoredFolders@Umpire.Check",
         "use UmpireEngine.BuildHost",
         "use UmpireEngine.CodeFileReader",
         "use UmpireEngine.CodeTypeReader",
@@ -797,7 +797,7 @@
         "use System.Linq.Enumerable@netstandard",
         "use System.Linq.ImmutableArrayExtensions@System.Collections.Immutable",
         "use System.StringComparison@netstandard",
-        "use Umpire.Config.RootConfig@Umpire.Kernels.Definition"
+        "use Umpire.Config.RootConfig@Umpire.Check"
       ]
     },
     {
@@ -1123,9 +1123,9 @@
         "use System.StringComparer@netstandard",
         "use System.StringComparison@netstandard",
         "use Umpire.CheckModel.BlockPath@Umpire.Engine",
-        "use Umpire.Config.RootConfig@Umpire.Kernels.Definition",
-        "use Umpire.IO.IgnoredFolders@Umpire.Kernels.Definition",
-        "use Umpire.IO.PathText@Umpire.Kernels.Definition",
+        "use Umpire.Config.RootConfig@Umpire.Check",
+        "use Umpire.IO.IgnoredFolders@Umpire.Check",
+        "use Umpire.IO.PathText@Umpire.Check",
         "use UmpireEngine.GeneratedFiles",
         "use UmpireEngine.TreePaths"
       ]

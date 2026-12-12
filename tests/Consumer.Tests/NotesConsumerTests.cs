@@ -49,7 +49,7 @@ public sealed partial class NotesConsumerTests {
             Assert.That(page, Does.Contain(title));
         }
 
-        Assert.That(LoadedUmpireAssemblies(), Is.SubsetOf(new[] { "Umpire.Files", "Umpire.Kernels.Definition" }),
+        Assert.That(LoadedUmpireAssemblies(), Is.SubsetOf(new[] { "Umpire.Check", "Umpire.Files", "Umpire.Kernels.Definition" }),
             "The test process loads only the helper libraries of Tests.Shared.");
     }
 

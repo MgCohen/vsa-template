@@ -13,7 +13,7 @@ public sealed class UsedBlocksTests {
         Repo.Path("src", "packs", "Vsa"),
     ];
     static readonly string[] engineBlocks = [
-        Repo.Path("src", "architecture"), Repo.Path("src", "framework", "Components", "Messages"),
+        Repo.Path("src", "architecture"), Repo.Path("src", "check"), Repo.Path("src", "framework", "Components", "Messages"),
         Repo.Path("src", "framework", "Hosts", "Console"), Repo.Path("src", "framework", "Kernel"),
         Repo.Path("src", "libraries", "Config"), Repo.Path("src", "libraries", "Types"), Repo.Path("src", "packs", "Vsa"),
         Repo.Path("src", "tooling", "Files"),

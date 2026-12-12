@@ -8,6 +8,7 @@ using Umpire.IO;
 public sealed class RepositoryConfigTests {
     static readonly Dictionary<string, Dictionary<string, string>> expected = new() {
         ["src/architecture/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
+        ["src/check/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/engine/Versions/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/framework/Components/Messages/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },
         ["src/framework/Hosts/Console/.umpireconfig"] = new() { ["umpire.check.mode"] = "Error" },

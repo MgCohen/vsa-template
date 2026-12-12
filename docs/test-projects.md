@@ -12,6 +12,7 @@ The tests use NUnit on Microsoft.Testing.Platform (the `test` entry of `global.j
 | `tests/Consumer.Tests/`  | Tests that pack the framework and build a copy of `tests/Fixtures/Notes` as a consumer |
 | `tests/Cli/`             | Tests of the `umpire` tool and its templates                                 |
 | `tests/Architecture.Tests/` | Tests of the rule engine core and the check model on DLL facts, on the fixture apps in `tests/Fixtures/Architecture/` |
+| `tests/Bus.Tests/`       | Tests of the message bus, one class for each rule group of the design. Each class has its own module and message types in its own namespace. `TestBus.Start(module, pipelines)` starts the app of the class on a `LocalHost` |
 | `tests/Composition.Tests/` | Tests of `Compose`, the layer registrations and the console host, with no ASP.NET Core |
 | `tests/Engine.Tests/`    | Tests of the rule engine app, in the test process, on `tests/Fixtures/Notes`. `Model/`: the tests of the check model. |
 | `tests/Browser.Tests/`   | Tests that drive a real browser (Playwright, Chromium) on `tests/Fixtures/Notes` as a real web server (`NotesServer`, `NotesBrowser`). `[Category("Browser")]`. The browser install is in `docs/testing.md` |

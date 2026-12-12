@@ -74,7 +74,7 @@ The check entry has five forms. The kinds above give the default form. Each form
 - A check entry names a type that loads and that is a `Definition`. **Checked** (`UMP030302`).
 - An entry in code wins over the key `umpire.architecture` in the same folder. **Checked** (`UMP030304`, a warning).
 - A typed base counts only for a type that is not abstract. **Checked** (`FindBlocks`).
-- The framework definitions (`KernelDefinition`, `MessagesDefinition`, `ApiDefinition`, `ComponentDefinition`, in `src/framework/Kernel/Definition/`) have the folders of the block as parts, no rules and `DefaultPermission = Allow`. `KernelDefinition` and `MessagesDefinition` place the records `Core` and `MessagesComponent` with `InParentFolder()`, so each body is written one time. The same pipeline checks them as each other definition. A run of an app finds them as used blocks.
+- The framework definitions (`KernelDefinition`, `MessagesDefinition` and `ComponentDefinition` in `src/framework/Kernel/Definition/`, and `ApiDefinition` in `src/architecture/Definition/`, next to the code that it defines) have the folders of the block as parts, no rules and `DefaultPermission = Allow`. `KernelDefinition` and `MessagesDefinition` place the records `Core` and `MessagesComponent` with `InParentFolder()`, so each body is written one time. The same pipeline checks them as each other definition. A run of an app finds them as used blocks.
 
 A component installs with a public extension that the kernel calls by name. `VsaKernel.Configure` calls each handler kind, and each kind calls `AddPipeline` of the bus of the kernel:
 
