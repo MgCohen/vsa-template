@@ -12,7 +12,7 @@
   <ItemGroup>
     <UmpireBundle Include="Umpire" ProjectFile="$(_UmpireBundleDir)Umpire/Umpire.csproj">
       <Parts>
-        $(_UmpireBundleSrc)framework/Components/Config/Umpire.Config.csproj;
+        $(_UmpireBundleSrc)libraries/Config/Umpire.Config.csproj;
         $(_UmpireBundleSrc)framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj;
         $(_UmpireBundleSrc)framework/Kernel/Umpire.Kernels.csproj;
         $(_UmpireBundleSrc)libraries/Types/Umpire.Types.csproj
