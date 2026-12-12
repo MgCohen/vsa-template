@@ -176,7 +176,7 @@ public sealed class ArchitectureTestBaseTests : ArchitectureTest<VsaDefinition> 
 
     public sealed record SampleDetail(string Text);
 
-    public sealed record SampleCommand : Umpire.Vsa.Commands.ICommand<SampleResponse>;
+    public sealed record SampleCommand : Umpire.Messages.Contracts.ICommand<SampleResponse>;
 
     public sealed class SampleRequestHandler : RequestHandler<SampleRequest, SampleResponse> {
         public override Task<Umpire.Messages.Contracts.Result<SampleResponse>> HandleAsync(

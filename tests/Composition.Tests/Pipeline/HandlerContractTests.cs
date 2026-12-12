@@ -17,6 +17,14 @@ public sealed class HandlerContractTests {
     }
 
     [Test]
+    public void A_listed_type_with_no_handler_contract_stops_the_pipeline_build() {
+        var error = Assert.Throws<InvalidOperationException>(
+            () => new PipelineBuilder<Ping>().Handlers(typeof(object)));
+
+        Assert.That(error!.Message, Does.StartWith("System.Object is not a handler."));
+    }
+
+    [Test]
     public void A_scanned_closed_class_that_implements_only_the_marker_stops_the_start_of_the_bus() {
         using var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules(), MarkerOnlyAssembly.WithClosedHandlerOf(typeof(Ping))))
@@ -36,20 +44,6 @@ public sealed class HandlerContractTests {
         var error = Assert.Throws<InvalidOperationException>(() => OpenDescriptors.Close(new ServiceCollection(), types, []));
 
         Assert.That(error!.Message, Does.StartWith($"{MarkerOnlyAssembly.OpenName} implements IHandler<TMessage> only"));
-    }
-
-    [Test]
-    public void A_subscribe_of_a_handler_that_implements_only_the_marker_fails() {
-        using var services = new ServiceCollection()
-            .AddSingleton(new AppTypes(new FixedModules()))
-            .AddPipeline(new PipelineBuilder<Rung>())
-            .BuildServiceProvider();
-        using var scope = services.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-
-        var error = Assert.Throws<InvalidOperationException>(() => bus.Subscribe(new MarkerOnlyHandler<Ping>()));
-
-        Assert.That(error!.Message, Does.StartWith($"{typeof(MarkerOnlyHandler<Ping>).FullName} implements IHandler<TMessage> only"));
     }
 
     [Test]

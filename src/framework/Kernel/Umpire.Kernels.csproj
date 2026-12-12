@@ -17,6 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="../Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
     <ProjectReference Include="../Components/Config/Umpire.Config.csproj" />
+    <ProjectReference Include="../../libraries/Types/Umpire.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Umpire.Vsa" />

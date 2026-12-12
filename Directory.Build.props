@@ -8,7 +8,7 @@
        packages of src/packages/ (Umpire.Bundles.props), so they are not packages. -->
   <PropertyGroup>
     <_UmpireProjectFolder>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_UmpireProjectFolder>
-    <IsPackable Condition="$(_UmpireProjectFolder.StartsWith('src/framework/')) or $(_UmpireProjectFolder.StartsWith('src/packs/')) or $(_UmpireProjectFolder.StartsWith('src/architecture/'))">false</IsPackable>
+    <IsPackable Condition="$(_UmpireProjectFolder.StartsWith('src/framework/')) or $(_UmpireProjectFolder.StartsWith('src/packs/')) or $(_UmpireProjectFolder.StartsWith('src/architecture/')) or $(_UmpireProjectFolder.StartsWith('src/libraries/'))">false</IsPackable>
   </PropertyGroup>
 
   <!-- All build output goes to artifacts, so no bin/ or obj/ folder is next to the code (the standard .NET artifacts layout).

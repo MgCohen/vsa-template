@@ -4,7 +4,6 @@ using Framework.Tests.Host;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.JSInterop;
 using Umpire.Messages.Contracts;
-using Umpire.Vsa.Commands;
 using Umpire.Vsa.Plugins.JsInterop;
 using Umpire.Vsa.Plugins.JsInterop.Commands;
 

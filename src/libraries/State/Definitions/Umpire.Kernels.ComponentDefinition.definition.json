@@ -1,0 +1,34 @@
+{
+  "data": {
+    "version": 10,
+    "name": "ComponentDefinition",
+    "tags": ["permission:allow"],
+    "types": [
+      "System.Object@System.Private.CoreLib",
+      "Umpire.Architecture.Blocks.App@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
+      "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
+      "Umpire.Kernels.ComponentDefinition@Umpire.Kernels.Definition"
+    ],
+    "parts": [
+      {
+        "concept": "App",
+        "id": "App",
+        "tags": ["block"]
+      },
+      {
+        "concept": "Component",
+        "id": "App:Component",
+        "tags": ["block"],
+        "types": ["Object"]
+      },
+      {
+        "concept": "Definition",
+        "id": "Definition",
+        "tags": ["block"],
+        "folder": "Definition"
+      }
+    ]
+  },
+  "id": "Umpire.Kernels.ComponentDefinition"
+}

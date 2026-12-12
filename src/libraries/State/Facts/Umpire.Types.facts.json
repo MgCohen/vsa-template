@@ -1,0 +1,115 @@
+{
+  "version": 11,
+  "id": {"project": "Umpire.Types"},
+  "projectFile": "Types/Umpire.Types.csproj",
+  "references": ["netstandard"],
+  "types": [
+    {
+      "ref": "System.Runtime.CompilerServices.IsExternalInit",
+      "paths": ["../packages/Umpire/build/Polyfills~/IsExternalInit.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ConstraintTypeArguments",
+      "paths": ["Types/ConstraintTypeArguments.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'IsUnmanaged(Type,HashSet`1<Type>)' System.Boolean@netstandard System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard",
+        "expose:internal:'IsUnmanagedParameter(Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'Meet(Type[],IReadOnlyList`1<Type>)' System.Boolean@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'MeetsEachConstraint(Type,Type,Dictionary`2<Type,Type>)' System.Boolean@netstandard System.Collections.Generic.Dictionary`2@netstandard System.Type@netstandard",
+        "expose:internal:'Substituted(Type,Dictionary`2<Type,Type>)' System.Collections.Generic.Dictionary`2@netstandard System.Type@netstandard",
+        "expose:internal:'For(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'Unmet(Type[],IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:internal:'ConstraintsOf(Type)' System.String@netstandard System.Type@netstandard",
+        "use System.ArgumentException@netstandard",
+        "use System.Array@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Enum@netstandard",
+        "use System.Int32@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Nullable@netstandard",
+        "use System.Reflection.BindingFlags@netstandard",
+        "use System.Reflection.CustomAttributeData@netstandard",
+        "use System.Reflection.FieldInfo@netstandard",
+        "use System.Reflection.GenericParameterAttributes@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use System.ValueType@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.OpenGenerics",
+      "paths": ["Types/OpenGenerics.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:internal:'Match(Type,Type,Dictionary`2<Type,Type>)' System.Boolean@netstandard System.Collections.Generic.Dictionary`2@netstandard System.Type@netstandard",
+        "expose:public:'UsesEachParameter(Type,Type)' System.Boolean@netstandard System.Type@netstandard",
+        "expose:internal:'AddParameters(Type,HashSet`1<Type>)' System.Collections.Generic.HashSet`1@netstandard System.Type@netstandard System.Void@netstandard",
+        "expose:internal:'CloseOver(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IEnumerable`1@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:internal:'OuterFirst(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:public:'ForMessage(Type,Type,Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:public:'Implemented(Type)' System.Collections.Generic.IEnumerable`1@netstandard System.Type@netstandard",
+        "expose:public:'Close(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'MessageShapesOf(Type,Type)' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
+        "expose:public:'Unmet(Type,IReadOnlyList`1<Type>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard System.Type@netstandard",
+        "expose:internal:'ArityOf(String)' System.Int32@netstandard System.String@netstandard",
+        "expose:public:'NameOf(Type)' System.String@netstandard System.Type@netstandard",
+        "expose:public:'Arguments(Type,Type,Type)' System.Type@netstandard",
+        "expose:public:'Solve(Type,Type,Type)' System.Type@netstandard",
+        "expose:public:'Unify(Type,Type)' System.Type@netstandard",
+        "use System.ArgumentException@netstandard",
+        "use System.Array@netstandard",
+        "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
+        "use System.Collections.Generic.List`1@netstandard",
+        "use System.Collections.IEnumerable@netstandard",
+        "use System.Globalization.CultureInfo@netstandard",
+        "use System.Globalization.NumberStyles@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
+        "use Umpire.Kernels.ConstraintTypeArguments",
+        "use Umpire.Utility.ClosedBase"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ServiceImplementation",
+      "paths": ["Types/ServiceImplementation.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.ServiceImplementation>",
+        "expose:public:'.ctor(Type,Type)' System.Type@netstandard",
+        "expose:public:'Implementation' System.Type@netstandard",
+        "expose:public:'Service' System.Type@netstandard",
+        "use Umpire.Kernels.ServiceImplementation"
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.ClosedBase",
+      "paths": ["Types/ClosedBase.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'InterfaceOf(Type,Type)' System.Type@netstandard",
+        "expose:public:'Of(Type,Type)' System.Type@netstandard",
+        "expose:public:'OfSelfOrBase(Type,Type)' System.Type@netstandard",
+        "use System.Linq.Enumerable@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Utility.LoadedTypes",
+      "paths": ["Types/LoadedTypes.cs"],
+      "tags": ["kind:class", "visibility:public", "static"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Of(Assembly)' System.Collections.Generic.IEnumerable`1@netstandard System.Reflection.Assembly@netstandard System.Type@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.ReflectionTypeLoadException@netstandard"
+      ]
+    }
+  ]
+}

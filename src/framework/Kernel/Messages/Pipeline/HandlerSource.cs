@@ -50,7 +50,7 @@ sealed class HandlerSource {
     }
 
     static List<RouteHandler> NearestOf(IReadOnlyList<RouteHandler> found) => [.. MessageTypes.Narrowest(found, r => r.Message)
-        .GroupBy(r => r.Key)
+        .GroupBy(r => r.Handler)
         .Select(g => g.First())];
 
     IReadOnlyList<RouteHandler> Match(Type message) {
