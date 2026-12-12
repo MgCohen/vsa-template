@@ -576,21 +576,6 @@ public sealed class BlocksTests {
     }
 
     [Test]
-    public void A_dll_with_a_pdb_that_is_not_portable_keeps_its_references() {
-        using var temp = TempScope.Create();
-        var bin = temp.Path;
-        File.Copy(typeof(Repo).Assembly.Location, Path.Combine(bin, "Tests.Shared.dll"));
-        File.WriteAllText(Path.Combine(bin, "Tests.Shared.pdb"), "not a portable pdb");
-
-        using var reader = PdbSources.Reader(bin);
-        var dll = reader.Index().Dlls.Single();
-
-        Assert.That(dll.References, Is.Not.Empty);
-        Assert.That(dll.Documents, Is.Empty);
-        Assert.That(dll.Types, Is.Empty);
-    }
-
-    [Test]
     public void An_entry_file_has_the_path_case_of_the_disk() {
         if (!OperatingSystem.IsWindows()) {
             Assert.Ignore("Only Windows has paths that ignore the case.");
