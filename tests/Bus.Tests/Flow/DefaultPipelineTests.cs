@@ -12,7 +12,7 @@ public sealed class DefaultPipelineTests {
         var result = await bus.Publish(new Lone());
 
         Assert.That(result.Value, Is.EqualTo(3));
-        Assert.That(bus.Lines, Is.EqualTo(new[] { "validate", "before", "lone:respond", "after", "publish:after" }));
+        Assert.That(bus.Lines, Is.EqualTo(new[] { "validate", "before", "lone:respond", "after", "pipeline:after", "publish:after" }));
     }
 
     [Test]
@@ -23,8 +23,11 @@ public sealed class DefaultPipelineTests {
 
         Assert.That(result.Value, Is.EqualTo(6));
         Assert.That(bus.Lines, Is.EqualTo(new[] {
+            "validate", "before", "pair:react:high", "after",
             "validate", "before", "pair:react", "after",
+            "pipeline:after",
             "validate", "before", "pair:respond", "after",
+            "pipeline:after",
             "publish:after",
         }));
     }
@@ -43,6 +46,15 @@ public sealed record Pair : IDefaultCase, IMessage<int>;
 public sealed class AfterEachHandler(Lines lines) : AfterHook<IDefaultCase> {
     public override Task AfterAsync(IEnvelope<IDefaultCase> envelope, IMessageResult outcome) {
         lines.Add("after");
+        return Task.CompletedTask;
+    }
+}
+
+public sealed class AfterEachPipeline(Lines lines) : AfterHook<IDefaultCase> {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task AfterAsync(IEnvelope<IDefaultCase> envelope, IMessageResult outcome) {
+        lines.Add("pipeline:after");
         return Task.CompletedTask;
     }
 }
@@ -80,6 +92,15 @@ public sealed class RespondPair(Lines lines) : Responder<Pair, int> {
 public sealed class ReactPair(Lines lines) : Reaction<Pair>, IReact {
     public override Task<Result> HandleAsync(IEnvelope<Pair> envelope) {
         lines.Add("pair:react");
+        return Task.FromResult(Result.Success);
+    }
+}
+
+public sealed class ReactPairHigh(Lines lines) : Reaction<Pair>, IReact {
+    public override int Priority => 1;
+
+    public override Task<Result> HandleAsync(IEnvelope<Pair> envelope) {
+        lines.Add("pair:react:high");
         return Task.FromResult(Result.Success);
     }
 }

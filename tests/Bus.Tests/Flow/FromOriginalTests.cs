@@ -9,17 +9,18 @@ public sealed class FromOriginalTests {
     static readonly TimeSpan wait = TimeSpan.FromSeconds(5);
 
     [Test]
-    public async Task F2_a_pipeline_3_with_FromOriginal_gets_the_original_message_after_a_change_that_pipeline_2_saw() {
+    public async Task F2_a_pipeline_3_with_FromOriginal_gets_the_original_message_after_a_change_that_pipeline_2_saw_and_pipeline_4_keeps_it() {
         await using var bus = TestBus.Start(
             new OriginalModule(),
-            new PipelineBuilder<Coin>().Where<IBehaviour, IThird>().FromOriginal(),
-            new PipelineBuilder<Coin>().Where<IBehaviour, ISecond>().SetPriority(1),
-            new PipelineBuilder<Coin>().Where<IBehaviour, IFirst>().SetPriority(2));
+            new PipelineBuilder<Coin>().Where<IBehaviour, IFourth>(),
+            new PipelineBuilder<Coin>().Where<IBehaviour, IThird>().FromOriginal().SetPriority(1),
+            new PipelineBuilder<Coin>().Where<IBehaviour, ISecond>().SetPriority(2),
+            new PipelineBuilder<Coin>().Where<IBehaviour, IFirst>().SetPriority(3));
 
         var result = await bus.Publish(new Coin(1));
 
         Assert.That(result.IsSuccess, Is.True);
-        Assert.That(bus.Lines, Is.EqualTo(new[] { "first:5", "second:5", "third:1" }));
+        Assert.That(bus.Lines, Is.EqualTo(new[] { "first:5", "second:5", "third:1", "fourth:1" }));
     }
 
     [Test]
@@ -42,8 +43,8 @@ public sealed class FromOriginalTests {
 
         var lines = services.GetRequiredService<Lines>().All;
         Assert.That(result.IsSuccess, Is.True);
-        Assert.That(lines.Take(2), Is.EqualTo(new[] { "change:a:5", "view:a:1" }));
-        Assert.That(lines.Skip(2), Is.EqualTo(new[] { "view:b:1" }));
+        Assert.That(lines.Take(2), Is.EqualTo(new[] { "change:a:5", "view:a:11" }));
+        Assert.That(lines.Skip(2), Is.EqualTo(new[] { "view:b:11" }));
     }
 
     static IDisposable Join(IServiceScope scope, string name) {
@@ -59,6 +60,8 @@ public interface IFirst;
 public interface ISecond;
 
 public interface IThird;
+
+public interface IFourth;
 
 public interface IView;
 
@@ -82,6 +85,13 @@ public sealed class ViewCount(int expected) {
 public sealed record Coin(int Value) : IMessage;
 
 public sealed record Token(int Value) : IMessage;
+
+public sealed class FourthCoin(Lines lines) : Reaction<Coin>, IFourth {
+    public override Task<Result> HandleAsync(IEnvelope<Coin> envelope) {
+        lines.Add($"fourth:{envelope.Message.Value}");
+        return Task.FromResult(Result.Success);
+    }
+}
 
 public sealed class ThirdCoin(Lines lines) : Reaction<Coin>, IThird {
     public override Task<Result> HandleAsync(IEnvelope<Coin> envelope) {
@@ -131,4 +141,11 @@ public sealed class ChangeTokenBefore : BeforeHook<Token>, IFirst {
 
     public override Task<Token> BeforeAsync(IEnvelope<Token> envelope) =>
         Task.FromResult(envelope.Message with { Value = 5 });
+}
+
+public sealed class ViewTokenBefore : BeforeHook<Token>, IView {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task<Token> BeforeAsync(IEnvelope<Token> envelope) =>
+        Task.FromResult(envelope.Message with { Value = envelope.Message.Value + 10 });
 }
