@@ -21,6 +21,18 @@ public sealed class PdbBinSourceTests {
     }
 
     [Test]
+    public async Task Two_sources_that_read_one_bin_at_the_same_time_share_one_read() {
+        using var temp = TempScope.Create();
+        CopyBin(temp.Path);
+
+        var reads = await Task.WhenAll(
+            Task.Run(() => new PdbBinSource().SourcesOf(temp.Path, ReadOptions.None)),
+            Task.Run(() => new PdbBinSource().SourcesOf(temp.Path, ReadOptions.None)));
+
+        Assert.That(reads[1], Is.SameAs(reads[0]));
+    }
+
+    [Test]
     public void A_rebuilt_bin_gives_new_pdb_sources() {
         using var temp = TempScope.Create();
         CopyBin(temp.Path);

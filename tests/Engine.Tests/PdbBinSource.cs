@@ -1,10 +1,12 @@
 namespace Engine.Tests;
 
+using System.Collections.Concurrent;
 using Facts.Domain.Shared;
 using Facts.Infrastructure;
 
 sealed class PdbBinSource : IFactSource<BinQuery, BinFacts> {
-    static readonly Dictionary<string, IReadOnlyDictionary<string, ProjectSources>> read = new(StringComparer.Ordinal);
+    static readonly ConcurrentDictionary<string, Lazy<IReadOnlyDictionary<string, ProjectSources>>> read =
+        new(StringComparer.Ordinal);
 
     public BinFacts Read(BinQuery query) =>
         new BinSource().Read(query with {
@@ -13,13 +15,8 @@ sealed class PdbBinSource : IFactSource<BinQuery, BinFacts> {
 
     public IReadOnlyDictionary<string, ProjectSources> SourcesOf(string bin, ReadOptions options) {
         var key = KeyOf(bin, options);
-        lock (read) {
-            if (!read.TryGetValue(key, out var sources)) {
-                sources = PdbSources.Of(bin, options);
-                read[key] = sources;
-            }
-            return sources;
-        }
+        return read.GetOrAdd(key, _ => new Lazy<IReadOnlyDictionary<string, ProjectSources>>(
+            () => PdbSources.Of(bin, options))).Value;
     }
 
     static string KeyOf(string bin, ReadOptions options) =>
