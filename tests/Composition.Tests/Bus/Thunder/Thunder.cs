@@ -41,7 +41,7 @@ public sealed class ThirdRumble(ThunderLog log) : IntegrationEventHandler<Thunde
 public sealed class ThunderPresenter(IBus bus, ThunderLog log) : Presenter(bus), IIntegrationEventHandler<Thundered> {
     public Task<Result> HandleAsync(IEnvelope<Thundered> envelope) {
         log.Lines.Add("presenter");
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 }
 
