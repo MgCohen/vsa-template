@@ -118,6 +118,27 @@ public sealed class PresenterEventTests {
     }
 
     [Test]
+    public async Task InJoinedScopesTheEventHooksThatAreNotPresentersRunOneTimeInTheEventPipeline() {
+        using var app = await Start();
+        using var first = app.Services.CreateScope();
+        using var second = app.Services.CreateScope();
+        first.ServiceProvider.JoinRouter();
+        second.ServiceProvider.JoinRouter();
+        var two = second.ServiceProvider.GetRequiredService<BellPresenter>();
+        var reached = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        two.Changed += () => reached.TrySetResult();
+
+        await Publish(first, "door");
+
+        await reached.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        var log = app.Services.GetRequiredService<RingLog>();
+        Assert.That(log.Bells, Is.EqualTo(new[] { "door" }));
+        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted" }));
+        Assert.That(first.ServiceProvider.GetRequiredService<BellPresenter>().Last, Is.EqualTo("door"));
+        Assert.That(two.Last, Is.EqualTo("door"));
+    }
+
+    [Test]
     public async Task AnEventThatAHookRejectsReachesNoOtherJoinedScope() {
         using var app = await Start();
         using var first = app.Services.CreateScope();
