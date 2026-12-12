@@ -147,6 +147,23 @@ public sealed class BusTests {
     }
 
     [Test]
+    public async Task The_bus_publishes_in_a_scope_when_the_provider_validates_scopes() {
+        var collection = new ServiceCollection();
+        collection.AddSingleton(new AppTypes(new FixedModules()));
+        collection.AddSingleton<BusLog>();
+        collection.AddPipeline(A().Handlers(typeof(OfBoth)));
+        using var services = collection.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
+
+        using (var scope = services.CreateScope()) {
+            var result = await Publish(scope, new Both());
+
+            Assert.That(result.IsSuccess, Is.True);
+        }
+
+        Assert.That(Lines(services), Is.EqualTo(new[] { "A", "handler" }));
+    }
+
+    [Test]
     public async Task A_publish_from_another_thread_runs_on_the_context_of_its_scope() {
         using var services = Services(A().Handlers(typeof(ContextProbe)), s => s.AddSingleton<ContextProbe>());
         using var scope = services.CreateScope();
