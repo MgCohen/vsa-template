@@ -43,6 +43,7 @@
       "relations": [
         "base System.Object@netstandard",
         "implements Umpire.Messages.Contracts.IEnvelope",
+        "expose:internal:'HasResponse' System.Boolean@netstandard",
         "expose:public:'EndedRun' System.Boolean@netstandard",
         "expose:public:'Items' System.Collections.Generic.IDictionary`2@netstandard System.Object@netstandard System.String@netstandard",
         "expose:public:'HandlerExceptions' System.Collections.Generic.IReadOnlyList`1@netstandard System.Exception@netstandard",
@@ -72,7 +73,11 @@
         "use System.ArgumentNullException@netstandard",
         "use System.Collections.Generic.Dictionary`2@netstandard",
         "use System.InvalidOperationException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
         "use System.Threading.Interlocked@netstandard",
+        "use System.Type@netstandard",
+        "use Umpire.Messages.Contracts.IMessage`1",
+        "use Umpire.Messages.Contracts.Result",
         "use Umpire.Messages.Contracts.Result`1",
         "use Umpire.Messages.Contracts.Unit"
       ]
@@ -157,10 +162,23 @@
       "paths": ["Components/Messages/Contracts/IBus.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
       "relations": [
-        "expose:public:'Subscribe()' System.IDisposable@netstandard",
-        "expose:public:'Subscribe(Object)' System.IDisposable@netstandard System.Object@netstandard",
         "expose:public:'Publish(IMessage,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage Umpire.Messages.Contracts.Result",
         "expose:public:'Publish(IMessage`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.IMessage`1 Umpire.Messages.Contracts.Result`1"
+      ]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.ICommand",
+      "paths": ["Components/Messages/Contracts/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"]
+    },
+    {
+      "ref": "Umpire.Messages.Contracts.ICommand`1",
+      "paths": ["Components/Messages/Contracts/ICommand.cs"],
+      "tags": ["kind:interface", "visibility:public", "abstract"],
+      "relations": [
+        "implements Umpire.Messages.Contracts.ICommand",
+        "implements Umpire.Messages.Contracts.IMessage",
+        "implements Umpire.Messages.Contracts.IMessage`1"
       ]
     },
     {

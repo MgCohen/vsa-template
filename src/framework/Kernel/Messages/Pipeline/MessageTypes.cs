@@ -8,9 +8,30 @@ static class MessageTypes {
     internal static bool IsHandler(Type type) => HandlerContracts(type).Length > 0;
 
     internal static IReadOnlyList<Type> OfHandler(Type handler) {
-        Type[] messages = [.. HandlerContracts(handler).Select(i => i.GetGenericArguments()[0]).Distinct()];
-        return messages.Length > 0 ? messages : throw NotAHandler(handler);
+        var contracts = HandlerContracts(handler);
+        if (contracts.Length == 0) {
+            throw NotAHandler(handler);
+        }
+        foreach (var reacted in contracts.Where(IsReaction).Select(i => i.GetGenericArguments()[0])) {
+            if (contracts.Any(i => IsResponder(i) && i.GetGenericArguments()[0] == reacted)) {
+                throw new InvalidOperationException(
+                    $"{handler.FullName} is a reaction and a responder of {reacted.Name}. "
+                    + $"Implement IHandler<{reacted.Name}> or IHandler<{reacted.Name}, TResponse>, not both.");
+            }
+            if (!IsMessageArgument(reacted)) {
+                throw new InvalidOperationException(
+                    $"{handler.FullName} reacts to {reacted.Name}, which is not a message. "
+                    + "A reaction handles a type that implements IMessage.");
+            }
+        }
+        return [.. contracts.Select(i => i.GetGenericArguments()[0]).Distinct()];
     }
+
+    internal static bool IsResponderOf(RouteHandler handler) =>
+        ResponseOfHandler(handler.Handler, handler.Message) is not null;
+
+    internal static IReadOnlyList<RouteHandler> ForOneHandler(IReadOnlyList<RouteHandler> found, Type message) =>
+        ResponseOf(message) is null ? found : [.. found.Where(IsResponderOf)];
 
     internal static Type? ResponseOfHandler(Type handler, Type message) {
         var contracts = HandlerContracts(handler).Where(i => i.GetGenericArguments()[0] == message).ToList();
@@ -24,7 +45,7 @@ static class MessageTypes {
             return true;
         }
         if (!to.IsGenericTypeDefinition) {
-            return !from.ContainsGenericParameters && to.IsAssignableFrom(from);
+            return from.ContainsGenericParameters ? Lineage(from).Contains(to) : to.IsAssignableFrom(from);
         }
         return Lineage(from).Any(t => t.IsGenericType && t.GetGenericTypeDefinition() == to);
     }
@@ -97,6 +118,11 @@ static class MessageTypes {
 
     static Type[] HandlerContracts(Type type) =>
         [.. type.GetInterfaces().Where(i => IsResponder(i) || IsReaction(i))];
+
+    static bool IsMessageArgument(Type type) =>
+        type.IsGenericParameter
+            ? type.GetGenericParameterConstraints().Length == 0 || type.GetGenericParameterConstraints().Any(IsMessage)
+            : IsMessage(type);
 
     static bool IsResponder(Type contract) => contract.IsGenericType && contract.GetGenericTypeDefinition() == typeof(IHandler<,>);
 

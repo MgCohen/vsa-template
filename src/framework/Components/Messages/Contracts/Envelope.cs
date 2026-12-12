@@ -47,9 +47,12 @@ public abstract class Envelope : IEnvelope {
             throw new InvalidOperationException(
                 $"Envelope {Id} is in stage {Stage}. End the run in a validator, a before step or a Before hook.");
         }
-        Accept((Result<Unit>)Unit.Value);
+        Accept(HasResponse ? (Result<Unit>)Unit.Value : Umpire.Messages.Contracts.Result.Success);
         EndedRun = true;
     }
+
+    bool HasResponse => Message.GetType().GetInterfaces()
+        .Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IMessage<>));
 
     internal void Accept(IMessageResult result) {
         Result = result;

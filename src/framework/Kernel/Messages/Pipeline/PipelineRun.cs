@@ -78,7 +78,7 @@ sealed class PipelineRun(
         foreach (var handler in handlers.Where(h => ran.Add(h.Handler))) {
             var handled = await OneOfManyAsync(handler, envelope);
             if (!handled.IsSuccess && result.IsSuccess) {
-                result = handled;
+                result = EnvelopeResults.Failed(envelope.Message.GetType(), handled.Error!);
             }
         }
         return result;

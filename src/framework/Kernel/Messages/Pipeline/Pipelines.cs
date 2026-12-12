@@ -57,10 +57,16 @@ public sealed class Pipelines {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));
         }
+        if (MessageTypes.ResponseOf(message.GetType()) is not null) {
+            return WithNoValueAsync(PublishObjectAsync(message, bus, ct));
+        }
         return hubSteps.RunAsync(message, bus.Services, ct,
             async () => CombineReactions(await RunChainAsync(message, bus, ct)),
             error => (Result)error);
     }
+
+    static async Task<Result> WithNoValueAsync(Task<IMessageResult> typed) =>
+        (await typed).Error is { } error ? error : Result.Success;
 
     internal Task<IMessageResult> PublishObjectAsync(object message, Bus bus, CancellationToken ct) {
         if (message is null) {
@@ -74,7 +80,8 @@ public sealed class Pipelines {
         var types = root.GetRequiredService<AppTypes>();
         foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
             foreach (var message in MessageTypes.OfHandler(handler)) {
-                if (MessageTypes.ResponseOf(message) is { } response && response != typeof(Unit)
+                if (MessageTypes.ResponseOfHandler(handler, message) is not null
+                    && MessageTypes.ResponseOf(message) is { } response && response != typeof(Unit)
                     && !ChainOf(message).HasSingle) {
                     errors.Add(
                         $"{handler.FullName} handles {message.Name}, which returns {response.Name}, and no pipeline "
@@ -98,6 +105,7 @@ public sealed class Pipelines {
         var exact = appTypes.Closed
             .Where(h => MessageScan.InModule(types, h))
             .SelectMany(h => MessageTypes.OfHandler(h).Select(m => new RouteHandler(m, h)))
+            .Where(r => MessageTypes.ResponseOf(r.Message) is null || MessageTypes.IsResponderOf(r))
             .SelectMany(r => OwnersOf(r).Where(p => p.Single).Select(p => new OwnedHandler(p, r)))
             .GroupBy(e => new PipelineMessage(e.Pipeline, e.Handler.Message))
             .Where(g => g.Select(e => e.Handler.Handler).Distinct().Count() > 1);

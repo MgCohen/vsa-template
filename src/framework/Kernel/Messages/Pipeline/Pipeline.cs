@@ -43,7 +43,7 @@ public sealed class Pipeline {
         }
         var source = own ??= OwnHandlers();
         var found = source.For(message.GetType());
-        var handlers = Single ? HandlerSource.Nearest(found, message.GetType()) : found;
+        var handlers = Single ? HandlerSource.Nearest(MessageTypes.ForOneHandler(found, message.GetType()), message.GetType()) : found;
         return await RunAsync(message, services, ct, handlers, [], source.CloseFailures(message.GetType()));
     }
 

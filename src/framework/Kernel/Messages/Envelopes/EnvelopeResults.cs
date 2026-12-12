@@ -1,9 +1,12 @@
 namespace Umpire.Messages.Handlers;
 
+using System.Collections.Concurrent;
 using Umpire.Messages.Contracts;
 
 static class EnvelopeResults {
     internal const string FaultCode = "Fault";
+
+    static readonly ConcurrentDictionary<Type, bool> hasResponse = new();
 
     internal static IMessageResult Untyped(Envelope envelope) => envelope.State switch {
         EnvelopeState.Rejected => Failed(envelope.Message.GetType(), envelope.Error!, envelope),
@@ -39,5 +42,5 @@ static class EnvelopeResults {
     static IMessageResult Failed(Type message, Error error, Envelope envelope) =>
         HasResponse(message) ? ((Result<Unit>)error).On(envelope) : ((Result)error).On(envelope);
 
-    static bool HasResponse(Type message) => MessageTypes.ResponseOf(message) is not null;
+    static bool HasResponse(Type message) => hasResponse.GetOrAdd(message, type => MessageTypes.ResponseOf(type) is not null);
 }
