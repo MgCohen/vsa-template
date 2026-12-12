@@ -3804,15 +3804,15 @@
       ]
     },
     {
-      "ref": "Operations.Infrastructure.RecordOperation",
+      "ref": "Operations.Infrastructure.RecordOperation`1",
       "paths": ["App/Plugins/Operations/Infrastructure/RecordOperation.cs"],
       "tags": ["kind:class", "visibility:public", "sealed"],
       "relations": [
-        "base Umpire.Messages.Handlers.AfterStep`1@Umpire.Kernels<Operations.Domain.Shared.IJobOperation>",
+        "base Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels<Operations.Commands.JobOperation`1>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
-        "expose:internal:'Findings(IEnvelope`1<IJobOperation>)' Operations.Domain.Shared.Finding Operations.Domain.Shared.IJobOperation System.Collections.Generic.IEnumerable`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
-        "expose:public:'AfterAsync(IEnvelope`1<IJobOperation>)' Operations.Domain.Shared.IJobOperation System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "expose:internal:'Findings(IEnvelope`1<JobOperation`1<TResult>>)' Operations.Commands.JobOperation`1 Operations.Domain.Shared.Finding System.Collections.Generic.IEnumerable`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
+        "expose:public:'AfterAsync(IEnvelope`1<JobOperation`1<TResult>>,IMessageResult)' Operations.Commands.JobOperation`1 System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
         "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Operations.Domain.Shared.FindingSeverity",
         "use Operations.Domain.Shared.IOperationResult",
@@ -3824,8 +3824,7 @@
         "use System.String@netstandard",
         "use Umpire.Messages.Contracts.Envelope@Umpire.Messages.Contracts",
         "use Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.IEnvelope@Umpire.Messages.Contracts"
       ]
     },
     {
@@ -3899,7 +3898,6 @@
         "use Operations.Commands.JobOperation`1",
         "use Operations.Infrastructure.OperationLog",
         "use Operations.Infrastructure.OperationRunner",
-        "use Operations.Infrastructure.RecordOperation",
         "use Operations.Infrastructure.RunOptions",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels"
@@ -6836,15 +6834,9 @@
       ]
     },
     {
-      "ref": "Umpire.Messages.Handlers.AfterStep@Umpire.Kernels",
+      "ref": "Umpire.Messages.Handlers.AfterHook`1@Umpire.Kernels",
       "relations": [
         "base System.Object@netstandard"
-      ]
-    },
-    {
-      "ref": "Umpire.Messages.Handlers.AfterStep`1@Umpire.Kernels",
-      "relations": [
-        "base Umpire.Messages.Handlers.AfterStep@Umpire.Kernels"
       ]
     },
     {
