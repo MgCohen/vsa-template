@@ -2,8 +2,7 @@ namespace Umpire.Messages.Handlers;
 
 using Umpire.Messages.Contracts;
 
-sealed class PipelineRun(
-    Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, bool alone, bool first) {
+sealed class PipelineRun(Pipeline pipeline, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, bool alone) {
     internal const string NoHandlerCode = "message.no_handler";
 
     readonly ThrowStop throwStop = pipeline.Definition.ThrowStop ?? ThrowStop.Handler;
@@ -26,23 +25,13 @@ sealed class PipelineRun(
         }
         envelope.Stage = EnvelopeStage.AfterHooks;
         await EachAfterAsync(wideAfterHooks, envelope, fault);
-        envelope.Stage = EnvelopeStage.AfterSteps;
-        await EachAfterAsync(Steps<IAfterCall>(route.AfterSteps, envelope), envelope, fault);
         envelope.Stage = EnvelopeStage.Done;
         fault.ThrowIfAny();
     }
 
     async Task UntilHandledAsync(Envelope envelope, RunBehaviours wide, RunBehaviours narrow, FirstFault fault) {
-        envelope.Stage = EnvelopeStage.BeforeSteps;
-        if (!await BeforeAsync(Steps<IBeforeCall>(route.BeforeValidationSteps, envelope), envelope)) {
-            return;
-        }
         envelope.Stage = EnvelopeStage.Validate;
         if (!Passes(wide.Validators, envelope)) {
-            return;
-        }
-        envelope.Stage = EnvelopeStage.BeforeSteps;
-        if (!await BeforeAsync(Steps<IBeforeCall>(route.BeforeSteps, envelope), envelope)) {
             return;
         }
         envelope.Stage = EnvelopeStage.BeforeHooks;
@@ -60,9 +49,6 @@ sealed class PipelineRun(
                 envelope.Reject(error);
                 return false;
             }
-            if (envelope.EndedRun) {
-                return false;
-            }
         }
         return true;
     }
@@ -70,7 +56,7 @@ sealed class PipelineRun(
     internal static async Task<bool> BeforeAsync(IEnumerable<IBeforeCall> calls, Envelope envelope) {
         foreach (var call in calls) {
             var message = await call.CallAsync(envelope);
-            if (envelope.State == EnvelopeState.Rejected || envelope.EndedRun) {
+            if (envelope.State == EnvelopeState.Rejected) {
                 return false;
             }
             envelope.Replace(message);
@@ -136,7 +122,7 @@ sealed class PipelineRun(
             envelope.Stage = EnvelopeStage.AfterHooks;
             await EachAfterAsync(narrow.AfterHooks, envelope, fault);
         }
-        return envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted || envelope.EndedRun ? null : handled;
+        return envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted ? null : handled;
     }
 
     async Task<IMessageResult> OneOfManyAsync(PlacedHandler handler, Envelope envelope) {
@@ -163,8 +149,4 @@ sealed class PipelineRun(
             }
         }
     }
-
-    List<T> Steps<T>(IReadOnlyList<Type> types, Envelope envelope) =>
-        [.. types.Where(type => first || !pipeline.Definition.AddedSteps.Contains(type))
-            .Select(type => RunBehaviours.Resolve<T>(type, envelope))];
 }

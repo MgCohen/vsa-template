@@ -3,6 +3,8 @@ namespace Bus.Tests.Registration {
     using Bus.Tests.Registration.G2;
     using Bus.Tests.Registration.G2Hooks;
     using Bus.Tests.Registration.G3;
+    using Bus.Tests.Registration.G3ClassWins;
+    using Bus.Tests.Registration.G3Distance;
     using Bus.Tests.Registration.G3Tie;
     using Bus.Tests.Registration.G5;
     using Umpire.Messages.Contracts;
@@ -116,6 +118,28 @@ namespace Bus.Tests.Registration {
             Assert.That(error!.Message, Does.StartWith(
                 "Bus.Tests.Registration.G3Tie.SplitReaction matches 2 pipelines: pipeline 1 of ILeft (no filter); "
                 + "pipeline 2 of IRight (no filter). So it has no one pipeline for Split."));
+        }
+
+        [Test]
+        public async Task G3_a_base_class_pipeline_wins_over_a_nearer_unrelated_interface_pipeline() {
+            await using var bus = TestBus.Start(
+                new G3ClassWinsModule(),
+                new PipelineBuilder<IShortcut>().Runner<NarrowRunner>(),
+                new PipelineBuilder<First>().Runner<WideRunner>());
+
+            await bus.Publish(new Third());
+
+            Assert.That(bus.Lines, Is.EqualTo(new[] { "WideRunner", "ThirdReaction" }));
+        }
+
+        [Test]
+        public void G3_nearest_means_no_narrower_pipeline_type_so_two_unrelated_interfaces_at_different_distances_tie() {
+            var error = Assert.Throws<InvalidOperationException>(() => TestBus.Start(
+                new G3DistanceModule(), new PipelineBuilder<IFar>(), new PipelineBuilder<INear>()));
+
+            Assert.That(error!.Message, Does.StartWith(
+                "Bus.Tests.Registration.G3Distance.SpreadReaction matches 2 pipelines: pipeline 1 of IFar (no filter); "
+                + "pipeline 2 of INear (no filter). So it has no one pipeline for Spread."));
         }
 
         [Test]

@@ -39,9 +39,10 @@ sealed class PublishPlan {
         }
         List<Pipeline> reached = [.. placed.Select(p => p.Pipeline).Distinct()];
         var runs = reached
-            .OrderByDescending(p => p.Definition.Priority)
+            .OrderBy(p => p == fallback)
+            .ThenByDescending(p => p.Definition.Priority)
             .ThenByDescending(p => reached.Count(o => MessageTypes.IsNarrower(p.Message, o.Message)))
-            .ThenBy(p => p == fallback ? int.MaxValue : IndexOf(created, p))
+            .ThenBy(p => IndexOf(created, p))
             .Select(p => new LocalRun(
                 p,
                 [.. placed.Where(h => h.Pipeline == p).Select(h => h.Handler)],

@@ -93,3 +93,46 @@ public sealed class BowPublish(ScopeLines lines) : BeforeHook<Bow> {
         return Task.FromResult(envelope.Message);
     }
 }
+
+public sealed record Knell : IMessage;
+
+public sealed class KnellOk(ScopeLines lines) : LoggedReaction<Knell>(lines, "ok");
+
+public sealed class KnellCheck(ScopeLines lines) : Validator<Knell> {
+    public override Error? Validate(IEnvelope<Knell> envelope) {
+        lines.Lines.Add("check");
+        return null;
+    }
+}
+
+public sealed class KnellLow(ScopeLines lines) : BeforeHook<Knell> {
+    public override Task<Knell> BeforeAsync(IEnvelope<Knell> envelope) {
+        lines.Lines.Add("before:0");
+        return Task.FromResult(envelope.Message);
+    }
+}
+
+public sealed class KnellHigh(ScopeLines lines) : BeforeHook<Knell> {
+    public override int Priority => 5;
+
+    public override Task<Knell> BeforeAsync(IEnvelope<Knell> envelope) {
+        lines.Lines.Add("before:5");
+        return Task.FromResult(envelope.Message);
+    }
+}
+
+public sealed class KnellLate(ScopeLines lines) : AfterHook<Knell> {
+    public override Task AfterAsync(IEnvelope<Knell> envelope, IMessageResult outcome) {
+        lines.Lines.Add("after:0");
+        return Task.CompletedTask;
+    }
+}
+
+public sealed class KnellEarly(ScopeLines lines) : AfterHook<Knell> {
+    public override int Priority => 5;
+
+    public override Task AfterAsync(IEnvelope<Knell> envelope, IMessageResult outcome) {
+        lines.Lines.Add("after:5");
+        return Task.CompletedTask;
+    }
+}

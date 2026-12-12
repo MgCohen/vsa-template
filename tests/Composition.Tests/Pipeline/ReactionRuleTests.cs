@@ -9,7 +9,7 @@ using Umpire.Messages.Handlers;
 public sealed class ReactionRuleTests {
     [Test]
     public async Task A_message_with_an_int_response_and_only_a_reaction_gives_the_no_handler_error() {
-        using var services = Services(new PipelineBuilder<Count>().SingleHandler().Handlers(typeof(CountReaction)));
+        using var services = Services(new PipelineBuilder<Count>().Handlers(typeof(CountReaction)));
         using var scope = services.CreateScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Count());
@@ -20,8 +20,8 @@ public sealed class ReactionRuleTests {
 
     [Test]
     public async Task A_message_with_a_unit_response_and_only_a_reaction_gives_the_no_handler_error() {
-        using var services = Services(new PipelineBuilder<Tap>().SingleHandler().Handlers(typeof(TapReaction)));
-        var pipeline = new PipelineBuilder<Tap>().SingleHandler().Handlers(typeof(TapReaction)).Build(services);
+        using var services = Services(new PipelineBuilder<Tap>().Handlers(typeof(TapReaction)));
+        var pipeline = new PipelineBuilder<Tap>().Handlers(typeof(TapReaction)).Build(services);
 
         var result = await pipeline.SendAsync<Unit>(new Tap());
 
@@ -38,7 +38,7 @@ public sealed class ReactionRuleTests {
     public async Task A_pipeline_of_IMessage_is_wider_than_a_pipeline_of_an_open_command() {
         using var services = Services(
             new PipelineBuilder(typeof(IMessage)),
-            new PipelineBuilder(typeof(ICommand<>)).SingleHandler().Handlers(typeof(AddHandler)));
+            new PipelineBuilder(typeof(ICommand<>)).Handlers(typeof(AddHandler)));
         using var scope = services.CreateScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Add());
@@ -48,31 +48,15 @@ public sealed class ReactionRuleTests {
     }
 
     [Test]
-    public async Task A_run_that_a_step_ends_gives_a_result_with_no_value_for_a_message_with_no_response() {
-        using var services = Services();
-        var pipeline = new PipelineBuilder<Rang>()
-            .Handlers(typeof(RangReaction))
-            .BeforeStep<EndRunStep>()
-            .AfterStep<ResultProbe>()
-            .Build(services);
-
-        await pipeline.SendAsync(new Rang());
-
-        Assert.That(services.GetRequiredService<Reactions>().Lines, Is.EqualTo(new[] { "result:Result" }));
-    }
-
-    [Test]
     public async Task A_failed_reaction_next_to_the_responder_does_not_change_the_response() {
         using var services = Services();
         var pipeline = new PipelineBuilder<Tap>()
             .Handlers(typeof(FailedTapReaction), typeof(TapResponder))
-            .AfterStep<ResultProbe>()
             .Build(services);
 
         var result = await pipeline.SendAsync<Unit>(new Tap());
 
         Assert.That(result.IsSuccess, Is.True);
-        Assert.That(services.GetRequiredService<Reactions>().Lines, Is.EqualTo(new[] { "result:Result`1" }));
     }
 
     [Test]
@@ -104,7 +88,7 @@ public sealed class ReactionRuleTests {
 
     [Test]
     public async Task A_command_published_as_a_message_gives_a_result_with_its_envelope() {
-        using var services = Services(new PipelineBuilder(typeof(ICommand<>)).SingleHandler().Handlers(typeof(AddHandler)));
+        using var services = Services(new PipelineBuilder(typeof(ICommand<>)).Handlers(typeof(AddHandler)));
         using var scope = services.CreateScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish((IMessage)new Add());
@@ -115,7 +99,7 @@ public sealed class ReactionRuleTests {
 
     [Test]
     public async Task A_failed_command_published_as_a_message_gives_the_error_with_its_envelope() {
-        using var services = Services(new PipelineBuilder<Count>().SingleHandler().Handlers(typeof(CountReaction)));
+        using var services = Services(new PipelineBuilder<Count>().Handlers(typeof(CountReaction)));
         using var scope = services.CreateScope();
 
         var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish((IMessage)new Count());
@@ -210,20 +194,6 @@ public sealed class ReactionRuleTests {
         public Task<Result<int>> HandleAsync(IEnvelope<Add> envelope) {
             reactions.Lines.Add("add");
             return Task.FromResult<Result<int>>(1);
-        }
-    }
-
-    public sealed class EndRunStep : BeforeStep {
-        public override Task<object> BeforeAsync(Envelope envelope) {
-            envelope.EndRun();
-            return Task.FromResult(envelope.Message);
-        }
-    }
-
-    public sealed class ResultProbe(Reactions reactions) : AfterStep {
-        public override Task AfterAsync(Envelope envelope) {
-            reactions.Lines.Add($"result:{envelope.Result?.GetType().Name}");
-            return Task.CompletedTask;
         }
     }
 }

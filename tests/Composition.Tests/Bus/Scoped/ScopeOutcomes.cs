@@ -101,29 +101,9 @@ public sealed class StrumUntyped(ScopeLines lines) : AfterHook<Strum> {
     }
 }
 
-public sealed record Pluck : ICommand<int>;
 
-public sealed class PluckResponder(ScopeLines lines) : ITestHandler<Pluck, int> {
-    public Task<Result<int>> HandleAsync(IEnvelope<Pluck> envelope) {
-        lines.Lines.Add("responder");
-        return Task.FromResult<Result<int>>(2);
-    }
-}
 
-public sealed class PluckEnd(ScopeLines lines) : BeforeHook<Pluck> {
-    public override Task<Pluck> BeforeAsync(IEnvelope<Pluck> envelope) {
-        lines.Lines.Add("end");
-        ((Envelope)envelope).EndRun();
-        return Task.FromResult(envelope.Message);
-    }
-}
 
-public sealed class PluckTyped(ScopeLines lines) : AfterHook<Pluck, int> {
-    public override Task AfterAsync(IEnvelope<Pluck> envelope, Result<int> outcome) {
-        lines.Lines.Add("typed");
-        return Task.CompletedTask;
-    }
-}
 
 public sealed record TuneResponse(string Text) : IResponse;
 
@@ -219,8 +199,10 @@ public sealed class SwallowRunner : IRunner {
     }
 }
 
-public sealed class MuteFault(ScopeLines lines) : BeforeStep {
-    public override Task<object> BeforeAsync(Envelope envelope) {
+public sealed class MuteFault(ScopeLines lines) : BeforeHook<Mute> {
+    public override TriggerScope? Scope => TriggerScope.EachPipeline;
+
+    public override Task<Mute> BeforeAsync(IEnvelope<Mute> envelope) {
         lines.Lines.Add("fault");
         throw new InvalidOperationException("mute");
     }
