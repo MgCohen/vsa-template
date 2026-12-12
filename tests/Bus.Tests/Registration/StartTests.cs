@@ -42,6 +42,18 @@ namespace Bus.Tests.Registration {
         }
 
         [Test]
+        public void G2_a_filter_type_that_is_not_of_the_filter_kind_fails() {
+            var error = Assert.Throws<ArgumentException>(
+                () => new PipelineBuilder<LonelyQuestion>().Where<IValidation>(typeof(string)));
+
+            Assert.That(error!.Message, Is.EqualTo(
+                "System.String is not a filter type of the kind IValidation. "
+                + "Use a type that implements IValidation, a marker interface, a base class, "
+                + "or an open generic base of IValidation with the message as its first type parameter, "
+                + "and no other type parameter. (Parameter 'type')"));
+        }
+
+        [Test]
         public void A_pipeline_of_a_type_that_is_not_a_message_fails() {
             var error = Assert.Throws<ArgumentException>(
                 () => new ServiceCollection().AddPipeline(new PipelineBuilder<string>()));

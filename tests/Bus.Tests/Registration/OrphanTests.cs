@@ -22,6 +22,9 @@ namespace Bus.Tests.Registration {
                 + "Do one of these:" + Environment.NewLine
                 + "- To give Coined its own pipeline: add new PipelineBuilder<Coined>(), and handle the message with a handler."
                 + Environment.NewLine
+                + "- To run it in a pipeline that refuses it: make the Where or Filter of that pipeline accept CoinedCheck."
+                + Environment.NewLine
+                + "- To run it in a pipeline of a wider type: make it a validator of that wider type." + Environment.NewLine
                 + "- To keep the default pipeline: remove services.WithoutDefaultPipeline()."));
         }
 

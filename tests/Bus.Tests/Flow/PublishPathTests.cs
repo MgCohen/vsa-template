@@ -41,15 +41,15 @@ namespace Bus.Tests.Flow {
         }
 
         [Test]
-        public async Task M2_a_run_that_ends_before_the_responder_with_no_error_gives_the_no_value_error() {
+        public async Task M2_a_run_that_ends_before_the_responder_with_no_error_gives_a_fault_with_no_value() {
             await using var bus = TestBus.Start(new NoValueModule(), new PipelineBuilder<Forged>().Runner<SkipRunner>());
 
             var result = await bus.Publish(new Forged());
 
-            Assert.That(result.Error?.Code, Is.EqualTo("message.no_value"));
+            Assert.That(result.Error?.Code, Is.EqualTo("Fault"));
             Assert.That(result.Error?.Message, Is.EqualTo(
-                "Bus.Tests.Flow.Paths.NoValue.Forged returns Int32, and its run ended before the responder, "
-                + "so the publish has no value. To stop a message with a value, use Reject(error)."));
+                "Bus.Tests.Flow.Paths.NoValue.Forged returns Int32, and its run ended before the responder with no error, "
+                + "for example a runner swallowed a fault, so the publish has no value."));
             Assert.That(bus.Lines, Is.EqualTo(new[] { "SkipRunner" }));
         }
 
