@@ -9,7 +9,7 @@ using Umpire.Vsa.Events;
 
 public sealed class EventHookTests {
     [Test]
-    public async Task The_event_hooks_run_around_the_event_handler_and_again_around_the_presenter() {
+    public async Task The_event_hooks_run_around_the_event_handler_and_not_around_the_presenter() {
         using var host = new TestApp(new SignalsModule()).Build();
         await using var scope = host.Services.CreateAsyncScope();
 
@@ -19,7 +19,7 @@ public sealed class EventHookTests {
         var log = host.Services.GetRequiredService<RingLog>();
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(log.Bells, Is.EqualTo(new[] { "door" }));
-        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted", "silence:door", "chime:door:Accepted" }));
+        Assert.That(log.Hooks, Is.EqualTo(new[] { "silence:door", "chime:door:Accepted" }));
     }
 
     [Test]

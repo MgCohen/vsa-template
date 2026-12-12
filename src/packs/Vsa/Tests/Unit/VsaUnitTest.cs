@@ -32,8 +32,6 @@ public abstract class VsaUnitTest {
         services.AddLogging();
         services.AddSingleton(typeof(IRepository<,>), typeof(InMemoryRepository<,>));
         services.AddSingleton<RecordedEvents>();
-        services.AddHubStep<RecordEvents>(int.MinValue);
-        services.AddPipelineStep<HoldEventHandlers>(int.MinValue);
         Configure(services);
     }
 
@@ -69,7 +67,6 @@ public abstract class VsaUnitTest {
         using var scope = Provider.CreateScope();
         var pipeline = new PipelineBuilder(typeof(ICommand<>))
             .Handlers(HandlerOf(typeof(CommandHandler<,>), command.GetType()))
-            .SingleHandler()
             .Build(scope.ServiceProvider);
         return await pipeline.SendAsync<TResult>(command, ct).ConfigureAwait(false);
     }

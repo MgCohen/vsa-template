@@ -11,7 +11,7 @@ using Umpire.Vsa.Presenters;
 public class VsaKernel : Kernel {
     protected override void Configure(IServiceCollection services, AppTypes types) {
         services.AddRequestHandlers();
-        services.AddEventHandlers(typeof(Presenter));
+        services.AddEventHandlers();
         services.AddCommandHandlers();
         services.AddPresenters(types);
         services.AddSingleton(typeof(InMemoryStore<,>));
