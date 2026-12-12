@@ -509,7 +509,7 @@ src/framework/Kernel/                      Umpire.Kernels
   Utility/                             Umpire.Utility: KebabCase
   Messages/                            Umpire.Messages.Handlers: PipelineBuilder, Pipeline, Pipelines, MessageHub, HubStep, InlineRunner, Validator, Before, After, AddPipeline
 src/architecture/                          Umpire.Architecture: Definition
-src/libraries/Types/                       Umpire.Types: LoadedTypes, ClosedBase (Umpire.Utility); OpenGenerics, ConstraintTypeArguments, ServiceImplementation (Umpire.Kernels); TypeRef (Umpire.Architecture)
+src/libraries/Types/                       Umpire.Types: LoadedTypes, ClosedBase (Umpire.Utility); OpenGenerics, ConstraintTypeArguments, ServiceImplementation (Umpire.Kernels)
 src/framework/Components/Messages/
   Contracts/                           IMessage, Envelope, Result, Error, Effect
 src/framework/Components/Binding/          Umpire.Binding: IBinder, IBindable<T>, IFactory<T>, IFactory<TArg, T>, AddFactory, AddBinding
