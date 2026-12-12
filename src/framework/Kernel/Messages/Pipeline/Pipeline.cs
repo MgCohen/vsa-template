@@ -52,7 +52,7 @@ public sealed class Pipeline {
                 new Error(PipelineRun.NoHandlerCode, PublishPlan.NoHandlerText(type, handlers, source.CloseFailures(type)))));
             return missing;
         }
-        return await RunAsync(message, services, ct, handlers, []);
+        return await RunAsync(message, services, ct, handlers);
     }
 
     internal static Pipeline Standalone(PipelineDefinition definition, IServiceProvider services) {
@@ -61,11 +61,10 @@ public sealed class Pipeline {
     }
 
     internal async Task<Envelope> RunAsync(
-        object message, IServiceProvider scope, CancellationToken ct, IReadOnlyList<RouteHandler> handlers,
-        HashSet<object> ran) {
+        object message, IServiceProvider scope, CancellationToken ct, IReadOnlyList<RouteHandler> handlers) {
         CheckReaches(message);
         var envelope = routes.GetOrAdd(message.GetType(), Route).Create(message, CurrentEnvelope.Value, scope, ct);
-        await RunAsync(envelope, handlers, ran);
+        await RunAsync(envelope, handlers, true, true);
         return envelope;
     }
 
@@ -78,11 +77,13 @@ public sealed class Pipeline {
         }
     }
 
-    internal async Task RunAsync(Envelope envelope, IReadOnlyList<RouteHandler> handlers, HashSet<object> ran) {
+    internal async Task RunAsync(Envelope envelope, IReadOnlyList<RouteHandler> handlers, bool alone, bool first) {
         envelope.Restart();
-        var run = new PipelineRun(this, routes.GetOrAdd(envelope.Message.GetType(), Route), handlers, ran);
+        var run = new PipelineRun(this, RouteOf(envelope.Message.GetType()), handlers, alone, first);
         await runner.RunAsync(envelope, run.ExecuteAsync);
     }
+
+    internal MessageRoute RouteOf(Type message) => routes.GetOrAdd(message, Route);
 
     internal async Task<IMessageResult> CallAsync(RouteHandler handler, object instance, Envelope envelope) {
         var call = calls.GetOrAdd(new HandlerKey(handler.Handler, handler.Message), _ => HandleCalls.For(handler));
@@ -119,15 +120,14 @@ public sealed class Pipeline {
                 + "or list the handlers with Handlers(typeof(...)).")
             : MessageScan.Handlers(types).Where(h => MessageTypes.DerivesFrom(h, handlerBase));
 
-    static Type[] ByName(IEnumerable<ServiceImplementation> found, Type message) =>
+    static Type[] NearestFirst(IEnumerable<ServiceImplementation> found, Type message) =>
         [.. MessageTypes.NearestPerDefinition(
                 MessageTypes.NearestFirst(
                     found.Where(t => MessageTypes.Applies(MessageOf(t), message)), MessageOf),
                 t => t.Implementation,
                 MessageOf)
             .Select(t => t.Implementation)
-            .Distinct()
-            .OrderBy(t => t.FullName, StringComparer.Ordinal)];
+            .Distinct()];
 
     static Type MessageOf(ServiceImplementation found) => found.Service.GetGenericArguments()[0];
 
@@ -164,10 +164,10 @@ public sealed class Pipeline {
         var beforeSteps = Steps(Definition.BeforeSteps, typeof(BeforeStep<>), message);
         return new MessageRoute(message) {
             BeforeValidationSteps = LowestFirst(beforeSteps.Where(step => step.Priority < ValidationPriority)),
-            Validators = ByName(validators, message),
+            Validators = NearestFirst(validators, message),
             BeforeSteps = LowestFirst(beforeSteps.Where(step => step.Priority >= ValidationPriority)),
-            BeforeHooks = ByName(Accepted(hooks, typeof(IBeforeCall)), message),
-            AfterHooks = ByName(Accepted(hooks, typeof(IAfterCall)), message),
+            BeforeHooks = NearestFirst(Accepted(hooks, typeof(IBeforeCall)), message),
+            AfterHooks = NearestFirst(Accepted(hooks, typeof(IAfterCall)), message),
             AfterSteps = HighestFirst(Steps(Definition.AfterSteps, typeof(AfterStep<>), message)),
         };
     }

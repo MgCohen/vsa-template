@@ -8,5 +8,5 @@ sealed record ScopeRun(
     IReadOnlyList<RouteHandler> Handlers) {
     internal Task<Envelope> RunInAsync(Bus target) =>
         target.InOwnContext(() => Pipeline.RunAsync(
-            Message, target.Services, CancellationToken.None, Handlers, []));
+            Message, target.Services, CancellationToken.None, Handlers));
 }

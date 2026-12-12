@@ -29,7 +29,7 @@ public sealed class Pipelines {
         this.root = root;
         this.hubSteps = new HubSteps(hubSteps);
         List<AddedStep> added = [.. addedSteps];
-        List<PipelineDefinition> all = [.. PipelineDefinition.SharedStagesOnFirst(definitions, added)];
+        List<PipelineDefinition> all = [.. definitions.Select(d => d.With(added))];
         List<AfterHandledCall> after = [.. afterHandled];
         pipelines = [.. all.Select(d => new Pipeline(d, root, after))];
         fallback = new Pipeline(
@@ -165,9 +165,36 @@ public sealed class Pipelines {
             run.Fail(envelope.Error!);
             return run;
         }
-        var ran = new HashSet<object>();
-        foreach (var local in plan.Runs) {
-            await local.Pipeline.RunAsync(envelope, local.Handlers, ran);
+        CurrentEnvelope.Value = envelope;
+        var each = EachPublish(plan.Runs, envelope);
+        var fault = new FirstFault(envelope);
+        try {
+            envelope.Stage = EnvelopeStage.Validate;
+            if (PipelineRun.Passes(each.Validators, envelope)) {
+                envelope.Stage = EnvelopeStage.BeforeHooks;
+                if (await PipelineRun.BeforeAsync(each.BeforeHooks, envelope)) {
+                    await RunEachAsync(plan.Runs, run, bus);
+                }
+            }
+        } catch (Exception e) {
+            fault.Add(e);
+        }
+        if (envelope.Error is { } stopped) {
+            run.Fail(stopped);
+        }
+        if (each.AfterHooks.Count > 0) {
+            Settle(run);
+            envelope.Stage = EnvelopeStage.AfterHooks;
+            await PipelineRun.EachAfterAsync(each.AfterHooks, envelope, fault);
+        }
+        fault.ThrowIfAny();
+        return run;
+    }
+
+    async Task RunEachAsync(IReadOnlyList<LocalRun> runs, PublishRun run, Bus bus) {
+        var envelope = run.Envelope;
+        foreach (var local in runs) {
+            await local.Pipeline.RunAsync(envelope, local.Handlers, false, local == runs[0]);
             if (local.Pipeline.Definition.AcrossScopes) {
                 Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers), bus);
             }
@@ -178,10 +205,23 @@ public sealed class Pipelines {
                 run.Fail(error);
             }
             if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted || envelope.EndedRun) {
-                break;
+                return;
             }
         }
-        return run;
+    }
+
+    static RunBehaviours EachPublish(IReadOnlyList<LocalRun> runs, Envelope envelope) =>
+        runs.Aggregate(RunBehaviours.None, (each, local) => each.And(RunBehaviours.At(
+            local.Pipeline.RouteOf(envelope.Message.GetType()), envelope, local.Pipeline.Definition.TriggerScope,
+            at => at == TriggerScope.EachPublish)));
+
+    static void Settle(PublishRun run) {
+        var envelope = run.Envelope;
+        if (envelope.State is EnvelopeState.Rejected or EnvelopeState.Faulted) {
+            return;
+        }
+        var type = envelope.Message.GetType();
+        envelope.Accept(run.Response ?? (run.FirstError is { } error ? EnvelopeResults.Failed(type, error) : EnvelopeResults.Done(type)));
     }
 
     static Result Untyped(PublishRun run) {

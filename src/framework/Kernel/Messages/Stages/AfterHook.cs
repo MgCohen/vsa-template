@@ -13,7 +13,10 @@ public abstract class AfterHook<TMessage> : IAfterCall where TMessage : class {
 
     private protected virtual IMessageResult OutcomeOf(Envelope envelope) => EnvelopeResults.Untyped(envelope);
 
-    Task IAfterCall.CallAsync(Envelope envelope) => AfterAsync((IEnvelope<TMessage>)envelope, OutcomeOf(envelope));
+    private protected virtual bool HasNoOutcome(Envelope envelope) => false;
+
+    Task IAfterCall.CallAsync(Envelope envelope) =>
+        HasNoOutcome(envelope) ? Task.CompletedTask : AfterAsync((IEnvelope<TMessage>)envelope, OutcomeOf(envelope));
 }
 
 public abstract class AfterHook<TMessage, TResponse> : AfterHook<TMessage> where TMessage : class, IMessage<TResponse> {
@@ -23,4 +26,7 @@ public abstract class AfterHook<TMessage, TResponse> : AfterHook<TMessage> where
         AfterAsync(envelope, (Result<TResponse>)outcome);
 
     private protected sealed override IMessageResult OutcomeOf(Envelope envelope) => EnvelopeResults.Of<TResponse>(envelope);
+
+    private protected sealed override bool HasNoOutcome(Envelope envelope) =>
+        envelope.State == EnvelopeState.Accepted && envelope.Result is not Result<TResponse> && envelope.Result is { IsSuccess: true };
 }
