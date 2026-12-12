@@ -88,12 +88,16 @@ namespace Bus.Tests.Registration {
                 services => services.WithoutDefaultPipeline(),
                 new PipelineBuilder<Watched>().Filter<IAfterCall>(_ => false)));
 
-            Assert.That(error!.Message, Does.StartWith(
+            Assert.That(error!.Message, Is.EqualTo(
                 "Bus.Tests.Registration.G6Hook.WatchedAfterHook is an after hook of Watched, and no pipeline accepts it, "
                 + "and the bus has no default pipeline, so it never runs." + Environment.NewLine
                 + "Do one of these:" + Environment.NewLine
-                + "- To give Watched its own pipeline: add new PipelineBuilder<Watched>(), and handle the message with a handler.")
-                .And.EndWith("- To keep the default pipeline: remove services.WithoutDefaultPipeline()."));
+                + "- To give Watched its own pipeline: add new PipelineBuilder<Watched>(), and handle the message with a handler."
+                + Environment.NewLine
+                + "- To run it in a pipeline that refuses it: make the Where or Filter of that pipeline accept WatchedAfterHook."
+                + Environment.NewLine
+                + "- To run it in a pipeline of a wider type: make it an after hook of that wider type." + Environment.NewLine
+                + "- To keep the default pipeline: remove services.WithoutDefaultPipeline()."));
         }
     }
 

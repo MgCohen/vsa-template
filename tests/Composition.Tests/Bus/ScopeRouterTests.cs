@@ -165,12 +165,12 @@ public sealed class ScopeRouterTests {
         return scope;
     }
 
-    static Task<Result<Unit>> Publish(IServiceScope scope, IMessage<Unit> message) =>
+    static Task<Result> Publish(IServiceScope scope, IMessage message) =>
         scope.ServiceProvider.GetRequiredService<IBus>().Publish(message);
 
     static Arrived Arrivals(IServiceProvider services) => services.GetRequiredService<Arrived>();
 
-    public sealed record Tick(int Number = 0) : IMessage<Unit>;
+    public sealed record Tick(int Number = 0) : IMessage;
 
     public sealed class ScopeName {
         public string Value { get; set; } = "";
@@ -200,12 +200,12 @@ public sealed class ScopeRouterTests {
         }
     }
 
-    public sealed class TickHandler(ScopeName scope, Arrived arrived, Gate gate) : ITestHandler<Tick, Unit> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Tick> envelope) {
+    public sealed class TickHandler(ScopeName scope, Arrived arrived, Gate gate) : ITestReaction<Tick> {
+        public Task<Result> HandleAsync(IEnvelope<Tick> envelope) {
             if (scope.Value == "ordered") {
                 Thread.Sleep(envelope.Message.Number == 1 ? 200 : 0);
                 arrived.Add($"ordered:{envelope.Message.Number}");
-                return Task.FromResult<Result<Unit>>(Unit.Value);
+                return Task.FromResult(Result.Success);
             }
             arrived.Add(scope.Value);
             if (scope.Value == "throws") {
@@ -214,7 +214,7 @@ public sealed class ScopeRouterTests {
             if (scope.Value == "blocks") {
                 gate.Release.Wait(wait);
             }
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
