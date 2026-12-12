@@ -1,0 +1,2 @@
+# The Umpire file of this block (TOML). The facts of its projects bind to this block.
+umpire.check.mode = "Error"

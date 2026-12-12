@@ -5,7 +5,6 @@ using Umpire.Kernels;
 using Umpire.Markers;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Commands;
 
 public sealed class ValidatorBaseTests {
     [Test]

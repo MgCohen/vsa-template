@@ -71,11 +71,11 @@ sealed class PipelineRun(
                 return EnvelopeResults.Failed(envelope.Message.GetType(), new Error(NoHandlerCode, NoHandlerText(envelope)));
             }
             var handler = handlers[0];
-            ran.Add(handler.Key);
+            ran.Add(handler.Handler);
             return await pipeline.CallAsync(handler, Resolve(handler, envelope), envelope);
         }
         var result = EnvelopeResults.Done(envelope.Message.GetType());
-        foreach (var handler in handlers.Where(h => ran.Add(h.Key))) {
+        foreach (var handler in handlers.Where(h => ran.Add(h.Handler))) {
             var handled = await OneOfManyAsync(handler, envelope);
             if (!handled.IsSuccess && result.IsSuccess) {
                 result = handled;
@@ -117,7 +117,7 @@ sealed class PipelineRun(
     }
 
     static object Resolve(RouteHandler handler, Envelope envelope) =>
-        handler.Instance ?? Resolve<IHandler>(handler.Handler, envelope);
+        Resolve<IHandler>(handler.Handler, envelope);
 
     static List<T> Instances<T>(IReadOnlyList<Type> types, Envelope envelope) =>
         [.. types.Select(type => Resolve<T>(type, envelope))];

@@ -41,6 +41,14 @@ public sealed class HandlerContractTests {
     }
 
     [Test]
+    public void A_listed_type_with_no_handler_contract_stops_the_pipeline_build() {
+        var error = Assert.Throws<InvalidOperationException>(
+            () => new PipelineBuilder<Chime>().Handlers(typeof(object)));
+
+        Assert.That(error!.Message, Does.StartWith("System.Object is not a handler."));
+    }
+
+    [Test]
     public async Task A_pipeline_with_no_call_line_calls_an_interface_handler_and_a_test_handler() {
         using var services = Services();
         var pipeline = new PipelineBuilder<Rung>()

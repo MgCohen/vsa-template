@@ -81,7 +81,7 @@
         "implements System.IEquatable`1@netstandard<Umpire.Vsa.Definition.Layer>",
         "expose:public:'OfTypes' System.Collections.Generic.IReadOnlyList`1@netstandard System.Type@netstandard",
         "use Umpire.Architecture.Concept@Umpire.Architecture",
-        "use Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
+        "use Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
         "use Umpire.Vsa.Definition.Commands+Contracts",
         "use Umpire.Vsa.Definition.Layer"
       ]

@@ -4,19 +4,10 @@ using Umpire.Messages.Contracts;
 
 sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context) : IBus, IDisposable {
     readonly object gate = new();
-    Subscription[] subscriptions = [];
     Task routed = Task.CompletedTask;
     PostedRun[] posts = [];
 
     internal IServiceProvider Services => services;
-
-    internal IReadOnlyList<Subscription> Subscriptions {
-        get {
-            lock (gate) {
-                return subscriptions;
-            }
-        }
-    }
 
     public Task<Result<TResponse>> Publish<TResponse>(IMessage<TResponse> message, CancellationToken ct = default) {
         if (message is null) {
@@ -39,17 +30,7 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         return OnContext(() => hub.PublishObjectAsync(message, this, ct));
     }
 
-    public IDisposable Subscribe<THandler>() where THandler : class => Add(Subscription.Of(typeof(THandler), null));
-
-    public IDisposable Subscribe(object handler) =>
-        Add(Subscription.Of((handler ?? throw new ArgumentNullException(nameof(handler))).GetType(), handler));
-
-    public void Dispose() {
-        hub.Router.Leave(this);
-        lock (gate) {
-            subscriptions = [];
-        }
-    }
+    public void Dispose() => hub.Router.Leave(this);
 
     internal IDisposable Join() => hub.Router.Join(this);
 
@@ -77,20 +58,6 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         foreach (var posted in waiting) {
             posted.Cancel();
         }
-    }
-
-    IDisposable Add(Subscription subscription) {
-        if (hub.IsRoot(services)) {
-            return hub.Subscribe(subscription);
-        }
-        lock (gate) {
-            subscriptions = [.. subscriptions, subscription];
-        }
-        return new Unsubscribe(() => {
-            lock (gate) {
-                subscriptions = [.. subscriptions.Where(s => s != subscription)];
-            }
-        });
     }
 
     Task<TResult> OnContext<TResult>(Func<Task<TResult>> run) {

@@ -3,11 +3,11 @@ namespace Facts.Infrastructure;
 using System.Reflection;
 using Facts.Domain.Shared;
 using Umpire.Architecture;
-using Umpire.Utility;
+using Umpire.Kernels;
 
 public static class SharedAssemblies {
     static readonly HashSet<string> Names = new(
-        Closure(typeof(Definition).Assembly).Concat(Closure(typeof(LoadedTypes).Assembly)),
+        Closure(typeof(Definition).Assembly).Concat(Closure(typeof(Kernel).Assembly)),
         StringComparer.OrdinalIgnoreCase);
 
     public static bool Contains(string name) => Names.Contains(name);
