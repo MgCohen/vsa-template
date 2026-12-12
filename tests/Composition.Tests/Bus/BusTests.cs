@@ -128,131 +128,54 @@ public sealed class BusTests {
 
     [Test]
     public async Task A_message_with_a_value_and_no_pipeline_with_one_handler_gives_an_error() {
-        using var services = Services(A());
+        using var services = Services(A().Handlers(typeof(Answer)));
         using var scope = services.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-        bus.Subscribe(new Answer(42));
 
-        var result = await bus.Publish(new Question());
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Question());
 
         Assert.That(result.Error?.Code, Is.EqualTo("message.no_value"));
     }
 
     [Test]
     public async Task A_pipeline_with_one_handler_gives_the_value_of_the_handler() {
-        using var services = Services(A(), new PipelineBuilder<Question>().SingleHandler());
+        using var services = Services(A(), new PipelineBuilder<Question>().SingleHandler().Handlers(typeof(Answer)));
         using var scope = services.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-        bus.Subscribe(new Answer(42));
 
-        var result = await bus.Publish(new Question());
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Question());
 
         Assert.That(result.Value, Is.EqualTo(42));
     }
 
     [Test]
-    public async Task A_subscription_of_a_scope_gets_only_the_publishes_of_that_scope() {
-        using var services = Services(A());
-        using var mine = services.CreateScope();
-        using var other = services.CreateScope();
-        var handler = new Counter();
-        mine.ServiceProvider.GetRequiredService<IBus>().Subscribe(handler);
+    public async Task The_bus_publishes_in_a_scope_when_the_provider_validates_scopes() {
+        var collection = new ServiceCollection();
+        collection.AddSingleton(new AppTypes(new FixedModules()));
+        collection.AddSingleton<BusLog>();
+        collection.AddPipeline(A().Handlers(typeof(OfBoth)));
+        using var services = collection.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
 
-        await Publish(mine, new Both());
-        await Publish(other, new Both());
-
-        Assert.That(handler.Count, Is.EqualTo(1));
-    }
-
-    [Test]
-    public async Task A_subscription_ends_when_it_is_disposed_and_when_its_scope_ends() {
-        using var services = Services(A());
-        var handler = new Counter();
         using (var scope = services.CreateScope()) {
-            var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-            var subscription = bus.Subscribe(handler);
-            await bus.Publish(new Both());
-            subscription.Dispose();
-            await bus.Publish(new Both());
-            bus.Subscribe(handler);
-            await bus.Publish(new Both());
+            var result = await Publish(scope, new Both());
+
+            Assert.That(result.IsSuccess, Is.True);
         }
 
-        Assert.That(handler.Count, Is.EqualTo(2));
-    }
-
-    [Test]
-    public async Task A_subscription_of_the_root_bus_gets_the_publishes_of_each_scope() {
-        using var services = Services(A());
-        var handler = new Counter();
-        using var subscription = services.GetRequiredService<RootBus>().Subscribe(handler);
-
-        using (var one = services.CreateScope()) {
-            await Publish(one, new Both());
-        }
-        using (var two = services.CreateScope()) {
-            await Publish(two, new Both());
-        }
-        subscription.Dispose();
-        using (var three = services.CreateScope()) {
-            await Publish(three, new Both());
-        }
-
-        Assert.That(handler.Count, Is.EqualTo(2));
-    }
-
-    [Test]
-    public async Task A_subscription_by_type_resolves_the_handler_in_the_publishing_scope() {
-        using var services = Services(A(), more: s => s.AddScoped<ScopedCounter>());
-        using var scope = services.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-        bus.Subscribe<ScopedCounter>();
-
-        await bus.Publish(new Both());
-        await bus.Publish(new Both());
-
-        Assert.That(scope.ServiceProvider.GetRequiredService<ScopedCounter>().Count, Is.EqualTo(2));
-    }
-
-    [Test]
-    public void A_subscription_of_a_type_that_is_not_a_handler_fails() {
-        using var services = Services(A());
-        using var scope = services.CreateScope();
-
-        Assert.Throws<InvalidOperationException>(() => scope.ServiceProvider.GetRequiredService<IBus>().Subscribe(new object()));
+        Assert.That(Lines(services), Is.EqualTo(new[] { "A", "handler" }));
     }
 
     [Test]
     public async Task A_publish_from_another_thread_runs_on_the_context_of_its_scope() {
-        using var services = Services(A());
+        using var services = Services(A().Handlers(typeof(ContextProbe)), s => s.AddSingleton<ContextProbe>());
         using var scope = services.CreateScope();
         using var context = new QueueContext();
         scope.ServiceProvider.GetRequiredService<ScopeContext>().Context = context;
-        var handler = new ContextProbe();
+        var handler = services.GetRequiredService<ContextProbe>();
         var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-        bus.Subscribe(handler);
 
         var result = await Task.Run(() => bus.Publish(new Both()));
 
         Assert.That(result.IsSuccess, Is.True);
         Assert.That(handler.Seen, Is.SameAs(context));
-    }
-
-    [Test]
-    public async Task The_root_bus_works_when_the_provider_validates_scopes() {
-        var collection = new ServiceCollection();
-        collection.AddSingleton(new AppTypes(new FixedModules()));
-        collection.AddSingleton<BusLog>();
-        collection.AddPipeline(A());
-        using var services = collection.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-        var handler = new Counter();
-        using var subscription = services.GetRequiredService<RootBus>().Subscribe(handler);
-
-        using (var scope = services.CreateScope()) {
-            await Publish(scope, new Both());
-        }
-
-        Assert.That(handler.Count, Is.EqualTo(1));
     }
 
     [Test]
@@ -272,12 +195,10 @@ public sealed class BusTests {
 
     [Test]
     public async Task A_step_that_ends_the_run_of_a_message_with_a_value_gives_an_error() {
-        using var services = Services(new PipelineBuilder<Question>().SingleHandler().BeforeStep<EndStep>());
+        using var services = Services(new PipelineBuilder<Question>().SingleHandler().BeforeStep<EndStep>().Handlers(typeof(Answer)));
         using var scope = services.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-        bus.Subscribe(new Answer(42));
 
-        var result = await bus.Publish(new Question());
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Question());
 
         Assert.That(result.Error?.Code, Is.EqualTo("message.no_value"));
         Assert.That(result.Error?.Message, Does.Contain("Reject(error)"));
@@ -285,12 +206,9 @@ public sealed class BusTests {
 
     [Test]
     public async Task A_step_of_each_pipeline_also_runs_in_the_default_pipeline() {
-        using var services = Services(A(), s => s.AddPipelineStep<StepEach>());
-        using var scope = services.CreateScope();
-        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
-        bus.Subscribe(new OfTick(services.GetRequiredService<BusLog>()));
+        using var services = Services(A().Handlers(typeof(OfTick)), s => s.AddPipelineStep<StepEach>());
 
-        await bus.Publish(new Tick());
+        await Publish(services, new Tick());
 
         Assert.That(Lines(services), Is.EqualTo(new[] { "each", "tick" }));
     }
@@ -433,21 +351,10 @@ public sealed class BusTests {
         }
     }
 
-    public sealed class Answer(int value) : ITestHandler<Question, int> {
+    public sealed class Answer : ITestHandler<Question, int> {
         public Task<Result<int>> HandleAsync(IEnvelope<Question> envelope) =>
-            Task.FromResult<Result<int>>(value);
+            Task.FromResult<Result<int>>(42);
     }
-
-    public class Counter : ITestHandler<IA, Unit> {
-        public int Count { get; private set; }
-
-        public Task<Result<Unit>> HandleAsync(IEnvelope<IA> envelope) {
-            Count++;
-            return Task.FromResult<Result<Unit>>(Unit.Value);
-        }
-    }
-
-    public sealed class ScopedCounter : Counter;
 
     public sealed class ContextProbe : ITestHandler<IA, Unit> {
         public SynchronizationContext? Seen { get; private set; }

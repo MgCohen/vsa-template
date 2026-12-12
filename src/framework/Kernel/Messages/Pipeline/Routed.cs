@@ -8,20 +8,6 @@ sealed class Routed(Dictionary<Pipeline, List<RouteHandler>> handlers, IReadOnly
     internal bool HasTie => handlers.Any(e => e.Key.Single && HandlerSource.HasTie(e.Value));
 
     internal RoutedHandlers Final(Type message) => final ??= RoutedHandlers.Of(handlers, message, closeFailures);
-
-    internal RoutedHandlers With(IReadOnlyList<Subscription> scoped, Pipelines hub, Type message) {
-        if (scoped.Count == 0) {
-            return Final(message);
-        }
-        var merged = handlers.ToDictionary(e => e.Key, e => new List<RouteHandler>(e.Value));
-        foreach (var added in hub.Distribute(hub.FromInstances(scoped, message))) {
-            if (!merged.TryGetValue(added.Key, out var list)) {
-                merged[added.Key] = list = [];
-            }
-            list.AddRange(added.Value.Where(h => !list.Exists(o => Equals(o.Key, h.Key))));
-        }
-        return RoutedHandlers.Of(merged, message, closeFailures);
-    }
 }
 
 sealed class RoutedHandlers {
