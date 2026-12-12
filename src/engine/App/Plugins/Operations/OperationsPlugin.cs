@@ -5,16 +5,12 @@ using Operations.Commands;
 using Operations.Infrastructure;
 using Umpire.Kernels;
 using Umpire.Messages.Handlers;
-using Umpire.Vsa.Commands;
 
 public sealed class OperationsPlugin : Module {
     protected override void Configure(IServiceCollection services) {
         services.AddScoped<OperationLog>();
         services.AddScoped<RunOptions>();
         services.AddPipeline(new PipelineBuilder(typeof(JobOperation<>))
-            .SingleHandler()
-            .EndsRun()
-            .Runner<OperationRunner>()
-            .AfterStep<RecordOperation>());
+            .Runner<OperationRunner>());
     }
 }
