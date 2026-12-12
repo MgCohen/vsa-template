@@ -1,6 +1,5 @@
 namespace Bus.Tests.Scopes.Triggers;
 
-using Umpire.Kernels;
 using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 
