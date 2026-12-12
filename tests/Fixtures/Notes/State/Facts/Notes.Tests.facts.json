@@ -10,7 +10,7 @@
     "System.Linq",
     "System.Runtime",
     "Umpire.Architecture",
-    "Umpire.Kernels.Definition",
+    "Umpire.Check",
     "Umpire.Messages.Contracts",
     "Umpire.Vsa",
     "Umpire.Vsa.Definition"
@@ -174,7 +174,7 @@
         "use System.Collections.Generic.IReadOnlyDictionary`2@System.Runtime",
         "use System.String@System.Runtime",
         "use Umpire.Architecture.ArchitectureTest`1@Umpire.Vsa.Testing.Unit",
-        "use Umpire.Architecture.Decision@Umpire.Kernels.Definition",
+        "use Umpire.Architecture.Decision@Umpire.Check",
         "use Umpire.Architecture.Permission@Umpire.Architecture",
         "use Umpire.Architecture.Place@Umpire.Vsa.Testing.Unit",
         "use Umpire.Vsa.Definition.VsaDefinition@Umpire.Vsa.Definition",
