@@ -44,7 +44,7 @@ namespace Bus.Tests.Responders {
         }
 
         [Test]
-        public void Responders_of_a_base_class_and_of_an_interface_of_a_derived_class_tie_at_the_start_whatever_the_distance() {
+        public void R2_G3_nearest_means_no_narrower_handled_type_so_a_base_class_and_an_unrelated_interface_tie_and_stop_the_start() {
             var error = Assert.Throws<InvalidOperationException>(() => TestBus.Start(new R2DistanceModule()));
 
             Assert.That(error!.Message, Does.StartWith("Bus.Tests.Responders.R2Distance.Third has two nearest responders:")
