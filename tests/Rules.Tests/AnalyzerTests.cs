@@ -4,7 +4,6 @@ using CodeCheck.Slices.CheckCode;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
-using Umpire.Messages.Contracts;
 using UmpireEngine;
 
 sealed class AllRulesTest : CSharpAnalyzerTest<EngineAnalyzer, DefaultVerifier>;

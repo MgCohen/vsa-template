@@ -2,7 +2,6 @@ namespace EngineCore.Tests;
 
 using Umpire.Architecture;
 using Umpire.IO;
-using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
 
 public sealed class UmpireTypeBindingTests {

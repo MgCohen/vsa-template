@@ -3,7 +3,6 @@ namespace EngineCore.Tests;
 using Umpire.Architecture;
 using global::Tests.Shared;
 using Umpire.Kernels.Blocks;
-using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
 
 public sealed class VsaRulesTests {

@@ -1,7 +1,6 @@
 using Facts.Infrastructure;
 using Tests.Shared;
 using Umpire.Architecture;
-using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
 
 namespace Engine.Tests;
