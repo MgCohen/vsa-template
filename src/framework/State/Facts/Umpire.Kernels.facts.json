@@ -1426,6 +1426,7 @@
         "use System.Environment@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use System.Linq.IGrouping`2@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
         "use Umpire.Messages.Handlers.Acceptance",
         "use Umpire.Messages.Handlers.AfterHook`1",
         "use Umpire.Messages.Handlers.BeforeHook`1",

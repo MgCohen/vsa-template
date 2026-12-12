@@ -116,6 +116,8 @@ public sealed class BusSettingsTests {
             + $"and the bus has no default pipeline, so it never runs.{newLine}"
             + $"Do one of these:{newLine}"
             + $"- To give ICoinChange its own pipeline: add new PipelineBuilder<ICoinChange>(), and handle the message with a handler.{newLine}"
+            + $"- To run it in a pipeline that refuses it: make the Where or Filter of that pipeline accept CoinAudit.{newLine}"
+            + $"- To run it in a pipeline of a wider type: make it an after hook of that wider type.{newLine}"
             + "- To keep the default pipeline: remove services.WithoutDefaultPipeline()."));
         Assert.That(error.Message, Does.Contain($"{typeof(CoinCounter).FullName} is a handler of CoinSpent, and no pipeline takes it"));
         Assert.That(error.Message, Does.Contain($"{typeof(CoinCheck).FullName} is a validator of ICoinChange, and no pipeline accepts it"));

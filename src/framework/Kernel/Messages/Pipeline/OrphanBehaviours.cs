@@ -58,7 +58,10 @@ sealed class OrphanBehaviours(AppTypes types, IReadOnlyList<Pipeline> pipelines,
             + "and the bus has no default pipeline, so it never runs." + Environment.NewLine
             + "Do one of these:" + Environment.NewLine
             + $"- To give {name} its own pipeline: add new PipelineBuilder<{name}>(), "
-            + "and handle the message with a handler." + Environment.NewLine;
+            + "and handle the message with a handler." + Environment.NewLine
+            + $"- To run it in a pipeline that refuses it: make the Where or Filter of that pipeline accept {found.Implementation.Name}."
+            + Environment.NewLine
+            + $"- To run it in a pipeline of a wider type: make it {KindText(kind)} of that wider type." + Environment.NewLine;
         return text + KeepDefault;
     }
 
