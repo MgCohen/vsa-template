@@ -136,12 +136,12 @@ public sealed class BehaviourDefaultsTests {
     public sealed class FirstEventHandler : IntegrationEventHandler<Probed> {
         public override int Priority => 5;
 
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<Probed> envelope) => Done;
+        public override Task<Result> HandleAsync(IEnvelope<Probed> envelope) => Done;
     }
 
     public sealed class FirstPresenter() : Presenter(null!), IIntegrationEventHandler<Probed> {
         public override int Priority => 5;
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Probed> envelope) => Task.FromResult<Result<Unit>>(Unit.Value);
+        public Task<Result> HandleAsync(IEnvelope<Probed> envelope) => Task.FromResult(Result.Success);
     }
 }
