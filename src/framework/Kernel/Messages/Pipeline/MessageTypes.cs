@@ -18,11 +18,6 @@ static class MessageTypes {
                     $"{handler.FullName} is a reaction and a responder of {reacted.Name}. "
                     + $"Implement IHandler<{reacted.Name}> or IHandler<{reacted.Name}, TResponse>, not both.");
             }
-            if (!IsMessageArgument(reacted)) {
-                throw new InvalidOperationException(
-                    $"{handler.FullName} reacts to {reacted.Name}, which is not a message. "
-                    + "A reaction handles a type that implements IMessage.");
-            }
         }
         return [.. contracts.Select(i => i.GetGenericArguments()[0]).Distinct()];
     }
@@ -118,11 +113,6 @@ static class MessageTypes {
 
     static Type[] HandlerContracts(Type type) =>
         [.. type.GetInterfaces().Where(i => IsResponder(i) || IsReaction(i))];
-
-    static bool IsMessageArgument(Type type) =>
-        type.IsGenericParameter
-            ? type.GetGenericParameterConstraints().Length == 0 || type.GetGenericParameterConstraints().Any(IsMessage)
-            : IsMessage(type);
 
     static bool IsResponder(Type contract) => contract.IsGenericType && contract.GetGenericTypeDefinition() == typeof(IHandler<,>);
 

@@ -24,7 +24,7 @@
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/Cached/Cached.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Shared/Tests.Shared.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Apps/Tests.Apps.csproj" />
-    <ProjectReference Include="$(RepoRoot)src/framework/Components/Config/Umpire.Config.csproj" />
+    <ProjectReference Include="$(RepoRoot)src/libraries/Config/Umpire.Config.csproj" />
     <ProjectReference Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />
   </ItemGroup>
   <!-- The Unity tests read the netstandard2.0 DLLs of the portable projects and the analyzer DLLs, so these builds come first. -->
@@ -33,7 +33,7 @@
     <PortableProject Include="$(RepoRoot)src/framework/Kernel/Umpire.Kernels.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Kernel/Definition/Umpire.Kernels.Definition.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Components/Binding/Umpire.Components.Binding.csproj" />
-    <PortableProject Include="$(RepoRoot)src/framework/Components/Config/Umpire.Config.csproj" />
+    <PortableProject Include="$(RepoRoot)src/libraries/Config/Umpire.Config.csproj" />
     <PortableProject Include="$(RepoRoot)src/framework/Components/Messages/Contracts/Umpire.Messages.Contracts.csproj" />
     <PortableProject Include="$(RepoRoot)src/libraries/Types/Umpire.Types.csproj" />
     <PortableProject Include="$(RepoRoot)src/packs/Vsa/Definition/Umpire.Vsa.Definition.csproj" />

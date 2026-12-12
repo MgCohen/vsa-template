@@ -42,5 +42,5 @@ static class EnvelopeResults {
     static IMessageResult Failed(Type message, Error error, Envelope envelope) =>
         HasResponse(message) ? ((Result<Unit>)error).On(envelope) : ((Result)error).On(envelope);
 
-    static bool HasResponse(Type message) => hasResponse.GetOrAdd(message, type => MessageTypes.ResponseOf(type) is not null);
+    internal static bool HasResponse(Type message) => hasResponse.GetOrAdd(message, type => MessageTypes.ResponseOf(type) is not null);
 }
