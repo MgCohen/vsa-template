@@ -1,13 +1,13 @@
 namespace Umpire.Messages.Handlers;
 
+using Umpire.Messages.Contracts;
+
 public sealed class PipelineBuilder<TMessage>() : PipelineBuilder(typeof(TMessage)) where TMessage : class;
 
 public class PipelineBuilder {
     readonly Type message;
-    readonly List<Type> handlerBases = [];
+    readonly List<PipelineFilter> filters = [];
     readonly List<Type> handlers = [];
-    readonly List<Type> exceptBases = [];
-    readonly List<Type> validatorBases = [];
     readonly List<PipelineStep> beforeSteps = [];
     readonly List<PipelineStep> afterSteps = [];
     readonly List<AfterHandledCall> afterHandled = [];
@@ -16,6 +16,7 @@ public class PipelineBuilder {
     bool endsRun;
     bool acrossScopes;
     bool noHooks;
+    int priority;
 
     public PipelineBuilder(Type message) {
         this.message = message ?? throw new ArgumentNullException(nameof(message));
@@ -41,17 +42,39 @@ public class PipelineBuilder {
         return this;
     }
 
-    public PipelineBuilder Handlers<THandlerBase>() where THandlerBase : class =>
-        HandlersOf(typeof(THandlerBase));
-
-    public PipelineBuilder HandlersOf(Type handlerBase) {
-        handlerBases.Add(handlerBase ?? throw new ArgumentNullException(nameof(handlerBase)));
+    public PipelineBuilder SetPriority(int priority) {
+        this.priority = priority;
         return this;
     }
 
-    public PipelineBuilder Except(Type handlerBase) {
-        exceptBases.Add(handlerBase ?? throw new ArgumentNullException(nameof(handlerBase)));
+    public PipelineBuilder Where<TKind, TBase>() where TKind : class where TBase : class =>
+        Where<TKind>(typeof(TBase));
+
+    public PipelineBuilder Where<TKind>(Type type) where TKind : class {
+        var filter = new PipelineFilter(
+            PipelineFilter.CheckKind(typeof(TKind)), type ?? throw new ArgumentNullException(nameof(type)), null);
+        if (!filters.Contains(filter)) {
+            filters.Add(filter);
+        }
         return this;
+    }
+
+    public PipelineBuilder Filter<TKind>(Func<Type, bool> test) where TKind : class {
+        filters.Add(new PipelineFilter(
+            PipelineFilter.CheckKind(typeof(TKind)), null, test ?? throw new ArgumentNullException(nameof(test))));
+        return this;
+    }
+
+    public PipelineBuilder Handlers<THandlerBase>() where THandlerBase : class =>
+        Where<IHandler>(typeof(THandlerBase));
+
+    public PipelineBuilder HandlersOf(Type handlerBase) => Where<IHandler>(handlerBase);
+
+    public PipelineBuilder Except(Type handlerBase) {
+        if (handlerBase is null) {
+            throw new ArgumentNullException(nameof(handlerBase));
+        }
+        return Filter<IHandler>(handler => !MessageTypes.DerivesFrom(handler, handlerBase));
     }
 
     public PipelineBuilder Handlers(params Type[] handlers) {
@@ -71,9 +94,7 @@ public class PipelineBuilder {
                     + "and it implements IValidation, for example Validator<>.",
                     nameof(validatorBases));
             }
-            if (!this.validatorBases.Contains(validatorBase)) {
-                this.validatorBases.Add(validatorBase);
-            }
+            Where<IValidation>(validatorBase);
         }
         return this;
     }
@@ -108,16 +129,20 @@ public class PipelineBuilder {
     public Pipeline Build(IServiceProvider services) =>
         Pipeline.Standalone(Definition(), services ?? throw new ArgumentNullException(nameof(services)));
 
-    internal PipelineDefinition Definition() =>
-        new(message, [.. handlerBases], [.. handlers], noHooks ? [] : [typeof(BeforeHook<>), typeof(AfterHook<>)],
-            validatorBases.Count > 0 ? [.. validatorBases] : [typeof(Validator<>)], runner,
+    internal PipelineDefinition Definition() {
+        List<Type> validatorBases = [.. filters
+            .Where(f => f.Kind == typeof(IValidation) && f.Base is { IsGenericTypeDefinition: true })
+            .Select(f => f.Base!)];
+        return new(message, [.. filters], [.. handlers], noHooks ? [] : [typeof(BeforeHook<>), typeof(AfterHook<>)],
+            validatorBases.Count > 0 ? validatorBases : [typeof(Validator<>)], runner,
             [.. beforeSteps], [.. afterSteps], [.. afterHandled]) {
             SingleHandler = singleHandler,
             EndsRun = endsRun,
             AcrossScopes = acrossScopes,
             DefaultValidators = validatorBases.Count == 0,
-            ExceptBases = [.. exceptBases],
+            Priority = priority,
         };
+    }
 
     static bool IsValidatorBase(Type? type) =>
         type is { IsGenericTypeDefinition: true }

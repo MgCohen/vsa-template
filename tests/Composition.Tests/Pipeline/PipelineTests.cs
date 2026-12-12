@@ -190,10 +190,10 @@ public sealed class PipelineTests {
     public void A_second_pipeline_for_the_same_message_type_fails() {
         var error = Assert.Throws<InvalidOperationException>(() => new TestApp(new ArenaModule())
             .With(services => services.AddPipeline(
-                new PipelineBuilder(typeof(ICommand<>)).HandlersOf(typeof(CommandHandler<,>))))
+                new PipelineBuilder(typeof(ICommand<>)).SingleHandler()))
             .Build());
 
-        Assert.That(error!.Message, Does.Contain("A message type has one pipeline"));
+        Assert.That(error!.Message, Does.Contain("with the same filters"));
     }
 
     [Test]
@@ -207,13 +207,21 @@ public sealed class PipelineTests {
     }
 
     [Test]
-    public void A_message_base_has_one_pipeline() {
+    public void A_message_base_has_one_pipeline_for_each_filter() {
         var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).SingleHandler());
 
         var error = Assert.Throws<InvalidOperationException>(
-            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).HandlersOf(typeof(CommandHandler<,>))));
+            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).AcrossScopes()));
 
-        Assert.That(error!.Message, Does.StartWith("Two pipelines are registered for Arena.Slices.Duel.ArenaCommand`1 with the same handlers."));
+        Assert.That(error!.Message, Does.StartWith("Two pipelines are registered for Arena.Slices.Duel.ArenaCommand`1 with the same filters,"));
+    }
+
+    [Test]
+    public void A_second_pipeline_of_a_message_base_with_another_filter_is_added() {
+        var services = new ServiceCollection().AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).SingleHandler());
+
+        Assert.DoesNotThrow(
+            () => services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)).Where<IHandler>(typeof(CommandHandler<,>))));
     }
 
     static TestBuild FinisherApp() => new TestApp(new ArenaModule())

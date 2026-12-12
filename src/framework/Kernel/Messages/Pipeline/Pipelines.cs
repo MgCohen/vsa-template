@@ -92,13 +92,10 @@ public sealed class Pipelines {
         }
         foreach (var handler in appTypes.Closed.Where(h => MessageScan.InModule(types, h))) {
             foreach (var message in MessageTypes.OfHandler(handler)) {
-                var shared = OwnersOf(new RouteHandler(message, handler))
-                    .GroupBy(p => p.Message)
-                    .FirstOrDefault(g => g.Count() > 1);
-                if (shared is not null) {
-                    errors.Add(
-                        $"{handler.FullName} is a handler of two pipelines of {shared.Key.Name}, so it runs two times "
-                        + $"for each {message.Name}. Exclude it from one pipeline with Except.");
+                try {
+                    OwnersOf(new RouteHandler(message, handler));
+                } catch (InvalidOperationException tie) {
+                    errors.Add(tie.Message);
                 }
             }
         }
@@ -243,11 +240,7 @@ public sealed class Pipelines {
         return byPipeline;
     }
 
-    IReadOnlyList<Pipeline> OwnersOf(RouteHandler handler) => owners.GetOrAdd(new HandlerKey(handler.Handler, handler.Message), key => {
-        var candidates = pipelines
-            .Where(p => MessageTypes.Reaches(key.Message, p.Message) && p.Definition.Takes(key.Handler))
-            .ToList();
-        List<Pipeline> nearest = [.. candidates.Where(p => !candidates.Exists(o => MessageTypes.IsNarrower(o.Message, p.Message)))];
-        return nearest.Count > 0 ? nearest : [fallback];
-    });
+    IReadOnlyList<Pipeline> OwnersOf(RouteHandler handler) => owners.GetOrAdd(
+        new HandlerKey(handler.Handler, handler.Message),
+        key => [HandlerPlacement.OwnerOf(key.Handler, key.Message, pipelines, fallback)]);
 }
