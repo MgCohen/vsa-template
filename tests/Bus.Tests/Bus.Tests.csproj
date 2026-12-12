@@ -3,5 +3,6 @@
   <ItemGroup>
     <ProjectReference Include="$(RepoRoot)src/framework/Kernel/Umpire.Kernels.csproj" />
     <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/OpenProbes/OpenProbes.csproj" />
+    <ProjectReference Include="$(RepoRoot)tests/Fixtures/Modules/App/Features/MessageHooks/MessageHooks.csproj" />
   </ItemGroup>
 </Project>

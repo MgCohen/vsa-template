@@ -18,6 +18,8 @@ public sealed class TestBus : IAsyncDisposable {
 
     public IReadOnlyList<string> Lines => host.Lines.All;
 
+    public IServiceProvider Services => host.Services;
+
     public static TestBus Start(Module module, params PipelineBuilder[] pipelines) => Start([module], pipelines);
 
     public static TestBus Start(IReadOnlyList<Module> modules, params PipelineBuilder[] pipelines) =>
