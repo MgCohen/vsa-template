@@ -8,10 +8,17 @@ using Umpire.Vsa.Commands;
 
 public sealed record ProbeOperation : JobOperation<int>;
 
+public sealed record FaultOperation : JobOperation<int>;
+
 public sealed record OtherCommand : ICommand<int>;
 
 public sealed class ProbeOperationHandler : CommandHandler<ProbeOperation, int> {
     public override Task<Result<int>> HandleAsync(IEnvelope<ProbeOperation> envelope) => Task.FromResult<Result<int>>(7);
+}
+
+public sealed class FaultOperationHandler : CommandHandler<FaultOperation, int> {
+    public override Task<Result<int>> HandleAsync(IEnvelope<FaultOperation> envelope) =>
+        throw new InvalidOperationException("The probe fails.");
 }
 
 public sealed class OtherCommandHook(HookCalls calls) : AfterHook<OtherCommand, int> {
