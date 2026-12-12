@@ -173,10 +173,10 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
-        "implements Umpire.Vsa.Commands.ICommand@Umpire.Vsa",
-        "implements Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand",
         "use SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult"
       ]
@@ -223,10 +223,10 @@
       "relations": [
         "base System.Object@System.Runtime",
         "implements System.IEquatable`1@System.Runtime<SampleApp.Plugins.SamplePlugin.Commands.SamplePluginStep`1>",
+        "implements Umpire.Messages.Contracts.ICommand@Umpire.Messages.Contracts",
+        "implements Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IMessage`1@Umpire.Messages.Contracts",
-        "implements Umpire.Vsa.Commands.ICommand@Umpire.Vsa",
-        "implements Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
         "use SampleApp.Plugins.SamplePlugin.Commands.SamplePluginStep`1"
       ]
     },
