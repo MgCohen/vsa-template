@@ -13,33 +13,6 @@
       ]
     },
     {
-      "ref": "Umpire.Architecture.TypeRef",
-      "paths": ["Types/TypeRef.cs"],
-      "tags": ["kind:class", "visibility:public", "sealed", "record"],
-      "relations": [
-        "base System.Object@netstandard",
-        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeRef>",
-        "expose:internal:'NamespaceEnd(String)' System.Int32@netstandard System.String@netstandard",
-        "expose:internal:'Checked(String,String)' System.String@netstandard",
-        "expose:internal:'Separator' System.String@netstandard",
-        "expose:internal:'assembly' System.String@netstandard",
-        "expose:internal:'fullName' System.String@netstandard",
-        "expose:public:'.ctor(String,String)' System.String@netstandard",
-        "expose:public:'Assembly' System.String@netstandard",
-        "expose:public:'Display' System.String@netstandard",
-        "expose:public:'FullName' System.String@netstandard",
-        "expose:public:'Name' System.String@netstandard",
-        "expose:public:'Namespace' System.String@netstandard",
-        "expose:public:'Parse(String)' System.String@netstandard Umpire.Architecture.TypeRef",
-        "expose:public:'ToString()' System.String@netstandard",
-        "use System.ArgumentException@netstandard",
-        "use System.FormatException@netstandard",
-        "use System.Linq.Enumerable@netstandard",
-        "use System.Math@netstandard",
-        "use System.StringComparison@netstandard"
-      ]
-    },
-    {
       "ref": "Umpire.Kernels.ConstraintTypeArguments",
       "paths": ["Types/ConstraintTypeArguments.cs"],
       "tags": ["kind:class", "visibility:internal", "static"],

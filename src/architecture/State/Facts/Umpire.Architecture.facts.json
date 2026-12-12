@@ -2,7 +2,6 @@
   "version": 11,
   "id": {"project": "Umpire.Architecture"},
   "projectFile": "Umpire.Architecture.csproj",
-  "references": ["Umpire.Types"],
   "types": [
     {
       "ref": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",
@@ -164,10 +163,10 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.ArchType>",
-        "expose:public:'.ctor(TypeRef,IReadOnlyTagSet`1<TypeTag>,IReadOnlyList`1<Relation>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.Relation Umpire.Architecture.TypeRef@Umpire.Types Umpire.Architecture.TypeTag",
+        "expose:public:'.ctor(TypeRef,IReadOnlyTagSet`1<TypeTag>,IReadOnlyList`1<Relation>)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.Relation Umpire.Architecture.TypeRef Umpire.Architecture.TypeTag",
         "expose:public:'Relations' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.Relation",
         "expose:public:'Tags' Umpire.Architecture.IReadOnlyTagSet`1 Umpire.Architecture.TypeTag",
-        "expose:public:'Ref' Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:public:'Ref' Umpire.Architecture.TypeRef",
         "use Umpire.Architecture.ArchType"
       ]
     },
@@ -190,7 +189,7 @@
         "use System.Collections.Generic.KeyValuePair`2@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use Umpire.Architecture.Binding",
-        "use Umpire.Architecture.TypeRef@Umpire.Types"
+        "use Umpire.Architecture.TypeRef"
       ]
     },
     {
@@ -833,16 +832,16 @@
         "base System.Object@netstandard",
         "expose:internal:'IsUseOnlyEntry(ArchType)' System.Boolean@netstandard Umpire.Architecture.ArchType",
         "expose:public:'Is(ArchType,String)' System.Boolean@netstandard System.String@netstandard Umpire.Architecture.ArchType",
-        "expose:internal:'byRef' System.Collections.Generic.Dictionary`2@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:internal:'cache' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:internal:'Chain(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:internal:'Targets(ArchType,RelationKind)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.RelationKind Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:internal:'byRef' System.Collections.Generic.Dictionary`2@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
+        "expose:internal:'cache' System.Collections.Generic.Dictionary`2@netstandard System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TypeRef",
+        "expose:internal:'Chain(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
+        "expose:internal:'Targets(ArchType,RelationKind)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.RelationKind Umpire.Architecture.TypeRef",
         "expose:public:'.ctor(IEnumerable`1<ArchType>)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType",
-        "expose:public:'BaseArgs(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:public:'ChainArgs(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:public:'Of(ArchType)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:internal:'BaseOf(ArchType)' Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:internal:'Known(TypeRef)' Umpire.Architecture.ArchType Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:public:'BaseArgs(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
+        "expose:public:'ChainArgs(ArchType)' System.Collections.Generic.IEnumerable`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
+        "expose:public:'Of(ArchType)' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
+        "expose:internal:'BaseOf(ArchType)' Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
+        "expose:internal:'Known(TypeRef)' Umpire.Architecture.ArchType Umpire.Architecture.TypeRef",
         "use System.Collections.Generic.HashSet`1@netstandard",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Collections.Generic.List`1@netstandard",
@@ -925,7 +924,7 @@
         "use System.StringComparison@netstandard",
         "use Umpire.Architecture.Concept",
         "use Umpire.Architecture.SourceType",
-        "use Umpire.Architecture.TypeRef@Umpire.Types"
+        "use Umpire.Architecture.TypeRef"
       ]
     },
     {
@@ -1358,12 +1357,12 @@
       "relations": [
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.Relation>",
-        "expose:public:'.ctor(RelationKind,TypeRef,IReadOnlyList`1<TypeRef>,Access,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Access Umpire.Architecture.RelationKind Umpire.Architecture.TypeRef@Umpire.Types",
-        "expose:public:'Args' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:public:'.ctor(RelationKind,TypeRef,IReadOnlyList`1<TypeRef>,Access,String)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.Access Umpire.Architecture.RelationKind Umpire.Architecture.TypeRef",
+        "expose:public:'Args' System.Collections.Generic.IReadOnlyList`1@netstandard Umpire.Architecture.TypeRef",
         "expose:public:'Member' System.String@netstandard",
         "expose:public:'Access' Umpire.Architecture.Access",
         "expose:public:'Kind' Umpire.Architecture.RelationKind",
-        "expose:public:'Target' Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:public:'Target' Umpire.Architecture.TypeRef",
         "use Umpire.Architecture.Relation"
       ]
     },
@@ -1532,12 +1531,12 @@
         "base System.Object@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Architecture.SourceType>",
         "expose:public:'IsNested' System.Boolean@netstandard",
-        "expose:public:'Mentions(TypeRef)' System.Boolean@netstandard Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:public:'Mentions(TypeRef)' System.Boolean@netstandard Umpire.Architecture.TypeRef",
         "expose:public:'.ctor(ArchType,IReadOnlyList`1<String>)' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard Umpire.Architecture.ArchType",
         "expose:public:'Files' System.Collections.Generic.IReadOnlyList`1@netstandard System.String@netstandard",
         "expose:public:'File' System.String@netstandard",
         "expose:public:'Type' Umpire.Architecture.ArchType",
-        "expose:public:'Ref' Umpire.Architecture.TypeRef@Umpire.Types",
+        "expose:public:'Ref' Umpire.Architecture.TypeRef",
         "use System.Collections.Generic.IReadOnlyCollection`1@netstandard",
         "use System.Linq.Enumerable@netstandard",
         "use Umpire.Architecture.Relation",
@@ -2154,6 +2153,33 @@
         "use Umpire.Architecture.TagTerm",
         "use Umpire.Architecture.Traits.Struct",
         "use Umpire.Architecture.TypeTag+Kind"
+      ]
+    },
+    {
+      "ref": "Umpire.Architecture.TypeRef",
+      "paths": ["Types/TypeRef.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base System.Object@netstandard",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.TypeRef>",
+        "expose:internal:'NamespaceEnd(String)' System.Int32@netstandard System.String@netstandard",
+        "expose:internal:'Checked(String,String)' System.String@netstandard",
+        "expose:internal:'Separator' System.String@netstandard",
+        "expose:internal:'assembly' System.String@netstandard",
+        "expose:internal:'fullName' System.String@netstandard",
+        "expose:public:'.ctor(String,String)' System.String@netstandard",
+        "expose:public:'Assembly' System.String@netstandard",
+        "expose:public:'Display' System.String@netstandard",
+        "expose:public:'FullName' System.String@netstandard",
+        "expose:public:'Name' System.String@netstandard",
+        "expose:public:'Namespace' System.String@netstandard",
+        "expose:public:'Parse(String)' System.String@netstandard Umpire.Architecture.TypeRef",
+        "expose:public:'ToString()' System.String@netstandard",
+        "use System.ArgumentException@netstandard",
+        "use System.FormatException@netstandard",
+        "use System.Linq.Enumerable@netstandard",
+        "use System.Math@netstandard",
+        "use System.StringComparison@netstandard"
       ]
     },
     {
