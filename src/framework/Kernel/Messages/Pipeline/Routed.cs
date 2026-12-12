@@ -30,6 +30,6 @@ sealed class RoutedHandlers {
         Dictionary<Pipeline, List<RouteHandler>> handlers, Type message, IReadOnlyList<string> closeFailures) =>
         new(handlers.ToDictionary(
                 e => e.Key,
-                e => e.Key.Single ? HandlerSource.Nearest(e.Value, message) : (IReadOnlyList<RouteHandler>)e.Value),
+                e => e.Key.Single ? HandlerSource.Nearest(MessageTypes.ForOneHandler(e.Value, message), message) : (IReadOnlyList<RouteHandler>)e.Value),
             closeFailures);
 }

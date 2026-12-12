@@ -66,15 +66,15 @@ public sealed class PresenterCallTests {
     public sealed class BeepPresenter() : Presenter(null!), IIntegrationEventHandler<Beeped> {
         public int Beeps { get; private set; }
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Beeped> envelope) {
+        public Task<Result> HandleAsync(IEnvelope<Beeped> envelope) {
             if (envelope.Message.By == 0) {
                 throw new InvalidOperationException("broken");
             }
             if (envelope.Message.By < 0) {
-                return Task.FromResult<Result<Unit>>(new Error("beep.negative", "Negative."));
+                return Task.FromResult<Result>(new Error("beep.negative", "Negative."));
             }
             Beeps += envelope.Message.By;
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 }

@@ -49,8 +49,26 @@ public sealed class Pipelines {
             throw new ArgumentNullException(nameof(message));
         }
         return hubSteps.RunAsync(message, bus.Services, ct,
-            () => RunChainAsync<TResponse>(message, bus, ct),
+            async () => Combine<TResponse>(await RunChainAsync(message, bus, ct)),
             error => (Result<TResponse>)error);
+    }
+
+    internal Task<Result> PublishAsync(IMessage message, Bus bus, CancellationToken ct) {
+        if (message is null) {
+            throw new ArgumentNullException(nameof(message));
+        }
+        if (EnvelopeResults.HasResponse(message.GetType())) {
+            return WithNoValueAsync(PublishObjectAsync(message, bus, ct));
+        }
+        return hubSteps.RunAsync(message, bus.Services, ct,
+            async () => CombineReactions(await RunChainAsync(message, bus, ct)),
+            error => (Result)error);
+    }
+
+    static async Task<Result> WithNoValueAsync(Task<IMessageResult> typed) {
+        var result = await typed;
+        var plain = result.Error is { } error ? (Result)error : Result.Success;
+        return result is IEnvelopeResult { Envelope: { } envelope } ? plain.On(envelope) : plain;
     }
 
     internal Task<IMessageResult> PublishObjectAsync(object message, Bus bus, CancellationToken ct) {
@@ -89,6 +107,7 @@ public sealed class Pipelines {
         var exact = appTypes.Closed
             .Where(h => MessageScan.InModule(types, h))
             .SelectMany(h => MessageTypes.OfHandler(h).Select(m => new RouteHandler(m, h)))
+            .Where(r => MessageTypes.ResponseOf(r.Message) is null || MessageTypes.IsResponderOf(r))
             .SelectMany(r => OwnersOf(r).Where(p => p.Single).Select(p => new OwnedHandler(p, r)))
             .GroupBy(e => new PipelineMessage(e.Pipeline, e.Handler.Message))
             .Where(g => g.Select(e => e.Handler.Handler).Distinct().Count() > 1);
@@ -124,14 +143,22 @@ public sealed class Pipelines {
     async Task<IMessageResult> UntypedAsync<TResponse>(object message, Bus bus, CancellationToken ct) =>
         await PublishAsync((IMessage<TResponse>)message, bus, ct);
 
+    async Task<IMessageResult> UntypedReactionsAsync(object message, Bus bus, CancellationToken ct) =>
+        await PublishAsync((IMessage)message, bus, ct);
+
     Func<object, Bus, CancellationToken, Task<IMessageResult>> UntypedRun(Type message) {
-        var response = MessageTypes.ResponseOf(message) ?? throw new InvalidOperationException(
-            $"{message.FullName} is not a message, so the bus cannot publish it. A message implements IMessage<TResponse>.");
+        var response = MessageTypes.ResponseOf(message);
+        if (response is null) {
+            return message is { IsClass: true } && typeof(IMessage).IsAssignableFrom(message)
+                ? UntypedReactionsAsync
+                : throw new InvalidOperationException(
+                    $"{message.FullName} is not a message, so the bus cannot publish it. A message implements IMessage.");
+        }
         return (Func<object, Bus, CancellationToken, Task<IMessageResult>>)untyped.MakeGenericMethod(response)
             .CreateDelegate(typeof(Func<object, Bus, CancellationToken, Task<IMessageResult>>), this);
     }
 
-    async Task<Result<TResponse>> RunChainAsync<TResponse>(object message, Bus bus, CancellationToken ct) {
+    async Task<ChainRun> RunChainAsync(object message, Bus bus, CancellationToken ct) {
         var type = message.GetType();
         var chain = ChainOf(type);
         var handlers = RoutedOf(type).Final(type);
@@ -161,10 +188,21 @@ public sealed class Pipelines {
             envelopes[i] = envelope;
             continued[i] = envelope.State == EnvelopeState.Accepted && !envelope.EndedRun && !pipeline.Definition.EndsRun;
         }
-        return Combine<TResponse>(chain, envelopes, type);
+        return new ChainRun(chain, envelopes, type);
     }
 
-    static Result<TResponse> Combine<TResponse>(Chain chain, Envelope?[] envelopes, Type message) {
+    static Result CombineReactions(ChainRun run) {
+        var ran = run.Envelopes.OfType<Envelope>().ToList();
+        if (ran.Find(e => e.Error is not null) is { } failed) {
+            return ((Result)failed.Error!).On(failed);
+        }
+        return ran.Count > 0 ? Result.Success.On(ran[0]) : Result.Success;
+    }
+
+    static Result<TResponse> Combine<TResponse>(ChainRun run) {
+        var chain = run.Chain;
+        var envelopes = run.Envelopes;
+        var message = run.Message;
         var ran = envelopes.OfType<Envelope>().ToList();
         if (ran.Find(e => e.Error is not null) is { } failed) {
             return ((Result<TResponse>)failed.Error!).On(failed);

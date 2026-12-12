@@ -174,7 +174,7 @@ public sealed class LocalHostTests {
 
     public sealed record LoudPingRequest(string Name) : PingRequest(Name);
 
-    public sealed record NotARequest : IEvent;
+    public sealed record NotARequest : IMessage<Unit>;
 
     public sealed record SlowRequest : IRequest<SlowResponse>;
 

@@ -11,8 +11,8 @@ public sealed class GaugePresenter<T>(IBus bus)
     where T : struct, IGauge {
     public int Last { get; private set; }
 
-    public Task<Result<Unit>> HandleAsync(IEnvelope<GaugeRead> envelope) {
+    public Task<Result> HandleAsync(IEnvelope<GaugeRead> envelope) {
         Last = envelope.Message.Value;
-        return Task.FromResult<Result<Unit>>(Unit.Value);
+        return Task.FromResult(Result.Success);
     }
 }

@@ -50,8 +50,7 @@
         "use System.Guid@System.Runtime",
         "use System.Threading.CancellationToken@System.Runtime",
         "use System.TimeoutException@System.Runtime",
-        "use Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "use Umpire.Messages.Contracts.Unit@Umpire.Messages.Contracts"
+        "use Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts"
       ]
     },
     {

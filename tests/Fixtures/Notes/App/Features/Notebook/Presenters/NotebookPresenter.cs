@@ -24,15 +24,15 @@ public sealed class NotebookPresenter(IBus bus)
     public Task DeleteAsync(Guid id) => Run(Delete, async () =>
         (await Bus.Publish(new DeleteNoteRequest(id))).Error);
 
-    public Task<Result<Unit>> HandleAsync(IEnvelope<NoteCreated> envelope) {
+    public Task<Result> HandleAsync(IEnvelope<NoteCreated> envelope) {
         var created = envelope.Message;
         Notes = [.. Notes.Where(n => n.Id != created.NoteId), new NoteItem(created.NoteId, created.Title)];
-        return Task.FromResult<Result<Unit>>(Unit.Value);
+        return Task.FromResult(Result.Success);
     }
 
-    public Task<Result<Unit>> HandleAsync(IEnvelope<NoteDeleted> envelope) {
+    public Task<Result> HandleAsync(IEnvelope<NoteDeleted> envelope) {
         Notes = [.. Notes.Where(n => n.Id != envelope.Message.NoteId)];
-        return Task.FromResult<Result<Unit>>(Unit.Value);
+        return Task.FromResult(Result.Success);
     }
 
     async Task<Error?> Refresh() {

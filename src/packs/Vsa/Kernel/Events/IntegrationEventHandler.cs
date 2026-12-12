@@ -10,7 +10,7 @@ public abstract class IntegrationEventHandler<TEvent> : IIntegrationEventHandler
 
     public virtual int Priority => 0;
 
-    protected static Task<Result<Unit>> Done { get; } = Task.FromResult<Result<Unit>>(Unit.Value);
+    protected static Task<Result> Done { get; } = Task.FromResult(Result.Success);
 
-    public abstract Task<Result<Unit>> HandleAsync(IEnvelope<TEvent> envelope);
+    public abstract Task<Result> HandleAsync(IEnvelope<TEvent> envelope);
 }
