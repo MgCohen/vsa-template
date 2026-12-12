@@ -167,11 +167,11 @@ public sealed class Pipelines {
         }
         var ran = new HashSet<object>();
         foreach (var local in plan.Runs) {
-            await local.Pipeline.RunAsync(envelope, local.Handlers, ran);
+            await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, ran);
             if (local.Pipeline.Definition.AcrossScopes) {
-                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers), bus);
+                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers, local.Responder), bus);
             }
-            if (local.HasResponder) {
+            if (local.Responder is not null) {
                 run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun);
             }
             if (envelope.Error is { } error) {
@@ -209,6 +209,9 @@ public sealed class Pipelines {
         }
         if (run.FirstError is { } failed) {
             return ((Result<TResponse>)failed).On(envelope);
+        }
+        if (envelope.EndedRun && typeof(TResponse) == typeof(Unit)) {
+            return ((Result<TResponse>)(object)(Result<Unit>)Unit.Value).On(envelope);
         }
         return new Error(NoValueCode,
             $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder, "

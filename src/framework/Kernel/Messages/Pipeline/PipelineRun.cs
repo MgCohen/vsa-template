@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Umpire.Messages.Contracts;
 
 sealed class PipelineRun(
-    Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, HashSet<object> ran) {
+    Pipeline pipeline, MessageRoute route, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, HashSet<object> ran) {
     internal const string NoHandlerCode = "message.no_handler";
 
     internal async Task ExecuteAsync(Envelope envelope) {
@@ -66,11 +66,10 @@ sealed class PipelineRun(
 
     async Task<IMessageResult> HandleAsync(Envelope envelope) {
         var type = envelope.Message.GetType();
-        var hasResponse = EnvelopeResults.HasResponse(type);
         IMessageResult? response = null;
         var result = EnvelopeResults.Done(type);
         foreach (var handler in handlers) {
-            if (hasResponse && MessageTypes.IsResponderOf(handler)) {
+            if (handler == responder) {
                 response = await pipeline.CallAsync(handler, Resolve(handler, envelope), envelope);
                 continue;
             }

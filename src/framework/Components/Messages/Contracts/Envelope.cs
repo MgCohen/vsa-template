@@ -65,6 +65,8 @@ public abstract class Envelope : IEnvelope {
         Stage = EnvelopeStage.Waiting;
         Result = null;
         Error = null;
+        Exception = null;
+        handlerExceptions.Clear();
     }
 
     internal void AddHandlerException(Exception exception) => handlerExceptions.Add(exception);

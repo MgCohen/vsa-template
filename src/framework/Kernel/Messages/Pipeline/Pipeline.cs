@@ -15,6 +15,7 @@ public sealed class Pipeline {
     readonly IReadOnlyList<AfterHandledCall> afterHandled;
     readonly ConcurrentDictionary<Type, MessageRoute> routes = new();
     readonly ConcurrentDictionary<HandlerKey, IHandleCall> calls = new();
+    readonly ConcurrentDictionary<Type, OwnPlan> ownPlans = new();
     HandlerSource? own;
 
     internal Pipeline(PipelineDefinition definition, IServiceProvider services, IReadOnlyList<AfterHandledCall> globalAfterHandled) {
@@ -40,19 +41,26 @@ public sealed class Pipeline {
             throw new ArgumentNullException(nameof(message));
         }
         CheckReaches(message);
-        var source = own ??= OwnHandlers();
         var type = message.GetType();
-        var handlers = PublishPlan.Chosen(type, source.For(type), out var tie);
-        if (tie is not null) {
+        var plan = ownPlans.GetOrAdd(type, OwnPlanOf);
+        if (plan.Tie is { } tie) {
             throw new InvalidOperationException(tie);
         }
-        if (handlers.Count == 0 || (MessageTypes.ResponseOf(type) is not null && !handlers.Any(MessageTypes.IsResponderOf))) {
+        if (plan.NoHandler is { } text) {
             var missing = routes.GetOrAdd(type, Route).Create(message, CurrentEnvelope.Value, services, ct);
-            missing.Accept(EnvelopeResults.Failed(type,
-                new Error(PipelineRun.NoHandlerCode, PublishPlan.NoHandlerText(type, handlers, source.CloseFailures(type)))));
+            missing.Accept(EnvelopeResults.Failed(type, new Error(PipelineRun.NoHandlerCode, text)));
             return missing;
         }
-        return await RunAsync(message, services, ct, handlers, []);
+        return await RunAsync(message, services, ct, plan.Handlers, plan.Responder, []);
+    }
+
+    OwnPlan OwnPlanOf(Type type) {
+        var source = own ??= OwnHandlers();
+        var handlers = PublishPlan.Chosen(type, source.For(type), out var tie);
+        var responder = PublishPlan.ResponderOf(type, handlers);
+        var missing = tie is null && (handlers.Count == 0 || (MessageTypes.ResponseOf(type) is not null && responder is null));
+        return new(handlers, responder, tie,
+            missing ? PublishPlan.NoHandlerText(type, handlers, source.CloseFailures(type)) : null);
     }
 
     internal static Pipeline Standalone(PipelineDefinition definition, IServiceProvider services) {
@@ -62,10 +70,10 @@ public sealed class Pipeline {
 
     internal async Task<Envelope> RunAsync(
         object message, IServiceProvider scope, CancellationToken ct, IReadOnlyList<RouteHandler> handlers,
-        HashSet<object> ran) {
+        RouteHandler? responder, HashSet<object> ran) {
         CheckReaches(message);
         var envelope = routes.GetOrAdd(message.GetType(), Route).Create(message, CurrentEnvelope.Value, scope, ct);
-        await RunAsync(envelope, handlers, ran);
+        await RunAsync(envelope, handlers, responder, ran);
         return envelope;
     }
 
@@ -78,9 +86,10 @@ public sealed class Pipeline {
         }
     }
 
-    internal async Task RunAsync(Envelope envelope, IReadOnlyList<RouteHandler> handlers, HashSet<object> ran) {
+    internal async Task RunAsync(
+        Envelope envelope, IReadOnlyList<RouteHandler> handlers, RouteHandler? responder, HashSet<object> ran) {
         envelope.Restart();
-        var run = new PipelineRun(this, routes.GetOrAdd(envelope.Message.GetType(), Route), handlers, ran);
+        var run = new PipelineRun(this, routes.GetOrAdd(envelope.Message.GetType(), Route), handlers, responder, ran);
         await runner.RunAsync(envelope, run.ExecuteAsync);
     }
 

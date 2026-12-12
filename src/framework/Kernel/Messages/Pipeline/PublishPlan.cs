@@ -20,15 +20,16 @@ sealed class PublishPlan {
         if (tie is not null) {
             return new([], null, tie);
         }
+        var responder = ResponderOf(message, chosen);
         var placed = chosen
-            .Select(h => new PlacedHandler(ownerOf(h), h))
+            .Select(h => new Placement(ownerOf(h), h))
             .Where(p => p.Pipeline.Definition.Routes(message))
             .ToList();
         if (placed.Exists(p => p.Pipeline != fallback)) {
-            placed = [.. placed.Where(p => p.Pipeline != fallback)];
+            placed = [.. placed.Where(p => p.Pipeline != fallback || p.Handler == responder)];
         }
         var hasResponse = MessageTypes.ResponseOf(message) is not null;
-        if (placed.Count == 0 || (hasResponse && !placed.Exists(p => MessageTypes.IsResponderOf(p.Handler)))) {
+        if (placed.Count == 0 || (hasResponse && !placed.Exists(p => p.Handler == responder))) {
             return new([], NoHandlerText(message, found, closeFailures), null);
         }
         List<Pipeline> reached = [.. placed.Select(p => p.Pipeline).Distinct()];
@@ -39,10 +40,13 @@ sealed class PublishPlan {
             .Select(p => new LocalRun(
                 p,
                 [.. placed.Where(h => h.Pipeline == p).Select(h => h.Handler)],
-                hasResponse && placed.Exists(h => h.Pipeline == p && MessageTypes.IsResponderOf(h.Handler))))
+                placed.Find(h => h.Pipeline == p && h.Handler == responder)?.Handler))
             .ToList();
         return new(runs, null, null);
     }
+
+    internal static RouteHandler? ResponderOf(Type message, IReadOnlyList<RouteHandler> chosen) =>
+        MessageTypes.ResponseOf(message) is null ? null : chosen.FirstOrDefault(MessageTypes.IsResponderOf);
 
     internal static IReadOnlyList<RouteHandler> Chosen(Type message, IReadOnlyList<RouteHandler> found, out string? tie) {
         tie = null;
@@ -85,5 +89,5 @@ sealed class PublishPlan {
         return created.Count;
     }
 
-    sealed record PlacedHandler(Pipeline Pipeline, RouteHandler Handler);
+    sealed record Placement(Pipeline Pipeline, RouteHandler Handler);
 }
