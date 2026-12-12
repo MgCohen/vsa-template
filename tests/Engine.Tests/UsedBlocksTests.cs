@@ -8,14 +8,14 @@ namespace Engine.Tests;
 [Parallelizable(ParallelScope.Self)]
 public sealed class UsedBlocksTests {
     static readonly string[] webAppBlocks = [
-        Repo.Path("src", "framework", "Components", "Config"), Repo.Path("src", "framework", "Components", "Messages"),
-        Repo.Path("src", "framework", "Hosts", "Web"), Repo.Path("src", "framework", "Kernel"), Repo.Path("src", "libraries", "Types"),
+        Repo.Path("src", "framework", "Components", "Messages"), Repo.Path("src", "framework", "Hosts", "Web"),
+        Repo.Path("src", "framework", "Kernel"), Repo.Path("src", "libraries", "Config"), Repo.Path("src", "libraries", "Types"),
         Repo.Path("src", "packs", "Vsa"),
     ];
     static readonly string[] engineBlocks = [
-        Repo.Path("src", "architecture"), Repo.Path("src", "framework", "Components", "Config"),
-        Repo.Path("src", "framework", "Components", "Messages"), Repo.Path("src", "framework", "Hosts", "Console"),
-        Repo.Path("src", "framework", "Kernel"), Repo.Path("src", "libraries", "Types"), Repo.Path("src", "packs", "Vsa"),
+        Repo.Path("src", "architecture"), Repo.Path("src", "framework", "Components", "Messages"),
+        Repo.Path("src", "framework", "Hosts", "Console"), Repo.Path("src", "framework", "Kernel"),
+        Repo.Path("src", "libraries", "Config"), Repo.Path("src", "libraries", "Types"), Repo.Path("src", "packs", "Vsa"),
         Repo.Path("src", "tooling", "Files"),
     ];
     static BinIndex? index;
