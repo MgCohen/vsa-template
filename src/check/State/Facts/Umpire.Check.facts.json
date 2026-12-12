@@ -2,7 +2,7 @@
   "version": 11,
   "id": {"project": "Umpire.Check"},
   "projectFile": "Umpire.Check.csproj",
-  "references": ["Umpire.Architecture", "Umpire.Config", "Umpire.Kernels"],
+  "references": ["Umpire.Architecture", "Umpire.Config"],
   "types": [
     {
       "ref": "System.Diagnostics.CodeAnalysis.SuppressMessageAttribute@netstandard",
@@ -640,8 +640,8 @@
         "expose:public:'Of(UmpireConfig)' Umpire.Config.CheckOptions Umpire.Config.UmpireConfig@Umpire.Config",
         "use System.Linq.Enumerable@netstandard",
         "use Umpire.Config.ConfigKey@Umpire.Config",
+        "use Umpire.Config.OptionsTable@Umpire.Config",
         "use Umpire.Config.RootConfig",
-        "use Umpire.Config.UmpireConfigReads@Umpire.Kernels",
         "use Umpire.IO.PathText"
       ]
     },
@@ -742,9 +742,9 @@
         "expose:public:'State' System.String@netstandard",
         "expose:public:'Of(UmpireConfig)' Umpire.Config.StatePaths Umpire.Config.UmpireConfig@Umpire.Config",
         "use Umpire.Config.ConfigKey@Umpire.Config",
+        "use Umpire.Config.OptionsTable@Umpire.Config",
         "use Umpire.Config.RootConfig",
-        "use Umpire.Config.StateLayout",
-        "use Umpire.Config.UmpireConfigReads@Umpire.Kernels"
+        "use Umpire.Config.StateLayout"
       ]
     },
     {

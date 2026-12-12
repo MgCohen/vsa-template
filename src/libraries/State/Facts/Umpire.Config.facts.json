@@ -110,6 +110,25 @@
       ]
     },
     {
+      "ref": "Umpire.Config.OptionsTable",
+      "paths": ["Config/OptionsTable.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed"],
+      "relations": [
+        "base System.Object@netstandard",
+        "expose:public:'Flag(String,Boolean)' System.Boolean@netstandard System.String@netstandard",
+        "expose:internal:'NotValid(String)' System.InvalidOperationException@netstandard System.String@netstandard",
+        "expose:internal:'Find(String)' System.Object@netstandard System.String@netstandard",
+        "expose:internal:'.ctor(ConfigTable,String,String,String)' System.String@netstandard Umpire.Config.ConfigTable",
+        "expose:internal:'TomlText' System.String@netstandard",
+        "expose:internal:'name' System.String@netstandard",
+        "expose:internal:'options' System.String@netstandard",
+        "expose:internal:'source' System.String@netstandard",
+        "expose:public:'Text(String)' System.String@netstandard",
+        "expose:public:'Text(String,String)' System.String@netstandard",
+        "expose:internal:'table' Umpire.Config.ConfigTable"
+      ]
+    },
+    {
       "ref": "Umpire.Config.TomlCursor",
       "paths": ["Config/TomlCursor.cs"],
       "tags": [
@@ -235,6 +254,7 @@
         "expose:public:'Parse(String)' System.String@netstandard Umpire.Config.UmpireConfig",
         "expose:public:'Value(String)' System.String@netstandard",
         "expose:internal:'root' Umpire.Config.ConfigTable",
+        "expose:public:'Options()' Umpire.Config.OptionsTable",
         "expose:public:'Empty' Umpire.Config.UmpireConfig",
         "use System.Boolean@netstandard",
         "use System.Collections.Generic.List`1@netstandard",
@@ -247,8 +267,11 @@
         "use System.IO.Path@netstandard",
         "use System.Int64@netstandard",
         "use System.Linq.Enumerable@netstandard",
+        "use System.Reflection.MemberInfo@netstandard",
         "use System.StringComparer@netstandard",
         "use Umpire.Config.ConfigFloat",
+        "use Umpire.Config.ConfigKey",
+        "use Umpire.Config.IUmpireOptions",
         "use Umpire.Config.TomlReader"
       ]
     },
