@@ -45,7 +45,7 @@ public sealed class PipelineTests {
         Assert.That(envelope.Original.Damage, Is.EqualTo(5));
         Assert.That(envelope.Message.Damage, Is.EqualTo(4));
         Assert.That(Log, Is.EqualTo(new[] {
-            "handle:Strike:4:arena", "audit:StrikeCommand:Accepted", "after:StrikeCommand:Accepted:0:none",
+            "handle:Strike:4:arena", "after:StrikeCommand:Accepted:0:none", "audit:StrikeCommand:Accepted",
         }));
     }
 
@@ -56,7 +56,7 @@ public sealed class PipelineTests {
         Assert.That(result.IsSuccess, Is.False);
         Assert.That(result.Error?.Code, Is.EqualTo("arena.negative"));
         Assert.That(result.Envelope?.State, Is.EqualTo(EnvelopeState.Rejected));
-        Assert.That(Log, Is.EqualTo(new[] { "audit:StrikeCommand:Rejected", "after:StrikeCommand:Rejected:0:none" }));
+        Assert.That(Log, Is.EqualTo(new[] { "after:StrikeCommand:Rejected:0:none", "audit:StrikeCommand:Rejected" }));
     }
 
     [Test]
@@ -64,9 +64,9 @@ public sealed class PipelineTests {
         var result = await Sender.Publish(new ComboCommand(2, 3), default);
 
         Assert.That(result.Value, Is.EqualTo(4));
-        string[] strike = ["handle:Strike:2:arena", "audit:StrikeCommand:Accepted", "after:StrikeCommand:Accepted:1:ComboCommand"];
+        string[] strike = ["handle:Strike:2:arena", "after:StrikeCommand:Accepted:1:ComboCommand", "audit:StrikeCommand:Accepted"];
         Assert.That(Log, Is.EqualTo(strike.Concat(strike)
-            .Concat(["handle:Combo:4", "audit:ComboCommand:Accepted", "after:ComboCommand:Accepted:0:none"])));
+            .Concat(["handle:Combo:4", "after:ComboCommand:Accepted:0:none", "audit:ComboCommand:Accepted"])));
     }
 
     [Test]
@@ -76,8 +76,8 @@ public sealed class PipelineTests {
         Assert.That(result.Value, Is.EqualTo(10));
         Assert.That(Log, Is.EqualTo(new[] {
             "handle:Strike:10:arena", "counter",
-            "handle:Strike:0:arena", "audit:StrikeCommand:Accepted", "after:StrikeCommand:Accepted:1:StrikeCommand",
-            "audit:StrikeCommand:Accepted", "after:StrikeCommand:Accepted:0:none",
+            "handle:Strike:0:arena", "after:StrikeCommand:Accepted:1:StrikeCommand", "audit:StrikeCommand:Accepted",
+            "after:StrikeCommand:Accepted:0:none", "audit:StrikeCommand:Accepted",
         }));
     }
 
@@ -86,7 +86,7 @@ public sealed class PipelineTests {
         var error = Assert.ThrowsAsync<InvalidOperationException>(() => Sender.Publish(new FailCommand(), default));
 
         Assert.That(error!.Message, Is.EqualTo("The arena failed."));
-        Assert.That(Log, Is.EqualTo(new[] { "audit:FailCommand:Faulted", "after:FailCommand:Faulted:0:none" }));
+        Assert.That(Log, Is.EqualTo(new[] { "after:FailCommand:Faulted:0:none", "audit:FailCommand:Faulted" }));
     }
 
     [Test]
@@ -133,7 +133,7 @@ public sealed class PipelineTests {
         var result = await pipeline.SendAsync<int>(new StrikeCommand(5));
 
         Assert.That(result.Value, Is.EqualTo(4));
-        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:4:arena", "audit:StrikeCommand:Accepted", "after:StrikeCommand:Accepted:0:none" }));
+        Assert.That(Log, Is.EqualTo(new[] { "handle:Strike:4:arena", "after:StrikeCommand:Accepted:0:none", "audit:StrikeCommand:Accepted" }));
     }
 
     [Test]
@@ -169,7 +169,7 @@ public sealed class PipelineTests {
             .Publish(new UppercutCommand(), default);
 
         Assert.That(result.Value, Is.EqualTo(9));
-        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut", "audit:UppercutCommand:Accepted", "after:UppercutCommand:Accepted:0:none" }));
+        Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] { "handle:Uppercut", "after:UppercutCommand:Accepted:0:none", "audit:UppercutCommand:Accepted" }));
     }
 
     [Test]
@@ -182,7 +182,7 @@ public sealed class PipelineTests {
 
         Assert.That(result.Value, Is.EqualTo(1));
         Assert.That(app.Services.GetRequiredService<ArenaLog>().Lines, Is.EqualTo(new[] {
-            "handle:Feint", "audit:FeintCommand:Accepted", "after:FeintCommand:Accepted:0:none",
+            "handle:Feint", "after:FeintCommand:Accepted:0:none", "audit:FeintCommand:Accepted",
         }));
     }
 

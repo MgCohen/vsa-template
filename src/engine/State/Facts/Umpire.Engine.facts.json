@@ -3813,6 +3813,7 @@
         "implements Umpire.Messages.Handlers.IAfterCall@Umpire.Kernels",
         "expose:internal:'Findings(IEnvelope`1<JobOperation`1<TResult>>)' Operations.Commands.JobOperation`1 Operations.Domain.Shared.Finding System.Collections.Generic.IEnumerable`1@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts",
         "expose:public:'AfterAsync(IEnvelope`1<JobOperation`1<TResult>>,IMessageResult)' Operations.Commands.JobOperation`1 System.Threading.Tasks.Task@netstandard Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.IMessageResult@Umpire.Messages.Contracts",
+        "expose:public:'Priority' System.Int32@netstandard",
         "expose:public:'Scope' System.Nullable`1@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
         "use Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Operations.Domain.Shared.FindingSeverity",

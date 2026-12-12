@@ -58,4 +58,16 @@ public sealed class OperationHookTests {
         var findings = scope.ServiceProvider.GetRequiredService<OperationLog>().Findings;
         Assert.That(findings.Select(f => f.Message), Is.EqualTo(new[] { "FaultOperation could not run: The probe fails." }));
     }
+
+    [Test]
+    public async Task A_wider_each_publish_after_hook_that_throws_runs_before_the_record_hook_and_gives_one_finding() {
+        using var build = new EngineTestApp([.. RunEngineTests.EngineModules(), new OperationHooksModule(new HookCalls())]).Build();
+        await using var scope = build.Services.CreateAsyncScope();
+
+        Assert.ThrowsAsync<InvalidOperationException>(
+            () => scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Probes.LateHookOperation(), default));
+
+        var findings = scope.ServiceProvider.GetRequiredService<OperationLog>().Findings;
+        Assert.That(findings.Select(f => f.Message), Is.EqualTo(new[] { "LateHookOperation could not run: The late hook fails." }));
+    }
 }
