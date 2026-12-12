@@ -4,11 +4,11 @@
   <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire.Bundles.props" />
   <Import Project="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Umpire.Shared.props" />
 
-  <!-- The runtime projects and the definition projects (src/framework/, src/packs/, src/architecture/) ship in the bundle
+  <!-- The runtime projects and the definition projects (src/framework/, src/packs/, src/architecture/, src/check/) ship in the bundle
        packages of src/packages/ (Umpire.Bundles.props), so they are not packages. -->
   <PropertyGroup>
     <_UmpireProjectFolder>$([MSBuild]::MakeRelative('$(MSBuildThisFileDirectory)', '$(MSBuildProjectDirectory)').Replace('\', '/'))/</_UmpireProjectFolder>
-    <IsPackable Condition="$(_UmpireProjectFolder.StartsWith('src/framework/')) or $(_UmpireProjectFolder.StartsWith('src/packs/')) or $(_UmpireProjectFolder.StartsWith('src/architecture/')) or $(_UmpireProjectFolder.StartsWith('src/libraries/'))">false</IsPackable>
+    <IsPackable Condition="$(_UmpireProjectFolder.StartsWith('src/framework/')) or $(_UmpireProjectFolder.StartsWith('src/packs/')) or $(_UmpireProjectFolder.StartsWith('src/architecture/')) or $(_UmpireProjectFolder.StartsWith('src/check/')) or $(_UmpireProjectFolder.StartsWith('src/libraries/'))">false</IsPackable>
   </PropertyGroup>
 
   <!-- All build output goes to artifacts, so no bin/ or obj/ folder is next to the code (the standard .NET artifacts layout).
