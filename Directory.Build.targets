@@ -45,8 +45,15 @@
     <Compile Include="$(MSBuildThisFileDirectory)src/packages/Umpire/build/Polyfills~/*.cs" />
   </ItemGroup>
 
-  <!-- A bundle compiles the source files of its parts (src/packages/Directory.Build.targets). This target gives them. -->
-  <Target Name="UmpireSourceFiles" Returns="@(Compile->'%(FullPath)')" />
+  <!-- A bundle compiles the source files of its parts (src/packages/Directory.Build.targets). This target gives them. If the
+       part built before in the same build, its Compile items also hold the files that the build made in its obj folder (the
+       assembly attributes), and the bundle makes its own. So the target gives no file of the obj folder. -->
+  <Target Name="UmpireSourceFiles" Returns="@(_UmpireSourceFile)">
+    <ItemGroup>
+      <_UmpireSourceFile Include="@(Compile->'%(FullPath)')"
+                         Exclude="$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(BaseIntermediateOutputPath)'))**" />
+    </ItemGroup>
+  </Target>
 
   <!-- The pack takes the documentation file from bin/. The file is not there, so the pack does not take it. -->
   <Target Name="_UmpireKeepDocumentationFileInObj" AfterTargets="DocumentationProjectOutputGroup"
