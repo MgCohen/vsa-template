@@ -18,8 +18,12 @@ namespace Bus.Tests.Registration {
 
         [Test]
         public void A_check_level_that_is_not_known_fails() {
-            Assert.Throws<InvalidOperationException>(
+            var error = Assert.Throws<InvalidOperationException>(
                 () => MessageChecks.From(UmpireConfig.Parse("[umpire.messages]\nonly_default = \"loud\"\n")));
+
+            Assert.That(error!.Message, Is.EqualTo(
+                "The table [umpire.messages] of the TOML text does not fit MessageChecks: "
+                + "The value 'only_default' of MessageChecks is not valid."));
         }
 
         [Test]

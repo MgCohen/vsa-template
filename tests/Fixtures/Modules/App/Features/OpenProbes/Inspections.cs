@@ -9,6 +9,17 @@ public interface IInspected;
 [AutoClose]
 public sealed record Inspected : IMessage<string>, IInspected;
 
+public sealed record Examined : IMessage<string>, IInspected;
+
+public sealed class ExaminedResponder : IHandler<Examined, string> {
+    public TriggerScope? Scope => TriggerScope.EachPublish;
+
+    public int Priority => 0;
+
+    public Task<Result<string>> HandleAsync(IEnvelope<Examined> envelope) =>
+        Task.FromResult<Result<string>>(nameof(ExaminedResponder));
+}
+
 public sealed class InspectedResponder : IHandler<Inspected, string> {
     public TriggerScope? Scope => TriggerScope.EachPublish;
 
