@@ -74,13 +74,9 @@
       "tags": ["kind:class", "visibility:public", "static"],
       "relations": [
         "base System.Object@netstandard",
-        "expose:public:'AddEventHandlers(IServiceCollection,Type[])' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions System.Type@netstandard",
-        "use System.ArgumentNullException@netstandard",
-        "use System.Collections.IEnumerable@netstandard",
-        "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
+        "expose:public:'AddEventHandlers(IServiceCollection)' Microsoft.Extensions.DependencyInjection.IServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "use Umpire.Messages.Handlers.PipelineBuilder`1@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
-        "use Umpire.Vsa.Events.IIntegrationEventHandler`1",
         "use Umpire.Vsa.Events.IntegrationEvent"
       ]
     },
@@ -361,7 +357,8 @@
         "expose:public:'Run(OpState,Func`1<Task`1<Error>>)' System.Func`1@netstandard System.Threading.Tasks.Task@netstandard System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Error@Umpire.Messages.Contracts Umpire.Vsa.Presenters.OpState",
         "expose:public:'Priority' System.Int32@netstandard",
         "expose:public:'Scope' System.Nullable`1@netstandard Umpire.Messages.Contracts.TriggerScope@Umpire.Messages.Contracts",
-        "expose:internal:'RaiseChanged()' System.Void@netstandard",
+        "expose:public:'Show()' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
+        "expose:public:'Show(Result)' System.Threading.Tasks.Task`1@netstandard Umpire.Messages.Contracts.Result@Umpire.Messages.Contracts",
         "expose:public:'.ctor(IBus)' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "expose:public:'Bus' Umpire.Messages.Contracts.IBus@Umpire.Messages.Contracts",
         "attribute Umpire.Markers.AutoRegisterAttribute@Umpire.Kernels",
@@ -382,6 +379,7 @@
         "use System.String@netstandard",
         "use System.Type@netstandard",
         "use Umpire.Kernels.MarkedTypes@Umpire.Kernels",
+        "use Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "use Umpire.Messages.Handlers.PipelineBuilder@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineBuilder`1@Umpire.Kernels",
         "use Umpire.Messages.Handlers.PipelineServiceCollectionExtensions@Umpire.Kernels",
@@ -432,7 +430,6 @@
         "use Umpire.Vsa.Infrastructure.IRepository`2",
         "use Umpire.Vsa.Infrastructure.InMemoryRepository`2",
         "use Umpire.Vsa.Infrastructure.InMemoryStore`2",
-        "use Umpire.Vsa.Presenters.Presenter",
         "use Umpire.Vsa.Presenters.PresenterServiceCollectionExtensions",
         "use Umpire.Vsa.Requests.RequestHandlerServiceCollectionExtensions"
       ]

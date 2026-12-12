@@ -62,45 +62,61 @@ public interface IClock {
 }
 
 public sealed class UnitBaseEventTests : VsaUnitTest {
-    protected override IModuleProvider Modules => new FixedModules(new GoodModule(), new PingModule());
+    protected override IModuleProvider Modules => new FixedModules(new Lamp.LampModule());
 
     [Test]
-    public async Task An_event_that_runs_in_two_pipelines_is_recorded_one_time() {
-        Events.RunHandlers = true;
+    public async Task An_event_with_a_handler_and_a_presenter_runs_in_two_pipelines_and_is_recorded_one_time() {
         using var scope = Provider.CreateScope();
 
-        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Pinged());
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Lamp.Dimmed("blue"));
+
+        Assert.That(Provider.GetRequiredService<Lamp.LampLog>().Lines,
+            Is.EqualTo(new[] { "handler:blue", "after:blue", "after:blue", "presenter:blue" }));
+        Assert.That(Events.Published, Has.Count.EqualTo(1));
+    }
+}
+
+public sealed class UnitBaseAcrossScopesTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new Lamp.LampModule(), new DimmedAcrossScopesModule());
+
+    [Test]
+    public async Task A_narrow_catch_pipeline_across_scopes_records_the_event_one_time() {
+        using var first = Provider.CreateScope();
+        using var second = Provider.CreateScope();
+        using var joinedFirst = first.ServiceProvider.JoinRouter();
+        using var joinedSecond = second.ServiceProvider.JoinRouter();
+
+        await first.ServiceProvider.GetRequiredService<IBus>().Publish(new Lamp.Dimmed("blue"));
+        await Task.Delay(200);
 
         Assert.That(Events.Published, Has.Count.EqualTo(1));
     }
 }
 
-public sealed record Pinged : IntegrationEvent;
-
-public sealed class PingModule : Module {
+public sealed class DimmedAcrossScopesModule : Module {
     protected override void Configure(IServiceCollection services) =>
-        services.AddPipeline(new PipelineBuilder<Pinged>());
+        services.AddPipeline(new PipelineBuilder<Lamp.Dimmed>().AcrossScopes());
 }
 
 public sealed class UnitBasePresenterTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new Glow.GlowModule());
 
     [Test]
-    public async Task An_event_that_only_a_presenter_handles_is_held_when_the_handlers_do_not_run() {
+    public async Task An_event_that_only_a_presenter_handles_runs_the_presenter_and_is_recorded() {
         using var scope = Provider.CreateScope();
 
         await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Glowed());
 
-        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.Empty);
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.EqualTo(new[] { "presenter" }));
         Assert.That(Events.Published, Has.Count.EqualTo(1));
     }
 
     [Test]
-    public async Task An_end_of_the_run_in_the_event_pipeline_also_stops_the_presenter_pipeline() {
+    public async Task An_event_with_a_handler_and_a_presenter_runs_both_because_no_hold_stops_them() {
         using var scope = Provider.CreateScope();
 
         await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Flared());
 
-        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.Empty);
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.EqualTo(new[] { "handler", "presenter" }));
     }
 }
