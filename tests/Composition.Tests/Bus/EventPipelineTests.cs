@@ -50,9 +50,9 @@ public sealed class EventPipelineTests {
 
         public int Priority => 0;
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Heard> envelope) {
+        public Task<Result> HandleAsync(IEnvelope<Heard> envelope) {
             log.Lines.Add("handler");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 }

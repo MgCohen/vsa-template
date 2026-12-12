@@ -25,6 +25,13 @@ sealed class Bus(IServiceProvider services, Pipelines hub, ScopeContext context)
         return OnContext(() => hub.PublishAsync(message, this, ct));
     }
 
+    public Task<Result> Publish(IMessage message, CancellationToken ct = default) {
+        if (message is null) {
+            throw new ArgumentNullException(nameof(message));
+        }
+        return OnContext(() => hub.PublishAsync(message, this, ct));
+    }
+
     internal Task<IMessageResult> PublishObject(object message, CancellationToken ct = default) {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));

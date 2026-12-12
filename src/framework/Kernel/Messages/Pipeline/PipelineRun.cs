@@ -68,13 +68,13 @@ sealed class PipelineRun(
     async Task<IMessageResult> HandleAsync(Envelope envelope) {
         if (pipeline.Single) {
             if (handlers.Count == 0) {
-                return (Result<Unit>)new Error(NoHandlerCode, NoHandlerText(envelope));
+                return EnvelopeResults.Failed(envelope.Message.GetType(), new Error(NoHandlerCode, NoHandlerText(envelope)));
             }
             var handler = handlers[0];
             ran.Add(handler.Key);
             return await pipeline.CallAsync(handler, Resolve(handler, envelope), envelope);
         }
-        IMessageResult result = (Result<Unit>)Unit.Value;
+        var result = EnvelopeResults.Done(envelope.Message.GetType());
         foreach (var handler in handlers.Where(h => ran.Add(h.Key))) {
             var handled = await OneOfManyAsync(handler, envelope);
             if (!handled.IsSuccess && result.IsSuccess) {
@@ -91,7 +91,8 @@ sealed class PipelineRun(
                 + string.Join(" ", closeFailures)
                 + " Change the message, or change the constraints of the open handler."
             : $"{message.FullName} has no handler in the pipeline of {pipeline.Message.Name}. Add one handler for it: "
-                + $"a class that implements IHandler<{message.Name}, TResponse>, directly or through a handler base.";
+                + $"a class that implements IHandler<{message.Name}> or IHandler<{message.Name}, TResponse>, "
+                + "directly or through a handler base.";
     }
 
     async Task<IMessageResult> OneOfManyAsync(RouteHandler handler, Envelope envelope) {
@@ -100,7 +101,8 @@ sealed class PipelineRun(
         } catch (Exception e)
             when (e is not OperationCanceledException || !envelope.Cancellation.IsCancellationRequested) {
             envelope.AddHandlerException(e);
-            return (Result<Unit>)new Error(EnvelopeResults.FaultCode, $"{handler.Handler.Name} failed: {e.Message}");
+            return EnvelopeResults.Failed(
+                envelope.Message.GetType(), new Error(EnvelopeResults.FaultCode, $"{handler.Handler.Name} failed: {e.Message}"));
         }
     }
 

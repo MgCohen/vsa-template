@@ -31,15 +31,20 @@ public sealed class Pipeline {
 
     internal bool Single => Definition.SingleHandler;
 
-    public async Task<Result<TResult>> SendAsync<TResult>(object message, CancellationToken ct = default) {
+    public async Task<Result<TResult>> SendAsync<TResult>(object message, CancellationToken ct = default) =>
+        EnvelopeResults.Of<TResult>(await RunOwnAsync(message, ct));
+
+    public async Task<Result> SendAsync(IMessage message, CancellationToken ct = default) =>
+        EnvelopeResults.OfReactions(await RunOwnAsync(message, ct));
+
+    async Task<Envelope> RunOwnAsync(object message, CancellationToken ct) {
         if (message is null) {
             throw new ArgumentNullException(nameof(message));
         }
         var source = own ??= OwnHandlers();
         var found = source.For(message.GetType());
         var handlers = Single ? HandlerSource.Nearest(found, message.GetType()) : found;
-        var envelope = await RunAsync(message, services, ct, handlers, [], source.CloseFailures(message.GetType()));
-        return EnvelopeResults.Of<TResult>(envelope);
+        return await RunAsync(message, services, ct, handlers, [], source.CloseFailures(message.GetType()));
     }
 
     internal static Pipeline Standalone(PipelineDefinition definition, IServiceProvider services) {

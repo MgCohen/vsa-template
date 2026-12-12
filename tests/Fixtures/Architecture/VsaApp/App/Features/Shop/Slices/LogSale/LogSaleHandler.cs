@@ -5,5 +5,5 @@ using Umpire.Vsa.Events;
 using VsaApp.Features.Shop.Slices.Sell;
 
 sealed class LogSaleHandler : IntegrationEventHandler<Sold> {
-    public override Task<Result<Unit>> HandleAsync(IEnvelope<Sold> envelope) => Task.FromResult<Result<Unit>>(Unit.Value);
+    public override Task<Result> HandleAsync(IEnvelope<Sold> envelope) => Task.FromResult(Result.Success);
 }

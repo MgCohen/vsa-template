@@ -77,7 +77,7 @@ public sealed class BaseHandlerTests {
             .Build(services);
         Log.Lines.Clear();
 
-        await pipeline.SendAsync<Unit>(new CardChanged());
+        await pipeline.SendAsync(new CardChanged());
 
         Assert.That(Log.Lines, Is.EqualTo(new[] { "card", "both:card", "item" }));
     }
@@ -89,7 +89,7 @@ public sealed class BaseHandlerTests {
             .Build(services);
         Log.Lines.Clear();
 
-        await pipeline.SendAsync<Unit>(new SubCard());
+        await pipeline.SendAsync(new SubCard());
 
         Assert.That(Log.Lines, Is.EqualTo(new[] { "card", "both:card", "item" }));
     }
@@ -101,7 +101,7 @@ public sealed class BaseHandlerTests {
             .Build(services);
         Log.Lines.Clear();
 
-        await pipeline.SendAsync<Unit>(new CardChanged());
+        await pipeline.SendAsync(new CardChanged());
 
         Assert.That(Log.Lines, Is.EqualTo(new[] { "audit:CardChanged" }));
     }
@@ -129,7 +129,7 @@ public sealed class BaseHandlerTests {
             .Build(services);
         Log.Lines.Clear();
 
-        await pipeline.SendAsync<Unit>(new ZoneMoved());
+        await pipeline.SendAsync(new ZoneMoved());
 
         Assert.That(Log.Lines, Is.EqualTo(new[] { "zone", "base" }));
     }
@@ -251,14 +251,14 @@ public sealed class BaseHandlerTests {
     public sealed record SubCard : CardChanged;
 
     public sealed class ItemChangedHandler(Calls calls) : IntegrationEventHandler<ItemChanged> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<ItemChanged> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<ItemChanged> envelope) {
             calls.Lines.Add("item");
             return Done;
         }
     }
 
     public sealed class CardChangedHandler(Calls calls) : IntegrationEventHandler<CardChanged> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<CardChanged> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<CardChanged> envelope) {
             calls.Lines.Add("card");
             return Done;
         }
@@ -270,19 +270,19 @@ public sealed class BaseHandlerTests {
 
         public int Priority => 0;
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<ItemChanged> envelope) {
+        public Task<Result> HandleAsync(IEnvelope<ItemChanged> envelope) {
             calls.Lines.Add("both:item");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<CardChanged> envelope) {
+        public Task<Result> HandleAsync(IEnvelope<CardChanged> envelope) {
             calls.Lines.Add("both:card");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
     public sealed class Audit<TEvent>(Calls calls) : IntegrationEventHandler<TEvent> where TEvent : IntegrationEvent {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<TEvent> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<TEvent> envelope) {
             calls.Lines.Add($"audit:{typeof(TEvent).Name}");
             return Done;
         }
@@ -293,14 +293,14 @@ public sealed class BaseHandlerTests {
     public sealed record ZoneMoved : BaseChanged;
 
     public sealed class BaseChangedHandler(Calls calls) : IntegrationEventHandler<BaseChanged> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<BaseChanged> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<BaseChanged> envelope) {
             calls.Lines.Add("base");
             return Done;
         }
     }
 
     public sealed class ZoneMovedHandler(Calls calls) : IntegrationEventHandler<ZoneMoved> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<ZoneMoved> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<ZoneMoved> envelope) {
             calls.Lines.Add("zone");
             return Done;
         }

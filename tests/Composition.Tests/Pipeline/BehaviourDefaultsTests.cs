@@ -96,10 +96,10 @@ public sealed class BehaviourDefaultsTests {
     }
 
     public sealed class ProbeEventHandler : IntegrationEventHandler<Probed> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<Probed> envelope) => Done;
+        public override Task<Result> HandleAsync(IEnvelope<Probed> envelope) => Done;
     }
 
     public sealed class ProbePresenter() : Presenter(null!), IIntegrationEventHandler<Probed> {
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Probed> envelope) => Task.FromResult<Result<Unit>>(Unit.Value);
+        public Task<Result> HandleAsync(IEnvelope<Probed> envelope) => Task.FromResult(Result.Success);
     }
 }

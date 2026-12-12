@@ -90,7 +90,6 @@
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest,SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse>",
         "expose:public:'HandleAsync(IEnvelope`1<GetStatusRequest>)' SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusRequest SampleApp.Features.SampleModule.Slices.GetStatus.GetStatusResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
@@ -134,7 +133,6 @@
         "base Umpire.Vsa.Requests.RequestHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest,SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse>",
         "expose:public:'HandleAsync(IEnvelope`1<SampleActionRequest>)' SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionRequest SampleApp.Features.SampleModule.Slices.SampleAction.SampleActionResponse System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"
@@ -189,7 +187,6 @@
         "base Umpire.Vsa.Commands.CommandHandler`2@Umpire.Vsa<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "implements Umpire.Messages.Contracts.IBehaviour@Umpire.Messages.Contracts",
         "implements Umpire.Messages.Contracts.IHandler@Umpire.Messages.Contracts",
-        "implements Umpire.Messages.Contracts.IHandler`1@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand>",
         "implements Umpire.Messages.Contracts.IHandler`2@Umpire.Messages.Contracts<SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand,SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult>",
         "expose:public:'HandleAsync(IEnvelope`1<SampleChangeCommand>)' SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeCommand SampleApp.Features.SampleModule.Slices.SampleChange.SampleChangeResult System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IEnvelope`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "use System.Threading.Tasks.Task@System.Runtime"

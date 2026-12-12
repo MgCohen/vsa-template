@@ -13,7 +13,7 @@ public static class PipelineServiceCollectionExtensions {
         if (!MessageTypes.IsMessage(definition.Message)) {
             throw new ArgumentException(
                 $"{definition.Message.FullName} is not a message, so it has no pipeline on the bus. "
-                + "A pipeline type implements IMessage<TResponse>, or it is an open generic message type, for example IRequest<>.",
+                + "A pipeline type implements IMessage, or it is an open generic message type, for example IRequest<>.",
                 nameof(builder));
         }
         if (services.Any(d => d.ImplementationInstance is PipelineDefinition other && other.Overlaps(definition))) {

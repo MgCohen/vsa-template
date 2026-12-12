@@ -231,9 +231,9 @@ public sealed class HubStepTests {
     }
 
     sealed class ScoredHandler(HubLog log) : IntegrationEventHandler<Scored> {
-        public override Task<Result<Unit>> HandleAsync(IEnvelope<Scored> envelope) {
+        public override Task<Result> HandleAsync(IEnvelope<Scored> envelope) {
             log.Lines.Add("scored");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 
@@ -242,9 +242,9 @@ public sealed class HubStepTests {
 
         public int Priority => 0;
 
-        public Task<Result<Unit>> HandleAsync(IEnvelope<Scored> envelope) {
+        public Task<Result> HandleAsync(IEnvelope<Scored> envelope) {
             log.Lines.Add("audit");
-            return Task.FromResult<Result<Unit>>(Unit.Value);
+            return Task.FromResult(Result.Success);
         }
     }
 

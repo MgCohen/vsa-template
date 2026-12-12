@@ -14,6 +14,8 @@ public readonly record struct Result : IMessageResult {
     object? IMessageResult.Value => null;
 
     public static implicit operator Result(Error error) => new(error, null);
+
+    internal Result On(Envelope envelope) => new(Error, envelope);
 }
 
 public readonly record struct Result<T> : IMessageResult {

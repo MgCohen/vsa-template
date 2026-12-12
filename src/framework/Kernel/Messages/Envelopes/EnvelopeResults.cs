@@ -6,12 +6,23 @@ static class EnvelopeResults {
     internal const string FaultCode = "Fault";
 
     internal static IMessageResult Untyped(Envelope envelope) => envelope.State switch {
-        EnvelopeState.Rejected => ((Result<Unit>)envelope.Error!).On(envelope),
-        EnvelopeState.Faulted => ((Result<Unit>)new Error(FaultCode, envelope.Exception!.Message)).On(envelope),
+        EnvelopeState.Rejected => Failed(envelope.Message.GetType(), envelope.Error!, envelope),
+        EnvelopeState.Faulted => Failed(envelope.Message.GetType(), new Error(FaultCode, envelope.Exception!.Message), envelope),
         EnvelopeState.Accepted when envelope.Result is { } result => result,
         _ => throw new InvalidOperationException(
             $"Envelope {envelope.Id} is {envelope.State}, so it has no result."),
     };
+
+    internal static Result OfReactions(Envelope envelope) => Untyped(envelope) switch {
+        { Error: { } error } => ((Result)error).On(envelope),
+        _ => Result.Success.On(envelope),
+    };
+
+    internal static IMessageResult Done(Type message) =>
+        HasResponse(message) ? (Result<Unit>)Unit.Value : Result.Success;
+
+    internal static IMessageResult Failed(Type message, Error error) =>
+        HasResponse(message) ? (Result<Unit>)error : (Result)error;
 
     internal static Result<T> Of<T>(Envelope envelope) => envelope.State switch {
         EnvelopeState.Rejected => ((Result<T>)envelope.Error!).On(envelope),
@@ -24,4 +35,9 @@ static class EnvelopeResults {
         _ => throw new InvalidOperationException(
             $"Envelope {envelope.Id} is {envelope.State}, so it has no result."),
     };
+
+    static IMessageResult Failed(Type message, Error error, Envelope envelope) =>
+        HasResponse(message) ? ((Result<Unit>)error).On(envelope) : ((Result)error).On(envelope);
+
+    static bool HasResponse(Type message) => MessageTypes.ResponseOf(message) is not null;
 }
