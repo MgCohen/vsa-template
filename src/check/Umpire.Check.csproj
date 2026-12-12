@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The check logic: the compiled form of a definition (Rules/), the facts of a type (Types/), the answers of the rules on
+       plain data (Queries/) and the check-time path helpers (Paths/). The types keep their namespaces. The package
+       Umpire.Definition ships it with the definition API. The engine, the version check and the definition test base use it,
+       so they see the internals. It references the kernel only for the TOML read of the options (UmpireConfigReads.Get). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../architecture/Umpire.Architecture.csproj" />
+    <ProjectReference Include="../libraries/Config/Umpire.Config.csproj" />
+    <ProjectReference Include="../framework/Kernel/Umpire.Kernels.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Umpire.Engine" />
+    <InternalsVisibleTo Include="Umpire.Engine.Analyzer" />
+    <InternalsVisibleTo Include="Umpire.Engine.Versions" />
+    <InternalsVisibleTo Include="Umpire.Vsa.Testing.Unit" />
+    <InternalsVisibleTo Include="Engine.Tests" />
+    <InternalsVisibleTo Include="Architecture.Tests" />
+    <InternalsVisibleTo Include="Framework.Tests" />
+    <InternalsVisibleTo Include="Tests.Shared" />
+    <InternalsVisibleTo Include="Rules.Tests" />
+  </ItemGroup>
+  <!-- The check entry of this block: the engine checks it with this definition when a checked block uses it. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="Umpire.Architecture" Value="Umpire.Kernels.ComponentDefinition, Umpire.Kernels.Definition" />
+  </ItemGroup>
+</Project>

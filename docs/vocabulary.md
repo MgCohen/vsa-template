@@ -160,7 +160,7 @@ Each block kind has a concept record on the base `Block`. The record and the run
 | External | A part with no source: a DLL. Two origins: an Umpire DLL, with its facts and definition files, and a vendor DLL | `External`, `Part.IsExternal` |
 | Module class | The one class at the top of a module folder that inherits `Umpire.Kernels.Module`. It binds to the module part | `HasTypes<Umpire.Kernels.Module>().Exactly(1)` |
 | System assembly | A .NET assembly that the engine does not load from the app: `System.*`, `Microsoft.*`, `netstandard`, `mscorlib` | `BinDll.IsSystem` |
-| Queries | The answers of the rules on plain facts (`src/framework/Kernel/Definition/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `ContentCheck` |
+| Queries | The answers of the rules on plain facts (`src/check/Queries/`) | `PartOf` (which part), `DecisionFor` (allow or deny), `ContentCheck` |
 | Count | A rule statement that counts the types of a concept in each instance of a group, the types that take each type of a part, or the types that inherit a runtime type | `Has<T>()`, `HasTypes<T>()` |
 | Match | A rule statement that a type takes a type argument of a concept, in the same instance of a group | `Takes<T>().InSame<G>()` |
 
