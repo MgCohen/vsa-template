@@ -12,8 +12,6 @@ public sealed class BehaviourDefaultsTests {
         new ProbeValidator(),
         new ProbeBeforeHook(),
         new ProbeAfterHook(),
-        new ProbeBeforeStep(),
-        new ProbeAfterStep(),
     ];
 
     static readonly IBehaviour[] HandlerBases = [
@@ -93,14 +91,6 @@ public sealed class BehaviourDefaultsTests {
 
     public sealed class ProbeAfterHook : AfterHook<ProbeCommand> {
         public override Task AfterAsync(IEnvelope<ProbeCommand> envelope, IMessageResult outcome) => Task.CompletedTask;
-    }
-
-    public sealed class ProbeBeforeStep : BeforeStep {
-        public override Task<object> BeforeAsync(Envelope envelope) => Task.FromResult(envelope.Message);
-    }
-
-    public sealed class ProbeAfterStep : AfterStep {
-        public override Task AfterAsync(Envelope envelope) => Task.CompletedTask;
     }
 
     public sealed class ProbeCommandHandler : CommandHandler<ProbeCommand, int> {

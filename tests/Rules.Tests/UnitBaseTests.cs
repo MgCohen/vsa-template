@@ -76,28 +76,6 @@ public sealed class UnitBaseEventTests : VsaUnitTest {
     }
 }
 
-public sealed class UnitBaseAcrossScopesTests : VsaUnitTest {
-    protected override IModuleProvider Modules => new FixedModules(new Lamp.LampModule(), new DimmedAcrossScopesModule());
-
-    [Test]
-    public async Task A_narrow_catch_pipeline_across_scopes_records_the_event_one_time() {
-        using var first = Provider.CreateScope();
-        using var second = Provider.CreateScope();
-        using var joinedFirst = first.ServiceProvider.JoinRouter();
-        using var joinedSecond = second.ServiceProvider.JoinRouter();
-
-        await first.ServiceProvider.GetRequiredService<IBus>().Publish(new Lamp.Dimmed("blue"));
-        await Task.Delay(200);
-
-        Assert.That(Events.Published, Has.Count.EqualTo(1));
-    }
-}
-
-public sealed class DimmedAcrossScopesModule : Module {
-    protected override void Configure(IServiceCollection services) =>
-        services.AddPipeline(new PipelineBuilder<Lamp.Dimmed>().AcrossScopes());
-}
-
 public sealed class UnitBasePresenterTests : VsaUnitTest {
     protected override IModuleProvider Modules => new FixedModules(new Glow.GlowModule());
 

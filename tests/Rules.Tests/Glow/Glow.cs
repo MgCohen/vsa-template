@@ -33,6 +33,6 @@ public sealed class GlowPresenter(IBus bus, GlowLog log) : Presenter(bus), IInte
 
     public Task<Result> HandleAsync(IEnvelope<Flared> envelope) {
         log.Lines.Add("presenter");
-        return Task.FromResult(Result.Success);
+        return Show();
     }
 }

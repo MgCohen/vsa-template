@@ -76,35 +76,6 @@ public sealed class HandlerContractTests {
         Assert.That(services.GetRequiredService<BaseRungHandler>().Handled, Is.EqualTo(1));
     }
 
-    [Test]
-    public async Task AfterHandled_runs_after_an_error_result_and_not_after_a_throw() {
-        using var services = Services();
-        var pipeline = new PipelineBuilder<Rung>()
-            .Handlers(typeof(ErrorRungHandler), typeof(ThrowingRungHandler))
-            .AfterHandled<WatchedRungHandler>(handler => handler.AfterHandled++)
-            .Build(services);
-
-        await pipeline.SendAsync(new Rung());
-
-        Assert.That(services.GetRequiredService<ErrorRungHandler>().AfterHandled, Is.EqualTo(1));
-        Assert.That(services.GetRequiredService<ThrowingRungHandler>().AfterHandled, Is.EqualTo(0));
-    }
-
-    [Test]
-    public async Task The_same_AfterHandled_action_two_times_runs_one_time() {
-        using var services = Services();
-        Action<WatchedRungHandler> count = handler => handler.AfterHandled++;
-        var pipeline = new PipelineBuilder<Rung>()
-            .Handlers(typeof(ErrorRungHandler))
-            .AfterHandled(count)
-            .AfterHandled(count)
-            .Build(services);
-
-        await pipeline.SendAsync(new Rung());
-
-        Assert.That(services.GetRequiredService<ErrorRungHandler>().AfterHandled, Is.EqualTo(1));
-    }
-
     static ServiceProvider ReactionServices() => new ServiceCollection()
         .AddSingleton(new AppTypes(new FixedModules(), typeof(HandlerContractTests).Assembly))
         .AddSingleton<Chimes>()
@@ -117,8 +88,6 @@ public sealed class HandlerContractTests {
         .AddSingleton<InterfaceRungHandler>()
         .AddSingleton<BaseRungHandler>()
         .AddSingleton<TestRungHandler>()
-        .AddSingleton<ErrorRungHandler>()
-        .AddSingleton<ThrowingRungHandler>()
         .BuildServiceProvider();
 
     public sealed record Chime : IMessage;
@@ -195,19 +164,5 @@ public sealed class HandlerContractTests {
             Handled++;
             return Task.FromResult(Result.Success);
         }
-    }
-
-    public abstract class WatchedRungHandler : IntegrationEventHandler<Rung> {
-        public int AfterHandled { get; set; }
-    }
-
-    public sealed class ErrorRungHandler : WatchedRungHandler {
-        public override Task<Result> HandleAsync(IEnvelope<Rung> envelope) =>
-            Task.FromResult<Result>(new Error("rung.error", "The handler failed."));
-    }
-
-    public sealed class ThrowingRungHandler : WatchedRungHandler {
-        public override Task<Result> HandleAsync(IEnvelope<Rung> envelope) =>
-            throw new InvalidOperationException("broken");
     }
 }

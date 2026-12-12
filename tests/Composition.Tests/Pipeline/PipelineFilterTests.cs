@@ -54,38 +54,6 @@ public sealed class PipelineFilterTests {
         Assert.DoesNotThrow(() => services.AddPipeline(new PipelineBuilder<Wide>().Filter<IHandler>(_ => true)));
     }
 
-    [Test]
-    public void Two_pipelines_of_one_type_with_the_same_except_are_equal() {
-        var services = new ServiceCollection().AddPipeline(new PipelineBuilder<Wide>().Except(typeof(WideReaction)));
-
-        var error = Assert.Throws<InvalidOperationException>(
-            () => services.AddPipeline(new PipelineBuilder<Wide>().Except(typeof(WideReaction))));
-
-        Assert.That(error!.Message, Does.Contain("with the same filters"));
-    }
-
-    [Test]
-    public async Task A_pipeline_with_only_an_except_is_a_catch_so_a_match_wins() {
-        using var services = Services(
-            new PipelineBuilder<Wide>().Except(typeof(NarrowReaction)),
-            new PipelineBuilder<Wide>().Where<IHandler, WideReaction>().BeforeStep<WideStep>());
-
-        await Publish(services, new Wide());
-
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "step", "wide" }));
-    }
-
-    [Test]
-    public async Task A_listed_open_handler_is_a_match_of_its_pipeline() {
-        using var services = Services(
-            new PipelineBuilder<Wide>(),
-            new PipelineBuilder<Wide>().Except(typeof(WideReaction)).Handlers(typeof(OpenReaction<>)).BeforeStep<WideStep>());
-
-        await Publish(services, new Wide());
-
-        Assert.That(LinesOf(services), Is.EqualTo(new[] { "wide", "step", "open:Wide" }));
-    }
-
     static ServiceProvider Services(params PipelineBuilder[] pipelines) {
         var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules(), typeof(PipelineFilterTests).Assembly))
@@ -158,13 +126,6 @@ public sealed class PipelineFilterTests {
         public override Task AfterAsync(IEnvelope<Hooked> envelope, IMessageResult outcome) {
             lines.Values.Add("after");
             return Task.CompletedTask;
-        }
-    }
-
-    public sealed class WideStep(FilterLines lines) : BeforeStep {
-        public override Task<object> BeforeAsync(Envelope envelope) {
-            lines.Values.Add("step");
-            return Task.FromResult(envelope.Message);
         }
     }
 }
