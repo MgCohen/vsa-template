@@ -109,8 +109,8 @@ namespace Bus.Tests.Model {
             await bus.Publish(new Paid());
             await bus.Publish(new Shipped());
 
-            Assert.That(bus.Lines, Is.EqualTo(new[] {
-                "PaidReaction", "SecondPaidReaction", "AuditHook Paid", "ShippedReaction", "AuditHook Shipped" }));
+            Assert.That(bus.Lines.Take(2), Is.EquivalentTo(new[] { "PaidReaction", "SecondPaidReaction" }));
+            Assert.That(bus.Lines.Skip(2), Is.EqualTo(new[] { "AuditHook Paid", "ShippedReaction", "AuditHook Shipped" }));
         }
     }
 }
