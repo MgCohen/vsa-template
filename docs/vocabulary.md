@@ -171,9 +171,12 @@ Each block kind has a concept record on the base `Block`. The record and the run
 | Kind | Always "kind of X": one of a fixed set of shapes of X. Write the noun: block kind, module kind, message kind, rule kind | `Add<Kind>Handlers`, the block kind records, `Feature`, `Plugin` |
 | Message kind | Command, request or event | `ICommand<T>`, `IRequest<T>`, `IntegrationEvent` |
 | Message role | The place of a type in one message kind: contract, handler or hook. A role part binds by its base type | The abstract concepts `Contract`, `Handler`, `Hook`; the parts `Requests.Contracts`, `Commands.Handlers`, `Hooks` |
-| Bus | The one way in for each message: publish and subscribe, one for each scope | `IBus` |
-| Publish | Give a message to the chain of pipelines of its type. A pipeline with one handler gives the value | `IBus.Publish` |
-| Pipeline step | A Before or After stage of one pipeline, for each message of that pipeline | `BeforeStep`, `AfterStep`, `BeforeStep<T>`, `AfterStep<T>` |
+| Bus | The router of each message: it owns the pipelines and the behaviours, one for each scope | `IBus` |
+| Publish | Give a message to the bus. The bus runs it in each pipeline of its handlers. The responder gives the value | `IBus.Publish` |
+| Behaviour | A class that the bus runs for a message: a handler, a validator or a hook | `IBehaviour` |
+| Responder | The one handler of a message that gives its response | `IHandler<TMessage, TResponse>` |
+| Reaction | A handler with no response. A message has any number of them | `IHandler<TMessage>` |
+| Trigger scope | When a validator or a hook runs: around each handler, one time in each pipeline, or one time for each publish | `TriggerScope` |
 | Hook | A Before or After hook of a message type, for each message kind. It is in its own slice | `BeforeHook<T>`, `AfterHook<T>`; the part `Hooks` |
 
 ## Engine terms

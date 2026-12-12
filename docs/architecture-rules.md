@@ -335,11 +335,22 @@ public sealed class CreateNotePublisherTests : VsaUnitTest {
 | Service | Default | Seed or replace |
 |---|---|---|
 | `IRepository<T, TId>` | `InMemoryRepository<T, TId>` | `Repository<T, TId>().With(...)` |
-| The events | `RecordedEvents` (`Events`): a reaction of `IntegrationEvent` records each event one time for each publish. The event handlers and the presenters run | `Mock<IBus>()` replaces the whole bus |
+| The events | `RecordedEvents` (`Events`): the reaction `RecordEvents` records each event one time for each publish. Each handler of each scanned module runs | `Mock<IBus>()` replaces the whole bus. Then `Events` records nothing |
 | `ILogger<T>` | Logging with no output | `services.AddLogging(...)` (the test base has ASP.NET Core) |
 | Other services | None | `Mock<T>()` |
 
 `Handle` needs the request handler in a module of the app, else the `LocalHost` stops with "does not expose" the request. `Send` finds the one handler in the assembly of the command. If the handler sends other commands, add `Mock<IBus>()` in `Configure`, and give the result of each command.
+
+A handler whose service the test host cannot make gives a fault result of `Publish`, not a throw.
+
+The reaction `RecordEvents` makes four differences between a unit test and the app (`tests/Rules.Tests/LampTests.cs`):
+
+| Case | Unit test | App |
+|---|---|---|
+| An event with no other handler | Success, and the event is recorded | The error `message.no_handler` |
+| An event with only a presenter | The event pipeline runs its validators and hooks | No event validator and no event hook run |
+| A hook of the scope `EachHandler` | It runs one more time, around `RecordEvents` | It runs one time |
+| A reject, a before hook | A rejected event is not recorded. The record holds the message after the before hooks | Not applicable |
 
 Add or replace services before the app starts. After the start, the test services are read-only, and a change fails.
 

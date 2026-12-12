@@ -69,7 +69,7 @@ The router obeys these rules:
 - A presenter constructor does not publish.
 - The module handlers of an event run first, in the event pipeline. The presenters run after them, in the presenter pipeline. The handlers in one pipeline have no order.
 - The event pipeline runs only if the event has a module event handler. An event with only presenters does not reach the event pipeline, so its event validators and event hooks do not run. The presenter pipeline refuses each behaviour that is not a presenter.
-- If the event pipeline runs, a rejection or an `EndRun` there (a validator or a `BeforeHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
+- If the event pipeline runs, a rejection there (a validator or a `BeforeHook`) stops the presenter pipeline, so no presenter of any scope gets that event. An error or a throw of a module event handler does not stop it.
 - An event with a module event handler and a presenter runs its event hooks one time, in the event pipeline.
 - A presenter handler raises `Changed` with `return Show();` after it changes its state. A handler that throws does not reach `Show()`, so a view does not render a state that a throw left half changed.
 - A presenter handler that does not return `Show()` or `Show(error)` gives no update and no error. No check finds this yet.
