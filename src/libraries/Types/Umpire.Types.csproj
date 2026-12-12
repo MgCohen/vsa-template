@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The type operations below the kernel and the definition API: the load-safe type read, the closed generic base, the close
-       of an open generic and TypeRef. It references no project. It is a portable layer, so it targets netstandard2.0. -->
+  <!-- The type operations below the kernel and the definition API: the load-safe type read, the closed generic base and the
+       close of an open generic. It references no project. It is a portable layer, so it targets netstandard2.0. -->
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
     <Description>The type operations of Umpire.</Description>
