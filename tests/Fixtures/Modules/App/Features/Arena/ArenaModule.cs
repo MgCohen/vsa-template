@@ -9,10 +9,6 @@ using Umpire.Kernels;
 public sealed class ArenaModule : Module {
     protected override void Configure(IServiceCollection services) {
         services.AddSingleton<ArenaLog>();
-        services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>))
-            .SingleHandler()
-            .EndsRun()
-            .BeforeStep<TagStep>()
-            .AfterStep<AuditStep>());
+        services.AddPipeline(new PipelineBuilder(typeof(ArenaCommand<>)));
     }
 }
