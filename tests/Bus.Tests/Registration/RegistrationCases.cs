@@ -136,13 +136,30 @@ namespace Bus.Tests.Registration.G3Tie {
     }
 }
 
+namespace Bus.Tests.Registration.G3Distance {
+    using Umpire.Kernels;
+    using Umpire.Messages.Contracts;
+
+    public sealed class G3DistanceModule : Module;
+
+    public interface IFar : IMessage;
+
+    public interface IMiddle : IFar;
+
+    public interface INear : IMessage;
+
+    public sealed record Spread : IMiddle, INear;
+
+    public sealed class SpreadReaction : Reaction<Spread> {
+        public override Task<Result> HandleAsync(IEnvelope<Spread> envelope) => Task.FromResult(Result.Success);
+    }
+}
+
 namespace Bus.Tests.Registration.G5 {
     using Umpire.Kernels;
     using Umpire.Messages.Contracts;
 
     public sealed class G5Module : Module;
-
-    public interface IOther : IMessage;
 
     public sealed record Ticked : IMessage;
 
