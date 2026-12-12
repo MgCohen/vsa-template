@@ -1,6 +1,6 @@
 namespace Till.Slices.Put;
 
 using Till.Domain.Shared;
-using Umpire.Vsa.Commands;
+using Umpire.Messages.Contracts;
 
 public sealed record PutCommand<T>(int Amount) : ICommand<int> where T : struct, IAmount;

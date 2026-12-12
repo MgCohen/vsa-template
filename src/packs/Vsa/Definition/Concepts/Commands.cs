@@ -1,6 +1,7 @@
 namespace Umpire.Vsa.Definition;
 
 using Umpire.Architecture;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Commands;
 
 public record Commands : Layer {

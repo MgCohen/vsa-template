@@ -328,7 +328,7 @@
         "expose:internal:'services' Microsoft.Extensions.DependencyInjection.ServiceCollection@Microsoft.Extensions.DependencyInjection.Abstractions",
         "expose:public:'Provider' System.IServiceProvider@System.ComponentModel",
         "expose:public:'Handle(IRequest`1<TResponse>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.IRequest`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
-        "expose:public:'Send(ICommand`1<TResult>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts Umpire.Vsa.Commands.ICommand`1@Umpire.Vsa",
+        "expose:public:'Send(ICommand`1<TResult>,CancellationToken)' System.Threading.CancellationToken@System.Runtime System.Threading.Tasks.Task`1@System.Runtime Umpire.Messages.Contracts.ICommand`1@Umpire.Messages.Contracts Umpire.Messages.Contracts.Result`1@Umpire.Messages.Contracts",
         "expose:internal:'HandledMessage(Type,Type)' System.Type@System.Runtime",
         "expose:internal:'HandlerOf(Type,Type)' System.Type@System.Runtime",
         "expose:public:'CreateServices()' System.Void@System.Runtime",

@@ -1,6 +1,7 @@
 using Facts.Infrastructure;
 using Tests.Shared;
 using Umpire.Architecture;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
 
 namespace Engine.Tests;
@@ -14,7 +15,7 @@ public sealed class EmbeddedPdbTests {
     public void The_shipped_assembly_gives_the_source_path_of_each_type_under_the_mapped_root() {
         var sources = Engine.Tests.PdbSources.Sources([VsaBundle]);
 
-        Assert.That(sources["Umpire.Vsa.Commands.ICommand`1"].File,
+        Assert.That(sources["Umpire.Vsa.Commands.CommandHandler`2"].File,
             Does.StartWith("/_/packs/Vsa/Kernel/Commands/"));
     }
 
@@ -52,9 +53,9 @@ public sealed class EmbeddedPdbTests {
 
     [Test]
     public void A_type_of_the_shipped_assembly_binds_to_the_body_of_its_kernel_block() {
-        var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Commands.ICommand`1"];
+        var source = Engine.Tests.PdbSources.Sources([VsaBundle])["Umpire.Vsa.Commands.CommandHandler`2"];
         var type = new SourceType(
-            new ArchType(new TypeRef("Umpire.Vsa.Commands.ICommand`1", "Umpire.Vsa"), new TagSet<TypeTag>().ToReadOnly(), []), [source.File]);
+            new ArchType(new TypeRef("Umpire.Vsa.Commands.CommandHandler`2", "Umpire.Vsa"), new TagSet<TypeTag>().ToReadOnly(), []), [source.File]);
 
         var bound = new ResolvedDefinition(new VsaDefinition()).Place([type], Path.GetFullPath("Demo")).Of(type.Ref.FullName);
 

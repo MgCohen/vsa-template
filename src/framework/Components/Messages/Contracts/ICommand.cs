@@ -1,6 +1,4 @@
-namespace Umpire.Vsa.Commands;
-
-using Umpire.Messages.Contracts;
+namespace Umpire.Messages.Contracts;
 
 public interface ICommand;
 

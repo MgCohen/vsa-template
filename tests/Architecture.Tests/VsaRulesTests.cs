@@ -3,6 +3,7 @@ namespace EngineCore.Tests;
 using Umpire.Architecture;
 using global::Tests.Shared;
 using Umpire.Kernels.Blocks;
+using Umpire.Messages.Contracts;
 using Umpire.Vsa.Definition;
 
 public sealed class VsaRulesTests {
@@ -151,7 +152,7 @@ public sealed class VsaRulesTests {
         Assert.That(kind.IsAssignableTo(typeof(Layer)), Is.False);
     }
 
-    [TestCase("/_/packs/Vsa/Kernel/Commands/ICommand.cs", "Commands", "Kernel")]
+    [TestCase("/_/framework/Components/Messages/Contracts/ICommand.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("/_/packs/Vsa/Kernel/Commands/CommandHandler.cs", "Commands", "Kernel")]
     [TestCase("/_/framework/Components/Messages/Contracts/Envelope.cs", "MessagesParts.Contracts", "MessagesComponent")]
     [TestCase("C:/repo/packs/Vsa/Kernel/Domain/Entity.cs", "Domain", "Kernel")]
@@ -178,9 +179,9 @@ public sealed class VsaRulesTests {
     }
 
     [Test]
-    public void A_domain_use_of_a_request_sender_in_the_VSA_runtime_DLL_is_denied() {
+    public void A_domain_use_of_a_command_type_in_the_VSA_runtime_DLL_is_denied() {
         var block = Path.GetFullPath("Demo");
-        var sender = TestTypes.Of("Umpire.Vsa.Commands.ICommand`1", "Umpire.Vsa", "/_/packs/Vsa/Kernel/Commands/ICommand.cs");
+        var sender = TestTypes.Of("Umpire.Vsa.Commands.CommandHandler`2", "Umpire.Vsa", "/_/packs/Vsa/Kernel/Commands/CommandHandler.cs");
         var order = AppType(block, "Demo.Features.Shop.Domain.Order", "App/Features/Shop/Domain/Order.cs").Mentioning(sender);
 
         var bindings = Resolved.Place([order, sender], block);

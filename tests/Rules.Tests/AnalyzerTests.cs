@@ -4,6 +4,7 @@ using CodeCheck.Slices.CheckCode;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
+using Umpire.Messages.Contracts;
 using UmpireEngine;
 
 sealed class AllRulesTest : CSharpAnalyzerTest<EngineAnalyzer, DefaultVerifier>;
@@ -41,7 +42,7 @@ static class Analyzer {
         Type[] layers = [typeof(Umpire.Messages.Contracts.IMessage<>), typeof(Umpire.Messages.Contracts.IRequest<>), typeof(Umpire.Vsa.Events.IntegrationEvent),
             typeof(Umpire.Vsa.Events.IntegrationEventHandler<>), typeof(Umpire.Messages.Contracts.IResponse), typeof(Umpire.Vsa.Presenters.Presenter), typeof(Umpire.Kernels.Module), typeof(Umpire.Vsa.VsaKernel),
             typeof(Microsoft.Extensions.DependencyInjection.IServiceCollection), typeof(Umpire.Vsa.Commands.CommandHandler<,>),
-            typeof(Umpire.Messages.Contracts.IHandler), typeof(Umpire.Vsa.Commands.ICommand<>),
+            typeof(Umpire.Messages.Contracts.IHandler), typeof(Umpire.Messages.Contracts.ICommand<>),
             typeof(Umpire.Vsa.Definition.VsaDefinition), typeof(Umpire.Kernels.PackDefinition), typeof(Umpire.Architecture.Definition)];
         foreach (var type in layers) {
             test.TestState.AdditionalReferences.Add(MetadataReference.CreateFromFile(type.Assembly.Location));
