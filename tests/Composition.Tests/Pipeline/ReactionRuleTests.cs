@@ -1,5 +1,6 @@
 namespace Composition.Tests.Pipeline;
 
+using Composition.Tests.Pipeline.OnlyReactions;
 using Microsoft.Extensions.DependencyInjection;
 using Umpire.Kernels;
 using Umpire.Messages.Contracts;
@@ -83,11 +84,43 @@ public sealed class ReactionRuleTests {
     }
 
     [Test]
-    public void A_reaction_to_a_type_that_is_not_a_message_stops_the_pipeline_build() {
-        var error = Assert.Throws<InvalidOperationException>(
-            () => new PipelineBuilder<Rang>().Handlers(typeof(IReactsToText)));
+    public void A_reaction_to_a_type_that_is_not_a_message_is_a_handler_of_the_pipeline() {
+        Assert.DoesNotThrow(() => new PipelineBuilder<Rang>().Handlers(typeof(IReactsToText)));
+    }
 
-        Assert.That(error!.Message, Does.StartWith($"{typeof(IReactsToText).FullName} reacts to String, which is not a message."));
+    [Test]
+    public void A_message_with_an_int_response_and_only_a_reaction_stops_the_start_with_no_one_handler_pipeline() {
+        using var services = new ServiceCollection()
+            .AddSingleton(new AppTypes(new FixedModules(new OnlyReactionsModule())))
+            .AddPipeline(new PipelineBuilder<Counted>().Handlers(typeof(ICountedReaction)))
+            .BuildServiceProvider();
+
+        var error = Assert.Throws<InvalidOperationException>(() => MessageStart.Check(services));
+
+        Assert.That(error!.Message, Does.StartWith(
+            $"{typeof(ICountedReaction).FullName} handles Counted, which returns Int32, and no pipeline with one handler runs Counted"));
+    }
+
+    [Test]
+    public async Task A_command_published_as_a_message_gives_a_result_with_its_envelope() {
+        using var services = Services(new PipelineBuilder(typeof(ICommand<>)).SingleHandler().Handlers(typeof(AddHandler)));
+        using var scope = services.CreateScope();
+
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish((IMessage)new Add());
+
+        Assert.That(result.IsSuccess, Is.True);
+        Assert.That(result.Envelope?.Message, Is.EqualTo(new Add()));
+    }
+
+    [Test]
+    public async Task A_failed_command_published_as_a_message_gives_the_error_with_its_envelope() {
+        using var services = Services(new PipelineBuilder<Count>().SingleHandler().Handlers(typeof(CountReaction)));
+        using var scope = services.CreateScope();
+
+        var result = await scope.ServiceProvider.GetRequiredService<IBus>().Publish((IMessage)new Count());
+
+        Assert.That(result.Error?.Code, Is.EqualTo("message.no_handler"));
+        Assert.That(result.Envelope?.Message, Is.EqualTo(new Count()));
     }
 
     [Test]
@@ -111,7 +144,7 @@ public sealed class ReactionRuleTests {
         return services.BuildServiceProvider();
     }
 
-    public sealed record Count : IMessage<int>;
+    public sealed record Count : ICommand<int>;
 
     public sealed record Tap : IMessage<Unit>;
 

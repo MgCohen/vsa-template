@@ -1,6 +1,6 @@
 namespace Umpire.Messages.Contracts;
 
-public readonly record struct Result : IMessageResult {
+public readonly record struct Result : IMessageResult, IEnvelopeResult {
     Result(Error? error, Envelope? envelope) {
         Error = error;
         Envelope = envelope;
@@ -18,7 +18,7 @@ public readonly record struct Result : IMessageResult {
     internal Result On(Envelope envelope) => new(Error, envelope);
 }
 
-public readonly record struct Result<T> : IMessageResult {
+public readonly record struct Result<T> : IMessageResult, IEnvelopeResult {
     Result(T value, Error? error, Envelope? envelope) {
         Value = value;
         Error = error;

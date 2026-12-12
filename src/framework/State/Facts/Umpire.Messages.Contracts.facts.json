@@ -202,6 +202,14 @@
       ]
     },
     {
+      "ref": "Umpire.Messages.Contracts.IEnvelopeResult",
+      "paths": ["Components/Messages/Contracts/IEnvelopeResult.cs"],
+      "tags": ["kind:interface", "visibility:internal", "abstract"],
+      "relations": [
+        "expose:public:'Envelope' Umpire.Messages.Contracts.Envelope"
+      ]
+    },
+    {
       "ref": "Umpire.Messages.Contracts.IEnvelope`1",
       "paths": ["Components/Messages/Contracts/IEnvelope.cs"],
       "tags": ["kind:interface", "visibility:public", "abstract"],
@@ -305,6 +313,7 @@
       "relations": [
         "base System.ValueType@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Messages.Contracts.Result>",
+        "implements Umpire.Messages.Contracts.IEnvelopeResult",
         "implements Umpire.Messages.Contracts.IMessageResult",
         "expose:public:'IsSuccess' System.Boolean@netstandard",
         "expose:internal:'IMessageResult.Value' System.Object@netstandard",
@@ -323,6 +332,7 @@
       "relations": [
         "base System.ValueType@netstandard",
         "implements System.IEquatable`1@netstandard<Umpire.Messages.Contracts.Result`1>",
+        "implements Umpire.Messages.Contracts.IEnvelopeResult",
         "implements Umpire.Messages.Contracts.IMessageResult",
         "expose:public:'IsSuccess' System.Boolean@netstandard",
         "expose:internal:'IMessageResult.Value' System.Object@netstandard",
