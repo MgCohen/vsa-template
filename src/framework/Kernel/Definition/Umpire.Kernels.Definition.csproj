@@ -9,15 +9,4 @@
     <ProjectReference Include="../Umpire.Kernels.csproj" />
     <ProjectReference Include="../../../architecture/Umpire.Architecture.csproj" />
   </ItemGroup>
-  <ItemGroup>
-    <InternalsVisibleTo Include="Umpire.Engine" />
-    <InternalsVisibleTo Include="Umpire.Engine.Analyzer" />
-    <InternalsVisibleTo Include="Umpire.Engine.Versions" />
-    <InternalsVisibleTo Include="Umpire.Vsa.Testing.Unit" />
-    <InternalsVisibleTo Include="Engine.Tests" />
-    <InternalsVisibleTo Include="Architecture.Tests" />
-    <InternalsVisibleTo Include="Framework.Tests" />
-    <InternalsVisibleTo Include="Tests.Shared" />
-    <InternalsVisibleTo Include="Rules.Tests" />
-  </ItemGroup>
 </Project>
