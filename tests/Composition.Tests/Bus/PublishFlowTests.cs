@@ -64,6 +64,22 @@ public sealed class PublishFlowTests {
         Assert.That(error!.Message, Does.StartWith($"{typeof(CountFlow).FullName} has two nearest responders:"));
     }
 
+    [Test]
+    public async Task A_handler_of_a_marker_interface_runs_for_each_message_that_implements_the_marker() {
+        using var services = Services(
+            new PipelineBuilder(typeof(ICommand<>)).Handlers(typeof(BuyPackResponder), typeof(CountResponder)),
+            new PipelineBuilder<IGoldChange>().Handlers(typeof(GoldAudit)));
+        using var scope = services.CreateScope();
+        var bus = scope.ServiceProvider.GetRequiredService<IBus>();
+
+        var bought = await bus.Publish(new BuyPack(5));
+        var counted = await bus.Publish(new CountFlow());
+
+        Assert.That(bought.Value, Is.EqualTo(5));
+        Assert.That(counted.Value, Is.EqualTo(3));
+        Assert.That(LinesOf(services), Is.EqualTo(new[] { "buy:5", "gold:BuyPack", "count" }));
+    }
+
     static ServiceProvider Services(params PipelineBuilder[] pipelines) {
         var services = new ServiceCollection()
             .AddSingleton(new AppTypes(new FixedModules()))
@@ -128,6 +144,24 @@ public sealed class PublishFlowTests {
 
     public abstract class OtherCountResponder : ITestHandler<CountFlow, int> {
         public abstract Task<Result<int>> HandleAsync(IEnvelope<CountFlow> envelope);
+    }
+
+    public interface IGoldChange : IMessage;
+
+    public sealed record BuyPack(int Cost) : ICommand<int>, IGoldChange;
+
+    public sealed class BuyPackResponder(FlowLines lines) : ITestHandler<BuyPack, int> {
+        public Task<Result<int>> HandleAsync(IEnvelope<BuyPack> envelope) {
+            lines.Lines.Add($"buy:{envelope.Message.Cost}");
+            return Task.FromResult<Result<int>>(envelope.Message.Cost);
+        }
+    }
+
+    public sealed class GoldAudit(FlowLines lines) : ITestReaction<IGoldChange> {
+        public Task<Result> HandleAsync(IEnvelope<IGoldChange> envelope) {
+            lines.Lines.Add($"gold:{envelope.Message.GetType().Name}");
+            return Task.FromResult(Result.Success);
+        }
     }
 
     public sealed class CountSeen(FlowLines lines) : ITestReaction<CountFlow> {
