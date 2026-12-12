@@ -51,17 +51,38 @@ public sealed class PresenterCallTests {
         Assert.That(changed, Is.Zero);
     }
 
+    [Test]
+    public void APresenterGoesToThePresenterPipelineAndAnEventHandlerToTheEventPipeline() {
+        using var services = Services();
+        List<Pipeline> pipelines = [.. services.GetServices<PipelineDefinition>().Select(d => new Pipeline(d, services, []))];
+        var fallback = new Pipeline(PipelineDefinition.Default(), services, []);
+
+        var presenterOwner = HandlerPlacement.OwnerOf(typeof(BeepPresenter), typeof(Beeped), pipelines, fallback);
+        var handlerOwner = HandlerPlacement.OwnerOf(typeof(BeepHandler), typeof(Beeped), pipelines, fallback);
+
+        Assert.That(pipelines, Has.Count.EqualTo(2));
+        Assert.That(presenterOwner.Definition.AcrossScopes, Is.True);
+        Assert.That(handlerOwner.Definition.AcrossScopes, Is.False);
+        Assert.That(handlerOwner.Message, Is.EqualTo(typeof(IntegrationEvent)));
+    }
+
     static ServiceProvider Services() {
         var services = new ServiceCollection();
-        services.AddSingleton(new AppTypes(new FixedModules()));
+        var types = new AppTypes(new FixedModules(new BeepModule()));
+        services.AddSingleton(types);
         services.AddScoped<BeepPresenter>();
         services.AddEventHandlers();
-        services.AddPresenters(new AppTypes(new FixedModules()));
-        services.AddPipeline(new PipelineBuilder<Beeped>().Handlers(typeof(BeepPresenter)));
+        services.AddPresenters(types);
         return services.BuildServiceProvider();
     }
 
     public sealed record Beeped(int By) : IntegrationEvent;
+
+    public sealed class BeepModule : Module;
+
+    public sealed class BeepHandler : IntegrationEventHandler<Beeped> {
+        public override Task<Result> HandleAsync(IEnvelope<Beeped> envelope) => Done;
+    }
 
     public sealed class BeepPresenter() : Presenter(null!), IIntegrationEventHandler<Beeped> {
         public int Beeps { get; private set; }
