@@ -3,8 +3,8 @@
        shipped assemblies. The runtime projects stay for development: their references enforce the layers between projects, not the layers
        inside one project (the VSA kernel). The bundles are
        the packages (Directory.Build.targets).
-       The shipped assemblies embed their PDB, with the source paths of src/ under /_/, so that the rule engine finds the block
-       of each type (decision d47). The bundles get no analyzer: the analyzer entry of the engine builds on them, and the
+       The shipped assemblies embed their PDB, with the source paths of src/ under /_/, for the debug of a consumer: the line
+       numbers in a stack trace and the step into the Umpire code. The rule engine reads no PDB. The bundles get no analyzer: the analyzer entry of the engine builds on them, and the
        runtime projects check the same files. -->
   <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
   <PropertyGroup>

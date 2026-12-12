@@ -93,4 +93,13 @@ public sealed class UnitBasePresenterTests : VsaUnitTest {
         Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.EqualTo(new[] { "presenter" }));
         Assert.That(Events.Published, Has.Count.EqualTo(1));
     }
+
+    [Test]
+    public async Task An_end_of_the_run_in_the_event_pipeline_also_stops_the_presenter_pipeline() {
+        using var scope = Provider.CreateScope();
+
+        await scope.ServiceProvider.GetRequiredService<IBus>().Publish(new Glow.Flared());
+
+        Assert.That(Provider.GetRequiredService<Glow.GlowLog>().Lines, Is.Empty);
+    }
 }

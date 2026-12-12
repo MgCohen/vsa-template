@@ -166,9 +166,10 @@ public sealed class Pipelines {
             return run;
         }
         CurrentEnvelope.Value = envelope;
-        var each = EachPublish(plan.Runs, envelope);
         var fault = new FirstFault(envelope);
+        IReadOnlyList<IAfterCall> afterHooks = [];
         try {
+            var each = RunBehaviours.Of(EachPublish(plan.Runs, envelope), envelope, made => afterHooks = made);
             envelope.Stage = EnvelopeStage.Validate;
             if (PipelineRun.Passes(each.Validators, envelope)) {
                 envelope.Stage = EnvelopeStage.BeforeHooks;
@@ -179,13 +180,14 @@ public sealed class Pipelines {
         } catch (Exception e) {
             fault.Add(e);
         }
+        envelope.EndLocalRuns();
         if (envelope.Error is { } stopped) {
             run.Fail(stopped);
         }
-        if (each.AfterHooks.Count > 0) {
+        if (afterHooks.Count > 0) {
             Settle(run);
             envelope.Stage = EnvelopeStage.AfterHooks;
-            await PipelineRun.EachAfterAsync(each.AfterHooks, envelope, fault);
+            await PipelineRun.EachAfterAsync(afterHooks, envelope, fault);
         }
         fault.ThrowIfAny();
         return run;
@@ -194,11 +196,11 @@ public sealed class Pipelines {
     async Task RunEachAsync(IReadOnlyList<LocalRun> runs, PublishRun run, Bus bus) {
         var envelope = run.Envelope;
         foreach (var local in runs) {
-            await local.Pipeline.RunAsync(envelope, local.Handlers, false, local == runs[0]);
+            await local.Pipeline.RunAsync(envelope, local.Handlers, local.Responder, false, local == runs[0]);
             if (local.Pipeline.Definition.AcrossScopes) {
-                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers), bus);
+                Router.Route(new ScopeRun(local.Pipeline, envelope.Message, local.Handlers, local.Responder), bus);
             }
-            if (local.HasResponder) {
+            if (local.Responder is not null) {
                 run.Responded(EnvelopeResults.OutcomeOf(envelope), envelope.EndedRun);
             }
             if (envelope.Error is { } error) {
@@ -210,10 +212,8 @@ public sealed class Pipelines {
         }
     }
 
-    static RunBehaviours EachPublish(IReadOnlyList<LocalRun> runs, Envelope envelope) =>
-        runs.Aggregate(RunBehaviours.None, (each, local) => each.And(RunBehaviours.At(
-            local.Pipeline.RouteOf(envelope.Message.GetType()), envelope, local.Pipeline.Definition.TriggerScope,
-            at => at == TriggerScope.EachPublish)));
+    static ScopeLists EachPublish(IReadOnlyList<LocalRun> runs, Envelope envelope) =>
+        runs.Aggregate(ScopeLists.None, (each, local) => each.And(local.Pipeline.ScopedOf(envelope).At(TriggerScope.EachPublish)));
 
     static void Settle(PublishRun run) {
         var envelope = run.Envelope;
@@ -249,6 +249,9 @@ public sealed class Pipelines {
         }
         if (run.FirstError is { } failed) {
             return ((Result<TResponse>)failed).On(envelope);
+        }
+        if (typeof(TResponse) == typeof(Unit)) {
+            return ((Result<TResponse>)(object)(Result<Unit>)Unit.Value).On(envelope);
         }
         return new Error(NoValueCode,
             $"{message.FullName} returns {typeof(TResponse).Name}, and its run ended before the responder, "

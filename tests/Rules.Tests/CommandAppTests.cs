@@ -44,3 +44,14 @@ public sealed class UnitBaseHookTests : VsaUnitTest {
         Assert.That(result.Value, Is.EqualTo(4));
     }
 }
+
+public sealed class UnitBaseValidatorTests : VsaUnitTest {
+    protected override IModuleProvider Modules => new FixedModules(new Arena.ArenaModule());
+
+    [Test]
+    public async Task Send_gives_the_reject_of_a_validator_of_its_command() {
+        var result = await Send(new Arena.Slices.Duel.StrikeCommand(-1));
+
+        Assert.That(result.Error?.Code, Is.EqualTo("arena.negative"));
+    }
+}

@@ -143,7 +143,6 @@ public class PipelineBuilder {
             SingleHandler = singleHandler,
             EndsRun = endsRun,
             AcrossScopes = acrossScopes,
-            DefaultValidators = validatorBases.Count == 0,
             Priority = priority,
             TriggerScope = triggerScope,
         };

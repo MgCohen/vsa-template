@@ -16,7 +16,6 @@ sealed record PipelineDefinition(
     public bool SingleHandler { get; init; }
     public bool EndsRun { get; init; }
     public bool AcrossScopes { get; init; }
-    public bool DefaultValidators { get; init; }
     public int Priority { get; init; }
     public TriggerScope? TriggerScope { get; init; }
     public IReadOnlyList<Type> AddedSteps { get; init; } = [];

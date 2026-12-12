@@ -1,3 +1,3 @@
 namespace Umpire.Messages.Handlers;
 
-sealed record LocalRun(Pipeline Pipeline, IReadOnlyList<RouteHandler> Handlers, bool HasResponder);
+sealed record LocalRun(Pipeline Pipeline, IReadOnlyList<RouteHandler> Handlers, RouteHandler? Responder);

@@ -1,0 +1,46 @@
+namespace Umpire.Messages.Handlers;
+
+using Umpire.Messages.Contracts;
+
+sealed class ScopedRoute {
+    readonly Dictionary<TriggerScope, ScopeLists> lists;
+
+    ScopedRoute(Dictionary<TriggerScope, ScopeLists> lists, bool complete) {
+        this.lists = lists;
+        Complete = complete;
+    }
+
+    internal bool Complete { get; }
+
+    internal ScopeLists At(TriggerScope scope) => lists[scope];
+
+    internal static ScopedRoute Of(MessageRoute route, TriggerScope? pipelineScope, Envelope envelope) {
+        var complete = true;
+        Dictionary<Type, Probe> probes = [];
+        foreach (var type in route.Validators.Concat(route.BeforeHooks).Concat(route.AfterHooks).Distinct()) {
+            probes[type] = ProbeOf(type, envelope, pipelineScope, ref complete);
+        }
+        Dictionary<TriggerScope, ScopeLists> lists = [];
+        foreach (TriggerScope scope in Enum.GetValues(typeof(TriggerScope))) {
+            lists[scope] = new(At(route.Validators, probes, scope), At(route.BeforeHooks, probes, scope), At(route.AfterHooks, probes, scope));
+        }
+        return new(lists, complete);
+    }
+
+    static Probe ProbeOf(Type type, Envelope envelope, TriggerScope? pipelineScope, ref bool complete) {
+        try {
+            var behaviour = RunBehaviours.Resolve<IBehaviour>(type, envelope);
+            return new(behaviour.Scope ?? pipelineScope ?? TriggerScope.EachHandler, behaviour.Priority);
+        } catch (InvalidOperationException) {
+            complete = false;
+            return new(pipelineScope ?? TriggerScope.EachHandler, 0);
+        }
+    }
+
+    static List<ScopedType> At(IReadOnlyList<Type> types, Dictionary<Type, Probe> probes, TriggerScope scope) =>
+        [.. types.Where(t => probes[t].Scope == scope)
+            .Select(t => new ScopedType(t, probes[t].Priority))
+            .OrderByDescending(s => s.Priority)];
+
+    sealed record Probe(TriggerScope Scope, int Priority);
+}
