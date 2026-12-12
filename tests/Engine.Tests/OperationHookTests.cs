@@ -45,4 +45,17 @@ public sealed class OperationHookTests {
         var findings = scope.ServiceProvider.GetRequiredService<OperationLog>().Findings;
         Assert.That(findings.Select(f => f.Message), Is.EqualTo(new[] { "FaultOperation could not run: The probe fails." }));
     }
+
+    [Test]
+    public async Task With_fail_fast_a_job_operation_that_throws_gives_one_finding_and_throws() {
+        using var build = new EngineTestApp([.. RunEngineTests.EngineModules(), new OperationHooksModule(new HookCalls())]).Build();
+        await using var scope = build.Services.CreateAsyncScope();
+        scope.ServiceProvider.GetRequiredService<RunOptions>().FailFast = true;
+
+        Assert.ThrowsAsync<InvalidOperationException>(
+            () => scope.ServiceProvider.GetRequiredService<IBus>().Publish(new FaultOperation(), default));
+
+        var findings = scope.ServiceProvider.GetRequiredService<OperationLog>().Findings;
+        Assert.That(findings.Select(f => f.Message), Is.EqualTo(new[] { "FaultOperation could not run: The probe fails." }));
+    }
 }

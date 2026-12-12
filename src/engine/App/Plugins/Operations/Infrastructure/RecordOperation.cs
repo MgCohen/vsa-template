@@ -7,6 +7,8 @@ using Umpire.Messages.Contracts;
 using Umpire.Messages.Handlers;
 
 public sealed class RecordOperation<TResult> : AfterHook<JobOperation<TResult>> {
+    public override TriggerScope? Scope => TriggerScope.EachPublish;
+
     public override Task AfterAsync(IEnvelope<JobOperation<TResult>> envelope, IMessageResult outcome) {
         envelope.Services.GetRequiredService<OperationLog>().Add(Findings(envelope));
         return Task.CompletedTask;
