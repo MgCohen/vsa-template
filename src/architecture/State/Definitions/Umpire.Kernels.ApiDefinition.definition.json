@@ -8,11 +8,11 @@
       "Umpire.Architecture.Blocks.App@Umpire.Architecture",
       "Umpire.Architecture.Blocks.Component@Umpire.Architecture",
       "Umpire.Architecture.Blocks.Definition@Umpire.Architecture",
-      "Umpire.Kernels.ApiDefinition@Umpire.Kernels.Definition",
-      "Umpire.Kernels.ApiParts+Concepts@Umpire.Kernels.Definition",
-      "Umpire.Kernels.ApiParts+Options@Umpire.Kernels.Definition",
-      "Umpire.Kernels.ApiParts+Parts@Umpire.Kernels.Definition",
-      "Umpire.Kernels.ApiParts+Rules@Umpire.Kernels.Definition"
+      "Umpire.Kernels.ApiDefinition@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Concepts@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Options@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Parts@Umpire.Architecture",
+      "Umpire.Kernels.ApiParts+Rules@Umpire.Architecture"
     ],
     "parts": [
       {

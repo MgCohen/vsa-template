@@ -2204,6 +2204,77 @@
         "expose:public:'OpenName(Type)' System.String@netstandard System.Type@netstandard",
         "use System.Reflection.MemberInfo@netstandard"
       ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiDefinition",
+      "paths": ["Definition/ApiDefinition.cs"],
+      "tags": ["kind:class", "visibility:internal", "sealed"],
+      "relations": [
+        "base Umpire.Architecture.Definition",
+        "expose:public:'Configure(DefinitionConfig)' System.Void@netstandard Umpire.Architecture.DefinitionConfig",
+        "expose:public:'Define(Part,Part)' System.Void@netstandard Umpire.Architecture.Part",
+        "use System.Object@netstandard",
+        "use Umpire.Architecture.Blocks.Component",
+        "use Umpire.Architecture.IPartChain",
+        "use Umpire.Architecture.PartOptions",
+        "use Umpire.Architecture.Permission",
+        "use Umpire.Kernels.ApiParts+Concepts",
+        "use Umpire.Kernels.ApiParts+Options",
+        "use Umpire.Kernels.ApiParts+Parts",
+        "use Umpire.Kernels.ApiParts+Rules"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts",
+      "paths": ["Definition/ApiParts.cs"],
+      "tags": ["kind:class", "visibility:internal", "static"],
+      "relations": [
+        "base System.Object@netstandard"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Concepts",
+      "paths": ["Definition/ApiParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.ApiParts+Concepts>",
+        "use Umpire.Kernels.ApiParts+Concepts"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Options",
+      "paths": ["Definition/ApiParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.ApiParts+Options>",
+        "use Umpire.Kernels.ApiParts+Options"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Parts",
+      "paths": ["Definition/ApiParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.ApiParts+Parts>",
+        "use Umpire.Kernels.ApiParts+Parts"
+      ]
+    },
+    {
+      "ref": "Umpire.Kernels.ApiParts+Rules",
+      "paths": ["Definition/ApiParts.cs"],
+      "tags": ["kind:class", "visibility:public", "sealed", "record"],
+      "relations": [
+        "base Umpire.Architecture.Concept",
+        "implements System.IEquatable`1@netstandard<Umpire.Architecture.Concept>",
+        "implements System.IEquatable`1@netstandard<Umpire.Kernels.ApiParts+Rules>",
+        "use Umpire.Kernels.ApiParts+Rules"
+      ]
     }
   ]
 }
