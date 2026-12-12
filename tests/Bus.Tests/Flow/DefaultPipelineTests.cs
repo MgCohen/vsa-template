@@ -31,11 +31,23 @@ public sealed class DefaultPipelineTests {
             "publish:after",
         }));
     }
+
+    [Test]
+    public async Task F1_a_responder_only_in_the_default_pipeline_runs_after_a_reached_pipeline_with_a_negative_priority() {
+        await using var bus = TestBus.Start(new DefaultModule(), new PipelineBuilder<Fare>().Where<IHandler, IFareSeen>().SetPriority(-1));
+
+        var result = await bus.Publish(new Fare());
+
+        Assert.That(result.Value, Is.EqualTo(9));
+        Assert.That(bus.Lines, Is.EqualTo(new[] { "fare:seen", "fare:respond" }));
+    }
 }
 
 public sealed class DefaultModule : Module;
 
 public interface IReact;
+
+public interface IFareSeen;
 
 public interface IDefaultCase : IMessage;
 
@@ -109,5 +121,21 @@ public sealed class RespondLone(Lines lines) : Responder<Lone, int> {
     public override Task<Result<int>> HandleAsync(IEnvelope<Lone> envelope) {
         lines.Add("lone:respond");
         return Task.FromResult<Result<int>>(3);
+    }
+}
+
+public sealed record Fare : IMessage<int>;
+
+public sealed class FareResponder(Lines lines) : Responder<Fare, int> {
+    public override Task<Result<int>> HandleAsync(IEnvelope<Fare> envelope) {
+        lines.Add("fare:respond");
+        return Task.FromResult<Result<int>>(9);
+    }
+}
+
+public sealed class FareSeen(Lines lines) : Reaction<Fare>, IFareSeen {
+    public override Task<Result> HandleAsync(IEnvelope<Fare> envelope) {
+        lines.Add("fare:seen");
+        return Task.FromResult(Result.Success);
     }
 }
