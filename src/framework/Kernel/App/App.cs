@@ -19,7 +19,6 @@ public abstract class App : IApp {
     ILogger? log;
     AppState state;
     bool started;
-    bool starting;
     int startThread = NoThread;
     int stopThread = NoThread;
     SynchronizationContext? appThread;
@@ -73,11 +72,11 @@ public abstract class App : IApp {
         bool inline;
         bool deferred;
         lock (gate) {
-            if (!started || (state == AppState.Stopped && !starting) || stopThread == thread) {
+            if (!started || (state == AppState.Stopped && !Starting()) || stopThread == thread) {
                 return;
             }
-            inline = !starting && state == AppState.Running && OnAppThread();
-            deferred = (starting && startThread == thread) || HostWork.IsCurrent;
+            inline = !Starting() && state == AppState.Running && OnAppThread();
+            deferred = startThread == thread || HostWork.IsCurrent;
             if (inline && !stopRequested) {
                 this.exitCode = exitCode;
             }
@@ -106,7 +105,6 @@ public abstract class App : IApp {
             again = started;
             started = true;
             if (!again) {
-                starting = true;
                 startThread = Environment.CurrentManagedThreadId;
                 appThread = SynchronizationContext.Current;
             }
@@ -127,7 +125,6 @@ public abstract class App : IApp {
         }
         bool requested;
         lock (gate) {
-            starting = false;
             startThread = NoThread;
             requested = stopRequested;
         }
@@ -166,26 +163,20 @@ public abstract class App : IApp {
 
     void EndFailedStart(Exception error) {
         lock (gate) {
-            host = null;
-            services = null;
-            log = null;
-            state = AppState.Stopped;
-            starting = false;
+            EndRun();
             startThread = NoThread;
         }
-        stopped.Set();
-        completion.TrySetException(error);
-        _ = completion.Task.Exception;
+        Complete(error, exitCode: 0);
     }
 
     void OnRequest(int code) {
         lock (gate) {
-            if (stopRequested || (state != AppState.Running && !starting)) {
+            if (stopRequested || (state != AppState.Running && !Starting())) {
                 return;
             }
             stopRequested = true;
             exitCode = code;
-            if (starting) {
+            if (Starting()) {
                 return;
             }
         }
@@ -211,7 +202,7 @@ public abstract class App : IApp {
     void StopNow(bool logErrors = false) {
         AppHost? stopping;
         lock (gate) {
-            if (state != AppState.Running || starting) {
+            if (state != AppState.Running || Starting()) {
                 return;
             }
             state = AppState.Stopping;
@@ -222,21 +213,34 @@ public abstract class App : IApp {
         var error = RunStopSteps(stopping, logErrors);
         int code;
         lock (gate) {
-            host = null;
-            services = null;
-            state = AppState.Stopped;
+            EndRun();
             stopThread = NoThread;
             stopError = error;
             code = exitCode;
-            log = null;
         }
+        Complete(error, code);
+        if (error is not null) {
+            ExceptionDispatchInfo.Capture(error).Throw();
+        }
+    }
+
+    bool Starting() => startThread != NoThread;
+
+    void EndRun() {
+        host = null;
+        services = null;
+        log = null;
+        state = AppState.Stopped;
+    }
+
+    void Complete(Exception? error, int exitCode) {
         stopped.Set();
         if (error is not null) {
             completion.TrySetException(error);
             _ = completion.Task.Exception;
-            ExceptionDispatchInfo.Capture(error).Throw();
+            return;
         }
-        completion.TrySetResult(code);
+        completion.TrySetResult(exitCode);
     }
 
     Exception? RunStopSteps(AppHost? stopping, bool logErrors) {
