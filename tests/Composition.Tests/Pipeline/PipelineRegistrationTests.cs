@@ -8,7 +8,7 @@ using Umpire.Messages.Handlers;
 public sealed class PipelineRegistrationTests {
     [Test]
     public async Task A_handler_goes_to_the_pipeline_of_the_nearest_type() {
-        using var services = Services(new PipelineBuilder<Moved>(), new PipelineBuilder<Jumped>().SingleHandler());
+        using var services = Services(new PipelineBuilder<Moved>(), new PipelineBuilder<Jumped>());
 
         await Publish(services, new Jumped());
 
