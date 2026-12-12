@@ -9,7 +9,7 @@ public abstract class Presenter(IBus bus) : IDisposable {
 
     public TriggerScope? Scope => TriggerScope.EachPublish;
 
-    public int Priority => 0;
+    public virtual int Priority => 0;
 
     protected IBus Bus => bus;
 
