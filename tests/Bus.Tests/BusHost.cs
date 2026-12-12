@@ -9,5 +9,7 @@ public sealed class BusHost : LocalHost {
 
     public Lines Lines => Scope.GetRequiredService<Lines>();
 
+    public IServiceProvider Services => Scope;
+
     IServiceProvider Scope => AppScope ?? throw new InvalidOperationException("The test app does not run.");
 }
